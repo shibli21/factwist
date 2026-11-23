@@ -22,3 +22,25 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+
+# Downloaded third-party videos used for research (re-download with yt-dlp)
+research/*/videos/
+research/*/agy/*.err
+
+# Render check frames (the final MP4 and contact sheet are kept)
+projects/*/out/still-*.png
+projects/*/out/sheet.jpg
+
+# Scratch that the agy CLI wrote while watching videos (frames, audio, helper scripts)
+research/*/*
+!research/*/report.md
+!research/*/video-review.md
+!research/*/shorts.json
+!research/*/details.json
+!research/*/top20.txt
+!research/*/sheets/
+!research/*/agy/
+research/*/agy/*
+!research/*/agy/*.md
+!research/*/agy/prompt.txt
+!research/*/agy/run.sh

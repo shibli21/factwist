@@ -1,0 +1,37 @@
+{
+ "name": "Quipwick",
+ "handle": "@Quipwick",
+ "direction": "Storybook Diorama",
+ "tagline": "True stories. Tiny worlds. One minute.",
+ "mascot": "Wick",
+ "colors": {
+  "ink": "#351f22",
+  "bone": "#f6ead9",
+  "cream": "#f3e2c0",
+  "dusk": "#f6c98b",
+  "brick": "#cf7650",
+  "brickDark": "#9c4f38",
+  "roof": "#e2b48c",
+  "teal": "#2f7d74",
+  "tealDark": "#1f5a54",
+  "flame": "#f2b632",
+  "flameHot": "#fff1b8",
+  "window": "#f8e7a8",
+  "ground": "#a98a66",
+  "groundDark": "#8f7354"
+ },
+ "fonts": {
+  "display": "Archivo Black",
+  "body": "Nunito"
+ },
+ "caption": {
+  "font": "Archivo Black",
+  "fill": "#ffffff",
+  "stroke": "#351f22",
+  "strokeWidthOfSize": 0.2,
+  "words": "1-3",
+  "case": "lower",
+  "position": "upper third"
+ },
+ "outline": "#351f22"
+}

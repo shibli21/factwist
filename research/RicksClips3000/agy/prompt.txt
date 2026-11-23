@@ -1,0 +1,10 @@
+Watch the video file videos/__ID__.mp4 (actually view the frames and listen to the audio; do not guess from the filename). Report concisely in markdown, under 450 words:
+1) TITLE-TOPIC: one line on what the video is about.
+2) VISUAL STYLE: art medium (2D/3D, flat/shaded), characters design, palette, backgrounds, camera moves, captions style, seconds per shot.
+3) AUDIO: narrator voice type and pace, character voices if any, music, SFX.
+4) HOOK: first 5 seconds word for word, and what is on screen.
+5) BEATS: timeline with timestamps and a general beat name for each (e.g. hook, setup, stakes, escalation, twist, mechanism reveal, payoff).
+6) ENDING: last line word for word; loop, punchline, or call to action?
+7) LENGTH in seconds and approximate words per minute.
+8) WHY IT HOLDS ATTENTION: 2-3 specific observations.
+If you cannot actually see the frames or hear the audio, say exactly that.
