@@ -233,6 +233,13 @@ function drawHat(o, r) {
     ctx.arc(cx, by, 0.1 * u, Math.PI * 1.1, Math.PI * 1.9);
     ctx.stroke();
     inkPoly(ctx, blob(cx + 0.02 * u, by - 0.2 * u, 0.045 * u, 0.045 * u, 18, 0.03, r), '#c23b2e', r, ink * 0.7);
+  } else if (o.hat === 'bowler' || o.hat === 'top') {
+    const hy = cy - 0.17 * u;
+    if (o.hat === 'top') inkPoly(ctx, [[cx - 0.2 * u, hy], [cx - 0.215 * u, hy - 0.4 * u], [cx + 0.215 * u, hy - 0.4 * u], [cx + 0.2 * u, hy]], col, r, ink);
+    else inkPoly(ctx, blob(cx, hy, 0.25 * u, 0.26 * u, 30, 0.01, r, Math.PI, 2 * Math.PI), col, r, ink);
+    ctx.fillStyle = o.band || '#8a3b2e';
+    ctx.fillRect(cx - 0.2 * u, hy - 0.085 * u, 0.4 * u, 0.045 * u);
+    inkPoly(ctx, blob(cx, hy, 0.36 * u, 0.045 * u, 30, 0.01, r), shade(col, -0.04), r, ink * 0.9); // brim
   } else if (o.hat === 'cap') {
     const hy = cy - 0.16 * u;
     inkPoly(ctx, blob(cx + o.look * 0.16 * u, hy + 0.005 * u, 0.22 * u, 0.04 * u, 30, 0.01, r), shade(col, -0.06), r, ink * 0.9);

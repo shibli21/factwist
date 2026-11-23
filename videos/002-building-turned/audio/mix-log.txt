@@ -1,0 +1,84 @@
+  0.00 s   -27.0 dB  amb_outdoor1_loop.ogg  street air
+  0.00 s   -15.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s    -2.0 dB  roller-rumble.mp3  generated: rollers
+  0.30 s   -15.0 dB  impactMetal_light_000.ogg  push lever
+  0.97 s   -15.0 dB  impactMetal_light_002.ogg  push lever
+  1.63 s   -15.0 dB  impactMetal_light_004.ogg  push lever
+  2.30 s   -15.0 dB  impactMetal_light_001.ogg  push lever
+  2.97 s   -15.0 dB  impactMetal_light_003.ogg  push lever
+  3.63 s   -15.0 dB  impactMetal_light_000.ogg  push lever
+  4.30 s   -15.0 dB  impactMetal_light_002.ogg  push lever
+ 12.72 s    -6.0 dB  impactWood_medium_001.ogg  block knocked over
+ 12.90 s     8.0 dB  exchange.mp3  generated: exchange bells
+ 13.10 s   -17.0 dB  click_002.ogg  switchboard plug
+ 13.45 s   -17.0 dB  click_001.ogg  switchboard plug
+ 13.85 s   -17.0 dB  click_004.ogg  switchboard plug
+ 14.26 s   -17.0 dB  click_001.ogg  switchboard plug
+ 14.74 s   -17.0 dB  click_005.ogg  switchboard plug
+ 15.06 s   -17.0 dB  click_004.ogg  switchboard plug
+ 15.20 s     8.0 dB  exchange.mp3  generated: exchange bells, cut on 'quiet'
+ 15.51 s   -17.0 dB  click_004.ogg  switchboard plug
+ 15.93 s   -17.0 dB  click_003.ogg  switchboard plug
+ 16.27 s   -17.0 dB  click_004.ogg  switchboard plug
+ 16.66 s   -17.0 dB  click_005.ogg  switchboard plug
+ 17.09 s   -17.0 dB  click_003.ogg  switchboard plug
+ 22.40 s   -10.0 dB  impactWood_light_002.ogg  block stood up
+ 22.80 s   -12.0 dB  creak2.ogg  block turned
+ 24.50 s   -11.0 dB  ogalaughter_2.ogg  managers laugh
+ 26.20 s   -12.0 dB  plate-spin.mp3  generated: plate spins
+ 27.90 s   -16.0 dB  tick_002.ogg  clock
+ 28.90 s   -16.0 dB  tick_001.ogg  clock
+ 29.90 s   -16.0 dB  tick_002.ogg  clock
+ 30.90 s   -16.0 dB  tick_001.ogg  clock
+ 31.90 s   -16.0 dB  tick_002.ogg  clock
+ 32.90 s   -16.0 dB  tick_001.ogg  clock
+ 33.35 s   -27.0 dB  amb_outdoor1_loop.ogg  street air
+ 33.60 s   -13.0 dB  metalClick.ogg  jack crank
+ 34.09 s   -13.0 dB  metalClick.ogg  jack crank
+ 34.58 s   -13.0 dB  metalClick.ogg  jack crank
+ 34.75 s     0.0 dB  lift-groan.mp3  generated: building lifted
+ 35.07 s   -13.0 dB  metalClick.ogg  jack crank
+ 35.56 s   -13.0 dB  metalClick.ogg  jack crank
+ 36.10 s     0.0 dB  roller-rumble.mp3  generated: rollers
+ 36.50 s   -14.0 dB  impactMetal_light_002.ogg  push lever
+ 37.17 s   -14.0 dB  impactMetal_light_002.ogg  push lever
+ 37.84 s   -14.0 dB  impactMetal_light_002.ogg  push lever
+ 38.60 s   -15.0 dB  tick_002.ogg  clock
+ 39.30 s   -14.0 dB  cloth2.ogg  shrug
+ 39.60 s   -15.0 dB  tick_001.ogg  clock
+ 40.60 s   -15.0 dB  tick_002.ogg  clock
+ 41.60 s   -15.0 dB  tick_001.ogg  clock
+ 42.00 s   -17.0 dB  click_004.ogg  switchboard plug
+ 42.31 s   -17.0 dB  click_002.ogg  switchboard plug
+ 42.58 s   -17.0 dB  click_005.ogg  switchboard plug
+ 42.60 s   -15.0 dB  tick_002.ogg  clock
+ 42.95 s   -17.0 dB  click_001.ogg  switchboard plug
+ 43.29 s   -17.0 dB  click_001.ogg  switchboard plug
+ 43.54 s   -17.0 dB  click_002.ogg  switchboard plug
+ 43.60 s   -15.0 dB  tick_001.ogg  clock
+ 43.89 s   -17.0 dB  click_003.ogg  switchboard plug
+ 44.15 s   -27.0 dB  amb_outdoor1_loop.ogg  street air
+ 44.30 s    -9.0 dB  roller-rumble.mp3  generated: rollers, far
+ 46.33 s    -9.0 dB  drop_002.ogg  measuring board
+ 49.30 s    -6.0 dB  roller-rumble.mp3  generated: rollers
+ 50.30 s   -13.0 dB  creak1.ogg  hoses pull out
+ 51.60 s   -13.0 dB  creak3.ogg  hoses pull out
+ 52.40 s   -13.0 dB  creak2.ogg  hoses pull out
+ 53.40 s   -15.2 dB  sfx100v2_footstep_wood_03.ogg  people on the ramp
+ 53.81 s   -16.7 dB  sfx100v2_footstep_wood_03.ogg  people on the ramp
+ 54.23 s   -16.6 dB  sfx100v2_footstep_wood_04.ogg  people on the ramp
+ 54.55 s   -16.7 dB  sfx100v2_footstep_wood_02.ogg  people on the ramp
+ 54.97 s   -15.7 dB  sfx100v2_footstep_wood_01.ogg  people on the ramp
+ 55.30 s   -14.0 dB  doorOpen_1.ogg  front door
+ 55.32 s   -15.2 dB  sfx100v2_footstep_wood_01.ogg  people on the ramp
+ 55.80 s   -16.9 dB  sfx100v2_footstep_wood_04.ogg  people on the ramp
+ 56.13 s   -15.3 dB  sfx100v2_footstep_wood_03.ogg  people on the ramp
+ 56.63 s   -15.8 dB  sfx100v2_footstep_wood_04.ogg  people on the ramp
+ 57.11 s   -16.4 dB  sfx100v2_footstep_wood_04.ogg  people on the ramp
+ 57.20 s   -15.0 dB  doorClose_2.ogg  front door
+ 57.56 s   -17.5 dB  sfx100v2_footstep_wood_04.ogg  people on the ramp
+ 57.96 s   -18.8 dB  sfx100v2_footstep_wood_04.ogg  people on the ramp
+ 58.50 s     0.0 dB  roller-rumble.mp3  generated: rollers
+ 59.12 s    -8.0 dB  cloth1.ogg  banner unfurls
+ 60.60 s    -7.0 dB  impactWood_heavy_002.ogg  building comes to rest
+ 62.35 s     8.0 dB  phone-ring.mp3  generated: one phone rings

@@ -1,0 +1,46 @@
+  0.00 s   -15.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -28.0 dB  crowd_shouting_0.ogg  fair crowd bed (hook)
+  0.00 s   -29.0 dB  sfx100v2_loop_machine_01.ogg  steam hall hum (hook)
+  2.63 s    -9.0 dB  rope-cut.mp3  generated: hook rope glint
+  4.29 s   -27.0 dB  amb_outdoor1_loop.ogg  1854 outdoor street bed
+  5.00 s   -19.0 dB  sfx100v2_footstep_wood_01.ogg  tired stair footsteps
+  5.75 s   -19.0 dB  sfx100v2_footstep_wood_02.ogg  tired stair footsteps
+  6.50 s   -19.0 dB  sfx100v2_footstep_wood_03.ogg  tired stair footsteps
+  7.25 s   -19.0 dB  sfx100v2_footstep_wood_04.ogg  tired stair footsteps
+  8.00 s   -19.0 dB  sfx100v2_footstep_wood_01.ogg  tired stair footsteps
+ 10.27 s    -4.0 dB  rope-cut.mp3  generated: warehouse rope snap
+ 12.28 s    -4.0 dB  impactWood_heavy_000.ogg  platform smashes 2nd floor
+ 12.88 s    -3.0 dB  impactWood_heavy_002.ogg  platform smashes 1st floor
+ 13.32 s    -2.0 dB  impactWood_heavy_003.ogg  platform hits ground floor
+ 13.55 s   -10.0 dB  impactWood_medium_000.ogg  settling wooden debris
+ 16.68 s   -29.0 dB  sfx100v2_loop_ambient_02.ogg  Yonkers workshop room tone
+ 24.48 s   -14.0 dB  ogalaughter_2.ogg  factory owner laugh
+ 26.12 s    -7.0 dB  impactWood_medium_000.ogg  wooden rod snapped in half
+ 27.45 s   -14.0 dB  impactWood_light_001.ogg  broken rod lands on floor
+ 27.93 s   -28.0 dB  crowd_shouting_0.ogg  fair crowd murmur
+ 30.10 s   -16.0 dB  sfx100v2_footstep_wood_01.ogg  Otis stepping onto hoist platform
+ 30.60 s   -16.0 dB  sfx100v2_footstep_wood_02.ogg  Otis stepping onto hoist platform
+ 31.10 s   -16.0 dB  sfx100v2_footstep_wood_03.ogg  Otis stepping onto hoist platform
+ 31.55 s   -16.0 dB  sfx100v2_footstep_wood_04.ogg  Otis stepping onto hoist platform
+ 33.01 s   -24.0 dB  sfx100v2_loop_machine_01.ogg  steam engine hauling hoist
+ 33.90 s   -22.0 dB  sfx100v2_metal_01.ogg  hoist pulley/rail click
+ 34.80 s   -22.0 dB  sfx100v2_metal_02.ogg  hoist pulley/rail click
+ 35.70 s   -22.0 dB  sfx100v2_metal_01.ogg  hoist pulley/rail click
+ 36.60 s   -22.0 dB  sfx100v2_metal_02.ogg  hoist pulley/rail click
+ 38.45 s    -2.0 dB  rope-cut.mp3  generated: Crystal Palace rope cut
+ 39.74 s    -5.0 dB  crowd-gasp.mp3  generated: crowd gasps
+ 41.83 s    -2.0 dB  spring-lock.mp3  generated: wagon spring snaps and locks
+ 42.02 s    -5.0 dB  impactMetal_heavy_001.ogg  iron catches bite into rack rails
+ 44.25 s   -29.0 dB  sfx100v2_loop_ambient_02.ogg  cutaway workshop tone
+ 50.80 s   -21.0 dB  sfx100v2_metal_01.ogg  cutaway carriage gliding past teeth
+ 52.00 s   -21.0 dB  sfx100v2_metal_02.ogg  cutaway carriage gliding past teeth
+ 53.20 s   -21.0 dB  sfx100v2_metal_01.ogg  cutaway carriage gliding past teeth
+ 54.69 s    -8.0 dB  rope-cut.mp3  generated: cutaway rope goes slack
+ 56.53 s    -3.0 dB  spring-lock.mp3  generated: cutaway spring snaps flat
+ 57.42 s    -3.0 dB  impactMetal_heavy_000.ogg  cutaway iron catches jam into teeth
+ 57.43 s    -6.0 dB  sfx100v2_metal_hit_01.ogg  cutaway metallic lock ring
+ 59.48 s   -27.0 dB  amb_outdoor1_loop.ogg  1857 New York outdoor bed
+ 60.20 s   -20.0 dB  sfx100v2_footstep_wood_01.ogg  1857 Broadway footsteps
+ 60.90 s   -20.0 dB  sfx100v2_footstep_wood_02.ogg  1857 Broadway footsteps
+ 61.60 s   -20.0 dB  sfx100v2_footstep_wood_03.ogg  1857 Broadway footsteps
+ 62.30 s   -20.0 dB  sfx100v2_footstep_wood_04.ogg  1857 Broadway footsteps
