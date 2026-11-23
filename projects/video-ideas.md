@@ -1,4 +1,4 @@
-# Quipwick: 10 video ideas
+# Factwist: 10 video ideas
 
 Built from `research/RicksClips3000/report.md`. Each idea uses a format and a hook formula that worked on that channel: a person does something baffling, is doubted, and a mechanism shown near the end proves the point. All run about 60 seconds and about 220 words, in the Storybook Diorama look.
 

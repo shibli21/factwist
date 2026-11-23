@@ -1,4 +1,4 @@
-// Draws the Quipwick brand assets (Storybook Diorama direction) in code. No image generation, no network.
+// Draws the Factwist brand assets (Storybook Diorama direction) in code. No image generation, no network.
 // Run from the workspace root:  node projects/brand/assets/build.mjs
 import { createRequire } from 'node:module';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -20,17 +20,16 @@ export const C = {
 const out = (name, canvas) => { writeFileSync(join(here, name), canvas.toBuffer('image/png')); console.log('wrote', name, canvas.width + 'x' + canvas.height); };
 const poly = (g, pts, fill, lw) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fillStyle = fill; g.fill(); if (lw) { g.lineWidth = lw; g.strokeStyle = C.ink; g.lineJoin = 'round'; g.stroke(); } };
 
-// Wick, the mascot: the house round-head character with a lit candle wick instead of a hat.
+// Twist, the mascot: the house round-head character with one curl of hair that twists upward.
 function wickHead(g, cx, cy, r) {
   const lw = r * 0.11;
   g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = C.ink;
-  // flame
-  const fy = cy - r * 1.22, fh = r * 0.62, fw = r * 0.3;
-  g.beginPath(); g.moveTo(cx, fy - fh); g.bezierCurveTo(cx + fw * 1.5, fy - fh * 0.35, cx + fw, fy + fh * 0.12, cx, fy + fh * 0.12); g.bezierCurveTo(cx - fw, fy + fh * 0.12, cx - fw * 1.5, fy - fh * 0.35, cx, fy - fh); g.closePath();
-  g.fillStyle = C.flame; g.fill(); g.lineWidth = lw * 0.8; g.stroke();
-  g.beginPath(); g.ellipse(cx, fy - fh * 0.12, fw * 0.36, fh * 0.26, 0, 0, Math.PI * 2); g.fillStyle = C.flameHot; g.fill();
-  // wick
-  g.beginPath(); g.moveTo(cx, cy - r * 0.96); g.quadraticCurveTo(cx + r * 0.08, cy - r * 1.06, cx, fy + fh * 0.1); g.lineWidth = lw * 0.9; g.stroke();
+  // the twist: one curl of hair that spirals up from the top of the head
+  const sx = cx + r * 0.06, sy = cy - r * 1.36, R = r * 0.36, turns = 1.6, N = 60;
+  const curl = () => { g.beginPath(); g.moveTo(cx - r * 0.04, cy - r * 0.9);
+    for (let i = 0; i <= N; i++) { const t = i / N, a = Math.PI / 2 + t * turns * Math.PI * 2, rr = R * (1 - t * 0.8); g.lineTo(sx + Math.cos(a) * rr, sy + Math.sin(a) * rr); } };
+  curl(); g.strokeStyle = C.ink; g.lineWidth = lw * 2.5; g.stroke();
+  curl(); g.strokeStyle = C.flame; g.lineWidth = lw * 1.05; g.stroke(); g.strokeStyle = C.ink;
   // head
   g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fillStyle = C.bone; g.fill(); g.lineWidth = lw; g.stroke();
   // fringe
@@ -74,10 +73,13 @@ function building(g, x, base, w, h, d, s, tone = C.brick, side = C.brickDark, co
 }
 function dusk(g, W, H) { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#f2b27a'); gr.addColorStop(0.55, C.dusk); gr.addColorStop(1, C.cream); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
 function vignette(g, W, H, a = 0.4) { const v = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.72); v.addColorStop(0, 'rgba(53,31,34,0)'); v.addColorStop(1, `rgba(53,31,34,${a})`); g.fillStyle = v; g.fillRect(0, 0, W, H); }
-function wordmark(g, text, cx, y, size, fill = C.cream) {
-  g.font = `${size}px "Archivo Black"`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
-  g.strokeStyle = C.ink; g.lineWidth = size * 0.2; g.strokeText(text, cx, y + size * 0.05); g.strokeText(text, cx, y);
-  g.fillStyle = fill; g.fillText(text, cx, y);
+function wordmark(g, text, cx, y, size, fill = C.cream, hinge = -1) { // hinge = index of the letter drawn in flame and tilted
+  g.font = `${size}px "Archivo Black"`; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+  const ws = [...text].map((ch) => g.measureText(ch).width), total = ws.reduce((a, b) => a + b, 0);
+  const draw = (pass) => { let x = cx - total / 2; [...text].forEach((ch, i) => { g.save(); g.translate(x + ws[i] / 2, y - size * 0.36); if (i === hinge) g.rotate(-0.16); g.translate(-ws[i] / 2, size * 0.36);
+    if (pass === 0) { g.strokeStyle = C.ink; g.lineWidth = size * 0.2; g.strokeText(ch, 0, size * 0.05); g.strokeText(ch, 0, 0); } else { g.fillStyle = i === hinge ? C.flame : fill; g.fillText(ch, 0, 0); }
+    g.restore(); x += ws[i]; }); };
+  draw(0); draw(1);
 }
 
 mkdirSync(here, { recursive: true });
@@ -86,14 +88,14 @@ mkdirSync(here, { recursive: true });
 { const c = createCanvas(800, 800), g = c.getContext('2d');
   const bg = g.createRadialGradient(400, 430, 60, 400, 400, 560); bg.addColorStop(0, '#b9634a'); bg.addColorStop(1, '#6f3527'); g.fillStyle = bg; g.fillRect(0, 0, 800, 800);
   const gl = g.createRadialGradient(400, 215, 10, 400, 215, 250); gl.addColorStop(0, 'rgba(242,182,50,.55)'); gl.addColorStop(1, 'rgba(242,182,50,0)'); g.fillStyle = gl; g.fillRect(0, 0, 800, 800);
-  g.save(); g.translate(400, 792); wickBody(g, 0, -140, 215); g.restore();
-  wickHead(g, 400, 470, 215); out('avatar-800.png', c); }
+  g.save(); g.translate(400, 792); wickBody(g, 0, -120, 205); g.restore();
+  wickHead(g, 400, 500, 205); out('avatar-800.png', c); }
 
 // 2. Watermark 150x150, transparent
 { const c = createCanvas(150, 150), g = c.getContext('2d'); wickHead(g, 75, 96, 46); out('watermark-150.png', c); }
 
 // 3. Mascot, transparent, full body
-{ const c = createCanvas(900, 1400), g = c.getContext('2d'); wickBody(g, 450, 800, 230); wickHead(g, 450, 590, 230); out('mascot-wick.png', c); }
+{ const c = createCanvas(900, 1400), g = c.getContext('2d'); wickBody(g, 450, 800, 230); wickHead(g, 450, 590, 230); out('mascot-twist.png', c); }
 
 // 4. Banner 2560x1440; text and logo stay inside the 1546x423 centre that every device shows
 { const W = 2560, H = 1440, c = createCanvas(W, H), g = c.getContext('2d'); dusk(g, W, H);
@@ -104,8 +106,8 @@ mkdirSync(here, { recursive: true });
   vignette(g, W, H, 0.38);
   // safe area: x 507..2053, y 508..931
   wickHead(g, 650, 770, 108);
-  wordmark(g, 'QUIPWICK', 1440, 780, 190);
-  g.font = '64px "Nunito"'; g.textAlign = 'center'; g.fillStyle = C.ink; g.fillText('True stories.  Tiny worlds.  One minute.', 1440, 880);
+  wordmark(g, 'FACTWIST', 1440, 780, 190, C.cream, 3);
+  g.font = '64px "Nunito"'; g.textAlign = 'center'; g.fillStyle = C.ink; g.fillText('True stories with a twist.', 1440, 880);
   out('banner-2560x1440.png', c); }
 
 // 5. Short frame template 1080x1920: caption style and end card look
@@ -117,7 +119,7 @@ mkdirSync(here, { recursive: true });
   wickBody(g, 790, 1500, 130); wickHead(g, 790, 1380, 130);
   vignette(g, W, H, 0.42);
   wordmark(g, 'turned it', W / 2, 420, 124, '#ffffff'); // caption: 1 to 3 words, upper third, never over the face
-  wickHead(g, 96, 150, 40); g.font = '44px "Archivo Black"'; g.textAlign = 'left'; g.fillStyle = C.ink; g.fillText('QUIPWICK', 156, 166);
+  wickHead(g, 96, 150, 40); g.font = '44px "Archivo Black"'; g.textAlign = 'left'; g.fillStyle = C.ink; g.fillText('FACTWIST', 156, 166);
   out('short-frame-1080x1920.png', c); }
 
 // 6. Palette card
@@ -126,5 +128,5 @@ mkdirSync(here, { recursive: true });
   sw.forEach(([n, hex], i) => { const x = 20 + i * 197; g.fillStyle = hex; g.fillRect(x, 20, 180, 260); g.strokeStyle = C.ink; g.lineWidth = 4; g.strokeRect(x, 20, 180, 260); g.fillStyle = C.ink; g.textAlign = 'left'; g.font = '30px "Archivo Black"'; g.fillText(n, x, 330); g.font = '28px "Nunito"'; g.fillText(hex, x, 372); });
   out('palette.png', c); }
 
-writeFileSync(join(here, 'brand-tokens.json'), JSON.stringify({ name: 'Quipwick', handle: '@Quipwick', direction: 'Storybook Diorama', tagline: 'True stories. Tiny worlds. One minute.', mascot: 'Wick', colors: C, fonts: { display: 'Archivo Black', body: 'Nunito' }, caption: { font: 'Archivo Black', fill: '#ffffff', stroke: C.ink, strokeWidthOfSize: 0.2, words: '1-3', case: 'lower', position: 'upper third' }, outline: C.ink }, null, 1) + '\n');
+writeFileSync(join(here, 'brand-tokens.json'), JSON.stringify({ name: 'Factwist', handle: '@Factwist', direction: 'Storybook Diorama', tagline: 'True stories with a twist.', mascot: 'Twist', colors: C, fonts: { display: 'Archivo Black', body: 'Nunito' }, caption: { font: 'Archivo Black', fill: '#ffffff', stroke: C.ink, strokeWidthOfSize: 0.2, words: '1-3', case: 'lower', position: 'upper third' }, outline: C.ink }, null, 1) + '\n');
 console.log('wrote brand-tokens.json');
