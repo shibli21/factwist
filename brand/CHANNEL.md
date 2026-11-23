@@ -1,13 +1,13 @@
 # Factwist channel setup
 
-Text to paste into YouTube Studio. Nothing here has been entered on YouTube yet.
+Entered on YouTube 2026-11-24 (profile, keywords, audience: not made for kids, upload defaults: Education, English). The description on YouTube is the longer keyword version in Studio.
 
 ## Basics
 
 | Field | Value |
 |---|---|
 | Name | Factwist |
-| Handle | `@Factwist` (no channel was on it on 2026-11-23; YouTube can still refuse it, so claim it first) |
+| Handle | `@FactwistStories` (`@Factwist` was taken; set 2026-11-24) |
 | Tagline | True stories with a twist. |
 | Picture | `avatar-800.png` |
 | Banner | `banner-2560x1440.png` |

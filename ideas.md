@@ -7,7 +7,7 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 | # | Title | Format | Hook formula | Status |
 |---|---|---|---|---|
 | 1 | The Building That Turned Around | Mocked maker | Baffling act | Made (63 s): `videos/002-building-turned/` |
-| 2 | Why Armies Break Step on Bridges | Mocked maker | Baffling act | Made as a 34 s clip: `videos/001-break-step/` |
+| 2 | Why Armies Break Step on Bridges | Mocked maker | Baffling act | Made as a 34 s clip: `videos/001-break-step/`; published 2026-11-24, https://youtube.com/shorts/LtUmwm42eUA |
 | 3 | He Armoured the Wrong Part of the Plane | Mocked maker | Baffling act | To make |
 | 4 | Why Closing a Road Makes Traffic Faster | Hidden system | Paradox | To make |
 | 5 | Why Japanese Train Drivers Point at Nothing | Hidden system | Paradox | To make |
