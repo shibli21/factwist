@@ -1,0 +1,24 @@
+# Dependencies (restore with `bun install` in the skill folder)
+node_modules/
+
+# Scratch
+/tmp/
+*.tmp
+*.log
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Secrets and machine-local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# OS and editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
