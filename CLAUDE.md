@@ -1,65 +1,164 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+How to make Factwist videos in this workspace. This file is the single source of truth for the pipeline; `docs/` and `research/` hold reference material it points to.
 
-## What this folder is
+## The channel
 
-A workspace for making stickman YouTube Shorts with the `directing-stickman-videos` skill (upstream: https://github.com/kaomei/stickman-video-director, MIT). It is a local git repo (since 2026-11-23, no remote); `.gitattributes` sets `* -text` and the repo has `core.autocrlf=false`, so files are stored byte-for-byte and the skill's hash checks survive a checkout. The channel is **Factwist** (`@Factwist`, chosen by the user 2026-11-23, replacing the earlier name Quipwick, which survives only as this folder's name; the handle had no channel on it that day but may not be claimed yet). The brand is **Storybook Diorama** (chosen by the user 2026-11-23): shaded 3D toy worlds with flat round-head characters, built with the `animated-3d-story-video` skill; the kit (avatar, banner, watermark, mascot Twist, colours, type) is in `projects/brand/assets/`, drawn by `build.mjs` and described in `BRAND.md`, with channel text in `CHANNEL.md`. The niche is one-minute true stories with a mechanism reveal, modelled on `research/RicksClips3000/report.md`. The earlier prototype pages are in `projects/brand/prototypes/`. Do not assume the brand of a sibling workspace such as `J:\VIDEO_FACTORY\inspector-inkwell`.
+**Factwist** (`@Factwist`, tagline "True stories with a twist.") posts vertical 9:16 YouTube Shorts: one-minute true stories with a mechanism reveal, in the **Storybook Diorama** look (shaded 3D toy worlds, flat round-head people, a camera that never stops). The model is the channel Ricks Clips, taken apart in `research/RicksClips3000/report.md`.
 
-- `.claude/skills/directing-stickman-videos/` is the installed skill: upstream `skills/directing-stickman-videos` at the commit in `UPSTREAM_COMMIT` (7e6dd42), about 500 MB, **plus local changes** listed below.
-- `.claude/skills/reverse-engineer-channel/` takes a YouTube channel apart into reusable formats and title, thumbnail and hook formulas. It is based on https://github.com/TubeLabHQ/youtube-research-skills (MIT, commit a8a6746) but **rewritten on 2026-11-23 to run without the paid TubeLab MCP**, at the user's request: `scripts/yt.py` wraps `yt-dlp` for free public reads (channel lists with outlier flags, video details, transcripts, thumbnail contact sheets, title search). Do not re-add TubeLab or `.mcp.json`. Audience, AdSense and RPM figures are not public, so the skill reports them as such and never estimates. Keep its working files in `research/<handle>/`.
-- `.claude/skills/animated-3d-story-video/` is a single-file skill (installed 2026-11-23 from `animated-story-video.skill.zip`) for 40-60 s vertical 3D-world story videos built in code with Remotion and three.js. `docs/Claude 3D Animation Master Prompts.pdf` is the prompt guide (by @Huzaifa, 2026-11-06) that the workflow comes from.
-- Put every video project in `projects/<name>/`, created with the skill's `init`. Never create one inside the skill directory.
+- The folder is still named `Quipwick`, the channel's first name. Only the folder keeps that name.
+- The handle `@Factwist` had no channel on it on 2026-11-23. It may not be claimed yet.
+- Nothing is pushed anywhere. This is a local git repo with no remote; commit locally only when asked, and never push or create a remote unless the user asks.
 
-Start every video task from the skill's `SKILL.md`. It routes to the per-style references (A1–A8 Model Engine, B1–B7 Code Engine) that must be read before planning. Default format here is a vertical 9:16 Short unless the user says otherwise.
+## Layout
 
-## Local changes to the skill (2026-11-23)
-
-Unlike upstream's "adapters stay project-local" rule, the user asked for these two providers to be built into this copy of the skill. `references/local-providers.md` is the full contract; `SKILL.md`, `references/autopilot-runtime.md` and `references/getting-started.md` each gained a short pointer to it.
-
-- `scripts/codex-image.mjs`: images through Codex CLI built-in image generation. **Transparent background by default** (real alpha channel). It refuses a prompt that asks for a white, paper or checkerboard background, and rejects an output without alpha or with under 10% clear pixels (receipt `not-transparent`, exit code 3). `--opaque` only for full-frame art such as scene backgrounds. Never colour-key white or green into alpha.
-- `scripts/transparency.mjs`: the shared check, the prompt guard and `TRANSPARENT_RULES`, the background sentence to reuse in prompts.
-- `scripts/sprite-cut.mjs`: cuts a transparent pose or prop sheet into trimmed sprites.
-- `scripts/gemini-tts.mjs`: narration through the Gemini API. Use it instead of the bundled `gemini-media.mjs speech`, which accepts only raw PCM and throws away the `audio/wav` that `gemini-3.8-flash-tts` returns. It rotates `GEMINI_API_KEY_1..N` (Windows user environment variables), moving on only after an HTTP 429.
-- `tests/local-providers.test.mjs`: offline tests for all of the above.
-- `LICENSE.upstream`, `UPSTREAM_COMMIT`: provenance.
-
-**Both adapters spend the user's quota (ChatGPT/Codex plan, Gemini free tier of about 10 TTS requests per key per day). Get the user's approval before every call, including tests and auditions.** `--allow-network` marks an approved call; it is not the approval. Each makes one request, never retries, never overwrites, and writes `<output>.request.json`. Run TTS calls one at a time. Neither adapter has made a live call from this workspace yet; the same code is proven in `inspector-inkwell`.
-
-Upstream's doc tests assert exact wording in `SKILL.md` and `references/autopilot*.md`, so make doc changes additive and re-run the tests.
-
-### Updating the skill from upstream
-
-Global git has `core.autocrlf=true`, which rewrites text files to CRLF and breaks the skill's hash checks (style locks, approved baselines, audio-licence evidence). Clone with conversion off, then copy the folder over and re-apply the local files above:
-
-```sh
-git -c core.autocrlf=false clone --depth 1 --filter=blob:none --sparse https://github.com/kaomei/stickman-video-director.git repo
-git -C repo config core.autocrlf false
-git -C repo sparse-checkout set skills/directing-stickman-videos
+```
+CLAUDE.md
+ideas.md                 backlog of video ideas, in the order to make them
+brand/                   avatar, banner, watermark, mascot, colours; BRAND.md, CHANNEL.md; build.mjs draws them all
+docs/house-style.md      the fixed look: art, characters, worlds, camera, common faults
+docs/3d-animation-prompt-guide.md   the prompt guide the method came from (reference)
+docs/stickman-skill.md   maintaining the stickman skill the pipeline borrows from
+research/<handle>/       competitor studies: report.md, video-review.md, agy/ notes, sheets/
+engine/                  ONE Remotion + three.js project for every video
+  src/kit/               kit.js (models, textures, ink), char.js (people), camera.js, post.js, stage.jsx
+  src/index.jsx          registers every videos/*/video.js automatically
+  tools/                 new-video.mjs, narrate.py, stills.mjs, render.mjs, mixlib.py
+  template/              the files a new video starts from
+videos/<NNN-slug>/       one folder per video
+  script.md  voiceover.txt  sentence_times.json  camera_plan.md
+  video.js  camera.js  scene.js  sounds.py
+  audio/ (voiceover.raw.wav, voiceover.wav, sfx/, CREDITS.md, mix-log.txt)
+  out/final.mp4
 ```
 
-Do not clone the whole repo into `.claude/skills/`; it carries 1 GB of README showcase videos. Verify afterwards with `node scripts/audio-library.mjs verify` (expect `"status": "pass"`) and `doctor`.
+`videos/001-break-step/` is the complete worked example. Read its `scene.js`, `camera.js` and `sounds.py` before building a new video.
 
-## Commands (run from `.claude/skills/directing-stickman-videos/`)
+## Rules that hold for every video
 
-Run the skill's scripts with `node` (the runtime targets Node 20+); use `bun` only as the package manager.
+- **One stop.** The user approves the script; that is the only question. Take the next idea from `ideas.md` yourself, and after approval run to a finished `out/final.mp4` without asking again.
+- **Script approval is also the spending approval** for that video: the narration request and any ElevenLabs sound-effect requests it needs, with no fixed cap (user's decision, 2026-11-23). It does not cover a different voice, generated music, image generation or anything for another video; ask for those.
+- **Spend with care anyway.** Gemini's free tier allows about 10 narration requests per key per day. One narration request per video; never retry a paid call that succeeded; run them one at a time.
+- **Facts are real, dialogue is dramatised.** Invent the doubter and the lines, never the fact. Search the web for every date, name and number. Leave out anything that sources disagree on, and write what was left out in `script.md`.
+- **Never copy the competitor.** Reference videos are for analysis only. No frames, audio, characters, scripts or sets from them; tell stories they have not told.
+- **Locked after approval:** the script's words, then the narration audio, then the timing. A changed word means new audio and new timing.
+- **Ink colour `#351f22`** on every outline, and the rest of `docs/house-style.md`.
+- **Say what was checked.** End every video with what you looked at (still frames, frames from the final video) and what nobody has done (watched it in motion, listened to it), plus a plain list of weak spots.
+- Use `bun` for packages (`bun install`, `bunx`) and `node` or `python` to run scripts. Never `npm` or `npx`.
 
-- Install dependencies: `bun install` (`@napi-rs/canvas`, `sharp`). The skill's docs say `npm ci`.
-- Check local tooling: `node scripts/autopilot.mjs doctor` (add `--style B4` or `--style B6` for those styles). `gemini_key_present` only means a key is set, not that quota exists.
-- Show a style's workflow: `node scripts/autopilot.mjs workflow --style Bn --ratio 9:16`
-- Create a project: `node scripts/autopilot.mjs init <abs path>/projects/<name> --style Bn --ratio 9:16`
-- Generate an image: `node scripts/codex-image.mjs --prompt P.txt --output OUT.png [--reference REF.png ...] [--opaque] --allow-network`
-- Generate narration: `node scripts/gemini-tts.mjs --text T.txt --output OUT.wav --model gemini-3.8-flash-tts --voice VOICE --allow-network`
-- Free checks that make no call: `--dry-run` on either adapter, `node scripts/codex-image.mjs --check FILE.png`, `node scripts/gemini-tts.mjs --status`, `codex login status`.
-- Cut a sheet: `node scripts/sprite-cut.mjs --sheet SHEET.png --prefix hero- --out DIR [--grid 3x2] [--pad 6]`
-- (From the workspace root) read a channel for research: `python .claude/skills/reverse-engineer-channel/scripts/yt.py list @handle [--shorts] --out research/<handle>/long.json`; other subcommands are `video`, `transcript`, `sheet` and `search`.
-- All tests: `node --test tests/*.test.mjs` (about 2.5 minutes). One file: `node --test tests/<file>.test.mjs`.
+## The story formula (what the research found)
 
-Two upstream tests fail on this Windows machine even with an untouched checkout: "doctor reports missing native dependencies before npm install" and "standard candidate reaches the non-media encoder stub…". A third, "changed motor-room fails even when the PNG remains readable", failed in one of two runs. Treat only other failures as regressions (expected: 582 of 584 pass).
+Ricks Clips went from a 372K median to 9.6M when it switched to this, on 2026-10-07. Full evidence: `research/RicksClips3000/report.md` and `video-review.md`.
 
-## Architecture notes
+**The shape:** someone does a baffling thing, is laughed at, disaster comes, and a cutaway near the end shows why they were right.
 
-- **A · Model Engine** turns a script into a storyboard plus standalone text-to-video prompts; clips are generated on an external video platform (Google Flow in a browser by default). The TTS adapter is used only where a style has separate narration; images are only reference stills (`--opaque`).
-- **B · Code Engine** generates the narration first, times pictures to the actual speech, then composites still images with code-driven micro-animation, captions and SFX into a local MP4. B1–B4 share a manifest renderer (`scripts/autopilot*.mjs`), B5 uses `scripts/character-explainer.mjs`, B6 uses a painted-world/puppet runtime (`b6_*.py`, `b6-*.mjs`) and B7 draws pixels in code with no image generation.
-- The renderer reads only local media, and `image` layers are drawn with their PNG alpha as-is. That is why sprites are generated transparent and layered over an opaque background rather than keyed.
-- The pipeline is staged and gated: brief → configuration check → script and voice plan → about a 20-second sample → user approval → full render. `approve` and `accept-visual` record real reviews; never run them just because a render succeeded. Projects keep `output/checkpoint.json` and a per-shot cache, so after an interruption run the same command again instead of deleting the cache or regenerating audio.
+| Beat | When (of 60 s) | What happens |
+|---|---|---|
+| Hook | 0:00 to 0:05 | A concrete odd act in the first sentence. No intro, first word at 0.0 s |
+| Setup and stakes | to 0:15 | "You see," then where we are and what is at risk |
+| Mockery or false alarm | to 0:25 | A doubter laughs, or it seems not to work |
+| Escalation | to 0:45 | It gets worse; the doubter doubles down |
+| Disaster or twist | about 0:45 | The physical payoff |
+| Mechanism reveal | last quarter | A cutaway or diagram inside the world shows why |
+| Last line | final 3 s | The last fact or punchline. No outro, no call to action |
+
+**Hook formulas**, in order of how often they opened the top 20:
+1. The baffling act (11 of 20): "He [did a concrete, strange physical thing]" at the worst moment, then "You see,". Example: "He sawed gaps into a railroad every 39 feet."
+2. If you, then this (5 of 20): "If you [ordinary act], [outcome that sounds wrong]."
+3. The paradox (3 of 20): a rule everyone believes, then "but" or "yet" and the fact that breaks it.
+
+**Formats that worked:** the mocked maker (old engineering, ships, railways, sieges); the hidden system (odd laws, loopholes, scams); your brain does this (reflexes, sleep, randomness). What-if dilemmas were weakest.
+
+**What failed:** plain "how it works" with no person in trouble; invented worlds with no real fact underneath; anything under 40 seconds that opens on a question.
+
+**Numbers to hit:** 55 to 65 seconds, about 220 words, about 3.4 words a second, a picture change every 1.5 to 4 seconds, 9 to 12 shots.
+
+**Title patterns** (under 50 characters): "The [Old Object] That [Beat A Powerful Group]", "Why [Perfect Thing] Doesn't Work", "The [Thing] That Breaks [Country]'s [Law]", "Why Humans Can't [Simple Task]".
+
+## Making a video
+
+Run commands from the workspace root unless a step says `engine/`.
+
+### 1. Pick and check the story
+- Take the first idea in `ideas.md` that is not yet made. If the backlog is empty, write five new ones with the formula above and continue with the best.
+- Confirm every fact on the web. Record source, and what sources disagree on.
+
+### 2. Write the script, then stop for approval
+- `node engine/tools/new-video.mjs NNN-slug` (run in `engine/`; next free number).
+- Write `videos/NNN-slug/script.md`: shot table (shot, line, on screen), rulebook check against the numbers above, fact map with sources, "left out on purpose", "wording to watch". Use `videos/001-break-step/script.md` as the pattern.
+- Simple words, one idea per sentence, concrete numbers and names, one location per shot.
+- Write `voiceover.txt`: the exact words only, one paragraph.
+- **Ask the user to approve the script** (AskUserQuestion, script in the preview). Make edits if asked and ask again. This is the one stop.
+
+### 3. Narration and timing
+- `python engine/tools/narrate.py NNN-slug` makes one Gemini request (voice Puck), saves `audio/voiceover.raw.wav`, speeds it to about 3.4 words a second as `audio/voiceover.wav`, writes `sentence_times.json`, and prints sentence times and suggested cuts.
+- If the user supplies their own recording, save it as `audio/voiceover.raw.wav` first; the tool then makes no request.
+- The transcriber sometimes joins two sentences; use the word times in `sentence_times.json` to split them.
+- Video length = narration length + 0.5 s. Cuts fall in the gaps between sentences.
+
+### 4. Camera plan
+- Write `camera_plan.md`: per shot, the time, location, camera path (start to end), what is in the foreground, midground and background, and the in-world labels.
+- Fill `camera.js`: `FRAMES`, `CUTS`, `DIPS`, `W` (the word times that on-screen events must hit) and `PATHS`. Camera rules are in `docs/house-style.md`.
+
+### 5. Build the world
+- Write `scene.js` with the kit in `engine/src/kit/`. `buildWorld()` returns `{ g, update(t, cameraPos) }`; everything is driven by `t` in seconds, never the clock.
+- If a helper would serve a second video (a prop, a texture, a motion cycle), add it to the kit, not to the video.
+- Tie events to words: a sign appears on its number, the bolt shears on "snapped".
+
+### 6. Check still frames before any render
+- In `engine/`: `node tools/stills.mjs NNN-slug <frames>` with each shot's start, middle and end. Open `out/sheet.jpg` and look at it.
+- Fix what `docs/house-style.md` lists under "What goes wrong", then render the stills again. Repeat until clean.
+- Render a 5-second test of the hardest shot and check six frames from it: `bunx remotion render src/index.jsx <id> ../videos/NNN-slug/out/test.mp4 --frames=A-B --gl=angle` (in `engine/`).
+
+### 7. Sound
+- Write `sounds.py` from the template: one line per sound, with its time and level. `engine/tools/mixlib.py` does the mixing.
+- **Library first.** The stickman skill bundles 887 licensed sounds (`.claude/skills/directing-stickman-videos/assets/b-audio-library/`, searchable `catalog.json`): footsteps, water, impacts, ambience, music. Check each pick's licence there.
+- **Generate only what the story needs** and the library lacks: `elevenlabs text-to-sound-effects convert --text "..." --model-id eleven_text_to_sound_v3 --duration-seconds N --prompt-influence 0.6 --output videos/NNN-slug/audio/sfx/name.mp3`. The CLI is signed in.
+- **Music:** a suspense bed from the library (`music/bgm-decisions.mp3` is the default) that rises to the disaster, sits low under the reveal and is gone before the last line. Light comedy tunes are the wrong mood.
+- Narration is 0 dB; music about -23 rising to -15; one-shot hits -2 to -9; footsteps and wading -13 to -22; beds -27 to -29. The mix is normalised to -14 LUFS.
+- Write `audio/CREDITS.md`. Library music by Kevin MacLeod is CC BY 4.0: its credit line must go in the video description.
+
+### 8. Render and finish
+- In `engine/`: `node tools/render.mjs NNN-slug` renders `out/silent.mp4` (about 15 to 30 minutes), then runs `sounds.py`, which writes `out/final.mp4`.
+- To change only the sound later: `python videos/NNN-slug/sounds.py`. The picture is not rendered again.
+- Check `final.mp4` with `ffprobe` (720x1280, 30 fps, expected length, an audio stream) and a contact sheet of two frames per shot taken from it. Look at the sheet.
+- Delete `out/silent.mp4`, test renders and still frames once `final.mp4` is checked; the user wants only the final video kept.
+- Mark the idea as made in `ideas.md`. Report as the rules above require.
+
+## Studying a competitor (how the formula was learned)
+
+Repeat this for any channel worth learning from. It costs nothing but `agy` usage.
+
+1. `/reverse-engineer-channel @handle` and follow its workflow with `scripts/yt.py` (lists with outlier flags, exact dates, transcripts, thumbnail contact sheets, title search). Work in `research/<handle>/`. If the channel has no long videos, run everything on the Shorts.
+2. Find the turning point: compare the median views of each block of 12 videos, and see what changed in titles and thumbnails when the median jumped.
+3. Download the 20 most-viewed videos at 480p into `research/<handle>/videos/` (ignored by git) and have the `agy` CLI watch each one, frames and audio: `sh agy/run.sh <video id>` with the prompt in `agy/prompt.txt` (model `gemini-3.8-flash-high`, about 5 minutes each, five at a time). Rerun any that time out.
+4. Read the first 9 seconds of captions of the top 20 and of five weak videos. Name each opening's beats; a hook formula is a beat order that strong openings share and weak ones lack.
+5. Group the videos into formats, score each by how many beat their neighbours, and find what the weakest share.
+6. Write `report.md` in the skill's format and `video-review.md` (what the 20 share: look, camera, pace, captions, voice, sound, length, ending).
+7. Turn the findings into ideas: each one names its format, hook formula, reveal and the facts to check.
+
+Limits to state every time: audience and revenue figures are not public; a before-and-after on one channel cannot separate the look from the stories; title search is a spot check.
+
+## Tools and accounts on this PC
+
+- **agy CLI** (`agy -p "..." --model gemini-3.8-flash-high --dangerously-skip-permissions --print-timeout 560s`): watches local video files. It leaves scratch files (frames, audio, scripts) in the folder it runs in; `.gitignore` keeps them out of git.
+- **Gemini narration:** `.claude/skills/directing-stickman-videos/scripts/gemini-tts.mjs`, called by `narrate.py`. Keys are Windows user environment variables `GEMINI_API_KEY_1..3`; never print them. `node <that script> --status` shows key state without a request.
+- **ElevenLabs CLI** (`elevenlabs`): signed in through the Windows credential store. Used for sound effects. The user tried an ElevenLabs narration voice once and chose to stay with Gemini's Puck.
+- **Transcription:** Python `faster_whisper` (model `base.en`, on the CPU), used by `narrate.py`.
+- **Remotion** renders with `--gl=angle` on this PC's graphics card. Node 24, bun, ffmpeg and yt-dlp are installed.
+- **Brand assets:** `node brand/build.mjs` redraws every asset from code. It uses the canvas library and fonts inside the stickman skill.
+
+## Installed skills
+
+- `reverse-engineer-channel`: the competitor study above. Rewritten on 2026-11-23 to run on free public reads (`yt-dlp`); do not add the paid TubeLab service or `.mcp.json` back.
+- `animated-3d-story-video`: now a pointer to this file and `docs/house-style.md`.
+- `directing-stickman-videos` (upstream https://github.com/kaomei/stickman-video-director, MIT, commit in `UPSTREAM_COMMIT`): no longer how videos are made. It stays installed because the pipeline uses its fonts, its licensed sound library and the local narration script. Its local additions, the safe way to update it from upstream, its commands and its known test failures are in `docs/stickman-skill.md`.
+- `.gitattributes` sets `* -text` and the repo has `core.autocrlf=false`, so files are stored byte for byte and the skill's hash checks survive a checkout.
+
+## Known weak spots to improve
+
+- Nobody has confirmed sound sync by ear; placement is by word times and loudness measurements.
+- Generated sounds do not always match the request (the "four creaks" swing came out as one swell). Check each one's loudness shape before placing it.
+- In 001, crowds get small after crane moves, and the final sign is smaller than an earlier one. `docs/house-style.md` has the fixes.
+- Clothes have no secondary motion yet; background buildings are one model and look later than 1831.
+- The 3.4 words-a-second speed-up has been measured but not yet used in a finished video.

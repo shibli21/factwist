@@ -27,9 +27,9 @@ desktop.ini
 research/*/videos/
 research/*/agy/*.err
 
-# Render check frames (the final MP4 and contact sheet are kept)
-projects/*/out/still-*.png
-projects/*/out/sheet.jpg
+# Render leftovers (only out/final.mp4 is kept)
+videos/*/out/*
+!videos/*/out/final.mp4
 
 # Scratch that the agy CLI wrote while watching videos (frames, audio, helper scripts)
 research/*/*
