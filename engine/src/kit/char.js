@@ -1,7 +1,7 @@
 // 2D flat cartoon people built from painted flat shapes, standing inside the 3D world.
 // One base design; variants only by palette, hat and glasses. Art sets are shared between instances.
 import * as THREE from 'three';
-import { INK, rng, shade } from './kit.js';
+import { INK, rng, shade, STYLE } from './kit.js';
 
 const PX = 440; // canvas pixels per metre
 export const L1 = 0.3, L2 = 0.3; // upper arm, forearm
@@ -29,15 +29,31 @@ function path(ctx, pts) {
   pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
   ctx.closePath();
 }
-// hand-drawn ink band of varying thickness, then the flat fill on top
-function inkPoly(ctx, pts, fill, r, inkW) {
+// 01_exact_beach_taper silky directional calligraphic brush stroke:
+// Razor-thin on sunlit upper-left edges, smoothly swelling 1:5 into a bold weighted sweep on shaded lower-right edges!
+function inkPoly(ctx, pts, fill, _r, inkW) {
+  const n = pts.length;
+  // Determine winding sign so outward normal always points outside the polygon
+  let area2 = 0;
+  for (let i = 0; i < n; i++) {
+    const a = pts[i], b = pts[(i + 1) % n];
+    area2 += a[0] * b[1] - b[0] * a[1];
+  }
+  const sgn = area2 >= 0 ? 1 : -1;
+
   ctx.strokeStyle = INK;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  const n = pts.length, ph = r() * 6.283, f = 2 + Math.floor(r() * 3);
   for (let i = 0; i < n; i++) {
     const a = pts[i], b = pts[(i + 1) % n];
-    ctx.lineWidth = inkW * (1 + 0.38 * Math.sin((i / n) * 6.283 * f + ph) + (r() - 0.5) * 0.22);
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const len = Math.hypot(dx, dy) || 1;
+    // Outward unit normal in canvas space (+x right, +y down)
+    const nx = (sgn * dy) / len;
+    const ny = (-sgn * dx) / len;
+    // Shadow alignment toward lower-right (+0.707, +0.707) -> exact 01_exact_beach_taper 1:5 brush sweep!
+    const align = Math.max(0, Math.min(1, 0.5 + 0.5 * (nx * 0.707 + ny * 0.707)));
+    ctx.lineWidth = STYLE.stroke === 'clean' ? inkW * 0.55 : inkW * (0.36 + 1.85 * Math.pow(align, 1.35));
     ctx.beginPath();
     ctx.moveTo(a[0], a[1]);
     ctx.lineTo(b[0], b[1]);
@@ -48,10 +64,12 @@ function inkPoly(ctx, pts, fill, r, inkW) {
   ctx.fill();
 }
 function blob(cx, cy, rx, ry, n, wob, r, a0 = 0, a1 = 6.283) {
-  const pts = [], p1 = r() * 6.283, p2 = r() * 6.283;
+  const pts = [], p1 = r() * 6.283;
+  // Silky organic curve (tiny gentle curvature, zero choppy jitter)
+  const w = Math.min(wob, 0.008);
   for (let i = 0; i < n; i++) {
     const a = a0 + ((a1 - a0) * i) / (a1 - a0 > 6.2 ? n : n - 1);
-    const k = 1 + wob * Math.sin(3 * a + p1) + wob * 0.6 * Math.sin(5 * a + p2);
+    const k = 1 + w * Math.sin(2 * a + p1) + w * 0.35 * Math.cos(3 * a - p1);
     pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]);
   }
   return pts;
@@ -60,71 +78,135 @@ function blob(cx, cy, rx, ry, n, wob, r, a0 = 0, a1 = 6.283) {
 const HCX = 0.5, HCY = 0.7; // head centre on the head / hat canvases (1.0 x 1.2 m)
 function drawHead(o, r) {
   const c = canvas(1.0, 1.2), ctx = c.getContext('2d'), u = PX;
-  const cx = HCX * u, cy = HCY * u, R = 0.3 * u, ink = 0.021 * u;
-  const head = blob(cx, cy, R, R * 0.97, 72, 0.01, r);
+  const cx = HCX * u, cy = HCY * u, R = 0.3 * u, ink = 0.036 * u;
+  const head = blob(cx, cy, R, R * 0.97, 80, 0.006, r);
   inkPoly(ctx, head, o.skin, r, ink);
   const dx = o.look * 0.04 * u;
   ctx.save();
   path(ctx, head);
   ctx.clip();
-  ctx.fillStyle = o.hair;
-  const yb = cy - 0.135 * u, n = 5, s = (2 * R + 20) / n;
+  // Silky cool slate-blue 3D crescent shadow along lower-right curve (matches beach character & 01_exact_beach_taper!)
+  ctx.strokeStyle = 'rgba(176,192,216,0.62)';
+  ctx.lineWidth = 0.11 * u;
   ctx.beginPath();
-  ctx.moveTo(cx - R - 10, cy - R - 10);
-  ctx.lineTo(cx + R + 10, cy - R - 10);
-  ctx.lineTo(cx + R + 10, yb);
-  const fr = [[cx + R + 10, yb]];
-  for (let i = 0; i < n; i++) {
-    const x1 = cx + R + 10 - (i + 1) * s, xm = x1 + s / 2, y1 = yb + (r() - 0.5) * 0.03 * u + (i === n - 1 ? -0.02 * u : 0);
-    ctx.quadraticCurveTo(xm + dx * 0.5, yb + 0.085 * u, x1, y1);
-    fr.push([xm + dx * 0.5, yb + 0.085 * u, x1, y1]);
-  }
-  ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = ink * 0.6;
-  ctx.beginPath();
-  ctx.moveTo(fr[0][0], fr[0][1]);
-  for (let i = 1; i < fr.length; i++) ctx.quadraticCurveTo(fr[i][0], fr[i][1], fr[i][2], fr[i][3]);
+  ctx.arc(cx - 0.036 * u, cy - 0.032 * u, R * 1.03, -0.4, Math.PI * 0.8);
   ctx.stroke();
+  // Subtle warm sunlit upper-left rim glow inside head edge
+  ctx.strokeStyle = 'rgba(255,250,235,0.72)';
+  ctx.lineWidth = 0.022 * u;
+  ctx.beginPath();
+  ctx.arc(cx + 0.012 * u, cy + 0.012 * u, R * 0.96, Math.PI * 0.88, Math.PI * 1.62);
+  ctx.stroke();
+  // Hair cap
+  if (o.hair !== 'none') {
+    ctx.fillStyle = o.hair;
+    const yb = cy - 0.135 * u, n = 5, s = (2 * R + 20) / n;
+    ctx.beginPath();
+    ctx.moveTo(cx - R - 10, cy - R - 10);
+    ctx.lineTo(cx + R + 10, cy - R - 10);
+    ctx.lineTo(cx + R + 10, yb);
+    const fr = [[cx + R + 10, yb]];
+    for (let i = 0; i < n; i++) {
+      const x1 = cx + R + 10 - (i + 1) * s, xm = x1 + s / 2, y1 = yb + (r() - 0.5) * 0.025 * u + (i === n - 1 ? -0.02 * u : 0);
+      ctx.quadraticCurveTo(xm + dx * 0.5, yb + 0.085 * u, x1, y1);
+      fr.push([xm + dx * 0.5, yb + 0.085 * u, x1, y1]);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = ink * 0.55;
+    ctx.beginPath();
+    ctx.moveTo(fr[0][0], fr[0][1]);
+    for (let i = 1; i < fr.length; i++) ctx.quadraticCurveTo(fr[i][0], fr[i][1], fr[i][2], fr[i][3]);
+    ctx.stroke();
+  }
   ctx.restore();
-  ctx.fillStyle = 'rgba(226,120,96,0.28)';
+  // Soft rosy pink oval cheek blushes
+  ctx.fillStyle = 'rgba(244,132,148,0.40)';
   for (const sg of [-1, 1]) {
     ctx.beginPath();
-    ctx.ellipse(cx + dx + sg * 0.17 * u, cy + 0.085 * u, 0.045 * u, 0.03 * u, 0, 0, 6.283);
+    ctx.ellipse(cx + dx + sg * 0.168 * u, cy + 0.082 * u, 0.048 * u, 0.028 * u, 0, 0, 6.283);
     ctx.fill();
   }
-  const ey = cy + 0.005 * u, rx = 0.052 * u, ry = 0.046 * u;
+  const ey = cy + 0.005 * u, rx = 0.064 * u, ry = 0.056 * u;
+  const eyeStyle = o.eye || 'calm';
+  ctx.lineCap = 'round';
   for (const sg of [-1, 1]) {
-    const ex = cx + dx + sg * 0.108 * u;
-    ctx.fillStyle = '#fffaf0';
-    ctx.beginPath();
-    ctx.ellipse(ex, ey, rx, ry, 0, 0, 6.283);
-    ctx.fill();
-    ctx.save();
-    ctx.beginPath();
-    ctx.ellipse(ex, ey, rx, ry, 0, 0, 6.283);
-    ctx.clip();
-    ctx.fillStyle = INK;
-    ctx.beginPath();
-    ctx.arc(ex + o.look * 0.012 * u, ey + 0.014 * u, 0.021 * u, 0, 6.283);
-    ctx.fill();
-    const lid = ey - ry * 0.08;
-    ctx.fillStyle = shade(o.skin, -0.05);
-    ctx.fillRect(ex - rx - 2, ey - ry - 2, 2 * rx + 4, lid - (ey - ry) + 2);
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 0.011 * u;
-    ctx.beginPath();
-    ctx.moveTo(ex - rx, lid);
-    ctx.lineTo(ex + rx, lid);
-    ctx.stroke();
-    ctx.restore();
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 0.0115 * u;
-    ctx.beginPath();
-    ctx.ellipse(ex, ey, rx, ry, 0, 0, 6.283);
-    ctx.stroke();
+    const ex = cx + dx + sg * 0.118 * u;
+    if (eyeStyle === 'happy') {
+      // Joyful closed '^ ^' curved arcs + thick arched eyebrows
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 0.017 * u;
+      ctx.beginPath();
+      ctx.arc(ex, ey + 0.022 * u, 0.044 * u, Math.PI * 1.16, Math.PI * 1.84);
+      ctx.stroke();
+      ctx.lineWidth = 0.014 * u;
+      ctx.beginPath();
+      ctx.arc(ex, ey - 0.036 * u, 0.048 * u, Math.PI * 1.22, Math.PI * 1.78);
+      ctx.stroke();
+    } else if (eyeStyle === 'wide') {
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(ex, ey, rx * 1.06, ry * 1.15, 0, 0, 6.283);
+      ctx.fill();
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.arc(ex + o.look * 0.012 * u, ey + 0.005 * u, 0.022 * u, 0, 6.283);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(ex + o.look * 0.012 * u - 0.007 * u, ey - 0.003 * u, 0.007 * u, 0, 6.283);
+      ctx.fill();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 0.012 * u;
+      ctx.beginPath();
+      ctx.ellipse(ex, ey, rx * 1.06, ry * 1.15, 0, 0, 6.283);
+      ctx.stroke();
+      // Raised surprised brows
+      ctx.lineWidth = 0.013 * u;
+      ctx.beginPath();
+      ctx.arc(ex, ey - 0.062 * u, 0.045 * u, Math.PI * 1.2, Math.PI * 1.8);
+      ctx.stroke();
+    } else {
+      // 'calm', 'smug', 'stern' — Rick's Clips / 01_exact_beach_taper minimalist dark half-lidded eyes + bold brows
+      const erx = rx * 0.92, ery = ry * 0.72;
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.ellipse(ex + o.look * 0.008 * u, ey + ery * 0.08, erx * 0.88, ery * 0.92, 0, 0, Math.PI);
+      ctx.closePath();
+      ctx.fill();
+      // Bold tapered upper eyelid bar
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 0.024 * u;
+      const lidSlope = eyeStyle === 'stern' ? sg * 0.014 * u : eyeStyle === 'smug' ? -0.004 * u : 0;
+      ctx.beginPath();
+      ctx.moveTo(ex - erx * 1.12, ey - lidSlope);
+      ctx.quadraticCurveTo(ex, ey - 0.006 * u, ex + erx * 1.12, ey + lidSlope);
+      ctx.stroke();
+      // Subtle lower-lid crease tick
+      ctx.strokeStyle = 'rgba(43,35,44,0.42)';
+      ctx.lineWidth = 0.007 * u;
+      ctx.beginPath();
+      ctx.moveTo(ex - erx * 0.4, ey + ery * 1.15);
+      ctx.quadraticCurveTo(ex, ey + ery * 1.32, ex + erx * 0.4, ey + ery * 1.15);
+      ctx.stroke();
+      // Crisp tiny white glint dot
+      ctx.fillStyle = '#faf8f5';
+      ctx.beginPath();
+      ctx.arc(ex + o.look * 0.008 * u - 0.011 * u, ey + ery * 0.34, 0.0085 * u, 0, 6.283);
+      ctx.fill();
+      // Thick expressive arched brow
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 0.028 * u;
+      const browLift = eyeStyle === 'smug' && sg > 0 ? -0.02 * u : 0;
+      const browTilt = eyeStyle === 'stern' ? sg * 0.02 * u : 0;
+      ctx.beginPath();
+      ctx.moveTo(ex - rx * 0.92, ey - ry * 1.25 + browLift - browTilt);
+      ctx.quadraticCurveTo(ex, ey - ry * 1.56 + browLift, ex + rx * 0.92, ey - ry * 1.25 + browLift + browTilt);
+      ctx.stroke();
+    }
     if (o.glasses) {
+      ctx.strokeStyle = INK;
       ctx.lineWidth = 0.012 * u;
       ctx.beginPath();
       ctx.arc(ex, ey, 0.075 * u, 0, 6.283);
@@ -132,6 +214,7 @@ function drawHead(o, r) {
     }
   }
   if (o.glasses) {
+    ctx.strokeStyle = INK;
     ctx.lineWidth = 0.012 * u;
     ctx.beginPath();
     ctx.moveTo(cx + dx - 0.033 * u, ey);
@@ -165,7 +248,7 @@ function drawMouth(kind) {
   const c = canvas(0.3, 0.22), ctx = c.getContext('2d'), u = PX, cx = 0.15 * u, cy = 0.09 * u;
   ctx.strokeStyle = INK;
   ctx.lineCap = 'round';
-  ctx.lineWidth = 0.013 * u;
+  ctx.lineWidth = 0.018 * u;
   if (kind === 'smile') {
     ctx.beginPath();
     ctx.arc(cx, cy - 0.02 * u, 0.048 * u, 0.2 * Math.PI, 0.8 * Math.PI);
@@ -198,7 +281,7 @@ function drawMouth(kind) {
 
 function drawHat(o, r) {
   const c = canvas(1.0, 1.2), ctx = c.getContext('2d'), u = PX;
-  const cx = HCX * u, cy = HCY * u, ink = 0.021 * u, col = o.hatColor;
+  const cx = HCX * u, cy = HCY * u, ink = 0.024 * u, col = o.hatColor;
   if (o.hat === 'shako') {
     const by = cy - 0.19 * u, ty = cy - 0.56 * u;
     inkPoly(ctx, blob(cx + o.look * 0.2 * u, by + 0.012 * u, 0.2 * u, 0.04 * u, 26, 0.01, r), shade(col, 0.05), r, ink * 0.9); // visor
@@ -255,10 +338,38 @@ function drawTorso(o, r) {
     const a = (i / 64) * 6.283, k = 1 + 0.012 * Math.sin(3 * a + 1.3);
     pts.push([cx + (0.172 + 0.062 * Math.sin(a)) * u * Math.cos(a) * k, cy + 0.285 * u * Math.sin(a) * k]);
   }
-  inkPoly(ctx, pts, o.jacket, r, 0.021 * u);
+  inkPoly(ctx, pts, o.jacket, r, 0.032 * u);
   ctx.save();
   path(ctx, pts);
   ctx.clip();
+  // Optional crisp shirt patterns ('floral' | 'stripes')
+  if (o.pattern === 'floral') {
+    const drawFlower = (fx, fy, fr, petal) => {
+      ctx.fillStyle = petal;
+      for (let i = 0; i < 5; i++) {
+        const ang = (i / 5) * 6.283;
+        ctx.beginPath();
+        ctx.arc(fx + Math.cos(ang) * fr * 0.65, fy + Math.sin(ang) * fr * 0.65, fr * 0.48, 0, 6.283);
+        ctx.fill();
+      }
+      ctx.fillStyle = '#f5be32';
+      ctx.beginPath();
+      ctx.arc(fx, fy, fr * 0.34, 0, 6.283);
+      ctx.fill();
+    };
+    drawFlower(cx - 0.08 * u, cy - 0.08 * u, 0.044 * u, '#faf8f5');
+    drawFlower(cx + 0.09 * u, cy - 0.02 * u, 0.042 * u, '#bfe4f7');
+    drawFlower(cx - 0.04 * u, cy + 0.06 * u, 0.04 * u, '#faf8f5');
+  } else if (o.pattern === 'stripes') {
+    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    for (let i = -3; i <= 3; i++) ctx.fillRect(cx + i * 0.065 * u, 0, 0.025 * u, c.height);
+  }
+  // Vertical 2-tone cel shadow split on right edge + subtle warm sunlit left rim
+  ctx.fillStyle = 'rgba(26,18,38,0.18)';
+  ctx.fillRect(cx + 0.065 * u, 0, c.width, c.height);
+  ctx.fillStyle = 'rgba(255,250,235,0.18)';
+  ctx.fillRect(cx - 0.25 * u, 0, 0.075 * u, c.height);
+  // Trousers base
   ctx.fillStyle = o.trousers;
   ctx.fillRect(0, cy + 0.125 * u, c.width, c.height);
   ctx.strokeStyle = INK;
@@ -268,23 +379,58 @@ function drawTorso(o, r) {
   ctx.lineTo(cx + 0.3 * u, cy + 0.125 * u);
   ctx.stroke();
   ctx.restore();
-  ctx.fillStyle = shade(o.jacket, 0.09);
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 0.01 * u;
-  ctx.beginPath();
-  ctx.rect(cx + 0.055 * u, cy - 0.045 * u, 0.075 * u, 0.065 * u);
-  ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = '#fffaf0';
-  path(ctx, [[cx - 0.1 * u, cy - 0.262 * u], [cx - 0.012 * u, cy - 0.125 * u], [cx, cy - 0.2 * u], [cx + 0.012 * u, cy - 0.125 * u], [cx + 0.1 * u, cy - 0.262 * u], [cx, cy - 0.29 * u]]);
-  ctx.fill();
-  ctx.lineWidth = 0.011 * u;
-  ctx.stroke();
-  ctx.fillStyle = o.tie;
-  path(ctx, [[cx - 0.022 * u, cy - 0.2 * u], [cx + 0.022 * u, cy - 0.2 * u], [cx + 0.012 * u, cy - 0.165 * u], [cx + 0.034 * u, cy - 0.01 * u], [cx, cy + 0.035 * u], [cx - 0.034 * u, cy - 0.01 * u], [cx - 0.012 * u, cy - 0.165 * u]]);
-  ctx.fill();
-  ctx.lineWidth = 0.01 * u;
-  ctx.stroke();
+  if (o.pattern !== 'floral') {
+    // Crisp jacket lapels & center seam
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 0.01 * u;
+    ctx.fillStyle = shade(o.jacket, 0.08);
+    for (const sg of [-1, 1]) {
+      path(ctx, [
+        [cx + sg * 0.095 * u, cy - 0.255 * u],
+        [cx + sg * 0.145 * u, cy - 0.13 * u],
+        [cx + sg * 0.055 * u, cy - 0.04 * u],
+        [cx + sg * 0.025 * u, cy - 0.13 * u],
+      ]);
+      ctx.fill();
+      ctx.stroke();
+    }
+    // Pocket + crisp handkerchief tip
+    ctx.fillStyle = shade(o.jacket, 0.1);
+    ctx.beginPath();
+    ctx.rect(cx + 0.062 * u, cy - 0.025 * u, 0.072 * u, 0.056 * u);
+    ctx.fill();
+    ctx.stroke();
+    // Shirt collar
+    ctx.fillStyle = '#fffaf0';
+    path(ctx, [[cx - 0.1 * u, cy - 0.262 * u], [cx - 0.012 * u, cy - 0.125 * u], [cx, cy - 0.2 * u], [cx + 0.012 * u, cy - 0.125 * u], [cx + 0.1 * u, cy - 0.262 * u], [cx, cy - 0.29 * u]]);
+    ctx.fill();
+    ctx.lineWidth = 0.011 * u;
+    ctx.stroke();
+    // Tie / cravat
+    ctx.fillStyle = o.tie;
+    path(ctx, [[cx - 0.024 * u, cy - 0.2 * u], [cx + 0.024 * u, cy - 0.2 * u], [cx + 0.014 * u, cy - 0.16 * u], [cx + 0.036 * u, cy - 0.005 * u], [cx, cy + 0.042 * u], [cx - 0.036 * u, cy - 0.005 * u], [cx - 0.014 * u, cy - 0.16 * u]]);
+    ctx.fill();
+    ctx.lineWidth = 0.01 * u;
+    ctx.stroke();
+    // Subtle brass jacket buttons + optional waistcoat chain
+    ctx.fillStyle = '#e2b852';
+    for (const by of [0.055, 0.095]) {
+      ctx.beginPath();
+      ctx.arc(cx - 0.028 * u, cy + by * u, 0.013 * u, 0, 6.283);
+      ctx.fill();
+      ctx.lineWidth = 0.006 * u;
+      ctx.stroke();
+    }
+    if (o.hat === 'top') {
+      // Gold Victorian pocket-watch chain arc
+      ctx.strokeStyle = '#e5bc54';
+      ctx.lineWidth = 0.009 * u;
+      ctx.beginPath();
+      ctx.moveTo(cx - 0.02 * u, cy + 0.068 * u);
+      ctx.quadraticCurveTo(cx + 0.05 * u, cy + 0.115 * u, cx + 0.12 * u, cy + 0.068 * u);
+      ctx.stroke();
+    }
+  }
   return part(c, 0.35, 0.36);
 }
 
@@ -292,13 +438,30 @@ function drawLimb(len, w1, w2, color, r, end) {
   const c = canvas(0.26, len + 0.16), ctx = c.getContext('2d'), u = PX;
   const cx = 0.12 * u, y0 = 0.05 * u, y1 = (0.05 + len) * u;
   const pts = [[cx - (w1 / 2) * u, y0], [cx + (w1 / 2) * u, y0], [cx + (w2 / 2) * u, (y0 + y1) / 2 + r() * 3], [cx + (w2 / 2) * u, y1], [cx - (w2 / 2) * u, y1], [cx - (w2 / 2) * u, (y0 + y1) / 2 + r() * 3]];
-  inkPoly(ctx, pts, color, r, 0.017 * u);
-  if (end === 'hand') inkPoly(ctx, blob(cx, y1, 0.05 * u, 0.05 * u, 22, 0.02, r), '#2b1c1e', r, 0.014 * u);
-  if (end === 'shoe') inkPoly(ctx, blob(cx + 0.03 * u, y1 + 0.012 * u, 0.082 * u, 0.04 * u, 22, 0.02, r), '#2b1c1e', r, 0.014 * u);
+  inkPoly(ctx, pts, color, r, 0.018 * u);
+  // Crisp warm cream sunlit rim highlight along the lit edge of 3D stick rods
+  ctx.strokeStyle = 'rgba(255,244,218,0.58)';
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 0.012 * u;
+  ctx.beginPath();
+  ctx.moveTo(cx - (w1 * 0.24) * u, y0 + 0.02 * u);
+  ctx.lineTo(cx - (w2 * 0.24) * u, y1 - 0.02 * u);
+  ctx.stroke();
+  if (end === 'hand') inkPoly(ctx, blob(cx, y1, 0.05 * u, 0.05 * u, 22, 0.02, r), '#261b22', r, 0.014 * u);
+  if (end === 'shoe') {
+    inkPoly(ctx, blob(cx + 0.03 * u, y1 + 0.012 * u, 0.082 * u, 0.04 * u, 22, 0.02, r), '#261b22', r, 0.014 * u);
+    // Thin warm golden sole accent
+    ctx.strokeStyle = '#d9b54a';
+    ctx.lineWidth = 0.011 * u;
+    ctx.beginPath();
+    ctx.moveTo(cx - 0.035 * u, y1 + 0.045 * u);
+    ctx.lineTo(cx + 0.095 * u, y1 + 0.045 * u);
+    ctx.stroke();
+  }
   return part(c, 0.12, 0.05);
 }
 
-const DEF = { skin: '#f6e1c8', hair: '#4a2f22', jacket: '#c23b2e', trousers: '#8a8d92', tie: '#2f3a44', limb: '#40292c', hat: 'none', hatColor: '#2b2a30', glasses: false, look: 0.9, seed: 1 };
+const DEF = { skin: '#faf8f5', hair: '#4a2f22', jacket: '#1f8a88', trousers: '#2b3952', tie: '#f5be32', limb: '#2f2a33', hat: 'none', hatColor: '#2b2a30', glasses: false, eye: 'calm', pattern: 'solid', look: 0.9, seed: 1 };
 
 // the painted parts of one variant; instances clone these (shared textures)
 export function makeSet(o) {
@@ -462,3 +625,23 @@ export function walkPose(phase, k = 1) {
     armL: { hang: -0.5 * sw * k, bendHang: 0.25 },
   };
 }
+
+// Relaxed seated/lounging pose on ground (leaning back on arms, legs stretched out & crossed).
+export function sitPose(o = {}) {
+  const { t = 0, dir = 1, lean = 0.14, head = -0.08, mouth = 'smile', blink = false } = o;
+  const bob = Math.sin(t * 2.1) * 0.012;
+  return {
+    hip: -0.52 + bob,
+    lean: -dir * lean,
+    head: head + Math.sin(t * 1.4) * 0.025,
+    legs: {
+      L: { x: dir * 0.44, y: 0.03 },
+      R: { x: dir * 0.56, y: 0.05 },
+    },
+    armL: { hang: -dir * 0.42, bendHang: dir * 0.22 },
+    armR: { hang: dir * 0.34, bendHang: -dir * 0.18 },
+    mouth,
+    blink,
+  };
+}
+

@@ -11,22 +11,25 @@ import { makePost } from './post.js';
 function skyDome() {
   const t = tex(1024, 512, (c, w, h) => {
     const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#86b3bd');
-    g.addColorStop(0.3, '#b9d3cc');
-    g.addColorStop(0.47, '#f1e3c4');
-    g.addColorStop(1, '#f1e3c4');
+    g.addColorStop(0, '#2c92e6');
+    g.addColorStop(0.28, '#7ad0f8');
+    g.addColorStop(0.47, '#e8f7ff');
+    g.addColorStop(1, '#e8f7ff');
     c.fillStyle = g;
     c.fillRect(0, 0, w, h);
     const r = rng(9);
-    for (let i = 0; i < 26; i++) {
-      const x = r() * w, y = h * (0.13 + r() * 0.26), s = 16 + r() * 30;
-      c.fillStyle = '#fbf3e0';
+    for (let i = 0; i < 28; i++) {
+      const x = r() * w, y = h * (0.14 + r() * 0.28), s = 18 + r() * 34;
+      c.fillStyle = 'rgba(255,255,255,0.55)';
       for (let k = 0; k < 5; k++) {
         c.beginPath();
-        c.ellipse(x + (k - 2) * s * 0.7, y - Math.sin((k / 4) * Math.PI) * s * 0.35, s * 0.6, s * 0.32, 0, 0, 6.283);
+        c.ellipse(x + (k - 2) * s * 0.72, y - Math.sin((k / 4) * Math.PI) * s * 0.24, s * 0.68, s * 0.24, 0, 0, 6.283);
         c.fill();
       }
-      c.fillRect(x - s * 1.9, y, s * 3.8, s * 0.22);
+      c.fillStyle = 'rgba(255,255,255,0.88)';
+      c.beginPath();
+      c.ellipse(x, y - s * 0.14, s * 1.15, s * 0.22, 0, 0, 6.283);
+      c.fill();
     }
   });
   const m = new THREE.Mesh(new THREE.SphereGeometry(380, 40, 20), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false, depthWrite: false }));
@@ -84,6 +87,8 @@ function buildStage(video) {
       fx.focus = c.focus;
       fx.K = c.K;
       fx.dip = c.dip;
+      fx.zoomBlur = c.zoomBlur || 0;
+      fx.whip = c.whip || 0;
     },
   };
 }

@@ -1,24 +1,62 @@
 {
  "name": "Factwist",
  "handle": "@Factwist",
- "direction": "Storybook Diorama",
+ "direction": "Painted Cel 2.5D Diorama (v2)",
  "tagline": "True stories with a twist.",
  "mascot": "Twist",
  "colors": {
-  "ink": "#351f22",
-  "bone": "#f6ead9",
-  "cream": "#f3e2c0",
-  "dusk": "#f6c98b",
-  "brick": "#cf7650",
-  "brickDark": "#9c4f38",
-  "roof": "#e2b48c",
-  "teal": "#2f7d74",
-  "tealDark": "#1f5a54",
-  "flame": "#f2b632",
-  "flameHot": "#fff1b8",
-  "window": "#f8e7a8",
-  "ground": "#a98a66",
-  "groundDark": "#8f7354"
+  "ink": "#2b232c",
+  "ivory": "#faf8f5",
+  "headShadow": "#d4dbe8",
+  "blush": "rgba(244,132,148,0.42)",
+  "cream": "#f6efe0",
+  "skyTop": "#2f96e8",
+  "skyMid": "#8bd6f8",
+  "skyHorizon": "#e8f7ff",
+  "sea": "#1db5d4",
+  "seaDeep": "#1588b8",
+  "canopyDark": "#1d5434",
+  "canopyMid": "#3a8b45",
+  "canopyLit": "#94cc44",
+  "sand": "#ebd08c",
+  "sandDark": "#c9a964",
+  "bark": "#a68262",
+  "barkLit": "#d8be9e",
+  "barkDark": "#694d3b",
+  "teal": "#1f8a88",
+  "tealDark": "#156366",
+  "tangerine": "#e87a38",
+  "tangerineDark": "#b85324",
+  "flame": "#f5be32",
+  "flameHot": "#fff3ba",
+  "navy": "#182b46",
+  "cyanGlow": "#68d8ff"
+ },
+ "lightingMoods": {
+  "DAY": {
+   "skyTop": "#2f96e8",
+   "skyMid": "#8bd6f8",
+   "skyHorizon": "#e8f7ff",
+   "key": "#fff4d8",
+   "shadow": "#6892b8"
+  },
+  "SUNSET": {
+   "skyTop": "#8f4f78",
+   "skyHorizon": "#ff9e4a",
+   "key": "#ffbe78",
+   "shadow": "#4a3154"
+  },
+  "NIGHT": {
+   "skyTop": "#16203a",
+   "skyHorizon": "#2a3d66",
+   "key": "#ffbe55",
+   "shadow": "#182b46"
+  },
+  "BLUEPRINT": {
+   "bg": "#182b46",
+   "accent": "#68d8ff",
+   "highlight": "#f5be32"
+  }
  },
  "fonts": {
   "display": "Archivo Black",
@@ -27,11 +65,31 @@
  "caption": {
   "font": "Archivo Black",
   "fill": "#ffffff",
-  "stroke": "#351f22",
-  "strokeWidthOfSize": 0.2,
+  "stroke": "#2b232c",
+  "strokeWidthOfSize": 0.22,
+  "dropShadow": true,
   "words": "1-3",
-  "case": "lower",
-  "position": "upper third"
+  "case": "sentence-or-lower",
+  "position": "lower-center third (64-70% height)"
  },
- "outline": "#351f22"
+ "outline": "#2b232c",
+ "strokeStyle": "00_clean_base",
+ "stroke": {
+  "ink": "#2b232c",
+  "weight": "thin, even all round",
+  "alternative": "01_exact_beach_taper (engine setStroke('taper'))"
+ },
+ "thumbnail": {
+  "size": "1080x1920",
+  "tool": "engine/tools/thumbnail.mjs",
+  "hook": "Archivo Black, white, #2b232c outline, keyword in flame gold, 62-70% down",
+  "badge": "avatar circle, top-left"
+ },
+ "voice": {
+  "provider": "elevenlabs",
+  "voiceId": "yl2ZDV1MzN4HbQJbMihG",
+  "name": "Alex - Upbeat, Energetic and Clear",
+  "url": "https://elevenlabs.io/voices/yl2ZDV1MzN4HbQJbMihG",
+  "model": "eleven_multilingual_v2"
+ }
 }

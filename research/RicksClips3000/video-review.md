@@ -38,3 +38,12 @@ Each of the 20 most-viewed Shorts in the latest 120 was downloaded at 480p and w
 | 18 | [What If Humans Invented Teleportation?](https://www.youtube.com/shorts/WbRdDyaPuAU) | 7.3M | 54 s | When humans invent teleportation, billions will die |
 | 19 | [How Mine Salting Worked](https://www.youtube.com/shorts/TRUkQ1wbV2E) | 7.2M | 61 s | He loaded the shotgun with gold |
 | 20 | [Everyone Ignores The Sign](https://www.youtube.com/shorts/_pmioleoeAE) | 7.0M | 10 s | (comic voice-over, older format) |
+
+## Transitions and camera flow (measured 2026-11-24)
+
+`analyze_transitions.py` measured four top videos frame by frame (`transitions/transitions.json`, strips in `transitions/`):
+
+- **Few real cuts:** 7 to 16 per video. The "picture change every 1.5 to 4 seconds" comes from the camera moving to a new subject, not from cutting.
+- **Long continuous flights:** the longest unbroken shot runs 10 to 33 seconds. The camera flies through the set, passing close to characters, who often fill half the frame.
+- **The camera never stops:** under 2% to 5.5% of frames are still.
+- **No fades:** at most one dip per video. Cuts land on a camera that is already moving, often a crash zoom into a subject (into a mouth, which becomes a windshield view) or a fast whip with a motion smear.

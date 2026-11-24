@@ -81,7 +81,10 @@ class Mix:
 
     def music(self, path, levels, note="music bed"):
         """Music whose level follows `levels`, a list of (seconds, dB) points joined by straight lines."""
-        clip = self.load(path)[: len(self.buf)]
+        clip = self.load(path)
+        if len(clip) < len(self.buf):  # loop a short track so the bed never runs out
+            clip = np.tile(clip, int(np.ceil(len(self.buf) / len(clip))))
+        clip = clip[: len(self.buf)]
         times = np.arange(len(clip)) / SR
         gain = db(np.interp(times, [p[0] for p in levels], [p[1] for p in levels]))
         self.buf[: len(clip)] += (clip * gain).astype(np.float32)

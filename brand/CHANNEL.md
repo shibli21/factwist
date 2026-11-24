@@ -32,6 +32,8 @@ true stories, history facts, how it works, engineering stories, science explaine
 - **Title:** one of the tested patterns, under 50 characters: "The [Old Object] That [Beat A Powerful Group]", "Why [Perfect Thing] Doesn't Work", "The [Thing] That Breaks [Country]'s [Law]", "Why Humans Can't [Simple Task]".
 - **Description:** the title, one line naming the real event and year, then `#shorts #truestory #history`.
 - **Length:** 55 to 65 seconds once the format is proven; no outro and no request to like or follow.
+- **Thumbnail:** made with the one template in `engine/tools/thumbnail.mjs` (see `BRAND.md`): hero frame, gold-keyword hook in the caption zone, avatar badge top-left.
+- **Captions:** burned into the picture (1 to 3 words) and `out/captions.en.srt` uploaded as English captions.
 - **Pinned comment:** one source link for the main fact.
 - **Altered content:** the stories are stylised animation of real events, so YouTube's altered-content label is not required for the cartoon itself; tick it only if a video shows a realistic scene that did not happen.
 

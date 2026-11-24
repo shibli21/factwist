@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-export const INK = '#351f22';
-export const CREAM = '#f4e9d2';
+export const INK = '#2b232c';
+export const CREAM = '#f6efe0';
 
 export function rng(seed) {
   let s = seed >>> 0;
@@ -22,8 +22,8 @@ export function shade(hex, amt) {
 }
 
 // ---- materials -------------------------------------------------------------
-// 3-band toon ramp: back-facing, grazing, lit.
-const grad = new THREE.DataTexture(new Uint8Array([30, 30, 30, 150, 255, 255]), 6, 1, THREE.RedFormat);
+// 3-band anime cel ramp: luminous lifted shadow floor so shaded surfaces stay rich & colorful.
+const grad = new THREE.DataTexture(new Uint8Array([88, 88, 178, 178, 255, 255]), 6, 1, THREE.RedFormat);
 grad.minFilter = THREE.NearestFilter;
 grad.magFilter = THREE.NearestFilter;
 grad.needsUpdate = true;
@@ -31,8 +31,15 @@ grad.needsUpdate = true;
 // fills sit slightly back so the ink edge lines win the depth test
 const PO = { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 };
 export const edgeMat = new THREE.LineBasicMaterial({ color: INK });
+
+// Silky-clean edge crease array (01_exact_beach_taper: zero jittery wobble, clean calligraphic contours).
+export function wobbleEdgeArray(pos) {
+  return new Float32Array(pos);
+}
+
 export function edgeLines(geo, ang = 1) {
-  return new THREE.LineSegments(new THREE.EdgesGeometry(geo, ang), edgeMat);
+  const eg = new THREE.EdgesGeometry(geo, ang);
+  return new THREE.LineSegments(eg, edgeMat);
 }
 const cache = new Map();
 export function toon(color) {
@@ -48,8 +55,49 @@ export function flat(color) {
   if (!cache.has(k)) cache.set(k, new THREE.MeshBasicMaterial({ color, ...PO }));
   return cache.get(k);
 }
-export const hullMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
+// 01_exact_beach_taper Sun-Directional Calligraphic Inverted-Hull Material:
+// Silky-smooth 1:5 tapered brush stroke — razor-thin on sunlit upper-left faces,
+// sweeping bold & weighted on shaded lower-right contours (zero noise/fuzz).
+export const hullMat = new THREE.ShaderMaterial({
+  uniforms: {
+    uColor: { value: new THREE.Color(INK) },
+    uSunDir: { value: new THREE.Vector3(-0.62, 0.70, 0.35).normalize() },
+    uTaper: { value: 0.0 },
+  },
+  vertexShader: /* glsl */ `
+    uniform vec3 uSunDir;
+    uniform float uTaper;
+    void main() {
+      vec3 wn = normalize(mat3(modelMatrix) * normal);
+      // 0.0 on sunlit upper-left rim -> 1.0 on shaded lower-right rim
+      float shadowAlign = clamp(0.5 - 0.5 * dot(wn, uSunDir), 0.0, 1.0);
+      float taper = pow(shadowAlign, 1.35);
+      // Extrude subtly on sunlit side, sweep boldly on shadow side
+      // uTaper = 1: 01_exact_beach_taper sweep; uTaper = 0: 00_clean_base thin even line
+      float extra = mix(0.006, mix(-0.003, 0.042, taper), uTaper);
+      vec3 pos = position + normal * extra;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+    }
+  `,
+  fragmentShader: /* glsl */ `
+    uniform vec3 uColor;
+    void main() {
+      gl_FragColor = vec4(uColor, 1.0);
+      #include <colorspace_fragment>
+    }
+  `,
+  side: THREE.BackSide,
+});
 const asMat = (m) => (typeof m === 'string' ? toon(m) : m);
+
+// Outline style for the whole render. 'clean' = 00_clean_base (crisp, thin, even line all round): the HOUSE STYLE, chosen
+// by the user on 2026-11-24 after comparing both on 004. 'taper' = 01_exact_beach_taper (thin sunlit rim, bold 1:5 shadow
+// sweep), kept as an alternative. Call before buildWorld(): character art is drawn at build time.
+export const STYLE = { stroke: 'clean' };
+export function setStroke(s) {
+  STYLE.stroke = s === 'clean' ? 'clean' : 'taper';
+  hullMat.uniforms.uTaper.value = STYLE.stroke === 'clean' ? 0 : 1;
+}
 
 // ---- painted textures ------------------------------------------------------
 export function tex(w, h, draw, repeat) {
@@ -267,7 +315,7 @@ export class Batch {
   edge(geo, m, ang = 1) {
     const e = new THREE.EdgesGeometry(geo, ang);
     e.applyMatrix4(m);
-    this.edges.push(e.attributes.position.array);
+    this.edges.push(wobbleEdgeArray(e.attributes.position.array));
   }
   sph(mat, r, x, y, z, o = {}) {
     const m = mat4(x, y, z, o);
@@ -286,14 +334,14 @@ export class Batch {
     const bg = new THREE.BoxGeometry(w, h, d);
     if (!o.noEdge) this.edge(bg, m);
     this.add(bg, mat, m);
-    if (o.hull) this.add(new THREE.BoxGeometry(w + 2 * o.hull, h + 2 * o.hull, d + 2 * o.hull), hullMat, m);
+    if (o.hull) this.add(new THREE.BoxGeometry(w + 2 * o.hull, h + 2 * o.hull, d + 2 * o.hull, 4, 4, 4), hullMat, m);
   }
   cyl(mat, rt, rb, h, x, y, z, o = {}) {
     const m = mat4(x, y, z, o), seg = o.seg || 14;
     const cg = new THREE.CylinderGeometry(rt, rb, h, seg);
     if (!o.noEdge) this.edge(cg, m, 50);
     this.add(cg, mat, m);
-    if (o.hull) this.add(new THREE.CylinderGeometry(rt + o.hull, rb + o.hull, h + 2 * o.hull, seg), hullMat, m);
+    if (o.hull) this.add(new THREE.CylinderGeometry(rt + o.hull, rb + o.hull, h + 2 * o.hull, seg, 4), hullMat, m);
   }
   plane(mat, w, h, x, y, z, o = {}) {
     this.add(new THREE.PlaneGeometry(w, h), mat, mat4(x, y, z, o));
@@ -329,7 +377,7 @@ export function boxMesh(mat, w, h, d, t = 0.02) {
   m.castShadow = true;
   m.receiveShadow = true;
   g.add(m);
-  if (t) g.add(new THREE.Mesh(new THREE.BoxGeometry(w + 2 * t, h + 2 * t, d + 2 * t), hullMat));
+  if (t) g.add(new THREE.Mesh(new THREE.BoxGeometry(w + 2 * t, h + 2 * t, d + 2 * t, 4, 4, 4), hullMat));
   g.add(edgeLines(m.geometry));
   return g;
 }
@@ -339,7 +387,7 @@ export function cylMesh(mat, rt, rb, h, t = 0.02, seg = 16) {
   m.castShadow = true;
   m.receiveShadow = true;
   g.add(m);
-  if (t) g.add(new THREE.Mesh(new THREE.CylinderGeometry(rt + t, rb + t, h + 2 * t, seg), hullMat));
+  if (t) g.add(new THREE.Mesh(new THREE.CylinderGeometry(rt + t, rb + t, h + 2 * t, seg, 4), hullMat));
   g.add(edgeLines(m.geometry, 50));
   return g;
 }
@@ -564,3 +612,347 @@ export function jackScrew(B, x, z, h = 1.0, o = {}) {
   B.box('#4f5a5e', 0.34, 0.07, 0.34, x, h - 0.035, z, { hull: 0.02 });
   if (crank) B.cyl('#3f474a', 0.022, 0.022, 0.7, x, 0.5, z, { rz: Math.PI / 2, ry, hull: 0.012, seg: 8 });
 }
+
+// ---- Painted Cel 2.5D Diorama terrain & foliage helpers --------------------
+
+export function sandTex(base = '#e4c98d', seed = 1, repeat = [1, 1]) {
+  return memo('sand' + base + seed + repeat, () =>
+    tex(512, 512, (c, w, h) => {
+      const r = rng(seed);
+      c.fillStyle = base;
+      c.fillRect(0, 0, w, h);
+      // broad warm/sunlit horizontal brushstrokes
+      for (let i = 0; i < 65; i++) {
+        c.fillStyle = r() < 0.55 ? shade(base, 0.06 + r() * 0.05) : shade(base, -0.06 - r() * 0.05);
+        c.globalAlpha = 0.28 + r() * 0.22;
+        c.beginPath();
+        c.ellipse(r() * w, r() * h, 42 + r() * 95, 7 + r() * 14, (r() - 0.5) * 0.14, 0, 6.283);
+        c.fill();
+      }
+      // soft dappled canopy shade patches
+      for (let i = 0; i < 14; i++) {
+        const x = r() * w, y = r() * h, rx = 38 + r() * 70, ry = 14 + r() * 26;
+        const g = c.createRadialGradient(x, y, 0, x, y, rx);
+        g.addColorStop(0, 'rgba(130,104,70,0.22)');
+        g.addColorStop(1, 'rgba(130,104,70,0)');
+        c.fillStyle = g;
+        c.globalAlpha = 1;
+        c.beginPath();
+        c.ellipse(x, y, rx, ry, 0, 0, 6.283);
+        c.fill();
+      }
+      // scattered tiny pebbles and shells
+      c.globalAlpha = 1;
+      for (let i = 0; i < 24; i++) {
+        const px = r() * w, py = r() * h, pr = 2 + r() * 3.5;
+        c.fillStyle = r() < 0.5 ? '#c7aa74' : '#f4e6c2';
+        c.strokeStyle = INK;
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.ellipse(px, py, pr * 1.3, pr * 0.85, r() * 3, 0, 6.283);
+        c.fill();
+        if (r() < 0.45) c.stroke();
+      }
+    }, repeat));
+}
+
+export function meadowTex(base = '#5da442', seed = 1, repeat = [1, 1]) {
+  return memo('meadow' + base + seed + repeat, () =>
+    tex(512, 512, (c, w, h) => {
+      const r = rng(seed);
+      c.fillStyle = base;
+      c.fillRect(0, 0, w, h);
+      // lush 3-tone painterly grass patches
+      const tones = ['#2f7339', '#4f9940', '#8cc642'];
+      for (let i = 0; i < 80; i++) {
+        c.fillStyle = tones[Math.floor(r() * tones.length)];
+        c.globalAlpha = 0.25 + r() * 0.3;
+        c.beginPath();
+        c.ellipse(r() * w, r() * h, 26 + r() * 68, 10 + r() * 24, (r() - 0.5) * 0.4, 0, 6.283);
+        c.fill();
+      }
+      // crisp brushstroke grass tufts
+      c.globalAlpha = 0.72;
+      c.lineCap = 'round';
+      for (let i = 0; i < 70; i++) {
+        const x = r() * w, y = r() * h, h0 = 8 + r() * 14;
+        c.strokeStyle = r() < 0.45 ? '#1f5432' : '#a4d94c';
+        c.lineWidth = 2 + r() * 1.5;
+        for (const d of [-4, 0, 4]) {
+          c.beginPath();
+          c.moveTo(x, y);
+          c.quadraticCurveTo(x + d * 0.6, y - h0 * 0.6, x + d, y - h0);
+          c.stroke();
+        }
+      }
+      c.globalAlpha = 1;
+    }, repeat));
+}
+
+export function waterTex(base = '#2cb7db', seed = 1, repeat = [1, 1]) {
+  return memo('water' + base + seed + repeat, () =>
+    tex(512, 512, (c, w, h) => {
+      const r = rng(seed);
+      const g = c.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, shade(base, -0.1));
+      g.addColorStop(0.55, base);
+      g.addColorStop(1, '#79e2f2');
+      c.fillStyle = g;
+      c.fillRect(0, 0, w, h);
+      // horizontal anime water shimmer bands
+      for (let i = 0; i < 55; i++) {
+        c.fillStyle = r() < 0.6 ? 'rgba(235,252,255,0.45)' : 'rgba(18,118,162,0.22)';
+        const rw = 36 + r() * 120, rh = 3 + r() * 6;
+        c.beginPath();
+        c.roundRect(r() * w, r() * h, rw, rh, rh * 0.5);
+        c.fill();
+      }
+    }, repeat));
+}
+
+// Painted 3-tone cel leaf cluster on transparent alpha canvas for layered anime canopies.
+export function leafClusterTex(seed = 1, o = {}) {
+  const {
+    dark = '#1d5434',
+    mid = '#3a8b45',
+    light = '#94cc44',
+    fruit = false,
+    fruitColor = '#dce84a',
+    density = 42,
+  } = o;
+  const key = `leaf_${seed}_${dark}_${mid}_${light}_${fruit}_${fruitColor}_${density}`;
+  return memo(key, () =>
+    tex(512, 512, (c, w, h) => {
+      const r = rng(seed);
+      c.clearRect(0, 0, w, h);
+      const drawLeaf = (x, y, len, wid, ang, col) => {
+        c.save();
+        c.translate(x, y);
+        c.rotate(ang);
+        c.fillStyle = col;
+        c.strokeStyle = INK;
+        c.lineWidth = 3.2;
+        c.lineJoin = 'round';
+        c.beginPath();
+        c.moveTo(-len * 0.5, 0);
+        c.quadraticCurveTo(0, -wid, len * 0.5, 0);
+        c.quadraticCurveTo(0, wid, -len * 0.5, 0);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        // subtle central leaf vein
+        c.strokeStyle = 'rgba(38,27,34,0.38)';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.moveTo(-len * 0.34, 0);
+        c.lineTo(len * 0.32, 0);
+        c.stroke();
+        c.restore();
+      };
+      // 3-pass layered cel foliage: back shade -> mid lush -> front sunlit lime
+      const layers = [
+        { col: dark, n: Math.round(density * 0.42), rad: 0.34, sz: 1.08, yOff: 0.05 },
+        { col: mid, n: Math.round(density * 0.38), rad: 0.3, sz: 0.96, yOff: 0.0 },
+        { col: light, n: Math.round(density * 0.26), rad: 0.25, sz: 0.84, yOff: -0.06 },
+      ];
+      for (const L of layers) {
+        for (let i = 0; i < L.n; i++) {
+          const a = r() * 6.283;
+          const d = Math.pow(r(), 0.6) * w * L.rad;
+          const lx = w * 0.5 + Math.cos(a) * d;
+          const ly = h * (0.5 + L.yOff) + Math.sin(a) * d * 0.78;
+          const len = (54 + r() * 34) * L.sz;
+          const wid = len * (0.28 + r() * 0.11);
+          const ang = a + (r() - 0.5) * 0.9;
+          drawLeaf(lx, ly, len, wid, ang, L.col);
+        }
+      }
+      if (fruit) {
+        const fc = typeof fruit === 'number' ? fruit : 2;
+        for (let i = 0; i < fc; i++) {
+          const fx = w * (0.32 + r() * 0.36);
+          const fy = h * (0.42 + r() * 0.28);
+          const fr = 15 + r() * 5;
+          c.fillStyle = fruitColor;
+          c.strokeStyle = INK;
+          c.lineWidth = 3.5;
+          c.beginPath();
+          c.arc(fx, fy, fr, 0, 6.283);
+          c.fill();
+          c.stroke();
+          // crisp sunlit highlight dot
+          c.fillStyle = '#ffffdc';
+          c.beginPath();
+          c.arc(fx - fr * 0.32, fy - fr * 0.32, fr * 0.25, 0, 6.283);
+          c.fill();
+        }
+      }
+    }));
+}
+
+// Hand-painted anime cel tree bark with curved tapered crescent marks (matching the beach reference shot!).
+export function barkTex(base = '#9e7a5a', seed = 1, repeat = [1, 2]) {
+  return memo('bark' + base + seed + repeat, () =>
+    tex(256, 512, (c, w, h) => {
+      const r = rng(seed);
+      const g = c.createLinearGradient(0, 0, w, 0);
+      g.addColorStop(0, shade(base, 0.14));
+      g.addColorStop(0.35, base);
+      g.addColorStop(0.85, shade(base, -0.10));
+      g.addColorStop(1, shade(base, -0.16));
+      c.fillStyle = g;
+      c.fillRect(0, 0, w, h);
+      // subtle vertical sunlit highlight ribbon & bark grain
+      c.strokeStyle = 'rgba(255,244,224,0.22)';
+      c.lineWidth = 5;
+      for (let i = 0; i < 6; i++) {
+        const x = 18 + r() * (w * 0.42), y = r() * h, l = 45 + r() * 85;
+        c.beginPath(); c.moveTo(x, y); c.lineTo(x + (r() - 0.5) * 6, y + l); c.stroke();
+      }
+      // signature curved tapered cel bark crescent ticks (just like the beach tree trunk!)
+      c.lineCap = 'round';
+      for (let i = 0; i < 24; i++) {
+        const x = 20 + r() * (w - 40), y = r() * h, l = 28 + r() * 56, bend = (r() < 0.5 ? 1 : -1) * (8 + r() * 14);
+        c.strokeStyle = i % 3 === 0 ? shade(base, -0.26) : shade(base, -0.18);
+        c.lineWidth = 3.2 + r() * 3.0;
+        c.beginPath();
+        c.moveTo(x, y);
+        c.quadraticCurveTo(x + bend, y + l * 0.5, x, y + l);
+        c.stroke();
+      }
+    }, repeat));
+}
+
+// Dressed Victorian sandstone / masonry blocks
+export function stoneTex(base = '#9a9484', seed = 1, repeat = [2, 2]) {
+  return memo('stone' + base + seed + repeat, () =>
+    tex(512, 512, (c, w, h) => {
+      const r = rng(seed);
+      c.fillStyle = base;
+      c.fillRect(0, 0, w, h);
+      const rows = 8, cols = 4, rh = h / rows, cw = w / cols;
+      for (let j = 0; j < rows; j++) {
+        const off = (j % 2) * cw * 0.5;
+        for (let i = -1; i <= cols; i++) {
+          c.fillStyle = shade(base, (r() - 0.5) * 0.12);
+          c.fillRect(i * cw + off + 3, j * rh + 3, cw - 6, rh - 6);
+          c.strokeStyle = 'rgba(43,35,44,0.45)';
+          c.lineWidth = 3;
+          c.strokeRect(i * cw + off + 2, j * rh + 2, cw - 4, rh - 4);
+        }
+      }
+      wear(c, w, h, r, { stains: 7, chips: 10, scratches: 6 });
+    }, repeat));
+}
+
+// Riveted dark wrought-iron / boiler plate texture
+export function ironTex(base = '#3a4248', seed = 1, repeat = [1, 1]) {
+  return memo('iron' + base + seed + repeat, () =>
+    tex(256, 256, (c, w, h) => {
+      const r = rng(seed);
+      c.fillStyle = base;
+      c.fillRect(0, 0, w, h);
+      // subtle brushed plate sheen + seam
+      c.strokeStyle = shade(base, -0.16);
+      c.lineWidth = 3;
+      c.strokeRect(6, 6, w - 12, h - 12);
+      // neat rows of rivets along plate edges
+      for (let i = 20; i <= w - 20; i += 28) {
+        for (const y of [18, h - 18]) {
+          c.fillStyle = shade(base, 0.14);
+          c.beginPath(); c.arc(i, y, 4.5, 0, 6.283); c.fill();
+          c.strokeStyle = INK; c.lineWidth = 1.6; c.stroke();
+        }
+      }
+      wear(c, w, h, r, { stains: 5, chips: 6, scratches: 8, dark: '20,18,22', light: '215,222,226' });
+    }, repeat));
+}
+
+// Organic curved anime/Ghibli tree with painted bark trunk, flared roots + layered cel leaf cards.
+export function canopyTree(g, B, x, y, z, o = {}) {
+  const {
+    h = 4.2, rBase = 0.34, rTop = 0.14, leanX = 0.35, leanZ = 0.1,
+    bark = '#a67b5b', seed = 1, canopyScale = 2.6, fruit = false, fruitColor = '#dce84a',
+    dark = '#1d5434', mid = '#3a8b45', light = '#94cc44',
+  } = o;
+  const r = rng(seed);
+  const barkMat = toonMap(barkTex(bark, seed));
+  // Flared organic root base (just like the beach tree base!)
+  B.cyl(barkMat, rBase * 0.92, rBase * 1.48, h * 0.18, x, y + h * 0.08, z, { hull: 0.032, seg: 12 });
+  const segs = 4;
+  let px = x, py = y, pz = z;
+  for (let i = 0; i < segs; i++) {
+    const t0 = i / segs, t1 = (i + 1) / segs;
+    const rb = rBase + (rTop - rBase) * t0;
+    const rt = rBase + (rTop - rBase) * t1;
+    const sh = h / segs;
+    const nx = x + leanX * Math.pow(t1, 1.35);
+    const ny = y + h * t1;
+    const nz = z + leanZ * Math.pow(t1, 1.35);
+    const mx = (px + nx) / 2, my = (py + ny) / 2, mz = (pz + nz) / 2;
+    const rz = -Math.atan2(nx - px, ny - py);
+    const rx = Math.atan2(nz - pz, ny - py);
+    B.cyl(barkMat, rt, rb, sh * 1.1, mx, my, mz, { rx, rz, hull: 0.03, seg: 12 });
+    px = nx; py = ny; pz = nz;
+  }
+  // 3 spreading upper boughs
+  for (const [sg, bOff] of [[-1, 0.2], [1, -0.15], [0.25, 0.45]]) {
+    const bx = px + sg * 0.82, by = py + 0.52, bz = pz + bOff;
+    B.cyl(barkMat, rTop * 0.42, rTop * 0.88, 1.65, (px + bx) / 2, (py + by) / 2, (pz + bz) / 2, {
+      rz: -sg * 0.92, hull: 0.024, seg: 9,
+    });
+  }
+  // Layered painted cel leaf cards around crown
+  const cardMat = new THREE.MeshBasicMaterial({
+    map: leafClusterTex(seed, { dark, mid, light, fruit, fruitColor, density: 48 }),
+    alphaTest: 0.42,
+    side: THREE.DoubleSide,
+  });
+  const cardMat2 = new THREE.MeshBasicMaterial({
+    map: leafClusterTex(seed + 17, { dark, mid, light, fruit: false, density: 44 }),
+    alphaTest: 0.42,
+    side: THREE.DoubleSide,
+  });
+  const crown = new THREE.Group();
+  crown.position.set(px, py + 0.28, pz);
+  const offsets = [
+    [0, 0.48, 0, 1.08, 0],
+    [-0.98, 0.2, 0.35, 0.95, 0.28],
+    [0.98, 0.28, 0.25, 0.98, -0.25],
+    [-0.48, 0.68, -0.45, 0.92, 0.15],
+    [0.58, 0.58, -0.4, 0.94, -0.2],
+    [0, -0.08, 0.68, 0.85, 0.05],
+  ];
+  offsets.forEach(([ox, oy, oz, sc, ry], idx) => {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(canopyScale * sc, canopyScale * sc),
+      idx % 2 === 0 ? cardMat : cardMat2,
+    );
+    m.position.set(ox * (canopyScale * 0.42), oy * (canopyScale * 0.38), oz * (canopyScale * 0.35));
+    m.rotation.set(-0.08 + (r() - 0.5) * 0.18, ry, (r() - 0.5) * 0.25);
+    crown.add(m);
+  });
+  g.add(crown);
+  return crown;
+}
+
+// Overhanging top-of-frame painted cel canopy cluster for vertical 9:16 depth framing.
+export function foregroundCanopy(g, x, y, z, o = {}) {
+  const { scale = 2.4, seed = 7, fruit = false, ry = 0, dark = '#1d5434', mid = '#3a8b45', light = '#94cc44' } = o;
+  const mat = new THREE.MeshBasicMaterial({
+    map: leafClusterTex(seed, { dark, mid, light, fruit, density: 50 }),
+    alphaTest: 0.42,
+    side: THREE.DoubleSide,
+  });
+  const grp = new THREE.Group();
+  grp.position.set(x, y, z);
+  grp.rotation.y = ry;
+  const m1 = new THREE.Mesh(new THREE.PlaneGeometry(scale, scale), mat);
+  const m2 = new THREE.Mesh(new THREE.PlaneGeometry(scale * 0.84, scale * 0.84), mat);
+  m2.position.set(scale * 0.36, -scale * 0.12, -0.12);
+  m2.rotation.z = -0.35;
+  grp.add(m1, m2);
+  g.add(grp);
+  return grp;
+}
+

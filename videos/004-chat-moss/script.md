@@ -1,6 +1,6 @@
 # The Railway That Floats on a Swamp
 
-Factwist video 004, approved by the user 2026-11-23. Format: mocked maker (old engineering). Hook formula: the baffling act. 214 words, 63.40 s of narration (Gemini `gemini-3.8-flash-tts`, voice Puck, one request, sped up x1.19 to 3.40 wps). Video length: 63.90 s (1917 frames at 30 fps). Title is 34 characters.
+Factwist video 004, approved by the user 2026-11-23. Format: mocked maker (old engineering). Hook formula: the baffling act. 214 words. Narration re-recorded 2026-11-24 with the locked ElevenLabs voice Alex (`yl2ZDV1MzN4HbQJbMihG`, speed 1.04): 72.7 s of speech at 177 wpm, used as generated. Video length: 73.22 s (2197 frames at 30 fps). Title is 34 characters.
 
 Status: locked after approval. Changing a word means new audio and new timing.
 
