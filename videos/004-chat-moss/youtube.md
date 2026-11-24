@@ -36,5 +36,5 @@ the railway that floats on a swamp, chat moss, chat moss railway, floating railw
 
 - Audience: not made for kids. Altered content: no (stylised animation of real events).
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
-- Visibility: public. Publish when ready; not yet uploaded.
+- Visibility: uploaded 2026-11-24 and scheduled public for 2026-11-25 12:00 PM New York (17:00 UTC): https://youtube.com/shorts/yWzd8OpRWRs. Custom thumbnail, captions and related video (001) set. Pin the source comment after it goes live.
 - Pinned comment: source link https://www.gutenberg.org/ebooks/27710 (Smiles, Ch. X: Chat Moss, the £270,000 estimate and the £28,000 cost).
