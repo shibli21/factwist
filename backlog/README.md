@@ -1,0 +1,58 @@
+# Factwist scripts for review
+
+Fifty scripts in the original backlog order. Each breakdown includes the narration, estimated Fenrir beat timings at 218 words per minute, Glossy Toy direction, source-linked fact notes and the editorial scores.
+
+Story fit is the 100-point topic rubric from the [virality research](../research_notes/Factwist%2050%20video%20ideas%20ranked/virality_evidence_and_taken_stories.md). The script score grades the writing against the [Ricks Clips study](../research/RicksClips3000/report.md). Both are editorial estimates. The freshness dimension uses the available competitor sample.
+
+| Rank | Script breakdown | Voiceover | Words | Story fit | Script score | Research note |
+|---:|---|---|---:|---:|---:|---|
+| 01 | [The Ship That Let the Ice Catch It](01-ship-built-for-ice/breakdown.md) | [Text](01-ship-built-for-ice/voiceover.txt) | 206 | 95/100 | 9.4/10 | The ship survived. The expedition did not reach the Pole. |
+| 02 | [The Floodgate That Saved a Village](02-floodgate-too-tall/breakdown.md) | [Text](02-floodgate-too-tall/voiceover.txt) | 227 | 95/100 | 9.2/10 | The tsunami overtopped the gate. Wave-height estimates differ. |
+| 03 | [The Car That Outran Its Own Tailwind](03-wind-car-beat-the-wind/breakdown.md) | [Text](03-wind-car-beat-the-wind/voiceover.txt) | 214 | 89/100 | 9.0/10 | Centres on the independently measured 2010 run. |
+| 04 | [The License Plate That Broke California's DMV](04-license-plate-null/breakdown.md) | [Text](04-license-plate-null/voiceover.txt) | 217 | 84/100 | 8.5/10 | The 2,500 notices are Barbour’s estimate. |
+| 05 | [The Ship That Plugged a Dike](05-ship-plugged-the-dike/breakdown.md) | [Text](05-ship-plugged-the-dike/voiceover.txt) | 211 | 97/100 | 9.3/10 | Any precise count of lives saved would be speculative. |
+| 06 | [The Fire That Saved a Firefighter](06-fire-to-escape-fire/breakdown.md) | [Text](06-fire-to-escape-fire/voiceover.txt) | 207 | 96/100 | 9.0/10 | The inquiry could not establish how many crewmen heard Dodge. |
+| 07 | [The Pointer That Stopped a Séance](07-tables-that-moved-themselves/breakdown.md) | [Text](07-tables-that-moved-themselves/voiceover.txt) | 208 | 92/100 | 8.9/10 | Faraday’s indicator is documented. The sitter is a composite. |
+| 08 | [The Man Who Bet Against a 90-Year-Old](08-bet-against-a-90-year-old/breakdown.md) | [Text](08-bet-against-a-90-year-old/voiceover.txt) | 211 | 81/100 | 8.8/10 | Accounts differ on the exact contract date. |
+| 09 | [Why They Dug Under the Leaning Tower](09-dug-under-leaning-tower/breakdown.md) | [Text](09-dug-under-leaning-tower/voiceover.txt) | 205 | 92/100 | 9.2/10 | The tower’s southward lean was reduced by roughly a tenth. |
+| 10 | [The Gym Horse That Beat a Prison Camp](10-wooden-horse-escape/breakdown.md) | [Text](10-wooden-horse-escape/voiceover.txt) | 215 | 97/100 | 9.1/10 | RAF records confirm the escape committee had doubts. |
+| 11 | [Why Bell-Ringers Rang Through Storms](11-church-bells-killed-ringers/breakdown.md) | [Text](11-church-bells-killed-ringers/voiceover.txt) | 220 | 94/100 | 8.7/10 | Historical tallies give different counting periods. |
+| 12 | [The Banknotes That Fooled Portugal](12-forger-banknotes-were-real/breakdown.md) | [Text](12-forger-banknotes-were-real/voiceover.txt) | 217 | 88/100 | 8.8/10 | Totals differ for notes printed, circulated and recovered. |
+| 13 | [The Air Brake That Stopped a Train](13-train-stopped-with-air/breakdown.md) | [Text](13-train-stopped-with-air/voiceover.txt) | 207 | 90/100 | 9.0/10 | The early wagon stop comes from a later recollection. |
+| 14 | [The Warship That Became an Island](14-warship-became-island/breakdown.md) | [Text](14-warship-became-island/voiceover.txt) | 211 | 89/100 | 8.4/10 | Geraldton and Fremantle were distinct arrivals. |
+| 15 | [The Doctor Who Fought Pellagra With Dinner](15-ate-scabs-to-save-the-south/breakdown.md) | [Text](15-ate-scabs-to-save-the-south/voiceover.txt) | 217 | 79/100 | 8.7/10 | Centres on the dietary evidence and the return of pellagra. |
+| 16 | [The Bank That Came in the Mail](16-bank-came-in-the-mail/breakdown.md) | [Text](16-bank-came-in-the-mail/voiceover.txt) | 209 | 88/100 | 8.8/10 | Parcels over the postal limit could be approved. |
+| 17 | [The River That Dug Its Own Channel](17-river-that-dug-its-channel/breakdown.md) | [Text](17-river-that-dug-its-channel/voiceover.txt) | 207 | 96/100 | 9.1/10 | The thirty-foot figure describes central depth in South Pass. |
+| 18 | [The Wooden Eagle That Heard Diplomats](18-the-thing-in-the-seal/breakdown.md) | [Text](18-the-thing-in-the-seal/voiceover.txt) | 205 | 88/100 | 8.6/10 | Agency accounts differ on the gift year. |
+| 19 | [Why Humans Can't Walk Straight Without Cues](19-cant-walk-straight/breakdown.md) | [Text](19-cant-walk-straight/voiceover.txt) | 208 | 80/100 | 8.3/10 | The roughly twenty-metre loops came from a separate blindfolded test. |
+| 20 | [The Brick That Tested America's Wine Ban](20-brick-beat-alcohol-ban/breakdown.md) | [Text](20-brick-beat-alcohol-ban/voiceover.txt) | 208 | 84/100 | 8.5/10 | The raid is documented. The outcome of the case is unclear. |
+| 21 | [The Ship That Sailed With a Hole](21-ship-sailed-with-a-hole/breakdown.md) | [Text](21-ship-sailed-with-a-hole/voiceover.txt) | 211 | 93/100 | 9.2/10 | Accounts disagree on the exact size of the tear. |
+| 22 | [The Warship That Escaped by Its Anchor](22-pulled-ship-by-anchor/breakdown.md) | [Text](22-pulled-ship-by-anchor/voiceover.txt) | 209 | 94/100 | 8.8/10 | The anchor gained time. Returning wind helped the ship pull away. |
+| 23 | [The Sideshow That Saved Premature Babies](23-sideshow-saved-babies/breakdown.md) | [Text](23-sideshow-saved-babies/voiceover.txt) | 209 | 93/100 | 9.0/10 | The reported number of infants in the fire rescue varies. |
+| 24 | [The Sandwich That Beat New York's Liquor Law](24-sandwich-beat-liquor-law/breakdown.md) | [Text](24-sandwich-beat-liquor-law/voiceover.txt) | 205 | 85/100 | 8.7/10 | The fight and the brick sandwich come from separate accounts. |
+| 25 | [The Church Designed Upside Down](25-church-designed-upside-down/breakdown.md) | [Text](25-church-designed-upside-down/voiceover.txt) | 206 | 86/100 | 8.8/10 | Only the lower church was completed. |
+| 26 | [The Nobel Medals Hidden in a Flask](26-dissolved-nobel-medals/breakdown.md) | [Text](26-dissolved-nobel-medals/voiceover.txt) | 214 | 94/100 | 9.0/10 | The archive finding aid names a different medal owner than Hevesy. |
+| 27 | [The Rocket Sled That Changed Car Safety](27-rocket-sled-seat-belts/breakdown.md) | [Text](27-rocket-sled-seat-belts/voiceover.txt) | 212 | 98/100 | 9.0/10 | Leaves out the alleged universal 18 g limit. |
+| 28 | [The Man Who Memorised a Game Show](28-memorised-a-game-show/breakdown.md) | [Text](28-memorised-a-game-show/voiceover.txt) | 229 | 83/100 | 8.0/10 | The two cash-plus-spin squares apply to round two. |
+| 29 | [The Little Boat That Outran the Navy](29-boat-gatecrashed-navy/breakdown.md) | [Text](29-boat-gatecrashed-navy/voiceover.txt) | 210 | 93/100 | 8.5/10 | Leaves out the unverified patrol-boat chase. |
+| 30 | [The Polka That Protected a Finnish City](30-polka-jammed-mines/breakdown.md) | [Text](30-polka-jammed-mines/voiceover.txt) | 207 | 86/100 | 8.0/10 | Sources differ on how long the broadcast continued. |
+| 31 | [Why Pilots Can't Trust Their Ears](31-pilots-cant-trust-ears/breakdown.md) | [Text](31-pilots-cant-trust-ears/voiceover.txt) | 217 | 92/100 | 8.5/10 | Uses Ocker’s documented demonstration. |
+| 32 | [The Name That Fooled Irish Police](32-irelands-worst-driver/breakdown.md) | [Text](32-irelands-worst-driver/voiceover.txt) | 218 | 80/100 | 8.0/10 | Uses the count in the police memo. |
+| 33 | [The Ship That Carried Winter to India](33-shipped-ice-to-tropics/breakdown.md) | [Text](33-shipped-ice-to-tropics/voiceover.txt) | 205 | 96/100 | 9.0/10 | The contemporary account identifies bark as the insulation. |
+| 34 | [The Forty Pigs That Broke a Castle](34-forty-fat-pigs/breakdown.md) | [Text](34-forty-fat-pigs/voiceover.txt) | 210 | 94/100 | 8.5/10 | The order survives. The precise use of the pigs is less certain. |
+| 35 | [The Bird That Quieted Japan's Bullet Train](35-bird-silenced-bullet-train/breakdown.md) | [Text](35-bird-silenced-bullet-train/voiceover.txt) | 205 | 92/100 | 8.5/10 | Uses Nakatsu’s description and the documented noise standard. |
+| 36 | [The Writer Who Beat the King's Lottery](36-voltaire-beat-the-lottery/breakdown.md) | [Text](36-voltaire-beat-the-lottery/voiceover.txt) | 206 | 83/100 | 8.0/10 | Winnings vary across accounts. |
+| 37 | [The Hood That Went Where Rescuers Fell](37-hood-into-poison-gas/breakdown.md) | [Text](37-hood-into-poison-gas/voiceover.txt) | 229 | 90/100 | 8.5/10 | The cutaway depicts the original firefighting design. |
+| 38 | [The Water That Broke a Wall of Sand](38-water-cannon-sand-wall/breakdown.md) | [Text](38-water-cannon-sand-wall/voiceover.txt) | 213 | 93/100 | 8.5/10 | Leaves out disputed breach estimates. |
+| 39 | [The Doctor Who Drank the Evidence](39-drank-bacteria-to-prove-it/breakdown.md) | [Text](39-drank-bacteria-to-prove-it/voiceover.txt) | 205 | 89/100 | 8.9/10 | The self-test showed gastritis. Later work established the ulcer connection. |
+| 40 | [The Free Flights That Swamped Hoover](40-free-flights-sank-hoover/breakdown.md) | [Text](40-free-flights-sank-hoover/voiceover.txt) | 208 | 80/100 | 9.0/10 | The company accounts attribute the ticket shortfall to demand exceeding forecasts. |
+| 41 | [The Bridge Too Flat to Stand](41-bridge-too-flat/breakdown.md) | [Text](41-bridge-too-flat/voiceover.txt) | 211 | 93/100 | 9.1/10 | Accounts differ on how the timber frame came away. |
+| 42 | [The Balloon That Carried Two Families](42-balloon-over-border/breakdown.md) | [Text](42-balloon-over-border/voiceover.txt) | 207 | 92/100 | 9.2/10 | Uses the participant’s account and the archives for the two landings. |
+| 43 | [He Cracked One Hand for Fifty Years](43-cracked-one-hand/breakdown.md) | [Text](43-cracked-one-hand/voiceover.txt) | 209 | 84/100 | 8.7/10 | The fifty-year duration comes from the published self-test. |
+| 44 | [The Pudding That Bought a Million Miles](44-pudding-bought-miles/breakdown.md) | [Text](44-pudding-bought-miles/voiceover.txt) | 209 | 84/100 | 9.0/10 | Interviews give different pudding cup counts. |
+| 45 | [The Lighthouse Screwed Into the Sea](45-screwed-lighthouses-into-sea/breakdown.md) | [Text](45-screwed-lighthouses-into-sea/voiceover.txt) | 210 | 93/100 | 9.0/10 | The Maplin foundations came first. Wyre’s light went into service first. |
+| 46 | [The Steamer That Carried Sixteen to Freedom](46-stole-a-warship/breakdown.md) | [Text](46-stole-a-warship/voiceover.txt) | 207 | 86/100 | 9.2/10 | Centres on the white sheet and the documented encounter with the Union ship. |
+| 47 | [The Falling Cat That Baffled Physicists](47-falling-cat-broke-physics/breakdown.md) | [Text](47-falling-cat-broke-physics/voiceover.txt) | 212 | 84/100 | 8.8/10 | The bend sequence is from Kane and Scher’s two-body model. |
+| 48 | [Why Fining Late Parents Made Them Later](48-fining-late-parents/breakdown.md) | [Text](48-fining-late-parents/voiceover.txt) | 206 | 74/100 | 8.6/10 | The rise in lateness is measured. The reason is a hypothesis. |
+| 49 | [The Lamp That Faced Explosive Gas](49-flame-into-explosive-gas/breakdown.md) | [Text](49-flame-into-explosive-gas/voiceover.txt) | 207 | 92/100 | 9.0/10 | The first lamp avoided an explosion but gave poor light. |
+| 50 | [The Tunnel Copied From a Shipworm](50-tunnel-copied-from-worm/breakdown.md) | [Text](50-tunnel-copied-from-worm/voiceover.txt) | 207 | 92/100 | 9.1/10 | Brunel described the shipworm inspiration in a letter. |

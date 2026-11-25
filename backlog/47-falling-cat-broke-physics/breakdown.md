@@ -33,7 +33,7 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
   - Scrub along the frames in order, with the hands out of contact.
 - **0:40.2–0:44.0 (Payoff)** — *“The cat changed shape in the air, turned over and landed on its feet.”*
   - Play the arc once at speed, then freeze on its feet.
-- **0:44.0–0:56.7 (Mechanism)** — *“Here is the trick. The front and back can move against each other. The spine bends in a sequence, to one side, then back, then to the other side. By the time the body returns to its starting shape, the whole cat faces the other way.”*
+- **0:44.0–0:56.7 (Mechanism)** — *“Here is the trick. The front and back can move against each other. The spine bends in a sequence, to one side, then back, then to the other side. By the time the body returns to its starting shape, the cat has its feet pointing down.”*
   - Use Kane and Scher's bend sequence in a two-part cutaway.
 - **0:56.7–0:58.3 (Ending)** — *“The cat bent. The rules held.”*
   - Close on the upright silhouette.
@@ -67,7 +67,7 @@ The voice saying the cat pushes off is a dramatised speaker. The Nature account 
 
 ### 10) FULL SCRIPT
 
-A French scientist dropped a cat upside down and photographed the fall. You see, in Paris in 1894, Étienne-Jules Marey had a camera that could take one picture after another fast enough to catch a falling cat. He wanted to see how the animal landed on its feet when its back started out pointing towards the floor. The naked eye could catch the landing. The pictures would show the middle. There was an easy answer. It pushes off the hands, a sceptic could say. Give it a little turn at the start, and of course it'll keep turning. That was a good answer for anything shaped like a solid block. Marey showed his pictures to the Academy. In the first pictures the cat had already left the hands. Now watch the body between those frames. The sceptic would have to find his push somewhere in there. The cat changed shape in the air, turned over and landed on its feet. Here is the trick. The front and back can move against each other. The spine bends in a sequence, to one side, then back, then to the other side. By the time the body returns to its starting shape, the whole cat faces the other way. The cat bent. The rules held.
+A French scientist dropped a cat upside down and photographed the fall. You see, in Paris in 1894, Étienne-Jules Marey had a camera that could take one picture after another fast enough to catch a falling cat. He wanted to see how the animal landed on its feet when its back started out pointing towards the floor. The naked eye could catch the landing. The pictures would show the middle. There was an easy answer. It pushes off the hands, a sceptic could say. Give it a little turn at the start, and of course it'll keep turning. That was a good answer for anything shaped like a solid block. Marey showed his pictures to the Academy. In the first pictures the cat had already left the hands. Now watch the body between those frames. The sceptic would have to find his push somewhere in there. The cat changed shape in the air, turned over and landed on its feet. Here is the trick. The front and back can move against each other. The spine bends in a sequence, to one side, then back, then to the other side. By the time the body returns to its starting shape, the cat has its feet pointing down. The cat bent. The rules held.
 
 ### 11) SCORES
 

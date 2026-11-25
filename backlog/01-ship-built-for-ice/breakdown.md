@@ -25,7 +25,7 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
 
 - **0:00.0–0:03.6 (Hook)** — *“He sailed into Arctic ice and waited for it to trap his ship.”*
   - Drive the bow head-on into a white lead.
-- **0:03.6–0:14.3 (Setup)** — *“You see, in 1893, Fridtjof Nansen wanted to cross the frozen Arctic Ocean. Another ship, the Jeannette, had been crushed north of Siberia. Years later, bits of the wreck washed up off Greenland. The ice had carried it across.”*
+- **0:03.6–0:14.3 (Setup)** — *“You see, in 1893, Fridtjof Nansen wanted to cross the frozen Arctic Ocean. Another ship, the Jeannette, had been crushed north of Siberia. Years later, bits of the wreck turned up off Greenland. The ice had carried it across.”*
   - Track a fragment from Siberia to Greenland.
 - **0:14.3–0:24.8 (Opposition)** — *“Nansen looked at that wreckage and saw a route. If the ice could carry a broken ship, why couldn't it carry a whole one? The critics could think of one reason. The ice will crush your ship too.”*
   - Lay the route beside the crushed wreck on a lecture table.
@@ -68,7 +68,7 @@ The unnamed critic and his line are dramatised from objections recorded by Nanse
 
 ### 10) FULL SCRIPT
 
-He sailed into Arctic ice and waited for it to trap his ship. You see, in 1893, Fridtjof Nansen wanted to cross the frozen Arctic Ocean. Another ship, the Jeannette, had been crushed north of Siberia. Years later, bits of the wreck washed up off Greenland. The ice had carried it across. Nansen looked at that wreckage and saw a route. If the ice could carry a broken ship, why couldn't it carry a whole one? The critics could think of one reason. The ice will crush your ship too. So Nansen and shipbuilder Colin Archer built the Fram. She steamed north and froze in. Then the floes squeezed so hard that ice piled up beside the deck. For the critic, this was the moment the hull should split. Instead, the crew felt the ship rise. The ice was sliding underneath. Nansen and a companion eventually left on sledges, but the crew stayed with the ship. In 1896, she came out into open water. Here is the trick. Ice can catch a ship by its sides and crush it. The Fram's hull curved inwards underneath. When the slabs pressed together, she squeezed up between them like a pip between your fingers. The trap carried them across.
+He sailed into Arctic ice and waited for it to trap his ship. You see, in 1893, Fridtjof Nansen wanted to cross the frozen Arctic Ocean. Another ship, the Jeannette, had been crushed north of Siberia. Years later, bits of the wreck turned up off Greenland. The ice had carried it across. Nansen looked at that wreckage and saw a route. If the ice could carry a broken ship, why couldn't it carry a whole one? The critics could think of one reason. The ice will crush your ship too. So Nansen and shipbuilder Colin Archer built the Fram. She steamed north and froze in. Then the floes squeezed so hard that ice piled up beside the deck. For the critic, this was the moment the hull should split. Instead, the crew felt the ship rise. The ice was sliding underneath. Nansen and a companion eventually left on sledges, but the crew stayed with the ship. In 1896, she came out into open water. Here is the trick. Ice can catch a ship by its sides and crush it. The Fram's hull curved inwards underneath. When the slabs pressed together, she squeezed up between them like a pip between your fingers. The trap carried them across.
 
 ### 11) SCORES
 

@@ -35,16 +35,16 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
   - Lift the temporary weights out of frame as the indicator holds steady.
 - **0:43.5–0:54.5 (Mechanism)** — *“Here is the trick. The crew dug on the higher side. They left little spaces under its edge. The soil above those spaces settled, lowering the high side, like letting one leg of a tilted table sink into a rug.”*
   - Match the cutaway to a small table on a soft surface.
-- **0:54.5–0:56.1 (Ending)** — *“The tower leaned a little less.”*
+- **0:54.5–0:56.4 (Ending)** — *“The tower leaned just a little less.”*
   - Settle on the visibly still-leaning tower.
 
 ### 6) ENDING
 
-*“The tower leaned a little less.”*
+*“The tower leaned just a little less.”*
 
 ### 7) LENGTH & PACING
 
-204 words at 218 wpm gives about 56.1 seconds of narration. Beat timings are estimates.
+205 words at 218 wpm gives about 56.4 seconds of narration. Beat timings are estimates.
 
 ### 8) WHY IT HOLDS ATTENTION
 
@@ -68,7 +68,7 @@ The worried visitor is a composite. The engineer's lead weights were temporary a
 
 ### 10) FULL SCRIPT
 
-They dug soil out from under the Leaning Tower of Pisa to save it. You see, in 1990, Italy closed the tower to visitors. The stone tower leaned south, and it was still moving. The ground below the low side was carrying more of the weight. A little more tilt could make a very big difference. Engineer John Burland and the team set heavy lead weights on the high side to help hold it. Then came the odd part. They wanted to take soil away. A worried visitor might have said, it's already falling. Don't dig underneath it. The team tried it a little at a time and watched the measurements. The visitor would have had to look very closely. Nothing lurched. But the top began to move north, away from the side it had been leaning towards. By 2001 the engineers had taken away about a tenth of the lean. And the lead weights could come off. Here is the trick. The crew dug on the higher side. They left little spaces under its edge. The soil above those spaces settled, lowering the high side, like letting one leg of a tilted table sink into a rug. The tower leaned a little less.
+They dug soil out from under the Leaning Tower of Pisa to save it. You see, in 1990, Italy closed the tower to visitors. The stone tower leaned south, and it was still moving. The ground below the low side was carrying more of the weight. A little more tilt could make a very big difference. Engineer John Burland and the team set heavy lead weights on the high side to help hold it. Then came the odd part. They wanted to take soil away. A worried visitor might have said, it's already falling. Don't dig underneath it. The team tried it a little at a time and watched the measurements. The visitor would have had to look very closely. Nothing lurched. But the top began to move north, away from the side it had been leaning towards. By 2001 the engineers had taken away about a tenth of the lean. And the lead weights could come off. Here is the trick. The crew dug on the higher side. They left little spaces under its edge. The soil above those spaces settled, lowering the high side, like letting one leg of a tilted table sink into a rug. The tower leaned just a little less.
 
 ### 11) SCORES
 
