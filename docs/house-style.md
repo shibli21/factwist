@@ -1,6 +1,6 @@
 # Factwist house style: Glossy Toy
 
-The fixed look of every Factwist video from `005-missing-bullet-holes-v2` on. The user approved it on 2026-11-26 ("definitely the new look is better"), with one change: keep the first house style's long shots. The pipeline that uses it is in `CLAUDE.md`. Videos 001 to 015 use the earlier look, described in `docs/house-style-painted-cel.md`; they are not remade.
+The fixed look of every Factwist video from `005-missing-bullet-holes` on. The user approved it on 2026-11-26 ("definitely the new look is better"), with one change: keep the first house style's long shots. The pipeline that uses it is in `CLAUDE.md`. Videos 001 to 004 and 006 to 015 use the earlier look, described in `docs/house-style-painted-cel.md`; they are not remade.
 
 In one line: **a glossy, physically lit toy world with no outlines, peopled by flat two-tone stickmen with a near-black ink line, filmed in one long flight per place.**
 
@@ -45,7 +45,7 @@ The look is matched to one video, Segment Zero's train Short, measured in `resea
 
 ## Words on screen
 
-- **Captions:** Poppins ExtraBold (`engine/assets/fonts/`, OFL), sentence case with punctuation, 1 to 2 words, white with a black outline, centred 69% down, no pop. `captions.py` does this for any `look: 'toy'` video.
+- **Captions:** Poppins ExtraBold (`engine/public/fonts/`, OFL), sentence case with punctuation, 1 to 2 words, white with a black outline, centred 69% down, no pop. `captions.py` does this for any `look: 'toy'` video.
 - **Pill labels** (`labels.js`): navy pills with a coloured rim and an optional icon, for numbers and verdicts, popping up on their word (`1943`, `TOO HEAVY`, `78 HITS`).
 - **X-ray** (`xray()`): a see-through glowing copy of the hero prop for the mechanism reveal.
 - **Signs in the world** for places and names (`signTex`). No corner channel name.
@@ -66,6 +66,6 @@ The look is matched to one video, Segment Zero's train Short, measured in `resea
 
 ## Known gaps
 
-- The office in 005-v2 poses its seated people with hand-written code blended into the timeline, not timeline actions alone.
-- No crowds yet. No thumbnail or brand art in this look yet (`brand/` still shows the earlier look).
+- The office in 005 poses its seated people with hand-written code blended into the timeline, not timeline actions alone.
+- No crowds yet.
 - three.js has no ray-traced bounce light, so this is about 85 to 90% of the target's look.

@@ -1,4 +1,4 @@
-// 005-v2 place: the AIRFIELD at golden hour. Four spots along one apron, each with its own acting:
+// 005 place: the AIRFIELD at golden hour. Four spots along one apron, each with its own acting:
 //   HERO    x = 0      shots 1 and 2    Wald counts the holes, then points at the clean engine
 //   WEIGH + ROW  x = -116 to -86   one flight: armour on the weighbridge, TOO HEAVY, then along the apron to the
 //                officers, the dot chart, and steel over the clusters

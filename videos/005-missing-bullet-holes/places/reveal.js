@@ -1,4 +1,4 @@
-// 005-v2 place: the REVEAL. A dark stage where Wald's worked example is shown with toys:
+// 005 place: the REVEAL. A dark stage where Wald's worked example is shown with toys:
 //   shot 14  a cyan x-ray bomber: 78 hits light up on the body, then 39 on the engines
 //   shot 15  twenty toy bombers, each hit once on the body: one goes down           (1 in 20)
 //   shot 16  ten toy bombers, each hit once on an engine: four go down               (nearly 4 in 10)

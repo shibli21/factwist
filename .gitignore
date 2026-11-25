@@ -36,6 +36,8 @@ videos/*/out/*
 # Scratch that the agy CLI wrote while watching videos (frames, audio, helper scripts)
 research/*/*
 !research/*/report.md
+!research/*/style-study.md
+!research/*/top5.md
 !research/*/video-review.md
 !research/*/shorts.json
 !research/*/details.json

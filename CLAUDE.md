@@ -6,7 +6,7 @@ How to make Factwist videos in this workspace. This file is the single source of
 
 **Factwist** (`@Factwist`, tagline "True stories with a twist.") posts vertical 9:16 YouTube Shorts: one-minute true stories with a mechanism reveal, in the **Glossy Toy** look (a glossy, physically lit toy world with no outlines, flat two-tone stickmen with a near-black ink line, one long camera flight per place). The story formula comes from the channel Ricks Clips, taken apart in `research/RicksClips3000/report.md`; the look is matched to Segment Zero's train Short, measured in `research/SegmentZero/style-study.md`.
 
-- The look changed on 2026-11-26 (user's decision). `videos/005-missing-bullet-holes-v2` is the first video in it and the worked example. Videos 001 to 015 use the earlier Painted Cel look and the old kit; they are not remade, and their look is described in `docs/house-style-painted-cel.md`.
+- The look changed on 2026-11-26 (user's decision). `videos/005-missing-bullet-holes` is the first video in it and the worked example (it was rebuilt in the new look; its first Painted Cel version is in git history). Videos 001 to 004 and 006 to 015 use the earlier Painted Cel look and the old kit; they are not remade, and their look is described in `docs/house-style-painted-cel.md`.
 
 - The folder is still named `Quipwick`, the channel's first name. Only the folder keeps that name.
 - The handle `@Factwist` had no channel on it on 2026-11-23. It may not be claimed yet.
@@ -17,20 +17,20 @@ How to make Factwist videos in this workspace. This file is the single source of
 ```
 CLAUDE.md
 ideas.md                 backlog of video ideas, in the order to make them
-brand/                   avatar, banner, watermark, mascot, colours; BRAND.md, CHANNEL.md (still the earlier look)
+brand/                   avatar, banner, watermark, mascot, colours; BRAND.md, CHANNEL.md; build.py renders them all from the 3D Twist
 docs/house-style.md      the fixed look: world, people, animation, camera, words on screen, common faults
-docs/house-style-painted-cel.md   the earlier look (videos 001 to 015)
+docs/house-style-painted-cel.md   the earlier look (videos 001 to 004 and 006 to 015)
 docs/stickman-skill.md   maintaining the stickman skill the pipeline borrows from
 research/<handle>/       competitor studies: report.md, video-review.md, style-study.md, agy/ notes, sheets/
 engine/                  ONE Remotion + three.js project for every video
   src/kit/toy/           the look: mat.js (paint, metal, ink), env.js (moods, sky), post.js, stage.jsx, camera.js (makeShots),
                          parts.js (props, scatter), fx.js (smoke, dust, sparks), labels.js (pills, x-ray), furniture.js
   src/kit/actor/         the animation framework: core.js, timeline.js, actions.js, face.js, wardrobe.js, skins/
-  src/kit/*.js           the old kit, kept so 001 to 015 still render (kit.js, char.js, camera.js, post.js, stage.jsx)
-  src/gym/               test scenes: stickman sheets, the action reel
+  src/kit/*.js           the old kit, kept so the earlier videos still render (kit.js, char.js, camera.js, post.js, stage.jsx)
+  src/gym/               test scenes: stickman sheets, the action reel, the brand pictures
   src/index.jsx          registers every videos/*/video.js and every gym scene automatically
   test/                  maths tests for the animation framework (`bun test`)
-  assets/fonts/, public/fonts/   Poppins ExtraBold (OFL) for captions and labels
+  public/fonts/          Poppins ExtraBold (OFL) for captions, labels, thumbnails and the wordmark
   tools/                 new-video.mjs, narrate.py, stills.mjs, render.mjs, captions.py, gym.mjs, thumbnail.mjs, mixlib.py
   template/              the files a new video starts from (a working Glossy Toy starter)
 videos/<NNN-slug>/       one folder per video
@@ -41,7 +41,7 @@ videos/<NNN-slug>/       one folder per video
   out/final.mp4
 ```
 
-`videos/005-missing-bullet-holes-v2/` is the complete worked example. Read its `scene.js`, `timing.js`, `places/airfield.js` (every part of the kit and the timeline) and `sounds.py` before building a new video.
+`videos/005-missing-bullet-holes/` is the complete worked example. Read its `scene.js`, `timing.js`, `places/airfield.js` (every part of the kit and the timeline) and `sounds.py` before building a new video.
 
 ## Rules that hold for every video
 
@@ -97,7 +97,7 @@ Run commands from the workspace root unless a step says `engine/`.
 
 ### 2. Write the script, then stop for approval
 - `node engine/tools/new-video.mjs NNN-slug` (run in `engine/`; next free number).
-- Write `videos/NNN-slug/script.md`: beat table (place, line, on screen), rulebook check against the numbers above, fact map with sources, "left out on purpose", "wording to watch". Use `videos/005-missing-bullet-holes-v2/script.md` as the pattern.
+- Write `videos/NNN-slug/script.md`: beat table (place, line, on screen), rulebook check against the numbers above, fact map with sources, "left out on purpose", "wording to watch". Use `videos/005-missing-bullet-holes/script.md` as the pattern.
 - Simple words, one idea per sentence, concrete numbers and names. Group neighbouring sentences into places: each place is one flight.
 - Write `voiceover.txt`: the exact words only, one paragraph.
 - **Ask the user to approve the script** (AskUserQuestion, script in the preview). Make edits if asked and ask again. This is the one stop.
@@ -140,8 +140,8 @@ Run commands from the workspace root unless a step says `engine/`.
 - To change only the sound later: `python videos/NNN-slug/sounds.py`. The picture is not rendered again.
 - `render.mjs` renders at 1080x1920 (about 5 minutes for a minute of video on this PC), burns word captions into the picture (`tools/captions.py`: Poppins ExtraBold, sentence case, 1 to 2 words, white with a black outline, 69% down) and writes `out/captions.en.srt` for upload.
 - Check `final.mp4` with `ffprobe` (1080x1920, 30 fps, expected length, an audio stream) and a contact sheet taken from it with several frames along every flight. Look at the sheet.
-- **Thumbnail:** `node tools/thumbnail.mjs NNN-slug --frame N --text "LINE ONE|LINE *TWO*"` (in `engine/`) writes `out/thumbnail.jpg` (1080x1920) from the one channel template (its badge still shows the earlier brand art). Pick the frame like Ricks Clips: a character in trouble, mid-action, centre, beside the story's strange object; a hook of 2 to 4 words that raises the question the title answers, one key word in gold. Try two or three frames and keep the strongest.
-- **Publish file:** write `youtube.md` (title, description with the Kevin MacLeod credit, tags, thumbnail, settings, pinned source) like `videos/005-missing-bullet-holes-v2/youtube.md`.
+- **Thumbnail:** `node tools/thumbnail.mjs NNN-slug --frame N --text "LINE ONE|LINE *TWO*"` (in `engine/`) writes `out/thumbnail.jpg` (1080x1920) from the one channel template (Poppins ExtraBold for a `look: 'toy'` video). Pick the frame like Ricks Clips: a character in trouble, mid-action, centre, beside the story's strange object; a hook of 2 to 4 words that raises the question the title answers, one key word in gold. Try two or three frames and keep the strongest.
+- **Publish file:** write `youtube.md` (title, description with the Kevin MacLeod credit, tags, thumbnail, settings, pinned source) like `videos/005-missing-bullet-holes/youtube.md`.
 - Delete `out/silent.mp4`, test renders and still frames once `final.mp4` is checked; the user wants only the final video kept.
 - Mark the idea as made in `ideas.md`. Report as the rules above require.
 
@@ -166,7 +166,7 @@ Limits to state every time: audience and revenue figures are not public; a befor
 - **Gemini narration (legacy fallback only):** `.claude/skills/directing-stickman-videos/scripts/gemini-tts.mjs`. Keys are Windows user environment variables `GEMINI_API_KEY_1..3`; never print them. Only use if explicitly requested with `--provider gemini`.
 - **Transcription:** Python `faster_whisper` (model `base.en`, on the CPU), used by `narrate.py`.
 - **Remotion** renders with `--gl=angle` on this PC's graphics card. Node 24, bun, ffmpeg and yt-dlp are installed. On this PC `ffprobe -of csv` ends lines with a trailing comma and CR.
-- **Brand assets (earlier look, redraw pending):** `brand/avatar-800.png` is the `00_clean_base` Twist avatar and `brand/watermark-150.png` is that avatar in an even ink ring; both are locked and `node brand/build.mjs` never overwrites them. It redraws the mascot, banner, short frame, palette and tokens from code in the clean stroke.
+- **Brand assets:** `python brand/build.py` (from the workspace root) renders Twist from `engine/src/gym/brand.video.js` and writes the avatar, watermark, mascot, banner, palette and tokens in the Glossy Toy look. Redrawn on 2026-11-26; the earlier art is in git history. Nothing has been uploaded to the channel yet.
 
 ## Installed skills
 
@@ -179,12 +179,11 @@ Limits to state every time: audience and revenue figures are not public; a befor
 
 - Nobody has confirmed sound sync by ear; placement is by word times and loudness measurements.
 - Generated sounds do not always match the request (the "four creaks" swing came out as one swell). Check each one's loudness shape before placing it.
-- 005-v2 was checked on stills and frames from the final file only; nobody has watched it in motion. Its mix measures -15.2 LUFS against the -14 target.
+- 005 was checked on stills and frames from the final file only; nobody has watched it in motion. Its mix measures -15.2 LUFS against the -14 target.
 - The Glossy Toy look is less saturated than its target on wide exteriors, its forest is chunkier, and it has no bounce light.
-- The brand art, the thumbnail badge and Twist are still drawn in the earlier look.
-- No crowds in the animation framework yet. The office in 005-v2 poses its seated people with hand-written code blended into the timeline.
+- No crowds in the animation framework yet. The office in 005 poses its seated people with hand-written code blended into the timeline.
 - Subagents hit the account's weekly usage limit on 2026-11-26 while building sets; large builds may have to be done in the main session.
 - Alex's pace varies from take to take: 177 wpm at speed 1.04 (004); 202 wpm at 1.09 (005); and at 1.06, 192, 193, 176, 200 and 189 wpm (006 to 010). About 1.06 lands nearest 185 wpm, so pass `--speed 1.06`; the tool default is still 1.09.
 - The ElevenLabs account is on the free tier (10,000 credits a month, about 1,150 per narration). It ran out on 2026-11-25 while narrating 010; the quota resets about 2026-12-24. Check `elevenlabs user subscription get` before starting a video. 006 to 010 use library sounds only for this reason.
 - 011 to 015 are narrated with Gemini voice Puck (`narrate.py NNN --provider gemini --voice Puck`), the user's one-off choice on 2026-11-25 while ElevenLabs had no credits; Alex stays the locked voice. Puck came back at 166 to 194 wpm.
-- 001 to 015 are in the earlier Painted Cel look (old kit, 720x1280). 006 to 015 were built in batches with one round of still checks each; watch each before uploading.
+- 001 to 004 and 006 to 015 are in the earlier Painted Cel look (old kit, 720x1280). 006 to 015 were built in batches with one round of still checks each; watch each before uploading.

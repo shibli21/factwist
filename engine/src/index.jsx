@@ -7,7 +7,8 @@ import { makeToyClip } from './kit/toy/stage.jsx';
 
 const ctx = require.context('../../videos', true, /^\.\/[^/]+\/video\.js$/);
 const gym = require.context('./gym', false, /\.video\.js$/);
-const videos = [...ctx.keys().map((k) => ctx(k).default), ...gym.keys().map((k) => gym(k).default)];
+// a gym file may export more than one scene (default plus named exports that have an id)
+const videos = [...ctx.keys().map((k) => ctx(k).default), ...gym.keys().flatMap((k) => Object.values(gym(k)).filter((v) => v && v.id && v.buildWorld))];
 
 const Root = () => (
   <>

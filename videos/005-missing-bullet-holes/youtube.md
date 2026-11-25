@@ -1,6 +1,6 @@
 # YouTube upload: 005-missing-bullet-holes
 
-Files: `out/final.mp4` (720x1280, 30 fps, 66.5 s, burned-in captions), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 66.5 s, burned-in captions), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (35 characters)
 
@@ -29,8 +29,8 @@ the bullet holes that weren't there, abraham wald, survivorship bias, survivor b
 ## Thumbnail
 
 - Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
-- If it is missing, pick the frame at about 0:03.3 in the frame selector (Wald with his tally beside the holed bomber). It is the same moment as the thumbnail (frame 100).
-- Every Factwist thumbnail uses the same template (`engine/tools/thumbnail.mjs`); see `brand/BRAND.md`. Text: THE *MISSING* / BULLET HOLES.
+- If it is missing, pick the frame at about 0:04.2 in the frame selector (Wald on the wing above the clean engine). It is the thumbnail's own moment (frame 128).
+- Text: THE *MISSING* / BULLET HOLES. Made with `node tools/thumbnail.mjs 005-missing-bullet-holes --frame 128 --text "THE *MISSING*|BULLET HOLES"`.
 
 ## Settings
 
@@ -38,3 +38,11 @@ the bullet holes that weren't there, abraham wald, survivorship bias, survivor b
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
 - Visibility: not uploaded yet.
 - Pinned comment: source link https://www.ams.org/samplings/feature-column/fc-2016-06 (Casselman, "The Legend of Abraham Wald": what is documented and what is legend).
+
+## Known faults (checked on stills and on frames from the final file; nobody has watched it in motion or listened)
+
+- Opening: Wald's face is in near-profile while he counts; the mechanic's cap sits low in the frame under the caption.
+- The sky formation is small in frame; in the "never came back" view the planes are seen from behind into the sun and read pale.
+- The one hard cut is inside the second sky passage (the planes are laid out differently for the two views).
+- One caption runs two sentences together ("back. Here is").
+- The mix measures -15.2 LUFS (target -14).

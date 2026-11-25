@@ -6,6 +6,7 @@ Paste the music line into the video description; the licence requires it.
 - Birds: isaiah658 (`birds-isaiah658_0.ogg`), CC0 (opengameart.org). No credit required.
 - Metal, plank and punch impacts, footsteps on wood: Kenney Impact Sounds, CC0 (kenney.nl); rubberduck (`sfx100v2_*`), CC0 (opengameart.org). No credit required.
 - Ticks and drops: Kenney Interface Sounds, CC0. Paper and book sounds: Kenney RPG Audio, CC0. No credit required.
+- Whip-pan swishes: artisticdude, Swishes Sound Pack, CC0 (opengameart.org). No credit required.
 - Fire: antum (`fire-1.wav`), CC0 (opengameart.org). No credit required.
 - Generated with ElevenLabs sound effects (`eleven_text_to_sound_v3`) on 2026-11-25, five requests, files in `audio/sfx/`: `bomber-drone.mp3`, `flak-bursts.mp3`, `plane-going-down.mp3`, `bullet-hits.mp3`, `bomber-landing.mp3`.
   - `flak-bursts.mp3` was asked for as four bursts and came back as one (measured), so the mix places it once per puff on screen.

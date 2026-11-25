@@ -1,5 +1,5 @@
 // One place: its set, its acting and its ONE camera flight. Everything is a pure function of t (frames render out of order).
-// See videos/005-missing-bullet-holes-v2/places/ for full examples (airfield.js uses every part of the kit).
+// See videos/005-missing-bullet-holes/places/ for full examples (airfield.js uses every part of the kit).
 import * as THREE from 'three';
 import { mapped, paint } from '@kit/toy/mat.js';
 import { M, at, rbox, drum, crate, pebbles, tufts, forestHill, concreteTex, grassTex } from '@kit/toy/parts.js';

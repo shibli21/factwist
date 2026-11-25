@@ -1,53 +1,47 @@
-# Factwist brand kit — Painted Cel 2.5D Diorama (v2)
+# Factwist brand kit: Glossy Toy
 
-> The videos moved to the **Glossy Toy** look on 2026-11-26 (`docs/house-style.md`). This kit still shows the earlier look; the redraw waits for the user's approval of a new Twist. A first draft is `brand/drafts/twist-glossy-toy.png`.
-
-Name chosen 2026-11-23; aesthetic & avatar upgraded 2026-11-24 to the verified **Blender 3D Eevee NPR Painted Cel 2.5D Diorama** style (see `docs/house-style-painted-cel.md`, `docs/aesthetic-prompt-bible.md`, and `docs/style-reference-beach.png`). Channel text to paste into YouTube is in `CHANNEL.md`.
+Name chosen 2026-11-23. Redrawn on 2026-11-26 in the **Glossy Toy** look the videos use (`docs/house-style.md`). The earlier Painted Cel art is in git history. Channel text to paste into YouTube is in `CHANNEL.md`.
 
 - **Line:** True stories with a twist.
-- **Mascot & Avatar (`avatar-800.png`):** **Twist**, Factwist's charismatic 3D cel-shaded pill-bean storyteller. Smooth bright ivory-white round head (`#faf8f5`) with crisp, thin, even `00_clean_base` outline (`#2b232c`), warm sunlit rim light on the upper-left, soft cool blue-grey crescent shadow (`#d4dbe8`) on the right curve, sleek swept-back dark espresso hair tuft with ONE subtle golden-amber accent curl lock (`#f5be32`), expressive raised eyebrow + lively knowing grin + soft rosy pink cheek blushes, deep-teal collared storyteller jacket (`#1f8a88`), golden-orange tie (`#f59e2d`), golden gear lapel pin, and thin angular sunlit rim-lit stick arm holding up a tiny glowing golden lightbulb-key against a bright sunlit anime cerulean sky framed with creamy bokeh green foliage.
-- **Wordmark:** `FACTWIST` in Archivo Black, crisp ivory-cream with a bold `#2b232c` ink outline and subtle drop shadow. The middle `T`, shared by "fact" and "twist", is flame-gold (`#f5be32`) and tilted.
-- **Look:** Blender 3D Eevee NPR hand-painted 2.5D anime-storybook diorama worlds (luminous cerulean skies, fine layered 3-tone cel foliage canopies, moody sunset/night/blueprint story beats, heavy creamy foreground bokeh), 3D-lit armless pill-bean stick characters in dynamic poses, camera always moving.
+- **Mascot:** **Twist**, a Factwist stickman: off-white ball head with the near-black ink line, a knowing half-lidded smirk, dark hair with one golden fringe, deep-teal jacket, golden-orange tie, gold lapel pin and pocket square, holding up a lit bulb. He is the same 3D character the videos use, so he can appear in any of them (`TWIST` and `makeTwist()` in `engine/src/gym/brand.video.js`).
+- **Wordmark:** `FACTWIST` in Poppins ExtraBold, cream with an ink outline. The middle `T`, shared by "fact" and "twist", is gold and tilted.
+- **Look:** a glossy, physically lit toy world with no outlines; flat two-tone stickmen with an ink line; golden-hour light.
 
 ## Files
 
+Every file below is written by one command, from the workspace root: `python brand/build.py` (about a minute). Change Twist in `brand.video.js`; change words and colours in `build.py`.
+
 | File | Use | Size |
 |---|---|---|
-| `avatar-800.png` | Channel picture — new 3D Painted Cel Twist avatar (circle-crop safe) | 800 × 800 |
-| `banner-2560x1440.png` | Channel banner; name and line sit inside the 1546 × 423 safe centre | 2560 × 1440 |
-| `watermark-150.png` | Circular transparent video watermark derived from the new 3D avatar | 150 × 150 |
-| `mascot-twist.png` | Twist code-rendered reference pose, transparent | 900 × 1400 |
-| `docs/style-reference-beach.png` | Verified 1:1 prompt-recreated 9:16 visual benchmark frame | 1080 × 1920 |
-| `palette.png`, `brand-tokens.json` | Colours, mood presets, and type tokens for people and code | |
+| `avatar-800.png` | Channel picture (circle-crop safe) | 800 x 800 |
+| `watermark-150.png` | Video watermark: the avatar in an ink ring, transparent outside | 150 x 150 |
+| `banner-2560x1440.png` | Channel banner; Twist, the name and the line sit inside the 1546 x 423 safe centre | 2560 x 1440 |
+| `mascot-twist.png` | Twist, full figure, in a scene (not transparent) | 1080 x 1920 |
+| `palette.png`, `brand-tokens.json` | Colours and type for people and code | |
+
+Thumbnails are made per video by `engine/tools/thumbnail.mjs` (one template: the avatar badge and wordmark top-left, a hook of 2 to 4 words with one word in gold).
 
 ## Colours
 
 | Name | Hex | Use |
 |---|---|---|
-| Ink | `#2b232c` | Every outline (`00_clean_base`: crisp, thin, even), dark linework, caption stroke |
-| Ivory | `#faf8f5` | Character heads (lit side), clouds, crisp caption fill |
-| Head Shadow | `#d4dbe8` | Subtle cool crescent shading on character heads |
-| Cream | `#f6efe0` | Wordmark, painted signs, location-dip cream |
-| Sky Azure | `#2f96e8` | Vibrant daylight upper sky |
-| Sky Cyan | `#8bd6f8` | Daylight horizon glow, turquoise accents |
-| Canopy Green | `#3a8b45` | Mid foliage (paired with `#1d5434` shadow & `#94cc44` sunlit tips) |
-| Sunlit Sand | `#ebd08c` | Warm daylight ground & sunlit highlights |
-| Teal | `#1f8a88` | Twist's jacket & Factwist cool brand anchor (shadow `#156366`) |
-| Tangerine | `#e87a38` | Warm story outfits, sunlit terracotta/brick accents |
-| Flame Gold | `#f5be32` | Twist's curl, tilted `T`, tie, focal story highlights |
-| Blueprint Navy | `#182b46` | Night shadows & mechanism-reveal cutaway stage |
+| Ink | `#130c10` | The line on people, hats and held props; caption outline. Never on the world |
+| Head | `#fef9e8` | Stickman heads (they take the colour of the scene light) |
+| Twist Teal | `#1f8a88` | Twist's jacket |
+| Twist Gold | `#f5be32` | Twist's fringe and pin, the tilted T, the key word on a thumbnail |
+| Tie Orange | `#f59e2d` | Twist's tie |
+| Hero Teal / Red / Green | `#1981a0` / `#c44140` / `#35873a` | Glossy hero paint |
+| Brass / Steel | `#f2b24a` / `#c3c9cb` | Polished trim on every hero prop |
+| Sky Lilac | `#b9b1bf` | Golden-hour sky and haze |
+| Shade Violet | `#3b334c` | Ground in shadow |
+| Pill Navy / Rim | `#141a33` / `#7fc4f0` | Pill labels |
+| Cream | `#f6efe0` | Wordmark, paper, signs |
 
-## Type & Captions
+## Type
 
-- **Archivo Black** for the wordmark, burned-in captions, and bold painted signs.
-- **Nunito** for the tagline and small secondary copy.
-- **Captions:** 1 to 3 words at a time, lowercase/sentence-case, `#ffffff` fill with `#2b232c` stroke (`0.22×` font size) + subtle dark drop shadow, anchored in the **lower-center third** (`64%–70%` down from top).
+Poppins ExtraBold (SIL Open Font License; `engine/public/fonts/`): captions, pill labels, thumbnails, the wordmark.
 
-## Thumbnails (one template, every Short)
+## Not done
 
-Every thumbnail is made with `engine/tools/thumbnail.mjs`, so the channel grid looks like one series:
-
-- **Picture:** a hero frame rendered from the video's 3D scene at 1080x1920 (9:16, YouTube's Shorts size), chosen like Ricks Clips' frames: one character in trouble, mid-action, centre, beside the story's strange object.
-- **Hook:** 2 to 4 words on one or two lines, Archivo Black, white with a heavy `#2b232c` outline and drop shadow, one key word in flame gold `#f5be32`, centred 62 to 70% down. It sits where the video's own burned-in captions sit, so a frame YouTube picks from the video still looks like the thumbnail.
-- **Badge:** the avatar circle with the FACTWIST wordmark, top-left, same size and place every time.
-- **Upload:** YouTube Studio on a computer (custom Shorts thumbnails need a verified channel and are still rolling out). If the option is missing, choose the same moment in the frame selector.
+- Nothing has been uploaded to the channel; the handle `@Factwist` may not be claimed yet.
+- The mascot picture has a scene behind it. A cut-out with a transparent background would need a render pass the engine does not have.

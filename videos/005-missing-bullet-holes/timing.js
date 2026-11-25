@@ -19,7 +19,8 @@ export const W = {
   land: 63.30, flyHome: 64.78,
 };
 
-// Shot boundaries of the v2 plan (seconds). Each falls in a gap between phrases.
+// Beat boundaries (seconds), each in a gap between phrases. The place changes at s3, s4, s8, s11, s12, s13, s14, s17 and s18;
+// the others are beats inside one continuous flight.
 export const CUT = {
   s1: 0.0,     // airfield: Wald counts the holes
   s2: 2.45,    // airfield: ...and points at the clean engine

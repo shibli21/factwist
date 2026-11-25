@@ -4,7 +4,7 @@ Factwist video 005, approved by the user 2026-11-25. Format: mocked maker (the d
 
 Idea 3 in `ideas.md` was titled "He Armoured the Wrong Part of the Plane". The fact check changed the title and hook: Wald never armoured anything and no source shows he argued with officers. See "Left out on purpose".
 
-Status: locked after approval. A changed word means new audio and new timing.
+Status: locked after approval. A changed word means new audio and new timing. The picture was rebuilt in the Glossy Toy look on 2026-11-26 (see the last section); the first Painted Cel version is in git history.
 
 ## Shots (the times in this table were the pre-narration estimate; real cut times are in `camera.js` `CUTS`)
 
@@ -82,3 +82,22 @@ Light: dusk amber for shots 1, 4 and 5; cold high-altitude blue-grey for shot 2;
 - Shots 9 and 10: hits are drawn as bullet holes, not red dots (a red disc on a wing reads as a national marking).
 - Shot 12: the memo is in the office with a desk model whose engines are ringed; the landing follows on the airfield.
 - Extra in-world labels: `HANGAR 2`, `TONS`, `RETURNED PLANES`, `HITS COUNTED`, `HITS ON THE BODY`, `HITS ON THE ENGINES`, `HIT ON THE BODY`, `HIT ON THE ENGINE`, `1 IN 20`, `NEARLY 4 IN 10`, `MEMORANDUM / PLANE VULNERABILITY / A. WALD · 1943`. All are set dressing.
+
+## The picture as built (Glossy Toy, 2026-11-26): no word, audio or timing changed
+
+The shot table at the top is the first version's plan. The video is filmed as ten flights, one per place; joins fall only where the place or time changes (user's choice: long shots, few cuts).
+
+| Flight | Time | Place | What happens |
+|---|---|---|---|
+| 1 | 0:00 | Airfield, the holed bomber | Wald on the wing taps three holes with his pencil; the camera pulls out and round as he points at the clean inner engine. Mechanic laughs, officer shakes his head. |
+| 2 | 0:04.7 | Sky | Nine bombers in flak; pill `1943`; one is hit at "losing" and falls away. |
+| 3 | 0:09 | Airfield, weighbridge and row | Two mechanics hammer plates on (a strike per sound); the dial swings into the red, pill `TOO HEAVY`, the tail sags. The camera flies along the apron to two officers walking to the dot chart; dots fill it; the senior officer shrugs, steel goes over the clusters, pill `ARMOUR HERE`. |
+| 4 | 0:20 | New York office, the desk | Door plate, Wald writing, the skyline, the Vienna suitcase; the official stamps `RESTRICTED` on "barred"; a colleague walks in and snatches two pages. |
+| 5 | 0:32 | Office, the chart | Wald taps the clean engines; card `ONLY PLANES THAT RETURNED`. |
+| 6 | 0:35.9 | Sky | Tracers land evenly on three bombers, engines included. |
+| 7 | 0:41.5 | Sky | The two hit in the engines burn and fall; the third flies on. (A hard cut from flight 6: the planes are laid out differently for this view.) |
+| 8 | 0:43.9 | Reveal stage | X-ray bomber: `78 HITS` on the body, `39 HITS` on the engines; up and over twenty toy bombers, one goes down (`1 IN 20`); across to ten, four go down (`NEARLY 4 IN 10`). Pill `WALD'S EXAMPLE` throughout. |
+| 9 | 0:57.5 | Office, later | The memo, the desk model, rings round its four engines on "armour". |
+| 10 | 1:01.6 | Airfield, runway | The riddled bomber lands on "land" and rolls up; the camera rests on its clean engine. |
+
+Set dressing added in this version: pills `1943`, `TOO HEAVY`, `ARMOUR HERE`, `WALD'S EXAMPLE`, `78 HITS`, `39 HITS`, `1 IN 20`, `NEARLY 4 IN 10`; chart title `HITS ON RETURNED PLANES`; memo heading `A METHOD OF ESTIMATING PLANE VULNERABILITY`, `S.R.G. 1943`. The toy-bomber rows show the example's odds as counts (1 of 20, 4 of 10 for .05 and .39); they are an illustration, not data.

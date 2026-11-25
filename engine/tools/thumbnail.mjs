@@ -1,10 +1,11 @@
 // The Factwist thumbnail: ONE template for every Short, so the channel grid looks uniform.
 //   node tools/thumbnail.mjs 004-chat-moss --frame 470 --text "A RAILWAY ON|A *SWAMP*"      (run from engine/)
 // Renders the hero frame from the 3D scene at 1080x1920 (no burned captions), then adds the fixed brand layer:
-//   - hook: 1-2 lines (split with |), Archivo Black, white with a heavy #2b232c outline and drop shadow, the *word*
+//   - hook: 1-2 lines (split with |), white with a heavy ink outline and drop shadow, the *word*
 //     in flame gold, centred in the caption zone (62-70% down) so it matches the video's own captions
 //   - badge: avatar circle + FACTWIST wordmark, top-left, same size and place on every thumbnail
 //   - a soft vignette
+// A `look: 'toy'` video gets the Glossy Toy type: Poppins ExtraBold with the near-black ink; older videos keep Archivo Black.
 // Writes videos/<name>/out/thumbnail.jpg (1080x1920, under 2 MB: YouTube's Shorts thumbnail limit).
 // Why this design: research/RicksClips3000 (their thumbnails are video frames: one round-head character, centre,
 // one caption word) and YouTube Help (custom Shorts thumbnails: 9:16, uploaded in Studio on a computer).
@@ -26,10 +27,13 @@ const skill = path.join(ROOT, '.claude/skills/directing-stickman-videos');
 const require = createRequire(path.join(skill, 'package.json'));
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
 GlobalFonts.registerFromPath(path.join(skill, 'assets/fonts/ArchivoBlack.ttf'), 'Archivo Black');
+GlobalFonts.registerFromPath(path.join(ENGINE, 'public/fonts/Poppins-ExtraBold.ttf'), 'Poppins XB');
+const toy = /look:\s*['"]toy['"]/.test(fs.readFileSync(path.join(dir, 'video.js'), 'utf8'));
+const FACE = toy ? 'Poppins XB' : 'Archivo Black';
 
-const INK = '#2b232c', GOLD = '#f5be32', IVORY = '#faf8f5', W = 1080, H = 1920;
+const INK = toy ? '#130c10' : '#2b232c', GOLD = '#f5be32', IVORY = '#faf8f5', W = 1080, H = 1920;
 const raw = path.join(dir, 'out', 'thumb-frame.png');
-execFileSync('bunx', ['remotion', 'still', 'src/index.jsx', id, raw, `--frame=${frame}`, '--scale=1.5', '--gl=angle', '--log=error'], { cwd: ENGINE, stdio: 'inherit', shell: true });
+execFileSync('bunx', ['remotion', 'still', 'src/index.jsx', id, raw, `--frame=${frame}`, `--scale=${toy ? 1 : 1.5}`, '--gl=angle', '--log=error'], { cwd: ENGINE, stdio: 'inherit', shell: true });
 
 const c = createCanvas(W, H), g = c.getContext('2d');
 g.drawImage(await loadImage(raw), 0, 0, W, H);
@@ -44,11 +48,11 @@ g.fillRect(0, 0, W, H);
 // hook text in the caption zone
 const lines = text.split('|');
 let size = 150;
-g.font = `${size}px "Archivo Black"`;
+g.font = `${size}px "${FACE}"`;
 const plain = (l) => l.replace(/\*/g, '');
 while (Math.max(...lines.map((l) => g.measureText(plain(l)).width)) > W * 0.88 && size > 70) {
   size -= 4;
-  g.font = `${size}px "Archivo Black"`;
+  g.font = `${size}px "${FACE}"`;
 }
 const lh = size * 1.08, top = H * 0.66 - (lines.length * lh) / 2 + size * 0.8;
 g.lineJoin = 'round';
@@ -77,7 +81,7 @@ g.beginPath(); g.arc(bx, by, br, 0, Math.PI * 2); g.clip();
 g.drawImage(av, bx - br, by - br, br * 2, br * 2);
 g.restore();
 g.beginPath(); g.arc(bx, by, br, 0, Math.PI * 2); g.lineWidth = 7; g.strokeStyle = INK; g.stroke();
-g.font = '50px "Archivo Black"';
+g.font = `50px "${FACE}"`;
 g.textAlign = 'left';
 g.lineWidth = 12; g.strokeStyle = INK; g.strokeText('FACTWIST', bx + br + 18, by + 18);
 g.fillStyle = IVORY; g.fillText('FACTWIST', bx + br + 18, by + 18);

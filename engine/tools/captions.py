@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FONTS = ROOT / ".claude/skills/directing-stickman-videos/assets/fonts"
-FONTS_TOY = ROOT / "engine/assets/fonts"
+FONTS_TOY = ROOT / "engine/public/fonts"
 W, H = 720, 1280
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 

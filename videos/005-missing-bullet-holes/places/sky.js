@@ -1,4 +1,4 @@
-// 005-v2, place: THE SKY. Three shots high above a cloud deck.
+// 005, place: THE SKY. Three shots high above a cloud deck.
 //   shot 3   (CUT.s3 to s4)    nine bombers stacked up in flak; one is hit on "losing" and drops away
 //   shot 12  (CUT.s12 to s13)  three bombers; tracers land evenly from nose to tail, engines included
 //   shot 13  (CUT.s13 to s14)  the two with engine hits burn and fall; the third flies on toward the low sun

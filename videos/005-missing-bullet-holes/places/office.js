@@ -1,4 +1,4 @@
-// Place 3 of 005-v2: Abraham Wald's office at the Statistical Research Group, Columbia University, New York, 1943.
+// Place 3 of 005: Abraham Wald's office at the Statistical Research Group, Columbia University, New York, 1943.
 // A warm lamp-lit room late in the afternoon. The sun really comes in through the window (walls and ceiling cast
 // shadows), so the shaft on the floor and the pane pattern are the stage's own shadow map; three small lamps fill the rest.
 //
