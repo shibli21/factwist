@@ -6,8 +6,7 @@
 import * as THREE from 'three';
 import { matte, canvasTex, mapped } from '../kit/toy/mat.js';
 import { MOOD } from '../kit/toy/env.js';
-import { makeStickman } from '../kit/actor/skins/stick.js';
-import { EXPR } from '../kit/actor/face.js';
+import { makeStickman, EXPR } from '../kit/actor/index.js';
 
 const CAST = [
   { costume: { kind: 'suit', jacket: '#4a5578', tie: '#b5342c' }, hair: 'side', hairColor: '#4a3020', glasses: true },
@@ -99,4 +98,4 @@ function cameraAt(t) {
   return { pos: s.pos.clone(), look: s.look.clone(), focus: s.pos.distanceTo(s.look), K: 0, fov: 14.5, mood: MOOD.GOLDEN, shadow: 9, hazeD: 0.0006 };
 }
 
-export default { id: 'gym-turnaround', look: 'toy', fps: 30, frames: SHOTS.length, buildWorld, cameraAt };
+export default { id: 'gym-turnaround', look: 'toy', fps: 30, frames: SHOTS.length, buildWorld: () => ({ ...buildWorld(), cameraAt }) };

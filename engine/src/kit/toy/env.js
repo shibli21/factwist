@@ -84,12 +84,15 @@ function skyMat(m, forEnv) {
   });
 }
 
-// The same mood with the sun somewhere else (each shot can turn the sun to suit its camera).
-const turned = new Map();
+// The same mood with the sun somewhere else (each shot can turn the sun to suit its camera). The same mood and angles
+// always give the same object, so the stage bakes its reflection map once. Works for a video's own moods too.
+const turned = new WeakMap();
 export function sunAt(m, az, el) {
-  const k = Object.keys(MOOD).find((n) => MOOD[n] === m) + '|' + az + '|' + el;
-  if (!turned.has(k)) turned.set(k, { ...m, sunDir: dir(az, el) });
-  return turned.get(k);
+  let per = turned.get(m);
+  if (!per) turned.set(m, (per = new Map()));
+  const k = az + '|' + el;
+  if (!per.has(k)) per.set(k, { ...m, sunDir: dir(az, el) });
+  return per.get(k);
 }
 
 // The dome the camera sees. It follows the camera.

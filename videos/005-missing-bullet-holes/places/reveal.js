@@ -8,11 +8,11 @@ import { paint, matte, mapped, brass, steel, glow, canvasTex } from '@kit/toy/ma
 import { M, G, at, rbox, cyl, lathe, rng } from '@kit/toy/parts.js';
 import { dir } from '@kit/toy/env.js';
 import { xray, xrayMat } from '@kit/toy/labels.js';
-import { makeStickman } from '@kit/actor/skins/stick.js';
-import { makeCast, ease, back } from '@kit/actor/timeline.js';
-import '@kit/actor/actions.js';
+import { makeStickman, makeCast, ease, back } from '@kit/actor';
 import { makeBomber, miniBomber, rAt } from '../bomber.js';
-import { W, CUT } from '../timing.js';
+import timing from '../timing.json';
+
+const { W, CUT } = timing;
 
 // a dark showroom: cool key from the front, deep navy all round, strong bloom on anything that glows
 const STAGE = {
@@ -27,7 +27,7 @@ const DOWN10 = [1, 4, 6, 8]; // which four of the ten
 
 export function buildReveal() {
   const g = new THREE.Group(), r = rng(31), timed = [];
-  const cast = makeCast();
+  const cast = makeCast(g);
   // floor: dark glossy panels that catch the glow
   const floor = M(new THREE.PlaneGeometry(260, 80), new THREE.MeshStandardMaterial({ map: canvasTex(256, 256, (c, w, h) => {
     c.fillStyle = '#1a2450'; c.fillRect(0, 0, w, h);
@@ -79,7 +79,7 @@ export function buildReveal() {
     engMat.uniforms.uGain.value = 0.9 + 1.3 * Math.exp(-Math.max(0, t - W.n39) * 2.2) * (t > W.n39 ? 1 : 0);
   });
   const WALD = { costume: { kind: 'suit', jacket: '#3f5488', tie: '#c44140' }, hair: 'side', hairColor: '#4a3020', glasses: true };
-  const mk = (name, o) => { const a = makeStickman(WALD); g.add(a.g); return cast.add(name, a, o); };
+  const mk = (name, o) => cast.add(name, makeStickman(WALD), o);
   const w14 = mk('wald14', { at: [-1.7, 0, 3.7], yaw: 0.5, face: 'calm' });
   w14.at(CUT.s14).lookAt(spin);
   w14.at(W.n78 - 0.75).point(spin, { hand: 'L', hold: 1.3 });

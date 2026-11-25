@@ -41,7 +41,7 @@ The look is matched to one video, Segment Zero's train Short, measured in `resea
 - **The camera never stops.** Every flight keeps moving: push, crane, orbit, track. Beats are hit by giving each point of the path the time it is reached (`T`).
 - **Joins:** `whip` (a fast pan with a smear), `flash` (a white bloom, about 0.3 s) or `cut`. No fades.
 - **Nothing may pop inside a flight.** Because there is no cut to hide behind, people walk in and out on the timeline, props change while the camera looks elsewhere, and a costume or position change needs a join.
-- Each place's flight is written beside the place it films (`places/*.js`, a `shots` array) and joined by `makeShots()` in `scene.js`.
+- Each place's flight is written beside the place it films (`places/*.js`, a `shots` array) and joined by `makeWorld()` in `scene.js` (`engine/src/kit/stage/world.js`).
 
 ## Words on screen
 

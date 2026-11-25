@@ -1,0 +1,41 @@
+{
+  "fps": 30,
+  "frames": 1899,
+  "W": {
+    "y1930": 6.02,
+    "oldOne": 9.8,
+    "knock": 12.24,
+    "quiet": 17.46,
+    "dont": 21.88,
+    "turn": 22.84,
+    "laughed": 24.7,
+    "plate": 27.08,
+    "cup": 31.28,
+    "lifted": 35.04,
+    "began": 37.34,
+    "happened": 39.48,
+    "working": 42.56,
+    "fifteen": 46.38,
+    "snail": 48.18,
+    "ninety": 59.12,
+    "month": 60.4,
+    "stopped": 62.1
+  },
+  "CUT": {
+    "hook": 0,
+    "setup": 5.16,
+    "plan": 11.13,
+    "problem": 12.98,
+    "idea": 18.16,
+    "laugh": 24.08,
+    "cup": 27.45,
+    "lift": 33.35,
+    "push": 36.1,
+    "nothing": 38.29,
+    "why": 44.15,
+    "hoses": 49.28,
+    "door": 53.16,
+    "last": 58.5,
+    "end": 63.3
+  }
+}

@@ -13,7 +13,7 @@ Script version 2 (rewrite of 2026-11-26), in `voiceover.v2.txt`. The words in `v
 - **Seconds Per Shot**: one continuous flight per place, a new beat in view every 1.5 to 4 s, joins only between places (8 beats).
 
 ### 3) AUDIO
-- **Narrator**: ElevenLabs Alex (`yl2ZDV1MzN4HbQJbMihG`), upbeat and clear, target 185 wpm (`--speed 1.06`).
+- **Narrator**: the channel's Fenrir style (preset `fenrir` in `engine/tools/voices.json`): Gemini Fenrir, fast and playful, raised one semitone, every pause cut to 0.06 s; about 215 to 220 wpm.
 - **Character Voices**: none; the narrator speaks the dramatised lines.
 - **Music**: `music/bgm-decisions.mp3` suspense bed from the first second, about -24 dB, rising to about -17 at the disaster beat, back to -24 under the reveal.
 - **SFX**: Crowd chatter turning to screams (kept short and tasteful), elephant footfalls and a trumpet, camel grunts, a hushed crowd, a single cheer, a cable's metallic hum in the reveal.
@@ -37,8 +37,8 @@ Script version 2 (rewrite of 2026-11-26), in `voiceover.v2.txt`. The words in `v
 - **Type**: Reframe punchline that ties the reveal back to the crush. No call to action, no outro.
 
 ### 7) LENGTH & PACING
-- **Length**: about 69 seconds (narration at 185 wpm plus 0.5 s).
-- **Pacing**: 212 spoken words (~185 words per minute).
+- **Length**: about 59 seconds (estimated at 218 wpm, the Fenrir style's pace, plus 0.5 s). The beat times above were estimated at 185 wpm and will come out about 15% earlier.
+- **Pacing**: 212 spoken words (about 218 words per minute in the Fenrir style).
 
 ### 8) WHY IT HOLDS ATTENTION
 1. **An absurd act with a clear purpose** in the first line.

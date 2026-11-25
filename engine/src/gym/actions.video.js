@@ -6,10 +6,7 @@ import * as THREE from 'three';
 import { matte, mapped, paint, brass, steel, canvasTex } from '../kit/toy/mat.js';
 import { M, rbox, cyl, ladder, crate, signTex } from '../kit/toy/parts.js';
 import { MOOD } from '../kit/toy/env.js';
-import { makeStickman } from '../kit/actor/skins/stick.js';
-import { makeTinRobot } from '../kit/actor/skins/tin.js';
-import { makeCast } from '../kit/actor/timeline.js';
-import { ACTION_NAMES } from '../kit/actor/actions.js';
+import { makeStickman, makeTinRobot, makeCast, ACTION_NAMES } from '../kit/actor/index.js';
 
 export const SEG = 2.6, FPS = 30;
 const GAP = 40; // metres between one action's stage and the next
@@ -127,4 +124,4 @@ function cameraAt(t) {
   return { pos, look, fov: 24, focus: 18, K: 0, mood: MOOD.DAY, shadow: 9, hazeD: 0.001 };
 }
 
-export default { id: 'gym-actions', look: 'toy', fps: FPS, frames: Math.round(ACTION_NAMES.length * SEG * FPS), buildWorld, cameraAt };
+export default { id: 'gym-actions', look: 'toy', fps: FPS, frames: Math.round(ACTION_NAMES.length * SEG * FPS), buildWorld: () => ({ ...buildWorld(), cameraAt }) };

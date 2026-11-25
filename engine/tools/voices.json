@@ -1,0 +1,35 @@
+{
+  "_about": "Narration voice presets for engine/tools/narrate.py. 'default' is used unless --preset is given. Chosen by the user on 2026-11-26 after comparing takes of 008's script with six Ricks Clips Shorts (median pitch 185 to 207 Hz, pitch spread 149 to 170 Hz, 203 to 230 wpm). A gemini preset sends `direction`, a blank line and the script in one request; the model also speaks the direction, so the take is cut where the script's first words begin, raised by `pitch` (formant kept), and every pause is cut to `tighten.keep` seconds. Gemini output is not byte-for-byte repeatable: keep audio/voiceover.raw.wav, and narrate.py rebuilds the same voiceover.wav from it with no request.",
+  "default": "fenrir",
+  "presets": {
+    "fenrir": {
+      "role": "channel default (user's choice, 2026-11-26)",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Fenrir",
+      "direction": "Read this aloud as a fast, high-energy young American YouTube Shorts storyteller: bright, punchy and playful, with big expressive pitch swings and no pauses between sentences. Use a gruff, amused old-man voice for any old character's line. Say only the story:",
+      "pitch": 1.06,
+      "tighten": { "keep": 0.06, "db": -42, "edge": 0.02 },
+      "measured": "008 v2: 189 Hz median, 179 Hz spread, 217 wpm, 62.3 s for 224 words",
+      "reference": "videos/008-rat-tails/audio/voiceover.v2.raw.wav",
+      "reference_direction": "Read this aloud as a fast, high-energy young American YouTube Shorts storyteller: bright, punchy and playful, with big expressive pitch swings and no pauses between sentences. Use a gruff, amused old-man voice for the rat catcher's line. Say only the story:"
+    },
+    "achird": {
+      "role": "backup style (user's choice, 2026-11-26): calmer and friendlier",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Achird",
+      "direction": "Read this aloud as a fast, high-energy young American YouTube Shorts storyteller: bright, punchy and playful, with big expressive pitch swings and no pauses between sentences. Use a gruff, amused old-man voice for any old character's line. Say only the story:",
+      "pitch": 1.15,
+      "tighten": { "keep": 0.06, "db": -42, "edge": 0.02 },
+      "measured": "008 v2: 183 Hz median, 147 Hz spread, 223 wpm, 60.4 s for 224 words"
+    },
+    "alex": {
+      "role": "earlier channel voice (2026-11-24 to 2026-11-26); ElevenLabs, paid credits",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "yl2ZDV1MzN4HbQJbMihG",
+      "speed": 1.06
+    }
+  }
+}

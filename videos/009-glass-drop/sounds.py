@@ -1,16 +1,7 @@
 """Sound for "The Glass a Hammer Can't Break" (009-glass-drop).
-Run: python videos/009-glass-drop/sounds.py
+Run: python engine/tools/mix.py 009-glass-drop
 Library sounds only (no generated effects: the ElevenLabs account had no credits left)."""
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, WATER, Mix  # noqa: E402
-
-LENGTH = 1958 / 30
-m = Mix(__file__, length=LENGTH)
-UI = LIB / "kenney-interface"
-GEN = LIB / "rubberduck-general-100-2"
 LAUGH = LIB / "supergeek-laughter/ogalaughter_2.ogg"
 
 # Music: always there; rises to the explosion, low under the reveal, fades in the last second
@@ -55,4 +46,3 @@ m.place(IMPACT / "impactPlank_medium_000.ogg", 59.90, -11, note="4,000 MPH")
 # Shot 11
 m.place(IMPACT / "impactGlass_light_000.ogg", 63.88, -11, note="a pinch")
 
-m.finish()

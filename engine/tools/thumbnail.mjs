@@ -9,11 +9,10 @@
 // Writes videos/<name>/out/thumbnail.jpg (1080x1920, under 2 MB: YouTube's Shorts thumbnail limit).
 // Why this design: research/RicksClips3000 (their thumbnails are video frames: one round-head character, centre,
 // one caption word) and YouTube Help (custom Shorts thumbnails: 9:16, uploaded in Studio on a computer).
-import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ENGINE, ROOT, findVideo } from './common.mjs';
+import { ENGINE, ROOT, videoInfo, remotion } from './common.mjs';
 
 const args = process.argv.slice(2);
 const name = args[0];
@@ -21,19 +20,19 @@ const opt = (k, d) => { const i = args.indexOf(k); return i > 0 ? args[i + 1] : 
 const frame = Number(opt('--frame', 0));
 const text = opt('--text', '');
 if (!name || !text) throw new Error('Usage: node tools/thumbnail.mjs <video> --frame N --text "LINE ONE|LINE *TWO*"');
-const { dir, id } = findVideo(name);
+const { dir, id, look, width } = videoInfo(name);
 
 const skill = path.join(ROOT, '.claude/skills/directing-stickman-videos');
 const require = createRequire(path.join(skill, 'package.json'));
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
 GlobalFonts.registerFromPath(path.join(skill, 'assets/fonts/ArchivoBlack.ttf'), 'Archivo Black');
 GlobalFonts.registerFromPath(path.join(ENGINE, 'public/fonts/Poppins-ExtraBold.ttf'), 'Poppins XB');
-const toy = /look:\s*['"]toy['"]/.test(fs.readFileSync(path.join(dir, 'video.js'), 'utf8'));
+const toy = look === 'toy';
 const FACE = toy ? 'Poppins XB' : 'Archivo Black';
 
 const INK = toy ? '#130c10' : '#2b232c', GOLD = '#f5be32', IVORY = '#faf8f5', W = 1080, H = 1920;
-const raw = path.join(dir, 'out', 'thumb-frame.png');
-execFileSync('bunx', ['remotion', 'still', 'src/index.jsx', id, raw, `--frame=${frame}`, `--scale=${toy ? 1 : 1.5}`, '--gl=angle', '--log=error'], { cwd: ENGINE, stdio: 'inherit', shell: true });
+const raw = path.join(dir, 'out', '.build', 'thumb-frame.png');
+remotion('still', id, raw, { frame, scale: W / width }); // rendered at 1080 wide whatever the look's size
 
 const c = createCanvas(W, H), g = c.getContext('2d');
 g.drawImage(await loadImage(raw), 0, 0, W, H);

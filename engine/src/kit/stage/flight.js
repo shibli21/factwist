@@ -1,0 +1,116 @@
+// The camera: one flight per shot, joined by whips, flashes, pushes, dips or hard cuts. Shared by every look; a look
+// only changes the defaults (see PROFILE). Pure function of time: cameraAt(t) can be called for any t in any order.
+//
+// shot: {
+//   name, from, to,                 seconds; the shot is on screen from `from` until the next shot's `from`
+//   origin: [x, y, z],              where the shot's place sits; pos / look / focusOn are relative to it (makeWorld sets it)
+//   pos: [[x,y,z], ...], look: [[x,y,z], ...]   the flight, as points the camera and its aim pass through
+//   T: [t, ...]                     optional: the time each point is reached (default: evenly spread over from..to)
+//   fov: n | [n0, n1, ...],         vertical field of view, keyed along the flight
+//   focusOn: [x,y,z] | focus: n | [..],   what stays sharp; K = blur strength (n or keyed); band = sharp zone (1/m)
+//   mood, shadow, hazeD              (Glossy Toy light)   light, shadow, fogD   (Painted Cel light)
+//   in: 'cut' | 'whip' | 'flash',   how the picture arrives at this shot; dir = +1 / -1 whip direction
+//   adjust(t, pos, look)            optional nudge after the flight is evaluated (e.g. ride along with a walker)
+// }
+// join: { at, type: 'whip' | 'flash' | 'push' | 'dip', dir?, w?, amp? }   extra joins that are not a shot's `in`
+//   whip: the aim swings round the vertical (amp radians at the join), leaving one way and arriving from the other
+//   flash: a white flash; push: the camera crashes forward with a zoom blur; dip: a dip to the background colour
+import * as THREE from 'three';
+
+// Each look's camera habits. `ease`: 'glide' keeps moving through the first and last points, 'settle' eases into them.
+export const PROFILE = {
+  toy: {
+    ease: 'glide', curve: 'catmullrom', clamp: true, fov: 34, focus: 8, K: 60, band: 0.03, shadow: 20,
+    whip: { w: 0.2, amp: 0.9, pow: 2 }, flash: { w: 0.16, pow: 1.4 }, push: { w: 0.3, amp: 1.6, pow: 2.2 }, dip: { w: 0.4 },
+  },
+  painted: {
+    ease: 'settle', curve: 'centripetal', clamp: false, fov: 80, focus: 8, K: 8, band: 0, shadow: 20,
+    whip: { w: 0.3, amp: 0.8, pow: 2.2 }, flash: { w: 0.16, pow: 1.4 }, push: { w: 0.3, amp: 1.6, pow: 2.2 }, dip: { w: 0.4 },
+  },
+};
+
+// Monotone cubic time warp through beat times T -> 0..1.
+export function warp(T, t, ease = 'glide') {
+  const n = T.length;
+  if (t <= T[0]) return 0;
+  if (t >= T[n - 1]) return 1;
+  const y = (i) => i / (n - 1);
+  const sec = [];
+  for (let i = 0; i < n - 1; i++) sec.push((y(i + 1) - y(i)) / (T[i + 1] - T[i]));
+  const m = [ease === 'settle' ? 0 : sec[0]];
+  for (let i = 1; i < n - 1; i++) m.push((2 * sec[i - 1] * sec[i]) / (sec[i - 1] + sec[i]));
+  m.push(ease === 'settle' ? 0 : sec[n - 2]);
+  let i = 0;
+  while (t > T[i + 1]) i++;
+  const h = T[i + 1] - T[i], x = (t - T[i]) / h, x2 = x * x, x3 = x2 * x;
+  return (2 * x3 - 3 * x2 + 1) * y(i) + (x3 - 2 * x2 + x) * h * m[i] + (-2 * x3 + 3 * x2) * y(i + 1) + (x3 - x2) * h * m[i + 1];
+}
+
+export const keyed = (a, u) => {
+  if (typeof a === 'number') return a;
+  if (a.length === 1) return a[0];
+  const x = u * (a.length - 1), i = Math.min(a.length - 2, Math.floor(x));
+  return a[i] + (a[i + 1] - a[i]) * (x - i);
+};
+
+const _Y = new THREE.Vector3(0, 1, 0);
+
+export function makeFlight(shots, { look = 'toy', joins = [] } = {}) {
+  const P = PROFILE[look];
+  if (!P) throw new Error(`Unknown look "${look}"`);
+  shots = [...shots].sort((a, b) => a.from - b.from);
+  for (const s of shots) {
+    s.o = new THREE.Vector3(...(s.origin || [0, 0, 0]));
+    const pts = (a) => (a.length === 1 ? [a[0], a[0]] : a).map((p) => new THREE.Vector3(...p).add(s.o));
+    s.posC = new THREE.CatmullRomCurve3(pts(s.pos), false, P.curve, 0.5);
+    s.lookC = new THREE.CatmullRomCurve3(pts(s.look), false, P.curve, 0.5);
+    const n = Math.max(2, s.pos.length);
+    if (!s.T) s.T = Array.from({ length: n }, (_, i) => s.from + ((s.to - s.from) * i) / (n - 1));
+    if (s.focusOn) s.focusV = new THREE.Vector3(...s.focusOn).add(s.o);
+  }
+  // every join: the shots' own `in`, then the extra ones
+  const all = [];
+  shots.forEach((s, i) => { if (i > 0 && s.in && s.in !== 'cut') all.push({ at: s.from, type: s.in, dir: s.dir }); });
+  all.push(...joins);
+  for (const j of all) if (!P[j.type]) throw new Error(`Unknown join type "${j.type}"`);
+
+  function shotIndex(t) {
+    let i = 0;
+    while (i < shots.length - 1 && t >= shots[i + 1].from) i++;
+    return i;
+  }
+
+  function cameraAt(t) {
+    const i = shotIndex(t), s = shots[i];
+    const u = warp(s.T, P.clamp ? Math.min(Math.max(t, s.from), s.to) : t, P.ease);
+    const pos = s.posC.getPoint(u), look = s.lookC.getPoint(u);
+    if (s.adjust) s.adjust(t, pos, look);
+    let focus = s.focusV ? pos.distanceTo(s.focusV) : keyed(s.focus ?? P.focus, u);
+    let whip = 0, whipDir = 1, flash = 0, zoomBlur = 0, dip = 0;
+    for (const j of all) {
+      const st = P[j.type], w = j.w ?? st.w, dt = t - j.at;
+      if (j.type === 'dip') { dip = Math.max(dip, 1 - Math.abs(dt) / (w / 2)); continue; }
+      if (Math.abs(dt) >= w) continue;
+      const k = Math.pow(1 - Math.abs(dt) / w, st.pow); // 0 at the window edges, 1 at the join
+      if (j.type === 'whip') {
+        const off = look.clone().sub(pos).applyAxisAngle(_Y, (j.amp ?? st.amp) * k * (dt < 0 ? -1 : 1) * (j.dir ?? 1));
+        look.copy(pos).add(off);
+        whip = Math.max(whip, k);
+        whipDir = j.dir ?? 1;
+      } else if (j.type === 'push') {
+        const off = look.clone().sub(pos), dist = off.length();
+        const a = Math.min(j.amp ?? st.amp, dist * 0.72) * k;
+        pos.addScaledVector(off.normalize(), a);
+        focus = Math.max(0.6, focus - a);
+        zoomBlur = Math.max(zoomBlur, k);
+      } else flash = Math.max(flash, k);
+    }
+    return {
+      path: s, shot: i, name: s.name, u, pos, look,
+      fov: keyed(s.fov ?? P.fov, u), focus, K: keyed(s.K ?? P.K, u), band: s.band ?? P.band,
+      mood: s.mood, shadow: s.shadow ?? P.shadow, hazeD: s.hazeD,
+      whip, whipDir, flash, zoomBlur, dip,
+    };
+  }
+  return { cameraAt, shotIndex, shots };
+}

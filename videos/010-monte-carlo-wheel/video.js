@@ -1,5 +1,5 @@
-// The engine registers this file as the composition "monte-carlo-wheel". Nothing else needs editing to add a video.
-import { FPS, FRAMES, cameraAt } from './camera.js';
+// "The Wheel That Broke Monte Carlo". The engine registers this folder as the composition "monte-carlo-wheel".
+import timing from './timing.json';
 import { buildWorld } from './scene.js';
 
-export default { id: 'monte-carlo-wheel', fps: FPS, frames: FRAMES, cameraAt, buildWorld };
+export default { look: 'painted', fps: timing.fps, frames: timing.frames, buildWorld };

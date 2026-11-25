@@ -1,5 +1,5 @@
-// The engine registers this file as the composition "elevator-rope". Nothing else needs editing to add a video.
-import { FPS, FRAMES, cameraAt } from './camera.js';
+// "The Man Who Cut His Own Elevator Rope". The engine registers this folder as the composition "elevator-rope".
+import timing from './timing.json';
 import { buildWorld } from './scene.js';
 
-export default { id: 'elevator-rope', fps: FPS, frames: FRAMES, cameraAt, buildWorld };
+export default { look: 'painted', fps: timing.fps, frames: timing.frames, buildWorld };

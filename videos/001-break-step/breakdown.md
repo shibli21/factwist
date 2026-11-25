@@ -13,7 +13,7 @@ Script version 2 (rewrite of 2026-11-26), in `voiceover.v2.txt`. The words in `v
 - **Seconds Per Shot**: one continuous flight per place, a new beat in view every 1.5 to 4 s, joins only between places (9 beats).
 
 ### 3) AUDIO
-- **Narrator**: ElevenLabs Alex (`yl2ZDV1MzN4HbQJbMihG`), upbeat and clear, target 185 wpm (`--speed 1.06`).
+- **Narrator**: the channel's Fenrir style (preset `fenrir` in `engine/tools/voices.json`): Gemini Fenrir, fast and playful, raised one semitone, every pause cut to 0.06 s; about 215 to 220 wpm.
 - **Character Voices**: none; the narrator speaks the dramatised lines.
 - **Music**: `music/bgm-decisions.mp3` suspense bed from the first second, about -24 dB, rising to about -17 at the disaster beat, back to -24 under the reveal.
 - **SFX**: Marching boots in strict rhythm, a creaking chain that swells with every step, whistling, the bolt's crack, a splash and debris, a playground swing creak in the reveal.
@@ -38,8 +38,8 @@ Script version 2 (rewrite of 2026-11-26), in `voiceover.v2.txt`. The words in `v
 - **Type**: Rule-flip punchline: the hook's odd order is now obvious. No call to action, no outro.
 
 ### 7) LENGTH & PACING
-- **Length**: about 71 seconds (narration at 185 wpm plus 0.5 s).
-- **Pacing**: 217 spoken words (~185 words per minute).
+- **Length**: about 60 seconds (estimated at 218 wpm, the Fenrir style's pace, plus 0.5 s). The beat times above were estimated at 185 wpm and will come out about 15% earlier.
+- **Pacing**: 217 spoken words (about 218 words per minute in the Fenrir style).
 
 ### 8) WHY IT HOLDS ATTENTION
 1. **Odd rule as the hook:** an army told to march badly is a question the viewer needs answered.

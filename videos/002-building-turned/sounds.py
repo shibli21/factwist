@@ -1,15 +1,7 @@
-"""Sound for "The Building That Turned Around". Run: python videos/002-building-turned/sounds.py
+"""Sound for "The Building That Turned Around". Run: python engine/tools/mix.py 002-building-turned
 Edit the lines below to move, add or remove a sound, then run again; the picture is not re-rendered.
 Generated sounds are quiet files (peaks 0.07 to 0.43), so several carry a positive level."""
-import random
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, STEPS_WOOD, Mix  # noqa: E402
-
-LENGTH = 63.3
-m = Mix(__file__, length=LENGTH)
 random.seed(1930)
 UI, RPG = LIB / "kenney-interface", LIB / "kenney-rpg"
 AMB = LIB / "kresiek-amb-outside/amb_outdoor1_loop.ogg"
@@ -87,4 +79,3 @@ m.place(RPG / "cloth1.ogg", 59.12, -8, note="banner unfurls")
 m.place(IMPACT / "impactWood_heavy_002.ogg", 60.6, -7, note="building comes to rest")
 m.place(m.sfx / "phone-ring.mp3", 62.35, 8, fade_out=0.15, length=0.93, note="generated: one phone rings")
 
-m.finish()

@@ -3,7 +3,7 @@
 //   shot 12  (CUT.s12 to s13)  three bombers; tracers land evenly from nose to tail, engines included
 //   shot 13  (CUT.s13 to s14)  the two with engine hits burn and fall; the third flies on toward the low sun
 //
-// buildSky() -> { g, update(t, cameraPos), shots, labelAt }. Everything is built round the local origin: the planes
+// buildSky() -> { g, update(t, cameraPos), shots, labels }. Everything is built round the local origin: the planes
 // fly along +x at y = 0 and the clouds reach down to y = -262. Put `g` anywhere far from the other places, with a
 // y offset of 0 (the stage aims the sun's shadow box at y = 0), and add `origin` to each shot.
 // Everything in update(t) is a pure function of t.
@@ -12,9 +12,11 @@ import { canvasTex } from '@kit/toy/mat.js';
 import { rng, scatter } from '@kit/toy/parts.js';
 import { dir } from '@kit/toy/env.js';
 import { smoke, puffs, tracers, fire, sparks, glint, propDisc } from '@kit/toy/fx.js';
-import { makeStickman } from '@kit/actor/skins/stick.js';
+import { makeStickman } from '@kit/actor';
 import { makeBomber } from '../bomber.js';
-import { W, CUT } from '../timing.js';
+import timing from '../timing.json';
+
+const { W, CUT } = timing;
 
 const AIR = 34;   // m/s the air streams back past the planes (smoke, contrails)
 const CLOUD = 42; // m/s the cloud decks slide back below them
@@ -474,6 +476,6 @@ export function buildSky() {
   update(0);
 
   // where a "1943" label reads best in shot 3 (local): clear sky above and to the right of the hero at W.y1943
-  const labelAt = { y1943: F3(60, -2.9, 38.5) };
-  return { g, update, shots, labelAt };
+  const labels = [['1943', { at: F3(60, -2.9, 38.5), from: W.y1943, to: CUT.s4 - 0.05, size: 0.07 }]];
+  return { g, update, shots, labels };
 }

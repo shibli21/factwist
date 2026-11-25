@@ -9,12 +9,12 @@ import { paint, matte, mapped, brass, steel, iron, canvasTex, ink } from '@kit/t
 import { M, G, at, rbox, cyl, lathe, drum, crate, sandbags, ladder, workStand, hangar, tower, windsock, lampPole, pebbles, tufts, forestHill, concreteTex, grassTex, signTex, rng } from '@kit/toy/parts.js';
 import { MOOD, sunAt } from '@kit/toy/env.js';
 import { smoke, puffs, sparks, glint, propDisc } from '@kit/toy/fx.js';
-import { makeStickman } from '@kit/actor/skins/stick.js';
-import { makeCast, ease, back } from '@kit/actor/timeline.js';
-import '@kit/actor/actions.js';
+import { makeStickman, makeCast, ease, back } from '@kit/actor';
 import { makeBomber, rAt, GREEN } from '../bomber.js';
 import { makeChart } from '../chart.js';
-import { W, CUT } from '../timing.js';
+import timing from '../timing.json';
+
+const { W, CUT } = timing;
 
 const SUN = sunAt(MOOD.GOLDEN, 82, 24);
 const SUN_LOW = sunAt(MOOD.GOLDEN, 96, 15);
@@ -69,8 +69,8 @@ function bodyPlate(x0, x1, a0, a1) {
 
 export function buildAirfield() {
   const g = new THREE.Group();
-  const cast = makeCast();
-  const add = (name, look, o) => { const a = makeStickman(look); g.add(a.g); return cast.add(name, a, o); };
+  const cast = makeCast(g);
+  const add = (name, look, o) => cast.add(name, makeStickman(look), o);
   const timed = []; // (t) => void, for props driven by time
 
   // ---- ground ----
@@ -343,8 +343,14 @@ export function buildAirfield() {
       pos: [[-16, 1.4, RUN_Z + 15], [-9, 1.7, RUN_Z + 14], [2.6, 3.0, RUN_Z + 10.6], [4.4, 3.4, RUN_Z + 8.8]], look: [[-40, 3.2, RUN_Z], [-19, 2.2, RUN_Z], [-0.6, 2.25, RUN_Z + 2.8], [0.5, 2.3, RUN_Z + 3.3]], fov: [34, 26], focusOn: [0.6, 2.3, RUN_Z + 3.4], K: 110, band: 0.04 },
   ];
 
+  // pill labels, in this place's own space
+  const labels = [
+    ['TOO HEAVY', { at: [-116 + 7.2, 5.3, 4.9], from: W.tooHeavy, to: 12.1, rim: '#ff6b5a', icon: 'x', size: 0.052 }],
+    ['ARMOUR HERE', { at: [-100 + 11.62, 2.5, 7.1], from: 19.52, to: CUT.s8 - 0.05, icon: 'tick', size: 0.05 }],
+  ];
+
   return {
-    g, cast, shots, chart,
+    g, cast, shots, chart, labels,
     update(t) {
       // which spot is on screen: the hero bomber (opening and landing), or the weighbridge and the row
       const apron = between(t, CUT.s4, CUT.s8);

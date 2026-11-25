@@ -1,6 +1,5 @@
-// The engine registers this file as the composition "chat-moss". Nothing else needs editing to add a video.
-import { FPS, FRAMES, cameraAt } from './camera.js';
+// "The Railway That Floats on a Swamp". The engine registers this folder as the composition "chat-moss".
+import timing from './timing.json';
 import { buildWorld } from './scene.js';
-import { setStroke } from '@kit/kit.js';
 
-export default { id: 'chat-moss', fps: FPS, frames: FRAMES, cameraAt, buildWorld: () => { setStroke('clean'); return buildWorld(); } };
+export default { look: 'painted', fps: timing.fps, frames: timing.frames, buildWorld };

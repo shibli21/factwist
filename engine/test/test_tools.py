@@ -1,0 +1,166 @@
+"""Tests for the Python tools: the mix timeline, captions, narration pacing and the cue-sheet runner.
+Run from engine/:  python -m unittest discover -s test -p "test_*.py"
+They use synthetic clips and words, so they need no ffmpeg, no audio files and no network."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import captions  # noqa: E402
+import mix  # noqa: E402
+import narrate  # noqa: E402
+from mixlib import Timeline  # noqa: E402
+
+SR = 1000  # a small sample rate keeps the arrays short
+
+
+def clips(**named):
+    return lambda path: named[str(path)]
+
+
+class TimelineTest(unittest.TestCase):
+    def test_place_puts_a_sound_at_its_time_and_level(self):
+        tl = Timeline(1.0, clips(click=np.ones(10, np.float32)), sr=SR)
+        tl.place("click", at=0.5, gain_db=-6.0206, fade_out=0)
+        self.assertAlmostEqual(float(tl.buf[500]), 0.5, places=4)
+        self.assertEqual(float(tl.buf[499]), 0.0)
+        self.assertEqual(float(tl.buf[510]), 0.0)
+
+    def test_onset_alignment_lands_the_hit_on_the_time(self):
+        hit = np.zeros(100, np.float32); hit[40] = 1.0  # the loud moment is 40 ms into the file
+        tl = Timeline(1.0, clips(hit=hit), sr=SR)
+        tl.place("hit", at=0.3, gain_db=0, fade_out=0, align="onset")
+        self.assertEqual(int(np.argmax(tl.buf)), 300)
+
+    def test_a_sound_starting_before_zero_is_cut_not_delayed(self):
+        hit = np.zeros(100, np.float32); hit[40] = 1.0
+        tl = Timeline(1.0, clips(hit=hit), sr=SR)
+        tl.place("hit", at=0.02, gain_db=0, fade_out=0, align="onset")  # file would start at -20 ms
+        self.assertEqual(int(np.argmax(tl.buf)), 20)
+
+    def test_loop_fills_the_length_and_sound_past_the_end_is_dropped(self):
+        tl = Timeline(1.0, clips(bed=np.ones(300, np.float32)), sr=SR)
+        tl.place("bed", at=0.5, gain_db=0, fade_out=0, loop=True, length=1.0)
+        self.assertEqual(float(tl.buf[:500].sum()), 0.0)
+        self.assertTrue(np.all(tl.buf[500:] == 1.0))
+
+    def test_music_follows_its_level_points(self):
+        tl = Timeline(1.0, clips(m=np.ones(200, np.float32)), sr=SR)  # short track: looped under the whole video
+        tl.music("m", [(0, 0), (1, -20)])
+        self.assertAlmostEqual(float(tl.buf[0]), 1.0, places=4)
+        self.assertAlmostEqual(float(tl.buf[999]), 0.1, places=2)
+
+    def test_mixdown_adds_the_voice_and_limits_the_peak(self):
+        tl = Timeline(0.1, clips(s=np.full(100, 0.9, np.float32)), sr=SR)
+        tl.place("s", at=0, gain_db=0, fade_out=0)
+        out, peak = tl.mixdown(np.full(100, 0.9, np.float32))
+        self.assertAlmostEqual(peak, 1.8, places=4)
+        self.assertAlmostEqual(float(np.abs(out).max()), 0.98, places=4)
+        self.assertAlmostEqual(float(tl.buf[0]), 0.9, places=4)  # the timeline itself is untouched
+
+    def test_log_is_sorted_by_time(self):
+        tl = Timeline(1.0, clips(a=np.ones(5, np.float32)), sr=SR)
+        tl.place("a", 0.8, -3, note="late")
+        tl.place("a", 0.1, -3, note="early")
+        self.assertLess(tl.log_text().index("early"), tl.log_text().index("late"))
+
+
+class CaptionsTest(unittest.TestCase):
+    HEARD = [{"w": "He", "s": 0.0, "e": 0.2}, {"w": "sawed", "s": 0.2, "e": 0.5}, {"w": "270,000", "s": 0.6, "e": 1.4},
+             {"w": "gaps.", "s": 1.5, "e": 1.9}]
+
+    def test_align_gives_rewritten_words_the_gap_by_length(self):
+        words = captions.align("He sawed two hundred gaps.".split(), self.HEARD)
+        self.assertEqual([w for w, _, _ in words], ["He", "sawed", "two", "hundred", "gaps."])
+        self.assertEqual(words[0][1:], (0.0, 0.2))
+        two, hundred = words[2], words[3]
+        self.assertAlmostEqual(two[1], 0.5)          # starts where "sawed" ended
+        self.assertAlmostEqual(hundred[2], 1.5)      # ends where "gaps." starts
+        self.assertLess(two[2] - two[1], hundred[2] - hundred[1])
+
+    def test_groups_break_at_punctuation_and_size(self):
+        words = [("One", 0, 0.3), ("two", 0.3, 0.6), ("three.", 0.6, 0.9), ("Four", 1.0, 1.3), ("five", 1.3, 1.6)]
+        gs = captions.groups(words, max_words=2, max_chars=13)
+        self.assertEqual([[w for w, _, _ in g] for g in gs], [["One", "two"], ["three."], ["Four", "five"]])
+
+    def test_ass_style_follows_the_look(self):
+        gs = [[("Hello,", 0.0, 0.4)], [("world.", 0.5, 0.9)]]
+        toy = captions.ass_text(gs, "toy", 1080, 1920)
+        painted = captions.ass_text(gs, "painted", 720, 1280)
+        self.assertIn("Poppins ExtraBold", toy)
+        self.assertIn("Hello,", toy)                 # toy keeps punctuation
+        self.assertIn("Archivo Black", painted)
+        self.assertIn("}Hello\n", painted)           # painted drops trailing punctuation and pops
+        self.assertEqual(captions.look_of(1080), "toy")
+        self.assertEqual(captions.look_of(720), "painted")
+
+    def test_srt_has_one_cue_per_sentence(self):
+        words = [("One.", 0.0, 0.5), ("Two", 1.0, 1.2), ("three!", 1.2, 1.6)]
+        srt = captions.srt_text(words)
+        self.assertIn("1\n00:00:00,000 --> 00:00:00,750\nOne.\n", srt)
+        self.assertIn("2\n00:00:01,000 --> 00:00:01,850\nTwo three!\n", srt)
+
+
+class NarrateTest(unittest.TestCase):
+    def test_a_take_at_pace_is_kept(self):
+        self.assertEqual(narrate.pace_factor(185, 60), 1.0)
+        self.assertEqual(narrate.pace_factor(178, 60), 1.0)  # inside the 5% band
+
+    def test_a_slow_take_is_sped_up_to_the_pace_at_most_1_3(self):
+        self.assertAlmostEqual(narrate.pace_factor(160, 60), 185 / 160)
+        self.assertEqual(narrate.pace_factor(100, 60), 1.3)
+        self.assertEqual(narrate.pace_factor(100, 60, wpm=0), 1.0)
+
+    def test_story_start_skips_the_spoken_direction(self):
+        heard = "read this aloud as a fast storyteller say only the story the city paid a cent for".split()
+        words = [{"w": w, "s": i * 0.5, "e": i * 0.5 + 0.4} for i, w in enumerate(heard)]
+        t = narrate.story_start(words, "The city paid a cent for every rat tail.", "Read this aloud as a fast storyteller. Say only the story:")
+        self.assertAlmostEqual(t, heard.index("city") * 0.5 - 0.5 - 0.05)
+
+    def test_story_start_fails_loudly_when_the_script_is_missing(self):
+        words = [{"w": w, "s": i, "e": i + 0.5} for i, w in enumerate("nothing like it here at all".split())]
+        with self.assertRaises(ValueError):
+            narrate.story_start(words, "The city paid a cent for every rat tail.")
+
+    def test_frames_and_timing_json(self):
+        self.assertEqual(narrate.frames_for(65.99), 1995)
+        with tempfile.TemporaryDirectory() as d:
+            vdir = Path(d)
+            (vdir / "timing.json").write_text(json.dumps({"fps": 30, "frames": 300, "W": {"a": 1}, "CUT": {"a": 0}}))
+            self.assertEqual(narrate.set_length(vdir, 9.5), 300)
+            t = json.loads((vdir / "timing.json").read_text())
+            self.assertEqual(t, {"fps": 30, "frames": 300, "W": {"a": 1}, "CUT": {"a": 0}})
+
+
+class TightenTest(unittest.TestCase):
+    def test_long_pauses_shrink_to_keep_and_edges_go(self):
+        import tighten
+        sr = 1000
+        tone = lambda s: 0.5 * np.sin(np.arange(int(s * sr)) * 0.3)
+        quiet = lambda s: np.zeros(int(s * sr))
+        x = np.concatenate([quiet(0.5), tone(1), quiet(0.8), tone(1), quiet(0.04), tone(1), quiet(0.5)])
+        y, before, after = tighten.tighten(x, sr, keep=0.06, edge=0.02)
+        self.assertAlmostEqual(len(y) / sr, 3 + 0.06 + 0.04 + 0.04, delta=0.03)  # 2 edges kept at the ends
+        self.assertLessEqual(max(after), 0.06 + 1e-9)
+
+
+class CueSheetTest(unittest.TestCase):
+    def test_scope_comes_from_timing_json(self):
+        with tempfile.TemporaryDirectory() as d:
+            vdir = Path(d)
+            (vdir / "timing.json").write_text(json.dumps({"fps": 30, "frames": 90, "W": {"hit": 1.2}, "CUT": [0, 1.5]}))
+            s = mix.cue_scope(vdir)
+            self.assertEqual(s["LENGTH"], 3.0)
+            self.assertEqual(s["W"]["hit"], 1.2)
+            self.assertEqual(s["CUT"][1], 1.5)
+            self.assertEqual(len(s["m"].buf), 3 * 48000)
+            for name in ("LIB", "IMPACT", "SWISH", "UI", "BIRDS", "STEPS_WOOD", "random"):
+                self.assertIn(name, s)
+
+
+if __name__ == "__main__":
+    unittest.main()

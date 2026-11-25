@@ -13,12 +13,11 @@ import { paint, matte, mapped, brass, steel, glow, canvasTex } from '@kit/toy/ma
 import { MOOD, dir } from '@kit/toy/env.js';
 import { M, G, at, lathe, pipe, rbox, cyl, scatter, rng } from '@kit/toy/parts.js';
 import * as F from '@kit/toy/furniture.js';
-import { makeStickman } from '@kit/actor/skins/stick.js';
-import { blendPose } from '@kit/actor/core.js';
-import { makeCast } from '@kit/actor/timeline.js';
-import '@kit/actor/actions.js';
+import { makeStickman, blendPose, makeCast } from '@kit/actor';
 import { makeBomber } from '../bomber.js';
-import { W, CUT } from '../timing.js';
+import timing from '../timing.json';
+
+const { W, CUT } = timing;
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const TAU = Math.PI * 2;
@@ -646,7 +645,7 @@ export function buildOffice({ blocking = true } = {}) {
   }
   // The desk scene is ONE flight, so nobody may pop in or out in view. People who come and go are walked by the
   // animation framework; at the desk they take the hand-written poses, and the two are blended where they meet.
-  const cast = makeCast();
+  const cast = makeCast(g);
   const T_OFF_IN = 23.9, T_OFF_STEP = STAMP_T + 0.8; // the official is there once the camera has looked at the suitcase; he steps back after stamping
   const offR = cast.add('official', official, { at: anchors.officialStand.pos, yaw: anchors.officialStand.yaw, face: 'smug' });
   offR.at(T_OFF_STEP).walkTo([0.98, 0, -1.62], { yaw: -0.55, speed: 0.9 });

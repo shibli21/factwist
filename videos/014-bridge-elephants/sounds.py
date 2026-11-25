@@ -1,18 +1,7 @@
 """Sound for "Why 21 Elephants Crossed the Brooklyn Bridge" (014-bridge-elephants).
-Run: python videos/014-bridge-elephants/sounds.py
+Run: python engine/tools/mix.py 014-bridge-elephants
 Library sounds only (no generated effects: the ElevenLabs account had no credits left)."""
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, STEPS_WOOD, Mix  # noqa: E402
-
-LENGTH = 2084 / 30
-m = Mix(__file__, length=LENGTH)
-UI = LIB / "kenney-interface"
-RPG = LIB / "kenney-rpg"
-GEN = LIB / "rubberduck-general-100-2"
-SWISH = LIB / "artisticdude-swishes"
 CROWD = LIB / "starninjas-crowd/crowd_shouting_0.ogg"
 APPLAUSE = LIB / "expl0it3r-applause/applause-clapping-church-crowd-immersive.wav"
 PLOD = [IMPACT / f"impactSoft_heavy_00{i}.ogg" for i in (0, 1, 2, 3)]
@@ -93,4 +82,3 @@ m.place(GEN / "sfx100v2_loop_highway.ogg", 64.95, -22, fade_in=0.3, fade_out=0.9
 m.place(LIB / "yaroslav-car-pass/car1.wav", 65.3, -17, fade_in=0.2, fade_out=0.8, length=3.0, note="a car passes under the camera")
 m.place(PLANK[0], 67.08, -9, note="100,000 A DAY")
 
-m.finish()

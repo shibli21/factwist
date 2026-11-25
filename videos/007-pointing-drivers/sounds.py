@@ -1,19 +1,10 @@
 """Sound for "Why Japanese Train Drivers Point at Nothing" (007-pointing-drivers).
-Run: python videos/007-pointing-drivers/sounds.py
+Run: python engine/tools/mix.py 007-pointing-drivers
 Library sounds only (no generated effects: the ElevenLabs account had no credits left)."""
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, Mix  # noqa: E402
-
-LENGTH = 1944 / 30
-m = Mix(__file__, length=LENGTH)
-UI = LIB / "kenney-interface"
 SW = LIB / "artisticdude-swishes"
 CAR = LIB / "yaroslav-car-pass/car1.wav"
 OUT = LIB / "kresiek-amb-outside/amb_outdoor1_loop.ogg"
-BIRDS = LIB / "isaiah-birds/birds-isaiah658_0.ogg"
 
 # Music: always there; rises through the skipped check, low under the reveal, fades in the last second
 m.music(LIB / "music/bgm-decisions.mp3",
@@ -54,4 +45,3 @@ for i, at in enumerate((57.80, 58.32, 58.80)):
 m.place(UI / "confirmation_004.ogg", 62.04, -12, note="mistakes cut")
 m.place(IMPACT / "impactPlank_medium_003.ogg", 63.02, -9, note="-85% lands")
 
-m.finish()

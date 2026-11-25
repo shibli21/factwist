@@ -1,5 +1,5 @@
-// The engine registers this file as the composition "closed-street". Nothing else needs editing to add a video.
-import { FPS, FRAMES, cameraAt } from './camera.js';
+// "Why Closing a Road Makes Traffic Faster". The engine registers this folder as the composition "closed-street".
+import timing from './timing.json';
 import { buildWorld } from './scene.js';
 
-export default { id: 'closed-street', fps: FPS, frames: FRAMES, cameraAt, buildWorld };
+export default { look: 'painted', fps: timing.fps, frames: timing.frames, buildWorld };

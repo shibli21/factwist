@@ -1,17 +1,7 @@
 """Sound for "The Freezer Built in a Desert" (011-desert-freezer).
-Run: python videos/011-desert-freezer/sounds.py
+Run: python engine/tools/mix.py 011-desert-freezer
 Library sounds only (no generated effects: the ElevenLabs account had no credits left)."""
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, WATER, Mix  # noqa: E402
-
-LENGTH = 2063 / 30
-m = Mix(__file__, length=LENGTH)
-UI = LIB / "kenney-interface"
-RPG = LIB / "kenney-rpg"
-GEN = LIB / "rubberduck-general-100-2"
 LAUGH = LIB / "supergeek-laughter/ogalaughter_2.ogg"
 FRIDGE = LIB / "the-shop/TheShopCollection_convenience_store_drinks_fridge_drone.wav"
 
@@ -80,4 +70,3 @@ m.place(FRIDGE, 65.40, -24, fade_in=0.3, fade_out=0.8, length=LENGTH - 65.40, no
 m.place(GEN / "sfx100v2_door_01.ogg", 66.93, -8, note="the fridge door opens")
 m.place(IMPACT / "impactGlass_light_003.ogg", 67.62, -11, note="ice in the tray, on 'fridge'")
 
-m.finish()

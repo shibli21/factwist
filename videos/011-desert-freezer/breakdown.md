@@ -13,7 +13,7 @@ Script version 2 (rewrite of 2026-11-26), in `voiceover.v2.txt`. The words in `v
 - **Seconds Per Shot**: one continuous flight per place, a new beat in view every 1.5 to 4 s, joins only between places (7 beats).
 
 ### 3) AUDIO
-- **Narrator**: ElevenLabs Alex (`yl2ZDV1MzN4HbQJbMihG`), upbeat and clear, target 185 wpm (`--speed 1.06`).
+- **Narrator**: the channel's Fenrir style (preset `fenrir` in `engine/tools/voices.json`): Gemini Fenrir, fast and playful, raised one semitone, every pause cut to 0.06 s; about 215 to 220 wpm.
 - **Character Voices**: none; the narrator speaks the dramatised lines.
 - **Music**: `music/bgm-decisions.mp3` suspense bed from the first second, about -24 dB, rising to about -17 at the disaster beat, back to -24 under the reveal.
 - **SFX**: Hot wind and flies, the merchant's laugh, digging, running water from the channel, ice cracking at dawn, a cool echoing hum inside the dome, a modern fridge hum at the end.
@@ -36,8 +36,8 @@ Script version 2 (rewrite of 2026-11-26), in `voiceover.v2.txt`. The words in `v
 - **Type**: Word-origin twist that brings the story into the viewer's kitchen. No call to action, no outro.
 
 ### 7) LENGTH & PACING
-- **Length**: about 70 seconds (narration at 185 wpm plus 0.5 s).
-- **Pacing**: 214 spoken words (~185 words per minute).
+- **Length**: about 59 seconds (estimated at 218 wpm, the Fenrir style's pace, plus 0.5 s). The beat times above were estimated at 185 wpm and will come out about 15% earlier.
+- **Pacing**: 214 spoken words (about 218 words per minute in the Fenrir style).
 
 ### 8) WHY IT HOLDS ATTENTION
 1. **An impossible claim in the first line:** ice kept through a desert summer.

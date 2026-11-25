@@ -16,6 +16,7 @@ How to make Factwist videos in this workspace. This file is the single source of
 
 ```
 CLAUDE.md
+GLOSSARY.md              the words for the parts of a video (place, shot, join, world, look...), one meaning each
 ideas.md                 backlog of video ideas, in the order to make them
 brand/                   avatar, banner, watermark, mascot, colours; BRAND.md, CHANNEL.md; build.py renders them all from the 3D Twist
 docs/house-style.md      the fixed look: world, people, animation, camera, words on screen, common faults
@@ -23,32 +24,38 @@ docs/house-style-painted-cel.md   the earlier look (videos 001 to 004 and 006 to
 docs/stickman-skill.md   maintaining the stickman skill the pipeline borrows from
 research/<handle>/       competitor studies: report.md, video-review.md, style-study.md, agy/ notes, sheets/
 engine/                  ONE Remotion + three.js project for every video
-  src/kit/toy/           the look: mat.js (paint, metal, ink), env.js (moods, sky), post.js, stage.jsx, camera.js (makeShots),
+  src/kit/stage/         shared by both looks: world.js (makeWorld: places -> one scene and one camera), flight.js (the
+                         camera: shots and joins), stage.jsx (frame loop), painted.js and toy.js (each look's light and post)
+  src/kit/toy/           the Glossy Toy look: mat.js (paint, metal, ink), env.js (moods, sky), post.js,
                          parts.js (props, scatter), fx.js (smoke, dust, sparks), labels.js (pills, x-ray), furniture.js
-  src/kit/actor/         the animation framework: core.js, timeline.js, actions.js, face.js, wardrobe.js, skins/
-  src/kit/*.js           the old kit, kept so the earlier videos still render (kit.js, char.js, camera.js, post.js, stage.jsx)
+  src/kit/actor/         the animation framework, one import: `import { makeCast, makeStickman } from '@kit/actor'`
+                         (index.js; inside: core.js, timeline.js, actions.js, face.js, wardrobe.js, skins/)
+  src/kit/*.js           the Painted Cel kit, used by the earlier videos (kit.js, char.js, post.js)
   src/gym/               test scenes: stickman sheets, the action reel, the brand pictures
   src/index.jsx          registers every videos/*/video.js and every gym scene automatically
-  test/                  maths tests for the animation framework (`bun test`)
+  test/                  `bun test` (actor, camera, world, tools) and `python -m unittest discover -s test` (mix, captions, narrate)
   public/fonts/          Poppins ExtraBold (OFL) for captions, labels, thumbnails and the wordmark
-  tools/                 new-video.mjs, narrate.py, stills.mjs, render.mjs, captions.py, gym.mjs, thumbnail.mjs, mixlib.py
+  tools/                 new-video.mjs, narrate.py, stills.mjs, render.mjs, captions.py, mix.py + mixlib.py, gym.mjs,
+                         thumbnail.mjs, regress.mjs + imgdiff.py (picture regression check), common.mjs (the video manifest)
   template/              the files a new video starts from (a working Glossy Toy starter)
-videos/<NNN-slug>/       one folder per video
+videos/<NNN-slug>/       one folder per video; its composition id is the slug without the number
   script.md  voiceover.txt  sentence_times.json
-  video.js  timing.js  scene.js  camera.js  sounds.py
-  places/<place>.js      one file per place: its set, its acting and its one camera flight
+  timing.json            fps, frames, W (word times), CUT (place changes): read by the picture and the sound
+  video.js  scene.js     video.js = { look, fps, frames, buildWorld }; scene.js = makeWorld({ look, places, joins? })
+  places/<place>.js      one file per place: its set, its acting, its flights and its labels
+  sounds.py              the cue sheet, run by engine/tools/mix.py
   audio/ (voiceover.raw.wav, voiceover.wav, sfx/, CREDITS.md, mix-log.txt)
-  out/final.mp4
+  out/final.mp4  out/captions.en.srt  out/thumbnail.jpg      (out/.build/ holds the intermediate renders)
 ```
 
-`videos/005-missing-bullet-holes/` is the complete worked example. Read its `scene.js`, `timing.js`, `places/airfield.js` (every part of the kit and the timeline) and `sounds.py` before building a new video.
+`videos/005-missing-bullet-holes/` is the complete worked example. Read its `scene.js`, `timing.json`, `places/airfield.js` (every part of the kit and the timeline) and `sounds.py` before building a new video.
 
 ## Rules that hold for every video
 
 - **One stop.** The user approves the script; that is the only question. Take the next idea from `ideas.md` yourself, and after approval run to a finished `out/final.mp4` without asking again.
-- **Script approval is also the spending approval** for that video: the ElevenLabs narration request and any ElevenLabs sound-effect requests it needs, with no fixed cap (user's decision, 2026-11-23). It does not cover a different voice, generated music, image generation or anything for another video; ask for those.
-- **Narration voice (ALWAYS LOCKED):** Always use ElevenLabs voice **Alex - Upbeat, Energetic and Clear** `yl2ZDV1MzN4HbQJbMihG` (`https://elevenlabs.io/voices/yl2ZDV1MzN4HbQJbMihG`, user's choice 2026-11-24, replacing Adam `wBXNqKUATyqu0RtYt25i`) for every Factwist video. It is in the account's My Voices. Never switch to another voice unless the user explicitly asks.
-- **Spend with care anyway.** One narration request per video; never retry a paid call that succeeded; run them one at a time.
+- **Script approval is also the spending approval** for that video: the narration request (free-tier Gemini) and any ElevenLabs sound-effect requests it needs, with no fixed cap (user's decision, 2026-11-23). It does not cover a different voice, generated music, image generation or anything for another video; ask for those.
+- **Narration voice (ALWAYS LOCKED):** the **Fenrir style**, preset `fenrir` in `engine/tools/voices.json` (user's choice, 2026-11-26, replacing ElevenLabs Alex): Gemini `gemini-3.8-flash-tts` voice **Fenrir**, sent a fixed delivery direction ("fast, high-energy young American YouTube Shorts storyteller..."), then cut where the script begins, raised one semitone (x1.06, formant kept) and every pause cut to 0.06 s. It was matched to the Ricks Clips narrator (about 185 to 207 Hz, lively, 203 to 230 wpm). The **backup style** is preset `achird` (Gemini Achird, same direction, x1.15), calmer and friendlier; use it only when the user asks. Never change the voice, the direction, the pitch or the pause length unless the user explicitly asks; `narrate.py` reads them from `voices.json`. The reference take is `videos/008-rat-tails/audio/voiceover.v2.raw.wav`. The earlier voice, ElevenLabs Alex `yl2ZDV1MzN4HbQJbMihG`, stays as preset `alex`.
+- **Spend with care anyway.** One narration request per video; never retry a call that succeeded; run them one at a time. Keep `audio/voiceover.raw.wav`: Gemini never gives the same take twice, and the finished narration is rebuilt from it.
 - **Facts are real, dialogue is dramatised.** Invent the doubter and the lines, never the fact. Search the web for every date, name and number. Leave out anything that sources disagree on, and write what was left out in `script.md`.
 - **Match a look, never take the work.** The look is matched to Segment Zero's train Short as closely as our code can, rebuilt from scratch (user's decision, 2026-11-25). Never use a competitor's footage, audio, models, scripts, stories, logo or name; tell stories they have not told. Reference videos are for analysis only.
 - **Locked after approval:** the script's words, then the narration audio, then the timing. A changed word means new audio and new timing.
@@ -83,7 +90,7 @@ Ricks Clips went from a 372K median to 9.6M when it switched to this, on 2026-10
 
 **What failed:** plain "how it works" with no person in trouble; invented worlds with no real fact underneath; anything under 40 seconds that opens on a question.
 
-**Numbers to hit:** 55 to 70 seconds, about 210 to 220 words, about **185 words a minute** (user's choice, 2026-11-24; measured first word to last), a camera that never stops, a new beat in view every 1.5 to 4 seconds, and about 6 to 10 places with one continuous flight each (8 to 12 joins).
+**Numbers to hit:** 55 to 70 seconds, about 210 to 230 words, about **215 to 220 words a minute** with no pauses (the Fenrir style, 2026-11-26; it was 185 with Alex; measured first word to last), a camera that never stops, a new beat in view every 1.5 to 4 seconds, and about 6 to 10 places with one continuous flight each (8 to 12 joins).
 
 **Title patterns** (under 50 characters): "The [Old Object] That [Beat A Powerful Group]", "Why [Perfect Thing] Doesn't Work", "The [Thing] That Breaks [Country]'s [Law]", "Why Humans Can't [Simple Task]".
 
@@ -103,31 +110,34 @@ Run commands from the workspace root unless a step says `engine/`.
 - **Ask the user to approve the script** (AskUserQuestion, script in the preview). Make edits if asked and ask again. This is the one stop.
 
 ### 3. Narration and timing
-- `python engine/tools/narrate.py NNN-slug` makes one ElevenLabs TTS request using the locked channel voice Alex `yl2ZDV1MzN4HbQJbMihG` (`https://elevenlabs.io/voices/yl2ZDV1MzN4HbQJbMihG`, model `eleven_multilingual_v2`), asking ElevenLabs itself for the house pace with `--voice-settings.speed` (`--speed`, default 1.09, range 0.7 to 1.2), saves `audio/voiceover.raw.wav`, and writes `audio/voiceover.wav`. **Do not speed the voice up** unless the take is more than 5% slower than 185 wpm; only then does the tool fall back to a pitch-kept speed-up (`--wpm 185`). Alex came back at 177 wpm at speed 1.04 on 004 (kept, inside the 5% band), so the default is 1.09, which should land near 185. It also writes `sentence_times.json`, and prints sentence times and suggested cuts.
+- `python engine/tools/narrate.py NNN-slug` makes one Gemini request in the locked Fenrir style (preset `fenrir` from `engine/tools/voices.json`; `--preset achird` for the backup style, `--preset alex` for ElevenLabs). It sends the preset's direction, a blank line and the script (saved as `audio/voiceover.request.txt`), saves `audio/voiceover.raw.wav` and the preset used (`audio/voiceover.preset.json`), and builds `audio/voiceover.wav`: cut where the script's first words begin (Gemini also speaks the direction), pitch raised (ffmpeg `rubberband`, formant kept), every pause cut to 0.06 s (`tools/tighten.py`), peak at -1 dBFS. **Check the opening of `voiceover.wav`**: none of the direction may be left. It also writes `sentence_times.json`, sets `fps` and `frames` in `timing.json` (narration + 0.5 s), and prints sentence times and suggested cuts. Run it again with the raw take present and it makes no request and rebuilds the same narration. `--version v2` works on `voiceover.v2.txt` and writes `.v2` files without touching `timing.json`.
+- Check the take against the script before going on: transcribe `voiceover.wav` and compare word by word. Gemini sometimes changes a word, ad-libs or skips one; then make one new request (delete `voiceover.raw.wav` first), not more.
+- The key client `.claude/skills/directing-stickman-videos/scripts/gemini-tts.mjs` rotates `GEMINI_API_KEY_1..3` on HTTP 429 (`node <it> --status` shows which are blocked). It refuses a `--direction` flag, so the direction travels inside the text; that is why the cut is needed.
 - If the user supplies their own recording, save it as `audio/voiceover.raw.wav` first; the tool then makes no request.
 - The transcriber sometimes joins two sentences; use the word times in `sentence_times.json` to split them.
 - Video length = narration length + 0.5 s. Joins between places fall in the gaps between sentences.
 
 ### 4. Timing and the plan of places
-- Fill `timing.js`: `FRAMES`, `W` (the word times that on-screen events must hit) and `CUT` (the times the place changes).
+- Fill `timing.json`: `W` (the word times that on-screen events must hit) and `CUT` (the times the place changes). `frames` is already set by `narrate.py`. Places read it with `import timing from '../timing.json'; const { W, CUT } = timing;` and the cue sheet gets `W`, `CUT` and `LENGTH` from it.
 - In `script.md`, write one card per place: its purpose, hero prop, what each stickman does on which word, the flight (where the camera is at each beat), foreground / midground / background dressing, light, labels.
 
 ### 5. Build each place
-- One file per place in `places/`. `buildX()` returns `{ g, update(t), shots, labels? }`: the set, the acting and the one flight. `scene.js` puts the places far apart, shows only the one on screen and joins the flights with `makeShots()`.
+- One file per place in `places/`. `buildX()` returns `{ g, update(t), shots, labels? }` in the place's own coordinates: the set, the acting, the one flight and its pill labels. `scene.js` is only `makeWorld({ look: 'toy', places: [buildA(), buildB(), { ...buildSky(), origin: [0, 900, 3000] }] })`: it spaces the places 1500 m apart (unless one gives an `origin`), shows and updates only the one whose shot is on screen, joins the flights into one camera and places the labels.
 - **Set:** build with `engine/src/kit/toy/` (`mat.js`, `parts.js`, `fx.js`, `furniture.js`, `env.js`). The detail minimum is in `docs/house-style.md` (hero prop with 8+ kinds of small part, three depth layers, 12+ dressing props, ground scatter). If a prop or effect would serve a second video, add it to the kit, not to the video.
-- **Acting:** `makeCast()`, `cast.add(name, makeStickman({...}), { at, yaw })`, then one line per action timed to a word: `r.at(W.x).walkTo(...).then.pickUp(prop)`, `.point()`, `.tap(target, [times])`, `.face('smug')`, `.says(dur)`. Positions are in the place's own space. A missing action is added once to `kit/actor/actions.js`. `cast.events()` gives footfalls and strikes for dust, sparks and sound.
+- **Acting:** `import { makeCast, makeStickman } from '@kit/actor'`, `makeCast(g)` (actors are put on the place's group), `cast.add(name, makeStickman({...}), { at, yaw })`, then one line per action timed to a word: `r.at(W.x).walkTo(...).then.pickUp(prop)`, `.point()`, `.tap(target, [times])`, `.face('smug')`, `.says(dur)`. Positions are in the place's own space. A missing action is added once to `kit/actor/actions.js`. `cast.events()` gives footfalls and strikes for dust, sparks and sound.
 - **Flight:** one entry in the place's `shots`: `pos` and `look` points, `T` (the time each is reached), `fov`, `focus` (or `focusOn`), `K`, `band`, `mood`, and `in` (`'whip'`, `'flash'` or `'cut'`: how the picture arrives). Keep the caption zone (69% down, centre) clear of faces and key detail.
-- **Labels:** pill labels are added in `scene.js` (`labels.add(text, { at, from, to, icon })`), or returned by a place as `labels`.
+- **Labels:** a place returns them as `labels: [[text, { at, from, to, icon, size }], ...]`, with `at` in the place's own space (a point, or a function of t).
 - Tie events to words: a label appears on its number, a hammer lands on its sound.
 
 ### 6. Check still frames before any render
 - In `engine/`: `node tools/stills.mjs NNN-slug <frames>`. For every flight, check stills at each beat and also between beats (the camera passes things on the way). Open `out/sheet.jpg`, and open single stills from `out/stills/` at full size where something looks off.
 - Fix what `docs/house-style.md` lists under "What goes wrong", then render the stills again. Repeat until clean.
 - After a change to the animation framework or the kit: `bun test` and `node tools/gym.mjs` in `engine/`.
+- After a change to the engine (kit, stage, tools): `node tools/regress.mjs check` in `engine/` renders fixed frames of every video and gym scene (plus the frames round every cut) and compares them with `out-regress/ref/`. Any change it reports must be one you meant; then `node tools/regress.mjs save <id>` takes the new picture as the reference. `python -m unittest discover -s test` covers the Python tools.
 - Render a 3-second test of any flight where a stickman acts, and check six frames from it: `bunx remotion render src/index.jsx <id> ../videos/NNN-slug/out/test.mp4 --frames=A-B --gl=angle --scale=0.5` (in `engine/`).
 
 ### 7. Sound
-- Write `sounds.py` from the template: one line per sound, with its time and level. `engine/tools/mixlib.py` does the mixing.
+- Write `sounds.py` from the template: a cue sheet, one line per sound with its time and level. `python engine/tools/mix.py NNN-slug` runs it with `m`, `LENGTH`, `W`, `CUT`, `LIB` and the library short names (`IMPACT`, `SWISH`, `UI`, `GEN`, `RPG`, `BIRDS`, ...) already in scope; it needs no imports. `engine/tools/mixlib.py` does the mixing.
 - **Library first.** The stickman skill bundles 887 licensed sounds (`.claude/skills/directing-stickman-videos/assets/b-audio-library/`, searchable `catalog.json`): footsteps, water, impacts, ambience, music. Check each pick's licence there.
 - **Generate only what the story needs** and the library lacks: `elevenlabs text-to-sound-effects convert --text "..." --model-id eleven_text_to_sound_v3 --duration-seconds N --prompt-influence 0.6 --output videos/NNN-slug/audio/sfx/name.mp3`. The CLI is signed in.
 - **Joins:** a library swish (`artisticdude-swishes`, CC0) on each whip pan; white flashes are silent.
@@ -136,13 +146,13 @@ Run commands from the workspace root unless a step says `engine/`.
 - Write `audio/CREDITS.md`. Library music by Kevin MacLeod is CC BY 4.0: its credit line must go in the video description.
 
 ### 8. Render and finish
-- In `engine/`: `node tools/render.mjs NNN-slug` renders `out/silent.mp4` (about 15 to 30 minutes), then runs `sounds.py`, which writes `out/final.mp4`.
-- To change only the sound later: `python videos/NNN-slug/sounds.py`. The picture is not rendered again.
+- In `engine/`: `node tools/render.mjs NNN-slug` renders `out/.build/silent.mp4` (about 15 to 30 minutes), burns the captions into `out/.build/captioned.mp4`, then runs `tools/mix.py`, which writes `out/final.mp4`.
+- To change only the sound later: `python engine/tools/mix.py NNN-slug`. The picture is not rendered again (it uses `out/.build/captioned.mp4`, or the picture of an existing `final.mp4`).
 - `render.mjs` renders at 1080x1920 (about 5 minutes for a minute of video on this PC), burns word captions into the picture (`tools/captions.py`: Poppins ExtraBold, sentence case, 1 to 2 words, white with a black outline, 69% down) and writes `out/captions.en.srt` for upload.
 - Check `final.mp4` with `ffprobe` (1080x1920, 30 fps, expected length, an audio stream) and a contact sheet taken from it with several frames along every flight. Look at the sheet.
 - **Thumbnail:** `node tools/thumbnail.mjs NNN-slug --frame N --text "LINE ONE|LINE *TWO*"` (in `engine/`) writes `out/thumbnail.jpg` (1080x1920) from the one channel template (Poppins ExtraBold for a `look: 'toy'` video). Pick the frame like Ricks Clips: a character in trouble, mid-action, centre, beside the story's strange object; a hook of 2 to 4 words that raises the question the title answers, one key word in gold. Try two or three frames and keep the strongest.
 - **Publish file:** write `youtube.md` (title, description with the Kevin MacLeod credit, tags, thumbnail, settings, pinned source) like `videos/005-missing-bullet-holes/youtube.md`.
-- Delete `out/silent.mp4`, test renders and still frames once `final.mp4` is checked; the user wants only the final video kept.
+- Delete `out/.build/`, test renders and still frames once `final.mp4` is checked; the user wants only the final video kept.
 - Mark the idea as made in `ideas.md`. Report as the rules above require.
 
 ## Studying a competitor (how the formula was learned)
@@ -162,8 +172,8 @@ Limits to state every time: audience and revenue figures are not public; a befor
 ## Tools and accounts on this PC
 
 - **agy CLI** (`agy -p "..." --model gemini-3.8-flash-high --dangerously-skip-permissions --print-timeout 560s`): watches local video files. It leaves scratch files (frames, audio, scripts) in the folder it runs in; `.gitignore` keeps them out of git.
-- **ElevenLabs CLI (`elevenlabs`) — primary narration & SFX:** signed in through the Windows credential store. **Always use voice ID `yl2ZDV1MzN4HbQJbMihG` (Alex, `https://elevenlabs.io/voices/yl2ZDV1MzN4HbQJbMihG`) for narration** (called automatically by `engine/tools/narrate.py`), and `eleven_text_to_sound_v3` for custom sound effects.
-- **Gemini narration (legacy fallback only):** `.claude/skills/directing-stickman-videos/scripts/gemini-tts.mjs`. Keys are Windows user environment variables `GEMINI_API_KEY_1..3`; never print them. Only use if explicitly requested with `--provider gemini`.
+- **Gemini narration (the channel voice):** `engine/tools/narrate.py` with the presets in `engine/tools/voices.json`, through `.claude/skills/directing-stickman-videos/scripts/gemini-tts.mjs`. Keys are Windows user environment variables `GEMINI_API_KEY_1..3`; never print them. Free tier; on 2026-11-26 key 1 took 12 TTS requests in a row without a 429.
+- **ElevenLabs CLI (`elevenlabs`) — sound effects:** signed in through the Windows credential store. `eleven_text_to_sound_v3` for custom sound effects. Narration with Alex (`yl2ZDV1MzN4HbQJbMihG`) only on request, as `--preset alex`.
 - **Transcription:** Python `faster_whisper` (model `base.en`, on the CPU), used by `narrate.py`.
 - **Remotion** renders with `--gl=angle` on this PC's graphics card. Node 24, bun, ffmpeg and yt-dlp are installed. On this PC `ffprobe -of csv` ends lines with a trailing comma and CR.
 - **Brand assets:** `python brand/build.py` (from the workspace root) renders Twist from `engine/src/gym/brand.video.js` and writes the avatar, watermark, mascot, banner, palette and tokens in the Glossy Toy look. Redrawn on 2026-11-26; the earlier art is in git history. Nothing has been uploaded to the channel yet.
@@ -183,7 +193,9 @@ Limits to state every time: audience and revenue figures are not public; a befor
 - The Glossy Toy look is less saturated than its target on wide exteriors, its forest is chunkier, and it has no bounce light.
 - No crowds in the animation framework yet. The office in 005 poses its seated people with hand-written code blended into the timeline.
 - Subagents hit the account's weekly usage limit on 2026-11-26 while building sets; large builds may have to be done in the main session.
-- Alex's pace varies from take to take: 177 wpm at speed 1.04 (004); 202 wpm at 1.09 (005); and at 1.06, 192, 193, 176, 200 and 189 wpm (006 to 010). About 1.06 lands nearest 185 wpm, so pass `--speed 1.06`; the tool default is still 1.09.
+- Alex's pace varies from take to take: 177 wpm at speed 1.04 (004); 202 wpm at 1.09 (005); and at 1.06, 192, 193, 176, 200 and 189 wpm (006 to 010). About 1.06 lands nearest 185 wpm, which is the tool's default.
 - The ElevenLabs account is on the free tier (10,000 credits a month, about 1,150 per narration). It ran out on 2026-11-25 while narrating 010; the quota resets about 2026-12-24. Check `elevenlabs user subscription get` before starting a video. 006 to 010 use library sounds only for this reason.
-- 011 to 015 are narrated with Gemini voice Puck (`narrate.py NNN --provider gemini --voice Puck`), the user's one-off choice on 2026-11-25 while ElevenLabs had no credits; Alex stays the locked voice. Puck came back at 166 to 194 wpm.
+- 011 to 015 are narrated with plain Gemini voice Puck, the user's one-off choice on 2026-11-25 while ElevenLabs had no credits; 001 to 010 with ElevenLabs. None of 001 to 015 is in the Fenrir style. Running `narrate.py` on them with their old raw take and no `--preset` keeps that take as it is.
+- The Fenrir style has been checked by measurement and transcript only, on one script (008 v2). Nobody has listened to it in a finished video, and the pitch shift could add an edge on some takes. The direction is spoken by the model and cut off by finding the script's first words; a script whose opening words the transcriber mishears will stop with an error.
+- 008's new script (`voiceover.v2.txt`) and its Fenrir narration (`audio/voiceover.v2.wav`, 61.5 s) are not built into a video yet; `out/final.mp4` is still the earlier version.
 - 001 to 004 and 006 to 015 are in the earlier Painted Cel look (old kit, 720x1280). 006 to 015 were built in batches with one round of still checks each; watch each before uploading.

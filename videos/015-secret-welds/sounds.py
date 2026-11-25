@@ -1,18 +1,7 @@
 """Sound for "Why Welders Fixed a Skyscraper at Night" (015-secret-welds).
-Run: python videos/015-secret-welds/sounds.py
+Run: python engine/tools/mix.py 015-secret-welds
 Library sounds only (no generated effects: the ElevenLabs account had no credits left)."""
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, Mix  # noqa: E402
-
-LENGTH = 1989 / 30
-m = Mix(__file__, length=LENGTH)
-UI = LIB / "kenney-interface"
-RPG = LIB / "kenney-rpg"
-GEN = LIB / "rubberduck-general-100-2"
-SWISH = LIB / "artisticdude-swishes"
 FIRE = LIB / "antum-fire/fire-1.wav"
 TRAFFIC = GEN / "sfx100v2_loop_highway.ogg"
 RAIN = LIB / "ylmir-rain/1.ogg"
@@ -113,4 +102,3 @@ for i, at in enumerate([60.70, 61.10, 61.50, 61.90, 62.30, 62.70, 63.10, 63.50])
 m.place(RPG / "creak3.ogg", 61.72, -16, note="the ON STRIKE sign swings")
 m.place(IMPACT / "impactPlank_medium_004.ogg", 64.22, -7, note="tag 1995")
 
-m.finish()

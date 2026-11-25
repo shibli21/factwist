@@ -1,16 +1,6 @@
 """Sound for "The Railway That Floats on a Swamp" (004-chat-moss).
-Run: python videos/004-chat-moss/sounds.py
+Run: python engine/tools/mix.py 004-chat-moss
 Edit the lines below to adjust timing or levels and rerun without re-rendering video."""
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, STEPS_WOOD, WATER, Mix  # noqa: E402
-
-LENGTH = 73.22  # 2197 frames / 30 fps
-m = Mix(__file__, length=LENGTH)
-GEN = LIB / "rubberduck-general-100-2"
-RPG = LIB / "kenney-rpg"
 
 # Music: subtle suspense bed under the WHOLE video (never silent), rising to Rocket's crossing, low under the reveal, fading only in the last second
 m.music(
@@ -96,4 +86,3 @@ m.place(IMPACT / "impactSoft_heavy_001.ogg", 64.58, -10, note="wide raft settles
 # Shot 12 (59.40-63.90): Modern train glides smoothly across Chat Moss (+2 dB compensates for quiet source peak 0.06)
 m.place(m.sfx / "modern-train.mp3", 68.63, 2.0, fade_in=0.4, fade_out=0.8, length=4.54, note="generated: modern electric passenger train glide")
 
-m.finish()

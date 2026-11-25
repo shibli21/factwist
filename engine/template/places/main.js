@@ -1,14 +1,14 @@
-// One place: its set, its acting and its ONE camera flight. Everything is a pure function of t (frames render out of order).
+// One place: its set, its acting, its ONE camera flight and its labels. Everything is a pure function of t (frames render out of order).
 // See videos/005-missing-bullet-holes/places/ for full examples (airfield.js uses every part of the kit).
 import * as THREE from 'three';
 import { mapped, paint } from '@kit/toy/mat.js';
 import { M, at, rbox, drum, crate, pebbles, tufts, forestHill, concreteTex, grassTex } from '@kit/toy/parts.js';
 import { MOOD, sunAt } from '@kit/toy/env.js';
 import { puffs } from '@kit/toy/fx.js';
-import { makeStickman } from '@kit/actor/skins/stick.js';
-import { makeCast } from '@kit/actor/timeline.js';
-import '@kit/actor/actions.js';
-import { W, CUT } from '../timing.js';
+import { makeCast, makeStickman } from '@kit/actor';
+import timing from '../timing.json';
+
+const { W, CUT } = timing;
 
 const SUN = sunAt(MOOD.GOLDEN, 80, 24); // a low sun from camera right
 
@@ -26,9 +26,8 @@ export function buildMain() {
   g.add(M(rbox(0.6, 0.7, 0.5, 0.02), paint('#1981a0'), { at: [1.2, 0.35, 0.4] }), box);
 
   // acting: one line per action, timed to narration words
-  const cast = makeCast();
+  const cast = makeCast(g);
   const hero = makeStickman({ costume: { kind: 'suit', jacket: '#3f5488', tie: '#c44140' }, hair: 'side', glasses: true });
-  g.add(hero.g);
   const r = cast.add('hero', hero, { at: [-3, 0, 1.2], yaw: 1.4 });
   r.at(W.first).walkTo([0.7, 0, 0.9], { yaw: 0.9 }).then.pickUp(box);
   r.at(W.second).lookAt([6, 1.6, 8]).face('smug').says(1.2);
@@ -46,5 +45,8 @@ export function buildMain() {
       look: [[-1.5, 1.2, 1.0], [0.7, 1.3, 0.9], [0.8, 1.4, 0.9]],
       fov: [32, 30, 27], focus: [8.6, 6.8, 5.4], K: 70, band: 0.04 },
   ];
-  return { g, cast, shots, update(t) { cast.update(t); dust.update(t); } };
+  // pill labels: numbers and verdicts that pop up beside things on their word (positions in this place's space)
+  const labels = [['LABEL', { at: [0, 2.6, 0], from: W.second, to: CUT.end - 0.1, size: 0.05 }]];
+
+  return { g, cast, shots, labels, update(t) { cast.update(t); dust.update(t); } };
 }

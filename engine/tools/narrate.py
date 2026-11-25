@@ -1,20 +1,29 @@
-"""Narration for one video: generate it once at the house pace, and time every sentence.
+"""Narration for one video: generate it once in the channel voice, and time every sentence.
 
-    python engine/tools/narrate.py 005-next-video                 (from the workspace root)
-    python engine/tools/narrate.py 005-next-video --speed 1.09 --wpm 185
+    python engine/tools/narrate.py 016-next-video                    (from the workspace root; default preset)
+    python engine/tools/narrate.py 016-next-video --preset achird    (the backup style)
+    python engine/tools/narrate.py 008-rat-tails --version v2        (voiceover.v2.txt -> audio/voiceover.v2.wav)
 
-The house pace is about 185 words a minute, measured as words / time from first to last word.
-ElevenLabs is asked to speak at that pace itself (voice_settings.speed, 0.7-1.2); the audio is NOT
-sped up afterwards unless the take comes back clearly slower than the target (fallback only).
+Voices are presets in engine/tools/voices.json. The default, "fenrir", is Gemini voice Fenrir with a
+delivery instruction, raised a semitone, with every pause cut to 0.06 s (user's choice, 2026-11-26).
+A gemini preset makes ONE request: the direction, a blank line, then the script. Gemini also speaks the
+direction, so the take is cut where the script's first words begin; then the pitch is raised (formant
+kept) and the pauses are cut (tools/tighten.py). An "elevenlabs" preset (alex) asks ElevenLabs for the
+house pace with voice_settings.speed.
 
 Reads   videos/<name>/voiceover.txt   (the approved script, exact words only)
-Writes  audio/voiceover.raw.wav       the voice as generated (one ElevenLabs request; skipped if the file exists)
-        audio/voiceover.wav           the raw take, or a pitch-kept speed-up to --wpm if the take was too slow
+Writes  audio/voiceover.raw.wav       the voice as generated (one request; skipped if the file exists)
+        audio/voiceover.wav           the finished narration, rebuilt from the raw take every run
+        audio/voiceover.request.txt   the exact text sent (gemini presets)
+        audio/voiceover.preset.json   the preset used, so the same audio can be rebuilt later
         sentence_times.json           start and end of every sentence and word in audio/voiceover.wav
-Then prints the sentence times and suggested shot cuts. Run it again after the user supplies their own
-audio/voiceover.raw.wav and it will only re-pace and re-time; it never overwrites the raw take.
+        timing.json                   its fps and frames set to the narration length + 0.5 s (W and CUT are kept)
+With --version vN every file name gets .vN (voiceover.vN.txt, sentence_times.vN.json) and timing.json is
+left alone. Gemini takes are not byte-for-byte repeatable, so keep the raw take: running this again with
+it present makes no request and rebuilds the same voiceover.wav.
 """
 import argparse
+import difflib
 import json
 import re
 import subprocess
@@ -22,9 +31,17 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 GEMINI_TTS = ROOT / ".claude/skills/directing-stickman-videos/scripts/gemini-tts.mjs"
-DEFAULT_VOICE = "yl2ZDV1MzN4HbQJbMihG"  # Alex - Upbeat, Energetic and Clear: https://elevenlabs.io/voices/yl2ZDV1MzN4HbQJbMihG
-DEFAULT_MODEL = "eleven_multilingual_v2"
+VOICES = Path(__file__).resolve().parent / "voices.json"
+
+
+def load_preset(name=None):
+    cfg = json.loads(VOICES.read_text(encoding="utf-8"))
+    name = name or cfg["default"]
+    if name not in cfg["presets"]:
+        sys.exit(f"Unknown preset {name}; known: {', '.join(cfg['presets'])}")
+    return name, cfg["presets"][name]
 
 
 def transcribe(wav):
@@ -43,70 +60,159 @@ def transcribe(wav):
     return {"sentences": sentences, "words": words}
 
 
+def norm(text):
+    return re.findall(r"[a-z0-9']+", text.lower())
+
+
+def story_start(words, script, direction="", n=5):
+    """Time (s) where the script's first words begin in a transcript that may open with the spoken direction.
+
+    words: [{"w", "s", "e"}]. Looks for the window of n transcript words that best matches the script's first
+    n words, starting no earlier than 60% of the way through the direction's length."""
+    heard = [(norm(w["w"]) or [""])[0] for w in words]
+    want = norm(script)[:n]
+    first = int(0.6 * len(norm(direction)))
+    best, at = 0.0, None
+    for i in range(first, max(first, len(heard) - n) + 1):
+        r = difflib.SequenceMatcher(None, want, heard[i:i + n]).ratio()
+        if r > best + 1e-9:
+            best, at = r, i
+    if at is None or best < 0.6:
+        raise ValueError(f"could not find the script's opening words (best match {best:.2f})")
+    return max(0.0, words[at]["s"] - 0.05)
+
+
+def pace_factor(n_words, spoken, wpm=185, slack=0.05):
+    """How much to speed the take up: 1.0 unless it is more than `slack` slower than `wpm` (then at most x1.3)."""
+    natural = n_words / spoken
+    target = wpm / 60
+    if wpm and natural < target * (1 - slack):
+        return min(1.3, target / natural)
+    return 1.0
+
+
+def frames_for(narration_s, fps=30, lead_out=0.5):
+    """Video length in frames: the narration plus half a second."""
+    return round((narration_s + lead_out) * fps)
+
+
+def set_length(vdir, narration_s):
+    """Write fps and frames into timing.json, keeping its W and CUT (or starting them empty)."""
+    f = vdir / "timing.json"
+    t = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    fps = t.get("fps", 30)
+    t = {"fps": fps, "frames": frames_for(narration_s, fps), "W": t.get("W", {}), "CUT": t.get("CUT", {})}
+    f.write_text(json.dumps(t, indent=2) + "\n", encoding="utf-8")
+    return t["frames"]
+
+
 def duration(wav):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(wav)],
                          capture_output=True, text=True, check=True).stdout
-    return float(out.strip())
+    return float(out.strip().strip(","))
+
+
+def ffmpeg(*args):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, args)], check=True)
+
+
+def finish_gemini(raw, final, script_text, p, work):
+    """raw take -> cut at the story's first words -> pitch up (formant kept) -> pauses cut -> final."""
+    import soundfile as sf
+    from tighten import tighten
+    start = story_start(transcribe(raw)["words"], script_text, p.get("direction", ""))
+    cut, shifted = work / "_cut.wav", work / "_pitch.wav"
+    ffmpeg("-ss", f"{start:.3f}", "-i", raw, "-ac", "1", "-ar", "48000", cut)
+    pitch = p.get("pitch", 1.0)
+    if pitch != 1.0:
+        ffmpeg("-i", cut, "-af", f"rubberband=pitch={pitch}:formant=preserved", shifted)
+    else:
+        shifted = cut
+    x, sr = sf.read(shifted)
+    tg = p.get("tighten", {})
+    y, before, after = tighten(x, sr, tg.get("keep", 0.06), tg.get("db", -42.0), tg.get("edge", 0.02))
+    y = y * (10 ** (-1 / 20) / max(1e-9, abs(y).max()))  # peak at -1 dBFS
+    sf.write(final, y, sr, subtype="PCM_16")
+    for f in (cut, work / "_pitch.wav"):
+        f.unlink(missing_ok=True)
+    print(f"Cut {start:.2f} s of spoken direction; pitch x{pitch}; pauses over 0.15 s: "
+          f"{sum(g > 0.15 for g in before)} -> {sum(g > 0.15 for g in after)}")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
-    ap.add_argument("--provider", choices=["elevenlabs", "gemini"], default="elevenlabs")
-    ap.add_argument("--voice", default=DEFAULT_VOICE)
-    ap.add_argument("--model", default=DEFAULT_MODEL)
-    ap.add_argument("--speed", type=float, default=1.09, help="ElevenLabs voice_settings.speed (0.7-1.2)")
-    ap.add_argument("--wpm", type=float, default=185, help="house pace in words a minute; 0 never speeds up")
+    ap.add_argument("--preset", help="voice preset in tools/voices.json (default: its 'default')")
+    ap.add_argument("--version", help="work on voiceover.<version>.txt and write .<version> files; timing.json untouched")
+    ap.add_argument("--speed", type=float, help="ElevenLabs voice_settings.speed (0.7-1.2); overrides the preset")
+    ap.add_argument("--wpm", type=float, default=185, help="speed up only a take slower than this; 0 never speeds up")
     ap.add_argument("--slack", type=float, default=0.05, help="speed up only if the take is this much slower than --wpm")
     a = ap.parse_args()
+    name, p = load_preset(a.preset)
     vdir = ROOT / "videos" / a.video
-    text = vdir / "voiceover.txt"
+    sfx = f".{a.version}" if a.version else ""
+    text = vdir / f"voiceover{sfx}.txt"
     if not text.exists():
         sys.exit(f"Missing {text}")
+    script_text = text.read_text(encoding="utf-8").strip()
     audio = vdir / "audio"
     audio.mkdir(exist_ok=True)
-    raw, final = audio / "voiceover.raw.wav", audio / "voiceover.wav"
+    raw, final = audio / f"voiceover{sfx}.raw.wav", audio / f"voiceover{sfx}.wav"
+    preset_file = audio / f"voiceover{sfx}.preset.json"
 
     if raw.exists():
         print(f"Using existing {raw.name}; no narration request made")
-    elif a.provider == "elevenlabs":
-        raw_mp3 = audio / "voiceover.raw.mp3"
-        script_text = text.read_text(encoding="utf-8").strip()
-        subprocess.run([
-            "elevenlabs", "text-to-speech", "convert",
-            "--voice-id", a.voice,
-            "--text", script_text,
-            "--model-id", a.model,
-            "--voice-settings.speed", str(a.speed),
-            "--output-format", "mp3_44100_128",
-            "--output", str(raw_mp3),
-        ], check=True)
-        subprocess.run([
-            "ffmpeg", "-v", "error", "-y", "-i", str(raw_mp3),
-            "-ar", "48000", "-ac", "1", str(raw),
-        ], check=True)
+        if preset_file.exists():  # rebuild with the settings the raw take was made with
+            saved = json.loads(preset_file.read_text(encoding="utf-8"))
+            if not a.preset:
+                name, p = saved["name"], saved["preset"]
+        elif not a.preset:
+            # a take from before presets (001 to 015) or the user's own recording: use it as it is
+            name, p = "as recorded", {"provider": "as-recorded"}
+    elif p["provider"] == "elevenlabs":
+        raw_mp3 = audio / f"voiceover{sfx}.raw.mp3"
+        subprocess.run(["elevenlabs", "text-to-speech", "convert", "--voice-id", p["voice"], "--text", script_text,
+                        "--model-id", p["model"], "--voice-settings.speed", str(a.speed or p.get("speed", 1.06)),
+                        "--output-format", "mp3_44100_128", "--output", str(raw_mp3)], check=True)
+        ffmpeg("-i", raw_mp3, "-ar", "48000", "-ac", "1", raw)
         raw_mp3.unlink(missing_ok=True)
     else:
-        subprocess.run(["node", str(GEMINI_TTS), "--text", str(text), "--output", str(raw), "--model", "gemini-3.8-flash-tts",
-                        "--voice", a.voice, "--allow-network"], check=True)
+        request = audio / f"voiceover{sfx}.request.txt"
+        request.write_text((p["direction"] + "\n\n" if p.get("direction") else "") + script_text + "\n", encoding="utf-8")
+        subprocess.run(["node", str(GEMINI_TTS), "--text", str(request), "--output", str(raw), "--model", p["model"],
+                        "--voice", p["voice"], "--allow-network"], check=True)
+    if not preset_file.exists() and p["provider"] != "as-recorded":
+        preset_file.write_text(json.dumps({"name": name, "preset": p}, indent=2) + "\n", encoding="utf-8")
 
-    n_words = len(text.read_text(encoding="utf-8").split())
-    t = transcribe(raw)
+    if p["provider"] == "gemini":
+        finish_gemini(raw, final, script_text, p, audio)
+    else:
+        ffmpeg("-i", raw, "-ar", "48000", "-ac", "1", final)
+
+    n_words = len(script_text.split())
+    t = transcribe(final)
     spoken = t["words"][-1]["e"] - t["words"][0]["s"]
     natural = n_words / spoken
-    target = a.wpm / 60
-    factor = 1.0
-    if a.wpm and natural < target * (1 - a.slack):
-        factor = min(1.3, target / natural)  # fallback: the take was too slow
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", f"atempo={factor:.4f}", "-ar", "48000", "-ac", "1", str(final)], check=True)
-    t = transcribe(final)
-    (vdir / "sentence_times.json").write_text(json.dumps(t, indent=1), encoding="utf-8")
+    factor = pace_factor(n_words, spoken, a.wpm, a.slack)
+    if factor != 1.0:
+        # fallback: the take was too slow; speed it up keeping the pitch, then time it again
+        slow = audio / "_slow.wav"
+        final.replace(slow)
+        ffmpeg("-i", slow, "-af", f"atempo={factor:.4f}", "-ar", "48000", "-ac", "1", final)
+        slow.unlink()
+        t = transcribe(final)
+    (vdir / f"sentence_times{sfx}.json").write_text(json.dumps(t, indent=1), encoding="utf-8")
 
     s = t["sentences"]
     end = duration(final)
     cuts = [0.0] + [round((s[i]["end"] + s[i + 1]["start"]) / 2, 2) for i in range(len(s) - 1)] + [round(end + 0.5, 2)]
-    print(f"\n{n_words} words. Take pace {natural * 60:.0f} wpm; " + ("kept as generated." if factor == 1.0 else f"too slow, sped up x{factor:.3f} to {natural * factor * 60:.0f} wpm."))
-    print(f"Narration length {end:.2f} s. Video length = narration + 0.5 s = {end + 0.5:.2f} s = {round((end + 0.5) * 30)} frames at 30 fps.\n")
+    print(f"\nPreset {name}. {n_words} words. Take pace {natural * 60:.0f} wpm; " +
+          ("kept as generated." if factor == 1.0 else f"too slow, sped up x{factor:.3f} to {natural * factor * 60:.0f} wpm."))
+    if a.version:
+        print(f"Narration length {end:.2f} s (timing.json not changed for a --version run).\n")
+    else:
+        frames = set_length(vdir, end)
+        print(f"Narration length {end:.2f} s. Video length = narration + 0.5 s = {end + 0.5:.2f} s = {frames} frames (written to timing.json).\n")
     for x in s:
         print(f"{x['start']:6.2f} - {x['end']:6.2f}  {x['text']}")
     print("\nSuggested cut times, one per sentence gap (merge sentences that share a shot):")

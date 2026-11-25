@@ -1,16 +1,6 @@
 """Sound for "The Man Who Cut His Own Elevator Rope" (003-elevator-rope).
-Run: python videos/003-elevator-rope/sounds.py
+Run: python engine/tools/mix.py 003-elevator-rope
 Edit the lines below to move, add or remove a sound, then run again; the picture is not re-rendered."""
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, STEPS_WOOD, Mix  # noqa: E402
-
-LENGTH = 64.73  # 1942 frames / 30 fps
-m = Mix(__file__, length=LENGTH)
-
-GEN = LIB / "rubberduck-general-100-2"
 
 # Music: suspense bed rising to the rope cut at 39.46 s, sitting low under the cutaway reveal,
 # and gone cleanly before the closing 1857 line (59.48 s).
@@ -100,4 +90,3 @@ m.place(GEN / "sfx100v2_metal_hit_01.ogg", 57.46, -6, align="onset", note="cutaw
 for i, at in enumerate((60.2, 60.9, 61.6, 62.3)):
     m.place(STEPS_WOOD[i % 4], at, -20, note="1857 Broadway footsteps")
 
-m.finish()

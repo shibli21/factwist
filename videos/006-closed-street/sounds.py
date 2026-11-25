@@ -1,16 +1,7 @@
 """Sound for "Why Closing a Road Makes Traffic Faster" (006-closed-street).
-Run: python videos/006-closed-street/sounds.py
+Run: python engine/tools/mix.py 006-closed-street
 Library sounds only (no generated effects: the ElevenLabs account had no credits left)."""
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, Mix  # noqa: E402
-
-LENGTH = 1892 / 30
-m = Mix(__file__, length=LENGTH)
-GEN = LIB / "rubberduck-general-100-2"
-UI = LIB / "kenney-interface"
 CAR = LIB / "yaroslav-car-pass/car1.wav"
 HORN = LIB / "antum-bicycle-horn/bicycle-horn-1.wav"
 OUT = LIB / "kresiek-amb-outside/amb_outdoor1_loop.ogg"
@@ -55,4 +46,3 @@ m.place(IMPACT / "impactMetal_heavy_001.ogg", 55.6, -12, note="crane chain")
 # Shot 11
 m.place(IMPACT / "impactPlank_medium_004.ogg", 60.92, -12, note="the shortcut piece at rest")
 
-m.finish()

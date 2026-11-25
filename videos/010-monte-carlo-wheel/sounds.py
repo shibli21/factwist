@@ -1,15 +1,7 @@
 """Sound for "The Wheel That Broke Monte Carlo" (010-monte-carlo-wheel).
-Run: python videos/010-monte-carlo-wheel/sounds.py
+Run: python engine/tools/mix.py 010-monte-carlo-wheel
 Library sounds only (no generated effects: the ElevenLabs account had no credits left)."""
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, STEPS_WOOD, Mix  # noqa: E402
-
-LENGTH = 1788 / 30
-m = Mix(__file__, length=LENGTH)
-UI = LIB / "kenney-interface"
 MONEY = LIB / "owlish-home-202/Money"
 SPIN = LIB / "owlish-home-202/Misc/Fidget_Spinner1.wav"
 
@@ -56,4 +48,3 @@ for i in range(6):
 m.place(IMPACT / "impactPlank_medium_003.ogg", 55.48, -11, note="dividers lifted out")
 m.place(IMPACT / "impactPlank_medium_004.ogg", 57.34, -10, note="slotted back in a new order")
 
-m.finish()

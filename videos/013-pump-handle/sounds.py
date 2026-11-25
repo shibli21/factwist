@@ -1,17 +1,7 @@
 """Sound for "The Doctor Who Blamed a Water Pump" (013-pump-handle).
-Run: python videos/013-pump-handle/sounds.py
+Run: python engine/tools/mix.py 013-pump-handle
 Library sounds only (no generated effects: the ElevenLabs account had no credits left)."""
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, WATER, Mix  # noqa: E402
-
-LENGTH = 2139 / 30
-m = Mix(__file__, length=LENGTH)
-UI = LIB / "kenney-interface"
-RPG = LIB / "kenney-rpg"
-GEN = LIB / "rubberduck-general-100-2"
 LAUGH = LIB / "supergeek-laughter/ogalaughter_2.ogg"
 STEP = [IMPACT / f"footstep_concrete_00{i}.ogg" for i in range(5)]
 
@@ -92,4 +82,3 @@ m.place(WATER / "bubble_01.ogg", 64.00, -13, note="down the drain")
 m.place(RPG / "bookPlace2.ogg", 64.95, -11, note="the Board of Health report")
 m.place(IMPACT / "impactBell_heavy_001.ogg", 69.80, -19, fade_out=0.8, note="a far bell on the last word")
 
-m.finish()

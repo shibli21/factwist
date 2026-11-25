@@ -1,7 +1,7 @@
 // The animation framework, part 1: the timeline. A scene tells each actor what to do and when, one readable line per
 // action, timed to narration words. This file turns those lines into a pose for any time t.
 //
-//   const cast = makeCast();
+//   const cast = makeCast(g);                 // g: the place's group; actors added to the cast are put on it
 //   const wald = cast.add('wald', makeStickman({...}), { at: [1, 0, 2], yaw: 0.6 });
 //   wald.at(W.wald - 1.2).walkTo([4, 0, 2]).then.sit({ seat: 0.55 });
 //   wald.at(W.shook).shakeHead().face('stern');
@@ -229,12 +229,14 @@ export class Role {
   }
 }
 
-export function makeCast() {
+// stage: the place's group. Given, an actor added to the cast is put on it (unless it already has a parent).
+export function makeCast(stage = null) {
   const roles = [], byName = {};
   const props = new Map(); // prop -> { home, events: [{ t, socket, pos, quat } | { t, world: [x,y,z], rot }] }
   const cast = {
     roles,
     add(name, actor, o) {
+      if (stage && !actor.g.parent) stage.add(actor.g);
       const r = new Role(cast, name, actor, o);
       roles.push(r);
       byName[name] = r;

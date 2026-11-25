@@ -1,6 +1,5 @@
-// The engine registers this file as the composition "missing-bullet-holes". `look: 'toy'` puts it on the glossy-toy
-// stage at 1080x1920. Words, narration and timing are those of 005 (locked); only the picture is new.
-import { FPS, FRAMES, cameraAt } from './camera.js';
+// "The Bullet Holes That Weren't There". The engine registers this folder as the composition "missing-bullet-holes".
+import timing from './timing.json';
 import { buildWorld } from './scene.js';
 
-export default { id: 'missing-bullet-holes', look: 'toy', fps: FPS, frames: FRAMES, cameraAt, buildWorld };
+export default { look: 'toy', fps: timing.fps, frames: timing.frames, buildWorld };

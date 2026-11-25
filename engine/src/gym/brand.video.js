@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { mapped, brass, glow, ink } from '../kit/toy/mat.js';
 import { M, at, cyl, drum, crate, forestHill, grassTex, concreteTex, pebbles, tufts } from '../kit/toy/parts.js';
 import { MOOD, sunAt } from '../kit/toy/env.js';
-import { makeStickman } from '../kit/actor/skins/stick.js';
+import { makeStickman } from '../kit/actor/index.js';
 import { makeBomber } from '../../../videos/005-missing-bullet-holes/bomber.js';
 
 // Twist: deep-teal jacket, golden tie, gold lapel pin, dark hair with one golden fringe, a knowing half-lidded smirk,
@@ -50,5 +50,5 @@ const brandCam = (t) => {
 // banner: Twist's head sits left of centre inside the 1546 x 423 safe band; the wordmark goes to his right
 const bannerCam = () => ({ pos: V(2.3, 1.5, 9.0), look: V(1.22, 1.36, 0), fov: 19, focus: 9.2, K: 110, band: 0.03, mood: SUN, shadow: 24 });
 
-export default { id: 'gym-brand', look: 'toy', fps: 30, frames: 2, buildWorld: () => world(false), cameraAt: brandCam };
-export const banner = { id: 'gym-banner', look: 'toy', width: 2560, height: 1440, fps: 30, frames: 1, buildWorld: () => world(true), cameraAt: bannerCam };
+export default { id: 'gym-brand', look: 'toy', fps: 30, frames: 2, buildWorld: () => ({ ...world(false), cameraAt: brandCam }) };
+export const banner = { id: 'gym-banner', look: 'toy', width: 2560, height: 1440, fps: 30, frames: 1, buildWorld: () => ({ ...world(true), cameraAt: bannerCam }) };

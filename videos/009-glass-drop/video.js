@@ -1,5 +1,5 @@
-// The engine registers this file as the composition "glass-drop". Nothing else needs editing to add a video.
-import { FPS, FRAMES, cameraAt } from './camera.js';
+// "The Glass a Hammer Can't Break". The engine registers this folder as the composition "glass-drop".
+import timing from './timing.json';
 import { buildWorld } from './scene.js';
 
-export default { id: 'glass-drop', fps: FPS, frames: FRAMES, cameraAt, buildWorld };
+export default { look: 'painted', fps: timing.fps, frames: timing.frames, buildWorld };

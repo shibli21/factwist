@@ -1,20 +1,9 @@
 """Sound for "Why Rome's Lumpy Concrete Heals Itself" (012-roman-concrete).
-Run: python videos/012-roman-concrete/sounds.py   (engine/tools/render.mjs runs it after the render)
+Run: python engine/tools/mix.py 012-roman-concrete   (engine/tools/render.mjs runs it after the render)
 Library sounds only (no generated effects: the ElevenLabs account had no credits left).
 Times are the word times in camera.js (W) and the event times in scene.js."""
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, WATER, Mix  # noqa: E402
-
-LENGTH = 2063 / 30
-m = Mix(__file__, length=LENGTH)
-UI = LIB / "kenney-interface"
-GEN = LIB / "rubberduck-general-100-2"
-RPG = LIB / "kenney-rpg"
 LAUGH = LIB / "supergeek-laughter/ogalaughter_2.ogg"
-OUTSIDE = LIB / "kresiek-amb-outside/amb_outdoor1_loop.ogg"
 ROOM = LIB / "the-shop/TheShopCollection_convenience_store_drinks_fridge_drone.wav"
 
 # Music: always there; rises through the test to the sealed crack, low again under the reveal, fades in the last second
@@ -91,4 +80,3 @@ m.place(RPG / "cloth1.ogg", 65.84, -13, note="the tag comes loose")
 m.place(RPG / "dropLeather.ogg", 66.36, -9, note="it lands in the dust")
 m.place(UI / "glass_004.ogg", 66.60, -14, note="glints on the lumps")
 
-m.finish()

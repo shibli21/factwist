@@ -1,20 +1,7 @@
 """Sound for "The Bullet Holes That Weren't There" (005-missing-bullet-holes).
-Run: python videos/005-missing-bullet-holes/sounds.py
-Times follow the places in timing.js (CUT) and the word times (W).
+Run: python engine/tools/mix.py 005-missing-bullet-holes
+Times follow the places in timing.json (CUT) and the word times (W).
 Edit the lines below to adjust timing or levels and rerun; the picture is not rendered again."""
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, STEPS_WOOD, Mix  # noqa: E402
-
-LENGTH = 66.5  # 1995 frames / 30 fps
-m = Mix(__file__, length=LENGTH)
-GEN = LIB / "rubberduck-general-100-2"
-RPG = LIB / "kenney-rpg"
-UI = LIB / "kenney-interface"
-SWISH = LIB / "artisticdude-swishes"
-BIRDS = LIB / "isaiah-birds/birds-isaiah658_0.ogg"
 
 # Music: a subtle suspense bed under the whole video, rising to the planes that never came back,
 # low again under the reveal, fading only in the last second
@@ -92,4 +79,3 @@ m.place(RPG / "bookPlace1.ogg", 57.75, -14, note="memo on the desk")
 m.place(UI / "drop_003.ogg", 60.86, -14, note="rings on the model's engines")
 m.place(m.sfx / "bomber-landing.mp3", 62.40, -9, fade_in=0.3, fade_out=0.9, length=4.1, note="generated: bomber lands, engines wind down")
 
-m.finish()

@@ -1,14 +1,6 @@
-"""Sound for "Why Armies Break Step on Bridges". Run: python videos/001-break-step/sounds.py
+"""Sound for "Why Armies Break Step on Bridges". Run: python engine/tools/mix.py 001-break-step
 Edit the lines below to move, add or remove a sound, then run again; the picture is not re-rendered."""
-import random
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, STEPS_WOOD, WATER, Mix  # noqa: E402
-
-LENGTH = 34.5
-m = Mix(__file__, length=LENGTH)
 random.seed(1831)
 
 # Music: suspense bed that builds to the bolt snap, sits low under the explanation, and is gone before the last line.
@@ -49,4 +41,3 @@ while t < 34.2:
     m.place(random.choice(STEPS_WOOD), t, -17 + random.uniform(-2, 2), note="march, out of step")
     t += random.uniform(0.17, 0.42)
 
-m.finish()

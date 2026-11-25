@@ -3,8 +3,7 @@
 import { test, expect, describe } from 'bun:test';
 import * as THREE from 'three';
 import { makeActor, restPose, blendPose, solveTwoBone, hangTarget } from '../src/kit/actor/core.js';
-import { makeCast } from '../src/kit/actor/timeline.js';
-import { ACTION_NAMES } from '../src/kit/actor/actions.js';
+import { makeCast, ACTION_NAMES } from '../src/kit/actor/index.js';
 
 // two different bodies: the stickman's measurements, and a long-armed short-legged one
 const SPECS = {

@@ -1,19 +1,10 @@
 """Sound for "The City That Paid for Dead Rats" (008-rat-tails).
-Run: python videos/008-rat-tails/sounds.py
+Run: python engine/tools/mix.py 008-rat-tails
 Library sounds only (no generated effects: the ElevenLabs account had no credits left)."""
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engine/tools"))
-from mixlib import IMPACT, LIB, STEPS_WOOD, WATER, Mix  # noqa: E402
-
-LENGTH = 1929 / 30
-m = Mix(__file__, length=LENGTH)
-UI = LIB / "kenney-interface"
 MONEY = LIB / "owlish-home-202/Money"
 SQ = LIB / "bart-squeak-toys/squeak toy"
 OUT = LIB / "kresiek-amb-outside/amb_outdoor1_loop.ogg"
-BIRDS = LIB / "isaiah-birds/birds-isaiah658_0.ogg"
 squeak = lambda at, g, n=1, note="rat squeak": m.place(SQ / f"squeak toy - squeak{n}.wav", at, g, length=0.45, fade_out=0.15, note=note)
 
 # Music: always there; rises to the tailless rats, low under the reveal, fades in the last second
@@ -64,4 +55,3 @@ for i, at in enumerate((58.0, 58.5, 59.0)):
 m.place(IMPACT / "impactPlank_medium_002.ogg", 60.6, -9, note="reward sign taken down")
 squeak(62.84, -12, 2, "tailless rat by the jar")
 
-m.finish()
