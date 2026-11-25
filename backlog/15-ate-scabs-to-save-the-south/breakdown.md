@@ -27,15 +27,15 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
   - Set a dinner tray beside the doctor's notebook.
 - **0:03.0–0:14.9 (Setup)** — *“You see, in 1914, pellagra was killing people across the American South. So the health service sent Joseph Goldberger to find the cause. In some institutions, patients were getting sick. The people who spent all day looking after them seemed to be spared.”*
   - Follow the same nurse down a ward to a separate dining table.
-- **0:14.9–0:23.7 (Doubter)** — *“Many doctors still suspected an infection. A sceptic might have told him, you can't blame dinner for a disease. But the staff and patients had one big difference. They ate different food.”*
+- **0:14.9–0:28.6 (Doubter)** — *“Many doctors still suspected an infection. A sceptic might have told him, you can't blame dinner for a disease. But the staff and patients had one big difference. They ate different food. A person could work in the same ward all day and still go home to a different dinner.”*
   - The sceptic gestures from a meal tray towards a ward.
-- **0:23.7–0:34.7 (Experiment)** — *“Goldberger and his colleagues even tried to give themselves pellagra by exposing themselves to material from patients. Nobody came down with it. The sceptic could still say that was only a handful of people. But Goldberger had another test running.”*
+- **0:28.6–0:39.6 (Experiment)** — *“Goldberger and his colleagues even tried to give themselves pellagra by exposing themselves to material from patients. Nobody came down with it. The sceptic could still say that was only a handful of people. But Goldberger had another test running.”*
   - Close a ledger on the self-test and open the orphanage report.
-- **0:34.7–0:46.2 (Payoff)** — *“In orphanages, he and his team put more milk, eggs and beans on the table. They watched for the disease to return to children who'd had it before. At one orphanage, they recorded no returns among the children followed for a year.”*
+- **0:39.6–0:51.2 (Payoff)** — *“In orphanages, he and his team put more milk, eggs and beans on the table. They watched for the disease to return to children who'd had it before. At one orphanage, they recorded no returns among the children followed for a year.”*
   - Time-lapse meals and turn a calendar back to the same season.
-- **0:46.2–0:53.1 (Mechanism)** — *“Here is why. Pellagra comes from a shortage of a nutrient we now call niacin. The new meals supplied what those children had been missing.”*
+- **0:51.2–0:58.1 (Mechanism)** — *“Here is why. Pellagra comes from a shortage of a nutrient we now call niacin. The new meals supplied what those children had been missing.”*
   - The nutrient label appears over a shared plate, then pulls back to the table.
-- **0:53.1–0:54.8 (Ending)** — *“The clue was on the plate.”*
+- **0:58.1–0:59.7 (Ending)** — *“The clue was on the plate.”*
   - Hold the plate in the children's dining room.
 
 ### 6) ENDING
@@ -44,7 +44,7 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
 
 ### 7) LENGTH & PACING
 
-199 words at 218 wpm gives about 54.8 seconds of narration. Beat timings are estimates.
+217 words at 218 wpm gives about 59.7 seconds of narration. Beat timings are estimates.
 
 ### 8) WHY IT HOLDS ATTENTION
 
@@ -69,7 +69,7 @@ The unnamed physician is a dramatised composite. The hospital and orphanage sets
 
 ### 10) FULL SCRIPT
 
-A doctor tried to catch pellagra, then fought it with dinner. You see, in 1914, pellagra was killing people across the American South. So the health service sent Joseph Goldberger to find the cause. In some institutions, patients were getting sick. The people who spent all day looking after them seemed to be spared. Many doctors still suspected an infection. A sceptic might have told him, you can't blame dinner for a disease. But the staff and patients had one big difference. They ate different food. Goldberger and his colleagues even tried to give themselves pellagra by exposing themselves to material from patients. Nobody came down with it. The sceptic could still say that was only a handful of people. But Goldberger had another test running. In orphanages, he and his team put more milk, eggs and beans on the table. They watched for the disease to return to children who'd had it before. At one orphanage, they recorded no returns among the children followed for a year. Here is why. Pellagra comes from a shortage of a nutrient we now call niacin. The new meals supplied what those children had been missing. The clue was on the plate.
+A doctor tried to catch pellagra, then fought it with dinner. You see, in 1914, pellagra was killing people across the American South. So the health service sent Joseph Goldberger to find the cause. In some institutions, patients were getting sick. The people who spent all day looking after them seemed to be spared. Many doctors still suspected an infection. A sceptic might have told him, you can't blame dinner for a disease. But the staff and patients had one big difference. They ate different food. A person could work in the same ward all day and still go home to a different dinner. Goldberger and his colleagues even tried to give themselves pellagra by exposing themselves to material from patients. Nobody came down with it. The sceptic could still say that was only a handful of people. But Goldberger had another test running. In orphanages, he and his team put more milk, eggs and beans on the table. They watched for the disease to return to children who'd had it before. At one orphanage, they recorded no returns among the children followed for a year. Here is why. Pellagra comes from a shortage of a nutrient we now call niacin. The new meals supplied what those children had been missing. The clue was on the plate.
 
 ### 11) SCORES
 

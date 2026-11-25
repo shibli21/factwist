@@ -31,11 +31,11 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
   - Follow a pipe from the cab past the sceptic.
 - **0:22.8–0:33.6 (Test)** — *“Then came an early run near Pittsburgh. As Westinghouse later told it, the train came out of a tunnel and there was a horse and wagon right on the track. The driver pulled the brake. The train stopped short.”*
   - Cut from black tunnel to the wagon and show the locomotive stop.
-- **0:33.6–0:41.0 (Escalation)** — *“But the railwayman would still have had a point. What if the pipe broke and the air got out? So Westinghouse changed the way the brake worked.”*
+- **0:33.6–0:44.9 (Escalation)** — *“But the railwayman would still have had a point. What if the pipe broke and the air got out? In the first design, the driver needed that air to push the brakes on. So Westinghouse changed the way the brake worked.”*
   - Hold on a model train coupling before switching to the later design.
-- **0:41.0–0:51.2 (Mechanism)** — *“Here is the trick. In his automatic brake, every car kept its own supply of compressed air. If pressure dropped in the main pipe, that told each car to use its own air to squeeze its brakes.”*
+- **0:44.9–0:55.0 (Mechanism)** — *“Here is the trick. In his automatic brake, every car kept its own supply of compressed air. If pressure dropped in the main pipe, that told each car to use its own air to squeeze its brakes.”*
   - Follow the signal along a transparent train and show a reservoir push the brake.
-- **0:51.2–0:53.1 (Ending)** — *“Even a broken pipe could say stop.”*
+- **0:55.0–0:57.0 (Ending)** — *“Even a broken pipe could say stop.”*
   - The train settles into stillness.
 
 ### 6) ENDING
@@ -44,7 +44,7 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
 
 ### 7) LENGTH & PACING
 
-193 words at 218 wpm gives about 53.1 seconds of narration. Beat timings are estimates.
+207 words at 218 wpm gives about 57.0 seconds of narration. Beat timings are estimates.
 
 ### 8) WHY IT HOLDS ATTENTION
 
@@ -68,7 +68,7 @@ The railwayman's dialogue is dramatised. Introduce the wagon as Westinghouse's l
 
 ### 10) FULL SCRIPT
 
-George Westinghouse tried to stop a whole train with air. You see, in the late 1860s, on American railways, stopping was a job for men on the cars. The driver signalled, and brakemen turned handwheels. On a long train, getting all those brakes on took time. And the men had to do it while the train was moving. Westinghouse wanted the driver to work the brakes from the cab. With air? a railwayman might have said. It's a train, not a bicycle pump. Then came an early run near Pittsburgh. As Westinghouse later told it, the train came out of a tunnel and there was a horse and wagon right on the track. The driver pulled the brake. The train stopped short. But the railwayman would still have had a point. What if the pipe broke and the air got out? So Westinghouse changed the way the brake worked. Here is the trick. In his automatic brake, every car kept its own supply of compressed air. If pressure dropped in the main pipe, that told each car to use its own air to squeeze its brakes. Even a broken pipe could say stop.
+George Westinghouse tried to stop a whole train with air. You see, in the late 1860s, on American railways, stopping was a job for men on the cars. The driver signalled, and brakemen turned handwheels. On a long train, getting all those brakes on took time. And the men had to do it while the train was moving. Westinghouse wanted the driver to work the brakes from the cab. With air? a railwayman might have said. It's a train, not a bicycle pump. Then came an early run near Pittsburgh. As Westinghouse later told it, the train came out of a tunnel and there was a horse and wagon right on the track. The driver pulled the brake. The train stopped short. But the railwayman would still have had a point. What if the pipe broke and the air got out? In the first design, the driver needed that air to push the brakes on. So Westinghouse changed the way the brake worked. Here is the trick. In his automatic brake, every car kept its own supply of compressed air. If pressure dropped in the main pipe, that told each car to use its own air to squeeze its brakes. Even a broken pipe could say stop.
 
 ### 11) SCORES
 

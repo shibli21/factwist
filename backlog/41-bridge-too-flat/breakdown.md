@@ -27,15 +27,15 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
   - Skim a hairline slot between timber and brick.
 - **0:03.9–0:16.5 (Setup)** — *“You see, in the 1830s, a new railway had to cross the Thames at Maidenhead. Barges needed room underneath and trains needed a gentle slope up to the bridge. Isambard Kingdom Brunel gave them both by building two brick arches that were unusually wide and flat.”*
   - Follow a barge under the arch, then rise to the track.
-- **0:16.5–0:28.3 (Doubter)** — *“The railway directors didn't trust the shape. Leave the timber in, they said. And from the bank, it looked as if Brunel had done what they wanted. The wooden frame was still there underneath. You could just about touch it from a boat.”*
+- **0:16.5–0:31.4 (Doubter)** — *“The railway directors didn't trust the shape. Leave the timber in, they said. And from the bank, it looked as if Brunel had done what they wanted. The wooden frame was still there underneath. From the bank, the gap was hidden by the arch itself. You could just about touch it from a boat.”*
   - See the structure from the directors' riverbank viewpoint.
-- **0:28.3–0:38.0 (Escalation)** — *“But Brunel had quietly lowered it. A thin gap ran between wood and brick. As far as the directors could tell, the arch still had its crutch. It had already been standing on its own.”*
+- **0:31.4–0:41.0 (Escalation)** — *“But Brunel had quietly lowered it. A thin gap ran between wood and brick. As far as the directors could tell, the arch still had its crutch. It had already been standing on its own.”*
   - Travel through the gap, then reveal both edges.
-- **0:38.0–0:45.1 (Payoff)** — *“Eventually bad weather took the timber away. A bridge with one hundred and twenty-eight feet between the sides of each arch stayed exactly where it was.”*
+- **0:41.0–0:48.2 (Payoff)** — *“Eventually bad weather took the timber away. A bridge with one hundred and twenty-eight feet between the sides of each arch stayed exactly where it was.”*
   - Carry a stray timber downstream while the arch remains still.
-- **0:45.1–0:53.1 (Mechanism)** — *“Here is the trick. The bricks squeeze against each other. In a flat arch, that squeeze pushes out hard at the ends. The masonry at the ends pushes back.”*
+- **0:48.2–0:56.1 (Mechanism)** — *“Here is the trick. The bricks squeeze against each other. In a flat arch, that squeeze pushes out hard at the ends. The masonry at the ends pushes back.”*
   - Animate pressure through individual bricks into the supports.
-- **0:53.1–0:55.0 (Ending)** — *“The bridge had already passed its test.”*
+- **0:56.1–0:58.1 (Ending)** — *“The bridge had already passed its test.”*
   - End with a train on the flat deck.
 
 ### 6) ENDING
@@ -44,7 +44,7 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
 
 ### 7) LENGTH & PACING
 
-200 words at 218 wpm gives about 55.0 seconds of narration. Beat timings are estimates.
+211 words at 218 wpm gives about 58.1 seconds of narration. Beat timings are estimates.
 
 ### 8) WHY IT HOLDS ATTENTION
 
@@ -68,7 +68,7 @@ The dialogue is dramatised, while the frame being left and lowered comes from Ne
 
 ### 10) FULL SCRIPT
 
-Brunel lowered the scaffolding beneath a bridge his bosses thought it was holding up. You see, in the 1830s, a new railway had to cross the Thames at Maidenhead. Barges needed room underneath and trains needed a gentle slope up to the bridge. Isambard Kingdom Brunel gave them both by building two brick arches that were unusually wide and flat. The railway directors didn't trust the shape. Leave the timber in, they said. And from the bank, it looked as if Brunel had done what they wanted. The wooden frame was still there underneath. You could just about touch it from a boat. But Brunel had quietly lowered it. A thin gap ran between wood and brick. As far as the directors could tell, the arch still had its crutch. It had already been standing on its own. Eventually bad weather took the timber away. A bridge with one hundred and twenty-eight feet between the sides of each arch stayed exactly where it was. Here is the trick. The bricks squeeze against each other. In a flat arch, that squeeze pushes out hard at the ends. The masonry at the ends pushes back. The bridge had already passed its test.
+Brunel lowered the scaffolding beneath a bridge his bosses thought it was holding up. You see, in the 1830s, a new railway had to cross the Thames at Maidenhead. Barges needed room underneath and trains needed a gentle slope up to the bridge. Isambard Kingdom Brunel gave them both by building two brick arches that were unusually wide and flat. The railway directors didn't trust the shape. Leave the timber in, they said. And from the bank, it looked as if Brunel had done what they wanted. The wooden frame was still there underneath. From the bank, the gap was hidden by the arch itself. You could just about touch it from a boat. But Brunel had quietly lowered it. A thin gap ran between wood and brick. As far as the directors could tell, the arch still had its crutch. It had already been standing on its own. Eventually bad weather took the timber away. A bridge with one hundred and twenty-eight feet between the sides of each arch stayed exactly where it was. Here is the trick. The bricks squeeze against each other. In a flat arch, that squeeze pushes out hard at the ends. The masonry at the ends pushes back. The bridge had already passed its test.
 
 ### 11) SCORES
 

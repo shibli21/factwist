@@ -29,13 +29,13 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
   - Lay out two family groups and let the first envelope slump.
 - **0:14.9–0:27.2 (Doubter)** — *“One family member might have said, getting up is only half the problem. What if we come down on the wrong side? In July the Strelzyks set off on their own. And that was exactly what happened. They landed short and had to go home.”*
   - Drop into a July field and cut on the landing.
-- **0:27.2–0:37.4 (Escalation)** — *“The Wetzels joined them again. They worked on a bigger balloon. In September all eight climbed aboard. That warning still hung over them. Wherever they came down, they'd have to find out which side they were on.”*
+- **0:27.2–0:38.3 (Escalation)** — *“The Wetzels joined them again. They worked on a bigger balloon. In September all eight climbed aboard. That warning still hung over them. Wherever they came down, they'd have to find out which side of the border they were on.”*
   - Hold on the children's faces as the night takes the landscape.
-- **0:37.4–0:44.9 (Payoff)** — *“They came down hard in a field. Peter Strelzyk and Günter Wetzel found officers and asked if they'd made it to the West. The officers said yes.”*
+- **0:38.3–0:46.0 (Payoff)** — *“They came down hard in a field. Peter Strelzyk and Günter Wetzel found officers and asked if they'd made it to the West. The officers said they had.”*
   - Hold equal positions for the first and second landings, then introduce the officers.
-- **0:44.9–0:53.9 (Mechanism)** — *“Here is the trick. Heating the air makes it lighter than the air around it. A bigger balloon holds more of that lighter air. This one had enough lift to carry both families.”*
+- **0:46.0–0:55.0 (Mechanism)** — *“Here is the trick. Heating the air makes it lighter than the air around it. A bigger balloon holds more of that lighter air. This one had enough lift to carry both families.”*
   - Show the filled envelope displacing cool air in a clean diagram.
-- **0:53.9–0:55.9 (Ending)** — *“This time the field was in Bavaria.”*
+- **0:55.0–0:57.0 (Ending)** — *“This time the field was in Bavaria.”*
   - Morning fills the field.
 
 ### 6) ENDING
@@ -44,7 +44,7 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
 
 ### 7) LENGTH & PACING
 
-203 words at 218 wpm gives about 55.9 seconds of narration. Beat timings are estimates.
+207 words at 218 wpm gives about 57.0 seconds of narration. Beat timings are estimates.
 
 ### 8) WHY IT HOLDS ATTENTION
 
@@ -68,7 +68,7 @@ The family member's warning is composite dialogue. The final line is an English 
 
 ### 10) FULL SCRIPT
 
-Two families trusted their freedom to a balloon they had sewn themselves. You see, in 1979, the Strelzyks and the Wetzels wanted to leave East Germany. They had four children between them, and a guarded border between them and the West. They tried to build a balloon. The first design couldn't carry them away. One family member might have said, getting up is only half the problem. What if we come down on the wrong side? In July the Strelzyks set off on their own. And that was exactly what happened. They landed short and had to go home. The Wetzels joined them again. They worked on a bigger balloon. In September all eight climbed aboard. That warning still hung over them. Wherever they came down, they'd have to find out which side they were on. They came down hard in a field. Peter Strelzyk and Günter Wetzel found officers and asked if they'd made it to the West. The officers said yes. Here is the trick. Heating the air makes it lighter than the air around it. A bigger balloon holds more of that lighter air. This one had enough lift to carry both families. This time the field was in Bavaria.
+Two families trusted their freedom to a balloon they had sewn themselves. You see, in 1979, the Strelzyks and the Wetzels wanted to leave East Germany. They had four children between them, and a guarded border between them and the West. They tried to build a balloon. The first design couldn't carry them away. One family member might have said, getting up is only half the problem. What if we come down on the wrong side? In July the Strelzyks set off on their own. And that was exactly what happened. They landed short and had to go home. The Wetzels joined them again. They worked on a bigger balloon. In September all eight climbed aboard. That warning still hung over them. Wherever they came down, they'd have to find out which side of the border they were on. They came down hard in a field. Peter Strelzyk and Günter Wetzel found officers and asked if they'd made it to the West. The officers said they had. Here is the trick. Heating the air makes it lighter than the air around it. A bigger balloon holds more of that lighter air. This one had enough lift to carry both families. This time the field was in Bavaria.
 
 ### 11) SCORES
 

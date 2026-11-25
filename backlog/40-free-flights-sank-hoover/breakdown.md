@@ -29,13 +29,13 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
   - A vacuum receipt slides under a pair of tickets.
 - **0:15.4–0:26.4 (Doubter)** — *“A shopper could look at that poster and come to an awkward conclusion. The flights cost more than the machine. What's to stop me buying the cheapest one and selling it? At Hoover, that was supposed to be a sale.”*
   - Track a boxed machine past a SALE sign to a resale listing.
-- **0:26.4–0:37.7 (Escalation)** — *“Orders came in fast enough for a factory to work seven days a week. Nearly new Hoovers turned up in the classified ads, still boxed. The shoppers had worked out what they wanted. Then they started asking where the flights were.”*
+- **0:26.4–0:39.4 (Escalation)** — *“Orders came in fast enough for a factory to work seven days a week. Nearly new Hoovers turned up in the classified ads, still boxed, looking like they'd never been touched. The shoppers had worked out what they wanted. Then they started asking where the flights were.”*
   - Follow boxes off the belt, then incoming letters onto a desk.
-- **0:37.7–0:44.9 (Payoff)** — *“There were complaints about paperwork and dates. The companies hired to handle the promotion couldn't fulfil what they'd agreed to do. Hoover still owed the tickets.”*
+- **0:39.4–0:46.5 (Payoff)** — *“There were complaints about paperwork and dates. The companies hired to handle the promotion couldn't fulfil what they'd agreed to do. Hoover still owed the tickets.”*
   - One pile of letters rises beside an almost empty stack of tickets.
-- **0:44.9–0:53.9 (Mechanism)** — *“Here is the mistake. Hoover had offered something worth more than the purchase. That gave people every reason to finish the claim, even if they had no use for the purchase at all.”*
+- **0:46.5–0:55.6 (Mechanism)** — *“Here is the mistake. Hoover had offered something worth more than the purchase. That gave people every reason to finish the claim, even if they had no use for the purchase at all.”*
   - Flip the weights on a scale comparing tickets and vacuum.
-- **0:53.9–0:55.6 (Ending)** — *“The vacuum was the free gift.”*
+- **0:55.6–0:57.2 (Ending)** — *“The vacuum was the free gift.”*
   - Turn the deal poster over to the buyer's side.
 
 ### 6) ENDING
@@ -44,7 +44,7 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
 
 ### 7) LENGTH & PACING
 
-202 words at 218 wpm gives about 55.6 seconds of narration. Beat timings are estimates.
+208 words at 218 wpm gives about 57.2 seconds of narration. Beat timings are estimates.
 
 ### 8) WHY IT HOLDS ATTENTION
 
@@ -68,7 +68,7 @@ The shopper and executive are composites. The value mismatch is an inference sup
 
 ### 10) FULL SCRIPT
 
-People bought Hoover vacuum cleaners so they could fly to America. You see, in 1992, Hoover had stock it wanted to shift in Britain. So it put plane tickets in the deal. Spend at least a hundred pounds on its products, and you could apply for two return flights. First it offered Europe. Then came America. A shopper could look at that poster and come to an awkward conclusion. The flights cost more than the machine. What's to stop me buying the cheapest one and selling it? At Hoover, that was supposed to be a sale. Orders came in fast enough for a factory to work seven days a week. Nearly new Hoovers turned up in the classified ads, still boxed. The shoppers had worked out what they wanted. Then they started asking where the flights were. There were complaints about paperwork and dates. The companies hired to handle the promotion couldn't fulfil what they'd agreed to do. Hoover still owed the tickets. Here is the mistake. Hoover had offered something worth more than the purchase. That gave people every reason to finish the claim, even if they had no use for the purchase at all. The vacuum was the free gift.
+People bought Hoover vacuum cleaners so they could fly to America. You see, in 1992, Hoover had stock it wanted to shift in Britain. So it put plane tickets in the deal. Spend at least a hundred pounds on its products, and you could apply for two return flights. First it offered Europe. Then came America. A shopper could look at that poster and come to an awkward conclusion. The flights cost more than the machine. What's to stop me buying the cheapest one and selling it? At Hoover, that was supposed to be a sale. Orders came in fast enough for a factory to work seven days a week. Nearly new Hoovers turned up in the classified ads, still boxed, looking like they'd never been touched. The shoppers had worked out what they wanted. Then they started asking where the flights were. There were complaints about paperwork and dates. The companies hired to handle the promotion couldn't fulfil what they'd agreed to do. Hoover still owed the tickets. Here is the mistake. Hoover had offered something worth more than the purchase. That gave people every reason to finish the claim, even if they had no use for the purchase at all. The vacuum was the free gift.
 
 ### 11) SCORES
 
