@@ -6,6 +6,8 @@
 Reads   voiceover.txt (the approved words, exact spelling) and sentence_times.json (word times from narrate.py).
 Writes  out/captions.ass   1 to 3 words at a time, Archivo Black, white with a #2b232c outline, lower-centre (67% down)
         out/captions.en.srt   one cue per sentence, for YouTube's caption upload
+Style   a video whose video.js says `look: 'toy'` gets the Glossy Toy captions instead: Poppins ExtraBold, sentence
+        case with the sentence's punctuation kept, 1 to 2 words, white with a black outline, centred 69% down, no pop.
 Burns   the .ass into out/silent.mp4 if it exists (render.mjs runs this before sounds.py), otherwise into out/final.mp4,
         keeping its audio. Re-running on a final.mp4 that already has captions would burn them twice, so render first.
 """
@@ -20,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FONTS = ROOT / ".claude/skills/directing-stickman-videos/assets/fonts"
+FONTS_TOY = ROOT / "engine/assets/fonts"
 W, H = 720, 1280
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 
@@ -93,6 +96,33 @@ def ts_srt(t):
     return f"{ms // 3600000:02d}:{ms % 3600000 // 60000:02d}:{ms % 60000 // 1000:02d},{ms % 1000:03d}"
 
 
+def write_ass_toy(path, gs, w, h):
+    """Glossy Toy captions (measured on the target, research/SegmentZero/style-study.md section F)."""
+    size = round(h * 0.0584)  # libass sizes by line height (1.4 em for Poppins): ascender comes out about 3.1% of the frame height
+    margin = round(h * 0.31 - size * 0.45)  # the middle of the glyph band sits 69% down
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {w}
+PlayResY: {h}
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins ExtraBold,{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,0,0,1,{h * 6 / 1920:.1f},{h * 4 / 1920:.1f},2,40,40,{margin},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    lines = []
+    for i, g in enumerate(gs):
+        start = g[0][1]
+        nxt = gs[i + 1][0][1] if i + 1 < len(gs) else g[-1][2] + 0.6
+        end = min(nxt, g[-1][2] + 0.6)
+        lines.append(f"Dialogue: 0,{ts_ass(start)},{ts_ass(end)},Cap,,0,0,0,,{' '.join(x for x, _, _ in g)}")
+    path.write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
+
+
 def write_ass(path, gs, size=64):
     ink = "&H002C232B"  # #2b232c as ASS BGR
     head = f"""[Script Info]
@@ -141,17 +171,25 @@ def main():
     out = vdir / "out"
     out.mkdir(exist_ok=True)
     words = aligned_words(vdir)
-    gs = groups(words)
-    write_ass(out / "captions.ass", gs)
+    toy = bool(re.search(r"look:\s*['\"]toy['\"]", (vdir / "video.js").read_text(encoding="utf-8")))
+    src = out / "silent.mp4" if (out / "silent.mp4").exists() else out / "final.mp4"
+    if toy:
+        w, h = 1080, 1920
+        if src.exists():
+            w, h = (int(x) for x in subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(src)], capture_output=True, text=True, check=True).stdout.strip().split(",")[:2])
+        gs = groups(words, max_words=2, max_chars=13)
+        write_ass_toy(out / "captions.ass", gs, w, h)
+    else:
+        gs = groups(words)
+        write_ass(out / "captions.ass", gs)
     write_srt(out / "captions.en.srt", words)
     print(f"{len(words)} words in {len(gs)} caption groups; wrote out/captions.ass and out/captions.en.srt")
     if a.srt_only:
         return
-    src = out / "silent.mp4" if (out / "silent.mp4").exists() else out / "final.mp4"
     if not src.exists():
         sys.exit("Nothing to burn into: render first")
     tmp = out / "captioned.tmp.mp4"
-    fonts = os.path.relpath(FONTS, out).replace("\\", "/")
+    fonts = os.path.relpath(FONTS_TOY if toy else FONTS, out).replace("\\", "/")
     cmd = ["ffmpeg", "-v", "error", "-y", "-i", src.name, "-vf", f"subtitles=captions.ass:fontsdir={fonts}",
            "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy", tmp.name]
     subprocess.run(cmd, cwd=out, check=True)

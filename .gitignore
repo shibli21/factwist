@@ -48,3 +48,6 @@ research/*/agy/*
 !research/*/agy/*.md
 !research/*/agy/prompt.txt
 !research/*/agy/run.sh
+
+# Test renders of the gym scenes (stickman sheets, action reel, place checks)
+engine/out-gym/

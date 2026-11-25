@@ -1,46 +1,39 @@
-// The world of this video: every location in one scene (put locations at different x offsets),
-// built once in buildWorld() and animated from the time t (seconds) in update(). Never use wall-clock time.
-// A complete worked example is videos/001-break-step/scene.js.
+// The world is a few places, each built in its own file with its own acting and its own camera flight. This file puts
+// them far apart in one scene, shows only the one on screen, and joins their flights into the camera plan.
 import * as THREE from 'three';
-import { toonMap, mudTex, signTex, Batch, building, barrel } from '@kit/kit.js';
-import { makeSet, makeCharacter } from '@kit/char.js';
-import { W } from './camera.js';
+import { makeShots } from '@kit/toy/camera.js';
+import { makeLabels } from '@kit/toy/labels.js';
+import { buildMain } from './places/main.js';
+import { W, CUT } from './timing.js';
 
-const smooth = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+let plan = null;
+export const cameraAt = (t) => plan.cameraAt(t);
 
 export function buildWorld() {
   const g = new THREE.Group();
-
-  // Static models go into a Batch: one draw call, ink hull and edge lines added for you.
-  const B = new Batch();
-  B.box(toonMap(mudTex('#c2a476', 1, [8, 8])), 60, 1, 60, 0, -0.5, 0, { hull: 0.04 }); // ground
-  barrel(B, 2.2, 0, 1.2);
-  g.add(B.build());
-
-  const house = building({ W: 8, D: 7, floors: 3, seed: 3 });
-  house.position.set(-1, 0, -6); // building() returns a THREE.Group
-  g.add(house);
-
-  // Labels live inside the world: a painted sign, never a floating caption.
-  const S = new Batch();
-  S.box(toonMap(mudTex('#6b4a32', 5, [1, 1])), 0.12, 2.2, 0.12, 0, 1.1, 0);
-  S.plane(toonMap(signTex(['SIGN', 'TEXT'], { w: 1024, h: 520, seed: 4 })), 2.0, 1.0, 0, 2.3, 0.08);
-  const sign = S.build();
-  sign.position.set(-1.6, 0, 0.5);
-  g.add(sign);
-
-  // People: one base design; vary palette, hat and glasses only.
-  const hero = makeCharacter(makeSet({ seed: 7, jacket: '#2f7d74', tie: '#f2b632', hat: 'bowler' }));
-  hero.g.position.set(0.9, 0, 0.6);
-  g.add(hero.g);
-
-  const camV = new THREE.Vector3();
-  function update(t, camPos) {
-    camV.copy(camPos);
-    sign.scale.setScalar(0.6 + 0.4 * smooth((t - W.sign + 0.3) / 0.3)); // an event tied to a word
-    hero.pose({ hip: 0.012 * Math.sin(t * 3.1), head: 0.05 * Math.sin(t * 1.3), mouth: 'smile', blink: (t / 2.7) % 1 < 0.05,
-      armL: { hang: -0.1 }, armR: { hang: 0.12 } });
-    hero.face(camV); // turn to the camera, clamped so the flat figure is never edge-on
+  // { p: the place, origin: where it sits, on(t): is it on screen }
+  const places = [
+    { p: buildMain(), origin: [0, 0, 0], on: () => true },
+  ];
+  for (const pl of places) {
+    pl.p.g.position.set(...pl.origin);
+    g.add(pl.p.g);
   }
-  return { g, update };
+  plan = makeShots(places.flatMap((pl) => pl.p.shots.map((s) => ({ ...s, origin: pl.origin }))).sort((a, b) => a.from - b.from));
+
+  // pill labels: numbers and verdicts that pop up beside things, on their word
+  const labels = makeLabels();
+  g.add(labels.g);
+  labels.add('LABEL', { at: [0, 2.6, 0], from: W.second, to: CUT.end - 0.1, size: 0.05 });
+
+  return {
+    g,
+    update(t, camPos, camera, c) {
+      for (const pl of places) {
+        pl.p.g.visible = pl.on(t);
+        if (pl.p.g.visible) pl.p.update(t, camPos, camera);
+      }
+      labels.update(t, camera, c ? c.focus : 8);
+    },
+  };
 }

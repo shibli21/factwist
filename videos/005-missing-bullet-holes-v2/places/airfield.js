@@ -1,0 +1,363 @@
+// 005-v2 place: the AIRFIELD at golden hour. Four spots along one apron, each with its own acting:
+//   HERO    x = 0      shots 1 and 2    Wald counts the holes, then points at the clean engine
+//   WEIGH + ROW  x = -116 to -86   one flight: armour on the weighbridge, TOO HEAVY, then along the apron to the
+//                officers, the dot chart, and steel over the clusters
+//   RUNWAY  z = 30     shot 18          the riddled bomber lands and rolls up
+// Everything is a pure function of t.
+import * as THREE from 'three';
+import { paint, matte, mapped, brass, steel, iron, canvasTex, ink } from '@kit/toy/mat.js';
+import { M, G, at, rbox, cyl, lathe, drum, crate, sandbags, ladder, workStand, hangar, tower, windsock, lampPole, pebbles, tufts, forestHill, concreteTex, grassTex, signTex, rng } from '@kit/toy/parts.js';
+import { MOOD, sunAt } from '@kit/toy/env.js';
+import { smoke, puffs, sparks, glint, propDisc } from '@kit/toy/fx.js';
+import { makeStickman } from '@kit/actor/skins/stick.js';
+import { makeCast, ease, back } from '@kit/actor/timeline.js';
+import '@kit/actor/actions.js';
+import { makeBomber, rAt, GREEN } from '../bomber.js';
+import { makeChart } from '../chart.js';
+import { W, CUT } from '../timing.js';
+
+const SUN = sunAt(MOOD.GOLDEN, 82, 24);
+const SUN_LOW = sunAt(MOOD.GOLDEN, 96, 15);
+const ROW = -100, WEIGH = ROW - 16, RUN_Z = 30; // the weighbridge stands at the head of the row, so one flight covers both
+export const PLATE_T = [9.38, 9.63, 9.88, 10.13, 10.28, 10.43, 10.53]; // a sound is placed on each
+const SLAP_T = [18.41, 18.68, 19.36];
+const between = (t, a, b) => t >= a && t < b;
+
+// ---- held props (these get the ink line, like the people) ----
+function clipboard() {
+  const g = new THREE.Group();
+  g.add(ink(M(rbox(0.26, 0.34, 0.014, 0.006), matte('#8a5a34', 0.7)), 0.012));
+  g.add(M(new THREE.PlaneGeometry(0.22, 0.29), mapped(canvasTex(256, 340, (c, w, h) => {
+    c.fillStyle = '#f6f1e2'; c.fillRect(0, 0, w, h);
+    c.strokeStyle = '#2a2430'; c.lineWidth = 5; c.lineCap = 'round';
+    const r = rng(3);
+    for (let row = 0; row < 5; row++) for (let k = 0; k < 3; k++) {
+      const x = 28 + k * 74, y = 62 + row * 54;
+      if (row === 4 && k > 0) continue;
+      for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(x + i * 11, y); c.lineTo(x + i * 11 + (r() - 0.5) * 3, y + 34); c.stroke(); }
+      c.beginPath(); c.moveTo(x - 6, y + 28); c.lineTo(x + 40, y + 6); c.stroke();
+    }
+    c.fillStyle = '#2a2430'; c.font = '800 26px Poppins, "Arial Black", sans-serif'; c.fillText('HOLES', 28, 38);
+  }), 0.8), { at: [0, -0.015, 0.009], cast: false }));
+  g.add(M(rbox(0.11, 0.04, 0.024, 0.008), brass(0.25), { at: [0, 0.15, 0.012] }));
+  return g;
+}
+const CLIP_GRIP = { pos: [0.02, 0.16, 0.05], rot: [-0.5, 0.2, 0.15] };
+const pencil = () => G(M(cyl(0.011, 0.17, 6), paint('#f0b83a')), M(new THREE.ConeGeometry(0.011, 0.035, 6), matte('#e8cfa6', 0.8), { at: [0, 0.1, 0] }), M(cyl(0.012, 0.02, 6), matte('#d9828c', 0.8), { at: [0, -0.095, 0] }));
+function hammer() {
+  const g = new THREE.Group();
+  g.add(ink(M(cyl(0.014, 0.3, 8), matte('#a8794a', 0.8), { at: [0, 0.1, 0] }), 0.01));
+  g.add(ink(M(rbox(0.12, 0.06, 0.06, 0.012), steel(0.3), { at: [0, 0.26, 0] }), 0.01));
+  return g;
+}
+const HAMMER_GRIP = { pos: [0, 0, 0.02], rot: [1.25, 0, 0] };
+
+const OFFICER = { costume: { kind: 'uniform' }, hat: 'peaked', moustache: true };
+const OFFICER2 = { costume: { kind: 'uniform', cloth: '#5c6a48' }, hat: 'peaked', hatOpt: { color: '#56633c' }, glasses: true };
+const MECH = { costume: { kind: 'overalls', denim: '#3f6fb0' }, hat: 'cap', hatOpt: { goggles: true }, hairColor: '#7a4a2a', scarf: '#f0b53a' };
+const MECH2 = { costume: { kind: 'overalls', denim: '#5a6f8a', shirt: '#e9d9b8', kerchief: '#c44140' }, hat: 'cap', hatOpt: { color: '#6a4a3a', band: '#3a2a22' }, hairColor: '#2b2420', scarf: '#c44140' };
+const WALD = { costume: { kind: 'suit', jacket: '#3f5488', tie: '#c44140' }, hair: 'side', hairColor: '#4a3020', glasses: true };
+
+// curved steel plate on the body of a bomber: from x0 to x1 along it, a0..a1 round it (0.75 = facing the camera, 0.5 = top)
+function bodyPlate(x0, x1, a0, a1) {
+  const n = 5, pts = [];
+  for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n; pts.push(new THREE.Vector2(rAt(x) + 0.03, x)); }
+  const geo = new THREE.LatheGeometry(pts, 6, Math.PI / 2 + a0 * Math.PI * 2, (a1 - a0) * Math.PI * 2);
+  geo.rotateZ(-Math.PI / 2);
+  return M(geo, new THREE.MeshStandardMaterial({ color: '#aab0b3', roughness: 0.34, metalness: 1, side: THREE.DoubleSide }));
+}
+
+export function buildAirfield() {
+  const g = new THREE.Group();
+  const cast = makeCast();
+  const add = (name, look, o) => { const a = makeStickman(look); g.add(a.g); return cast.add(name, a, o); };
+  const timed = []; // (t) => void, for props driven by time
+
+  // ---- ground ----
+  g.add(M(new THREE.PlaneGeometry(1200, 900), mapped(grassTex(2, '#73894c', [300, 220]), 1), { rot: [-Math.PI / 2, 0, 0], at: [0, -0.03, 0], cast: false }));
+  const AP = [-170, -44, 120, 16];
+  const apron = M(new THREE.PlaneGeometry(AP[2] - AP[0], AP[3] - AP[1]), mapped(concreteTex(4, 4), 0.86), { rot: [-Math.PI / 2, 0, 0], at: [(AP[0] + AP[2]) / 2, 0, (AP[1] + AP[3]) / 2], cast: false });
+  apron.material.map.repeat.set((AP[2] - AP[0]) / 4, (AP[3] - AP[1]) / 4);
+  g.add(apron);
+  const yellow = matte('#e3b23a', 0.7);
+  g.add(M(new THREE.PlaneGeometry(280, 0.22), yellow, { rot: [-Math.PI / 2, 0, 0], at: [-25, 0.006, 8.5], cast: false }));
+  for (const x of [7.6, WEIGH + 8, ROW + 4]) {
+    g.add(M(new THREE.PlaneGeometry(0.22, 7), yellow, { rot: [-Math.PI / 2, 0, 0], at: [x, 0.006, 5], cast: false }));
+    g.add(M(new THREE.PlaneGeometry(3, 0.22), yellow, { rot: [-Math.PI / 2, 0, 0], at: [x, 0.006, 1.6], cast: false }));
+  }
+  // the runway: dark tarmac with a dashed centre line, on the camera side of the apron
+  const tar = canvasTex(256, 256, (c, w, h) => {
+    c.fillStyle = '#3d3944'; c.fillRect(0, 0, w, h);
+    const r = rng(8);
+    for (let i = 0; i < 900; i++) { const v = 50 + r() * 40; c.fillStyle = `rgba(${v},${v - 4},${v + 8},0.25)`; c.fillRect(r() * w, r() * h, 2 + r() * 5, 2 + r() * 3); }
+  }, { repeat: [90, 4] });
+  g.add(M(new THREE.PlaneGeometry(520, 18), mapped(tar, 0.8), { rot: [-Math.PI / 2, 0, 0], at: [-40, 0.004, RUN_Z], cast: false }));
+  for (let i = 0; i < 44; i++) g.add(M(new THREE.PlaneGeometry(5, 0.3), matte('#e9e4d8', 0.7), { rot: [-Math.PI / 2, 0, 0], at: [-290 + i * 12, 0.008, RUN_Z], cast: false }));
+  for (const s of [-1, 1]) g.add(M(new THREE.PlaneGeometry(520, 0.25), matte('#e9e4d8', 0.7), { rot: [-Math.PI / 2, 0, 0], at: [-40, 0.008, RUN_Z + s * 8.2], cast: false }));
+  const onGrass = (x, z) => (z > AP[3] + 0.3 && z < RUN_Z - 9.3) || z > RUN_Z + 9.3;
+  g.add(tufts([-140, 16, 100, 21], 5200, 5, onGrass), tufts([-110, 39, 60, 52], 5200, 6, onGrass));
+  g.add(pebbles([-60, 15.2, 40, 17.4], 1800, 7), pebbles([-80, 38.6, 40, 40.4], 2200, 9));
+
+  // ---- the forest wall behind each spot (only the one in shot is drawn) ----
+  const hills = [[-16, 3], [ROW - 8, 6]].map(([x, seed]) => { const h = forestHill({ w: 130, h: 62, d: 104, trees: 30000, seed, size: 0.21 }); at(h, x, -5, -73); g.add(h); return h; });
+
+  // ================= HERO =================
+  const hero = makeBomber({ seed: 5, propTurn: () => 0 });
+  g.add(hero);
+  const stand = workStand(1.45, 1.5, 0.78);
+  at(stand, 4.75, 0, 1.75, Math.PI);
+  g.add(stand);
+  for (const [c, x, z] of [['#c44140', 6.9, 5.6], ['#1981a0', 7.55, 5.95], ['#f0b83a', 7.1, 6.4]]) g.add(at(drum(c), x, 0, z, x));
+  g.add(at(crate(0.7, 2), 0.3, 0, 6.2, 0.3), at(crate(0.5, 3), 0.4, 0.7, 6.15, -0.2), at(crate(0.6, 4), -0.7, 0, 6.6, 0.1));
+  g.add(at(sandbags(7, 3, 2), -6.5, 0, 9.6, 0.1), at(ladder(2.6), -0.9, 0, 4.4, 0.4));
+  const cart = G(M(rbox(1.1, 0.08, 0.6, 0.02), paint('#1981a0'), { at: [0, 0.42, 0] }), M(rbox(0.5, 0.2, 0.3, 0.03), paint('#c44140'), { at: [-0.15, 0.56, 0] }), M(cyl(0.05, 0.3, 10), brass(), { at: [0.35, 0.6, 0.1] }));
+  for (const x of [-0.45, 0.45]) for (const z of [-0.25, 0.25]) cart.add(M(new THREE.TorusGeometry(0.09, 0.04, 8, 14), matte('#1c1b20', 0.8), { at: [x, 0.13, z], rot: [0, Math.PI / 2, 0] }), M(cyl(0.02, 0.3, 6), steel(), { at: [x, 0.27, z] }));
+  g.add(at(cart, 6.1, 0, 3.6, 0.5));
+  g.add(at(hangar({ w: 22, d: 18, h: 8 }), -44, 0, -17, 1.05), at(tower(6), 14, 0, -17, 0.3), at(windsock(6), -6, 0, -15, 0.4));
+  g.add(at(makeBomber({ seed: 9, detail: false }), -21, 0, -7.5, 0.3));
+
+  // Wald on the wing root, the mechanic on the stand, the officer on the ground
+  const wald = add('wald', WALD, { at: [1.2, 1.955, 1.52], yaw: 1.5, face: 'calm' });
+  const cb = clipboard(), pc = pencil();
+  g.add(cb, pc);
+  cast.attach(cb, -10, wald.actor.sockets.handR, CLIP_GRIP);
+  cast.attach(pc, -10, wald.actor.sockets.handL, { pos: [0, 0.06, 0] });
+  wald.at(-10).carry({ hand: 'R', carry: [0.42, -0.32, 0.5] });
+  // three holes within his reach on the body beside him; a pencil tick is heard at each time
+  const HOLES = [[1.72, 3.12, 0.98], [1.38, 2.82, 1.1], [1.86, 2.66, 1.14]];
+  wald.at(0.05).lookAt(HOLES[0], { dur: 2.3 });
+  [0.45, 0.95, 1.45].forEach((tt, i) => wald.at(tt - 0.34).tap(HOLES[i], [tt], { hand: 'L', after: 0.14 }));
+  const CLEAN = [3.75, 2.45, 3.3]; // the inner engine's cowl: not a mark on it
+  wald.at(2.28).turnTo(0.85, { dur: 0.3 });
+  wald.at(2.5).point(CLEAN, { hand: 'L', hold: 2.1 }).lookAt(CLEAN, { dur: 1.0 }).face('smug');
+  wald.at(3.45).lookAt([9, 3.5, 9], { dur: 1.4 });
+  wald.at(2.5).says(1.9);
+  const mech = add('mech', MECH, { at: [4.6, 1.45, 1.78], yaw: 0.5, face: 'calm' });
+  mech.at(0).lookAt(wald).after(3.2).laugh(1.4);
+  mech.at(2.6).point(wald, { hand: 'R', hold: 1.9 });
+  const officer = add('officer', OFFICER, { at: [4.0, 0, 5.05], yaw: 0.75, face: 'stern' });
+  officer.at(-1).handsOnHips().lookAt(wald);
+  officer.at(3.5).shakeHead(2);
+
+  // ================= WEIGH =================
+  const wb = new THREE.Group();
+  wb.position.x = WEIGH;
+  g.add(wb);
+  // the weighbridge: a steel deck with hazard edges, and a dial tower
+  wb.add(M(rbox(17, 0.14, 13, 0.03), new THREE.MeshStandardMaterial({ color: '#5f646c', roughness: 0.5, metalness: 0.8 }), { at: [0.5, 0.07, 0] }));
+  const haz = canvasTex(256, 32, (c, w, h) => { c.fillStyle = '#e3b23a'; c.fillRect(0, 0, w, h); c.fillStyle = '#1c1b20'; for (let x = -32; x < w; x += 32) { c.beginPath(); c.moveTo(x, h); c.lineTo(x + 16, h); c.lineTo(x + 32, 0); c.lineTo(x + 16, 0); c.fill(); } }, { repeat: [14, 1] });
+  for (const s of [-1, 1]) wb.add(M(rbox(17.1, 0.16, 0.3, 0.02), mapped(haz, 0.6), { at: [0.5, 0.08, s * 6.5] }));
+  const heavy = makeBomber({ seed: 7, holes: 0.3, propTurn: () => 0.5 });
+  heavy.position.y = 0.14;
+  wb.add(heavy);
+  const air = heavy.userData.air, airY = air.position.y;
+  // seven plates: body, body, wing, engine, body, wing, engine
+  const plates = [
+    bodyPlate(1.0, 2.6, 0.64, 0.84), bodyPlate(-1.4, 0.4, 0.62, 0.82), bodyPlate(2.9, 4.2, 0.6, 0.82), bodyPlate(-3.6, -1.8, 0.62, 0.84),
+    M(rbox(1.5, 0.05, 1.7, 0.02), steel(0.34), { at: [1.3, -0.1, 2.0], rot: [0.07, 0, 0] }),
+    bodyPlate(0.2, 3.0, 0.42, 0.6),
+    M(rbox(1.3, 0.05, 1.5, 0.02), steel(0.34), { at: [0.9, 0.1, 5.2], rot: [0.07, 0, 0] }),
+  ];
+  plates.forEach((p) => air.add(p));
+  const cowlPlate = M(lathe([[0.71, -0.45], [0.73, 0.45]], 24), new THREE.MeshStandardMaterial({ color: '#aab0b3', roughness: 0.34, metalness: 1, side: THREE.DoubleSide }), { rot: [0, 0, -Math.PI / 2] });
+  heavy.userData.engines[0].add(cowlPlate);
+  cowlPlate.position.x = 0.8;
+  plates[6].visible = false;
+  plates[6] = cowlPlate;
+  // dial tower beside the nose
+  const dial = new THREE.Group();
+  at(dial, 7.6, 0, 4.6, -0.5);
+  wb.add(dial);
+  dial.add(M(rbox(0.5, 3.0, 0.4, 0.04), paint('#1981a0'), { at: [0, 1.5, 0] }), M(rbox(0.9, 0.2, 0.7, 0.04), steel(0.4), { at: [0, 0.1, 0] }));
+  dial.add(M(cyl(1.0, 0.24, 40), paint('#e9e4d8', { roughness: 0.4 }), { at: [0, 3.6, 0], rot: [Math.PI / 2, 0, 0] }), M(new THREE.TorusGeometry(1.0, 0.07, 10, 48), brass(0.2), { at: [0, 3.6, 0.12] }));
+  dial.add(M(new THREE.CircleGeometry(0.93, 48), mapped(canvasTex(512, 512, (c, w, h) => {
+    c.fillStyle = '#f4efe2'; c.fillRect(0, 0, w, h);
+    const arc = (a0, a1, col) => { c.strokeStyle = col; c.lineWidth = 46; c.beginPath(); c.arc(256, 256, 190, a0, a1); c.stroke(); };
+    arc(Math.PI * 0.8, Math.PI * 1.45, '#49a36a'); arc(Math.PI * 1.45, Math.PI * 1.8, '#e3b23a'); arc(Math.PI * 1.8, Math.PI * 2.2, '#d9342c');
+    c.strokeStyle = '#2a2430'; c.lineWidth = 6;
+    for (let i = 0; i <= 14; i++) { const a = Math.PI * (0.8 + (1.4 * i) / 14); c.beginPath(); c.moveTo(256 + Math.cos(a) * 150, 256 + Math.sin(a) * 150); c.lineTo(256 + Math.cos(a) * 212, 256 + Math.sin(a) * 212); c.stroke(); }
+    c.fillStyle = '#2a2430'; c.textAlign = 'center'; c.font = '800 54px Poppins, "Arial Black", sans-serif'; c.fillText('TONS', 256, 392);
+  }), 0.5), { at: [0, 3.6, 0.125], cast: false }));
+  const needle = new THREE.Group();
+  needle.position.set(0, 3.6, 0.15);
+  needle.add(M(rbox(0.06, 0.82, 0.02, 0.008), paint('#d9342c'), { at: [0, 0.33, 0] }), M(cyl(0.08, 0.05, 16), brass(0.2), { rot: [Math.PI / 2, 0, 0] }));
+  dial.add(needle);
+  // needle: a step with every plate, into the red on "too heavy", then a shiver
+  const load = (t) => {
+    let k = 0.16;
+    PLATE_T.forEach((pt) => { k += 0.105 * back((t - pt) / 0.16); });
+    if (t > W.tooHeavy) k += 0.13 * back((t - W.tooHeavy) / 0.2) + 0.012 * Math.sin((t - W.tooHeavy) * 40) * Math.exp(-(t - W.tooHeavy) * 3);
+    return Math.min(1.05, k);
+  };
+  timed.push((t) => {
+    if (!between(t, CUT.s4 - 0.4, CUT.s8 + 0.4)) return;
+    plates.forEach((p, i) => { const k = (t - PLATE_T[i]) / 0.09; p.visible = k > 0; p.scale.setScalar(k < 1 ? 1.25 - 0.25 * Math.max(0, k) : 1); });
+    needle.rotation.z = Math.PI * 0.7 - load(t) * Math.PI * 1.4;
+    // 10.78: the tail sags onto the deck and the tyres squash
+    const s = t - 10.74, sag = s < 0 ? 0 : Math.min(1, s / 0.1) * (1 + 0.25 * Math.sin(s * 22) * Math.exp(-s * 7));
+    air.position.y = airY - 0.2 * sag;
+    air.rotation.z = heavy.userData.pitch + 0.03 * sag;
+  });
+  wb.add(at(workStand(1.2, 1.4, 0.8), -2.6, 0.14, 2.3, 0), at(drum('#c44140'), 6.4, 0.14, 2.6), at(drum('#f0b83a'), 6.9, 0.14, 3.1), at(crate(0.7, 8), 5.6, 0.14, 5.0, 0.4), at(ladder(2.4), 2.9, 0.14, 4.6, -0.3));
+  const spare = [0, 1, 2].map((i) => M(rbox(1.1, 0.05, 0.8, 0.02), steel(0.34), { at: [9.6 + i * 0.05, 0.2 + i * 0.07, 1.2 + i * 0.1], rot: [0, 0.2 * i, 0] }));
+  spare.forEach((p) => wb.add(p));
+  wb.add(at(lampPole(4.4, false), -6, 0, 6.8, Math.PI / 2));
+  // crew: two hammering, one at the dial
+  // two mechanics on the wing root, side-on to us, hammering plates onto the body beside them
+  const m1 = add('m1', MECH, { at: [WEIGH + 0.3, 2.12, 1.72], yaw: 1.25, face: 'stern' });
+  const m2 = add('m2', MECH2, { at: [WEIGH + 1.9, 2.3, 1.7], yaw: 1.4, face: 'stern' });
+  const chief = add('chief', OFFICER, { at: [WEIGH + 6.3, 0.14, 5.6], yaw: 0.5, face: 'stern' });
+  const h1 = hammer(), h2 = hammer();
+  g.add(h1, h2);
+  cast.attach(h1, -10, m1.actor.sockets.handL, HAMMER_GRIP);
+  cast.attach(h2, -10, m2.actor.sockets.handL, HAMMER_GRIP);
+  m1.at(CUT.s4 - 0.2).hammer([WEIGH + 0.45, 3.05, 1.12], { times: PLATE_T.slice(0, 4), hand: 'L', lift: 0.5 }).lookAt([WEIGH + 0.45, 3.05, 1.0]);
+  m2.at(CUT.s4 + 0.6).hammer([WEIGH + 2.05, 3.2, 1.12], { times: PLATE_T.slice(4), hand: 'L', lift: 0.5 }).lookAt([WEIGH + 2.05, 3.2, 1.0]);
+  m1.at(10.72).flinch(0.9);
+  m2.at(10.76).gasp(1.0);
+  chief.at(CUT.s4 - 1).handsOnHips().lookAt([WEIGH + 7.6, 3.6, 4.6]);
+  chief.at(W.tooHeavy).gasp(1.3);
+
+  // ================= ROW =================
+  const row = new THREE.Group();
+  row.position.x = ROW;
+  g.add(row);
+  [[2, 13, true], [24, 17, false]].forEach(([x, seed, detail], i) => row.add(at(makeBomber({ seed, detail, propTurn: () => i * 0.7 }), x, 0, -4, 0.22)));
+  row.add(at(sandbags(6, 2, 5), 19.5, 0, 3.0, 0.2), at(drum('#1981a0'), 12.5, 0, 4.4), at(drum('#c44140'), 13.1, 0, 4.9), at(crate(0.7, 12), 14.2, 0, 4.2, 0.2), at(lampPole(4.4, false), 18.5, 0, 6.2, Math.PI / 2));
+  row.add(at(windsock(5.5), 30, 0, 2, 0.3), at(ladder(2.6), 5.4, 0, 2.6, 0.3));
+  const chart = makeChart({ w: 1.5, dots: 0 });
+  at(chart.g, 11.2, 0, 7.0, -0.08);
+  row.add(chart.g);
+  const N = chart.dots.length;
+  const dotsAt = (t) => (t < W.studied ? 0 : t < CUT.s6 ? (t - W.studied) / 0.31 : Math.min(N, (CUT.s6 - W.studied) / 0.31 + ((t - CUT.s6) / (W.mostHoles - CUT.s6)) * (N - (CUT.s6 - W.studied) / 0.31)));
+  timed.push((t) => {
+    if (!between(t, CUT.s4 - 0.4, CUT.s8 + 0.4)) return;
+    chart.setDots(dotsAt(t));
+    chart.setPlates([SLAP_T[0], SLAP_T[1], SLAP_T[2]].reduce((n, st) => n + Math.max(0, Math.min(1, (t - st + 0.07) / 0.07)), 0));
+  });
+  // two officers walk the row, counting; a third marks the chart
+  const o1 = add('o1', OFFICER, { at: [ROW + 7.1, 0, 8.6], yaw: 1.45, face: 'stern' });
+  const o2 = add('o2', OFFICER2, { at: [ROW + 7.9, 0, 9.7], yaw: 1.45, face: 'calm' });
+  const marker = add('marker', MECH2, { at: [ROW + 9.95, 0, 7.45], yaw: 0.5, face: 'calm' });
+  const cb2 = clipboard();
+  g.add(cb2);
+  cast.attach(cb2, -10, o2.actor.sockets.handR, CLIP_GRIP);
+  o2.at(-10).carry({ hand: 'R', carry: [0.42, -0.32, 0.5] });
+  // they walk past the returned bombers to the chart, in front of the easel, and are there when the camera arrives
+  o1.at(10.9).walkTo([ROW + 12.42, 0, 7.6], { speed: 1.42, yaw: -0.45 });
+  o2.at(10.9).walkTo([ROW + 13.35, 0, 8.3], { speed: 1.45, yaw: -1.0 });
+  o1.at(11.7).lookAt([ROW + 19, 3.0, -3.2], { dur: 2.2 }).after(0.5).point([ROW + 19, 2.8, -3.2], { hand: 'L', hold: 1.3 });
+  o2.at(12.0).lookAt([ROW + 19, 2.6, -3.2], { dur: 1.9 });
+  // shot 6: at the chart. The marker taps the dots on; the senior officer arrives and points at the thickest cluster.
+  [14.75, 15.06, 15.37, 15.68, 15.99].forEach((tt, i) => marker.at(tt - 0.24).tap(() => chart.world([-0.4, -0.3, -0.42, -0.25, -0.38][i], [0.03, -0.02, 0.05, 0.02, 0.0][i]).toArray(), [tt], { hand: 'L', after: 0.1 }));
+  marker.at(CUT.s6 - 0.5).lookAt(() => chart.world(0, 0).toArray());
+  marker.at(16.2).lookAt(o1, { dur: 1.2 });
+  o2.at(CUT.s6).lookAt(() => chart.world(0, 0).toArray());
+  o1.at(CUT.s6).lookAt(() => chart.world(0, -0.1).toArray()).after(W.mostHoles - CUT.s6 - 0.35).point(() => chart.world(0.03, -0.12).toArray(), { hand: 'R', hold: 0.75 });
+  // shot 7: "It seemed obvious." He shrugs at us, then slaps steel over each cluster and nods.
+  o1.at(W.obvious - 0.25).lookAt([ROW + 13.5, 1.6, 14], { dur: 0.9 }).shrug(0.85);
+  o1.at(W.obvious - 0.1).says(0.6);
+  // steel over each cluster: the officer does the middle and his side, the marker does the far side
+  o1.at(SLAP_T[0] - 0.26).tap(() => chart.world(0.05, -0.02).toArray(), [SLAP_T[0]], { hand: 'R', lift: 0.3, after: 0.1 });
+  marker.at(SLAP_T[1] - 0.26).tap(() => chart.world(-0.36, 0.03).toArray(), [SLAP_T[1]], { hand: 'L', lift: 0.3, after: 0.1 });
+  o1.at(SLAP_T[2] - 0.26).tap(() => chart.world(0.36, 0.03).toArray(), [SLAP_T[2]], { hand: 'R', lift: 0.3, after: 0.1 });
+  o1.at(W.cover - 0.1).says(1.5).lookAt(() => chart.world(0.1, 0).toArray(), { dur: 1.3 });
+  o1.at(19.5).lookAt([ROW + 13.5, 1.6, 14], { dur: 1 }).nod(1).face('smug');
+  o2.at(19.45).nod(1);
+
+  // ================= RUNWAY =================
+  const lander = makeBomber({ seed: 5, chocks: false });
+  g.add(lander);
+  const discs = lander.userData.props.map((p) => {
+    p.visible = false;
+    const d = propDisc(1.44);
+    d.g.position.copy(p.position);
+    p.parent.add(d.g);
+    return d;
+  });
+  const TD = W.land; // wheels touch on "land"
+  const landX = (t) => {
+    const a = TD - CUT.s18;
+    if (t < TD) return -18 - (TD - t) * 16; // 16 m/s on the approach
+    const s = t - TD, T = 1.9; // then brake to a stop, nose about x = -3
+    return -18 + 16 * (Math.min(s, T) - (Math.min(s, T) ** 2) / (2 * T));
+  };
+  timed.push((t) => {
+    const on = t >= CUT.s18;
+    lander.visible = on;
+    if (!on) return;
+    const up = Math.max(0, TD - t), bounce = t > TD ? 0.12 * Math.abs(Math.sin((t - TD) * 9)) * Math.exp(-(t - TD) * 4) : 0;
+    lander.position.set(landX(t), 2.6 * up * up + 0.25 * up + bounce, RUN_Z);
+    lander.rotation.z = -0.1 * Math.min(1, up / 0.5) - 0.02 * bounce; // tail comes down as she settles
+    const spin = Math.max(0, 1 - Math.max(0, t - TD - 1.2) / 1.6);
+    discs.forEach((d, i) => { d.g.visible = spin > 0.25; d.update(t); lander.userData.props[i].visible = spin <= 0.25; lander.userData.props[i].rotation.x = t * 6 * (0.3 + spin); });
+  });
+  // ground crew by the runway
+  const c1 = add('c1', MECH, { at: [-24, 0, RUN_Z - 9.8], yaw: 0.35, face: 'happy' });
+  const c2 = add('c2', MECH2, { at: [-22.3, 0, RUN_Z - 10.4], yaw: 0.2, face: 'happy' });
+  c1.at(CUT.s18).lookAt(lander).after(TD - CUT.s18 + 0.2).cheer(1.6);
+  c2.at(CUT.s18).lookAt(lander).wave({ hand: 'L', dur: 1.5 }).after(TD - CUT.s18 + 0.5).cheer(1.4);
+  g.add(at(windsock(6), 16, 0, RUN_Z + 12.5, 0.2), at(lampPole(4.4, false), -14, 0, RUN_Z + 10.5, 0), at(drum('#c44140'), 13.2, 0, RUN_Z + 12.6), at(crate(0.7, 30), 14.3, 0, RUN_Z + 12.2, 0.3));
+
+  // ---- effects: dust, sparks, smoke, glints (all replayed from t) ----
+  const DUST = '#b9ae9e';
+  const dust = puffs(), sp = sparks();
+  g.add(dust.g, sp.g);
+  for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], e.pos[1] + 0.04, e.pos[2]], { count: 3, size: 0.24, color: DUST, life: 0.55, spread: 0.2, opacity: 0.32, seed: Math.round(e.t * 100) });
+  // hammer strikes throw sparks; the sag kicks dust out from under the tyres
+  PLATE_T.forEach((pt, i) => sp.burst(pt, i < 4 ? [WEIGH + 0.45, 3.05, 1.14] : [WEIGH + 2.05, 3.2, 1.14], { count: 9, speed: 3.2, life: 0.32, streak: 0.05, dir: [0.2, 0.4, 1], cone: 0.55, seed: i + 1 }));
+  for (const z of [3.64, -3.64]) dust.burst(10.78, [WEIGH + 1.97, 0.25, z], { count: 8, size: 0.6, color: DUST, life: 1.1, spread: 0.9, opacity: 0.45, seed: 3 + z });
+  dust.burst(10.8, [WEIGH - 5.9, 0.3, 0], { count: 7, size: 0.5, color: DUST, life: 1.0, spread: 0.8, opacity: 0.45, seed: 9 });
+  // touchdown: a burst under each main wheel, then a fading trail while she brakes
+  for (const z of [3.64, -3.64]) {
+    dust.burst(TD, [landX(TD) + 1.97, 0.2, RUN_Z + z], { count: 10, size: 0.9, color: DUST, life: 1.3, spread: 1.4, opacity: 0.55, seed: 20 + z });
+    for (let k = 1; k <= 9; k++) dust.burst(TD + k * 0.13, [landX(TD + k * 0.13) + 1.5, 0.15, RUN_Z + z], { count: 3, size: 0.5, color: DUST, life: 0.9, spread: 0.5, opacity: 0.4 * (1 - k / 11), seed: 40 + k + z });
+  }
+  // slow chimney smoke at the hangar, and bright star glints on polished metal when it faces the sun
+  const chimney = smoke({ at: [-40, 9.2, -22], rate: 5, life: 5, rise: 1.3, drift: [0.6, 0.2], size: [0.6, 3.4], color: ['#d8d2d6', '#b9b3bf'], opacity: 0.3, seed: 4 });
+  g.add(chimney.g);
+  const stars = glint([
+    { at: [4.15, 2.78, 3.86], size: 0.9, t0: 3.05 }, { at: [4.6, 2.34, 3.42], size: 0.6, t0: 3.95 },
+    { at: [WEIGH + 7.2, 4.5, 4.9], size: 1.0, t0: 10.62 }, { at: [WEIGH + 4.2, 2.9, 3.9], size: 0.7, t0: 9.5 },
+    { at: (t) => [landX(t) + 4.1, 2.75, RUN_Z + 3.86], size: 0.9, t0: 65.1 }, { at: (t) => [landX(t) + 4.55, 2.33, RUN_Z + 3.42], size: 0.6, t0: 65.9 },
+  ]);
+  g.add(stars.g);
+  timed.push((t) => { dust.update(t); sp.update(t); chimney.update(t); stars.update(t); });
+
+  // ---- cameras: positions in this place's own space ----
+  const shots = [
+    // ONE flight: close on Wald counting, then out and round to the clean engine he points at
+    { name: 'airfield: he counts the holes, and points where they are missing', from: CUT.s1, to: CUT.s3, in: 'cut', mood: SUN, shadow: 24,
+      T: [CUT.s1, 2.0, 3.15, CUT.s3],
+      pos: [[8.4, 4.2, 2.9], [7.7, 4.4, 2.3], [10.4, 5.9, 9.6], [11.9, 6.5, 10.9]],
+      look: [[1.5, 2.9, 1.3], [1.5, 3.0, 1.3], [2.6, 2.1, 1.9], [2.45, 1.95, 1.7]],
+      fov: [24, 22, 28, 30], focus: [7.4, 6.7, 10.2, 11.9], K: [62, 62, 150, 190], band: 0.03 },
+    // ONE flight: hammering on the wing, the dial, along the apron with the officers, the chart, the steel
+    { name: 'airfield: too heavy, so they count the holes', from: CUT.s4, to: CUT.s8, in: 'whip', dir: -1, mood: SUN, shadow: 26,
+      T: [CUT.s4, 9.95, 10.45, 11.6, 12.9, 14.6, 16.6, 18.2, CUT.s8],
+      pos: [[WEIGH + 5.2, 4.6, 6.6], [WEIGH + 6.4, 4.6, 8.4], [WEIGH + 10.6, 5.0, 11.1], [WEIGH + 12.6, 5.2, 11.8], [ROW + 4.5, 2.3, 14.5], [ROW + 11.0, 2.3, 15.6], [ROW + 11.5, 2.1, 14.4], [ROW + 13.6, 1.9, 12.6], [ROW + 12.8, 1.8, 12.0]],
+      look: [[WEIGH + 1.1, 2.9, 1.3], [WEIGH + 1.8, 2.8, 1.6], [WEIGH + 5.4, 2.9, 3.3], [WEIGH + 5.9, 2.9, 3.6], [ROW + 8.6, 1.5, 8.6], [ROW + 11.25, 1.45, 7.4], [ROW + 11.25, 1.45, 7.4], [ROW + 11.8, 1.5, 7.4], [ROW + 11.7, 1.5, 7.4]],
+      fov: [30, 31, 34, 34, 36, 35, 33, 29, 27], focus: [6.9, 8.4, 9.0, 9.4, 7.3, 8.3, 7.1, 5.5, 4.75], K: [120, 120, 120, 120, 120, 90, 90, 70, 70], band: 0.04 },
+    { name: 'airfield: the riddled bomber comes home', from: CUT.s18, to: CUT.end, in: 'flash', mood: SUN_LOW, shadow: 26,
+      T: [CUT.s18, 63.2, 64.6, CUT.end],
+      pos: [[-16, 1.4, RUN_Z + 15], [-9, 1.7, RUN_Z + 14], [2.6, 3.0, RUN_Z + 10.6], [4.4, 3.4, RUN_Z + 8.8]], look: [[-40, 3.2, RUN_Z], [-19, 2.2, RUN_Z], [-0.6, 2.25, RUN_Z + 2.8], [0.5, 2.3, RUN_Z + 3.3]], fov: [34, 26], focusOn: [0.6, 2.3, RUN_Z + 3.4], K: 110, band: 0.04 },
+  ];
+
+  return {
+    g, cast, shots, chart,
+    update(t) {
+      // which spot is on screen: the hero bomber (opening and landing), or the weighbridge and the row
+      const apron = between(t, CUT.s4, CUT.s8);
+      hills.forEach((h, i) => { h.visible = i === (apron ? 1 : 0); });
+      wb.visible = row.visible = apron;
+      const show = { wald: t < CUT.s3, mech: t < CUT.s3, officer: t < CUT.s3, m1: apron, m2: apron, chief: apron, o1: apron, o2: apron, marker: apron, c1: t >= CUT.s18, c2: t >= CUT.s18 };
+      for (const r of cast.roles) r.actor.g.visible = !!show[r.name];
+      for (const f of timed) f(t);
+      cast.update(t);
+    },
+    // footfalls and hits, for dust puffs (stage space = this place's space)
+    events: () => cast.events(),
+    landing: { t: TD, x: landX(TD), z: RUN_Z, at: landX },
+  };
+}
+export { GREEN };

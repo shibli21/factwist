@@ -1,6 +1,8 @@
 # Factwist brand kit — Painted Cel 2.5D Diorama (v2)
 
-Name chosen 2026-11-23; aesthetic & avatar upgraded 2026-11-24 to the verified **Blender 3D Eevee NPR Painted Cel 2.5D Diorama** style (see `docs/house-style.md`, `docs/aesthetic-prompt-bible.md`, and `docs/style-reference-beach.png`). Channel text to paste into YouTube is in `CHANNEL.md`.
+> The videos moved to the **Glossy Toy** look on 2026-11-26 (`docs/house-style.md`). This kit still shows the earlier look; the redraw waits for the user's approval of a new Twist. A first draft is `brand/drafts/twist-glossy-toy.png`.
+
+Name chosen 2026-11-23; aesthetic & avatar upgraded 2026-11-24 to the verified **Blender 3D Eevee NPR Painted Cel 2.5D Diorama** style (see `docs/house-style-painted-cel.md`, `docs/aesthetic-prompt-bible.md`, and `docs/style-reference-beach.png`). Channel text to paste into YouTube is in `CHANNEL.md`.
 
 - **Line:** True stories with a twist.
 - **Mascot & Avatar (`avatar-800.png`):** **Twist**, Factwist's charismatic 3D cel-shaded pill-bean storyteller. Smooth bright ivory-white round head (`#faf8f5`) with crisp, thin, even `00_clean_base` outline (`#2b232c`), warm sunlit rim light on the upper-left, soft cool blue-grey crescent shadow (`#d4dbe8`) on the right curve, sleek swept-back dark espresso hair tuft with ONE subtle golden-amber accent curl lock (`#f5be32`), expressive raised eyebrow + lively knowing grin + soft rosy pink cheek blushes, deep-teal collared storyteller jacket (`#1f8a88`), golden-orange tie (`#f59e2d`), golden gear lapel pin, and thin angular sunlit rim-lit stick arm holding up a tiny glowing golden lightbulb-key against a bright sunlit anime cerulean sky framed with creamy bokeh green foliage.

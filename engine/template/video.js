@@ -1,5 +1,5 @@
-// The engine registers this file as the composition "__ID__". Nothing else needs editing to add a video.
-import { FPS, FRAMES, cameraAt } from './camera.js';
-import { buildWorld } from './scene.js';
+// The engine registers this file as the composition "__ID__". `look: 'toy'` puts it on the Glossy Toy stage at 1080x1920.
+import { FPS, FRAMES } from './timing.js';
+import { buildWorld, cameraAt } from './scene.js';
 
-export default { id: '__ID__', fps: FPS, frames: FRAMES, cameraAt, buildWorld };
+export default { id: '__ID__', look: 'toy', fps: FPS, frames: FRAMES, cameraAt, buildWorld };

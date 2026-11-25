@@ -1,16 +1,22 @@
-// Registers every folder in ../../videos that has a video.js. Nothing here needs editing for a new video.
+// Registers every folder in ../../videos that has a video.js, and every test scene in ./gym.
+// Nothing here needs editing for a new video. A video with `look: 'toy'` renders on the glossy-toy stage at 1080x1920.
 import React from 'react';
 import { registerRoot, Composition } from 'remotion';
 import { makeClip } from './kit/stage.jsx';
+import { makeToyClip } from './kit/toy/stage.jsx';
 
 const ctx = require.context('../../videos', true, /^\.\/[^/]+\/video\.js$/);
-const videos = ctx.keys().map((k) => ctx(k).default);
+const gym = require.context('./gym', false, /\.video\.js$/);
+const videos = [...ctx.keys().map((k) => ctx(k).default), ...gym.keys().map((k) => gym(k).default)];
 
 const Root = () => (
   <>
-    {videos.map((v) => (
-      <Composition key={v.id} id={v.id} component={makeClip(v)} width={720} height={1280} fps={v.fps} durationInFrames={v.frames} />
-    ))}
+    {videos.map((v) => {
+      const toy = v.look === 'toy';
+      return (
+        <Composition key={v.id} id={v.id} component={toy ? makeToyClip(v) : makeClip(v)} width={v.width || (toy ? 1080 : 720)} height={v.height || (toy ? 1920 : 1280)} fps={v.fps} durationInFrames={v.frames} />
+      );
+    })}
   </>
 );
 

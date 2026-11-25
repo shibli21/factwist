@@ -1,0 +1,576 @@
+// The animation framework, part 2: the action library. Each action is written once, in terms of the skeleton's own
+// measurements (leg length, arm length, shoulder height), so it works on every skin.
+//
+// Movement   stand  walkTo  runTo  turnTo  sit  kneel  climbTo  fall
+// Hands      point  wave  pickUp  carry  putDown  pour  pullLever  hammer  write   (+ hold, tap, handsOnHips, reach)
+// Reactions  laugh  shrug  flinch  facepalm  cheer  nod  shakeHead  gasp
+// Head/face  lookAt  face(name)  says(dur)       (face and says live on the cursor itself, in timeline.js)
+//
+// Default motion style (measured on the target): a scissor walk on straight legs, one sharp elbow, a lean of the whole
+// body for emphasis, expressions that swap in one frame. Added on top: a little anticipation and overshoot on gestures.
+import * as THREE from 'three';
+import { defineAction, ease, back, antic } from './timeline.js';
+import { hangTarget, shoulderAt } from './core.js';
+
+const TAU = Math.PI * 2;
+const frac = (x) => x - Math.floor(x);
+const lerp = (a, b, k) => a + (b - a) * k;
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _s = new THREE.Vector3();
+const M = (spec) => ({ arm: spec.armUp + spec.armLo, leg: spec.legLen, shY: spec.hipY + spec.shoulder[1], headY: spec.hipY + spec.head[1], sx: spec.shoulder[0] });
+
+// move a hand toward a point in the actor's space by weight w (w may overshoot a little)
+function hand(P, spec, side, to, w) {
+  const cur = P['hand' + side] || hangTarget(spec, P, side);
+  P['hand' + side] = [lerp(cur[0], to[0], w), lerp(cur[1], to[1], w), lerp(cur[2], to[2], w)];
+}
+const sides = (h) => (h === 'both' ? ['L', 'R'] : [h || 'R']);
+const sgn = (side) => (side === 'L' ? 1 : -1);
+// the nearer hand for a target on one side of the body
+const pickSide = (o, local) => o.hand || (local.x >= 0 ? 'L' : 'R');
+// reaching past arm's length: lean the body toward the target, and bend down for low things
+function leanTo(P, spec, local, w) {
+  const m = M(spec), sh = shoulderAt(spec, P, local.x >= 0 ? 'L' : 'R', _s);
+  const far = Math.max(0, sh.distanceTo(local) - m.arm * 0.92);
+  if (far <= 0) return;
+  const k = Math.min(1, far / (m.arm * 0.9)) * w;
+  const dz = local.z - sh.z, dx = local.x - sh.x, dy = local.y - sh.y, h = Math.hypot(dx, dz) || 1e-6;
+  P.pitch += 0.75 * k * (dz / Math.max(h, 0.2)) * (dy < 0 ? 1 : 0.6);
+  P.roll += 0.4 * k * (dx / Math.max(h, 0.2));
+  if (dy < -m.arm * 0.6) { P.hip -= Math.min(m.leg * 0.45, -dy - m.arm * 0.6) * w; P.bowL = [0.3, 0, 1]; P.bowR = [-0.3, 0, 1]; }
+}
+
+// ---- movement -----------------------------------------------------------------------
+// keep planted legs straight: the pelvis rides at the height the more stretched leg allows
+function ride(P, spec, crouch = 0) {
+  let d2 = 0;
+  for (const s of ['L', 'R']) {
+    const f = P['foot' + s];
+    if (f[1] > 1e-4) continue;
+    d2 = Math.max(d2, (f[2] - P.shift[1]) ** 2 + (f[0] - P.shift[0] - sgn(s) * spec.hip[0]) ** 2);
+  }
+  P.hip = Math.sqrt(Math.max(0.01, spec.legLen ** 2 - d2)) + spec.ankle - spec.hip[1] - spec.hipY - crouch;
+}
+function gait(P, spec, phase, o) {
+  const { half, duty, lift, crouch = 0, swing = 0.1 } = o;
+  for (const s of ['L', 'R']) {
+    const f = frac(phase + (s === 'R' ? 0.5 : 0));
+    let z, y = 0;
+    if (f < duty) z = half - (2 * half * f) / duty;
+    else {
+      const u = (f - duty) / (1 - duty);
+      z = -half + 2 * half * (0.5 - 0.5 * Math.cos(Math.PI * u));
+      y = lift * Math.sin(Math.PI * u);
+    }
+    P['foot' + s] = [sgn(s) * spec.stance * 0.75, y, z];
+    P['toe' + s] = sgn(s) * 0.12;
+  }
+  ride(P, spec, crouch);
+  const c = Math.cos(phase * TAU);
+  P.swingL = -swing * c;
+  P.swingR = swing * c;
+  P.roll += 0.025 * Math.sin(phase * TAU);
+}
+const still = (s) => ({ dur: 0, init() {}, root: () => s, pose() {} });
+
+// stand({ at: [x, y, z], yaw, face: target })   stand still (optionally somewhere else: an instant move, for a cut)
+defineAction('stand', (cur, o = {}) => {
+  cur.base({
+    blendIn: o.blend ?? 0.3,
+    init(s0, role) {
+      this.s = { ...s0 };
+      if (o.at) { this.s.x = o.at[0]; this.s.y = o.at[1] ?? 0; this.s.z = o.at[2]; }
+      if (o.yaw !== undefined) this.s.yaw = o.yaw;
+      if (o.facing) { const w = role.stagePos(o.facing, this.t0, _a); this.s.yaw = Math.atan2(w.x - this.s.x, w.z - this.s.z); }
+      this.dur = 0;
+    },
+    root() { return this.s; },
+    pose() {},
+  });
+});
+
+function travel(cur, target, o, style) {
+  cur.base({
+    blendIn: 0.2,
+    init(s0, role) {
+      const m = M(role.spec), w = role.stagePos(target, this.t0, _a);
+      this.s0 = { ...s0 };
+      this.to = { x: w.x, y: o.keepY ? s0.y : w.y, z: w.z };
+      const dx = this.to.x - s0.x, dz = this.to.z - s0.z;
+      this.dist = Math.hypot(dx, dz);
+      this.heading = this.dist > 1e-3 ? Math.atan2(dx, dz) : s0.yaw;
+      this.speed = o.speed ?? style.speed * m.leg;
+      this.dur = this.dist / this.speed + 0.12;
+      this.half = style.half * m.leg;
+      this.cycle = (2 * this.half) / (style.duty * this.speed); // seconds per two steps
+      let dy = this.heading - s0.yaw;
+      dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+      this.turn = dy;
+      this.endYaw = o.yaw ?? this.heading;
+      // footfalls, for dust and sound
+      const n = Math.floor((this.dur / this.cycle) * 2);
+      for (let i = 1; i <= n; i++) {
+        const k = Math.min(1, ((i * this.cycle) / 2) / this.dur);
+        role.stepEvents.push({ t: this.t0 + (i * this.cycle) / 2, kind: style.kind, pos: [lerp(s0.x, this.to.x, k), lerp(s0.y, this.to.y, k), lerp(s0.z, this.to.z, k)] });
+      }
+    },
+    // distance covered: eases away and eases in, so feet never slide at either end
+    gone(lt) {
+      const T = this.dur, a = Math.min(0.22, T / 3), x = Math.min(Math.max(lt, 0), T);
+      const v = this.dist / (T - a);
+      if (x < a) return (v * x * x) / (2 * a);
+      if (x > T - a) return this.dist - (v * (T - x) ** 2) / (2 * a);
+      return v * (x - a / 2);
+    },
+    root(lt) {
+      const k = this.dist > 1e-6 ? this.gone(lt) / this.dist : 1;
+      const turnK = ease(lt / 0.22);
+      let yaw = this.s0.yaw + this.turn * turnK;
+      if (lt > this.dur - 0.25 && o.yaw !== undefined) {
+        let d = this.endYaw - this.heading;
+        d = Math.atan2(Math.sin(d), Math.cos(d));
+        yaw = this.heading + d * ease((lt - (this.dur - 0.25)) / 0.25);
+      }
+      return { x: lerp(this.s0.x, this.to.x, k), y: lerp(this.s0.y, this.to.y, k), z: lerp(this.s0.z, this.to.z, k), yaw };
+    },
+    pose(lt, P, role) {
+      if (lt >= this.dur) return; // arrived: stand
+      const phase = (this.gone(lt) * style.duty) / (2 * this.half) + 0.25; // one cycle (two steps) covers 2 * half / duty
+      const edge = Math.min(1, lt / 0.15, (this.dur - lt) / 0.15);
+      gait(P, role.spec, phase, { ...style, half: this.half * edge, lift: style.lift * role.spec.legLen * edge, crouch: style.crouch * role.spec.legLen * edge, swing: style.swing * edge });
+      P.pitch += style.pitch * edge;
+      if (style.pump) {
+        const m = M(role.spec), c = Math.cos(phase * TAU);
+        for (const s of ['L', 'R']) {
+          const k = s === 'L' ? -c : c;
+          hand(P, role.spec, s, [sgn(s) * (m.sx + 0.04), m.shY - m.arm * 0.42 + P.hip + m.arm * 0.16 * k, m.arm * (0.2 + 0.42 * k)], edge);
+          P['pole' + s] = [sgn(s) * 0.3, -0.3, -1];
+        }
+        P.bowL = [0, 0, 1]; P.bowR = [0, 0, 1];
+      }
+    },
+  });
+}
+// walkTo(target, { speed (m/s), yaw (facing on arrival), keepY })   scissor walk on straight legs
+defineAction('walkTo', (cur, target, o = {}) => travel(cur, target, o, { kind: 'step', speed: 1.75, half: 0.4, duty: 0.56, lift: 0.07, crouch: 0, swing: 0.11, pitch: 0.04 }));
+// runTo(target, { speed, yaw })   legs bow into arcs, arms pump, body leans in
+defineAction('runTo', (cur, target, o = {}) => travel(cur, target, o, { kind: 'run', speed: 5.6, half: 0.5, duty: 0.4, lift: 0.2, crouch: 0.1, swing: 0, pitch: 0.3, pump: true }));
+
+// turnTo(yaw | target, { dur })   turn on the spot
+defineAction('turnTo', (cur, to, o = {}) => {
+  cur.base({
+    blendIn: 0.1,
+    init(s0, role) {
+      this.s0 = { ...s0 };
+      let yaw = typeof to === 'number' ? to : (() => { const w = role.stagePos(to, this.t0, _a); return Math.atan2(w.x - s0.x, w.z - s0.z); })();
+      let d = yaw - s0.yaw;
+      this.d = Math.atan2(Math.sin(d), Math.cos(d));
+      this.dur = o.dur ?? 0.3 + Math.abs(this.d) * 0.12;
+    },
+    root(lt) { return { ...this.s0, yaw: this.s0.yaw + this.d * ease(lt / this.dur) }; },
+    pose(lt, P, role) {
+      if (lt >= this.dur) return;
+      const k = Math.sin(Math.PI * Math.min(1, lt / this.dur)), L = role.spec.legLen;
+      P.footL[1] = 0.05 * L * Math.max(0, Math.sin(TAU * lt / this.dur));
+      P.footR[1] = 0.05 * L * Math.max(0, -Math.sin(TAU * lt / this.dur));
+      P.twist += -this.d * 0.15 * k;
+    },
+  });
+});
+
+// sit({ seat: height of the seat, at, yaw, lean })   lower onto a seat; legs go forward
+defineAction('sit', (cur, o = {}) => {
+  cur.base({
+    blendIn: o.blend ?? 0.4,
+    init(s0) {
+      this.s = { ...s0 };
+      if (o.at) { this.s.x = o.at[0]; this.s.y = o.at[1] ?? 0; this.s.z = o.at[2]; }
+      if (o.yaw !== undefined) this.s.yaw = o.yaw;
+      this.dur = this.blendIn;
+    },
+    root() { return this.s; },
+    pose(lt, P, role) {
+      const spec = role.spec, L = spec.legLen, seat = o.seat ?? L * 0.9;
+      P.hip = seat - spec.hipY;
+      P.footL = [spec.stance * 0.8, o.feetY ?? 0, L * (o.feet ?? 0.45)];
+      P.footR = [-spec.stance * 0.8, o.feetY ?? 0, L * (o.feet ?? 0.45)];
+      P.bowL = [0.15, 1, 0.6]; P.bowR = [-0.15, 1, 0.6];
+      P.toeL = 0.1; P.toeR = -0.1;
+      P.pitch = o.lean ?? 0.04;
+    },
+  });
+});
+
+// kneel({ at, yaw })   down on one knee
+defineAction('kneel', (cur, o = {}) => {
+  cur.base({
+    blendIn: 0.4,
+    init(s0) {
+      this.s = { ...s0 };
+      if (o.at) { this.s.x = o.at[0]; this.s.y = o.at[1] ?? 0; this.s.z = o.at[2]; }
+      if (o.yaw !== undefined) this.s.yaw = o.yaw;
+      this.dur = 0.4;
+    },
+    root() { return this.s; },
+    pose(lt, P, role) {
+      const spec = role.spec, L = spec.legLen;
+      P.hip = L * 0.5 - spec.hipY + spec.ankle;
+      P.footL = [spec.stance, 0, L * 0.42];
+      P.footR = [-spec.stance, 0, -L * 0.4];
+      P.bowL = [0, 0.6, 1]; P.bowR = [0, -0.2, 1];
+      P.pitch = 0.14;
+    },
+  });
+});
+
+// climbTo(target, { dur })   hand over hand up a ladder or a step (the actor faces what it climbs)
+defineAction('climbTo', (cur, target, o = {}) => {
+  cur.base({
+    blendIn: 0.2,
+    init(s0, role) {
+      const w = role.stagePos(target, this.t0, _a);
+      this.s0 = { ...s0 };
+      this.to = { x: w.x, y: w.y, z: w.z, yaw: o.yaw ?? s0.yaw };
+      this.dur = o.dur ?? Math.max(0.5, Math.hypot(w.x - s0.x, w.y - s0.y, w.z - s0.z) / (role.spec.legLen * 1.5));
+      this.n = Math.max(2, Math.round(this.dur / 0.3));
+      for (let i = 1; i <= this.n; i++) role.stepEvents.push({ t: this.t0 + (i * this.dur) / this.n, kind: 'rung', pos: [lerp(s0.x, w.x, i / this.n), lerp(s0.y, w.y, i / this.n), lerp(s0.z, w.z, i / this.n)] });
+    },
+    root(lt) {
+      const k = ease(lt / this.dur);
+      return { x: lerp(this.s0.x, this.to.x, k), y: lerp(this.s0.y, this.to.y, k), z: lerp(this.s0.z, this.to.z, k), yaw: lerp(this.s0.yaw, this.to.yaw, k) };
+    },
+    pose(lt, P, role) {
+      if (lt >= this.dur) return;
+      const spec = role.spec, m = M(spec), ph = (lt / this.dur) * this.n * 0.5, e = Math.min(1, lt / 0.15, (this.dur - lt) / 0.15);
+      for (const s of ['L', 'R']) {
+        const u = Math.sin(TAU * (ph + (s === 'R' ? 0.5 : 0)));
+        hand(P, spec, s, [sgn(s) * m.sx * 0.9, m.shY + m.arm * (0.45 + 0.22 * u), m.arm * 0.55], e);
+        P['grip' + s] = e;
+        P['pole' + s] = [sgn(s) * 0.8, -0.6, -0.2];
+        P['foot' + s] = [sgn(s) * spec.stance * 0.8, Math.max(0, -u) * m.leg * 0.22 * e, m.leg * 0.12 * e];
+        P['bow' + s] = [sgn(s) * 0.5, 0, 1];
+      }
+      P.pitch += 0.12 * e;
+      P.hip -= m.leg * 0.06 * e;
+    },
+  });
+});
+
+// fall({ back, dur })   topple forward (or backward) and stay down
+defineAction('fall', (cur, o = {}) => {
+  cur.base({
+    blendIn: 0.05,
+    init(s0) { this.s = { ...s0 }; this.dur = o.dur ?? 0.55; },
+    root() { return this.s; },
+    pose(lt, P, role) {
+      const spec = role.spec, m = M(spec), k = Math.min(1, (lt / this.dur) ** 2), dir = o.back ? -1 : 1;
+      const bounce = lt > this.dur ? Math.max(0, 0.06 * Math.sin((lt - this.dur) * 18) * Math.exp(-(lt - this.dur) * 9)) : 0;
+      P.pitch = dir * (1.5 * k - bounce);
+      P.hip = -(spec.hipY - 0.2 * m.leg) * k;
+      P.shift = [0, dir * m.leg * 0.25 * k];
+      P.footL = [spec.stance, 0, -dir * m.leg * 0.75 * k]; P.footR = [-spec.stance, 0, -dir * m.leg * 0.6 * k];
+      for (const s of ['L', 'R']) hand(P, spec, s, [sgn(s) * m.arm * 0.7, 0.1 + m.arm * 0.7 * (1 - k), dir * (m.leg * 0.4 + m.arm * 0.6 * k)], Math.min(1, lt / 0.12));
+      P._face = lt < this.dur ? 'shock' : o.face || 'worried';
+    },
+  });
+});
+
+// ---- hands ----------------------------------------------------------------------------
+const armCh = (h) => sides(h).map((s) => 'arm' + s);
+
+// point(target, { hand, hold })   a straight arm at something
+defineAction('point', (cur, target, o = {}) => {
+  let side = o.hand;
+  cur.over({
+    dur: o.hold ?? 1.2, ch: side ? armCh(side) : ['armL', 'armR'], in: 0.26,
+    fn(P, w, lt, ctx) {
+      const local = ctx.role.toLocal(target, ctx.t, _a), spec = ctx.spec, m = M(spec);
+      const s = side || (side = pickSide(o, local));
+      const sh = shoulderAt(spec, P, s, _s);
+      _b.subVectors(local, sh);
+      const d = _b.length();
+      _b.multiplyScalar(Math.min(d, m.arm * 0.985) / (d || 1));
+      hand(P, spec, s, [sh.x + _b.x, sh.y + _b.y, sh.z + _b.z], w);
+      P.twist += 0.12 * w * Math.sign(local.x || 1) * Math.min(1, Math.abs(local.x));
+      P.pitch += 0.05 * w;
+    },
+  });
+});
+
+// wave({ hand, dur, high })   hand up, side to side
+defineAction('wave', (cur, o = {}) => {
+  const s = o.hand || 'R';
+  cur.over({
+    dur: o.dur ?? 1.5, ch: armCh(s),
+    fn(P, w, lt, ctx) {
+      const m = M(ctx.spec);
+      hand(P, ctx.spec, s, [sgn(s) * (m.sx + m.arm * (0.45 + 0.22 * Math.sin(lt * 11))), m.shY + m.arm * (o.high ?? 0.75), m.arm * 0.12], w);
+      P['pole' + s] = [sgn(s), -0.4, -0.2];
+    },
+  });
+});
+
+// reach(target, { hand, hold })   put a hand on something and keep it there
+defineAction('reach', (cur, target, o = {}) => {
+  let side = o.hand;
+  cur.over({
+    dur: o.hold ?? Infinity, ch: side ? armCh(side) : ['armL', 'armR'], in: o.in ?? 0.28,
+    fn(P, w, lt, ctx) {
+      const local = ctx.role.toLocal(target, ctx.t, _a);
+      const s = side || (side = pickSide(o, local));
+      leanTo(P, ctx.spec, local, Math.min(1, Math.max(0, w)));
+      hand(P, ctx.spec, s, [local.x, local.y, local.z], w);
+      P['grip' + s] = o.grip === false ? 0 : w;
+    },
+  });
+});
+
+// hold(prop, { hand, grip: { pos, rot }, carry: [x, y, z] in arm lengths })   the prop is in the hand from now on
+defineAction('hold', (cur, prop, o = {}) => {
+  const s = o.hand || 'R', role = cur.role;
+  role.cast.attach(prop, cur.t, role.actor.sockets['hand' + s], o.grip);
+  carryCue(cur, s, o);
+});
+function carryCue(cur, s, o = {}) {
+  cur.over({
+    dur: Infinity, ch: armCh(s), in: o.in ?? 0.3,
+    fn(P, w, lt, ctx) {
+      const m = M(ctx.spec), c = o.carry || [0.42, -0.38, 0.52];
+      hand(P, ctx.spec, s, [sgn(s) * m.sx * c[0] * 2.4, m.shY + P.hip + m.arm * c[1], m.arm * c[2]], w);
+      P['pole' + s] = o.pole || [sgn(s) * 0.9, -0.5, -0.2];
+      P['grip' + s] = Math.min(1, Math.max(0, w));
+    },
+  });
+}
+// carry({ hand, carry })   keep whatever is in the hand at chest height (use after pickUp when walking on)
+defineAction('carry', (cur, o = {}) => carryCue(cur, o.hand || 'R', o));
+
+// pickUp(prop, { hand, grip, dur })   reach for it, take it, bring it to the chest
+defineAction('pickUp', (cur, prop, o = {}) => {
+  const role = cur.role, dur = o.dur ?? 0.36;
+  const w0 = role.stagePos(prop, cur.t, new THREE.Vector3());
+  let s = o.hand;
+  if (!s) { role.poseAt(cur.t); s = pickSide(o, role.toLocal(w0, cur.t, _a)); }
+  cur.over({
+    dur, ch: armCh(s), in: dur * 0.85, out: 0.05,
+    fn(P, w, lt, ctx) {
+      const local = ctx.role.toLocal(w0, ctx.t, _a);
+      leanTo(P, ctx.spec, local, Math.min(1, Math.max(0, w)));
+      hand(P, ctx.spec, s, [local.x, local.y, local.z], w);
+    },
+  });
+  role.cast.attach(prop, cur.t + dur, role.actor.sockets['hand' + s], o.grip);
+  role.events.push({ t: cur.t + dur, kind: 'grab', pos: w0.toArray() });
+  const c2 = cur.after(dur);
+  carryCue(c2, s, { ...o, in: 0.3 });
+  cur.end = cur.t + dur + 0.3;
+  cur._hand = s;
+});
+
+// putDown(prop, world position, { hand, rot, dur })   set it down there and let go
+defineAction('putDown', (cur, prop, where, o = {}) => {
+  const role = cur.role, dur = o.dur ?? 0.36, to = role.stagePos(where, cur.t, new THREE.Vector3());
+  let s = o.hand;
+  cur.over({
+    dur: dur + 0.12, ch: s ? armCh(s) : ['armL', 'armR'], in: dur, out: 0.3,
+    fn(P, w, lt, ctx) {
+      const local = ctx.role.toLocal(to, ctx.t, _a);
+      if (!s) s = pickSide(o, local);
+      leanTo(P, ctx.spec, local, Math.min(1, Math.max(0, w)));
+      hand(P, ctx.spec, s, [local.x, local.y, local.z], w);
+      P['grip' + s] = lt < dur ? 1 : 0;
+    },
+  });
+  role.cast.attach(prop, cur.t + dur, null, { place: to.toArray(), stage: role.stage, rot: o.rot });
+  role.events.push({ t: cur.t + dur, kind: 'drop', pos: to.toArray() });
+  cur.end = cur.t + dur + 0.3;
+});
+
+// pour(prop, target, { hand, dur, grip, tilt })   lift what is held over the target and tip it
+defineAction('pour', (cur, prop, target, o = {}) => {
+  const s = o.hand || 'R', role = cur.role, dur = o.dur ?? 2;
+  const grip = o.grip || {}, base = new THREE.Euler(...(grip.rot || [0, 0, 0]));
+  role.cast.attach(prop, cur.t, role.actor.sockets['hand' + s], {
+    ...grip,
+    spin(p, lt) {
+      const k = ease(lt / 0.5) * ease((dur - lt) / 0.4);
+      p.rotation.set(base.x + (o.tilt ?? 1.5) * k, base.y, base.z);
+    },
+  });
+  cur.over({
+    dur, ch: ['armL', 'armR', 'body'], in: 0.4, out: 0.35,
+    fn(P, w, lt, ctx) {
+      const local = ctx.role.toLocal(target, ctx.t, _a), m = M(ctx.spec);
+      local.y += m.arm * 0.55;
+      leanTo(P, ctx.spec, local, Math.min(1, Math.max(0, w)) * 0.8);
+      hand(P, ctx.spec, s, [local.x, local.y, local.z], w);
+      const o2 = s === 'L' ? 'R' : 'L';
+      hand(P, ctx.spec, o2, [local.x + sgn(o2) * m.arm * 0.3, local.y - m.arm * 0.12, local.z], w);
+      P.gripL = P.gripR = Math.min(1, Math.max(0, w));
+    },
+  });
+  role.cast.attach(prop, cur.t + dur, role.actor.sockets['hand' + s], grip);
+});
+
+// pullLever(handle position, { hand, dir: [x, y, z], dist, dur, hold })   grab, pull in one straight line, hold
+defineAction('pullLever', (cur, handle, o = {}) => {
+  let s = o.hand;
+  const dur = o.dur ?? 0.5, hold = o.hold ?? 0.8, dir = new THREE.Vector3(...(o.dir || [0, 0, -1])).normalize(), dist = o.dist ?? 0.35;
+  cur.role.events.push({ t: cur.t + 0.3 + dur, kind: 'hit', pos: cur.role.stagePos(handle, cur.t, new THREE.Vector3()).toArray() });
+  cur.over({
+    dur: 0.3 + dur + hold, ch: ['armL', 'armR', 'body'], in: 0.3,
+    fn(P, w, lt, ctx) {
+      const k = back((lt - 0.3) / dur);
+      const wpos = ctx.role.stagePos(handle, ctx.t, _b).addScaledVector(dir, dist * k);
+      const local = ctx.role.toLocal(wpos, ctx.t, _a);
+      if (!s) s = pickSide(o, local);
+      leanTo(P, ctx.spec, local, Math.min(1, Math.max(0, w)));
+      hand(P, ctx.spec, s, [local.x, local.y, local.z], w);
+      P['grip' + s] = Math.min(1, Math.max(0, w));
+      P.pitch -= 0.14 * k * w;
+    },
+  });
+  cur._lever = (t) => back((t - cur.t - 0.3) / dur); // 0..1 lever travel, for the scene to move the lever with
+});
+
+// hammer(target, { hand, hits, rate, lift })   strike a point several times; the strike times go to role.events
+// Also the base of tap (light, one finger) and of a rubber stamp.
+defineAction('hammer', (cur, target, o = {}) => {
+  let s = o.hand;
+  const times = o.times ? o.times.map((x) => x - cur.t) : Array.from({ length: o.hits ?? 3 }, (_, i) => 0.3 + i * (1 / (o.rate ?? 2.4)));
+  const last = times[times.length - 1], lift = o.lift ?? 0.55;
+  const wp = cur.role.stagePos(target, cur.t, new THREE.Vector3());
+  for (const x of times) cur.role.events.push({ t: cur.t + x, kind: 'hit', pos: wp.toArray() });
+  cur.over({
+    dur: last + (o.after ?? 0.25), ch: s ? armCh(s) : ['armL', 'armR'], in: Math.min(0.25, times[0] * 0.8),
+    fn(P, w, lt, ctx) {
+      const local = ctx.role.toLocal(target, ctx.t, _a), m = M(ctx.spec);
+      if (!s) s = pickSide(o, local);
+      // height above the target: a slow lift, then down fast onto it at each strike time
+      let up = 0;
+      if (lt > last) up = 0.3 * ease((lt - last) / 0.2);
+      else for (let i = 0; i < times.length; i++) {
+        const t0 = i ? times[i - 1] : times[0] - 0.3, t1 = times[i];
+        if (lt >= t0 && lt <= t1) up = Math.sin(Math.PI * ((lt - t0) / (t1 - t0)) ** 1.8);
+      }
+      leanTo(P, ctx.spec, local, Math.min(1, Math.max(0, w)) * 0.7);
+      hand(P, ctx.spec, s, [local.x, local.y + m.arm * lift * up, local.z - m.arm * 0.12 * up], w);
+      P['grip' + s] = o.grip === false ? 0 : Math.min(1, Math.max(0, w));
+    },
+  });
+});
+// tap(target, [times])   poke at something at exact times (seconds on the video clock)
+defineAction('tap', (cur, target, times, o = {}) => cur.hammer(target, { times, lift: 0.22, grip: false, after: 0.5, ...o }));
+
+// write(point on the paper, { hand, dur })   small quick strokes, head down
+defineAction('write', (cur, where, o = {}) => {
+  const s = o.hand || 'R';
+  cur.over({
+    dur: o.dur ?? 2, ch: [...armCh(s), 'head'], in: 0.3,
+    fn(P, w, lt, ctx) {
+      const local = ctx.role.toLocal(where, ctx.t, _a), m = M(ctx.spec);
+      leanTo(P, ctx.spec, local, Math.min(1, Math.max(0, w)) * 0.6);
+      hand(P, ctx.spec, s, [local.x + m.arm * 0.07 * Math.sin(lt * 13) + m.arm * 0.1 * Math.sin(lt * 1.9), local.y + m.arm * 0.012 * Math.abs(Math.sin(lt * 26)), local.z + m.arm * 0.035 * Math.sin(lt * 21)], w);
+      P['grip' + s] = Math.min(1, Math.max(0, w));
+      P.head[1] += 0.3 * w;
+      P.pitch += 0.06 * w;
+    },
+  });
+});
+
+// handsOnHips({ dur })
+defineAction('handsOnHips', (cur, o = {}) => {
+  cur.over({
+    dur: o.dur ?? Infinity, ch: ['armL', 'armR'],
+    fn(P, w, lt, ctx) {
+      const m = M(ctx.spec);
+      for (const s of ['L', 'R']) {
+        hand(P, ctx.spec, s, [sgn(s) * m.sx * 1.32, ctx.spec.hipY + P.hip + m.arm * 0.08, m.arm * 0.08], w);
+        P['pole' + s] = [sgn(s), 0, -0.3];
+      }
+    },
+  });
+});
+
+// ---- head ------------------------------------------------------------------------------
+// lookAt(target, { dur, eyes })   turn the head (and the eyes a little further) toward something
+defineAction('lookAt', (cur, target, o = {}) => {
+  cur.over({
+    dur: o.dur ?? Infinity, ch: ['head'], in: 0.2, easeIn: back,
+    fn(P, w, lt, ctx) {
+      const l = ctx.role.toLocal(target, ctx.t, _a), m = M(ctx.spec);
+      const yaw = Math.atan2(l.x, l.z) - P.twist, pitch = -Math.atan2(l.y - (m.headY + P.hip), Math.hypot(l.x, l.z));
+      const cy = Math.max(-1.15, Math.min(1.15, yaw)), cp = Math.max(-0.6, Math.min(0.6, pitch));
+      P.head[0] += cy * w;
+      P.head[1] += cp * w;
+      P.look = [Math.max(-0.25, Math.min(0.25, (yaw - cy) + cy * 0.12)) * w, 0];
+    },
+  });
+});
+// nod(times)   shakeHead(times)
+defineAction('nod', (cur, n = 2, o = {}) => {
+  const dur = n * 0.34;
+  cur.over({ dur, ch: ['headBob'], in: 0.05, out: 0.1, fn(P, w, lt) { P.head[1] += 0.3 * w * Math.max(0, Math.sin((lt / 0.34) * TAU - 0.4)) ; } });
+});
+defineAction('shakeHead', (cur, n = 2, o = {}) => {
+  const dur = n * 0.4;
+  cur.over({ dur, ch: ['headBob'], in: 0.05, out: 0.1, fn(P, w, lt) { P.head[0] += 0.48 * w * Math.sin((lt / 0.4) * TAU); } });
+});
+
+// ---- reactions: whole-body, with their own face for as long as they last ---------------------
+const react = (name, dflt, ch, fn) => defineAction(name, (cur, dur = dflt, o = {}) => {
+  cur.over({ dur, ch, in: o.in ?? 0.14, out: 0.2, o, fn(P, w, lt, ctx, c) { fn(P, w, lt, ctx, o, dur); } });
+});
+react('laugh', 1.5, ['body', 'headBob'], (P, w, lt, ctx, o) => {
+  if (w > 0.4) P._face = 'laugh';
+  const b = Math.sin(lt * 31);
+  P.hip += 0.012 * w * b;
+  P.pitch -= 0.1 * w;
+  P.head[1] -= 0.22 * w + 0.05 * w * b;
+  P.roll += 0.03 * w * Math.sin(lt * 15.5);
+});
+react('shrug', 1.1, ['armL', 'armR', 'body'], (P, w, lt, ctx, o) => {
+  const m = M(ctx.spec);
+  for (const s of ['L', 'R']) {
+    hand(P, ctx.spec, s, [sgn(s) * (m.sx + m.arm * 0.62), m.shY + P.hip + m.arm * 0.12, m.arm * 0.16], w);
+    P['pole' + s] = [sgn(s) * 0.5, -1, -0.1];
+  }
+  P.hip += 0.018 * w;
+  P.head[2] += 0.14 * w;
+  if (w > 0.4 && o.face !== false) P._face = o.face || 'smug';
+});
+react('flinch', 0.6, ['armL', 'armR', 'body'], (P, w, lt, ctx, o) => {
+  const m = M(ctx.spec);
+  P.pitch -= 0.26 * w;
+  P.hip -= 0.03 * w;
+  for (const s of ['L', 'R']) hand(P, ctx.spec, s, [sgn(s) * m.sx * 0.8, m.shY + m.arm * 0.28, m.arm * 0.55], w);
+  if (w > 0.3) P._face = 'shock';
+});
+react('facepalm', 1.4, ['armR', 'head'], (P, w, lt, ctx, o) => {
+  const m = M(ctx.spec);
+  hand(P, ctx.spec, 'R', [-m.sx * 0.2, m.headY + P.hip - ctx.spec.head[1] * 0.02, ctx.spec.head[2] + (ctx.spec.headR || m.arm * 0.5) * 0.98], w);
+  P.poleR = [-1, -0.4, 0];
+  P.head[1] += 0.28 * w;
+  if (w > 0.5) P._face = 'deadpan';
+  if (w > 0.5) P.blink = 1;
+});
+react('cheer', 1.4, ['armL', 'armR', 'body'], (P, w, lt, ctx, o) => {
+  const m = M(ctx.spec), b = Math.abs(Math.sin(lt * 9));
+  for (const s of ['L', 'R']) {
+    hand(P, ctx.spec, s, [sgn(s) * (m.sx + m.arm * 0.45), m.shY + P.hip + m.arm * (0.72 + 0.1 * b), m.arm * 0.08], w);
+    P['pole' + s] = [sgn(s), -0.2, -0.2];
+  }
+  P.hip += 0.03 * w * b;
+  P.footL[1] += 0.03 * w * b; P.footR[1] += 0.03 * w * b;
+  if (w > 0.4) P._face = 'laugh';
+});
+react('gasp', 0.9, ['body', 'armL', 'armR'], (P, w, lt, ctx, o) => {
+  const m = M(ctx.spec);
+  P.hip += 0.02 * w;
+  P.pitch -= 0.1 * w;
+  for (const s of ['L', 'R']) hand(P, ctx.spec, s, [sgn(s) * (m.sx + m.arm * 0.3), m.shY + P.hip - m.arm * 0.62, m.arm * 0.22], w);
+  if (w > 0.3) P._face = 'shock';
+});
+
+// The names of everything defined here, for the gym.
+export const ACTION_NAMES = ['stand', 'walkTo', 'runTo', 'turnTo', 'sit', 'kneel', 'climbTo', 'fall', 'point', 'wave', 'pickUp', 'carry', 'putDown', 'pour', 'pullLever', 'hammer', 'write', 'laugh', 'shrug', 'flinch', 'facepalm', 'cheer', 'nod', 'shakeHead', 'gasp'];
+export { antic, back, ease };

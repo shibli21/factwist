@@ -1,0 +1,8 @@
+Watch the video file ../videos/__ID__.mp4 (actually view the frames, sampling densely at 5 frames per second or more, and listen to the audio; do not guess from the filename). This is a style analysis of character motion and camera, for an animator. Report concisely in markdown, under 700 words:
+1) CHARACTER MOTION: how the stick-figure characters move. For each distinct action give a timestamp (seconds) and describe it: walk cycle (leg swing, bob, speed), idle (blink, sway, breathing), gestures (pointing, pouring, pulling a lever, laughing, waving, jumping). Say whether motion is smoothly interpolated or stepped/held poses, whether there is squash and stretch or overshoot, whether mouths move with speech, how facial expressions change (instant swap or blend), and whether limbs bend at elbows and knees or stay as straight or curved lines.
+2) CAMERA: list every shot with start time, end time, and the camera move (push in, pull out, orbit, crane, tracking, whip pan, static, handheld shake). Say how each cut or transition is made (hard cut, whip blur, white flash, dissolve, zoom-through).
+3) EFFECTS: motion blur, depth of field, bloom or glare, smoke, steam, sparks, rain, speed lines, on-screen labels and diagram overlays, with timestamps.
+4) CAPTIONS: words per caption, where on screen, animation (pop, scale, fade), colour changes.
+5) AUDIO: narrator voice type and pace, music, sound effects.
+6) Does anything look AI-generated (morphing shapes, unstable text, geometry that changes between frames), or does it look like a consistent real 3D render? Give evidence with timestamps.
+If you cannot actually see the frames or hear the audio, say exactly that.
