@@ -53,3 +53,4 @@ research/*/agy/*
 
 # Test renders of the gym scenes (stickman sheets, action reel, place checks)
 engine/out-gym/
+engine/out-regress/
