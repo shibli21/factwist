@@ -31,11 +31,11 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
   - Follow the pitman's gaze as the engineer sets off.
 - **0:27.5–0:33.3 (Escalation)** — *“There was flame inside the lamp. There was gas in the mine. It was the moment the pitman had warned about.”*
   - Hold the lamp and the quiet tunnel in the same frame.
-- **0:33.3–0:41.6 (Payoff)** — *“There was no explosion. But the first lamp barely lit the mine. Stephenson came back the next month with a better one, and some miners ended up choosing his lamp.”*
+- **0:33.3–0:47.6 (Payoff)** — *“There was no explosion. But the first lamp barely lit the mine. Stephenson came back the next month with a better one, and some miners ended up choosing his lamp. By then another inventor, Humphry Davy, was working on the same danger. Miners would soon have two different lamps to choose from.”*
   - Lift the light level across a dated match cut.
-- **0:41.6–0:49.3 (Mechanism)** — *“Here is the trick. A flame needs heat to keep spreading. In a narrow passage, metal can take heat out of it faster than the flame can travel.”*
+- **0:47.6–0:55.3 (Mechanism)** — *“Here is the trick. A flame needs heat to keep spreading. In a narrow passage, metal can take heat out of it faster than the flame can travel.”*
   - Show heat flowing away on a schematic, without dimensions or hardware setup.
-- **0:49.3–0:50.9 (Ending)** — *“The lamp kept the fire inside.”*
+- **0:55.3–0:57.0 (Ending)** — *“The lamp kept the fire inside.”*
   - Leave a warm pool of light on the ground.
 
 ### 6) ENDING
@@ -44,7 +44,7 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
 
 ### 7) LENGTH & PACING
 
-185 words at 218 wpm gives about 50.9 seconds of narration. Beat timings are estimates.
+207 words at 218 wpm gives about 57.0 seconds of narration. Beat timings are estimates.
 
 ### 8) WHY IT HOLDS ATTENTION
 
@@ -67,7 +67,7 @@ The pitman's dialogue is invented. The first lamp is dated to 21 October. Davy a
 
 ### 10) FULL SCRIPT
 
-George Stephenson took a burning lamp into a mine full of explosive gas. You see, in 1815, miners at Killingworth in northern England had to see where they were going. They worked by flame. But the mine could fill with firedamp, a gas that could turn a light into an explosion. Stephenson worked there, looking after the engines. He wanted to carry a flame that couldn't spread outside its lamp. A pitman might have told him, fire is fire. When the gas catches, you won't be arguing with it. In October, Stephenson took his first lamp down for a trial. There was flame inside the lamp. There was gas in the mine. It was the moment the pitman had warned about. There was no explosion. But the first lamp barely lit the mine. Stephenson came back the next month with a better one, and some miners ended up choosing his lamp. Here is the trick. A flame needs heat to keep spreading. In a narrow passage, metal can take heat out of it faster than the flame can travel. The lamp kept the fire inside.
+George Stephenson took a burning lamp into a mine full of explosive gas. You see, in 1815, miners at Killingworth in northern England had to see where they were going. They worked by flame. But the mine could fill with firedamp, a gas that could turn a light into an explosion. Stephenson worked there, looking after the engines. He wanted to carry a flame that couldn't spread outside its lamp. A pitman might have told him, fire is fire. When the gas catches, you won't be arguing with it. In October, Stephenson took his first lamp down for a trial. There was flame inside the lamp. There was gas in the mine. It was the moment the pitman had warned about. There was no explosion. But the first lamp barely lit the mine. Stephenson came back the next month with a better one, and some miners ended up choosing his lamp. By then another inventor, Humphry Davy, was working on the same danger. Miners would soon have two different lamps to choose from. Here is the trick. A flame needs heat to keep spreading. In a narrow passage, metal can take heat out of it faster than the flame can travel. The lamp kept the fire inside.
 
 ### 11) SCORES
 

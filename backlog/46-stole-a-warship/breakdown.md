@@ -29,13 +29,13 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
   - Move from the familiar deck to the families waiting on shore.
 - **0:16.0–0:26.1 (Doubter)** — *“A crewman might have asked, what if someone recognises us? What if someone shoots? The men knew the water, but both sides had guns. In the early hours, they set out. Sixteen people were aboard, including children.”*
   - Let the city recede behind the group.
-- **0:26.1–0:35.0 (Escalation)** — *“They made it past the Confederate forts. Then a Union ship prepared to fire. The danger the crewman feared had followed them all the way to the people they'd come to find.”*
+- **0:26.1–0:39.9 (Escalation)** — *“They made it past the Confederate forts. Then a Union ship prepared to fire. The danger the crewman feared had followed them all the way to the people they'd come to find. After risking their lives to get this far, they still had to make themselves understood across the water.”*
   - Reveal the Union ship through thinning fog.
-- **0:35.0–0:41.6 (Payoff)** — *“The crew raised a white bedsheet. The ships drew alongside each other. Smalls handed over the Planter. The sixteen people aboard had reached freedom.”*
+- **0:39.9–0:46.5 (Payoff)** — *“The crew raised a white bedsheet. The ships drew alongside each other. Smalls handed over the Planter. The sixteen people aboard had reached freedom.”*
   - Hold the cloth firmly in view until both decks are level.
-- **0:41.6–0:50.1 (Mechanism)** — *“Here is why it mattered. To the Union crew, the ship looked like an enemy vessel. That ordinary sheet was the first thing they could see that told a different story.”*
+- **0:46.5–0:55.0 (Mechanism)** — *“Here is why it mattered. To the Union crew, the ship looked like an enemy vessel. That ordinary sheet was the first thing they could see that told a different story.”*
   - Show the sheet from the receiving deck and then show the families emerge.
-- **0:50.1–0:52.0 (Ending)** — *“Thirteen years later, Smalls sat in Congress.”*
+- **0:55.0–0:57.0 (Ending)** — *“Thirteen years later, Smalls sat in Congress.”*
   - Move to Congress through a dated transition.
 
 ### 6) ENDING
@@ -44,7 +44,7 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
 
 ### 7) LENGTH & PACING
 
-189 words at 218 wpm gives about 52.0 seconds of narration. Beat timings are estimates.
+207 words at 218 wpm gives about 57.0 seconds of narration. Beat timings are estimates.
 
 ### 8) WHY IT HOLDS ATTENTION
 
@@ -68,7 +68,7 @@ The crew member's warning is invented from the real danger. Use clothing as peri
 
 ### 10) FULL SCRIPT
 
-An enslaved sailor put on a captain's hat and took a Confederate steamer. You see, in 1862, Robert Smalls worked aboard the Planter in Charleston Harbour. The Confederacy used the ship in the war. Smalls and his fellow crew members were enslaved. If they could get their families aboard and reach the Union fleet, they could be free. A crewman might have asked, what if someone recognises us? What if someone shoots? The men knew the water, but both sides had guns. In the early hours, they set out. Sixteen people were aboard, including children. They made it past the Confederate forts. Then a Union ship prepared to fire. The danger the crewman feared had followed them all the way to the people they'd come to find. The crew raised a white bedsheet. The ships drew alongside each other. Smalls handed over the Planter. The sixteen people aboard had reached freedom. Here is why it mattered. To the Union crew, the ship looked like an enemy vessel. That ordinary sheet was the first thing they could see that told a different story. Thirteen years later, Smalls sat in Congress.
+An enslaved sailor put on a captain's hat and took a Confederate steamer. You see, in 1862, Robert Smalls worked aboard the Planter in Charleston Harbour. The Confederacy used the ship in the war. Smalls and his fellow crew members were enslaved. If they could get their families aboard and reach the Union fleet, they could be free. A crewman might have asked, what if someone recognises us? What if someone shoots? The men knew the water, but both sides had guns. In the early hours, they set out. Sixteen people were aboard, including children. They made it past the Confederate forts. Then a Union ship prepared to fire. The danger the crewman feared had followed them all the way to the people they'd come to find. After risking their lives to get this far, they still had to make themselves understood across the water. The crew raised a white bedsheet. The ships drew alongside each other. Smalls handed over the Planter. The sixteen people aboard had reached freedom. Here is why it mattered. To the Union crew, the ship looked like an enemy vessel. That ordinary sheet was the first thing they could see that told a different story. Thirteen years later, Smalls sat in Congress.
 
 ### 11) SCORES
 

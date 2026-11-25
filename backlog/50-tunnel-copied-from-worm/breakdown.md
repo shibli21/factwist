@@ -31,11 +31,11 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
   - Keep the water above the dig, then cut to the closed entrance.
 - **0:26.4–0:36.3 (Escalation)** — *“The work stopped for years. The onlooker would have had every reason to think it was over. But money came through to restart it, the digging carried on, and the crews finally reached the other bank.”*
   - Let the closed entrance open on a later shift.
-- **0:36.3–0:39.9 (Payoff)** — *“In 1843, people could walk under the Thames. Today the tunnel carries trains.”*
+- **0:36.3–0:44.6 (Payoff)** — *“In 1843, people could walk under the Thames. Today the tunnel carries trains. The people who came down the stairs saw brick arches where the river had once broken in.”*
   - Follow footsteps and match them to a modern train.
-- **0:39.9–0:50.6 (Mechanism)** — *“Here is the trick. A shipworm has hard shell at the end that bores. Brunel put an iron shield at the front to help hold back the ground. As it went forward, bricklayers lined the space it left behind.”*
+- **0:44.6–0:55.3 (Mechanism)** — *“Here is the trick. A shipworm has hard shell at the end that bores. Brunel put an iron shield at the front to help hold back the ground. As it went forward, bricklayers lined the space it left behind.”*
   - Match the head of the animal to the shield and expose the new brick rings.
-- **0:50.6–0:52.3 (Ending)** — *“The worm had shown the way.”*
+- **0:55.3–0:57.0 (Ending)** — *“The worm had shown the way.”*
   - Pull out through the original bore.
 
 ### 6) ENDING
@@ -44,7 +44,7 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
 
 ### 7) LENGTH & PACING
 
-190 words at 218 wpm gives about 52.3 seconds of narration. Beat timings are estimates.
+207 words at 218 wpm gives about 57.0 seconds of narration. Beat timings are estimates.
 
 ### 8) WHY IT HOLDS ATTENTION
 
@@ -68,7 +68,7 @@ The onlooker is invented. Brunel's letter underpins the shipworm inspiration. Wo
 
 ### 10) FULL SCRIPT
 
-Marc Brunel borrowed an idea from a shipworm to tunnel under the Thames. You see, in the 1820s, Brunel wanted to put a tunnel under London's river. Dig into the soft ground and it could come down around you. Then there was the water overhead. Brunel had seen holes made by a creature that bored through wood. An onlooker might have laughed. A worm can have its hole. You've got a river to hold up. In 1825, work began. Then the Thames broke in. In one flood six men died and Brunel's son was badly hurt. The work stopped for years. The onlooker would have had every reason to think it was over. But money came through to restart it, the digging carried on, and the crews finally reached the other bank. In 1843, people could walk under the Thames. Today the tunnel carries trains. Here is the trick. A shipworm has hard shell at the end that bores. Brunel put an iron shield at the front to help hold back the ground. As it went forward, bricklayers lined the space it left behind. The worm had shown the way.
+Marc Brunel borrowed an idea from a shipworm to tunnel under the Thames. You see, in the 1820s, Brunel wanted to put a tunnel under London's river. Dig into the soft ground and it could come down around you. Then there was the water overhead. Brunel had seen holes made by a creature that bored through wood. An onlooker might have laughed. A worm can have its hole. You've got a river to hold up. In 1825, work began. Then the Thames broke in. In one flood six men died and Brunel's son was badly hurt. The work stopped for years. The onlooker would have had every reason to think it was over. But money came through to restart it, the digging carried on, and the crews finally reached the other bank. In 1843, people could walk under the Thames. Today the tunnel carries trains. The people who came down the stairs saw brick arches where the river had once broken in. Here is the trick. A shipworm has hard shell at the end that bores. Brunel put an iron shield at the front to help hold back the ground. As it went forward, bricklayers lined the space it left behind. The worm had shown the way.
 
 ### 11) SCORES
 

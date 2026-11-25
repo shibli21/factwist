@@ -29,13 +29,13 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
   - Track the empty room down to the one teacher still on duty.
 - **0:15.7–0:26.4 (Doubter)** — *“In six centres the researchers put up a notice. Come after ten past four, pay ten shekels. A manager could have looked at that and said, nobody likes a fine. That ought to get people through the door earlier.”*
   - Set the notice beside the clock.
-- **0:26.4–0:36.9 (Escalation)** — *“Instead, more parents came late. In four comparable centres with no fine, pickups didn't shift the same way. So the fines came down. You could almost hear the manager say, surely things will go back to normal now.”*
+- **0:26.4–0:41.8 (Escalation)** — *“Instead, more parents came late. In four comparable centres with no fine, pickups didn't shift the same way. So the fines came down. You could almost hear the manager say, surely things will go back to normal now. The researchers kept counting for another four weeks. The sign was gone, but the results still looked different.”*
   - Split on the same clock and bring down the notice.
-- **0:36.9–0:41.0 (Payoff)** — *“For the rest of the study, late pickups stayed high. The teacher was still waiting.”*
+- **0:41.8–0:46.0 (Payoff)** — *“For the rest of the study, late pickups stayed high. The teacher was still waiting.”*
   - Repeat the original locked-door shot with the teacher in the same chair.
-- **0:41.0–0:50.1 (Mechanism)** — *“Here is what may have happened. Staying late used to feel like doing someone a favour. Put a price on the extra time, and a parent might feel they're paying for a service.”*
+- **0:46.0–0:55.0 (Mechanism)** — *“Here is what may have happened. Staying late used to feel like doing someone a favour. Put a price on the extra time, and a parent might feel they're paying for a service.”*
   - Turn a FAVOUR card into a price tag.
-- **0:50.1–0:51.7 (Ending)** — *“The fine looked like a price.”*
+- **0:55.0–0:56.7 (Ending)** — *“The fine looked like a price.”*
   - Hold on the price tag beside the clock.
 
 ### 6) ENDING
@@ -44,7 +44,7 @@ Glossy Toy 3D, with physically lit props and flat two-tone stickmen. Use a conti
 
 ### 7) LENGTH & PACING
 
-188 words at 218 wpm gives about 51.7 seconds of narration. Beat timings are estimates.
+206 words at 218 wpm gives about 56.7 seconds of narration. Beat timings are estimates.
 
 ### 8) WHY IT HOLDS ATTENTION
 
@@ -67,7 +67,7 @@ The parent, manager and lines are dramatised. The price-tag explanation is one i
 
 ### 10) FULL SCRIPT
 
-Six day-care centres started fining late parents, and more parents came late. You see, in 1998, day-care centres in Haifa, Israel, had a problem. They closed at four. If a parent arrived late, someone had to stay with the child. Economists Uri Gneezy and Aldo Rustichini wanted to see what happened if that came with a fine. In six centres the researchers put up a notice. Come after ten past four, pay ten shekels. A manager could have looked at that and said, nobody likes a fine. That ought to get people through the door earlier. Instead, more parents came late. In four comparable centres with no fine, pickups didn't shift the same way. So the fines came down. You could almost hear the manager say, surely things will go back to normal now. For the rest of the study, late pickups stayed high. The teacher was still waiting. Here is what may have happened. Staying late used to feel like doing someone a favour. Put a price on the extra time, and a parent might feel they're paying for a service. The fine looked like a price.
+Six day-care centres started fining late parents, and more parents came late. You see, in 1998, day-care centres in Haifa, Israel, had a problem. They closed at four. If a parent arrived late, someone had to stay with the child. Economists Uri Gneezy and Aldo Rustichini wanted to see what happened if that came with a fine. In six centres the researchers put up a notice. Come after ten past four, pay ten shekels. A manager could have looked at that and said, nobody likes a fine. That ought to get people through the door earlier. Instead, more parents came late. In four comparable centres with no fine, pickups didn't shift the same way. So the fines came down. You could almost hear the manager say, surely things will go back to normal now. The researchers kept counting for another four weeks. The sign was gone, but the results still looked different. For the rest of the study, late pickups stayed high. The teacher was still waiting. Here is what may have happened. Staying late used to feel like doing someone a favour. Put a price on the extra time, and a parent might feel they're paying for a service. The fine looked like a price.
 
 ### 11) SCORES
 
