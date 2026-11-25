@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:04,710
+He counted the bullet holes on warplanes, and said the danger was where the holes were missing.
+
+2
+00:00:04,900 --> 00:00:09,010
+You see, in 1943, America was losing planes to enemy fire.
+
+3
+00:00:08,760 --> 00:00:11,910
+Armour could save them, but it was too heavy to put everywhere.
+
+4
+00:00:12,280 --> 00:00:17,010
+So the military studied the planes that came back, and wanted to protect the parts with the most holes.
+
+5
+00:00:17,240 --> 00:00:18,250
+It seemed obvious.
+
+6
+00:00:18,360 --> 00:00:20,070
+Cover the places where the bullets land.
+
+7
+00:00:20,200 --> 00:00:25,310
+The problem reached Abraham Wald, a mathematician in New York who had fled Europe five years earlier.
+
+8
+00:00:25,500 --> 00:00:28,450
+Officially he was an enemy alien, barred from secret papers.
+
+9
+00:00:28,200 --> 00:00:32,150
+Colleagues joked that each page he wrote should be snatched away from him.
+
+10
+00:00:32,140 --> 00:00:34,030
+Wald saw what the count left out.
+
+11
+00:00:34,020 --> 00:00:35,910
+Every plane on it had made it home.
+
+12
+00:00:36,160 --> 00:00:39,170
+Bullets, he reasoned, strike all parts of a plane about equally.
+
+13
+00:00:39,580 --> 00:00:41,470
+So the missing holes had to be somewhere.
+
+14
+00:00:41,740 --> 00:00:43,950
+They were on the planes that never came back.
+
+15
+00:00:44,120 --> 00:00:45,330
+Here is his worked example.
+
+16
+00:00:45,480 --> 00:00:49,910
+Returning planes carry seventy-eight hits on the body, and only thirty-nine on the engines.
+
+17
+00:00:50,480 --> 00:00:55,090
+By his maths, a hit on the body downs a plane one time in twenty.
+
+18
+00:00:54,840 --> 00:00:58,000
+A hit on the engine, nearly four in ten.
+
+19
+00:00:57,750 --> 00:01:02,330
+His memos said numbers like these could guide where to put armour.
+
+20
+00:01:02,080 --> 00:01:05,750
+The holes only showed where a plane could be hit and still fly home.

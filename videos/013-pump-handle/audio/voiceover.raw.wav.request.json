@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Puck",
+  "requested_at": "2026-11-25T09:47:54.540Z",
+  "request_id": "2c6daa0b-24ce-467e-ba7e-7b652ea80938",
+  "text_sha256": "5e4f0d57b13371274080fce8aa9409c7347aaade14712ad972532e2b2edd156c",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY_1",
+      "fp": "d219f2e34f2c",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY_1",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 262,
+    "candidatesTokenCount": 1770,
+    "totalTokenCount": 2032,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 262
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1770
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\013-pump-handle\\audio\\voiceover.raw.native.wav",
+  "output": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\013-pump-handle\\audio\\voiceover.raw.wav",
+  "sha256": "2d139c465f9fe08102a1295cc2589d309a58c6f8d3245de75daf04b020e0e310"
+}

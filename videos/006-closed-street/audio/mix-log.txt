@@ -1,0 +1,30 @@
+  0.00 s   -28.0 dB  amb_outdoor1_loop.ogg  city air
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.40 s    -9.0 dB  impactPlank_medium_000.ogg  barrier set down
+  1.05 s   -11.0 dB  impactPlank_medium_002.ogg  barrier leg
+  1.70 s   -14.0 dB  bicycle-horn-1.wav  cab horn
+  2.45 s   -17.0 dB  bicycle-horn-1.wav  cab horn
+  9.45 s   -20.0 dB  car1.wav  cars squeezing into the side street
+ 10.60 s   -15.0 dB  bicycle-horn-1.wav  driver expects the worst
+ 13.40 s   -16.0 dB  bicycle-horn-1.wav  squeeze
+ 15.96 s   -15.0 dB  bicycle-horn-1.wav  gridlock?
+ 16.60 s   -21.0 dB  car1.wav  the side street flows
+ 24.40 s   -14.0 dB  sfx100v2_wood_hit_01.ogg  chalk tap on Braess
+ 26.20 s   -13.0 dB  tick_002.ogg  1968
+ 28.44 s   -14.0 dB  drop_002.ogg  two routes
+ 30.84 s   -13.0 dB  tick_001.ogg  narrow road
+ 32.62 s   -13.0 dB  tick_004.ogg  wide road
+ 36.70 s    -8.0 dB  impactPlank_medium_001.ogg  the shortcut drops in
+ 39.42 s   -14.0 dB  select_001.ogg  every driver takes it
+ 43.36 s   -15.0 dB  bicycle-horn-1.wav  cars pile onto the narrow roads
+ 44.10 s   -16.0 dB  bicycle-horn-1.wav  cars pile onto the narrow roads
+ 44.90 s   -15.0 dB  bicycle-horn-1.wav  cars pile onto the narrow roads
+ 45.60 s   -16.0 dB  bicycle-horn-1.wav  cars pile onto the narrow roads
+ 46.14 s   -15.0 dB  bicycle-horn-1.wav  cars pile onto the narrow roads
+ 47.66 s   -11.0 dB  error_004.ogg  SLOWER
+ 51.90 s    -9.0 dB  impactPlank_medium_003.ogg  the shortcut is lifted away
+ 53.06 s   -15.0 dB  confirmation_001.ogg  cars spread out again
+ 53.90 s   -28.0 dB  amb_outdoor1_loop.ogg  Seoul air
+ 54.90 s    -9.0 dB  sfx100v2_metal_hit_01.ogg  highway deck lifted
+ 55.60 s   -12.0 dB  impactMetal_heavy_001.ogg  crane chain
+ 60.92 s   -12.0 dB  impactPlank_medium_004.ogg  the shortcut piece at rest

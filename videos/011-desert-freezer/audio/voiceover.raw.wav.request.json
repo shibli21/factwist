@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Puck",
+  "requested_at": "2026-11-25T09:46:30.110Z",
+  "request_id": "711111c6-07ad-485b-8823-a145fa1fafc5",
+  "text_sha256": "637cfd5db9f8140d92a87359e60218377be91852a4af690a5da6b22ffbf620d1",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY_1",
+      "fp": "d219f2e34f2c",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY_1",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 255,
+    "candidatesTokenCount": 1906,
+    "totalTokenCount": 2161,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 255
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1906
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\011-desert-freezer\\audio\\voiceover.raw.native.wav",
+  "output": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\011-desert-freezer\\audio\\voiceover.raw.wav",
+  "sha256": "86cafcd91a9bb1c684b12c0478377024f0885ab251939d68f28121a88afc2211"
+}

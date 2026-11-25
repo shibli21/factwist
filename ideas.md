@@ -8,14 +8,14 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 |---|---|---|---|---|
 | 1 | The Building That Turned Around | Mocked maker | Baffling act | Made (63 s): `videos/002-building-turned/` |
 | 2 | Why Armies Break Step on Bridges | Mocked maker | Baffling act | Made as a 34 s clip: `videos/001-break-step/`; published 2026-11-24, https://youtube.com/shorts/LtUmwm42eUA |
-| 3 | He Armoured the Wrong Part of the Plane | Mocked maker | Baffling act | To make |
-| 4 | Why Closing a Road Makes Traffic Faster | Hidden system | Paradox | To make |
-| 5 | Why Japanese Train Drivers Point at Nothing | Hidden system | Paradox | To make |
-| 6 | The City That Paid for Dead Rats | Hidden system | Baffling act | To make |
-| 7 | The Glass a Hammer Can't Break | Your brain / physics | If you, then this | To make |
-| 8 | The Wheel That Broke Monte Carlo | Mocked maker | Baffling act | To make |
-| 9 | The Freezer Built in a Desert | Mocked maker | Baffling act | To make |
-| 10 | Why Rome's Worst Concrete Lasted Longest | Mocked maker | Paradox | To make |
+| 3 | He Armoured the Wrong Part of the Plane | Mocked maker | Baffling act | Made (66.5 s) as "The Bullet Holes That Weren't There": `videos/005-missing-bullet-holes/` (title and hook changed after the fact check: Wald never armoured a plane) |
+| 4 | Why Closing a Road Makes Traffic Faster | Hidden system | Paradox | Made (63.1 s): `videos/006-closed-street/` (story moved to New York's 42nd Street, 1990; Seoul's figures disagree between sources) |
+| 5 | Why Japanese Train Drivers Point at Nothing | Hidden system | Paradox | Made (64.8 s): `videos/007-pointing-drivers/` |
+| 6 | The City That Paid for Dead Rats | Hidden system | Baffling act | Made (64.3 s): `videos/008-rat-tails/` |
+| 7 | The Glass a Hammer Can't Break | Your brain / physics | If you, then this | Made (65.3 s): `videos/009-glass-drop/` |
+| 8 | The Wheel That Broke Monte Carlo | Mocked maker | Baffling act | Made (59.6 s): `videos/010-monte-carlo-wheel/` (184-word script, to fit the last ElevenLabs credits) |
+| 9 | The Freezer Built in a Desert | Mocked maker | Baffling act | Made (68.8 s): `videos/011-desert-freezer/` (the king and the "400 BC" date were dropped: no evidence for either) |
+| 10 | Why Rome's Worst Concrete Lasted Longest | Mocked maker | Paradox | Made (68.8 s) as "Why Rome's Lumpy Concrete Heals Itself": `videos/012-roman-concrete/` (the sea wall was dropped: the MIT study sampled a city wall) |
 
 ## 1. The Building That Turned Around
 - **Hook:** "He put an eleven-thousand-ton building on rollers, with six hundred people still inside."
@@ -87,5 +87,13 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 - **Last line:** "The mistake was the repair kit."
 - **Check:** MIT study of lime clasts and hot mixing, published January 2023. Not searched in this session; confirm before scripting.
 
+## Made outside this list
+- `videos/013-pump-handle/`: The Doctor Who Blamed a Water Pump (71.3 s).
+- `videos/014-bridge-elephants/`: Why 21 Elephants Crossed the Brooklyn Bridge (69.5 s).
+- `videos/015-secret-welds/`: Why Welders Fixed a Skyscraper at Night (66.3 s).
+- 011 to 015 are narrated with the Gemini voice Puck, not Alex (user's choice on 2026-11-25, when ElevenLabs had no credits).
+- `videos/003-elevator-rope/`: The Man Who Cut His Own Elevator Rope.
+- `videos/004-chat-moss/`: The Railway That Floats on a Swamp.
+
 ## Order to make them
-Take the first row marked "To make", top to bottom. Idea 2 exists only as a 34-second clip; it can be remade at full length later. Ideas 1 and 3 are the purest "mocked maker" stories, the format behind the studied channel's two biggest Shorts. Ideas 4 and 5 test the "hidden system" format.
+All ten rows are made, so the next video needs five new ideas written with the formula in `CLAUDE.md`. Take the first row marked "To make", top to bottom. Idea 2 exists only as a 34-second clip; it can be remade at full length later. Ideas 1 and 3 are the purest "mocked maker" stories, the format behind the studied channel's two biggest Shorts. Ideas 4 and 5 test the "hidden system" format.

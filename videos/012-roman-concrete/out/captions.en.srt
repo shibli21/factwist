@@ -1,0 +1,103 @@
+1
+00:00:00,000 --> 00:00:04,670
+Roman builders left white lumps through their concrete, and experts called it sloppy mixing.
+
+2
+00:00:05,340 --> 00:00:07,370
+You see, Roman concrete is a puzzle.
+
+3
+00:00:07,640 --> 00:00:12,570
+The Pantheon in Rome has the largest concrete dome in the world with no steel inside it.
+
+4
+00:00:12,620 --> 00:00:15,150
+It has stood for nearly nineteen hundred years.
+
+5
+00:00:15,240 --> 00:00:18,450
+Yet many modern concrete structures crumble after a few decades.
+
+6
+00:00:19,060 --> 00:00:20,510
+Picture a Roman building site.
+
+7
+00:00:20,760 --> 00:00:23,330
+A worker shovels dry quicklime straight into the mix.
+
+8
+00:00:23,600 --> 00:00:24,970
+It hisses and steams.
+
+9
+00:00:25,300 --> 00:00:26,150
+A doubter scoffs.
+
+10
+00:00:26,660 --> 00:00:28,310
+Soak it first, or you will get lumps.
+
+11
+00:00:28,600 --> 00:00:29,710
+He gets lumps.
+
+12
+00:00:29,900 --> 00:00:34,110
+Centuries later, scientists found those lumps everywhere, and blamed lazy mixing.
+
+13
+00:00:34,720 --> 00:00:37,490
+That bothered Admir Masic, a professor at MIT.
+
+14
+00:00:37,860 --> 00:00:40,310
+Why would such careful builders be so careless?
+
+15
+00:00:40,860 --> 00:00:44,550
+So his team studied a piece of ancient city wall from Privernum, near Rome.
+
+16
+00:00:44,960 --> 00:00:46,870
+The lumps had formed in great heat.
+
+17
+00:00:47,320 --> 00:00:49,450
+That pointed to quicklime.
+
+18
+00:00:49,200 --> 00:00:52,910
+Then they made their own lumpy concrete, cracked it, and ran water through the crack.
+
+19
+00:00:53,100 --> 00:00:55,830
+Within a month, the crack had sealed and the water had stopped.
+
+20
+00:00:56,160 --> 00:00:57,870
+A sample without lumps kept leaking.
+
+21
+00:00:57,620 --> 00:00:58,870
+Here is why.
+
+22
+00:00:59,360 --> 00:01:00,970
+A crack runs through the nearest lump.
+
+23
+00:01:01,140 --> 00:01:02,890
+Water gets in and dissolves the lime.
+
+24
+00:01:03,200 --> 00:01:05,090
+The lime hardens again, and plugs the gap.
+
+25
+00:01:05,380 --> 00:01:06,870
+The lumps were never a mistake.
+
+26
+00:01:07,140 --> 00:01:08,050
+They were the repair kit.

@@ -1,0 +1,44 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.12 s   -11.0 dB  Money_02.wav  coin to a clerk
+  0.70 s   -11.0 dB  Money_03.wav  coin to a clerk
+  1.30 s   -11.0 dB  Money_04.wav  coin to a clerk
+  1.90 s   -11.0 dB  Money_05.wav  coin to a clerk
+  4.10 s   -20.0 dB  Fidget_Spinner1.wav  spinning frame
+ 10.32 s   -10.0 dB  tick_002.ogg  pencil tap on the wobbling spindle
+ 11.95 s   -21.0 dB  Fidget_Spinner1.wav  roulette wheels turning
+ 13.20 s   -16.0 dB  tick_004.ogg  clerk notes a result
+ 13.70 s   -16.0 dB  tick_001.ogg  clerk notes a result
+ 14.20 s   -16.0 dB  tick_004.ogg  clerk notes a result
+ 14.70 s   -16.0 dB  tick_001.ogg  clerk notes a result
+ 15.20 s   -16.0 dB  tick_004.ogg  clerk notes a result
+ 15.70 s   -16.0 dB  tick_001.ogg  clerk notes a result
+ 16.20 s   -16.0 dB  tick_004.ogg  clerk notes a result
+ 16.70 s   -16.0 dB  tick_001.ogg  clerk notes a result
+ 22.90 s   -12.0 dB  bookFlip2.ogg  lists
+ 24.48 s   -15.0 dB  confirmation_001.ogg  five wheels fair
+ 26.38 s   -12.0 dB  error_004.ogg  table 6: a few numbers too often
+ 29.84 s   -10.0 dB  Money_10.wav  chips slide to Jagger
+ 30.38 s   -10.0 dB  Money_11.wav  chips slide to Jagger
+ 30.90 s   -10.0 dB  Money_12.wav  chips slide to Jagger
+ 31.50 s   -10.0 dB  Money_13.wav  chips slide to Jagger
+ 32.10 s   -10.0 dB  Money_14.wav  chips slide to Jagger
+ 35.00 s   -15.0 dB  sfx100v2_footstep_wood_01.ogg  porters
+ 35.40 s    -9.0 dB  impactPlank_medium_001.ogg  a wheel set down on another table
+ 35.90 s   -15.0 dB  sfx100v2_footstep_wood_02.ogg  porters
+ 36.38 s   -10.0 dB  impactPlank_medium_002.ogg  a wheel set down
+ 37.86 s   -12.0 dB  error_006.ogg  Jagger starts losing
+ 39.66 s    -8.0 dB  tick_002.ogg  the scratch
+ 41.80 s   -10.0 dB  Money_20.wav  winning again
+ 42.15 s   -10.0 dB  Money_21.wav  winning again
+ 42.60 s   -19.0 dB  Fidget_Spinner1.wav  wheel turning in the cutaway
+ 46.10 s   -12.0 dB  drop_002.ogg  TILTED SPINDLE
+ 47.54 s   -12.0 dB  drop_003.ogg  WORN POCKET
+ 51.48 s   -11.0 dB  tick_001.ogg  one spin
+ 53.38 s   -13.0 dB  tick_004.ogg  thousands of spins: the bars grow
+ 53.50 s   -13.0 dB  tick_004.ogg  thousands of spins: the bars grow
+ 53.62 s   -13.0 dB  tick_004.ogg  thousands of spins: the bars grow
+ 53.74 s   -13.0 dB  tick_004.ogg  thousands of spins: the bars grow
+ 53.86 s   -13.0 dB  tick_004.ogg  thousands of spins: the bars grow
+ 53.98 s   -13.0 dB  tick_004.ogg  thousands of spins: the bars grow
+ 55.48 s   -11.0 dB  impactPlank_medium_003.ogg  dividers lifted out
+ 57.34 s   -10.0 dB  impactPlank_medium_004.ogg  slotted back in a new order

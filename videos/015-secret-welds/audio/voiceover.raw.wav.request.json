@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Puck",
+  "requested_at": "2026-11-25T09:49:12.180Z",
+  "request_id": "49455e01-a7d3-4aae-afb5-c8337705c246",
+  "text_sha256": "d2719b021b98129b9eed0ef0f98bf245b8e76afafbca2bbc8e0a2c696cabac9e",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY_1",
+      "fp": "d219f2e34f2c",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY_1",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 267,
+    "candidatesTokenCount": 1645,
+    "totalTokenCount": 1912,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 267
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1645
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\015-secret-welds\\audio\\voiceover.raw.native.wav",
+  "output": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\015-secret-welds\\audio\\voiceover.raw.wav",
+  "sha256": "26891e21d446e23da5e6af55fc59e329694d7104f0c758374db9381474699b96"
+}

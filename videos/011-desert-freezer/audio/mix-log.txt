@@ -1,0 +1,47 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.30 s   -11.0 dB  sfx100v2_stones_01.ogg  shovel in the sand, on 'dug'
+  1.14 s   -14.0 dB  sfx100v2_stones_02.ogg  another shovelful
+  2.60 s    -9.0 dB  impactPlank_medium_000.ogg  ICE flag
+  5.58 s   -15.0 dB  scroll_001.ogg  mercury rising
+  7.20 s    -8.0 dB  impactPlank_medium_001.ogg  100 F
+  9.30 s   -14.0 dB  bookFlip1.ogg  notebook
+ 10.96 s   -17.0 dB  scratch_001.ogg  pencil
+ 11.98 s   -11.0 dB  bookPlace1.ogg  J. CHARDIN tag
+ 14.02 s   -10.0 dB  cloth1.ogg  1600s banner unrolls
+ 16.90 s   -15.0 dB  ogalaughter_2.ogg  the merchant laughs
+ 19.98 s   -15.0 dB  sfx100v2_stones_03.ogg  sand runs out of his hand
+ 21.86 s    -9.0 dB  impactSoft_heavy_000.ogg  mud brick laid, on 'raises'
+ 22.20 s   -10.0 dB  impactSoft_heavy_001.ogg  mud brick
+ 22.54 s    -9.0 dB  impactSoft_heavy_002.ogg  mud brick, on 'wall'
+ 23.30 s   -10.0 dB  tick_002.ogg  E arrow
+ 23.72 s   -10.0 dB  tick_002.ogg  W arrow
+ 24.30 s   -11.0 dB  impactSoft_heavy_003.ogg  the wall climbs
+ 24.96 s    -8.0 dB  impactPlank_medium_002.ogg  30 FT
+ 27.38 s   -10.0 dB  impactPlank_medium_003.ogg  N marker
+ 28.28 s   -11.0 dB  sfx100v2_stones_01.ogg  digging the ponds, on 'digs'
+ 28.88 s   -12.0 dB  sfx100v2_stones_02.ogg  digging
+ 30.50 s   -12.0 dB  ogalaughter_2.ogg  he laughs louder
+ 34.26 s    -8.0 dB  creak1.ogg  sluice hauled up, on 'floods'
+ 34.50 s    -9.0 dB  splash_06.ogg  water bursts out of the channel
+ 34.60 s   -15.0 dB  loop_water_01.ogg  water spreads over the ponds
+ 37.02 s   -13.0 dB  impactGlass_light_000.ogg  frost glints at dawn
+ 38.42 s    -6.0 dB  impactGlass_medium_000.ogg  poles crack the ice, on 'ice'
+ 38.70 s   -11.0 dB  impactGlass_light_001.ogg  slab levered up
+ 39.54 s   -15.0 dB  footstep04.ogg  the carrier
+ 39.94 s   -15.0 dB  footstep06.ogg  the carrier
+ 40.48 s    -9.0 dB  impactGlass_medium_001.ogg  slab stacked in the pit
+ 42.70 s    -5.0 dB  doorOpen_1.ogg  the south door opens
+ 43.05 s   -12.0 dB  sfx100v2_air_01.ogg  cold mist rolls out
+ 44.70 s    -9.0 dB  handleCoins.ogg  the merchant holds out a coin
+ 46.98 s   -14.0 dB  drop_002.ogg  the diagram
+ 50.96 s   -12.0 dB  sfx100v2_air_02.ogg  heat arrows rise
+ 51.50 s   -10.0 dB  impactPlank_medium_000.ogg  HEAT OUT
+ 52.20 s   -11.0 dB  impactGlass_light_002.ogg  the water turns to ice
+ 52.92 s   -10.0 dB  impactPlank_medium_001.ogg  COLD SKY
+ 53.90 s   -13.0 dB  maximize_001.ogg  the sun comes up
+ 54.90 s   -11.0 dB  impactSoft_medium_000.ogg  sunbeams stop on the wall
+ 60.52 s    -9.0 dB  impactPlank_medium_002.ogg  6 FT
+ 63.26 s    -8.0 dB  impactPlank_medium_003.ogg  YAKHCHAL sign
+ 65.40 s   -24.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  fridge hum
+ 66.93 s    -8.0 dB  sfx100v2_door_01.ogg  the fridge door opens
+ 67.62 s   -11.0 dB  impactGlass_light_003.ogg  ice in the tray, on 'fridge'

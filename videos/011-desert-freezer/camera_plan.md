@@ -1,0 +1,29 @@
+# Camera Plan — 011-desert-freezer (`The Freezer Built in a Desert`)
+
+Length: **68.77 s** (2063 frames at 30 fps). Vertical 9:16, 80° vertical field of view (frame width = 0.93 × distance, height = 1.68 × distance).
+
+One continuous flight per place and time of day, the camera never stops, and a kinetic `push` or `whip` between them (no fades, `DIPS = []`). The exact keys, lights and focus distances are in `camera.js` `PATHS` and `TRANSITIONS`; word times are in `W`. Numbers in brackets are the word times (s) that events hit.
+
+The world has four places along x: the pit site (x = 0; north is -z, the sun is to the south), the edge of Isfahan (x = 200), the cutaway diagram (x = 400), the finished ice house (x = 600) and the fridge (x = 640).
+
+| Shot | Time (s) | Place, light | Camera path | Foreground / midground / background | Labels and events | Cut out |
+|---|---|---|---|---|---|---|
+| 1 | 0.00 – 4.20 | Pit site, bleached noon | Close on the builder from the pit rim, then slide right and back to take in the spoil heap, settle with a small push | Sand rim and spoil heap / the builder waist-deep in the round pit, digging (0.30), then pointing down into it (1.96) / palms, dunes, hills | Flag `ICE` on the heap pops up (2.60) | push |
+| 2 | 4.20 – 8.74 | Town edge, noon | Pull straight out of the wall thermometer to the wall, the sign and the skyline | Tree canopy overhead / mud wall, thermometer with rising mercury, a man slumped on the bench, a man fanning himself, sweat drops / blue-tiled dome, minarets | Sign `ISFAHAN`; tag `100°F` (7.20) | none (same flight) |
+| 3 | 8.74 – 15.16 | Town edge, noon | Track right along the wall and push in on Chardin | Bench stone / Chardin in a wide hat sketching in a notebook, crate and satchel / mud wall, roof beams | Tag `J. CHARDIN` (11.98); banner `1600s` (14.02) | whip |
+| 4 | 15.16 – 21.25 | Pit site, noon | From the donkey and merchant, drift right and in until merchant and builder share the frame | Sand, stones / the merchant laughs (17.06), bends, scoops sand and lets it run from his raised hand (19.98); the builder keeps digging in the pit; loaded donkey / palms, hills | none | push |
+| 5 | 21.25 – 26.10 | Pit site, warm afternoon | Start close on the builder on the scaffold, pull back as the wall rises behind him, hold, then crane up 9 m with the platform | Sand / scaffold, the builder laying mud brick, the wall rising course by course (21.86), red and white measuring pole / sky, hills | Arrow boards `E` (23.30) and `W` (23.72); plaque `30 FT` at the top of the pole (24.96) | none (same flight) |
+| 6 | 26.10 – 31.85 | Pit site, afternoon | Over the top of the wall, high on the north side looking down the shadow, then down to the merchant | The wall's north face / the long shadow, the ponds dug strip by strip (28.28), the builder with his shovel, the door through the wall / tunnel mouth, palms | Marker post `N` with an arrow pointing north (27.38); the merchant doubles over (30.72) | whip |
+| 7 | 31.85 – 36.59 | Pit site, winter night | Close on the builder at the sluice by the tunnel mouth, then follow the water east along the ponds | Empty dark ponds / the builder hauls the wooden sluice up (34.36), breath puffs, stone tunnel mouth, water runs out and fills the ponds (34.94) / the wall, palm, stars | none | push |
+| 8 | 36.59 – 41.06 | Pit site, pink dawn | From the stack of slabs past the two workers on the ice, through the door in the wall behind the carrier, and down into the pit | A stack of slabs from earlier mornings / two workers lever up slabs with poles (38.42), cracks in the ice, the carrier with a slab on his head / the pit with six stacks of slabs, several mornings' worth, and the builder stacking another | none | whip |
+| 9 | 41.06 – 45.81 | Pit site, midsummer | Push in on the small south door of the stepped dome | Sand / the builder swings the door open (42.70), stacked ice inside, cold mist rolls out; the merchant's mouth drops open (43.12), then he holds out a coin (44.86) / the dome, the wall, palms | none | push |
+| 10 | 45.81 – 53.50 | Diagram, night | Pull out of the pond in section and rise with the heat | Ground in section / the pond, the wall; wavy orange arrows rise from the water (50.96) and the water turns from blue to white (51.70) / starry sky | Tag `HEAT OUT` (51.50); plaque `COLD SKY` (52.92) | none (same flight) |
+| 11 | 53.50 – 62.13 | Diagram, day | Pull back and left as day breaks and the sun climbs on the south side, slide left to the cut-open dome, then down and in to the wall base | Ground in section / sunbeams stop on the wall (54.90), the pond stays in its shadow; the stepped dome cut open with ice in the pit / day sky | Gold bracket and plaque `6 FT` on the wall base (60.52), a man beside it for scale | whip |
+| 12a | 62.13 – 65.20 | Ice house, golden hour | From wide on dome and wall, push in to the sign over the open door | Palm fronds overhead / the dome, the open south door on the ice, the builder / the wall, hills | Sign `YAKHCHAL` over the door (63.26) | push |
+| 12b | 65.20 – 68.77 | Fridge in the sand, golden hour | Push in on the fridge and rest | Sand, pebbles / a small white fridge; its door swings open (66.93) on shelves and a tray of ice, cold mist spills out / an ice house and wall far behind, palms | Name strip `YAKHCHAL` on the fridge (about a third of frame width at the end) | end |
+
+Kinetic cuts: push at 4.20, whip at 15.16, push at 21.25, whip at 31.85, push at 36.59, whip at 41.06, push at 45.81, whip at 62.13, push at 65.20.
+
+Labels on screen, all from `script.md`: `ICE`, `ISFAHAN`, `100°F`, `J. CHARDIN`, `1600s`, `E`, `W`, `30 FT`, `N`, `HEAT OUT`, `COLD SKY`, `6 FT`, `YAKHCHAL` (twice). Nothing else is written in the world.
+
+Checked on still frames only (about 38 frames per round, four rounds). No test render has been made, so motion, the push and whip blurs and the caption overlay have not been seen.

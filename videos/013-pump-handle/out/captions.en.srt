@@ -1,0 +1,107 @@
+1
+00:00:00,000 --> 00:00:04,810
+He asked the parish to take the handle off a water pump, in the middle of a cholera outbreak.
+
+2
+00:00:05,380 --> 00:00:08,450
+You see, in 1854, cholera struck Soho in London.
+
+3
+00:00:08,880 --> 00:00:12,690
+Around one street corner, more than five hundred people died in ten days.
+
+4
+00:00:13,500 --> 00:00:14,610
+Doctors blamed bad air.
+
+5
+00:00:14,360 --> 00:00:17,110
+Doctor John Snow blamed the water.
+
+6
+00:00:17,720 --> 00:00:19,850
+He took a list of the dead from door to door.
+
+7
+00:00:20,280 --> 00:00:22,530
+Nearly all lived near the Broad Street pump.
+
+8
+00:00:22,680 --> 00:00:24,750
+So he told the parish board to shut it.
+
+9
+00:00:25,200 --> 00:00:26,290
+Picture their faces.
+
+10
+00:00:26,820 --> 00:00:27,510
+The water?
+
+11
+00:00:27,840 --> 00:00:29,470
+Everyone knows it is the air.
+
+12
+00:00:30,040 --> 00:00:31,370
+Nobody believed him.
+
+13
+00:00:31,920 --> 00:00:33,930
+But the next day, the handle came off.
+
+14
+00:00:34,320 --> 00:00:35,830
+The outbreak was already fading.
+
+15
+00:00:36,000 --> 00:00:37,190
+Snow said so himself.
+
+16
+00:00:37,880 --> 00:00:39,130
+But the proof remained.
+
+17
+00:00:39,620 --> 00:00:42,730
+Three months later, he mapped it, with a black bar for each death.
+
+18
+00:00:43,100 --> 00:00:45,210
+The bars pile up around one pump.
+
+19
+00:00:45,840 --> 00:00:46,770
+Look who was spared.
+
+20
+00:00:47,240 --> 00:00:49,570
+A brewery near the pump had over seventy men.
+
+21
+00:00:49,320 --> 00:00:51,810
+They drank beer, and not one died.
+
+22
+00:00:52,500 --> 00:00:53,870
+The workhouse had its own well.
+
+23
+00:00:54,320 --> 00:00:56,670
+Of five hundred and thirty-five people, five died.
+
+24
+00:00:57,520 --> 00:00:58,750
+Then diggers found the leak.
+
+25
+00:00:59,260 --> 00:01:01,750
+A cesspool sat less than three feet from the well.
+
+26
+00:01:02,180 --> 00:01:04,630
+A sick baby's nappy water had been tipped into it.
+
+27
+00:01:04,980 --> 00:01:10,390
+The government's health board wrote, after careful inquiry, we see no reason to adopt this belief.

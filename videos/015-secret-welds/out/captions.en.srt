@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:06,890
+Every night for two months, welders climbed inside a brand-new skyscraper, and the office workers were never told the danger.
+
+2
+00:00:07,360 --> 00:00:12,850
+You see, in 1978, the Citicorp Center in New York stood on four stilts, nine storeys tall.
+
+3
+00:00:13,200 --> 00:00:17,910
+They sat under the middle of each side, not the corners, because a church kept one corner of the block.
+
+4
+00:00:18,420 --> 00:00:20,110
+Then a student questioned the design.
+
+5
+00:00:20,600 --> 00:00:23,110
+Its engineer, William LeMessurier, was sure it was safe.
+
+6
+00:00:23,540 --> 00:00:25,170
+Still, he ran the sums again.
+
+7
+00:00:25,580 --> 00:00:28,610
+And the steel joints had been bolted, not welded as he had drawn.
+
+8
+00:00:28,360 --> 00:00:33,290
+His numbers said a strong storm could tear them apart and bring the tower down.
+
+9
+00:00:33,680 --> 00:00:34,750
+He could have kept quiet.
+
+10
+00:00:35,020 --> 00:00:36,650
+Instead, he told the bank himself.
+
+11
+00:00:37,060 --> 00:00:40,510
+In September, Hurricane Ella moved up the coast, with the repairs unfinished.
+
+12
+00:00:41,120 --> 00:00:43,790
+A plan was ready to empty the tower and nearby streets.
+
+13
+00:00:44,280 --> 00:00:45,950
+Then the storm turned out to sea.
+
+14
+00:00:46,760 --> 00:00:47,630
+Here is the flaw.
+
+15
+00:00:48,140 --> 00:00:50,190
+Wind on a corner pushes two walls at once.
+
+16
+00:00:50,580 --> 00:00:56,290
+By his sums, that pulled forty percent harder on some braces, and one hundred and sixty percent harder on their bolts.
+
+17
+00:00:56,040 --> 00:01:00,230
+So two-inch steel plates were welded over more than two hundred joints.
+
+18
+00:01:00,660 --> 00:01:05,130
+The city's newspapers were on strike, and the public did not hear the full story until 1995.

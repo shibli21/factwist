@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Puck",
+  "requested_at": "2026-11-25T09:48:33.513Z",
+  "request_id": "92124dae-a8c3-4dc1-a1cd-f28f5809be32",
+  "text_sha256": "f8e1190ee4dbe56efa830f82ae2509300ca32b52e06bb018196709dffc5f04f1",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY_1",
+      "fp": "d219f2e34f2c",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY_1",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 269,
+    "candidatesTokenCount": 1724,
+    "totalTokenCount": 1993,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 269
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1724
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\014-bridge-elephants\\audio\\voiceover.raw.native.wav",
+  "output": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\014-bridge-elephants\\audio\\voiceover.raw.wav",
+  "sha256": "b3511c8b18b63b8756135e67ce10f55512041d81010fd6d77b162d078864842a"
+}

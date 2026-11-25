@@ -1,0 +1,41 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.62 s    -8.0 dB  Money_02.wav  coin paid
+  1.55 s   -13.0 dB  impactGlass_light_000.ogg  tail into the jar
+  2.96 s   -12.0 dB  squeak toy - squeak2.wav  more rats
+  3.90 s   -28.0 dB  amb_outdoor1_loop.ogg  Hanoi street air
+  3.90 s   -29.0 dB  birds-isaiah658_0.ogg  street birds
+ 11.90 s   -24.0 dB  loop_water_02.ogg  sewer water
+ 12.54 s   -13.0 dB  squeak toy - squeak1.wav  rat squeak
+ 14.10 s   -14.0 dB  squeak toy - squeak2.wav  rat squeak
+ 15.20 s   -13.0 dB  squeak toy - squeak3.wav  rat squeak
+ 16.22 s   -14.0 dB  squeak toy - squeak1.wav  rat squeak
+ 17.40 s   -13.0 dB  squeak toy - squeak2.wav  rat squeak
+ 19.52 s   -12.0 dB  error_004.ogg  PLAGUE
+ 22.30 s   -11.0 dB  impactMetal_heavy_001.ogg  manhole cover
+ 23.40 s   -16.0 dB  sfx100v2_footstep_wood_01.ogg  down the ladder
+ 23.80 s   -16.0 dB  sfx100v2_footstep_wood_02.ogg  down the ladder
+ 28.38 s    -9.0 dB  impactPlank_medium_001.ogg  20,114 on the board
+ 29.90 s   -13.0 dB  squeak toy - squeak2.wav  still not enough
+ 33.38 s   -11.0 dB  bookFlip1.ogg  notice unrolled
+ 35.38 s   -10.0 dB  Money_05.wav  one cent
+ 40.10 s   -11.0 dB  tick_002.ogg  TAIL ONLY pencilled in
+ 40.90 s   -13.0 dB  Money_02.wav  coins for tails
+ 41.30 s   -13.0 dB  Money_03.wav  coins for tails
+ 41.72 s   -13.0 dB  Money_04.wav  coins for tails
+ 42.20 s   -13.0 dB  Money_05.wav  coins for tails
+ 42.70 s   -13.0 dB  Money_02.wav  coins for tails
+ 43.50 s   -28.0 dB  amb_outdoor1_loop.ogg  street and outskirts air
+ 44.88 s   -11.0 dB  squeak toy - squeak1.wav  tailless rat
+ 45.60 s   -11.0 dB  squeak toy - squeak2.wav  tailless rat
+ 46.30 s   -11.0 dB  squeak toy - squeak3.wav  tailless rat
+ 46.74 s   -11.0 dB  squeak toy - squeak1.wav  tailless rat
+ 50.12 s    -9.0 dB  switch_002.ogg  snip
+ 51.18 s   -11.0 dB  squeak toy - squeak3.wav  let go
+ 52.60 s   -14.0 dB  squeak toy - squeak1.wav  nest
+ 53.38 s   -14.0 dB  squeak toy - squeak2.wav  more tails
+ 54.46 s   -12.0 dB  creak1.ogg  smugglers' cart
+ 58.00 s   -13.0 dB  squeak toy - squeak1.wav  rat farm
+ 58.50 s   -13.0 dB  squeak toy - squeak2.wav  rat farm
+ 59.00 s   -13.0 dB  squeak toy - squeak3.wav  rat farm
+ 60.60 s    -9.0 dB  impactPlank_medium_002.ogg  reward sign taken down
+ 62.84 s   -12.0 dB  squeak toy - squeak2.wav  tailless rat by the jar

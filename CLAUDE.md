@@ -167,4 +167,7 @@ Limits to state every time: audience and revenue figures are not public; a befor
 - Generated sounds do not always match the request (the "four creaks" swing came out as one swell). Check each one's loudness shape before placing it.
 - In 001, crowds get small after crane moves, and the final sign is smaller than an earlier one. `docs/house-style.md` has the fixes.
 - Clothes have no secondary motion yet; background buildings are one model and look later than 1831.
-- 004 (Alex, speed 1.04) came back at 177 wpm and was kept unprocessed; the 1.09 default for 185 wpm is an estimate, not yet tested.
+- Alex's pace varies from take to take: 177 wpm at speed 1.04 (004); 202 wpm at 1.09 (005); and at 1.06, 192, 193, 176, 200 and 189 wpm (006 to 010). About 1.06 lands nearest 185 wpm, so pass `--speed 1.06`; the tool default is still 1.09.
+- The ElevenLabs account is on the free tier (10,000 credits a month, about 1,150 per narration). It ran out on 2026-11-25 while narrating 010; the quota resets about 2026-12-24. Check `elevenlabs user subscription get` before starting a video. 006 to 010 use library sounds only for this reason.
+- 011 to 015 are narrated with Gemini voice Puck (`narrate.py NNN --provider gemini --voice Puck`), the user's one-off choice on 2026-11-25 while ElevenLabs had no credits; Alex stays the locked voice. Puck came back at 166 to 194 wpm. Their worlds were built by subagents and checked on stills only, and their mixes measure about -16 LUFS.
+- 006 to 010 were built in one batch from first-draft worlds with one round of still checks each and no 5-second test render; their `youtube.md` files list no known faults, so watch each before uploading.

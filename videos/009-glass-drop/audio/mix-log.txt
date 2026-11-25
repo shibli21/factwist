@@ -1,0 +1,28 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  1.58 s    -4.0 dB  impactMetal_heavy_000.ogg  hammer on the drop
+  1.60 s   -12.0 dB  impactBell_heavy_000.ogg  the glass rings, unbroken
+  9.14 s   -14.0 dB  impactGlass_light_001.ogg  drops glint on the tray
+ 12.90 s   -15.0 dB  impactGlass_light_002.ogg  the thin tail
+ 15.08 s   -13.0 dB  bookPlace1.ogg  tray handed over
+ 21.24 s    -4.0 dB  impactMetal_heavy_001.ogg  first swing
+ 21.26 s   -13.0 dB  impactBell_heavy_000.ogg  ring
+ 23.66 s    -3.0 dB  impactMetal_heavy_002.ogg  harder swing
+ 23.68 s   -12.0 dB  impactBell_heavy_000.ogg  ring
+ 25.50 s   -17.0 dB  ogalaughter_2.ogg  the court laughs
+ 29.36 s    -6.0 dB  tick_002.ogg  tail snaps
+ 31.10 s    -2.0 dB  impactGlass_heavy_000.ogg  the drop explodes
+ 31.16 s    -5.0 dB  impactGlass_heavy_001.ogg  shatter
+ 31.50 s   -10.0 dB  sfx100v2_glass_02.ogg  powder settles
+ 34.40 s   -13.0 dB  impactPlank_medium_001.ogg  1660 flips to 2017
+ 36.30 s   -18.0 dB  fire-1.wav  furnace
+ 40.26 s    -8.0 dB  splash_06.ogg  drop hits the water
+ 40.50 s   -11.0 dB  bubble_01.ogg  quench
+ 41.16 s   -13.0 dB  bubble_03.ogg  the outside freezes
+ 45.00 s   -13.0 dB  drop_002.ogg  core shrinks
+ 48.14 s   -11.0 dB  sfx100v2_metal_hit_01.ogg  shell squeezed
+ 50.18 s    -9.0 dB  impactPlank_medium_003.ogg  50 TONS PER SQ INCH
+ 52.82 s    -8.0 dB  impactMetal_heavy_003.ogg  hammer on the model
+ 57.12 s    -6.0 dB  tick_002.ogg  tail breaks
+ 58.04 s    -4.0 dB  impactGlass_heavy_002.ogg  cracks race to the head
+ 59.90 s   -11.0 dB  impactPlank_medium_000.ogg  4,000 MPH
+ 63.88 s   -11.0 dB  impactGlass_light_000.ogg  a pinch
