@@ -5,7 +5,8 @@ Backlog script for approval. Checked against the Ricks Clips exclusion list. The
 
 ### 2) VISUAL STYLE
 - **Medium**. Glossy Toy 3D world with physical light and no outlines on sets. Flat two-tone stickmen carry near-black ink, per `docs/house-style.md`.
-- **Set and flight**. The location, acting and camera motion are marked with each beat below. Keep foreground props, the actor and the far set in separate depth layers. Give the hero prop a clear silhouette while the camera moves.
+- **Places**. Wake at Spithead → fleet review wide → period engine comparison → disappointing test run → rebuilding yard → Turbinia's review pass → illustrative underwater comparison → navy shipyard.
+- **Set and flight**. Use the action and camera cues in the beat list. Keep foreground props, the actor and the far set in separate depth layers. Give the hero prop a clear silhouette while the camera moves.
 - **Palette**. British naval grey, cream deck fittings, deep teal water, white foam and brass.
 - **Labels**. `SPITHEAD, 1897`, `TURBINIA`, `CAVITATION`, `9 PROPELLERS`. Time each to its spoken name or number.
 - **Captions**. Poppins ExtraBold, 1–2 words in sentence case, white with a black outline, centred 69% down the frame.
@@ -68,7 +69,7 @@ The largest ships stand still while the smallest one tears through the frame. Th
 
 **Wording to watch**
 
-- The officer is a composite with invented dialogue and reactions. The wake and the engine comparison are visual reconstructions. Nine propellers describe the 1897 arrangement. The longer, slender hull and turbine also mattered to speed. The navy bought turbine propulsion for new warships.
+- The officer is a composite with invented dialogue and reactions. The wake and the engine comparison are visual reconstructions. Nine propellers describe the 1897 arrangement. The longer, slender hull and turbine also mattered to speed. The navy bought turbine propulsion for new warships. The last line uses the speed comparison as a joke about the navy catching him.
 
 ### 10) FULL SCRIPT
 His little boat shot between Royal Navy warships, and nothing there could catch her. You see, in June 1897, the navy lined up at Spithead for Queen Victoria's Diamond Jubilee. Charles Parsons wanted to show them what his new engine could do. The great ships ran on pistons that went back and forth. His steam drove blades round and round. But when he first tried it at sea, the engine spun furiously and the boat fell well short of the speed he wanted. A naval officer laughed. All that spinning, Mr Parsons. Where's the speed? Parsons tried again. He rebuilt the boat, and ran more trials. Then came the review. The fleet was on display and the little Turbinia was out on the water. She tore between the lines of warships. The narrow hull threw up a bright wake. The officer stopped laughing. The boat was faster than the navy's fastest destroyers. Here is the trick. The first propeller was spinning so fast that pockets of vapour formed around its blades. It lost thrust. Parsons spread the work across nine propellers. The blades could push more water, and the boat took off. The Royal Navy went on to order turbine destroyers. It couldn't catch him. So it bought his engine.

@@ -5,7 +5,8 @@ Backlog script for approval. Checked against the Ricks Clips exclusion list. The
 
 ### 2) VISUAL STYLE
 - **Medium**. Glossy Toy 3D world with physical light and no outlines on sets. Flat two-tone stickmen carry near-black ink, per `docs/house-style.md`.
-- **Set and flight**. The location, acting and camera motion are marked with each beat below. Keep foreground props, the actor and the far set in separate depth layers. Give the hero prop a clear silhouette while the camera moves.
+- **Places**. Lift descent → earlier tunnel work and aftermath → surface rescue landing → remembered safety-hood demonstration → brothers at the shaft → lower tunnel and rising lift → museum fire cutaway → rescue landing.
+- **Set and flight**. Use the action and camera cues in the beat list. Keep foreground props, the actor and the far set in separate depth layers. Give the hero prop a clear silhouette while the camera moves.
 - **Palette**. Warm canvas, deep navy lake water, steel lift rails, cold blue tunnel light and amber daylight on the landing.
 - **Labels**. `LAKE ERIE, 1916`, `GARRETT MORGAN`, `SAFETY HOOD`, `FIRE SMOKE`. Time each to its spoken name or number.
 - **Captions**. Poppins ExtraBold, 1–2 words in sentence case, white with a black outline, centred 69% down the frame.
@@ -36,7 +37,7 @@ Times are computed from cumulative whitespace-delimited word counts at 218 wpm. 
 - **0:41.56–0:53.94 (Mechanism reveal, words 152–196)** *“Here is what the hood was designed to do. In a fire, hot smoke rises. Morgan wanted firefighters to be able to draw air from below that smoke. The long tail was its air tube. That was the point of making it hang so low.”*
   - Orbit a museum display that illustrates the original smoke-hood idea in an ordinary fire scene.
 - **0:53.94–1:00.83 (Aftermath, words 197–221)** *“The rescue crew had taken the hoods into real danger. A man who'd gone down to help was alive because somebody came back for him.”*
-  - Go past the hoods to the rescue cage.
+  - Return from the museum cutaway to the rescue cage.
 - **1:00.83–1:03.03 (Last line, words 222–229)** *“The lift came back with one more man.”*
   - Finish on the recovered survivor's hand curling over the cage rail.
 

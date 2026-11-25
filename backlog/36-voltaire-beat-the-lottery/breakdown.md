@@ -5,7 +5,8 @@ Backlog script for approval. Checked against the Ricks Clips exclusion list. The
 
 ### 2) VISUAL STYLE
 - **Medium**. Glossy Toy 3D world with physical light and no outlines on sets. Flat two-tone stickmen carry near-black ink, per `docs/house-style.md`.
-- **Set and flight**. The location, acting and camera motion are marked with each beat below. Keep foreground props, the actor and the far set in separate depth layers. Give the hero prop a clear silhouette while the camera moves.
+- **Places**. Bonds and drum in close-up → Paris bond seller → finance office → ticket desk → monthly draws → winning ledger and official's challenge → enlarged lottery drum → council ruling.
+- **Set and flight**. Use the action and camera cues in the beat list. Keep foreground props, the actor and the far set in separate depth layers. Give the hero prop a clear silhouette while the camera moves.
 - **Palette**. Plum and cream paper, brass lottery drum, walnut desk and the muted green of the bond ledgers.
 - **Labels**. `PARIS, 1729`, `13 WINNING TICKETS`, `CHEAP TICKET`, `PRIZE POT`. Time each to its spoken name or number.
 - **Captions**. Poppins ExtraBold, 1–2 words in sentence case, white with a black outline, centred 69% down the frame.

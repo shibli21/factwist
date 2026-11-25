@@ -5,7 +5,8 @@ Backlog script for approval. Checked against the Ricks Clips exclusion list. The
 
 ### 2) VISUAL STYLE
 - **Medium**. Glossy Toy 3D world with physical light and no outlines on sets. Flat two-tone stickmen carry near-black ink, per `docs/house-style.md`.
-- **Set and flight**. The location, acting and camera motion are marked with each beat below. Keep foreground props, the actor and the far set in separate depth layers. Give the hero prop a clear silhouette while the camera moves.
+- **Places**. Radio speaker in Viipuri → recaptured street → distant bridge → evidence desk → broadcaster's van → later broadcast room → quiet street → abstract signal overlap → record close-up.
+- **Set and flight**. Use the action and camera cues in the beat list. Keep foreground props, the actor and the far set in separate depth layers. Give the hero prop a clear silhouette while the camera moves.
 - **Palette**. Slate streets, amber light, cream radio dials, burgundy record label and grey-blue water.
 - **Labels**. `VIIPURI, 1941`, `SÄKKIJÄRVEN POLKKA`, `RADIO COMMAND`. Time each to its spoken name or number.
 - **Captions**. Poppins ExtraBold, 1–2 words in sentence case, white with a black outline, centred 69% down the frame.

@@ -5,7 +5,8 @@ Backlog script for approval. Checked against the Ricks Clips exclusion list. The
 
 ### 2) VISUAL STYLE
 - **Medium**. Glossy Toy 3D world with physical light and no outlines on sets. Flat two-tone stickmen carry near-black ink, per `docs/house-style.md`.
-- **Set and flight**. The location, acting and camera motion are marked with each beat below. Keep foreground props, the actor and the far set in separate depth layers. Give the hero prop a clear silhouette while the camera moves.
+- **Places**. Final sled buckle → late-1940s laboratory → California trial track → repeat-run aftermath → Holloman approach and record run → hospital recovery → illustrative restraint bench → car interior.
+- **Set and flight**. Use the action and camera cues in the beat list. Keep foreground props, the actor and the far set in separate depth layers. Give the hero prop a clear silhouette while the camera moves.
 - **Palette**. Orange enamel, brushed steel, dry cream salt flats, violet shadows and navy webbing.
 - **Labels**. `CALIFORNIA`, `NEW MEXICO, 1954`, `632 MPH`, `1.4 SECONDS`, `SEAT BELTS`. Time each to its spoken name or number.
 - **Captions**. Poppins ExtraBold, 1–2 words in sentence case, white with a black outline, centred 69% down the frame.
