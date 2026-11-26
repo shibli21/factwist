@@ -1,10 +1,10 @@
 // 015 place: AN OFFICE FLOOR INSIDE THE TOWER, August 1978. Open-plan desks; along the window wall a steel brace runs
 // up through a plywood enclosure built round one of its joints.
 // Two visits (the time jumps between them, so they are joined by a cut):
-//   s5  31.28-34.58  night: "So every night, after the offices emptied, welders climbed inside the tower." The floor is
+//   s5  29.08-33.16  night: "So every night, after the offices emptied, welders climbed inside the tower." The floor is
 //                    empty; a welder works inside the box in a shower of sparks, a carpenter nails up the next box, a
 //                    second welder walks in from the lifts with his helmet up
-//   s6  34.58-37.33  the next morning: "Tenants were told only that the bracing was being strengthened." The box is
+//   s6  33.16-35.60  the next morning: "Tenants were told only that the bracing was being strengthened." The box is
 //                    closed with a notice on it; a tenant with a coffee reads it and shrugs; another types
 // Local space: floor y = 0, window wall at z = -3.0, side walls x = -5 and +5 (lift lobby door on the right), open
 // toward +z. Everything is a pure function of t.
@@ -164,7 +164,7 @@ export function buildFloor() {
   g.add(cup);
   cast.attach(cup, -10, ten1.actor.sockets.handR, { pos: [0, 0.02, 0.03] });
   ten1.at(-10).carry({ hand: 'R', carry: [0.4, -0.25, 0.5] });
-  ten1.at(CUT.s6 - 0.2).walkTo([0.85, 0, -1.15], { speed: 1.1, yaw: Math.PI + 0.15 });
+  ten1.at(CUT.s6 - 0.3).walkTo([0.85, 0, -1.15], { speed: 1.45, yaw: Math.PI + 0.15 });
   ten1.at(W.only - 0.4).lookAt([BOX.x + 0.2, 1.4, BOX.z + 0.6], { dur: 1.3 });
   ten1.at(W.bracing - 0.1).turnTo(0.75, { dur: 0.45 });
   ten1.at(W.bracing + 0.4).lookAt([2.6, 1.6, 2.6], { dur: 1.6 });

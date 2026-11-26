@@ -112,20 +112,20 @@ export function buildRuin() {
   // the magnifier over the big lump, his eye on it
   prof.at(-1).reach([KEY[0] - 0.02, KEY[1] - 0.13, KEY[2] + 0.3], { hand: 'R', hold: 3.35, grip: true });
   prof.at(0).lookAt(KEY, { dur: 2.4 });
-  prof.at(2.35).turnTo(0.75, { dur: 0.45 });
-  prof.at(2.6).lookAt([3.5, 1.8, 9], { dur: 3.2 }).face('stern');
+  prof.at(2.51).turnTo(0.75, { dur: 0.45 });
+  prof.at(2.78).lookAt([3.5, 1.8, 9], { dur: 3.2 }).face('stern');
   prof.at(W.sloppy - 0.05).shakeHead(2);
   prof.at(W.youSee).point(KEY, { hand: 'R', hold: 1.4 });
   clerk.at(0).lookAt(KEY, { dur: 2.2 });
   clerk.at(W.experts).nod(1);
   clerk.at(W.sloppy + 0.1).laugh(1.2);
-  clerk.at(4.5).lookAt([3.5, 1.8, 9], { dur: 1.4 });
+  clerk.at(4.68).lookAt([3.5, 1.8, 9], { dur: 1.4 });
 
   // ================= SPOT B: the scientists =================
   const LOOKS = [SCI('#8fb3d9', '#3d4a66', 'side', '#2b2420', true), SCI('#e2a0a0', '#7a2a2a', 'bun', '#6b3a22', false), SCI('#a8c99a', '#2f5d50', 'short', '#9a8a7a', true)];
   const XS = [B - 3.0, B - 0.2, B + 2.6];
   const sci = XS.map((x, i) => add('sci' + i, LOOKS[i], { at: [x - 0.9, 0, WALL_Z + 0.8], yaw: 0.6, face: 'think' }));
-  const TAPS = [[25.05, W.found], [25.45, 26.15], [25.95, W.everywhere]];
+  const TAPS = [[25.23, W.found], [25.65, 26.33], [26.13, W.everywhere]];
   const chalks = sci.map((s) => { const c = chalk(); g.add(c); cast.attach(c, -10, s.actor.sockets.handR, { pos: [0, 0.03, 0.02], rot: [1.2, 0, 0] }); return c; });
   void chalks;
   sci.forEach((s, i) => {
@@ -148,7 +148,7 @@ export function buildRuin() {
   g.add(dust.g);
   RING_T.forEach((tt, i) => dust.burst(tt, [RINGED[i][0], RINGED[i][1], RINGED[i][2] + 0.08], { count: 4, size: 0.1, color: '#f0d6c8', life: 0.6, spread: 0.12, rise: -0.15, opacity: 0.5, seed: 40 + i }));
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], 0.04, e.pos[2]], { count: 3, size: 0.22, color: '#b9a586', life: 0.5, spread: 0.2, opacity: 0.3, seed: Math.round(e.t * 100) });
-  const stars = glint([{ at: [KEY[0] - 0.02, KEY[1] + 0.1, KEY[2] + 0.34], size: 0.28, t0: 1.1 }, { at: [KEY[0], KEY[1] + 0.05, KEY[2] + 0.06], size: 0.3, t0: 3.1 }]);
+  const stars = glint([{ at: [KEY[0] - 0.02, KEY[1] + 0.1, KEY[2] + 0.34], size: 0.28, t0: 1.26 }, { at: [KEY[0], KEY[1] + 0.05, KEY[2] + 0.06], size: 0.3, t0: 3.28 }]);
   g.add(stars.g);
   timed.push((t) => { dust.update(t); stars.update(t); });
 
@@ -156,13 +156,13 @@ export function buildRuin() {
   const shots = [
     // ONE flight: in close on the lump under the glass, out to the two experts, then up along the lumpy wall
     { name: 'ruin: experts call the lumps sloppy', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN, shadow: 14,
-      T: [CUT.s1, 1.3, 2.7, 4.3, CUT.s2],
+      T: [CUT.s1, 1.46, 2.88, 4.48, CUT.s2],
       pos: [[2.2, 1.42, 3.9], [2.2, 1.5, 4.6], [2.6, 1.9, 7.4], [4.0, 2.7, 8.6], [5.8, 3.6, 10.0]],
       look: [[-1.05, 1.3, 1.35], [-0.7, 1.25, 1.35], [0.1, 1.2, 1.4], [-0.8, 1.4, 0.9], [-2.4, 1.6, 0.5]],
       fov: [30, 30, 31, 33, 34], focus: [3.8, 4.1, 6.6, 8.5, 10.6], K: [40, 50, 90, 110, 130], band: 0.04 },
     // ONE flight: tracking along the wall past the three scientists as they ring the lumps, then they turn and agree
     { name: 'ruin: centuries later, lumps everywhere, lazy mixing', from: CUT.s5, to: CUT.s6, in: 'flash', mood: SUN_B, shadow: 14,
-      T: [CUT.s5, 25.9, 27.2, CUT.s6],
+      T: [CUT.s5, 26.08, 27.36, CUT.s6],
       pos: [[B + 4.5, 1.9, 6.2], [B + 2.5, 2.0, 6.8], [B + 0.8, 2.1, 7.2], [B + 0.2, 2.4, 7.8]],
       look: [[B + 0.3, 1.3, 1.3], [B - 0.5, 1.3, 1.3], [B - 0.8, 1.35, 1.3], [B - 1.0, 1.45, 1.2]],
       fov: [35, 36, 36, 36], focus: [6.2, 6.2, 6.1, 6.7], K: 90, band: 0.04 },

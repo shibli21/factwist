@@ -2,10 +2,38 @@
   "kind": "speech",
   "model": "gemini-3.8-flash-tts",
   "voice": "Fenrir",
-  "requested_at": "2026-11-25T21:07:10.801Z",
-  "request_id": "29e1c3ef-01a7-4e53-b4ea-390372145186",
-  "text_sha256": "1e9be99c8e898e24d460b4fb87251b429299edc3c20c2b5f978eaeb218883f19",
-  "status": "failed_or_unknown",
-  "attempts": [],
-  "error": "All 1 keys are rate-limited; earliest reset 2026-11-26T07:59:59.965Z"
+  "requested_at": "2026-11-26T11:02:16.686Z",
+  "request_id": "a78a05e7-c1f9-4be7-b66d-a57913a1bfc7",
+  "text_sha256": "5c302fcd767500c1b31a9ff4524e499eb87fb190c2e878bc2b4fa1b5eaa570f6",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY",
+      "fp": "cd19a480b2cb",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 352,
+    "candidatesTokenCount": 2104,
+    "totalTokenCount": 2456,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 352
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2104
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\018-forger-banknotes-were-real\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\018-forger-banknotes-were-real\\audio\\voiceover.raw.wav",
+  "sha256": "b10ddc64ba7727739aa3f2349cca9866e2cdfc8552ba2a77d3916fbe2e1e449d"
 }

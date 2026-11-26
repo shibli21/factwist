@@ -2,9 +2,9 @@
 // Manhattan; the bankers sit down both sides; LeMessurier stands at the head of the table under the windows with the
 // desk model of the tower beside him.
 // Two visits:
-//   s1  0.00-3.75    the hook: "He told a bank that its brand-new skyscraper could blow over in a storm." He points at
+//   s1  0.00-3.70    the hook: "He told a bank that its brand-new skyscraper could blow over in a storm." He points at
 //                    the model; on "blow over" it rocks; the bankers gasp on "storm"
-//   s4  28.25-31.28  earlier that day: "He could have kept quiet. Instead, he told the bank himself." He hesitates by
+//   s4  26.64-29.08  earlier that day: "He could have kept quiet. Instead, he told the bank himself." He hesitates by
 //                    the table with his folder, then walks to the head of the table and puts it down on "himself"
 // Local space: floor y = 0, back wall (windows) at z = -3.4, side walls x = -3.6 and +3.6 (door in the right wall),
 // open toward +z. Everything is a pure function of t.
@@ -149,7 +149,7 @@ export function buildBoardroom() {
   lem.at(CUT.s4 - 0.02).carry({ hand: 'R', carry: [0.4, -0.25, 0.55] });
   lem.at(CUT.s4).face('worried').lookAt([2.55, 1.0, -2.1], { dur: 1.3 });
   lem.at(W.quiet - 0.2).lookAt([3.0, 1.7, 0.9], { dur: 0.6 });
-  lem.at(T_GO).walkTo([0.35, 0, -2.5], { speed: 1.9, yaw: 0.15 }).face('stern');
+  lem.at(T_GO).walkTo([0.35, 0, -2.5], { speed: 2.2, yaw: 0.15 }).face('stern');
   lem.at(W.himself - 0.32).putDown(fo, FOLDER_AT, { hand: 'R', rot: [-Math.PI / 2, 0, 0.2], dur: 0.3 });
   lem.at(W.toldBank - 0.1).says(1.0);
   // the bankers: seated, hands on the table, watching him; a gasp on "storm"; in s4 they look up as he comes

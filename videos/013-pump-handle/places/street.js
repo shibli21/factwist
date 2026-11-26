@@ -29,7 +29,7 @@ const between = (t, a, b) => t >= a && t < b;
 const handleA = (t) => (t < CUT.s2 + 0.2 ? 0.08 + 0.3 * Math.sin(t * 5.2 - 0.6) : -0.12);
 // a point given in the pump's own space -> this place's space
 const P = (x, y, z) => [PUMP[0] + x * PS, PUMP[1] + y * PS, PUMP[2] + z * PS];
-const OPEN_T = W.dead - 0.05; // the door at No. 39 opens
+const OPEN_T = W.dead + 0.35; // the door at No. 39 opens, after the knocks
 
 export function buildStreet() {
   const g = new THREE.Group(), timed = [];
@@ -134,8 +134,8 @@ export function buildStreet() {
   woman.at(2.4).lookAt(snow, { dur: 2.4 });
   snow.at(-1).lookAt([1.4, 1.6, 4.0]);
   snow.at(0.05).says(2.9);
-  snow.at(W.handle - 0.35).point(() => P(0.7, 1.55, 0), { hold: 1.7 }).lookAt(() => P(0.7, 1.55, 0), { dur: 1.2 });
-  snow.at(W.cholera - 0.4).lookAt(vest, { dur: 1.2 }).face('worried');
+  snow.at(W.handle - 0.35).point(() => P(0.7, 1.55, 0), { hold: 1.9 }).lookAt([1.6, 1.55, 3.6], { dur: 1.6 }).face('stern');
+  snow.at(W.cholera - 0.4).lookAt([0.2, 1.5, 4.0], { dur: 1.2 }).face('worried');
   vest.at(-1).handsOnHips().lookAt(snow);
   vest.at(W.pump - 0.1).shakeHead(2).face('smug');
   vest.at(W.cholera).lookAt([1.2, 1.6, 4.5], { dur: 1.0 });
@@ -144,21 +144,22 @@ export function buildStreet() {
   const glassP = waterGlass(), list = listSheet();
   g.add(glassP, list);
   const S3 = CUT.s3;
-  snow.at(S3).stand({ at: [0.05, PAVE, -1.4], yaw: 0.35, blend: 0 });
+  snow.at(S3).stand({ at: [-1.3, PAVE, -1.45], yaw: 0.35, blend: 0 });
   cast.attach(glassP, S3 - 0.01, snow.actor.sockets.handR, { pos: [0, 0.04, 0.02], rot: [-Math.PI / 2, 0, 0] });
-  snow.at(S3).carry({ hand: 'R', carry: [0.6, -0.05, 0.75] }).lookAt(glassP, { dur: 1.55 }).face('think');
+  snow.at(S3).carry({ hand: 'R', carry: [0.6, -0.05, 0.75] }).lookAt(glassP, { dur: W.snow - S3 }).face('think');
+  snow.at(W.snow).lookAt([0.6, 1.6, 3.2], { dur: W.water - W.snow }).face('stern').says(0.8);
   cast.attach(list, S3 - 0.01, snow.actor.sockets.handL, { pos: [0, 0.1, 0.03], rot: [-0.3, 0, 0] });
   snow.at(S3).carry({ hand: 'L', carry: [0.38, -0.4, 0.45] });
-  snow.at(W.water - 0.15).putDown(glassP, P(-0.32, 0.47, 0.8), { hand: 'R' });
-  snow.at(W.water + 0.25).walkTo([-4.75, PAVE, -3.05], { speed: 2.1, yaw: 1.25 });
+  snow.at(W.water - 0.1).carry({ hand: 'R', carry: [0.45, -0.38, 0.45] });
+  snow.at(W.water + 0.05).walkTo([-4.75, PAVE, -3.05], { speed: 2.1, yaw: 1.25 });
   snow.at(W.house).lookAt([-3.5, 2.0, -4], { dur: 1.2 });
-  snow.at(W.dead - 0.55).tap([-4.2, PAVE + 1.35, -3.9], [W.dead - 0.3, W.dead - 0.08], { hand: 'L' });
-  snow.at(W.dead + 0.1).lookAt(resident, { dur: 1.2 }).says(0.9);
-  snow.at(W.nearly + 0.1).write([-4.45, PAVE + 0.95, -2.75], { hand: 'R', dur: 1.2 }).face('calm');
+  snow.at(W.dead - 0.2).tap([-4.2, PAVE + 1.35, -3.9], [W.dead + 0.05, W.dead + 0.25], { hand: 'L' });
+  snow.at(W.dead + 0.4).lookAt(resident, { dur: 1.2 }).says(0.9);
+  snow.at(W.dead + 0.9).nod(2).face('calm');
   snow.at(W.pump2 - 0.2).lookAt(() => P(0, 1.6, 0), { dur: 2 });
-  resident.at(OPEN_T + 0.3).walkTo([-3.45, PAVE + 0.32, -3.88], { speed: 1.2, yaw: -0.45 });
+  resident.at(OPEN_T + 0.15).walkTo([-3.45, PAVE + 0.32, -3.88], { speed: 1.6, yaw: -0.45 });
   resident.at(OPEN_T + 0.4).lookAt(snow).face('sad');
-  resident.at(W.nearly + 0.05).nod(2);
+  resident.at(OPEN_T + 0.9).nod(2);
   const hallLamp = new THREE.PointLight('#ffc890', 3, 4, 2);
   hallLamp.position.set(-3.55, PAVE + 1.9, -4.9);
   g.add(hallLamp);
@@ -169,7 +170,7 @@ export function buildStreet() {
   g.add(sp);
   cast.attach(sp, S5 - 0.01, work.actor.sockets.handR, { pos: [0, 0.02, 0.02], rot: [0.4, 0, 0] });
   const BOSS = () => P(0.21, 1.74, 0.03);
-  const TURNS = [S5 + 0.28, S5 + 0.58, S5 + 0.88, S5 + 1.18];
+  const TURNS = [S5 + 0.15, S5 + 0.35, S5 + 0.55, S5 + 0.75];
   work.at(S5).lookAt(BOSS);
   work.at(S5 + 0.05).hammer(BOSS, { times: TURNS, hand: 'R', lift: 0.2, after: 0.15 });
   work.at(W.off - 0.4).pickUp(handle, { hand: 'L', grip: { pos: [0, 0.03, 0.02], rot: [0, 0, Math.PI / 2 + 0.3] } });
@@ -201,8 +202,8 @@ export function buildStreet() {
   const chim = [[-14.0, 1], [-5.0, 2], [5.5, 3], [10.6, 4], [21.0, 5]].map(([x, seed]) => smoke({ at: [x + 1.3, PAVE + 11.9 + (seed % 2) * 2.9, FRONT - 0.8], rate: 3, life: 6, rise: 0.8, drift: [0.5, -0.1], size: [0.4, 2.6], color: ['#c9c2c8', '#a8a2ae'], opacity: 0.3, seed }));
   chim.forEach((c) => g.add(c.g));
   const stars = glint([
-    { at: P(0.87, 1.4, 0), size: 0.3, t0: 0.9, every: 2.4 }, { at: P(0, 2.66, 0), size: 0.45, t0: 2.6 }, { at: P(0, 2.66, 0), size: 0.4, t0: 17.6 },
-    { at: P(0, 0.92, 0.56), size: 0.25, t0: 13.2 }, { at: P(0.21, 1.74, 0.09), size: 0.35, t0: W.never },
+    { at: P(0.87, 1.4, 0), size: 0.3, t0: 0.9, every: 2.4 }, { at: P(0, 2.66, 0), size: 0.45, t0: W.handle + 0.6 }, { at: P(0, 2.66, 0), size: 0.4, t0: W.pump2 + 0.2 },
+    { at: P(0, 0.92, 0.56), size: 0.25, t0: W.snow + 0.3 }, { at: P(0.21, 1.74, 0.09), size: 0.35, t0: W.never },
   ]);
   g.add(stars.g);
   timed.push((t) => { dust.update(t); splash.update(t); chim.forEach((c) => c.update(t)); stars.update(t); });
@@ -210,14 +211,14 @@ export function buildStreet() {
   // ---- flights ----
   const shots = [
     { name: 'street: she pumps; he points at the handle', from: CUT.s1, to: CUT.s2, in: 'cut', mood: DAY1, shadow: 16,
-      T: [CUT.s1, W.handle - 0.3, 3.0, CUT.s2],
+      T: [CUT.s1, W.handle - 0.3, W.cholera - 0.1, CUT.s2],
       pos: [[2.3, 1.5, 0.35], [1.45, 1.8, 4.5], [0.35, 1.85, 4.8], [-0.1, 1.9, 5.2]],
       look: [[1.2, 1.25, -2.7], [0.4, 1.15, -2.2], [-0.4, 1.2, -2.2], [-0.5, 1.25, -2.2]],
       fov: [31, 32, 32, 32], focusOn: [-0.3, 1.3, -1.9], K: [70, 62, 60, 60], band: 0.05 },
     { name: 'street: the water, the list of the dead, the bows round the pump', from: CUT.s3, to: CUT.s4, in: 'flash', mood: DAY2, shadow: 18,
       T: [CUT.s3, W.water, W.house + 0.3, W.dead, W.nearly + 0.75, W.pump2 + 0.25, W.broad + 0.15, CUT.s4],
-      pos: [[1.0, 1.6, 2.3], [0.7, 1.6, 2.5], [-0.6, 1.7, 3.6], [-2.0, 1.75, 2.6], [-2.3, 2.0, 2.8], [-3.4, 6.0, 4.4], [-2.4, 7.6, 4.9], [-1.8, 8.2, 5.1]],
-      look: [[0.0, 1.45, -1.45], [-0.2, 1.4, -1.5], [-2.4, 1.2, -2.3], [-4.2, 1.3, -3.4], [-4.1, 1.3, -3.3], [-1.6, 1.0, -3.0], [0.2, 1.0, -2.8], [0.5, 1.0, -2.7]],
+      pos: [[-0.3, 1.6, 2.3], [-0.6, 1.6, 2.5], [-1.2, 1.7, 3.6], [-2.0, 1.75, 2.6], [-2.3, 2.0, 2.8], [-3.4, 6.0, 4.4], [-2.4, 7.6, 4.9], [-1.8, 8.2, 5.1]],
+      look: [[-1.3, 1.45, -1.45], [-1.5, 1.4, -1.5], [-2.9, 1.2, -2.3], [-4.2, 1.3, -3.4], [-4.1, 1.3, -3.3], [-1.6, 1.0, -3.0], [0.2, 1.0, -2.8], [0.5, 1.0, -2.7]],
       fov: [31, 31, 32, 32, 32, 34, 34, 34], focus: [3.9, 4.0, 6.2, 6.4, 6.3, 9.0, 10.5, 11.0], K: [70, 70, 62, 62, 60, 50, 46, 44], band: 0.05 },
     { name: 'street: the handle comes off; already fading; he walks on', from: CUT.s5, to: CUT.s6, in: 'flash', mood: MORNING, shadow: 16,
       T: [CUT.s5, W.handle2, W.off + 0.4, W.fading - 0.4, W.kept + 0.4, CUT.s6],

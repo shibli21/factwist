@@ -198,14 +198,14 @@ export function buildCasino() {
   // the spins of every wheel (the ball runs from t0 and lands on `land`)
   const P = (n) => pocketOf(n);
   const wheels = {
-    1: makeWheel({ seed: 1, spins: [{ t0: 10.6, land: 13.9, pocket: P(11) }], phase: 0.4 }),
-    2: makeWheel({ seed: 2, spins: [{ t0: 11.4, land: 14.6, pocket: P(30) }], phase: 1.7 }),
-    3: makeWheel({ seed: 3, spins: [{ t0: 12.6, land: 15.7, pocket: P(2) }], phase: 2.5 }),
-    4: makeWheel({ seed: 4, spins: [{ t0: 12.9, land: 16.4, pocket: P(25) }], phase: 3.1 }),
+    1: makeWheel({ seed: 1, spins: [{ t0: 10.85, land: 14.15, pocket: P(11) }], phase: 0.4 }),
+    2: makeWheel({ seed: 2, spins: [{ t0: 11.65, land: 14.85, pocket: P(30) }], phase: 1.7 }),
+    3: makeWheel({ seed: 3, spins: [{ t0: 12.85, land: 15.95, pocket: P(2) }], phase: 2.5 }),
+    4: makeWheel({ seed: 4, spins: [{ t0: 13.15, land: 16.65, pocket: P(25) }], phase: 3.1 }),
     // wheel 5 goes to table 6 in the night and takes Jagger's losing spin there
-    5: makeWheel({ seed: 5, spins: [{ t0: -1.0, land: 2.4, pocket: P(33) }, { t0: 14.3, land: 17.6, pocket: P(8) }, { t0: 34.2, land: W.lost - 0.02, pocket: P(4) }], phase: 0.9 }),
+    5: makeWheel({ seed: 5, spins: [{ t0: -0.75, land: 2.65, pocket: P(33) }, { t0: 14.55, land: 17.85, pocket: P(8) }, { t0: 34.2, land: W.lost - 0.02, pocket: P(4) }], phase: 0.9 }),
     // wheel 6 is Jagger's, with the scratch: the hook's number, his first wins, then the win at table 5
-    6: makeWheel({ seed: 6, scratch: true, spins: [{ t0: -1.6, land: 1.62, pocket: P(17) }, { t0: 12.0, land: 15.4, pocket: P(19) }, { t0: 24.3, land: W.won - 0.02, pocket: P(19) }, { t0: 40.5, land: W.winning - 0.02, pocket: P(7) }], phase: 2.2 }),
+    6: makeWheel({ seed: 6, scratch: true, spins: [{ t0: -1.4, land: W.number - 0.06, pocket: P(17) }, { t0: 12.25, land: 15.65, pocket: P(19) }, { t0: 24.3, land: W.won - 0.02, pocket: P(19) }, { t0: 40.5, land: W.winning - 0.02, pocket: P(7) }], phase: 2.2 }),
   };
   for (const w of Object.values(wheels)) g.add(w.g);
   const home = (k) => V(...wells[k - 1]);
@@ -228,9 +228,9 @@ export function buildCasino() {
     const wr = [NOTE(k)[0] - 0.02, NOTE(k)[1] + 0.03, NOTE(k)[2] + 0.02];
     // they write after each landing, and look up at the wheel in between
     c.at(-1).lookAt(home(k).clone().setY(0.9).toArray(), { dur: 1.5 });
-    c.at(0.4 + i * 0.13).write(wr, { dur: 2.4 + (i % 3) * 0.3 });
-    c.at(11.2 + i * 0.5).lookAt(home(k).clone().setY(0.9).toArray(), { dur: 1.2 });
-    c.at(12.6 + i * 0.45).write(wr, { dur: 6.5 - i * 0.3 });
+    c.at(W.number - 1.25 + i * 0.13).write(wr, { dur: 2.4 + (i % 3) * 0.3 });
+    c.at(11.45 + i * 0.5).lookAt(home(k).clone().setY(0.9).toArray(), { dur: 1.2 });
+    c.at(12.85 + i * 0.45).write(wr, { dur: 6.5 - i * 0.3 });
     return c;
   });
   // croupiers behind their wheels
@@ -250,7 +250,7 @@ export function buildCasino() {
   const maker = add('maker', MAKER, { at: [wheelX(5) + 0.72, 0, -0.5], yaw: -1.0, face: 'think' });
 
   // ---- A: the hook (CUT.s1 to s2) ----
-  jag.at(0).lookAt(NOTE(6), { dur: 1.2 }).after(1.3).point(NOTE(6), { hand: 'L', hold: 1.2 }).face('smug');
+  jag.at(W.paid).lookAt(NOTE(6), { dur: 1.2 }).after(1.3).point(NOTE(6), { hand: 'L', hold: 1.2 }).face('smug');
   jag.at(-1).handsOnHips({ dur: CUT.s2 + 1 });
 
   // ---- C: along the tables to the manager (CUT.s3 to s4) ----
@@ -369,12 +369,12 @@ export function buildCasino() {
   const cigar2 = smoke({ at: [-7.72, 0.82, 3.1], rate: 4, life: 4.5, rise: 0.35, drift: [0.05, 0.02], size: [0.06, 0.5], color: ['#e8e2e6', '#c9c2ce'], opacity: 0.32, soft: true, seed: 5 });
   g.add(cigar.g, cigar2.g);
   const stars = glint([
-    { at: () => home(6).clone().add(V(0.05, 0.37, 0)).toArray(), size: 0.22, t0: 0.4, every: 3.1 },
+    { at: () => home(6).clone().add(V(0.05, 0.37, 0)).toArray(), size: 0.22, t0: 0.65, every: 3.1 },
     { at: () => home(6).clone().add(V(0.1, 0.36, 0.05)).toArray(), size: 0.25, t0: W.won + 0.05 },
     { at: () => home(5).clone().add(V(0.13, 0.2, 0.49)).toArray(), size: 0.3, t0: W.scratch2 - 0.05 },
     { at: () => home(5).clone().add(V(0.05, 0.4, 0)).toArray(), size: 0.28, t0: W.machine2 - 0.3 },
-    { at: () => home(1).clone().add(V(0.05, 0.37, 0)).toArray(), size: 0.3, t0: 11.0 },
-    { at: () => home(4).clone().add(V(0.05, 0.37, 0)).toArray(), size: 0.3, t0: 14.9 },
+    { at: () => home(1).clone().add(V(0.05, 0.37, 0)).toArray(), size: 0.3, t0: 11.25 },
+    { at: () => home(4).clone().add(V(0.05, 0.37, 0)).toArray(), size: 0.3, t0: 15.15 },
   ]);
   g.add(stars.g);
 
@@ -389,7 +389,7 @@ export function buildCasino() {
   };
   const shots = [
     fly({ name: 'casino: the ball lands, the clerk writes it down', from: CUT.s1, to: CUT.s2, in: 'cut', mood: S1, shadow: 10,
-      T: [CUT.s1, 1.6, 2.7, CUT.s2],
+      T: [CUT.s1, W.number - 0.06, W.landed - 0.15, CUT.s2],
       pos: [[w6.x + 0.35, 1.95, 1.35], [w6.x - 0.05, 2.05, 1.95], [9.4, 1.9, 3.5], [8.9, 2.0, 4.2]],
       look: [[w6.x - 0.02, 0.72, 0.02], [w6.x - 0.35, 0.8, -0.25], [9.0, 1.0, -0.8], [8.7, 1.05, -0.9]],
       fov: [30, 32, 34, 34], K: [30, 34, 44, 50], band: 0.05 }, [1.3, 1.55, 1.45, 1.45]),

@@ -132,7 +132,7 @@ export function buildCourt() {
   off.at(W.hope - 0.3).lookAt([0.3, 1.6, 4], { dur: 2.5 }).face('worried');
   off.at(W.hope - 0.2).says(W.none2 - W.hope + 0.5);
   const cop = add('cop', COP, { at: [2.4, 0, 1.2], yaw: -2.2, face: 'stern' });
-  cop.at(CUT.s9 - 0.4).walkTo([1.45, 0, -0.25], { speed: 1.0, yaw: -1.0 });
+  cop.at(CUT.s9 - 0.4).walkTo([1.45, 0, -0.25], { speed: 1.4, yaw: -1.0 });
   cop.at(-10).reach([2.2, 1.1, 1.2], { hand: 'R', hold: 0.01 });
   cop.at(LAY - 0.45).reach([MEMO_DESK[0] + 0.15, MEMO_DESK[1] + 0.05, MEMO_DESK[2] + 0.1], { hand: 'R', hold: 0.55 });
   cop.at(LAY + 0.3).point(MEMO_DESK, { hand: 'R', hold: 1.1 }).lookAt([0.3, 1.6, 4], { dur: 1.6 });

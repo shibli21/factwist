@@ -29,7 +29,7 @@ const WIN = { x: -0.4, w: 1.9, sill: 0.95, top: 3.1, blind: 2.6 };
 const DESK = { x: 0, z: -0.95, w: 1.9, d: 1.0, h: 0.85 };
 const CAL = [2.3, 1.85, ZB + 0.03];
 const FLIP = [W.yearLater + 0.05, W.yearLater + 0.55]; // the 1883 page flips over
-const TURN = [W.yes - 0.75, W.yes - 0.45];              // the card turns from NO to YES
+const TURN = [W.yes - 1.05, W.yes - 0.75];              // the card turns from NO to YES
 const INKC = '#2a2430';
 
 const box = (x0, x1, y0, y1, z0, z1, mat, o = {}) => M(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat, { at: [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], ...o });
@@ -218,14 +218,14 @@ export function buildOffice() {
   // ---- camera: ONE flight ----
   const shots = [{
     name: 'office: Barnum offers Jumbo, NO, a circus stunt on a bridge?, the calendar turns, YES', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: OFFICE, shadow: 6, hazeD: 0.012,
-    T: [CUT.s4, 21.0, 22.4, 23.6, 24.8, 25.8, 26.35, 26.95, CUT.s5],
+    T: [CUT.s4, W.offered - 0.1, W.star + 0.4, W.turned - 0.1, W.onABridge, W.yearLater - 0.2, W.yearLater + 0.4, W.yes - 0.6, CUT.s5],
     pos: [[1.45, 1.5, 2.6], [0.6, 1.55, 4.6], [0.45, 1.5, 4.0], [0.35, 1.45, 2.4], [0.15, 1.4, 2.15], [-0.15, 1.7, 0.65], [0.8, 1.75, -0.55], [-0.2, 1.45, 1.6], [-0.2, 1.45, 1.85]],
     look: [[0.6, 1.35, 0.35], [0.15, 1.2, -0.6], [0.1, 1.2, -0.7], [0.15, 1.35, -1.5], [0.0, 1.3, -1.6], [1.9, 1.8, -2.3], [CAL[0], CAL[1], CAL[2]], [0.15, 1.35, -1.3], [0.2, 1.35, -1.2]],
     fov: [36, 40, 40, 36, 36, 34, 32, 36, 36], focus: [2.3, 5.0, 4.3, 3.9, 3.8, 3.6, 2.6, 2.9, 3.1], K: 80, band: 0.05,
   }];
   const labels = [
-    ['P. T. BARNUM', { at: () => { const p = barnum.rootAt(21); return [p.x, 2.35, p.z]; }, from: W.barnum - 0.1, to: 21.9, size: 0.055, rim: '#ffd27a' }],
-    ['NO', { at: [-0.35, 2.15, -1.0], from: W.turned + 0.1, to: 25.4, size: 0.07, icon: 'x', rim: '#ff6b5a' }],
+    ['P. T. BARNUM', { at: () => { const p = barnum.rootAt(W.showman); return [p.x, 2.35, p.z]; }, from: W.barnum - 0.1, to: W.offered + 0.4, size: 0.055, rim: '#ffd27a' }],
+    ['NO', { at: [-0.35, 2.15, -1.0], from: W.turned + 0.1, to: W.onABridge, size: 0.07, icon: 'x', rim: '#ff6b5a' }],
     ['YES', { at: [-0.35, 2.15, -1.0], from: TURN[1] + 0.05, to: CUT.s5 - 0.02, size: 0.07, icon: 'tick' }],
   ];
   return {

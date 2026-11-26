@@ -25,7 +25,7 @@ const smooth = (x) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
 const hash = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 
 const SUN = sunAt(MOOD.GOLDEN, 24, 27);
-const SUN6 = { ...sunAt(MOOD.GOLDEN, 40, 30), exposure: 0.74 };
+const SUN6 = { ...sunAt(MOOD.GOLDEN, 40, 30), exposure: 0.62 };
 const SUN10 = sunAt(MOOD.GOLDEN, 14, 22);
 
 // ---- measures ----
@@ -37,9 +37,9 @@ const HEAP = { x: -0.8, z: 4.6 }; // the mountain of notices (s6)
 const TABLE = { x: -3.3, z: -1.0 }; // the card table on the porch (s6)
 // times
 const T_DOOR3 = CUT.s3 + 0.25; // he opens the mailbox
-const POUR1 = [21.0, 21.95], POUR2 = [22.25, 23.7]; // the carrier's sack: dozens, then hundreds
-const HEAP6 = [CUT.s6 - 0.4, 37.2]; // the mountain grows
-const TYPE6 = Array.from({ length: 12 }, (_, i) => 38.5 + i * 0.19); // key strikes
+const POUR1 = [W.dozens - 0.19, W.dozens + 0.76], POUR2 = [W.hundreds - 0.04, W.hundreds + 1.41]; // the carrier's sack: dozens, then hundreds
+const HEAP6 = [CUT.s6 - 0.4, W.mailbox + 0.32]; // the mountain grows
+const TYPE6 = Array.from({ length: 10 }, (_, i) => W.answered - 0.58 + i * 0.17); // key strikes
 const OUT = { s3: [CUT.s3, CUT.s4], s6: [CUT.s6, CUT.s7] };
 
 // ---- textures ----
@@ -254,10 +254,10 @@ export function buildHouse() {
   g.add(sd);
   cast.attach(sd, -10, b1.actor.sockets.handR, { pos: [0, -0.03, 0.02], rot: [1.3, 0, 0] });
   b1.at(-10).kneel();
-  b1.at(0.1).tap([PLATE[0] - 0.17, PLATE[1] + 0.07, PLATE[2] + 0.04], [0.55, 1.05, 1.55], { hand: 'R', after: 0.3 }).lookAt(PLATE, { dur: 1.9 });
-  b1.at(2.0).stand({ blend: 0.45 });
-  b1.at(2.4).turnTo(0.55, { dur: 0.45 });
-  b1.at(2.75).handsOnHips().lookAt([8.2, 1.6, 9], { dur: 1.2 }).face('smug');
+  b1.at(0.1).tap([PLATE[0] - 0.17, PLATE[1] + 0.07, PLATE[2] + 0.04], [0.35, 0.75, 1.15], { hand: 'R', after: 0.2 }).lookAt(PLATE, { dur: 1.9 });
+  b1.at(W.got - 1.3).stand({ blend: 0.45 });
+  b1.at(W.got - 0.9).turnTo(0.55, { dur: 0.45 });
+  b1.at(W.got - 0.55).handsOnHips().lookAt([8.2, 1.6, 9], { dur: 1.2 }).face('smug');
   b1.at(W.got - 0.15).nod(2);
   // s3: at the mailbox; reads the court's notice; the mail carrier brings dozens, then hundreds
   const b3 = add('b3', BARBOUR, { at: [MB.x + 0.6, 0, MB.z - 0.05], yaw: 0.2, face: 'calm' });
@@ -267,15 +267,15 @@ export function buildHouse() {
   b3.at(T_DOOR3 + 1.0).lookAt(() => letter.getWorldPosition(new THREE.Vector3()).sub(g.position).toArray(), { dur: 3.4 }).face('think');
   b3.at(W.never - 0.35).lookAt([4.2, 1.7, 12.5], { dur: 1.2 }).face('worried');
   b3.at(W.never - 0.1).shakeHead(2);
-  b3.at(W.dozens - 0.3).lookAt([MB.x - 0.4, 1.0, MB.z + 0.5], { dur: 3 });
+  b3.at(W.dozens - 0.3).lookAt([MB.x - 0.1, 1.15, MB.z + 1.6], { dur: 3 });
   b3.at(W.hundreds + 0.05).gasp(1.0);
   b3.at(POUR2[0] + 0.9).face('shock');
-  const carrier = add('carrier', CARRIER, { at: [-6.4, 0, MB.z + 0.6], yaw: Math.PI / 2, face: 'calm' });
+  const carrier = add('carrier', CARRIER, { at: [-3.2, 0, MB.z + 0.6], yaw: Math.PI / 2, face: 'calm' });
   const sack = G(ink(M(new THREE.SphereGeometry(0.22, 14, 10).scale(1, 1.15, 0.8), matte('#8a7050', 0.9)), 0.008));
   sack.add(M(new THREE.TorusGeometry(0.1, 0.025, 6, 14).rotateX(Math.PI / 2), matte('#6a5438', 0.9), { at: [0, 0.24, 0] }));
   g.add(sack);
   carrier.at(-10).hold(sack, { hand: 'L', grip: { pos: [0, -0.2, 0.02] }, carry: [0.5, -0.5, 0.25] });
-  carrier.at(CUT.s3 + 0.1).walkTo([MB.x - 0.85, 0, MB.z + 0.6], { yaw: Math.PI / 2 - 0.2 });
+  carrier.at(CUT.s3 + 0.1).walkTo([MB.x - 0.85, 0, MB.z + 0.6], { yaw: Math.PI / 2 - 0.2, speed: Math.min(1.6, (MB.x - 0.85 + 3.2) / (W.dozens - 0.45 - CUT.s3 - 0.22)) });
   carrier.at(POUR1[0]).pour(sack, MOUTH, { hand: 'L', dur: POUR1[1] - POUR1[0], tilt: 1.3, grip: { pos: [0, -0.2, 0.02] } });
   carrier.at(POUR2[0]).pour(sack, [MOUTH[0] - 0.15, MOUTH[1] - 0.2, MOUTH[2] + 0.15], { dur: POUR2[1] - POUR2[0], tilt: 2.6, grip: { pos: [0, -0.2, 0.02] }, hand: 'L' });
   carrier.at(POUR1[0] - 0.2).lookAt(MOUTH, { dur: 1.2 });
@@ -364,7 +364,7 @@ export function buildHouse() {
   const NS = 600, NR = 260, NM = 70, e6 = envelopes(NS + NR + NM, { seed: 6 });
   g.add(e6.im);
   const sp = [];
-  for (let i = 0; i < NS + NR; i++) sp.push({ rho: Math.sqrt(hash(i, 11)) * 0.98, th: hash(i, 12) * 6.283, ry: hash(i, 13) * 6.283, rx: (hash(i, 14) - 0.5) * 0.7, rz: (hash(i, 15) - 0.5) * 0.7, b: CUT.s6 - 1.0 + ((i - NS) / NR) * (38.6 - CUT.s6), x0: (hash(i, 16) - 0.5) * 3, y0: 8 + hash(i, 17) * 4 });
+  for (let i = 0; i < NS + NR; i++) sp.push({ rho: Math.sqrt(hash(i, 11)) * 0.98, th: hash(i, 12) * 6.283, ry: hash(i, 13) * 6.283, rx: (hash(i, 14) - 0.5) * 0.7, rz: (hash(i, 15) - 0.5) * 0.7, b: CUT.s6 - 1.0 + ((i - NS) / NR) * (W.seen + 0.07 - CUT.s6), x0: (hash(i, 16) - 0.5) * 3, y0: 8 + hash(i, 17) * 4 });
   const MB6 = [MOUTH[0], MOUTH[1] + 0.02, MOUTH[2] + 0.04];
   const _p = [0, 0, 0];
   timed.push((t) => {
@@ -442,7 +442,7 @@ export function buildHouse() {
       look: [[5.0, 0.48, 3.0], [4.75, 0.7, 3.1], [4.55, 0.92, 3.3], [4.45, 0.98, 3.4]],
       fov: [30, 32, 35, 36], focusOn: [4.5, 0.8, 3.2], K: [70, 70, 90, 90], band: 0.04 },
     { name: 'house: one notice from San Francisco, then dozens, then hundreds', from: CUT.s3, to: CUT.s4, in: 'whip', dir: 1, mood: SUN, shadow: 10,
-      T: [CUT.s3, 17.2, 19.6, W.dozens, W.hundreds + 0.2, CUT.s4],
+      T: [CUT.s3, W.sanFrancisco + 0.14, W.never - 0.5, W.dozens, W.hundreds + 0.2, CUT.s4],
       pos: [[4.4, 1.55, 11.8], [4.1, 1.55, 11.4], [4.2, 1.6, 11.8], [3.2, 1.8, 13.2], [3.0, 2.1, 13.6], [2.9, 2.3, 13.8]],
       look: [[1.95, 1.15, 7.6], [2.0, 1.2, 7.55], [1.9, 1.1, 7.7], [1.5, 1.0, 7.8], [1.45, 0.85, 7.8], [1.45, 0.8, 7.8]],
       fov: [34, 32, 33, 36, 37, 37], focus: [4.8, 4.4, 4.8, 5.8, 6.2, 6.4], K: 80, band: 0.04 },

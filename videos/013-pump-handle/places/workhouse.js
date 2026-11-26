@@ -93,7 +93,7 @@ export function buildWorkhouse() {
   // ---- effects ----
   const splash = puffs();
   g.add(splash.g);
-  for (let k = 28; k <= 32; k++) splash.burst((0.9 + k * Math.PI * 2) / 5.0, P(0, 0.42, 0.75), { count: 4, size: 0.1, color: '#e6f4f8', life: 0.4, spread: 0.12, rise: 0.4, opacity: 0.5, seed: 50 + k });
+  for (let k = Math.ceil((CUT.s7 * 5 - 0.9) / (Math.PI * 2)); (0.9 + k * Math.PI * 2) / 5.0 < CUT.s8; k++) splash.burst((0.9 + k * Math.PI * 2) / 5.0, P(0, 0.42, 0.75), { count: 4, size: 0.1, color: '#e6f4f8', life: 0.4, spread: 0.12, rise: 0.4, opacity: 0.5, seed: 50 + k });
   const chim = [-3.4, 2.6].map((x, i) => smoke({ at: [x, 11.6, FRONT - 0.8], rate: 3, life: 6, rise: 0.8, drift: [0.4, -0.1], size: [0.4, 2.4], color: ['#c9c2c8', '#a8a2ae'], opacity: 0.3, seed: 80 + i }));
   chim.forEach((c) => g.add(c.g));
   const stars = glint([{ at: P(0, 2.66, 0), size: 0.4, t0: W.own + 0.1 }, { at: [-4.0, 3.5, FRONT + 0.4], size: 0.3, t0: W.n535 + 0.3 }]);

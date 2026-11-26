@@ -1,0 +1,110 @@
+  0.00 s   -30.0 dB  amb_outdoor1_loop.ogg  street outside the lab window
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.10 s   -24.0 dB  footstep_concrete_000.ogg  boots far off, through the window (flight 1)
+  0.15 s   -26.0 dB  footstep_concrete_001.ogg  boots far off, through the window (flight 1)
+  0.46 s   -24.0 dB  footstep_concrete_001.ogg  boots far off, through the window (flight 1)
+  0.51 s   -26.0 dB  footstep_concrete_002.ogg  boots far off, through the window (flight 1)
+  0.82 s   -24.0 dB  footstep_concrete_002.ogg  boots far off, through the window (flight 1)
+  0.86 s   -26.0 dB  footstep_concrete_003.ogg  boots far off, through the window (flight 1)
+  1.18 s   -24.0 dB  footstep_concrete_003.ogg  boots far off, through the window (flight 1)
+  1.22 s   -26.0 dB  footstep_concrete_004.ogg  boots far off, through the window (flight 1)
+  1.54 s   -24.0 dB  footstep_concrete_004.ogg  boots far off, through the window (flight 1)
+  1.58 s   -26.0 dB  footstep_concrete_000.ogg  boots far off, through the window (flight 1)
+  1.90 s   -24.0 dB  footstep_concrete_000.ogg  boots far off, through the window (flight 1)
+  1.94 s   -26.0 dB  footstep_concrete_001.ogg  boots far off, through the window (flight 1)
+  2.26 s   -24.0 dB  footstep_concrete_001.ogg  boots far off, through the window (flight 1)
+  2.30 s   -26.0 dB  footstep_concrete_002.ogg  boots far off, through the window (flight 1)
+  2.62 s   -24.0 dB  footstep_concrete_002.ogg  boots far off, through the window (flight 1)
+  2.66 s   -26.0 dB  footstep_concrete_003.ogg  boots far off, through the window (flight 1)
+  2.72 s   -14.0 dB  splash_02.ogg  medal enters the acid
+  2.91 s   -16.0 dB  glass_002.ogg  medal settles on the glass
+  2.98 s   -24.0 dB  footstep_concrete_003.ogg  boots far off, through the window (flight 1)
+  3.02 s   -26.0 dB  footstep_concrete_004.ogg  boots far off, through the window (flight 1)
+  3.22 s   -14.0 dB  splash_02.ogg  medal enters the acid
+  3.34 s   -24.0 dB  footstep_concrete_004.ogg  boots far off, through the window (flight 1)
+  3.38 s   -26.0 dB  footstep_concrete_000.ogg  boots far off, through the window (flight 1)
+  3.41 s   -16.0 dB  glass_002.ogg  medal settles on the glass
+  3.70 s   -24.0 dB  footstep_concrete_000.ogg  boots far off, through the window (flight 1)
+  3.74 s   -26.0 dB  footstep_concrete_001.ogg  boots far off, through the window (flight 1)
+  3.99 s   -15.0 dB  swish-9.wav  whip pan
+  4.08 s   -26.0 dB  amb_outdoor1_loop.ogg  street: morning
+  4.78 s   -15.0 dB  drop_001.ogg  APRIL 1940 label
+  7.34 s   -15.0 dB  tick_002.ogg  MAX VON LAUE label
+  7.92 s   -15.0 dB  tick_001.ogg  JAMES FRANCK label
+  9.64 s   -15.0 dB  drop_002.ogg  BOHR'S INSTITUTE label
+ 10.54 s   -16.0 dB  handleCoins.ogg  Bohr lifts Laue's medal from its case
+ 12.46 s   -14.0 dB  error_004.ogg  SERIOUS OFFENCE label
+ 13.80 s   -17.0 dB  glass_005.ogg  glint on the engraved name
+ 15.70 s   -15.0 dB  drop_003.ogg  GEORGE DE HEVESY label
+ 18.17 s   -14.0 dB  error_004.ogg  COULD BE DUG UP label
+ 18.60 s   -15.0 dB  swish-4.wav  whip pan
+ 18.69 s   -29.0 dB  loop_bubbles_1.ogg  flask bubbling
+ 19.15 s   -15.0 dB  glass_001.ogg  bottle lifted
+ 19.84 s   -16.0 dB  sfx100v2_loop_water_01.ogg  acid poured into the flask
+ 20.10 s   -15.0 dB  drop_002.ogg  AQUA REGIA label
+ 21.10 s   -14.0 dB  glass_003.ogg  bottle set down
+ 25.42 s   -15.0 dB  error_002.ogg  STILL SOLID label
+ 27.35 s   -15.0 dB  swish-7.wav  whip pan
+ 27.44 s   -25.0 dB  amb_outdoor1_loop.ogg  street: the column passes
+ 27.44 s   -14.0 dB  footstep_concrete_000.ogg  boots on the cobbles (flight 5)
+ 27.49 s   -16.0 dB  footstep_concrete_001.ogg  boots on the cobbles (flight 5)
+ 27.80 s   -14.0 dB  footstep_concrete_001.ogg  boots on the cobbles (flight 5)
+ 27.85 s   -16.0 dB  footstep_concrete_002.ogg  boots on the cobbles (flight 5)
+ 28.16 s   -14.0 dB  footstep_concrete_002.ogg  boots on the cobbles (flight 5)
+ 28.21 s   -16.0 dB  footstep_concrete_003.ogg  boots on the cobbles (flight 5)
+ 28.52 s   -14.0 dB  footstep_concrete_003.ogg  boots on the cobbles (flight 5)
+ 28.57 s   -16.0 dB  footstep_concrete_004.ogg  boots on the cobbles (flight 5)
+ 28.88 s   -14.0 dB  footstep_concrete_004.ogg  boots on the cobbles (flight 5)
+ 28.93 s   -16.0 dB  footstep_concrete_000.ogg  boots on the cobbles (flight 5)
+ 29.24 s   -14.0 dB  footstep_concrete_000.ogg  boots on the cobbles (flight 5)
+ 29.29 s   -16.0 dB  footstep_concrete_001.ogg  boots on the cobbles (flight 5)
+ 29.44 s   -15.0 dB  swish-2.wav  whip pan
+ 29.53 s   -26.0 dB  footstep_concrete_000.ogg  boots far off, through the window (flight 6)
+ 29.53 s   -24.0 dB  loop_bubbles_1.ogg  flask bubbling as the medals dissolve
+ 29.58 s   -28.0 dB  footstep_concrete_001.ogg  boots far off, through the window (flight 6)
+ 29.89 s   -26.0 dB  footstep_concrete_001.ogg  boots far off, through the window (flight 6)
+ 29.94 s   -28.0 dB  footstep_concrete_002.ogg  boots far off, through the window (flight 6)
+ 30.25 s   -26.0 dB  footstep_concrete_002.ogg  boots far off, through the window (flight 6)
+ 30.30 s   -28.0 dB  footstep_concrete_003.ogg  boots far off, through the window (flight 6)
+ 30.61 s   -26.0 dB  footstep_concrete_003.ogg  boots far off, through the window (flight 6)
+ 30.66 s   -28.0 dB  footstep_concrete_004.ogg  boots far off, through the window (flight 6)
+ 30.97 s   -26.0 dB  footstep_concrete_004.ogg  boots far off, through the window (flight 6)
+ 31.02 s   -28.0 dB  footstep_concrete_000.ogg  boots far off, through the window (flight 6)
+ 31.33 s   -26.0 dB  footstep_concrete_000.ogg  boots far off, through the window (flight 6)
+ 31.38 s   -28.0 dB  footstep_concrete_001.ogg  boots far off, through the window (flight 6)
+ 31.69 s   -26.0 dB  footstep_concrete_001.ogg  boots far off, through the window (flight 6)
+ 31.73 s   -28.0 dB  footstep_concrete_002.ogg  boots far off, through the window (flight 6)
+ 34.14 s   -15.0 dB  confirmation_002.ogg  ONLY LIQUID label
+ 36.62 s   -12.0 dB  glass_004.ogg  flask set on the shelf
+ 37.63 s   -18.0 dB  doorOpen_1.ogg  drawer pulled open
+ 38.58 s   -14.0 dB  bookFlip1.ogg  papers searched
+ 39.28 s   -15.0 dB  bookFlip3.ogg  papers searched
+ 41.19 s   -15.0 dB  confirmation_001.ogg  IN SOLUTION label
+ 41.74 s   -15.0 dB  bookPlace2.ogg  a notebook dropped back
+ 43.82 s   -15.0 dB  drop_001.ogg  AQUA REGIA label
+ 44.30 s   -21.0 dB  tick_002.ogg  a gold atom pulled into the acid
+ 44.63 s   -21.0 dB  tick_001.ogg  a gold atom pulled into the acid
+ 44.80 s   -15.0 dB  drop_002.ogg  GOLD ATOMS label
+ 44.97 s   -21.0 dB  tick_002.ogg  a gold atom pulled into the acid
+ 45.30 s   -21.0 dB  tick_001.ogg  a gold atom pulled into the acid
+ 45.64 s   -21.0 dB  tick_002.ogg  a gold atom pulled into the acid
+ 45.97 s   -21.0 dB  tick_001.ogg  a gold atom pulled into the acid
+ 46.31 s   -21.0 dB  tick_002.ogg  a gold atom pulled into the acid
+ 46.64 s   -21.0 dB  tick_001.ogg  a gold atom pulled into the acid
+ 46.98 s   -21.0 dB  tick_002.ogg  a gold atom pulled into the acid
+ 47.31 s   -21.0 dB  tick_001.ogg  a gold atom pulled into the acid
+ 47.65 s   -21.0 dB  tick_002.ogg  a gold atom pulled into the acid
+ 47.70 s   -15.0 dB  drop_003.ogg  IN THE LIQUID label
+ 47.98 s   -21.0 dB  tick_001.ogg  a gold atom pulled into the acid
+ 48.32 s   -21.0 dB  tick_002.ogg  a gold atom pulled into the acid
+ 48.65 s   -21.0 dB  tick_001.ogg  a gold atom pulled into the acid
+ 48.80 s   -14.0 dB  error_004.ogg  SHAPE: GONE label
+ 49.94 s   -13.0 dB  confirmation_003.ogg  GOLD: STILL THERE label, the atoms glow
+ 51.70 s   -15.0 dB  confirmation_001.ogg  GOLD RECOVERED label
+ 52.46 s   -15.0 dB  drop_004.ogg  NOBEL FOUNDATION label
+ 53.08 s   -16.0 dB  creak2.ogg  the press bar swings
+ 53.63 s    -5.0 dB  impactMetal_heavy_002.ogg  the press strikes the medal
+ 53.78 s   -15.0 dB  glass_006.ogg  glint on the new medal
+ 54.15 s   -24.0 dB  applause-clapping-church-crowd-immersive.wav  applause in the hall
+ 55.26 s   -15.0 dB  drop_001.ogg  1952 label
+ 56.72 s   -13.0 dB  confirmation_003.ogg  SAME GOLD label and glint

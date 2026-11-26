@@ -21,7 +21,7 @@ The look is matched to one video, Segment Zero's train Short, measured in `resea
 - **Build** (measured, in head diameters D): head 1.0, torso 0.8 tall by 0.77 wide, legs 1.0, arms 1.0, no neck. Limbs are ink lines 0.03 D thick: one sharp elbow, knee-less legs that are straight when standing and bow into one arc to sit, kneel, climb or run. Ball hands, dash feet.
 - **Shading:** two flat tones (the dark one about 0.92 of the lit one) that take the colour of the scene light. Ink line `#130c10`, about 3% of D, on head, torso, hats and held props.
 - **Face:** ink features on the head that slide as it turns. 13 named expressions in `face.js`; the default is half-lidded. Expressions swap in one frame.
-- **Costume** is drawn onto the torso (`wardrobe.js`: plain, suit, uniform, overalls, flight, labcoat). Hats, goggles and glasses are modelled, shaded objects with the ink line.
+- **Costume** is drawn onto the torso (`wardrobe.js`: plain, suit, uniform, overalls, flight, labcoat, robe, dress: a printed dress under a cardigan). `wrinkles: true` gives an old face (crow's feet, smile lines). Hats, goggles and glasses are modelled, shaded objects with the ink line.
 - **Motion:** a scissor walk on straight legs, a lean of the whole body for emphasis, no squash and stretch. Added on top: blinks, a little anticipation and overshoot on gestures, trailing scarf tails, mouth flaps on a spoken line (`.says()`).
 - **Size in frame:** 35 to 50% of frame height when they act; 24% in a wide.
 
@@ -32,7 +32,7 @@ The look is matched to one video, Segment Zero's train Short, measured in `resea
 - `core.js` owns the skeleton, the pose format and the joint solving. It knows nothing about looks.
 - A **skin** (`skins/*.js`) gives bone lengths and draws on the solved joints. `skins/stick.js` is the house stickman; `skins/tin.js` is a tin robot that exists to prove actions do not depend on a look.
 - `timeline.js`: a scene writes one line per action, timed to a narration word: `wald.at(W.counted).tap(hole, [0.45, 0.95]).then.point(engine).face('smug')`. Positions are in the place's own space. Everything is a pure function of time.
-- `actions.js`: stand, walkTo, runTo, turnTo, sit, kneel, climbTo, fall, point, wave, pickUp, carry, putDown, pour, pullLever, hammer, write, laugh, shrug, flinch, facepalm, cheer, nod, shakeHead, gasp (plus hold, reach, tap, lookAt, handsOnHips). A new action is added there once and every skin can do it.
+- `actions.js`: stand, walkTo, runTo, turnTo, sit, kneel, climbTo, fall, point, wave, pickUp, carry, putDown, pour, pullLever, hammer, write, laugh, shrug, flinch, facepalm, cheer, nod, shakeHead, gasp (plus hold, reach, tap, lookAt, handsOnHips, swing, ride: on a bicycle, with the actor put in the bicycle's group). A new action is added there once and every skin can do it.
 - Check a change without rendering a video: `bun test` (maths) and `node tools/gym.mjs` (the action reel and sheet in `engine/out-gym/`), both in `engine/`.
 
 ## Camera and editing (the user's choice, 2026-11-26)

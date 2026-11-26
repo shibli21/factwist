@@ -1,103 +1,103 @@
 1
-00:00:00,000 --> 00:00:04,030
+00:00:00,000 --> 00:00:04,190
 Roman builders left white lumps all through their concrete, and experts called it sloppy mixing.
 
 2
-00:00:04,220 --> 00:00:06,010
+00:00:04,420 --> 00:00:06,190
 You see, Roman concrete is a puzzle.
 
 3
-00:00:06,000 --> 00:00:10,090
+00:00:06,180 --> 00:00:10,270
 The Pantheon in Rome has the largest concrete dome in the world with no steel inside it.
 
 4
-00:00:10,160 --> 00:00:12,290
+00:00:10,300 --> 00:00:12,450
 It has stood for nearly nineteen hundred years.
 
 5
-00:00:12,560 --> 00:00:15,310
+00:00:12,840 --> 00:00:15,490
 Many modern concrete structures crumble after a few decades.
 
 6
-00:00:15,680 --> 00:00:19,210
+00:00:15,840 --> 00:00:19,390
 On a Roman building site, a worker shovels dry quicklime straight into the mix.
 
 7
-00:00:19,300 --> 00:00:20,470
+00:00:19,480 --> 00:00:20,630
 It hisses and steams.
 
 8
-00:00:20,480 --> 00:00:21,350
+00:00:20,640 --> 00:00:21,530
 A doubter scoffs.
 
 9
-00:00:21,380 --> 00:00:23,490
+00:00:21,560 --> 00:00:23,670
 Soak it first, or you'll get lumps.
 
 10
-00:00:23,580 --> 00:00:24,590
+00:00:23,800 --> 00:00:24,750
 He gets lumps.
 
 11
-00:00:24,680 --> 00:00:28,390
+00:00:24,840 --> 00:00:28,550
 Centuries later, scientists found those lumps everywhere, and sided with the doubter.
 
 12
-00:00:28,260 --> 00:00:28,850
+00:00:28,400 --> 00:00:29,010
 Lazy mixing.
 
 13
-00:00:28,600 --> 00:00:32,170
+00:00:28,760 --> 00:00:32,350
 Then Admir Masic, a professor at MIT, asked a simple question.
 
 14
-00:00:32,260 --> 00:00:34,470
+00:00:32,420 --> 00:00:34,630
 Why would such careful builders be so careless?
 
 15
-00:00:34,660 --> 00:00:37,530
+00:00:34,820 --> 00:00:37,710
 His team tested Roman concrete from an old city wall near Rome.
 
 16
-00:00:37,640 --> 00:00:39,330
+00:00:37,820 --> 00:00:39,510
 The lumps had formed in great heat.
 
 17
-00:00:39,340 --> 00:00:40,650
+00:00:39,460 --> 00:00:40,870
 That pointed to quicklime.
 
 18
-00:00:40,400 --> 00:00:43,630
+00:00:40,620 --> 00:00:43,790
 So they made their own lumpy concrete, cracked it, and ran water through the crack.
 
 19
-00:00:43,740 --> 00:00:46,310
+00:00:43,900 --> 00:00:46,510
 Within a month, the crack had sealed itself, and the water stopped.
 
 20
-00:00:46,480 --> 00:00:48,510
+00:00:46,680 --> 00:00:48,710
 A sample with no lumps just kept on leaking.
 
 21
-00:00:48,620 --> 00:00:49,210
+00:00:48,820 --> 00:00:49,430
 Here is why.
 
 22
-00:00:49,340 --> 00:00:50,810
+00:00:49,540 --> 00:00:51,030
 A crack runs through the nearest lump.
 
 23
-00:00:50,720 --> 00:00:52,310
+00:00:50,980 --> 00:00:52,530
 Water gets in and dissolves the lime.
 
 24
-00:00:52,380 --> 00:00:54,350
+00:00:52,600 --> 00:00:54,590
 The lime hardens again, and plugs the gap.
 
 25
-00:00:54,300 --> 00:00:55,570
+00:00:54,540 --> 00:00:55,830
 The lumps were never a mistake.
 
 26
-00:00:55,540 --> 00:00:56,510
+00:00:55,820 --> 00:00:56,750
 They were the repair kit.

@@ -1,6 +1,6 @@
 # YouTube upload: 012-roman-concrete
 
-Files (after the central render): `out/final.mp4` (1080x1920, 30 fps, 56.9 s, burned-in captions), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
+Files (after the central render): `out/final.mp4` (1080x1920, 30 fps, 57.2 s, burned-in captions), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (38 characters)
 
@@ -45,4 +45,4 @@ why rome's lumpy concrete heals itself, roman concrete, self healing concrete, l
 - The worker's shovel still does not read as a clean scoop-and-tip; the lime now falls from the blade.
 - The opening is a close-up: the expert's head fills much of the frame.
 - The car park and its BUILT 1975 plaque are an invented stand-in for "a few decades", not a real structure.
-- The narration runs at 228 wpm, a little above the channel's 215 to 220 target.
+- The narration runs at 227 wpm, a little above the channel's 215 to 220 target.

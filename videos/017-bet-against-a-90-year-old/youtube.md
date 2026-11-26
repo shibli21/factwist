@@ -1,6 +1,6 @@
 # YouTube upload: 017-bet-against-a-90-year-old
 
-Files: `out/final.mp4` (1080x1920, 30 fps, about 63 s, burned-in captions; not rendered yet: the narration is not made yet and the full render is queued centrally), `out/thumbnail.jpg` (1080x1920, made in phase 2), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 57.7 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920, made in phase 2), `out/captions.en.srt`.
 
 ## Title (28 characters)
 
@@ -28,8 +28,8 @@ the bet against a 90 year old, jeanne calment, oldest person ever, en viager, li
 
 ## Thumbnail
 
-- Made in phase 2 with `node tools/thumbnail.mjs 017-bet-against-a-90-year-old --frame N --text "..."` (in `engine/`); the exact command goes here.
-- Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. If the option is missing, pick the frame in the frame selector.
+- Frame 705 (0:23.5): Calment, 100, on her bicycle with the `100` pill, past her door. Made with `node tools/thumbnail.mjs 017-bet-against-a-90-year-old --frame 705 --text "HE BET SHE'D|DIE *SOON*"` (in `engine/`). Frame 66 (the envelope at her door) was tried and is weaker.
+- Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. If the option is missing, pick the frame at about 0:23.5 in the frame selector.
 
 ## Settings
 
@@ -38,7 +38,10 @@ the bet against a 90 year old, jeanne calment, oldest person ever, en viager, li
 - Visibility: not uploaded yet.
 - Pinned comment: source link https://www.guinnessworldrecords.com/news/2024/2/oldest-person-ever-122-year-old-jeanne-calments-extraordinary-life-765016 (Guinness on Jeanne Calment and the viager).
 
-## Known faults (phase 1: checked on stills only; no narration, no sound, nobody has watched it in motion)
+## Known faults (checked on stills, one frame a second and at the beats, and one 3 s motion test; nobody has watched it in motion at full length or listened to it)
 
-- Every time is an estimate at 218 wpm until the narration exists.
-- She is shown smoking at 109 in her flat (the script's "until 117" is said over it); at 117 she lived in the home.
+- The narration runs at 240 wpm, above the 215 to 220 house pace. The transcript has "flower" where the script says "flat": listen before upload.
+- The Christmas flight shows the widow small (about a fifth of the frame height) while "He was 77. She was 120." is said; she is close only for "keep paying".
+- The office flight's two-shots keep Calment near the left edge; at "Then the flat was his" the camera is on Raffray and she is cut by the frame edge.
+- At 109 she is shown smoking in her flat while "until she was 117" is said; at 117 she lived in the home.
+- The reveal's first second (the wide on the balance) is a little dark and empty at the bottom; the mix is not normalised or measured yet (the full mix runs after the central render).

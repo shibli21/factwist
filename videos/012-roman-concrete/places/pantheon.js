@@ -164,7 +164,7 @@ export function buildPantheon() {
   const dust = puffs();
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], 0.04, e.pos[2]], { count: 2, size: 0.2, color: '#b8b0a6', life: 0.5, spread: 0.18, opacity: 0.25, seed: Math.round(e.t * 100) });
-  const stars = glint([{ at: [6, topY - 0.6, RZ + 9.5], size: 1.6, t0: 8.1 }, { at: [0, topY + 0.1, RZ + 2.7], size: 1.4, t0: 9.3 }, { at: [FX, 10.15, FZ], size: 0.8, t0: 6.4 }]);
+  const stars = glint([{ at: [6, topY - 0.6, RZ + 9.5], size: 1.6, t0: 8.28 }, { at: [0, topY + 0.1, RZ + 2.7], size: 1.4, t0: 9.5 }, { at: [FX, 10.15, FZ], size: 0.8, t0: 6.58 }]);
   g.add(stars.g);
   timed.push((t) => { dust.update(t); stars.update(t); jets.forEach((j) => j.update(t)); });
 

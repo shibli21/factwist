@@ -27,7 +27,7 @@ const STAGE = {
   sunDir: dir(40, 50), sun: '#e2eaff', sunI: 3.0,
   top: '#0e1838', hor: '#33498e', gnd: '#0c1022', glow: 0.5, disc: 0, envI: 1.35,
   haze: '#0d1430', hazeD: 0.01, charTint: '#eef2ff', charShadow: [0.66, 0.68, 0.84],
-  bloom: 0.95, exposure: 1.08, sat: 1.1,
+  bloom: 0.95, exposure: 1.32, sat: 1.1,
 };
 const MS = 0.022, MY = 1.42;              // the model's scale and the height of its deck
 const FACE = [9, 1.6, 0], R = 1.2;        // the cable section's cut face
@@ -212,25 +212,25 @@ export function buildReveal() {
   // ---- cameras ----
   const shots = [
     { name: 'reveal: four main cables, 5,000+ wires each, about six times as strong', from: CUT.s6, to: CUT.s7, in: 'flash', mood: STAGE, shadow: 12, hazeD: 0.01,
-      T: [CUT.s6, 42.0, 43.3, 44.2, 45.0, 46.0, 47.4, 48.6, CUT.s7],
-      pos: [[3.6, 3.2, 3.4], [3.0, 2.9, 2.9], [2.6, 2.75, 2.6], [8.6, 3.6, 3.2], [12.6, 2.0, 0.6], [13.2, 2.0, 1.3], [13.8, 2.1, 4.6], [14.1, 2.1, 4.7], [14.3, 2.15, 4.8]],
-      look: [[0.2, 1.55, -0.3], [0.2, 1.6, -0.25], [0.1, 1.65, -0.2], [FACE[0], 1.8, 0.3], [FACE[0], FACE[1], 0.05], [FACE[0], 1.5, 0.6], [BLOCKS[0], 1.1, BLOCKS[2] - 0.3], [BLOCKS[0], 1.15, BLOCKS[2] - 0.4], [BLOCKS[0], 1.15, BLOCKS[2] - 0.45]],
+      T: [CUT.s6, W.four, W.bundle - 0.3, W.bundle + 0.35, W.fiveThousand + 0.3, W.designer - 0.4, W.six + 0.05, W.needed, CUT.s7],
+      pos: [[3.6, 3.2, 3.4], [3.0, 2.9, 2.9], [2.6, 2.75, 2.6], [10.6, 4.2, 3.8], [12.6, 2.0, 0.6], [13.2, 2.0, 1.3], [13.8, 2.1, 4.6], [14.1, 2.1, 4.7], [14.3, 2.15, 4.8]],
+      look: [[0.2, 1.55, -0.3], [0.2, 1.6, -0.25], [0.1, 1.65, -0.2], [FACE[0], 1.7, 0.1], [FACE[0], FACE[1], 0.05], [FACE[0], 1.5, 0.6], [BLOCKS[0], 1.1, BLOCKS[2] - 0.3], [BLOCKS[0], 1.15, BLOCKS[2] - 0.4], [BLOCKS[0], 1.15, BLOCKS[2] - 0.45]],
       fov: [36, 35, 34, 36, 34, 36, 38, 37, 36], focus: [4.9, 4.2, 3.7, 4.4, 3.65, 4.4, 4.9, 5.1, 5.3], K: 55, band: 0.06 },
     { name: 'reveal: 1878, a supplier is caught slipping in bad wire; 150 wires added to every cable', from: CUT.s7, to: CUT.s8, in: 'whip', dir: -1, mood: STAGE, shadow: 12, hazeD: 0.01,
-      T: [CUT.s7, 51.2, 52.3, 53.6, 54.8, CUT.s8],
+      T: [CUT.s7, W.caught + 0.3, W.bad - 0.1, W.builders, W.hundredFifty + 0.6, CUT.s8],
       pos: [[TAB[0] + 1.9, 1.6, TAB[2] + 6.8], [TAB[0] + 1.5, 1.6, TAB[2] + 6.3], [12.9, 1.75, 0.5], [13.6, 2.0, 0.4], [13.0, 1.9, 0.6], [12.6, 1.85, 0.55]],
       look: [[TAB[0] - 0.5, 1.0, TAB[2] + 0.4], [TAB[0] - 0.6, 1.0, TAB[2] + 0.5], [FACE[0], FACE[1] - 0.15, 0], [FACE[0], FACE[1], 0], [FACE[0], FACE[1], 0], [FACE[0], FACE[1], 0]],
       fov: [36, 36, 36, 36, 35, 34], focus: [6.9, 6.2, 3.9, 4.6, 4.0, 3.6], K: 60, band: 0.06 },
   ];
   const labels = [
-    ['4 MAIN CABLES', { at: [-0.6, MY + 1.0, -0.4], from: W.four, to: 43.3, size: 0.06, rim: '#ffd27a' }],
-    ['5,000+ STEEL WIRES', { at: [FACE[0], FACE[1] + R + 0.45, 0], from: W.fiveThousand, to: 46.0, size: 0.055 }],
-    ['JOHN ROEBLING', { at: [BLOCKS[0], 2.6, BLOCKS[2] - 0.3], from: W.designer, to: 47.2, size: 0.05, rim: '#ffd27a' }],
+    ['4 MAIN CABLES', { at: [-0.6, MY + 1.0, -0.4], from: W.four, to: W.bundle - 0.3, size: 0.06, rim: '#ffd27a' }],
+    ['5,000+ STEEL WIRES', { at: [FACE[0], FACE[1] + R + 0.45, 0], from: W.fiveThousand, to: W.designer - 0.4, size: 0.055 }],
+    ['JOHN ROEBLING', { at: [BLOCKS[0], 2.6, BLOCKS[2] - 0.3], from: W.designer, to: W.six - 0.1, size: 0.05, rim: '#ffd27a' }],
     ['NEEDED', { at: [BLOCKS[0] + 0.1, 0.17, BLOCKS[2] + 0.75], from: T_BLOCK1 + 0.15, to: CUT.s7 - 0.05, size: 0.04, rim: '#59d8ff' }],
     ['ABOUT 6x', { at: [BLOCKS[0], 2.45, BLOCKS[2] - 0.2], from: W.six, to: CUT.s7 - 0.05, size: 0.07, rim: '#ffd27a', icon: 'tri' }],
-    ['1878', { at: [TAB[0] + 0.3, 2.5, TAB[2]], from: CUT.s7 + 0.1, to: 51.4, size: 0.065, rim: '#ffd27a' }],
-    ['BAD WIRE', { at: [TAB[0] + 0.6, 1.5, TAB[2] + 1.0], from: W.bad - 0.6, to: 51.5, size: 0.05, rim: '#ff6b5a', icon: 'x' }],
-    ['BAD WIRE', { at: [FACE[0], FACE[1] - 0.55, 0.3], from: W.bad, to: 53.4, size: 0.05, rim: '#ff6b5a', icon: 'x' }],
+    ['1878', { at: [TAB[0] + 0.3, 2.5, TAB[2]], from: CUT.s7 + 0.1, to: W.bad - 0.1, size: 0.065, rim: '#ffd27a' }],
+    ['BAD WIRE', { at: [TAB[0] + 0.6, 1.5, TAB[2] + 1.0], from: W.supplier + 0.5, to: W.bad - 0.2, size: 0.05, rim: '#ff6b5a', icon: 'x' }],
+    ['BAD WIRE', { at: [FACE[0], FACE[1] - 0.55, 0.3], from: W.bad, to: W.builders, size: 0.05, rim: '#ff6b5a', icon: 'x' }],
     ['+150 WIRES', { at: [FACE[0], FACE[1] + R + 0.35, 0], from: W.hundredFifty, to: CUT.s8 - 0.05, size: 0.06, icon: 'tick' }],
   ];
   return {

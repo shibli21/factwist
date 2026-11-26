@@ -1,30 +1,30 @@
 # The Bet Against a 90-Year-Old
 
-Factwist video 017, made from the backlog on 2026-11-26 in the Glossy Toy look. Format: the hidden system (an odd French contract, the viager) told through a mocked maker in reverse (the clever buyer who loses). Hook formula: the baffling act ("A lawyer agreed to pay a ninety-year-old woman every month until she died, just to get her flat."), then "You see,". 227 words (`voiceover.txt`, locked). Narration: the locked Fenrir style (preset `fenrir`), **not made yet** (Gemini's daily limit). Video length so far: 62.97 s (1889 frames at 30 fps), an estimate. Title is 28 characters.
+Factwist video 017, made from the backlog on 2026-11-26 in the Glossy Toy look. Format: the hidden system (an odd French contract, the viager) told through a mocked maker in reverse (the clever buyer who loses). Hook formula: the baffling act ("A lawyer agreed to pay a ninety-year-old woman every month until she died, just to get her flat."), then "You see,". 227 words (`voiceover.txt`, locked). Narration: the locked Fenrir style (preset `fenrir`: Gemini Fenrir, raised one semitone, pauses cut to 0.06 s), one request (made by the orchestrator); 56.84 s from first word to last, 240 wpm. Video length: 57.67 s (1730 frames at 30 fps). Title is 28 characters.
 
-Status: script locked. Phase 1 of the two-phase build (`docs/builder-brief.md`) is done: places, acting, flights and labels. **Every time below is an estimate** at 218 words a minute from the first word at 0.0 s (word i at i x 60 / 218 s), not a measured time. Phase 2 puts the real word times from `sentence_times.json` into `W` and `CUT` in `timing.json` (the `W` keys are named after their words), re-checks the stills and writes `sounds.py`.
+Status: script, narration and timing locked. Built in two phases (`docs/builder-brief.md`): the picture first on estimated word times, then retimed to the real ones from `sentence_times.json` (`W` and `CUT` in `timing.json`). Four times inside spoken numbers are interpolated, because the transcriber gives one time to a whole number: "nine" (25.8 s, in "a hundred and nine"), "seventeen" (29.9), "twenty" (36.95) and "twenty-two" (52.1).
 
-## Beats (estimated times)
+## Beats (real times from `sentence_times.json`)
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 4.95 | A lawyer agreed to pay a ninety-year-old woman every month until she died, just to get her flat. | 1 street: the envelope at her door, up to her flat |
-| Setup | 4.95 to 8.53 | You see, in 1965, in Arles, France, Jeanne Calment had no family left. | 2 flat, 1965 |
-| The deal | 8.53 to 17.89 | So she sold her flat to a lawyer, André-François Raffray, the French way. He would pay her two thousand five hundred francs a month for as long as she lived. Then the flat was his. | 3 office, 1965 |
-| The doubter's sum | 18.17 to 22.84 | She was ninety. He was forty-seven. He did the maths. A few years, at most. A bargain. | 3 office |
-| It does not work | 22.84 to 26.70 | The envelopes went out. She turned a hundred, and was still riding her bicycle. | 4 street, 1975 |
-| Escalation | 26.70 to 33.30 | She turned a hundred and nine, still living on her own. She smoked a cigarette after meals until she was a hundred and seventeen. | 5 flat, 1984 |
-| Escalation | 33.30 to 34.95 | And the envelopes kept going out. | 6 office, about 1990 |
-| Twist | 34.95 to 41.56 | Then, on Christmas Day, 1995, the lawyer died. He was seventy-seven. She was a hundred and twenty. And his widow had to keep paying. | 7 street, Christmas 1995 |
-| Mechanism reveal | 41.56 to 56.70 | Here is the trick. A French life sale is a bet on one date: the day the seller dies. Every month she lives, the buyer pays again. The contract follows her life, not his. So the debt passed to his family. In the end, they paid her more than double what the flat was worth. | 8 reveal stage |
-| Last line | 56.70 to 62.48 | She lived to a hundred and twenty-two, the oldest person ever recorded. Her verdict? In life, one sometimes makes bad deals. | 9 her 122nd birthday |
+| Hook | 0.00 to 4.12 | A lawyer agreed to pay a ninety-year-old woman every month until she died, just to get her flat. | 1 street: the envelope at her door, up to her flat |
+| Setup | 4.50 to 8.64 | You see, in 1965, in Arles, France, Jeanne Calment had no family left. | 2 flat, 1965 |
+| The deal | 8.84 to 17.00 | So she sold her flat to a lawyer, André-François Raffray, the French way. He would pay her two thousand five hundred francs a month for as long as she lived. Then the flat was his. | 3 office, 1965 |
+| The doubter's sum | 17.34 to 21.34 | She was ninety. He was forty-seven. He did the maths. A few years, at most. A bargain. | 3 office |
+| It does not work | 21.76 to 24.52 | The envelopes went out. She turned a hundred, and was still riding her bicycle. | 4 street, 1975 |
+| Escalation | 24.90 to 30.3 | She turned a hundred and nine, still living on her own. She smoked a cigarette after meals until she was a hundred and seventeen. | 5 flat, 1984 |
+| Escalation | 30.52 to 31.80 | And the envelopes kept going out. | 6 office, about 1990 |
+| Twist | 31.98 to 38.52 | Then, on Christmas Day, 1995, the lawyer died. He was seventy-seven. She was a hundred and twenty. And his widow had to keep paying. | 7 street, Christmas 1995 |
+| Mechanism reveal | 38.84 to 50.74 | Here is the trick. A French life sale is a bet on one date: the day the seller dies. Every month she lives, the buyer pays again. The contract follows her life, not his. So the debt passed to his family. In the end, they paid her more than double what the flat was worth. | 8 reveal stage |
+| Last line | 50.94 to 56.84 | She lived to a hundred and twenty-two, the oldest person ever recorded. Her verdict? In life, one sometimes makes bad deals. | 9 her 122nd birthday |
 
 ## Rulebook check
 
-- Hook: 18 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," at about 5.0 s.
-- Stakes and the doubter's sum by 22.8 s ("A few years, at most. A bargain."): the buyer is the one who laughs, and it is his own bet.
-- Escalation in three steps (100, 109, 117), the twist on Christmas Day 1995 at about 35 s, the reveal from about 41.6 s (the last third), the last line her own words.
-- 227 words (target 210 to 230); about 62.5 s of speech at 218 wpm (target 55 to 70). The real length comes with the narration.
+- Hook: 18 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," at 4.50 s.
+- Stakes and the doubter's sum by 21.3 s ("A few years, at most. A bargain."): the buyer is the one who laughs, and it is his own bet.
+- Escalation in three steps (100, 109, 117), the twist on Christmas Day 1995 at 32.0 s, the reveal from 38.8 s (the last third), the last line her own words, ending 0.8 s before the video does.
+- 227 words (target 210 to 230); 57.67 s (target 55 to 70). The Fenrir take came back at 240 wpm, above the 215 to 220 house pace; kept, since the narration is locked.
 - 9 place visits (target 6 to 10) and 8 joins (target 8 to 12). Two places are visited three and two times; never back to back.
 - No death on screen: Raffray's death is told on a Christmas street; his widow, in black, posts the envelope.
 - Title: "The Bet Against a 90-Year-Old", 28 characters.
@@ -63,6 +63,7 @@ Checked 2026-11-26 against `voiceover.txt` (copied from `facts.md`, which checke
 
 ## Wording to watch
 
+- **The take, by transcript only.** The transcriber wrote "Aral" (Arles), "Jean-Paul Montt" (Jeanne Calment), "André-François-Rafre" (Raffray), "He did the mass" (maths) and "what the flower was worth" (flat). The French names are a usual transcriber miss; "flower" for "flat" is worth a listen before upload. Nobody has listened to the take.
 - **"A lawyer"**: Raffray was a French notaire. Guinness says lawyer, AP says notary public. His desk plate on screen says `NOTAIRE`.
 - **"He did the maths. A few years, at most. A bargain."**: his thoughts are dramatised; the pricing logic (about 3 years) is real. The sum on his pad ("2 500 F x 12 mois x 3 ans ? = 90 000 F") is our illustration of that logic, not a document.
 - **"The envelopes went out"**: AP says "the monthly check". The postman, the letterbox and the envelopes are a picture of that.
@@ -72,19 +73,19 @@ Checked 2026-11-26 against `voiceover.txt` (copied from `facts.md`, which checke
 - **"So the debt passed to his family"**: the obligation passed to his widow (AP), with the family behind her; the reveal shows "his family" as three teal pawns.
 - **The reveal** is a model, not data: the balance tips when the envelopes pass the flat's value and then twice it; the timeline is to scale (1965 to 1997).
 
-## Shot list (nine flights, one per place visit; estimated times)
+## Shot list (nine flights, one per place visit)
 
 | # | Place | From to (s) | Join in | What happens |
 |---|---|---|---|---|
-| 1 | Street, her building | 0.00 to 4.83 | (start) | At her green door, Raffray (47) holds out an envelope on "pay"; she (90) takes it on "every month" (pill `EVERY MONTH`); smug nod on "died"; he looks and points up at her balcony as the camera cranes up to it (pill `HER FLAT`). |
-| 2 | Flat, 1965 | 4.83 to 8.41 | whip | The 1965 calendar (pill `1965`), Arles through the balcony doors (pill `ARLES, FRANCE`), left to her in the armchair (pill `JEANNE CALMENT`); she picks up a family photograph and looks at it, sad, on "no family left". |
-| 3 | Office, 1965 | 8.41 to 22.72 | flash | She signs the contract `VENTE EN VIAGER`; across to him and his plate `Me A.-F. RAFFRAY NOTAIRE` (pill `A.-F. RAFFRAY`), he points at the contract (pill `EN VIAGER`); he puts the envelope at her end of the desk (pill `2,500 F A MONTH`), she takes it, smiling (pill `FOR LIFE`); he lifts the key of her flat on "flat", glint; pills `90` and `47`; he writes his sums on the pad as the blank sheet slides off it (pill `A FEW YEARS`); both smug, pill `A BARGAIN`. |
-| 4 | Street, 1975 | 22.72 to 26.58 | whip | The postman walks up and posts the envelope into her letterbox on "envelopes"; she rides past on her bicycle, aged 100 (pill `100` riding with her), the postman waves. |
-| 5 | Flat, 1984 | 26.58 to 33.18 | whip | Her cake with `109` (pill `109`); she blows out the nine candles on "nine", wisps; back to show the table laid for one (pill `ON HER OWN`); after the meal she takes a cigarette from the ashtray, one small puff, and puts it back (pill `UNTIL 117`). |
-| 6 | Office, about 1990 | 33.18 to 34.83 | whip | Raffray, grey now, adds one more envelope to the towers of them; the calendar says 1990. |
-| 7 | Street, Christmas 1995 | 34.83 to 41.44 | flash | Christmas lights across the street, a wreath on her door (pill `25 DEC 1995`); his widow in black walks down (pill `HE WAS 77`), looks up at her balcony (pill `SHE WAS 120`), and posts the envelope on "keep paying". |
-| 8 | Reveal | 41.44 to 56.58 | flash | A brass balance: her building on one pan (pill `LIFE SALE`, `THE FLAT`); the tear-off calendar with a glowing `?` (pill `ONE DATE`); envelopes land on the other pan (pill `EVERY MONTH`); along the timeline her gold thread carries the contract (pill `HER LIFE`), his blue thread stops at 1995 (pill `NOT HIS`), his family's teal thread takes over (pill `HIS FAMILY`); back to the balance as the envelopes flood past the flat's value (pill `FLAT'S VALUE`) and twice it (pill `MORE THAN 2×`) and it tips. |
-| 9 | Her 122nd birthday | 56.58 to 62.97 | whip | In the bright lounge of the home, her cake with `122` (pill `122`), a nurse claps, pill `OLDEST PERSON EVER RECORDED`; in on her face, smug, for her verdict, with a little shrug on "bad deals". |
+| 1 | Street, her building | 0.00 to 4.33 | (start) | At her green door, Raffray (47) holds out an envelope on "pay"; she (90) takes it on "every month" (pill `EVERY MONTH`); smug nod on "died"; he looks and points up at her balcony as the camera cranes up to it (pill `HER FLAT`). |
+| 2 | Flat, 1965 | 4.33 to 8.74 | whip | The 1965 calendar (pill `1965`), Arles through the balcony doors (pill `ARLES, FRANCE`), left to her in the armchair (pill `JEANNE CALMENT`); she picks up a family photograph and looks at it, sad, on "no family left". |
+| 3 | Office, 1965 | 8.74 to 21.56 | flash | She signs the contract `VENTE EN VIAGER`; across to him and his plate `Me A.-F. RAFFRAY NOTAIRE` (pill `A.-F. RAFFRAY`), he points at the contract (pill `EN VIAGER`); he puts the envelope at her end of the desk (pill `2,500 F A MONTH`), she takes it, smiling (pill `FOR LIFE`); he lifts the key of her flat on "flat", glint; pills `90` and `47`; he writes his sums on the pad as the blank sheet slides off it (pill `A FEW YEARS`); both smug, pill `A BARGAIN`. |
+| 4 | Street, 1975 | 21.56 to 24.71 | whip | The postman walks up and posts the envelope into her letterbox on "envelopes"; she rides past on her bicycle, aged 100 (pill `100` riding with her), the postman waves. |
+| 5 | Flat, 1984 | 24.71 to 30.42 | whip | Her cake with `109` (pill `109`); she blows out the nine candles on "nine", wisps; back to show the table laid for one (pill `ON HER OWN`); after the meal she takes a cigarette from the ashtray, one small puff, and puts it back (pill `UNTIL 117`). |
+| 6 | Office, about 1990 | 30.42 to 31.89 | whip | Raffray, grey now, adds one more envelope to the towers of them; the calendar says 1990. |
+| 7 | Street, Christmas 1995 | 31.89 to 38.68 | flash | Christmas lights across the street, a wreath on her door (pill `25 DEC 1995`); his widow in black walks down (pill `HE WAS 77`), looks up at her balcony (pill `SHE WAS 120`), and posts the envelope on "keep paying". |
+| 8 | Reveal | 38.68 to 50.84 | flash | A brass balance: her building on one pan (pill `LIFE SALE`, `THE FLAT`); the tear-off calendar with a glowing `?` (pill `ONE DATE`); envelopes land on the other pan (pill `EVERY MONTH`); along the timeline her gold thread carries the contract (pill `HER LIFE`), his blue thread stops at 1995 (pill `NOT HIS`), his family's teal thread takes over (pill `HIS FAMILY`); back to the balance as the envelopes flood past the flat's value (pill `FLAT'S VALUE`) and twice it (pill `MORE THAN 2×`) and it tips. |
+| 9 | Her 122nd birthday | 50.84 to 57.67 | whip | In the bright lounge of the home, her cake with `122` (pill `122`), a nurse claps, pill `OLDEST PERSON EVER RECORDED`; in on her face, smug, for her verdict, with a little shrug on "bad deals". |
 
 ## Place cards
 

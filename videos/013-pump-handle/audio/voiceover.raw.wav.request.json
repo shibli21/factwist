@@ -2,17 +2,38 @@
   "kind": "speech",
   "model": "gemini-3.8-flash-tts",
   "voice": "Fenrir",
-  "requested_at": "2026-11-25T21:06:53.526Z",
-  "request_id": "eb20eb94-8944-48f5-b9ab-a6b87da02bd3",
-  "text_sha256": "9ddb3c88a73be05466e7e826d6e9eb9ed6835c589816e776c525600a7ca06eec",
-  "status": "failed_or_unknown",
+  "requested_at": "2026-11-26T10:58:44.655Z",
+  "request_id": "edce6e19-8c2a-4545-9bc6-a734c16e8720",
+  "text_sha256": "d488a590feddfdd0b0c12abab52ebb6a35fe20fd0c0de332309d77d45ed04b4a",
+  "status": "complete",
   "attempts": [
     {
       "slot": "GEMINI_API_KEY",
       "fp": "cd19a480b2cb",
-      "status": 429
+      "status": 200
     }
   ],
-  "last_429": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10, model: gemini-3.8-flash-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h53m5.845414874s.",
-  "error": "Provider HTTP 429 on all usable keys: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10, model: gemini-3.8-flash-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h53m5.845414874s."
+  "key_slot": "GEMINI_API_KEY",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 312,
+    "candidatesTokenCount": 1869,
+    "totalTokenCount": 2181,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 312
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1869
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\013-pump-handle\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\013-pump-handle\\audio\\voiceover.raw.wav",
+  "sha256": "f425692a043367705f31d3e632504ef5be890d17d1de6b4881058746ec6a2645"
 }

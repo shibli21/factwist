@@ -7,8 +7,8 @@ Edit the lines below to adjust timing or levels and rerun; the picture is not re
 # low again under the reveal, fading only in the last second
 m.music(
     MUSIC,
-    [(0.00, -40), (0.30, -24), (12.3, -23), (13.9, -19), (15.4, -22), (24.5, -23), (40.4, -21), (43.5, -17), (48.2, -17),
-     (48.9, -24), (54.2, -24), (55.9, -23), (56.4, -24), (LENGTH, -60)],
+    [(0.00, -40), (0.30, -24), (12.52, -23), (14.1, -19), (15.56, -22), (24.66, -23), (40.62, -21), (43.66, -17), (48.4, -17),
+     (49.1, -24), (54.44, -24), (56.14, -23), (56.62, -24), (LENGTH, -60)],
     note="music bed, CC BY 4.0 Kevin MacLeod",
 )
 
@@ -29,26 +29,26 @@ m.place(BIRDS, CUT["s9"], -30, fade_in=0.3, fade_out=0.6, length=LENGTH - CUT["s
 for i, at in enumerate((CUT["s2"], CUT["s3"], CUT["s4"], CUT["s6"], CUT["s9"])):
     m.place(SWISH / f"swish-{(9, 7, 4, 9, 7)[i]}.wav", at - 0.09, -15, note="whip pan")
 
-# Flight 1 (0.00-5.88): the magnifier glints, SLOPPY MIXING?, the clerk laughs
+# Flight 1 (0.00-6.06): the magnifier glints, SLOPPY MIXING?, the clerk laughs
 m.place(UI / "glass_002.ogg", 1.10, -17, note="glint on the magnifier")
 m.place(UI / "error_004.ogg", W["sloppy"], -14, note="SLOPPY MIXING? label")
 m.place(LIB / "supergeek-laughter/ogalaughter_2.ogg", W["sloppy"] + 0.12, -20, fade_out=0.3, length=1.1, note="the clerk laughs")
 
-# Flight 2 (5.88-12.30): the Pantheon
+# Flight 2 (6.06-12.52): the Pantheon
 m.place(UI / "glass_001.ogg", 8.10, -18, note="glint on the dome")
 m.place(UI / "error_002.ogg", W["steel"], -13, note="NO STEEL label")
 m.place(UI / "drop_003.ogg", W["y1900"], -12, note="1,900 YEARS label")
 
-# Flight 3 (12.30-15.37): the chunk breaks off on "crumble" and smashes at the worker's feet (it lands 0.955 s later)
+# Flight 3 (12.52-15.54): the chunk breaks off on "crumble" and smashes at the worker's feet (it lands 0.955 s later)
 THUD = W["crumble"] + 0.955
 m.place(GEN / "sfx100v2_stones_01.ogg", W["crumble"], -12, note="concrete breaks away")
 m.place(IMPACT / "impactPunch_heavy_002.ogg", THUD, -6, note="chunk hits the ground")
 m.place(GEN / "sfx100v2_stones_02.ogg", THUD + 0.03, -11, note="rubble scatters")
 m.place(UI / "error_003.ogg", W["decades"] + 0.1, -15, note="A FEW DECADES label")
 
-# Flight 4 (15.37-24.51): the scoop, the lime into the mix, the hiss and steam, the scoff, SOAK IT FIRST, LUMPS
-LAND = 17.95 + 0.353
-m.place(GEN / "sfx100v2_stones_03.ogg", 16.85, -14, note="shovel into the quicklime")
+# Flight 4 (15.54-24.67): the scoop, the lime into the mix, the hiss and steam, the scoff, SOAK IT FIRST, LUMPS
+LAND = 18.15 + 0.353  # TIP in site.js, plus the fall
+m.place(GEN / "sfx100v2_stones_03.ogg", 17.01, -14, note="shovel into the quicklime")
 m.place(UI / "drop_001.ogg", W["quicklime"], -15, note="QUICKLIME label")
 m.place(WATER / "slime_04.ogg", LAND, -10, note="lime lands in the wet mix")
 m.place(GEN / "sfx100v2_air_01.ogg", W["hisses"] - 0.05, -9, fade_out=0.4, note="the lime hisses")
@@ -58,24 +58,24 @@ m.place(LIB / "supergeek-laughter/ogalaughter_2.ogg", W["scoffs"] - 0.05, -14, f
 m.place(UI / "drop_002.ogg", W["soak"], -14, note="SOAK IT FIRST! label")
 m.place(UI / "error_001.ogg", W["lumps2"], -13, note="LUMPS label")
 
-# Flight 5 (24.51-28.48): chalk rings on the lumps, LAZY MIXING
-for i, at in enumerate((25.05, 25.45, 25.72, 25.95, 26.15, 26.48)):
+# Flight 5 (24.67-28.64): chalk rings on the lumps, LAZY MIXING
+for i, at in enumerate((25.23, 25.65, 25.88, 26.13, 26.33, 26.64)):
     m.place(UI / f"scratch_00{i % 5 + 1}.ogg", at, -14, note="chalk ring round a lump")
 m.place(UI / "drop_004.ogg", W["everywhere"], -16, note="LUMPS EVERYWHERE label")
 m.place(UI / "error_005.ogg", W["sided"], -13, note="LAZY MIXING label")
 
-# Flight 6 (28.48-43.48): the lab
+# Flight 6 (28.64-43.64): the lab
 m.place(UI / "drop_001.ogg", W["masic"], -16, note="ADMIR MASIC label")
 m.place(RPG / "bookPlace1.ogg", W["tested"] + 0.05, -11, note="the Roman chunk set on the microscope stage")
-m.place(UI / "switch_002.ogg", 35.25, -17, note="monitor shows the lump")
-m.place(UI / "switch_005.ogg", 38.45, -14, note="monitor switches to the heat map")
+m.place(UI / "switch_002.ogg", 35.45, -17, note="monitor shows the lump")
+m.place(UI / "switch_005.ogg", 38.61, -14, note="monitor switches to the heat map")
 m.place(UI / "drop_003.ogg", W["heat"], -14, note="GREAT HEAT label")
 m.place(UI / "glass_004.ogg", W["quicklime2"], -15, note="glint on the quicklime jar")
-m.place(IMPACT / "impactMining_002.ogg", 42.10, -7, note="mallet cracks the lumpy cylinder")
+m.place(IMPACT / "impactMining_002.ogg", 42.24, -7, note="mallet cracks the lumpy cylinder")
 m.place(RPG / "metalClick.ogg", W["water"] + 0.05, -10, note="valve opens")
 m.place(WATER / "loop_water_02.ogg", W["water"] + 0.4, -20, fade_in=0.2, fade_out=0.2, length=CUT["s7"] - W["water"] - 0.4, loop=True, note="water runs onto the cylinders")
 
-# Flight 7 (43.48-48.44): a month later. Drips under both, then only under the one with no lumps
+# Flight 7 (43.64-48.64): a month later. Drips under both, then only under the one with no lumps
 m.place(WATER / "loop_water_02.ogg", CUT["s7"], -24, fade_out=0.3, length=CUT["s8"] - CUT["s7"], loop=True, note="water trickling")
 for k in range(16):
     at = CUT["s7"] + 0.15 + k * 0.3
@@ -84,22 +84,22 @@ for k in range(16):
     if k % 2 == 0:
         m.place(WATER / f"bubble_0{(k + 1) % 3 + 1}.ogg", at + 0.12, -20, note="drip (no lumps)")
 for i in range(4):
-    m.place(UI / "glass_00{}.ogg".format(i % 3 + 1), 44.35 + i * 0.13, -17, note="crystals fill the crack")
+    m.place(UI / "glass_00{}.ogg".format(i % 3 + 1), 44.51 + i * 0.13, -17, note="crystals fill the crack")
 m.place(UI / "confirmation_002.ogg", W["sealed"], -13, note="SEALED label")
 m.place(UI / "error_006.ogg", W["noLumps"], -14, note="STILL LEAKING label")
 
-# Flight 8 (48.44-54.20): the reveal
+# Flight 8 (48.64-54.44): the reveal
 m.place(IMPACT / "impactMining_000.ogg", W["crack"], -8, note="the crack runs down")
 m.place(GEN / "sfx100v2_stones_01.ogg", W["crack"] + 0.1, -14, note="crack grinding")
-m.place(UI / "drop_002.ogg", W["lump"], -15, note="LIME LUMP label")
+m.place(UI / "drop_002.ogg", W["lump"], -15, note="LIME label")
 m.place(WATER / "loop_water_03.ogg", W["water2"] - 0.1, -19, fade_in=0.2, fade_out=0.4, length=W["plugs"] - W["water2"] + 0.4, loop=True, note="water in the crack")
 m.place(WATER / "loop_bubbles_02.ogg", W["dissolves"], -21, fade_in=0.2, fade_out=0.3, length=1.2, loop=True, note="lime dissolves")
 for i in range(6):
     m.place(UI / "glass_00{}.ogg".format(i % 3 + 4), W["hardens"] + i * 0.18, -17, note="crystals grow")
 m.place(IMPACT / "impactPlate_light_001.ogg", W["plugs"], -11, note="gap plugged")
-m.place(UI / "confirmation_001.ogg", W["plugs"] + 0.05, -13, note="GAP PLUGGED label")
+m.place(UI / "confirmation_001.ogg", W["plugs"] + 0.05, -13, note="SEALED label")
 
-# Flight 9 (54.20-56.93): the worker pats the lumps in the wall
+# Flight 9 (54.44-57.23): the worker pats the lumps in the wall
 for at in (W["never"] - 0.05, W["mistake"] - 0.05, W["repair"]):
     m.place(IMPACT / "impactSoft_medium_001.ogg", at, -13, note="pat on the wall")
 m.place(UI / "drop_001.ogg", W["never"], -16, note="NOT A MISTAKE label")

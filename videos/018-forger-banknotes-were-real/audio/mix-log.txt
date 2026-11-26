@@ -1,0 +1,109 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -19.0 dB  sfx100v2_loop_machine_02.ogg  printing press running
+  0.51 s   -14.0 dB  bookFlip1.ogg  contract held up
+  0.62 s   -16.0 dB  impactPlate_light_000.ogg  sheet through the press
+  0.66 s   -15.0 dB  drop_002.ogg  FORGED label
+  1.92 s   -16.0 dB  impactPlate_light_001.ogg  sheet through the press
+  2.84 s   -11.0 dB  handleCoins.ogg  real money
+  2.94 s   -15.0 dB  drop_003.ogg  REAL MONEY label
+  3.22 s   -16.0 dB  impactPlate_light_002.ogg  sheet through the press
+  3.66 s   -15.0 dB  swish-9.wav  whip pan
+  3.75 s   -27.0 dB  amb_outdoor1_loop.ogg  street ambience
+  3.80 s   -13.0 dB  metalLatch.ogg  jail gate
+  4.00 s   -16.0 dB  footstep_concrete_000.ogg  Reis's footsteps on the calcada
+  4.36 s   -15.0 dB  drop_001.ogg  1924 label
+  4.38 s   -16.0 dB  footstep_concrete_001.ogg  Reis's footsteps on the calcada
+  4.76 s   -16.0 dB  footstep_concrete_002.ogg  Reis's footsteps on the calcada
+  4.88 s   -16.0 dB  drop_002.ogg  name label
+  5.14 s   -16.0 dB  footstep_concrete_003.ogg  Reis's footsteps on the calcada
+  5.52 s   -16.0 dB  footstep_concrete_004.ogg  Reis's footsteps on the calcada
+  8.23 s   -15.0 dB  swish-4.wav  whip pan
+  8.32 s   -20.0 dB  sfx100v2_loop_machine_02.ogg  printing press running
+  8.62 s   -15.0 dB  bookFlip2.ogg  printed sheet
+  8.90 s   -15.0 dB  drop_003.ogg  500 ESCUDOS label
+ 11.08 s   -24.0 dB  impactBell_heavy_001.ogg  soft ring on the sign
+ 11.88 s   -15.0 dB  swish-11.wav  whip pan
+ 12.12 s   -16.0 dB  bookFlip3.ogg  paper
+ 12.32 s   -22.0 dB  tick_001.ogg  pen scratch
+ 12.60 s   -22.0 dB  tick_001.ogg  pen scratch
+ 12.88 s   -22.0 dB  tick_001.ogg  pen scratch
+ 13.16 s   -22.0 dB  tick_001.ogg  pen scratch
+ 13.64 s    -9.0 dB  impactPunch_heavy_000.ogg  seal pressed on (study.js SEAL_T)
+ 13.69 s   -16.0 dB  drop_001.ogg  BANCO DE PORTUGAL label
+ 14.56 s   -18.0 dB  bookPlace1.ogg  forged order onto the pile
+ 14.78 s   -18.0 dB  bookPlace1.ogg  forged order onto the pile
+ 15.00 s   -18.0 dB  bookPlace1.ogg  forged order onto the pile
+ 15.02 s   -15.0 dB  drop_002.ogg  SECRET NEW BATCH label
+ 15.22 s   -18.0 dB  bookPlace1.ogg  forged order onto the pile
+ 15.44 s   -18.0 dB  bookPlace1.ogg  forged order onto the pile
+ 16.10 s   -14.0 dB  drop_004.ogg  FOR ANGOLA label
+ 16.88 s   -15.0 dB  swish-2.wav  whip pan
+ 16.97 s   -27.0 dB  amb_outdoor1_loop.ogg  street ambience
+ 17.70 s   -16.0 dB  drop_001.ogg  WATERLOW'S MAN label
+ 19.38 s   -12.0 dB  sfx100v2_metal_01.ogg  letter through the post box slot
+ 19.80 s   -12.0 dB  sfx100v2_metal_01.ogg  letter through the post box slot
+ 20.34 s   -12.0 dB  sfx100v2_metal_01.ogg  letter through the post box slot
+ 21.12 s   -12.0 dB  impactWood_light_002.ogg  angry point
+ 22.22 s   -13.0 dB  drop_004.ogg  IGNORED label
+ 22.79 s   -15.0 dB  swish-7.wav  whip pan
+ 22.96 s   -15.0 dB  drop_001.ogg  FEB 1925 label
+ 22.98 s   -17.0 dB  footstep_carpet_000.ogg  porters' footsteps
+ 23.38 s   -17.0 dB  footstep_carpet_001.ogg  porters' footsteps
+ 23.78 s   -17.0 dB  footstep_carpet_003.ogg  porters' footsteps
+ 24.18 s   -17.0 dB  footstep_carpet_000.ogg  porters' footsteps
+ 24.58 s   -17.0 dB  footstep_carpet_001.ogg  porters' footsteps
+ 24.98 s   -17.0 dB  footstep_carpet_003.ogg  porters' footsteps
+ 25.42 s    -9.0 dB  impactWood_heavy_001.ogg  suitcase set down
+ 25.62 s   -10.0 dB  impactWood_heavy_002.ogg  second suitcase set down
+ 26.20 s   -10.0 dB  metalLatch.ogg  case latches open (ritz.js OPEN_T)
+ 26.30 s   -16.0 dB  creak2.ogg  lid swings up
+ 26.96 s   -14.0 dB  drop_002.ogg  REAL PAPER label
+ 27.58 s   -14.0 dB  drop_003.ogg  REAL PLATES label
+ 28.30 s   -14.0 dB  drop_004.ogg  REAL INK label
+ 28.50 s   -27.0 dB  amb_outdoor1_loop.ogg  street ambience
+ 28.50 s   -29.0 dB  birds-isaiah658_0.ogg  birds by the palace
+ 29.94 s   -16.0 dB  bookPlace2.ogg  share certificates slapped down
+ 30.14 s   -16.0 dB  bookPlace2.ogg  share certificates slapped down
+ 30.34 s   -16.0 dB  bookPlace2.ogg  share certificates slapped down
+ 30.54 s   -16.0 dB  bookPlace2.ogg  share certificates slapped down
+ 30.68 s   -15.0 dB  drop_003.ogg  BANK SHARES label
+ 30.74 s   -16.0 dB  bookPlace2.ogg  share certificates slapped down
+ 30.94 s   -16.0 dB  bookPlace2.ogg  share certificates slapped down
+ 32.62 s   -16.0 dB  drop_001.ogg  FAKE? label
+ 33.54 s   -15.0 dB  bookFlip1.ogg  note held up to the glass
+ 34.44 s   -13.0 dB  confirmation_002.ogg  GENUINE label
+ 35.83 s   -15.0 dB  swish-13.wav  whip pan
+ 37.02 s   -15.0 dB  drop_002.ogg  DEC 1925 label
+ 41.10 s   -17.0 dB  bookFlip2.ogg  note slid onto the table
+ 41.47 s   -17.0 dB  bookFlip2.ogg  note slid onto the table
+ 42.18 s    -8.0 dB  impactBell_heavy_000.ogg  first pair lights up: same number
+ 42.61 s   -17.0 dB  bookFlip2.ogg  note slid onto the table
+ 42.89 s   -17.0 dB  bookFlip2.ogg  note slid onto the table
+ 43.10 s   -10.0 dB  impactBell_heavy_002.ogg  second pair
+ 43.25 s   -17.0 dB  bookFlip2.ogg  note slid onto the table
+ 43.40 s   -17.0 dB  bookFlip2.ogg  note slid onto the table
+ 43.60 s    -9.0 dB  impactBell_heavy_003.ogg  third pair
+ 44.86 s   -15.0 dB  drop_001.ogg  REAL MONEY label
+ 46.12 s    -7.0 dB  impactPunch_heavy_001.ogg  FAKE ORDER burns red
+ 47.98 s   -12.0 dB  impactBell_heavy_004.ogg  plate cylinder turns gold
+ 49.34 s   -15.0 dB  drop_003.ogg  PERFECT label, notes fan out
+ 50.01 s   -17.0 dB  tick_002.ogg  serial characters light up
+ 50.10 s   -17.0 dB  tick_002.ogg  serial characters light up
+ 50.19 s   -17.0 dB  tick_002.ogg  serial characters light up
+ 50.28 s   -17.0 dB  tick_002.ogg  serial characters light up
+ 50.37 s   -17.0 dB  tick_002.ogg  serial characters light up
+ 50.46 s   -17.0 dB  tick_002.ogg  serial characters light up
+ 50.55 s   -17.0 dB  tick_002.ogg  serial characters light up
+ 50.85 s   -10.0 dB  impactBell_heavy_001.ogg  gold bridge joins the twin numbers
+ 51.78 s   -15.0 dB  drop_004.ogg  IN A POCKET label
+ 53.16 s   -27.0 dB  amb_outdoor1_loop.ogg  street ambience
+ 54.00 s   -14.0 dB  bookPlace1.ogg  notes dropped into the crate
+ 54.10 s   -14.0 dB  drop_002.ogg  CALLED IN label
+ 54.65 s   -14.0 dB  bookPlace2.ogg  notes dropped into the crate
+ 54.82 s   -14.0 dB  bookPlace3.ogg  notes dropped into the crate
+ 55.43 s   -12.0 dB  handleCoins2.ogg  200,000+
+ 55.48 s   -14.0 dB  bookPlace1.ogg  notes dropped into the crate
+ 55.98 s   -14.0 dB  bookPlace2.ogg  notes dropped into the crate
+ 56.41 s   -19.0 dB  sfx100v2_loop_machine_02.ogg  printing press running
+ 56.88 s   -14.0 dB  confirmation_001.ogg  REAL label
+ 57.75 s    -9.0 dB  impactPunch_heavy_000.ogg  FAKE label

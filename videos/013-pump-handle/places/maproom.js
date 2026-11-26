@@ -234,7 +234,7 @@ export function buildMapRoom() {
   wellG.add(M(shaft, mapped(rep(brickTex('#9a5a40', 33), 0.6, 0.5), 0.8, { side: THREE.DoubleSide }), { at: [0, (G0 - 0.04 + WELL.y0) / 2, 0] }));
   const water = M(new THREE.CylinderGeometry(WELL.r, WELL.r, 0.2, 28, 1, false, Math.PI / 2, Math.PI), new THREE.MeshPhysicalMaterial({ color: '#4aa8d8', roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.85, emissive: new THREE.Color('#2a7ab0'), emissiveIntensity: 0.5 }), { at: [0, WELL.y0 + 0.1, 0], cast: false });
   wellG.add(water);
-  const wl = new THREE.PointLight('#7ac8ff', 1.2, 0.8, 2);
+  const wl = new THREE.PointLight('#7ac8ff', 0.35, 0.5, 2);
   wl.position.set(0, WELL.y0 + 0.3, 0.05);
   wellG.add(wl);
   cut.add(M(pipe([[WELL.x, WELL.y0 + 0.06, 0.45], [WELL.x, G0, 0.45]], 0.012, 8, 4), iron(0.4))); // the pump's rising main
@@ -270,7 +270,7 @@ export function buildMapRoom() {
   const DRAIN = [[-0.4, G0 - 0.01, -0.22], [-0.4, 0.66, -0.1], [-0.3, 0.6, 0.15], [-0.22, 0.52, 0.32], [-0.2, 0.44, 0.4]];
   const drainCurve = new THREE.CatmullRomCurve3(DRAIN.map((p) => new THREE.Vector3(...p)));
   const dropGeo = new THREE.SphereGeometry(0.01, 8, 6);
-  const leakIM = new THREE.InstancedMesh(dropGeo, glow('#b8ff6a', 2.4), 12), drainIM = new THREE.InstancedMesh(dropGeo, glow('#c8ff7a', 2.6), 18);
+  const leakIM = new THREE.InstancedMesh(dropGeo, glow('#b8ff6a', 1.7), 12), drainIM = new THREE.InstancedMesh(dropGeo, glow('#c8ff7a', 2.6), 18);
   cut.add(leakIM, drainIM);
   const LEAK_T = W.leaking - 0.2, POUR_T = W.poured;
   timed.push((t) => {

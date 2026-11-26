@@ -105,7 +105,7 @@ export function buildManhattan() {
   for (const s of [-1, 1]) { const f = M(new THREE.PlaneGeometry(1.0, 0.62), new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.7, side: THREE.DoubleSide }), { at: [bx - 0.8, LAND + 4.2, s * 3.55], rot: [0, -Math.PI / 2, 0], cast: false }); g.add(f); }
   // plaza props: lamps, a kiosk, carts, barrels, crates, a hydrant, a poster wall, benches, cobbles
   const P = (o, x, z, ry = 0) => { at(o, x, LAND, z, ry); g.add(o); return o; };
-  P(gasLamp(), bx - 4, -4.2); P(gasLamp(), bx - 4, 4.2); P(gasLamp(), bx - 11, 5.5); P(gasLamp(), bx - 12, -6);
+  P(gasLamp(), bx - 4, -6.8); P(gasLamp(), bx - 4, 6.8); P(gasLamp(), bx - 11, 5.5); P(gasLamp(), bx - 12, -6);
   P(kiosk(), bx - 8.5, 7.6, -1.9);
   P(cart(1), bx - 9, -7.4, 0.5); P(cart(2), bx - 15, 8.5, -0.8);
   P(barrel(1), bx - 2.6, 5.2); P(barrel(2), bx - 3.3, 5.6); P(barrel(3), bx - 2.9, 6.2);
@@ -141,7 +141,7 @@ export function buildManhattan() {
     const [x, y, z, , i, k] = uniq[n];
     if ((i === WOMAN_STEP || i === WOMAN_STEP + 2 || i === WOMAN_STEP + 4 || i === SCREAM_STEP) && k === 1) { r.actor.g.visible = false; ups.push(r); return; } // the woman's and the screamer's places
     r.at(CUT.s3).face(hash(n, 1) > 0.5 ? 'happy' : 'calm');
-    if (hash(n, 2) > 0.7) r.at(9.7 + hash(n, 3) * 1.5).wave({ hand: 'R', dur: 1.0 });
+    if (hash(n, 2) > 0.7) r.at(CUT.s3 + 0.2 + hash(n, 3) * 1.5).wave({ hand: 'R', dur: 1.0 });
     r.at(W.screamed + 0.15 + hash(n, 4) * 0.3).lookAt([sc.x, sc.y + 1.6, 0.15], { dur: 1.3 }).face('shock');
     if (hash(n, 5) > 0.5) r.at(W.screamed + 0.25 + hash(n, 6) * 0.3).gasp(0.9);
     // the crush: everyone below the woman's column moves down a little and flinches
@@ -162,7 +162,7 @@ export function buildManhattan() {
   // two people at the top of the stairs, afraid of the bridge they stand on
   const fa = cast.add('fa', makeStickman({ costume: { kind: 'suit', jacket: '#4a5a48', tie: '#c9a24a' }, hat: 'fedora', hatOpt: { color: '#5a4a3a' }, hairColor: '#8a5a2e' }), { at: [-245.4, 0, 1.05], yaw: -Math.PI / 2 + 0.55, face: 'worried' });
   const fb = cast.add('fb', makeStickman({ costume: { kind: 'dress', color: '#a3485a', cardigan: false }, hair: 'bun', hairColor: '#3a2a20' }), { at: [-245.0, 0, -0.55], yaw: -Math.PI / 2 + 0.25, face: 'worried' });
-  fa.at(CUT.s3).lookAt([-262, -4, 0]).after(W.fear - CUT.s3 - 0.4).lookAt([-200, 22, 3], { dur: 1.4 });
+  fa.at(CUT.s3).lookAt([-262, -2, 0]);
   fb.at(CUT.s3).lookAt([-262, -4, 0]);
   fb.at(W.fear - 0.2).gasp(1.0);
   fa.at(W.fear).shakeHead(2);
@@ -194,30 +194,33 @@ export function buildManhattan() {
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], e.pos[1] + 0.03, e.pos[2]], { count: 2, size: 0.2, color: '#c9bba6', life: 0.5, spread: 0.18, opacity: 0.25, seed: Math.round(e.t * 100) });
   dust.burst(W.fell, [st.steps[WOMAN_STEP].x - 0.8, st.steps[WOMAN_STEP].y - 0.2, 0.1], { count: 6, size: 0.4, color: '#c9bba6', life: 0.9, spread: 0.5, opacity: 0.35, seed: 3 });
-  const stars = glint([{ at: [-110, 33.9, 12.8], size: 2.4, t0: 18.1 }, { at: [bx - 0.8, LAND + 4.66, 3.0], size: 0.6, t0: 10.3 }]);
+  const stars = glint([{ at: [-110, 33.9, 12.8], size: 2.4, t0: W.itself }, { at: [bx - 0.8, LAND + 4.66, 3.0], size: 0.6, t0: CUT.s3 + 0.5 }]);
   g.add(stars.g);
 
   // ---- cameras ----
+  // a point in the ferry's own space -> place space at time t (the ferry steams along +x, turned 0.12)
+  const ferryAt = ([x, y, z], t) => [FERRY[0] + FSPEED * (t - CUT.s2) + x * Math.cos(0.12) + z * Math.sin(0.12), FERRY[1] + y, FERRY[2] - x * Math.sin(0.12) + z * Math.cos(0.12)];
   const W29 = st.steps[WOMAN_STEP];
+  const T2 = [CUT.s2, W.may1883 + 0.3, W.longest, W.world + 0.1, W.many + 0.2, CUT.s3];
   const shots = [
     { name: 'manhattan: May 1883, the longest suspension bridge, the ferry passengers do not trust it', from: CUT.s2, to: CUT.s3, in: 'whip', dir: 1, mood: S2, shadow: 60, hazeD: 0.0028,
-      T: [CUT.s2, 5.1, 6.5, 7.75, CUT.s3],
-      pos: [[-64, -4, 106], [-60, -4.4, 99], [-48, -5.2, 90], [-28.6, -12.3, 57.4], [-28.9, -12.45, 56.7]],
-      look: [[-110, 13.5, 0], [-106, 14, 0], [-24, 13, 0], [-32.5, -13.0, 52.1], [-32.6, -13.05, 52.0]],
-      fov: [36, 36, 36, 36, 35], focus: [118, 110, 100, 6.4, 5.9], K: [20, 20, 25, 75, 80], band: 0.04 },
+      T: T2,
+      pos: [[-64, -4, 106], [-60, -4.4, 99], [-48, -5.2, 90], ferryAt([17.5, 3.6, 9.5], T2[3]), ferryAt([13.6, 2.7, 6.2], T2[4]), ferryAt([12.9, 2.55, 5.4], CUT.s3)],
+      look: [[-110, 13.5, 0], [-106, 14, 0], [-24, 13, 0], ferryAt([7.0, 3.0, 0.5], T2[3]), ferryAt([8.0, 2.05, 0.8], T2[4]), ferryAt([8.0, 2.0, 0.8], CUT.s3)],
+      fov: [36, 36, 36, 36, 36, 35], focus: [118, 110, 100, 13, 7.7, 6.6], K: [20, 20, 25, 60, 75, 80], band: 0.04 },
     { name: 'manhattan: the stairs, a woman falls, the scream, the crush; the bridge was fine', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: S3, shadow: 26, hazeD: 0.004,
-      T: [CUT.s3, 11.3, 12.75, 14.2, 15.6, 16.9, 18.0, 19.3, CUT.s4],
-      pos: [[-286, -8.6, 9], [-280, -7.9, 6.8], [-270.4, -3.9, 2.6], [-270.2, -3.0, 3.6], [-277, -2.2, 7.6], [-272, 1.0, 7.2], [-263, 5.2, 5.4], [-253.0, 1.85, 2.9], [-252.4, 1.8, 2.7]],
-      look: [[-262, -5.4, 0], [-262, -5.0, 0], [W29.x - 0.3, W29.y + 0.2, 0.1], [-264.6, -5.3, 0.3], [-263.5, -5.6, 0], [-260, -3.5, 0], [-150, 19, 0], [-245.2, 1.3, 0.25], [-245.2, 1.3, 0.25]],
+      T: [CUT.s3, W.packed, W.fell - 0.15, W.falling - 0.2, W.crush + 0.2, W.died - 0.1, W.itself + 0.1, W.fear + 0.1, CUT.s4],
+      pos: [[-286, -8.6, 9], [-279, -4.2, 6.0], [-270.4, -3.9, 2.6], [-270.2, -3.0, 3.6], [-277, -2.2, 7.6], [-272, 1.0, 7.2], [-263, 5.2, 5.4], [-253.2, 1.85, 1.6], [-252.7, 1.8, 1.4]],
+      look: [[-262, -5.4, 0], [-262, -5.0, 0], [W29.x - 0.3, W29.y + 0.2, 0.1], [-264.6, -5.3, 0.3], [-263.5, -5.6, 0], [-260, -3.5, 0], [-229, 9.3, 3.8], [-245.2, 1.3, 0.25], [-245.2, 1.3, 0.25]],
       fov: [36, 35, 34, 34, 36, 36, 36, 34, 33], focus: [24, 18, 6.0, 6.7, 15, 15, 60, 8.2, 7.5], K: [60, 70, 80, 80, 70, 60, 30, 75, 80], band: 0.04 },
   ];
   const labels = [
-    ['MAY 1883', { at: [-110, 40, 0], from: W.may1883, to: 6.2, size: 0.07, rim: '#ffd27a' }],
-    ['LONGEST IN THE WORLD', { at: [-30, 16, 0], from: W.longest, to: 7.7, size: 0.05, rim: '#ffd27a', icon: 'tri' }],
-    ['MAY 30, 1883', { at: [-258, 1.2, 0], from: W.sixDays, to: 11.6, size: 0.065, rim: '#ffd27a' }],
-    ["IT'S FALLING!", { at: [sc.x + 0.2, sc.y + 2.35, 0.2], from: W.screamed + 0.25, to: 15.0, size: 0.06, rim: '#ff6b5a', icon: 'x' }],
-    ['12 DIED', { at: [-262, -1.5, 0], from: W.twelve, to: 17.9, size: 0.065, rim: '#b9c2d6' }],
-    ['THE BRIDGE: FINE', { at: [-110, 38, 0], from: W.itself, to: 19.0, size: 0.05, icon: 'tick' }],
+    ['MAY 1883', { at: [-110, 40, 0], from: W.may1883, to: W.opened + 0.2, size: 0.07, rim: '#ffd27a' }],
+    ['LONGEST IN THE WORLD', { at: [-30, 16, 0], from: W.longest, to: W.world + 0.3, size: 0.05, rim: '#ffd27a', icon: 'tri' }],
+    ['MAY 30, 1883', { at: [-258, 1.2, 0], from: W.sixDays, to: W.packed, size: 0.065, rim: '#ffd27a' }],
+    ["IT'S FALLING!", { at: [sc.x + 0.2, sc.y + 2.35, 0.2], from: W.screamed + 0.25, to: W.crush - 0.1, size: 0.06, rim: '#ff6b5a', icon: 'x' }],
+    ['12 DIED', { at: [-262, -1.5, 0], from: W.twelve, to: W.itself - 0.15, size: 0.065, rim: '#b9c2d6' }],
+    ['THE BRIDGE: FINE', { at: [-112, 36, -7], from: W.itself, to: W.fear - 0.1, size: 0.05, icon: 'tick' }],
   ];
 
   return {

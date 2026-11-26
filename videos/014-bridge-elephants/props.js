@@ -39,8 +39,8 @@ export function farCrowd(spots, { seed = 1, scale = 1 } = {}) {
   const faceTex = canvasTex(256, 128, (c, w, h) => {
     c.fillStyle = '#f6efe4'; c.fillRect(0, 0, w, h);
     c.fillStyle = '#130c10';
-    for (const dx of [-9, 9]) { c.beginPath(); c.ellipse(w * 0.25 + dx, h * 0.47, 3.2, 5, 0, 0, TAU); c.fill(); }
-    c.lineWidth = 3; c.strokeStyle = '#130c10'; c.beginPath(); c.arc(w * 0.25, h * 0.55, 7, 0.3, Math.PI - 0.3); c.stroke();
+    for (const dx of [-15, 15]) { c.beginPath(); c.ellipse(w * 0.25 + dx, h * 0.45, 5.5, 9, 0, 0, TAU); c.fill(); }
+    c.lineWidth = 5; c.strokeStyle = '#130c10'; c.beginPath(); c.arc(w * 0.25, h * 0.56, 12, 0.35, Math.PI - 0.35); c.stroke();
   });
   const head = new THREE.InstancedMesh(new THREE.SphereGeometry(0.29, 14, 10), mapped(faceTex, 0.8), spots.length);
   const hat = new THREE.InstancedMesh(cyl(0.22, 0.26, 10), matte('#ffffff', 0.85), spots.length);

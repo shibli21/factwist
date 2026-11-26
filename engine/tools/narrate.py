@@ -125,11 +125,24 @@ def ffmpeg(*args):
     subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, args)], check=True)
 
 
-def finish_gemini(raw, final, script_text, p, work):
+def speech_onset(raw, at, back=1.6, db=-40):
+    """Where the speech that the transcriber dates at `at` really begins: the end of the last silence (0.15 s or
+    longer, under `db`) within `back` seconds before it, less 0.03 s. The transcriber often dates a first word late
+    (007's "Japanese" by 0.6 s), and cutting there clips it. Returns `at` if no such silence is found."""
+    a = max(0.0, at - back)
+    out = subprocess.run(["ffmpeg", "-v", "info", "-ss", f"{a:.3f}", "-to", f"{at + 0.05:.3f}", "-i", str(raw), "-af",
+                          f"silencedetect=noise={db}dB:d=0.15", "-f", "null", "-"], capture_output=True, text=True,
+                         stdin=subprocess.DEVNULL).stderr
+    ends = [a + float(m) for m in re.findall(r"silence_end: ([\d.]+)", out)]
+    return max(0.0, ends[-1] - 0.03) if ends and ends[-1] < at + 0.05 else at
+
+
+def finish_gemini(raw, final, script_text, p, work, start=None):
     """raw take -> cut at the story's first words -> pitch up (formant kept) -> pauses cut -> final."""
     import soundfile as sf
     from tighten import tighten
-    start = story_start(transcribe(raw)["words"], script_text, p.get("direction", ""))
+    if start is None:
+        start = speech_onset(raw, story_start(transcribe(raw)["words"], script_text, p.get("direction", "")))
     cut, shifted = work / "_cut.wav", work / "_pitch.wav"
     ffmpeg("-ss", f"{start:.3f}", "-i", raw, "-ac", "1", "-ar", "48000", cut)
     pitch = p.get("pitch", 1.0)
@@ -156,6 +169,7 @@ def main():
     ap.add_argument("--speed", type=float, help="ElevenLabs voice_settings.speed (0.7-1.2); overrides the preset")
     ap.add_argument("--wpm", type=float, default=185, help="speed up only a take slower than this; 0 never speeds up")
     ap.add_argument("--slack", type=float, default=0.05, help="speed up only if the take is this much slower than --wpm")
+    ap.add_argument("--start", type=float, help="cut the raw take here (seconds) instead of finding the script's first words")
     a = ap.parse_args()
     name, p = load_preset(a.preset)
     vdir = ROOT / "videos" / a.video
@@ -194,7 +208,7 @@ def main():
         preset_file.write_text(json.dumps({"name": name, "preset": p}, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     if p["provider"] == "gemini":
-        finish_gemini(raw, final, script_text, p, audio)
+        finish_gemini(raw, final, script_text, p, audio, a.start)
     else:
         ffmpeg("-i", raw, "-ar", "48000", "-ac", "1", final)
 

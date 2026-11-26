@@ -133,7 +133,7 @@ export function buildParty() {
     fov: [36, 35, 38, 34, 32, 32], focus: [4.1, 3.8, 4.4, 3.9, 3.45, 3.3], K: [40, 42, 38, 44, 48, 50],
   }];
   const labels = [
-    ['122', { at: [TBL.x, TBL.h + 0.75, TBL.z], from: W.h122, to: W.verdict - 0.1, size: 0.075, rim: '#f6c35a' }],
+    ['122', { at: [TBL.x - 0.3, TBL.h + 0.8, TBL.z], from: W.h122, to: W.verdict - 0.1, size: 0.075, rim: '#f6c35a' }],
     ['OLDEST PERSON EVER RECORDED', { at: [ARM.x + 0.2, 1.95, ARM.z], from: W.oldest, to: W.verdict - 0.1, size: 0.04, icon: 'tick', rim: '#49d67c' }],
   ];
   return { g, cast, shots, labels, update, events: () => cast.events() };

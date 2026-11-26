@@ -30,8 +30,9 @@ const N1 = sunAt(NIGHT, 75, 34), N5 = sunAt(NIGHT, 60, 38), N8 = sunAt(NIGHT, 30
 export const SPEED = 1.4;
 const PATH = makePath([[-262, 0, 0], [-138, 0, 0], [-126, 0, -5.6], [-94, 0, -5.6], [-82, 0, 0], [82, 0, 0], [94, 0, 5.6], [126, 0, 5.6], [138, 0, 0], [262, 0, 0]]);
 // distance along the path of Jumbo (the last animal) at story time tau; tau = t in flights 5 and 8
-const sJ = (tau) => 186.5 + SPEED * (tau - 34);
-const TAU1 = -74.56; // flight 1 happens earlier: tau = t + TAU1 (the head of the line is coming out of the arch)
+const PARADE_T = 37.1; // Jumbo reaches the place the flights were planned round at this story time
+const sJ = (tau) => 186.5 + SPEED * (tau - PARADE_T);
+const TAU1 = -71.46; // flight 1 happens earlier: tau = t + TAU1 (the head of the line is coming out of the arch)
 const tauOf = (t) => (t < CUT.s2 ? t + TAU1 : t);
 // the line, front to back: 21 elephants, 17 camels, then Jumbo
 const EL_GAP = 3.6, CA_GAP = 2.9;
@@ -60,7 +61,7 @@ export function buildPromenade() {
     return a;
   });
   // Jumbo lifts his trunk as he steps onto the span, and again when nothing breaks
-  const jumboTrunk = (t) => Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 33.5) / 1.6)))) + Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (t - W.broke) / 1.5))));
+  const jumboTrunk = (t) => Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (t - (W.jumbo - 0.35)) / 1.6)))) + Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (t - W.broke) / 1.5))));
   timed.push((t) => {
     animals.forEach((a, i) => {
       const s = sJ(tauOf(t)) + OFF[i].off;
@@ -132,8 +133,8 @@ export function buildPromenade() {
 
   // glints on the brass cable bands and the lamp caps
   const stars = glint([
-    { at: [-62.4, 13.6, 4.2], size: 0.9, t0: 38.9 }, { at: [-58.8, 12.2, 4.2], size: 0.6, t0: 39.7 },
-    { at: [-90, 4.6, -8], size: 0.6, t0: 1.0 }, { at: [-66, 4.6, -3.2], size: 0.5, t0: 37.3 },
+    { at: [-62.4, 13.6, 4.2], size: 0.9, t0: W.really + 0.2 }, { at: [-58.8, 12.2, 4.2], size: 0.6, t0: W.really + 1.0 },
+    { at: [-90, 4.6, -8], size: 0.6, t0: 1.0 }, { at: [-66, 4.6, -3.2], size: 0.5, t0: W.advertising + 0.3 },
   ]);
   g.add(stars.g);
   timed.push((t) => stars.update(t));
@@ -149,27 +150,27 @@ export function buildPromenade() {
       fov: [38, 37.5, 37, 36.5], focusOn: [-82.0, 1.2, 1.0], K: 60, band: 0.03 },
     // ONE flight: the parade from above, down to the elephants and camels, along to Jumbo, then up to the cable
     { name: 'promenade: 21 elephants, 17 camels, thousands watched, Jumbo, nothing broke', from: CUT.s5, to: CUT.s6, in: 'whip', dir: 1, mood: N5, shadow: 30, hazeD: 0.0035,
-      T: [CUT.s5, 29.65, 31.5, 32.45, 33.75, 35.2, 36.5, 37.7, 39.2, CUT.s6],
-      pos: [[12, 21, 32], [-11.5, 4.6, 9.6], [-38, 4.0, 7.6], [-54, 3.6, 6.2], [-66.6, 2.9, 2.6], [-68.6, 5.0, 3.0], [-66.8, 1.2, 2.0], [-52.5, 3.9, 1.2], [-50, 9.5, 1.2], [-48, 14, 0.6]],
-      look: [[-24, 3, 0], [-29, 2.0, 0], [-60, 1.7, -0.6], [-75, 1.6, -1.0], [-78.5, 2.5, -0.3], [-74.8, 1.1, -2.5], [-74.2, 1.25, -0.2], [-66, 4.0, 0], [-80, 14, 1.5], [-100, 22, 2]],
+      T: [CUT.s5, W.twentyOne - 0.05, W.manhattan - 0.3, W.watched, W.jumbo + 0.05, W.held + 0.2, W.broke + 0.05, W.advertising + 0.4, W.really + 0.3, CUT.s6],
+      pos: [[12, 21, 32], [-4, 5.6, 0.4], [-38, 4.8, 0.3], [-54, 4.2, 0.2], [-66.6, 2.9, 1.9], [-66.5, 5.6, 3.0], [-66.8, 1.2, 2.0], [-52.5, 3.9, 1.2], [-50, 9.5, 1.2], [-48, 14, 0.6]],
+      look: [[-24, 3, 0], [-24, 2.2, 0], [-62, 1.7, -0.3], [-75, 1.6, -0.5], [-78.5, 2.5, -0.3], [-74.8, 1.1, -2.5], [-74.2, 1.25, -0.2], [-66, 4.0, 0], [-80, 14, 1.5], [-100, 22, 2]],
       fov: [34, 36, 36, 36, 37, 36, 40, 36, 38, 38], focus: [48, 19, 22, 22, 11.9, 8.0, 7.6, 13.6, 30, 52], K: [40, 60, 60, 60, 70, 75, 75, 70, 50, 40], band: 0.04 },
     // ONE flight: up and away over the river; the whole lit tower and the line on the deck
     { name: 'promenade: the bridge was never the danger, the panic was', from: CUT.s8, to: CUT.end, in: 'flash', mood: N8, shadow: 40, hazeD: 0.003,
-      T: [CUT.s8, 57.2, CUT.end],
+      T: [CUT.s8, (CUT.s8 + CUT.end) / 2, CUT.end],
       pos: [[-33, 7, 15], [-26, 20, 50], [-18, 32, 86]],
       look: [[-50, 3, 0], [-62, 10, 0], [-76, 16, 0]],
       fov: [36, 36, 36], focus: [24, 60, 95], K: 30, band: 0.03 },
   ];
 
-  const above = (i, y) => (t) => { const p = posOf(i, t).pos; return [p.x, y, p.z]; };
+  const above = (i, y, dz = 0) => (t) => { const p = posOf(i, t).pos; return [p.x, y, p.z + dz]; };
   const labels = [
     ['21 ELEPHANTS', { at: (t) => { const p = lead(t); return [p.x - 1.5, 4.6, p.z]; }, from: W.elephants, to: CUT.s2 - 0.05, size: 0.06 }],
-    ['MAY 17, 1884', { at: [-34, 8, 0], from: W.may17 - 0.1, to: 29.55, size: 0.065, rim: '#ffd27a' }],
-    ['21 ELEPHANTS', { at: above(17, 4.4), from: W.twentyOne, to: 31.4, size: 0.06 }],
-    ['17 CAMELS', { at: above(24, 3.4), from: W.seventeen, to: 31.6, size: 0.06 }],
+    ['MAY 17, 1884', { at: [-22, 8, 0], from: W.may17 - 0.1, to: W.twentyOne - 0.1, size: 0.065, rim: '#ffd27a' }],
+    ['21 ELEPHANTS', { at: above(20, 4.2, -1.6), from: W.twentyOne, to: W.camels + 0.2, size: 0.06 }],
+    ['17 CAMELS', { at: above(26, 3.2), from: W.seventeen, to: W.manhattan - 0.25, size: 0.06 }],
     ['FROM MANHATTAN', { at: [-98, 4.5, -1], from: W.manhattan - 0.2, to: W.watched, size: 0.05 }],
-    ['JUMBO', { at: above(JUMBO, 5.0), from: W.jumbo, to: 35.0, size: 0.075, rim: '#ffd27a' }],
-    ['NOTHING BROKE', { at: (t) => { const p = posOf(JUMBO, t).pos; return [p.x + 2.4, 0.5, 0.8]; }, from: W.broke - 0.05, to: 37.6, size: 0.055, icon: 'tick' }],
+    ['JUMBO', { at: above(JUMBO, 5.0), from: W.jumbo, to: W.held - 0.1, size: 0.075, rim: '#ffd27a' }],
+    ['NOTHING BROKE', { at: (t) => { const p = posOf(JUMBO, t).pos; return [p.x + 2.4, 0.5, 0.8]; }, from: W.broke - 0.05, to: W.advertising + 0.6, size: 0.055, icon: 'tick' }],
   ];
 
   return {

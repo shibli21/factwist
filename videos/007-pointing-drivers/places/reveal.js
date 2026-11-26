@@ -18,8 +18,8 @@ const { W, CUT } = timing;
 const STAGE = {
   sunDir: dir(20, 48), sun: '#e6edff', sunI: 3.2,
   top: '#0e1636', hor: '#34498e', gnd: '#0c1022', glow: 0.5, disc: 0, envI: 1.35,
-  haze: '#0d1430', hazeD: 0.01, charTint: '#e6ecff', charShadow: [0.62, 0.64, 0.8],
-  bloom: 0.95, exposure: 1.08, sat: 1.1,
+  haze: '#1a2550', hazeD: 0.01, charTint: '#e6ecff', charShadow: [0.62, 0.64, 0.8],
+  bloom: 0.95, exposure: 1.3, sat: 1.1,
 };
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const seg = (t, a, b) => clamp01((t - a) / (b - a));
@@ -62,10 +62,10 @@ export function buildReveal() {
   const g = new THREE.Group(), timed = [];
   // floor of dark glossy panels with a glowing grid; a navy back wall with brass ribs; two glowing lamp stands
   g.add(M(new THREE.PlaneGeometry(60, 40), new THREE.MeshStandardMaterial({ map: canvasTex(256, 256, (c, w, h) => {
-    c.fillStyle = '#1a2450'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#26357a'; c.fillRect(0, 0, w, h);
     c.strokeStyle = 'rgba(140,180,240,0.5)'; c.lineWidth = 3; c.strokeRect(0, 0, w, h);
   }, { repeat: [30, 20] }), roughness: 0.22, metalness: 0.35 }), { rot: [-Math.PI / 2, 0, 0], cast: false }));
-  g.add(M(new THREE.PlaneGeometry(60, 22), matte('#101838', 1), { at: [0, 11, -9], cast: false }));
+  g.add(M(new THREE.PlaneGeometry(60, 22), matte('#1c2858', 1), { at: [0, 11, -9], cast: false }));
   for (let i = -7; i <= 7; i++) g.add(M(rbox(0.12, 10, 0.12, 0.03), brass(0.3), { at: [i * 2.2, 5, -8.9] }));
   for (const s of [-1, 1]) {
     g.add(at(G(M(cyl(0.05, 3.6, 10), brass(0.2), { at: [0, 1.8, 0] }), M(cyl(0.25, 0.06, 20), brass(0.2), { at: [0, 0.03, 0] }), M(new THREE.SphereGeometry(0.22, 16, 12), glow('#ffe2a8', 2.4), { at: [0, 3.7, 0], cast: false })), s * 4.4, 0, -3.6));
@@ -129,6 +129,7 @@ export function buildReveal() {
   const white = paint('#fbfaf6', { roughness: 0.25 });
   const hand = new THREE.Group();
   hand.position.z = 1.0;
+  hand.scale.setScalar(1.5);
   arm.add(hand);
   hand.add(M(rbox(0.26, 0.2, 0.3, 0.09), white, { at: [0, 0, 0.12] }));
   hand.add(M(new THREE.CapsuleGeometry(0.05, 0.3, 6, 12), white, { at: [0.02, 0.05, 0.42], rot: [Math.PI / 2, 0, 0] })); // the index finger

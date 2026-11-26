@@ -1,0 +1,80 @@
+ -0.06 s   -16.0 dB  creak1.ogg  pump handle creak
+  0.00 s   -28.0 dB  amb_outdoor1_loop.ogg  street air
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.20 s   -24.0 dB  loop_water_01.ogg  running water
+  0.34 s   -17.0 dB  splash_01.ogg  water into the trough
+  1.15 s   -16.0 dB  creak2.ogg  pump handle creak
+  1.55 s   -17.0 dB  splash_02.ogg  water into the trough
+  2.36 s   -16.0 dB  creak3.ogg  pump handle creak
+  2.76 s   -17.0 dB  splash_03.ogg  water into the trough
+  3.87 s   -29.0 dB  sfx100v2_loop_ambient_02.ogg  map room tone
+  7.98 s   -17.0 dB  tick_002.ogg  death bars rising on the model
+  8.17 s   -18.0 dB  tick_001.ogg  death bars rising on the model
+  8.37 s   -19.0 dB  tick_002.ogg  death bars rising on the model
+  8.56 s   -17.0 dB  tick_001.ogg  death bars rising on the model
+  8.75 s   -18.0 dB  tick_002.ogg  death bars rising on the model
+  8.80 s   -13.0 dB  drop_002.ogg  500+ DEAD IN 10 DAYS label
+  8.95 s   -19.0 dB  tick_001.ogg  death bars rising on the model
+  9.14 s   -17.0 dB  tick_002.ogg  death bars rising on the model
+  9.33 s   -18.0 dB  tick_001.ogg  death bars rising on the model
+  9.53 s   -19.0 dB  tick_002.ogg  death bars rising on the model
+  9.72 s   -17.0 dB  tick_001.ogg  death bars rising on the model
+  9.92 s   -18.0 dB  tick_002.ogg  death bars rising on the model
+ 10.11 s   -19.0 dB  tick_001.ogg  death bars rising on the model
+ 10.30 s   -17.0 dB  tick_002.ogg  death bars rising on the model
+ 10.50 s   -18.0 dB  tick_001.ogg  death bars rising on the model
+ 10.78 s   -16.0 dB  sfx100v2_air_02.ogg  green fog rolls over the model
+ 11.92 s   -14.0 dB  drop_001.ogg  BAD AIR? label
+ 12.41 s   -28.0 dB  amb_outdoor1_loop.ogg  street air
+ 16.03 s   -10.0 dB  impactWood_light_002.ogg  knock
+ 16.23 s   -10.0 dB  impactWood_light_003.ogg  knock
+ 16.33 s   -13.0 dB  doorOpen_1.ogg  door of No. 39 opens
+ 16.78 s   -15.0 dB  bookFlip1.ogg  tick on the list
+ 17.92 s   -13.0 dB  drop_003.ogg  BROAD STREET PUMP label
+ 18.42 s   -15.0 dB  swish-9.wav  whip pan
+ 18.51 s   -29.0 dB  fire-1.wav  vestry fire
+ 18.81 s   -16.0 dB  bookFlip3.ogg  papers on the table
+ 20.55 s   -16.0 dB  ogalaughter_2.ogg  a guardian laughs
+ 21.47 s   -14.0 dB  drop_004.ogg  IT'S THE AIR label
+ 22.50 s   -28.0 dB  amb_outdoor1_loop.ogg  street air
+ 22.65 s   -11.0 dB  impactMetal_light_000.ogg  spanner on the bolt
+ 22.78 s   -14.0 dB  drop_002.ogg  8 SEPTEMBER 1854 label
+ 22.85 s   -11.0 dB  impactMetal_light_001.ogg  spanner on the bolt
+ 23.05 s   -11.0 dB  impactMetal_light_002.ogg  spanner on the bolt
+ 23.25 s   -11.0 dB  impactMetal_light_003.ogg  spanner on the bolt
+ 23.64 s    -7.0 dB  sfx100v2_metal_hit_01.ogg  the handle comes off
+ 25.76 s   -14.0 dB  drop_001.ogg  ALREADY FADING label
+ 27.63 s   -15.0 dB  swish-4.wav  whip pan
+ 27.72 s   -29.0 dB  sfx100v2_loop_machine_02.ogg  brewery copper hum
+ 30.38 s   -16.0 dB  Drink_01.wav  a brewer drinks
+ 30.50 s   -16.0 dB  Drink_02.wav  a brewer drinks
+ 30.62 s   -16.0 dB  Drink_03.wav  a brewer drinks
+ 30.74 s   -16.0 dB  Drink_04.wav  a brewer drinks
+ 31.79 s   -17.0 dB  crowd_shouting_0.ogg  the brewers cheer
+ 32.04 s   -14.0 dB  confirmation_001.ogg  0 DIED label
+ 32.56 s   -15.0 dB  swish-6.wav  whip pan
+ 32.65 s   -28.0 dB  amb_outdoor1_loop.ogg  workhouse yard air
+ 32.85 s   -18.0 dB  splash_07.ogg  workhouse pump water
+ 34.11 s   -18.0 dB  splash_08.ogg  workhouse pump water
+ 34.62 s   -18.0 dB  impactBell_heavy_001.ogg  the yard bell, faint
+ 35.37 s   -18.0 dB  splash_05.ogg  workhouse pump water
+ 35.98 s   -14.0 dB  confirmation_002.ogg  ONLY 5 DIED label
+ 36.62 s   -18.0 dB  splash_06.ogg  workhouse pump water
+ 36.92 s   -29.0 dB  sfx100v2_loop_ambient_02.ogg  map room tone
+ 38.36 s    -8.0 dB  impactMining_002.ogg  the earth front drops away
+ 38.56 s   -13.0 dB  sfx100v2_stones_02.ogg  earth settles
+ 39.38 s   -12.0 dB  impactMetal_light_003.ogg  caliper clicks across the gap
+ 40.58 s   -17.0 dB  bubble_01.ogg  the leak drips into the well
+ 41.13 s   -17.0 dB  bubble_02.ogg  the leak drips into the well
+ 41.68 s   -17.0 dB  bubble_03.ogg  the leak drips into the well
+ 42.23 s   -17.0 dB  bubble_01.ogg  the leak drips into the well
+ 42.78 s   -17.0 dB  bubble_02.ogg  the leak drips into the well
+ 43.00 s   -11.0 dB  splash_10.ogg  the pail poured into the drain
+ 43.33 s   -17.0 dB  bubble_03.ogg  the leak drips into the well
+ 43.90 s   -13.0 dB  slime_04.ogg  it runs into the cesspool
+ 46.13 s   -14.0 dB  bookFlip1.ogg  pages turned
+ 46.48 s   -15.0 dB  bookFlip2.ogg  pages turned
+ 47.08 s   -15.0 dB  Stationery_02.wav  pen on paper
+ 48.54 s    -8.0 dB  impactPunch_heavy_000.ogg  REJECTED
+ 49.36 s   -29.0 dB  amb_outdoor1_loop.ogg  street air
+ 49.56 s   -22.0 dB  impactBell_heavy_003.ogg  a distant church bell

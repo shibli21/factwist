@@ -17,13 +17,13 @@ import timing from '../timing.json';
 const { W, CUT } = timing;
 const ZB = -2.6, X0 = -3.4, X1 = 3.4, H = 3.3;
 export const LAB = {
-  ...MOOD.DAY, sunDir: dir(18, 42), sun: '#fff6ea', sunI: 2.3,
-  top: '#c9d2dc', hor: '#eef1f2', gnd: '#7a7c80', glow: 0.6, disc: 0, envI: 1.0,
-  haze: '#dfe4ea', hazeD: 0.01, charTint: '#fffdf6', charShadow: [0.72, 0.72, 0.78], bloom: 0.5, exposure: 1.02, sat: 1.06,
+  ...MOOD.DAY, sunDir: dir(18, 42), sun: '#fff1e0', sunI: 1.5,
+  top: '#8e98a6', hor: '#c9ced2', gnd: '#5a5c62', glow: 0.4, disc: 0, envI: 0.7,
+  haze: '#a9b0ba', hazeD: 0.01, charTint: '#fffaf0', charShadow: [0.7, 0.7, 0.78], bloom: 0.45, exposure: 0.86, sat: 1.1,
 };
 const LAMP_C = ['#ff4a3a', '#ffc23a', '#3cff8a', '#59a8ff', '#e8e8f0'];
 const TX = [-0.95, 0.95]; // the two consoles
-const TABLE_H = 0.74;
+const TABLE_H = 0.74, LAMP_Y = 1.62;
 // the lamp sequence: one lamp every 0.55 s, the same order on both consoles
 const STEP = 0.55, T0 = CUT.s8 - 1;
 const lampIdx = (t) => { const n = Math.floor((t - T0) / STEP); return Math.abs((n * 7 + 3) % 5); };
@@ -46,9 +46,9 @@ export function buildLab() {
   const g = new THREE.Group(), timed = [];
   const box = (x0, x1, y0, y1, z0, z1, mat) => M(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat, { at: [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2] });
   // vinyl tiles, pale walls with a blue stripe, a skirting board
-  const tile = canvasTex(128, 128, (c, w, h) => { c.fillStyle = '#c9cbc4'; c.fillRect(0, 0, w, h); c.fillStyle = '#b9bcb4'; c.fillRect(0, 0, w / 2, h / 2); c.fillRect(w / 2, h / 2, w / 2, h / 2); c.strokeStyle = 'rgba(0,0,0,0.12)'; c.strokeRect(0, 0, w, h); }, { repeat: [10, 12] });
+  const tile = canvasTex(128, 128, (c, w, h) => { c.fillStyle = '#9a9e98'; c.fillRect(0, 0, w, h); c.fillStyle = '#7f8580'; c.fillRect(0, 0, w / 2, h / 2); c.fillRect(w / 2, h / 2, w / 2, h / 2); c.strokeStyle = 'rgba(0,0,0,0.12)'; c.strokeRect(0, 0, w, h); }, { repeat: [10, 12] });
   g.add(M(new THREE.PlaneGeometry(X1 - X0 + 0.5, 9), new THREE.MeshPhysicalMaterial({ map: tile, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.2 }), { rot: [-Math.PI / 2, 0, 0], at: [0, 0, 1.8], cast: false }));
-  const wall = matte('#e4e2da', 0.9);
+  const wall = matte('#b9c4c8', 0.9);
   const WIN = { x: 2.25, w: 1.5, sill: 0.9, top: 2.5 };
   const wx0 = WIN.x - WIN.w / 2, wx1 = WIN.x + WIN.w / 2;
   g.add(box(X0, wx0, 0, H, ZB - 0.2, ZB, wall), box(wx1, X1, 0, H, ZB - 0.2, ZB, wall), box(wx0, wx1, 0, WIN.sill, ZB - 0.2, ZB, wall), box(wx0, wx1, WIN.top, H, ZB - 0.2, ZB, wall));
@@ -84,19 +84,20 @@ export function buildLab() {
     c.add(M(rbox(1.2, 0.05, 0.7, 0.02), paint('#d9dcd6', { roughness: 0.4 }), { at: [0, TABLE_H, 0] }));
     for (const [dx, dz] of [[-0.55, -0.3], [0.55, -0.3], [-0.55, 0.3], [0.55, 0.3]]) c.add(M(cyl(0.025, TABLE_H, 8), steel(0.3), { at: [dx, TABLE_H / 2, dz] }));
     // the lamp box (domes on top, seen from both sides) and the button strip
-    c.add(M(rbox(0.82, 0.2, 0.16, 0.03), paint('#2b3038', { roughness: 0.35 }), { at: [0, TABLE_H + 0.12, 0.08] }));
+    c.add(M(rbox(0.82, 0.2, 0.16, 0.03), paint('#2b3038', { roughness: 0.35 }), { at: [0, LAMP_Y - 0.1, 0.08] }));
+    c.add(M(cyl(0.025, LAMP_Y - 0.2 - TABLE_H, 8), steel(0.3), { at: [0.36, (LAMP_Y - 0.2 + TABLE_H) / 2, 0.08] }));
     const lamps = LAMP_C.map((col, i) => {
       const on = glow(col, 3), off = paint(new THREE.Color(col).multiplyScalar(0.25).getStyle(), { roughness: 0.15 });
-      const m = M(new THREE.SphereGeometry(0.055, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), off, { at: [-0.3 + i * 0.15, TABLE_H + 0.22, 0.08], cast: false });
-      c.add(m, M(new THREE.TorusGeometry(0.058, 0.01, 6, 18), steel(0.2), { at: [-0.3 + i * 0.15, TABLE_H + 0.222, 0.08], rot: [Math.PI / 2, 0, 0], cast: false }));
+      const m = M(new THREE.SphereGeometry(0.06, 16, 12), off, { at: [-0.3 + i * 0.15, LAMP_Y, 0.08], cast: false });
+      c.add(m, M(new THREE.TorusGeometry(0.063, 0.01, 6, 18), steel(0.2), { at: [-0.3 + i * 0.15, LAMP_Y, 0.08], cast: false }));
       return { m, on, off };
     });
     c.add(M(rbox(0.82, 0.04, 0.16, 0.02), paint('#2b3038', { roughness: 0.35 }), { at: [0, TABLE_H + 0.045, -0.2] }));
     const btns = LAMP_C.map((col, i) => { const b = M(cyl(0.035, 0.03, 14), paint(col, { roughness: 0.2 }), { at: [-0.3 + i * 0.15, TABLE_H + 0.075, -0.2] }); c.add(b); return b; });
     // the result light on a little post: a red cross or a green tick
     const res = new THREE.Group();
-    res.position.set(0.5, TABLE_H + 0.45, 0.08);
-    c.add(res, M(cyl(0.012, 0.3, 6), steel(0.3), { at: [0.5, TABLE_H + 0.2, 0.08] }));
+    res.position.set(0.5, TABLE_H + 0.32, 0.08);
+    c.add(res, M(cyl(0.012, 0.22, 6), steel(0.3), { at: [0.5, TABLE_H + 0.12, 0.08] }));
     res.add(M(rbox(0.2, 0.2, 0.05, 0.03), paint('#2b3038'), {}));
     const cross = G(M(rbox(0.16, 0.035, 0.02, 0.01), glow('#ff4a3a', 3), { rot: [0, 0, 0.785], cast: false }), M(rbox(0.16, 0.035, 0.02, 0.01), glow('#ff4a3a', 3), { rot: [0, 0, -0.785], cast: false }));
     const tick = G(M(rbox(0.07, 0.03, 0.02, 0.01), glow('#3cff8a', 3), { at: [-0.04, -0.02, 0], rot: [0, 0, -0.785], cast: false }), M(rbox(0.13, 0.03, 0.02, 0.01), glow('#3cff8a', 3), { at: [0.03, 0.01, 0], rot: [0, 0, 0.9], cast: false }));
@@ -155,7 +156,7 @@ export function buildLab() {
   const B = cast.add('call', makeStickman({ costume: { kind: 'overalls', denim: '#2e7d4f', shirt: '#efe6cf' }, hat: 'cap', hatOpt: { color: '#2e9a5a', band: '#f2f0ea' }, hairColor: '#4a3020', gloves: true }), { at: [TX[1], 0, -1.2], yaw: 0, face: 'calm' });
   const sci = cast.add('sci', makeStickman({ costume: { kind: 'labcoat' }, hair: 'side', hairColor: '#7a7a7a', glasses: true }), { at: [1.05, 0, -2.0], yaw: -0.4, face: 'calm' });
   for (const p of [A, B]) p.at(-10).sit({ seat: 0.5 });
-  const lampPos = (ci) => (t) => [TX[ci] - 0.3 + lampIdx(t) * 0.15, TABLE_H + 0.26, -0.42];
+  const lampPos = (ci) => (t) => [TX[ci] - 0.3 + lampIdx(t) * 0.15, LAMP_Y, -0.42];
   const btnPos = (ci) => (t) => [TX[ci] - 0.3 + lampIdx(t) * 0.15, TABLE_H + 0.09, -0.7];
   // each lamp: A presses (no pointing); B points at the lamp and calls, then presses
   const presses = [];
@@ -186,7 +187,7 @@ export function buildLab() {
   const shots = [{
     name: 'test room, 1990s: point and call, almost 85 percent fewer mistakes', from: CUT.s8, to: CUT.s9, in: 'whip', dir: -1, mood: LAB, shadow: 7, hazeD: 0.01,
     T: [CUT.s8, W.test, W.workers, W.called, W.almost, W.fewer, CUT.s9],
-    pos: [[0.0, 2.3, 5.4], [0.15, 2.2, 4.6], [0.75, 1.85, 2.6], [0.5, 1.95, 2.7], [0.3, 2.25, 2.9], [0.3, 2.3, 2.55], [0.3, 2.3, 2.4]],
+    pos: [[0.0, 2.4, 6.2], [0.1, 2.25, 5.0], [0.75, 1.85, 2.6], [0.5, 1.95, 2.7], [0.3, 2.25, 2.9], [0.3, 2.3, 2.55], [0.3, 2.3, 2.4]],
     look: [[0, 1.2, -0.8], [0.1, 1.2, -0.8], [0.9, 1.2, -0.8], [0.6, 1.35, -1.3], [0.3, 1.75, -2.2], [0.3, 1.8, -2.4], [0.3, 1.8, -2.45]],
     fov: [36, 36, 34, 34, 36, 36, 36], focus: [6.4, 5.6, 3.5, 4.0, 5.0, 4.9, 4.75], K: 44, band: 0.05,
   }];

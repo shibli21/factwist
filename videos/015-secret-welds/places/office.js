@@ -1,4 +1,4 @@
-// 015 place: WILLIAM LEMESSURIER'S OFFICE, 1978. One visit (s3, 15.59-28.25), one flight:
+// 015 place: WILLIAM LEMESSURIER'S OFFICE, 1978. One visit (s3, 15.10-26.64), one flight:
 //   on the phone with the student, sure of his tower: he pats the desk model ("was sure it was safe")
 //   hangs up and runs the sums again (pad, calculator)
 //   the two sheets on the desk: the builder's sheet with BOLTED joints, his own drawing with WELDED ones

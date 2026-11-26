@@ -245,7 +245,7 @@ export function buildPlatform() {
   const dust = puffs();
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], 0.04, e.pos[2]], { count: 2, size: 0.18, color: '#c9c0b0', life: 0.5, spread: 0.15, opacity: 0.22, seed: Math.round(e.t * 100) });
-  const stars = glint([{ at: [14.6, 3.1, -3.6], size: 0.5, t0: W.allDay + 0.1 }, { at: [NOSE + 0.09, RY + 1.8, -0.95], size: 0.8, t0: 1.1 }, { at: [NOSE + 0.09, RY + 1.8, 0.95], size: 0.6, t0: CUT.s9 + 0.5 }]);
+  const stars = glint([{ at: [14.6, 3.1, -3.6], size: 0.5, t0: W.allDay + 0.1 }, { at: [NOSE + 0.09, RY + 1.8, -0.95], size: 0.8, t0: W.point - 0.1 }, { at: [NOSE + 0.09, RY + 1.8, 0.95], size: 0.6, t0: CUT.s9 + 0.5 }]);
   g.add(stars.g);
   timed.push((t) => {
     dust.update(t); stars.update(t);
@@ -265,9 +265,9 @@ export function buildPlatform() {
     // ONE flight: the visitors filming and laughing, then across to the new driver, who tries it; they walk off
     { name: 'platform: visitors laugh; the new driver feels ridiculous', from: CUT.s3, to: CUT.s4, in: 'whip', mood: PLATFORM_SUN, shadow: 14,
       T: [CUT.s3, W.laugh, W.imagine, W.newDriver, W.ridiculous, CUT.s4],
-      pos: [[19.5, 2.0, -3.4], [18.8, 1.95, -3.6], [17.0, 1.9, -3.2], [15.0, 1.85, -2.6], [14.4, 1.85, -2.5], [14.2, 1.9, -2.6]],
-      look: [[10.5, 1.3, -3.8], [10.6, 1.3, -3.9], [11.2, 1.3, -3.0], [10.5, 1.3, -2.45], [10.4, 1.3, -2.4], [10.3, 1.35, -2.5]],
-      fov: [34, 34, 34, 34, 34, 34], focus: [6.4, 9.6, 6.0, 4.6, 4.0, 3.9], K: 60, band: 0.04 },
+      pos: [[19.5, 2.0, -3.4], [18.8, 1.95, -3.6], [16.6, 1.9, -4.3], [14.6, 1.85, -4.6], [14.1, 1.85, -4.35], [13.9, 1.9, -4.2]],
+      look: [[10.5, 1.3, -3.8], [10.6, 1.3, -3.9], [11.4, 1.3, -3.2], [10.5, 1.3, -2.5], [10.4, 1.3, -2.45], [10.3, 1.35, -2.5]],
+      fov: [34, 34, 34, 34, 34, 34], focus: [6.4, 9.6, 5.7, 4.6, 4.1, 3.9], K: 60, band: 0.04 },
     // ONE flight: the last line, a slow push in as both point at us
     { name: 'platform: it looks silly; that is the whole point', from: CUT.s9, to: CUT.end, in: 'whip', dir: -1, mood: PLATFORM_SUN, shadow: 14,
       T: [CUT.s9, W.whole, CUT.end],

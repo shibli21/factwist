@@ -109,7 +109,7 @@ export function buildStreet() {
   [[-14, '#c44140'], [-8, '#f0b83a'], [8, '#2f8a4c'], [20, '#4a6fb0'], [28, '#e9e4d8'], [36, '#8a5a8a'], [52, '#c44140']].forEach(([x, c], i) => g.add(at(makeCar({ color: c, kind: i === 3 ? 'cab' : 'sedan', detail: Math.abs(x - MX) < 20 }), x, 0, -2.9, Math.PI)));
   [[33, '#f0b83a'], [47, '#2f6fb0']].forEach(([x, c]) => g.add(at(makeCar({ color: c }), x, 0, 3.05, 0)));
   // people on the far sidewalk, for life
-  const walkers = [[0, [-20, 0.15, -4.6], [12, 0.15, -4.6], 22, 0.9], [3, [12, 0.15, -5.0], [-20, 0.15, -5.0], 25, 0.85], [1, [30, 0.15, -4.7], [60, 0.15, -4.7], 38, 0.9], [2, [58, 0.15, -5.1], [28, 0.15, -5.1], 38.5, 0.85]];
+  const walkers = [[0, [-20, 0.15, -4.6], [12, 0.15, -4.6], CUT.s5 - 4.8, 0.9], [3, [12, 0.15, -5.0], [-20, 0.15, -5.0], CUT.s5 - 1.8, 0.85], [1, [30, 0.15, -4.7], [60, 0.15, -4.7], CUT.s7 - 2.9, 0.9], [2, [58, 0.15, -5.1], [28, 0.15, -5.1], CUT.s7 - 2.4, 0.85]];
   walkers.forEach(([li, a, b, t0, v], i) => { const p = add('w' + i, WALKERS[li], { at: a, yaw: Math.atan2(b[0] - a[0], 0), face: 'calm' }); p.at(t0).walkTo(b, { speed: v }); });
 
   // ================= CROSS (s5) =================
@@ -137,9 +137,9 @@ export function buildStreet() {
     dat.rotation.set(0, 0, -dip);
     ride.update(t);
   });
-  const stranger = add('stranger', STRANGER, { at: [-2.0, 0, -3.3], yaw: 0.05, face: 'calm' });
+  const stranger = add('stranger', STRANGER, { at: [-2.1, 0, -1.6], yaw: 0.05, face: 'calm' });
   const SPOT = [-2.35, 0, 0.95];
-  stranger.at(CUT.s5 - 0.3).walkTo(SPOT, { speed: 1.5, yaw: -0.85 });
+  stranger.at(CUT.s5 - 0.3).walkTo(SPOT, { speed: Math.min(1.6, 2.57 / (W.pounded - 0.6 - CUT.s5 + 0.3 - 0.12)), yaw: -0.85 });
   stranger.at(W.stranger).lookAt([STOP + 2.1, 0.3, LANE], { dur: 1.3 }).face('stern');
   const BON = [STOP + 1.55, 0.92, LANE - 0.45];
   stranger.at(POUND[0] - 0.55).hammer(BON, { times: POUND, hand: 'R', lift: 0.6, after: 0.3 }).face('angry');
@@ -223,18 +223,18 @@ export function buildStreet() {
     { name: 'street: he stops at the crosswalk; the stranger pounds the bonnet', from: CUT.s5, to: CUT.s6, in: 'whip', dir: 1, mood: SUN5, shadow: 12,
       T: [CUT.s5, W.liked, W.crosswalk, POUND[0] + 0.1, W.either + 0.3, CUT.s6],
       pos: [[0.6, 1.1, 4.4], [-1.2, 1.25, 4.6], [-2.6, 1.7, 5.8], [-4.4, 2.0, 5.7], [-4.7, 2.0, 5.5], [-4.9, 2.0, 5.3]],
-      look: [[-7.5, 1.1, 2.0], [-5.6, 1.05, 1.9], [-3.3, 1.0, 1.4], [-2.6, 1.0, 1.1], [-2.5, 1.05, 1.0], [-2.45, 1.05, 1.0]],
+      look: [[-6.2, 1.15, 1.6], [-5.6, 1.1, 1.65], [-3.3, 1.0, 1.4], [-2.6, 1.0, 1.1], [-2.5, 1.05, 1.0], [-2.45, 1.05, 1.0]],
       fov: [32, 30, 34, 36, 35, 34], focus: [6.0, 4.9, 4.7, 4.9, 5.1, 5.1], K: 80, band: 0.04 },
     { name: 'street: an officer writes NO PLATE in the plate box', from: CUT.s7, to: CUT.s8, in: 'whip', dir: -1, mood: SUN7, shadow: 12,
       T: [CUT.s7, W.police, W.noPlate2, W.wrote2 + 0.3, W.plateBox, W.noPlate3, CUT.s8],
-      pos: [[MX + 4.5, 1.6, 9.4], [MX + 3.4, 1.45, 8.6], [MX + 2.4, 1.35, 7.8], [MX + 1.4, 1.15, 7.0], [MX + 2.6, 2.3, 6.0], [MX + 2.7, 2.15, 3.55], [MX + 2.6, 2.1, 3.45]],
-      look: [[MX + 1.5, 1.0, 4.4], [MX + 0.9, 1.0, 4.2], [MX + 0.9, 1.1, 4.3], [MX + 0.5, 1.35, 4.5], [MX + 0.8, 1.3, 4.1], [WS[0], WS[1], WS[2]], [WS[0], WS[1], WS[2]]],
-      fov: [36, 34, 34, 32, 34, 32, 30], focus: [5.4, 5.0, 4.1, 2.8, 3.3, 2.25, 2.1], K: [80, 80, 70, 60, 60, 40, 40], band: 0.05 },
+      pos: [[MX + 4.5, 1.6, 9.4], [MX + 3.4, 1.45, 8.6], [MX + 2.4, 1.35, 7.8], [MX + 1.4, 1.15, 7.0], [MX + 1.9, 1.4, 6.6], [MX + 2.7, 2.15, 3.55], [MX + 2.6, 2.1, 3.45]],
+      look: [[MX + 2.2, 1.0, 4.5], [MX + 0.9, 1.0, 4.2], [MX + 0.9, 1.1, 4.3], [MX + 0.5, 1.35, 4.5], [MX + 0.6, 1.3, 4.4], [WS[0], WS[1], WS[2]], [WS[0], WS[1], WS[2]]],
+      fov: [36, 34, 34, 32, 34, 32, 30], focus: [5.4, 5.0, 4.1, 2.8, 2.6, 2.25, 2.1], K: [80, 80, 70, 60, 60, 40, 40], band: 0.05 },
   ];
   const labels = [
     ['NO PLATE?!', { at: [STOP + 2.2, 0.8, LANE - 0.2], from: W.stranger + 0.3, to: W.pounded - 0.2, size: 0.048, icon: 'x', rim: '#ff6b5a' }],
     ['NO PLATE ON CAR', { at: [MX + 2.0, 0.85, 3.05], from: W.noPlate2 - 0.2, to: W.wrote2, size: 0.048, icon: 'x', rim: '#ff6b5a' }],
-    ['PLATE BOX', { at: [WS[0] - 0.1, WS[1] + 0.22, WS[2] + 0.1], from: W.plateBox - 0.1, to: CUT.s8 - 0.05, size: 0.05 }],
+    ['PLATE BOX', { at: [WS[0] - 0.1, WS[1] + 0.22, WS[2] + 0.1], from: W.noPlate3 - 0.1, to: CUT.s8 - 0.05, size: 0.05 }],
   ];
   const VIS = { stranger: [CUT.s5, CUT.s6], cop: [CUT.s7, CUT.s8], w0: [CUT.s5, CUT.s6], w1: [CUT.s5, CUT.s6], w2: [CUT.s7, CUT.s8], w3: [CUT.s7, CUT.s8] };
   return {

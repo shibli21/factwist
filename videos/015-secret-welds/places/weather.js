@@ -1,4 +1,4 @@
-// 015 place: THE STORM ROOM, September 1978. One visit (s7, 37.33-46.41), one flight:
+// 015 place: THE STORM ROOM, September 1978. One visit (s7, 35.60-43.72), one flight:
 //   "Then, in September, Hurricane Ella moved up the coast, with the repairs unfinished." The calendar, then the big
 //   wall map of the coast: a hurricane marker creeps north toward Cape Hatteras and New York; the board of joints
 //   welded is half full
@@ -235,7 +235,7 @@ export function buildWeather() {
       // ONE flight: the calendar, across to the map as the storm creeps north, down over the plan, back for the turn
       name: 'storm room: Hurricane Ella moved up the coast; a plan to empty the tower; the storm turned out to sea', from: CUT.s7, to: CUT.s8, in: 'whip', dir: -1,
       mood: STORM_ROOM, shadow: 7, hazeD: 0.012, band: 0.035,
-      T: [CUT.s7, W.september + 0.2, W.ella, W.coast + 0.3, W.unfinished + 0.2, W.plan + 0.4, W.empty + 0.3, W.streets + 0.4, W.turned, W.sea, CUT.s8],
+      T: [CUT.s7, W.september + 0.2, W.ella, W.coast + 0.3, W.unfinished + 0.2, W.plan + 0.4, W.empty + 0.3, W.streets + 0.4, W.turned - 0.1, W.sea - 0.3, CUT.s8],
       pos: [[0.6, 1.95, 2.4], [0.4, 1.95, 2.2], [0.0, 1.9, 1.5], [0.2, 1.85, 1.6], [0.6, 1.95, 1.9], [0.2, 2.25, 1.35], [0.1, 2.3, 1.2], [0.05, 2.3, 1.2], [0.2, 1.95, 1.7], [1.0, 1.8, 2.1], [1.15, 1.8, 2.25]],
       look: [[-2.1, 1.95, -3.1], [-2.3, 1.95, -3.1], [-3.7, 1.55, -1.1], [-3.7, 1.75, -1.4], [-2.2, 1.95, -2.6], [-0.5, 1.05, -0.9], [-0.5, 1.05, -0.95], [-0.5, 1.05, -0.95], [-3.6, 1.85, -1.8], [-0.5, 1.35, -1.4], [-0.45, 1.35, -1.4]],
       fov: [44, 44, 40, 40, 42, 44, 44, 44, 42, 44, 44], focus: [4.3, 4.3, 4.3, 4.4, 4.8, 3.0, 2.9, 2.9, 4.4, 4.2, 4.3], K: 45,

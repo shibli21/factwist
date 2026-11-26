@@ -2,10 +2,38 @@
   "kind": "speech",
   "model": "gemini-3.8-flash-tts",
   "voice": "Fenrir",
-  "requested_at": "2026-11-25T21:07:14.424Z",
-  "request_id": "f536b8d2-7aca-486a-990a-d63b3f4682a2",
-  "text_sha256": "3e8b7657a53c3fd2377cd36cdf22f28cc1bbf258a260bbd0035f676126662a16",
-  "status": "failed_or_unknown",
-  "attempts": [],
-  "error": "All 1 keys are rate-limited; earliest reset 2026-11-26T07:59:59.965Z"
+  "requested_at": "2026-11-26T11:03:01.167Z",
+  "request_id": "8a7acf2b-620d-49fc-9923-cb4983c53ad1",
+  "text_sha256": "341a6020e6a03b3527ef6897e9a5c50a1acb97a3d7a2295767c7395e2c14286d",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY",
+      "fp": "cd19a480b2cb",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 324,
+    "candidatesTokenCount": 1845,
+    "totalTokenCount": 2169,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 324
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1845
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\019-bank-came-in-the-mail\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\019-bank-came-in-the-mail\\audio\\voiceover.raw.wav",
+  "sha256": "b9fddf49f4b021837625bffdcae42c14ef542d1aaf77e6c5e8a32fe95cea4a67"
 }

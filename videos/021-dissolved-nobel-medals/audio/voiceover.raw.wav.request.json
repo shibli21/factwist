@@ -2,10 +2,38 @@
   "kind": "speech",
   "model": "gemini-3.8-flash-tts",
   "voice": "Fenrir",
-  "requested_at": "2026-11-25T21:07:21.118Z",
-  "request_id": "eeaa31bc-9b8f-40b8-9ee8-812fcf53cb75",
-  "text_sha256": "33c20a32700517542d42c8c75aa0675cb5acd83fb0a73390fc123658b166cc24",
-  "status": "failed_or_unknown",
-  "attempts": [],
-  "error": "All 1 keys are rate-limited; earliest reset 2026-11-26T07:59:59.965Z"
+  "requested_at": "2026-11-26T11:04:25.508Z",
+  "request_id": "3743d44c-81a9-41f5-9947-c0f440d5be57",
+  "text_sha256": "b3bf9611e2da3fedfdd1462426c6ca545eae9cfbef8e0613b11d206df6dffb80",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY",
+      "fp": "cd19a480b2cb",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 335,
+    "candidatesTokenCount": 2065,
+    "totalTokenCount": 2400,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 335
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2065
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\021-dissolved-nobel-medals\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\021-dissolved-nobel-medals\\audio\\voiceover.raw.wav",
+  "sha256": "4030bbe811494f924979b9e8bbb505258a4873c96255ea9777cc78a5c178639e"
 }

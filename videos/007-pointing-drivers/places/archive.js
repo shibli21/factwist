@@ -196,7 +196,9 @@ export function buildArchive() {
   const cast = makeCast(g);
   const off = cast.add('official', makeStickman({ costume: { kind: 'uniform', cloth: '#1c1b22', shirt: '#f2f0ea', tie: '#1c1b22', belt: '#1c1b22', ribbons: false }, hat: 'peaked', hatOpt: { color: '#1c1b22', band: '#c9a23a' }, moustache: true, hairColor: '#2b2420', glasses: true }), { at: SEAT, yaw: 0, face: 'stern' });
   off.at(-10).sit({ seat: 0.55 });
-  off.at(CUT.s7 - 1).write([-0.1, TOP + 0.05, -0.62], { dur: W.y1913 - CUT.s7 + 0.6, hand: 'R' });
+  off.at(CUT.s7 - 1).write([-0.1, TOP + 0.05, -0.62], { dur: 1.1, hand: 'R' });
+  off.at(CUT.s7 + 0.1).lookAt([0.9, 1.3, 2.4], { dur: W.rules - CUT.s7 - 0.4 });
+  off.at(W.rules - 0.3).tap([0.25, TOP + 0.06, -0.62], [W.rules], { hand: 'R', after: 0.3 }).lookAt([0.2, TOP, -0.6], { dur: 0.6 });
   off.at(W.y1913 + 0.05).lookAt([0.9, 1.3, 2.4], { dur: 0.6 }).face('smug', 0.7).nod(1);
   off.at(T_WRITE).write(PEN_AT, { dur: 1.2, hand: 'R' }).face('think');
   const pen = F.fountainPen();
@@ -209,9 +211,9 @@ export function buildArchive() {
   const shots = [{
     name: 'office, 1913: the rule book says call; pointing is added later', from: CUT.s7, to: CUT.s8, in: 'whip', mood: OFFICE_1913, shadow: 6, hazeD: 0.012,
     T: [CUT.s7, W.y1913, W.later, CUT.s8],
-    pos: [[1.5, 2.05, 3.4], [0.75, 1.95, 1.75], [0.45, 1.75, 1.3], [0.35, 1.7, 1.2]],
-    look: [[0, 1.1, -1.0], [0, 0.95, -0.75], [0.05, 1.05, -0.95], [0.02, 1.1, -1.05]],
-    fov: [34, 34, 34, 34], focus: [4.9, 2.9, 2.4, 2.4], K: 44, band: 0.05,
+    pos: [[1.4, 1.3, 3.4], [0.6, 1.3, 1.6], [0.95, 1.85, 0.25], [0.9, 1.88, 0.15]],
+    look: [[0, 1.2, -1.0], [0, 1.25, -1.3], [0.15, 0.88, -0.5], [0.16, 0.86, -0.48]],
+    fov: [34, 34, 36, 36], focus: [4.9, 3.0, 1.45, 1.35], K: 44, band: 0.05,
   }];
   const labels = [
     ['1913', { at: [0.45, 2.15, ZB + 0.2], from: W.y1913 - 0.05, to: CUT.s8 - 0.05, size: 0.07 }],

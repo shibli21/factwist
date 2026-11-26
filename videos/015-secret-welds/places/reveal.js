@@ -1,5 +1,5 @@
 // 015 place: the REVEAL. A dark stage with the tower as a glowing x-ray model on a plinth (its hidden chevrons in gold)
-// and, beside it, one of its joints at full size on a stand, with a welder. One visit (s8, 46.41-56.87), one flight:
+// and, beside it, one of its joints at full size on a stand, with a welder. One visit (s8, 43.72-53.70), one flight:
 //   "Here is the flaw. Wind on a corner pushes two walls at once." Red wind arrows fly at the model's corner and split
 //   onto its two walls, which light up
 //   "By his sums, that pulled one hundred and sixty percent harder on the bolts." Over to the big joint: it strains,
@@ -35,7 +35,7 @@ const PL = 1.0; // plinth height
 const JT = [3.7, 1.45, 2.7]; // the big joint
 const T_HIT = W.corner2 + 0.05, T_SPLIT = W.twoWalls - 0.05;
 const T_PLATE = W.plates - 0.1, T_WELD = W.welded2;
-const T_LIGHTS = W.n200 - 0.55; // joints on the model light up from here
+const T_LIGHTS = W.n200 - 0.3; // joints on the model light up from here
 export { T_HIT, T_SPLIT, T_PLATE, T_WELD };
 export const WELD_SPARKS = [];
 for (let t = T_WELD; t < CUT.s9 - 0.3; t += 0.22) WELD_SPARKS.push(+t.toFixed(2));
@@ -171,7 +171,7 @@ export function buildReveal() {
     // then back up to the model as its joints light up
     name: 'reveal: wind on a corner, 160% on the bolts, plates welded over 200+ joints', from: CUT.s8, to: CUT.s9, in: 'flash',
     mood: STAGE, shadow: 10, hazeD: 0.014, band: 0.05,
-    T: [CUT.s8, W.wind, T_HIT, W.once, W.sums2 + 0.2, W.n160, W.bolts, T_PLATE + 0.2, T_WELD + 0.5, W.n200, CUT.s9],
+    T: [CUT.s8, W.wind, T_HIT, W.once, W.sums2 + 0.2, W.n160, W.bolts, T_PLATE + 0.2, T_WELD + 0.25, W.joints2 + 0.3, CUT.s9],
     pos: [[7.5, 4.2, 9.0], [7.0, 4.4, 8.4], [6.4, 4.6, 7.8], [6.0, 4.4, 7.4], [5.6, 2.5, 6.4], [5.0, 1.9, 5.2], [4.85, 1.85, 4.95], [4.9, 1.95, 5.2], [5.1, 2.1, 5.6], [6.3, 3.6, 8.3], [6.8, 4.2, 9.2]],
     look: [[0.3, 3.8, 0.3], [0.4, 3.9, 0.4], [0.5, 4.2, 0.5], [0.5, 4.2, 0.5], [2.6, 2.4, 2.0], [3.6, 1.5, 2.6], [3.6, 1.5, 2.6], [3.4, 1.4, 2.75], [3.3, 1.35, 2.8], [1.2, 3.4, 0.8], [0.6, 3.6, 0.4]],
     fov: [44, 44, 42, 42, 40, 36, 35, 38, 40, 46, 48], focus: [11, 10.4, 9.6, 9.0, 5.5, 2.75, 2.5, 2.8, 3.25, 9.0, 10.4], K: 50,

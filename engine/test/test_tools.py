@@ -136,6 +136,16 @@ class NarrateTest(unittest.TestCase):
         t = narrate.story_start(words, "He put an eleven-thousand-ton building on rollers.", "Read this aloud as a fast storyteller, with big pitch swings and no pauses between sentences. Say only the story:")
         self.assertAlmostEqual(t, 3 * 0.2 - 0.05)
 
+    def test_speech_onset_moves_a_late_word_time_back_to_where_sound_starts(self):
+        import numpy as np, soundfile as sf
+        sr = 16000
+        x = np.concatenate([np.zeros(sr), 0.5 * np.sin(np.arange(sr) * 2 * np.pi * 220 / sr)])  # 1 s silence, then sound
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "take.wav"
+            sf.write(f, x, sr)
+            self.assertAlmostEqual(narrate.speech_onset(f, 1.6), 1.0 - 0.03, delta=0.03)  # transcriber said 1.6 s
+            self.assertEqual(narrate.speech_onset(f, 0.5), 0.5)  # inside the silence: nothing to snap to
+
     def test_story_start_fails_loudly_when_the_script_is_missing(self):
         words = [{"w": w, "s": i, "e": i + 0.5} for i, w in enumerate("nothing like it here at all".split())]
         with self.assertRaises(ValueError):

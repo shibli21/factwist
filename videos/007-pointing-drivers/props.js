@@ -14,7 +14,7 @@ import { M, G, at, rbox, cyl, lathe, pipe, scatter, rng, ladder, signTex } from 
 
 export const RAIL = 0.52; // rail top above the ground under the ballast
 export const GAUGE = 1.067; // Japanese narrow gauge
-export const TRAIN_WHITE = '#f1eee6', TRAIN_GREEN = '#2f9e5a', TRAIN_DARK = '#1d6b40';
+export const TRAIN_WHITE = '#e2dccd', TRAIN_GREEN = '#2f9e5a', TRAIN_DARK = '#1d6b40';
 export const SIG = { G: '#3cff8a', Y: '#ffc23a', R: '#ff3b30' };
 const SIG_OFF = { G: '#173a28', Y: '#3a2e16', R: '#3a1616' };
 

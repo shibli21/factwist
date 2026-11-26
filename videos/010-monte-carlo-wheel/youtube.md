@@ -1,6 +1,6 @@
 # YouTube upload: 010-monte-carlo-wheel
 
-Files: `out/final.mp4` (1080x1920, 30 fps, 60.0 s, burned-in captions; the full render of this version is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 60.2 s, burned-in captions; the full render of this version is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (32 characters)
 
@@ -29,8 +29,8 @@ the wheel that broke monte carlo, joseph jagger, biased roulette wheel, monte ca
 ## Thumbnail
 
 - Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
-- If it is missing, pick the frame at about 0:41.8 in the frame selector (Jagger, wide-eyed, beside his scratched wheel at table 5). It is the thumbnail's own moment (frame 1254).
-- Text: HE BEAT / THE *WHEEL*. Made with `node tools/thumbnail.mjs 010-monte-carlo-wheel --frame 1254 --text "HE BEAT|THE *WHEEL*"` (in `engine/`).
+- If it is missing, pick the frame at about 0:41.9 in the frame selector (Jagger, wide-eyed, beside his scratched wheel at table 5). It is the thumbnail's own moment (frame 1258).
+- Text: HE BEAT / THE *WHEEL*. Made with `node tools/thumbnail.mjs 010-monte-carlo-wheel --frame 1258 --text "HE BEAT|THE *WHEEL*"` (in `engine/`).
 
 ## Settings
 

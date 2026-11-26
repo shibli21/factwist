@@ -27,7 +27,7 @@ const between = (t, a, b) => t >= a && t < b;
 const ENV_GRIP = { pos: [0.02, 0.0, 0.05], rot: [0.2, 0.3, 1.35] };
 
 // the bicycle in flight 4: along the road toward +x at 3.6 m/s
-const BIKE_Z = 3.35, BIKE_V = 3.6, BIKE_T0 = 23.6, BIKE_X0 = -7.6;
+const BIKE_Z = 3.35, BIKE_V = 3.6, BIKE_T0 = CUT.s4 + 0.1, BIKE_X0 = -9.0; // she rides into view as the postman posts
 const bikeX = (t) => BIKE_X0 + BIKE_V * (t - BIKE_T0);
 
 export function buildStreet() {
@@ -183,7 +183,7 @@ export function buildStreet() {
   const stars = glint([
     { at: [LETTER[0] - 0.1, LETTER[1] + 0.05, 0.12], size: 0.35, t0: W.wentOut + 0.1 },
     { at: [DOOR[0] + 0.32, PV + 1.55, 0.14], size: 0.3, t0: 1.6 },
-    { at: (t) => [bikeX(t) + 0.14, 1.05, BIKE_Z + 0.46], size: 0.35, t0: W.riding },
+    { at: (t) => [bikeX(t) + 0.47, 1.05, BIKE_Z - 0.14], size: 0.35, t0: W.riding },
   ]);
   g.add(stars.g);
   timed.push((t) => { dust.update(t); chim.update(t); stars.update(t); });
@@ -220,8 +220,8 @@ export function buildStreet() {
     // ONE flight: the postman at the letterbox, then round with her as she rides past at 100
     { name: 'street: the envelopes went out; at 100 she still rides her bicycle', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: SUN4, shadow: 20,
       T: [CUT.s4, W.wentOut + 0.1, W.turned100 + 0.2, W.riding - 0.4, CUT.s5],
-      pos: [[LETTER[0] - 3.2, 1.5, 3.7], [LETTER[0] - 3.0, 1.45, 3.4], [LETTER[0] - 2.4, 1.6, 6.9], [bikeX(W.riding - 0.4) + 2.4, 1.6, 8.4], [bikeX(CUT.s5) + 1.4, 1.55, 8.6]],
-      look: [[LETTER[0] + 0.1, 1.15, 0.5], [LETTER[0] + 0.1, 1.15, 0.5], [bikeX(W.turned100 + 0.2) + 2.0, 1.15, BIKE_Z - 0.6], [bikeX(W.riding - 0.4) - 0.1, 1.15, BIKE_Z], [bikeX(CUT.s5) - 0.2, 1.1, BIKE_Z]],
+      pos: [[LETTER[0] - 3.2, 1.5, 3.7], [LETTER[0] - 3.0, 1.45, 3.4], [LETTER[0] - 1.8, 1.7, 8.9], [bikeX(W.riding - 0.4) + 2.4, 1.6, 8.4], [bikeX(CUT.s5) + 1.4, 1.55, 8.6]],
+      look: [[LETTER[0] + 0.1, 1.15, 0.5], [LETTER[0] + 0.1, 1.15, 0.5], [bikeX(W.turned100 + 0.2) + 1.0, 1.15, BIKE_Z - 0.4], [bikeX(W.riding - 0.4) - 0.1, 1.15, BIKE_Z], [bikeX(CUT.s5) - 0.2, 1.1, BIKE_Z]],
       fov: [34, 33, 36, 34, 34], focus: [4.6, 4.3, 7.0, 5.2, 5.2], K: [80, 80, 110, 90, 90], band: 0.04 },
     // ONE flight: the Christmas lights and the wreath, the widow walking down, her flat, the post box
     { name: 'street: Christmas Day 1995; his widow keeps paying', from: CUT.s7, to: CUT.s8, in: 'flash', mood: DUSK, shadow: 18, hazeD: 0.006,

@@ -202,7 +202,7 @@ export function buildReveal() {
     ['UNPAID', { at: [TKT.x + 0.75, 2.15, 0.1], from: STAMP_T + 0.05, to: FEED[0] + 0.2, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
     ['SEARCH: NO PLATE', { at: [1.1, 1.0, 2.8], from: W.searched + 0.1, to: FOUND - 0.05, size: 0.05 }],
     ['1 MATCH', { at: [DP[0], 1.15, DP[2]], from: W.oneCar - 0.1, to: CUT.s9 - 0.05, size: 0.065, icon: 'tick' }],
-    ['HIS', { at: [DP[0] - 0.45, 0.9, DP[2] + 0.4], from: W.his, to: CUT.s9 - 0.05, size: 0.05, rim: '#f6c35a' }],
+    ['HIS', { at: [DP[0] - 0.45, 0.9, DP[2] + 0.4], from: W.his - 0.1, to: CUT.s9 - 0.01, size: 0.05, rim: '#f6c35a' }],
   ];
   return { g, shots, labels, update(t) { for (const f of timed) f(t); } };
 }

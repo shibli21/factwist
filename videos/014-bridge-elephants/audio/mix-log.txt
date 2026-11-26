@@ -1,0 +1,165 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -27.0 dB  crowd_shouting_0.ogg  crowd on the promenade
+  0.10 s   -16.0 dB  cloth2.ogg  Barnum waves
+  0.15 s   -18.0 dB  impactSoft_heavy_000.ogg  elephant footfalls
+  0.30 s   -24.0 dB  applause-clapping-church-crowd-immersive.wav  the crowd cheers the elephants
+  0.58 s   -18.0 dB  impactSoft_heavy_002.ogg  elephant footfalls
+  0.74 s   -14.0 dB  drop_001.ogg  21 ELEPHANTS label
+  1.01 s   -18.0 dB  impactPunch_medium_001.ogg  elephant footfalls
+  1.44 s   -18.0 dB  impactSoft_heavy_000.ogg  elephant footfalls
+  1.87 s   -18.0 dB  impactSoft_heavy_002.ogg  elephant footfalls
+  2.30 s   -18.0 dB  impactPunch_medium_001.ogg  elephant footfalls
+  2.73 s   -18.0 dB  impactSoft_heavy_000.ogg  elephant footfalls
+  3.16 s   -18.0 dB  impactSoft_heavy_002.ogg  elephant footfalls
+  3.59 s   -18.0 dB  impactPunch_medium_001.ogg  elephant footfalls
+  4.02 s   -18.0 dB  impactSoft_heavy_000.ogg  elephant footfalls
+  4.41 s   -15.0 dB  swish-9.wav  whip pan
+  4.50 s   -29.0 dB  amb_outdoor1_loop.ogg  outdoor ambience
+  4.50 s   -27.0 dB  loop_water_01.ogg  river water
+  5.14 s   -14.0 dB  drop_002.ogg  MAY 1883 label
+  7.32 s   -14.0 dB  drop_003.ogg  LONGEST IN THE WORLD label
+  9.64 s   -18.0 dB  creak2.ogg  the ferry creaks as they look up
+ 10.55 s   -15.0 dB  swish-4.wav  whip pan
+ 10.64 s   -24.0 dB  crowd_shouting_0.ogg  holiday crowd on the stairs
+ 10.76 s   -14.0 dB  drop_001.ogg  MAY 30, 1883 label
+ 10.94 s   -20.0 dB  sfx100v2_footstep_wood_01.ogg  feet on the wooden stairs
+ 11.54 s   -20.0 dB  sfx100v2_footstep_wood_02.ogg  feet on the wooden stairs
+ 12.04 s   -20.0 dB  sfx100v2_footstep_wood_03.ogg  feet on the wooden stairs
+ 12.74 s   -20.0 dB  sfx100v2_footstep_wood_04.ogg  feet on the wooden stairs
+ 13.72 s   -14.0 dB  cloth3.ogg  the woman trips
+ 14.02 s    -7.0 dB  impactWood_medium_001.ogg  she falls on the steps
+ 14.92 s   -16.0 dB  crowd_shouting_0.ogg  the crowd shouts: scream and crush
+ 15.17 s   -15.0 dB  error_004.ogg  IT'S FALLING! label
+ 16.24 s   -14.0 dB  sfx100v2_footstep_wood_01.ogg  the crush: feet on the stairs
+ 16.37 s   -14.0 dB  sfx100v2_footstep_wood_02.ogg  the crush: feet on the stairs
+ 16.50 s   -14.0 dB  sfx100v2_footstep_wood_03.ogg  the crush: feet on the stairs
+ 16.63 s   -14.0 dB  sfx100v2_footstep_wood_04.ogg  the crush: feet on the stairs
+ 16.76 s   -14.0 dB  sfx100v2_footstep_wood_01.ogg  the crush: feet on the stairs
+ 16.79 s   -15.0 dB  impactWood_light_000.ogg  a hat tumbles down the steps
+ 16.89 s   -14.0 dB  sfx100v2_footstep_wood_02.ogg  the crush: feet on the stairs
+ 17.02 s   -14.0 dB  sfx100v2_footstep_wood_03.ogg  the crush: feet on the stairs
+ 17.04 s   -15.0 dB  impactWood_light_001.ogg  a hat tumbles down the steps
+ 17.15 s   -14.0 dB  sfx100v2_footstep_wood_04.ogg  the crush: feet on the stairs
+ 17.28 s   -14.0 dB  sfx100v2_footstep_wood_01.ogg  the crush: feet on the stairs
+ 17.29 s   -15.0 dB  impactWood_light_002.ogg  a hat tumbles down the steps
+ 17.41 s   -14.0 dB  sfx100v2_footstep_wood_02.ogg  the crush: feet on the stairs
+ 17.48 s   -14.0 dB  impactBell_heavy_001.ogg  12 DIED: a low bell
+ 17.59 s   -15.0 dB  impactWood_light_003.ogg  a hat tumbles down the steps
+ 18.16 s   -27.0 dB  crowd_shouting_0.ogg  the crowd afterwards
+ 19.12 s   -14.0 dB  confirmation_001.ogg  THE BRIDGE: FINE label
+ 21.21 s   -15.0 dB  swish-6.wav  whip pan
+ 21.52 s   -14.0 dB  cloth1.ogg  Barnum sweeps his hat
+ 21.70 s   -27.0 dB  tick_001.ogg  wall clock
+ 22.26 s   -15.0 dB  drop_002.ogg  P. T. BARNUM label
+ 22.53 s   -13.0 dB  bookPlace1.ogg  he slaps the poster
+ 22.70 s   -27.0 dB  tick_001.ogg  wall clock
+ 23.70 s   -27.0 dB  tick_001.ogg  wall clock
+ 24.44 s   -15.0 dB  cloth4.ogg  the official lifts the card
+ 24.70 s   -27.0 dB  tick_001.ogg  wall clock
+ 24.84 s   -11.0 dB  error_002.ogg  NO
+ 25.13 s   -12.0 dB  ogalaughter_2.ogg  the official laughs: a circus stunt?
+ 25.70 s   -27.0 dB  tick_001.ogg  wall clock
+ 26.70 s   -27.0 dB  tick_001.ogg  wall clock
+ 26.83 s   -10.0 dB  bookFlip1.ogg  the calendar page flips to 1884
+ 27.37 s   -14.0 dB  bookFlip3.ogg  the card turns over
+ 27.70 s   -27.0 dB  tick_001.ogg  wall clock
+ 27.72 s   -10.0 dB  confirmation_002.ogg  YES
+ 28.32 s   -26.0 dB  applause-clapping-church-crowd-immersive.wav  Barnum cheers (a few claps)
+ 28.51 s   -15.0 dB  swish-9.wav  whip pan
+ 28.60 s   -27.0 dB  crowd_shouting_0.ogg  crowd on the promenade
+ 29.00 s   -20.0 dB  impactSoft_heavy_000.ogg  elephant and camel footfalls
+ 29.43 s   -20.0 dB  impactSoft_heavy_002.ogg  elephant and camel footfalls
+ 29.50 s   -14.0 dB  drop_001.ogg  MAY 17, 1884 label
+ 29.86 s   -20.0 dB  impactPunch_medium_001.ogg  elephant and camel footfalls
+ 30.29 s   -20.0 dB  impactSoft_heavy_000.ogg  elephant and camel footfalls
+ 30.72 s   -20.0 dB  impactSoft_heavy_002.ogg  elephant and camel footfalls
+ 31.15 s   -20.0 dB  impactPunch_medium_001.ogg  elephant and camel footfalls
+ 31.50 s   -14.0 dB  drop_003.ogg  21 ELEPHANTS label
+ 31.58 s   -20.0 dB  impactSoft_heavy_000.ogg  elephant and camel footfalls
+ 32.01 s   -20.0 dB  impactSoft_heavy_002.ogg  elephant and camel footfalls
+ 32.44 s   -20.0 dB  impactPunch_medium_001.ogg  elephant and camel footfalls
+ 32.54 s   -14.0 dB  drop_004.ogg  17 CAMELS label
+ 32.87 s   -20.0 dB  impactSoft_heavy_000.ogg  elephant and camel footfalls
+ 33.30 s   -20.0 dB  impactSoft_heavy_002.ogg  elephant and camel footfalls
+ 33.73 s   -20.0 dB  impactPunch_medium_001.ogg  elephant and camel footfalls
+ 33.84 s   -16.0 dB  drop_002.ogg  FROM MANHATTAN label
+ 34.16 s   -20.0 dB  impactSoft_heavy_000.ogg  elephant and camel footfalls
+ 34.46 s   -15.0 dB  applause-clapping-church-crowd-immersive.wav  thousands watched: the crowd cheers
+ 34.59 s   -20.0 dB  impactSoft_heavy_002.ogg  elephant and camel footfalls
+ 35.02 s   -20.0 dB  impactPunch_medium_001.ogg  elephant and camel footfalls
+ 35.45 s   -20.0 dB  impactSoft_heavy_000.ogg  elephant and camel footfalls
+ 35.88 s   -20.0 dB  impactSoft_heavy_002.ogg  elephant and camel footfalls
+ 36.32 s   -12.0 dB  impactPunch_heavy_000.ogg  Jumbo's footfalls
+ 36.42 s   -13.0 dB  drop_001.ogg  JUMBO label
+ 36.89 s   -12.0 dB  impactPunch_heavy_002.ogg  Jumbo's footfalls
+ 37.46 s   -12.0 dB  impactPunch_heavy_000.ogg  Jumbo's footfalls
+ 38.03 s   -12.0 dB  impactPunch_heavy_002.ogg  Jumbo's footfalls
+ 38.60 s   -12.0 dB  impactPunch_heavy_000.ogg  Jumbo's footfalls
+ 38.67 s   -14.0 dB  creak1.ogg  the deck creaks under Jumbo
+ 39.14 s   -16.0 dB  creak3.ogg  the deck creaks again
+ 39.17 s   -12.0 dB  impactPunch_heavy_002.ogg  Jumbo's footfalls
+ 39.73 s   -12.0 dB  confirmation_003.ogg  NOTHING BROKE label
+ 39.74 s   -12.0 dB  impactPunch_heavy_000.ogg  Jumbo's footfalls
+ 39.88 s   -13.0 dB  applause-clapping-church-crowd-immersive.wav  the crowd cheers: nothing broke
+ 39.88 s   -26.0 dB  crowd_shouting_0.ogg  crowd again after nothing broke
+ 40.31 s   -12.0 dB  impactPunch_heavy_002.ogg  Jumbo's footfalls
+ 40.74 s   -17.0 dB  cloth1.ogg  the circus banner flaps
+ 40.88 s   -12.0 dB  impactPunch_heavy_000.ogg  Jumbo's footfalls
+ 43.28 s   -13.0 dB  pluck_001.ogg  the main cable, plucked
+ 43.80 s   -29.0 dB  sfx100v2_loop_machine_01.ogg  showroom hum
+ 44.90 s   -14.0 dB  maximize_001.ogg  a main cable lights up
+ 45.00 s   -15.0 dB  drop_002.ogg  4 MAIN CABLES label
+ 45.06 s   -14.0 dB  maximize_002.ogg  a main cable lights up
+ 45.22 s   -14.0 dB  maximize_003.ogg  a main cable lights up
+ 45.38 s   -14.0 dB  maximize_004.ogg  a main cable lights up
+ 47.00 s   -13.0 dB  glass_002.ogg  5,000+ STEEL WIRES: the cut end shines
+ 48.88 s   -15.0 dB  drop_003.ogg  JOHN ROEBLING label
+ 49.13 s   -11.0 dB  impactPlate_light_000.ogg  the NEEDED block (reveal.js T_BLOCK1)
+ 49.81 s   -12.0 dB  impactPlate_light_001.ogg  five more blocks stack up (reveal.js T_SIX)
+ 49.93 s   -11.0 dB  impactPlate_light_002.ogg  five more blocks stack up (reveal.js T_SIX)
+ 50.05 s   -10.0 dB  impactPlate_light_003.ogg  five more blocks stack up (reveal.js T_SIX)
+ 50.17 s    -9.0 dB  impactPlate_light_004.ogg  five more blocks stack up (reveal.js T_SIX)
+ 50.29 s    -8.0 dB  impactPlate_light_000.ogg  five more blocks stack up (reveal.js T_SIX)
+ 50.36 s   -12.0 dB  confirmation_004.ogg  ABOUT 6x label
+ 51.61 s   -15.0 dB  swish-4.wav  whip pan
+ 51.75 s   -18.0 dB  sfx100v2_footstep_wood_01.ogg  the supplier pushes the reel
+ 51.80 s   -15.0 dB  drop_004.ogg  1878 label
+ 52.15 s   -18.0 dB  sfx100v2_footstep_wood_02.ogg  the supplier pushes the reel
+ 52.54 s   -10.0 dB  error_006.ogg  caught
+ 52.55 s   -18.0 dB  sfx100v2_footstep_wood_03.ogg  the supplier pushes the reel
+ 52.70 s   -16.0 dB  impactWood_heavy_002.ogg  the reel stops
+ 52.95 s   -18.0 dB  sfx100v2_footstep_wood_04.ogg  the supplier pushes the reel
+ 53.29 s   -13.0 dB  glitch_002.ogg  bad wires turn red
+ 53.44 s   -16.0 dB  error_001.ogg  BAD WIRE label
+ 54.57 s   -17.0 dB  tick_002.ogg  new wires click in round the cable
+ 54.66 s   -17.0 dB  tick_001.ogg  new wires click in round the cable
+ 54.76 s   -17.0 dB  tick_002.ogg  new wires click in round the cable
+ 54.85 s   -17.0 dB  tick_001.ogg  new wires click in round the cable
+ 54.94 s   -17.0 dB  tick_002.ogg  new wires click in round the cable
+ 55.04 s   -17.0 dB  tick_001.ogg  new wires click in round the cable
+ 55.13 s   -17.0 dB  tick_002.ogg  new wires click in round the cable
+ 55.20 s   -11.0 dB  confirmation_001.ogg  +150 WIRES label
+ 55.22 s   -17.0 dB  tick_001.ogg  new wires click in round the cable
+ 55.32 s   -17.0 dB  tick_002.ogg  new wires click in round the cable
+ 55.41 s   -17.0 dB  tick_001.ogg  new wires click in round the cable
+ 55.50 s   -17.0 dB  tick_002.ogg  new wires click in round the cable
+ 55.60 s   -17.0 dB  tick_001.ogg  new wires click in round the cable
+ 55.69 s   -17.0 dB  tick_002.ogg  new wires click in round the cable
+ 55.79 s   -17.0 dB  tick_001.ogg  new wires click in round the cable
+ 55.88 s   -17.0 dB  tick_002.ogg  new wires click in round the cable
+ 55.97 s   -17.0 dB  tick_001.ogg  new wires click in round the cable
+ 56.07 s   -17.0 dB  tick_002.ogg  new wires click in round the cable
+ 56.16 s   -17.0 dB  tick_001.ogg  new wires click in round the cable
+ 56.25 s   -17.0 dB  tick_002.ogg  new wires click in round the cable
+ 56.35 s   -17.0 dB  tick_001.ogg  new wires click in round the cable
+ 56.44 s   -17.0 dB  tick_002.ogg  new wires click in round the cable
+ 56.53 s   -17.0 dB  tick_001.ogg  new wires click in round the cable
+ 56.63 s   -17.0 dB  tick_002.ogg  new wires click in round the cable
+ 56.72 s   -17.0 dB  tick_001.ogg  new wires click in round the cable
+ 56.98 s   -26.0 dB  crowd_shouting_0.ogg  crowd, last line
+ 57.08 s   -21.0 dB  applause-clapping-church-crowd-immersive.wav  the crowd on the bridge, far
+ 57.18 s   -22.0 dB  impactSoft_heavy_000.ogg  elephant footfalls, far
+ 57.63 s   -22.0 dB  impactSoft_heavy_002.ogg  elephant footfalls, far
+ 58.08 s   -22.0 dB  impactPunch_medium_001.ogg  elephant footfalls, far
+ 58.53 s   -22.0 dB  impactSoft_heavy_000.ogg  elephant footfalls, far
+ 58.98 s   -22.0 dB  impactSoft_heavy_002.ogg  elephant footfalls, far

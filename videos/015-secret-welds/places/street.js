@@ -2,10 +2,10 @@
 // east half of its block; Lexington runs along z at x = 38 (traffic south, toward +z), 53rd Street along x at z = 36,
 // 54th Street at z = -36. The church sits under the tower's north-east corner (x 6..26, z -24..-6).
 // Two visits:
-//   s2  3.75-15.59   "You see, in 1978..." to "...a student questioned the design": low by the plaza, up the east stilt,
+//   s2  3.70-15.10   "You see, in 1978..." to "...a student questioned the design": low by the plaza, up the east stilt,
 //                    out over Lexington and 53rd to the hanging corner, along the avenue to the church, down to a
 //                    student on the phone at the corner of 54th
-//   s9  56.87-end    the same avenue in the morning: a news-stand with no papers ("on strike"), then up the tower
+//   s9  53.70-end    the same avenue in the morning: a news-stand with no papers ("on strike"), then up the tower
 // Everything is a pure function of t.
 import * as THREE from 'three';
 import { paint, matte, mapped, glow } from '@kit/toy/mat.js';
@@ -87,7 +87,7 @@ export function buildStreet() {
   g.add(at(cornerSign('LEXINGTON AV', 'E 53 ST'), 30.2, CURB, 29.6, -Math.PI / 2), at(cornerSign('LEXINGTON AV', 'E 54 ST'), 30.2, CURB, -29.6, -Math.PI / 2));
   g.add(at(hydrant(), 30.5, CURB, 18), at(hydrant('#e2b23a'), 45.5, CURB, -14), at(mailbox(), 30.3, CURB, 27, Math.PI / 2), at(trashCan(), 30.4, CURB, -19), at(trashCan(), 30.4, CURB, 21), at(trashCan(), 45.6, CURB, 4));
   const booth = phoneBooth();
-  at(booth, 29.7, CURB, -29.2, -Math.PI / 2 + 0.3);
+  at(booth, 29.75, CURB, -24.7, -Math.PI / 2 + 0.3);
   g.add(booth);
   const stand = newsStand();
   at(stand, 29.6, CURB, 10.5, Math.PI / 2); // its counter faces the avenue (+x)
@@ -116,15 +116,15 @@ export function buildStreet() {
   // ================= people, visit s2 =================
   const walks = [
     // [look, from, to, start, speed]
-    [0, [29.4, CURB, 30], [29.4, CURB, 15], 2.8, 1.25],
-    [1, [24, CURB, -2], [24, CURB, 34], 2.0, 1.1],
-    [2, [22.5, CURB, 26], [5, CURB, 26], 3.0, 1.15],
-    [3, [29.0, CURB, 16], [29.0, CURB, 40], 2.2, 1.2],
-    [4, [12, CURB, 24.5], [27, CURB, 24.5], 3.4, 1.05],
-    [5, [46.6, CURB, 26], [46.6, CURB, -30], 2.0, 1.2],
-    [0, [46.4, CURB, -36], [46.4, CURB, 10], 3.2, 1.3],
-    [3, [29.6, CURB, -18], [29.6, CURB, 4], 9.2, 1.15],
-    [4, [30.0, CURB, -40], [30.0, CURB, -12], 9.8, 1.2],
+    [0, [29.4, CURB, 30], [29.4, CURB, 15], CUT.s2 - 0.95, 1.25],
+    [1, [24, CURB, -2], [24, CURB, 34], CUT.s2 - 1.75, 1.1],
+    [2, [22.5, CURB, 26], [5, CURB, 26], CUT.s2 - 0.75, 1.15],
+    [3, [29.0, CURB, 16], [29.0, CURB, 40], CUT.s2 - 1.55, 1.2],
+    [4, [12, CURB, 24.5], [27, CURB, 24.5], CUT.s2 - 0.35, 1.05],
+    [5, [46.6, CURB, 26], [46.6, CURB, -30], CUT.s2 - 1.75, 1.2],
+    [0, [46.4, CURB, -36], [46.4, CURB, 10], CUT.s2 - 0.55, 1.3],
+    [3, [29.6, CURB, -18], [29.6, CURB, 4], CUT.s2 + 5.45, 1.15],
+    [4, [30.0, CURB, -40], [30.0, CURB, -12], CUT.s2 + 6.05, 1.2],
   ];
   const s2People = walks.map(([li, from, to, t0, v], i) => {
     const p = add('w' + i, WALKERS[li], { at: from, yaw: Math.atan2(to[0] - from[0], to[2] - from[2]), face: i % 2 ? 'happy' : 'calm' });
@@ -159,7 +159,7 @@ export function buildStreet() {
   reader.at(W.newspapers + 0.1).lookAt([29.9, 1.4, 10.6], { dur: 1.1 });
   reader.at(W.strike - 0.1).shakeHead(2).face('worried');
   reader.at(W.full).lookAt([37, 1.6, 13], { dur: 1.5 });
-  const late = [[2, [29.2, CURB, -10], [29.2, CURB, 30], 54.5, 1.25], [1, [46.4, CURB, 30], [46.4, CURB, -10], 55, 1.2], [5, [24, CURB, 20], [24, CURB, -10], 56, 1.1]];
+  const late = [[2, [29.2, CURB, -10], [29.2, CURB, 30], CUT.s9 - 2.37, 1.25], [1, [46.4, CURB, 30], [46.4, CURB, -10], CUT.s9 - 1.87, 1.2], [5, [24, CURB, 20], [24, CURB, -10], CUT.s9 - 0.87, 1.1]];
   const s9People = late.map(([li, from, to, t0, v], i) => {
     const p = add('m' + i, WALKERS[li], { at: from, yaw: Math.atan2(to[0] - from[0], to[2] - from[2]), face: 'calm' });
     p.at(t0).walkTo(to, { speed: v });
@@ -184,7 +184,7 @@ export function buildStreet() {
     // ONE flight: low by the plaza, up the east stilt, out over the corner of 53rd to see the corners hang, along
     // Lexington to the church under the north-east corner, and down to the student on the phone
     { name: 'street: 1978, the Citicorp Center on its stilts; the church; a student calls', from: CUT.s2, to: CUT.s3, in: 'flash', mood: SUN, shadow: 60, hazeD: 0.0028,
-      T: [CUT.s2, W.citicorp, W.four, W.nine + 0.3, W.notCorners + 0.4, 11.5, W.church + 0.2, W.corner + 0.4, W.student, CUT.s3],
+      T: [CUT.s2, W.citicorp, W.four, W.nine + 0.3, W.notCorners + 0.4, (W.notCorners + W.church) / 2 + 0.3, W.church + 0.2, W.corner + 0.4, W.student, CUT.s3],
       pos: [[45, 2.2, 31], [50, 6, 40], [60, 12, 52], [64, 14, 57], [63, 15, 59], [50, 12, 36], [44.5, 3.5, 4], [43, 2.6, -8], [35, 2.1, -33.2], [32.7, 1.6, -31.2]],
       look: [[21, 12, 9], [16, 20, 8], [8, 30, 6], [6, 32, 5], [7, 34, 3], [18, 20, -2], [16, 19, -15], [17, 17, -18], [28.5, 4.5, -24], [29.6, 1.85, -26.9]],
       fov: [50, 50, 50, 50, 50, 50, 56, 56, 40, 36], focus: [27, 45, 70, 82, 82, 45, 33, 32, 8, 5.1], K: [40, 20, 10, 8, 8, 14, 22, 26, 50, 80], band: 0.03 },

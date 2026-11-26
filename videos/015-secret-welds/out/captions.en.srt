@@ -1,71 +1,83 @@
 1
-00:00:00,000 --> 00:00:06,890
-Every night for two months, welders climbed inside a brand-new skyscraper, and the office workers were never told the danger.
+00:00:00,000 --> 00:00:03,630
+He told a bank that its brand-new skyscraper could blow over in a storm.
 
 2
-00:00:07,360 --> 00:00:12,850
+00:00:03,820 --> 00:00:08,890
 You see, in 1978, the Citicorp Center in New York stood on four stilts, nine storeys tall.
 
 3
-00:00:13,200 --> 00:00:17,910
+00:00:09,100 --> 00:00:13,290
 They sat under the middle of each side, not the corners, because a church kept one corner of the block.
 
 4
-00:00:18,420 --> 00:00:20,110
+00:00:13,260 --> 00:00:15,110
 Then a student questioned the design.
 
 5
-00:00:20,600 --> 00:00:23,110
+00:00:15,220 --> 00:00:17,890
 Its engineer, William LeMessurier, was sure it was safe.
 
 6
-00:00:23,540 --> 00:00:25,170
+00:00:17,940 --> 00:00:19,410
 Still, he ran the sums again.
 
 7
-00:00:25,580 --> 00:00:28,610
-And the steel joints had been bolted, not welded as he had drawn.
+00:00:19,420 --> 00:00:23,050
+And he learned that the steel joints had been bolted, not welded as he had drawn.
 
 8
-00:00:28,360 --> 00:00:33,290
-His numbers said a strong storm could tear them apart and bring the tower down.
+00:00:23,100 --> 00:00:26,950
+By his numbers, a strong storm could tear them apart and bring the tower down.
 
 9
-00:00:33,680 --> 00:00:34,750
+00:00:26,700 --> 00:00:27,650
 He could have kept quiet.
 
 10
-00:00:35,020 --> 00:00:36,650
+00:00:27,700 --> 00:00:29,390
 Instead, he told the bank himself.
 
 11
-00:00:37,060 --> 00:00:40,510
-In September, Hurricane Ella moved up the coast, with the repairs unfinished.
+00:00:29,140 --> 00:00:33,210
+So every night, after the offices emptied, welders climbed inside the tower.
 
 12
-00:00:41,120 --> 00:00:43,790
-A plan was ready to empty the tower and nearby streets.
+00:00:33,280 --> 00:00:35,470
+Tenants were told only that the bracing was being strengthened.
 
 13
-00:00:44,280 --> 00:00:45,950
-Then the storm turned out to sea.
+00:00:35,720 --> 00:00:39,490
+Then, in September, Hurricane Ella moved up the coast, with the repairs unfinished.
 
 14
-00:00:46,760 --> 00:00:47,630
-Here is the flaw.
+00:00:39,500 --> 00:00:42,150
+A plan was ready to empty the tower and the streets around it.
 
 15
-00:00:48,140 --> 00:00:50,190
-Wind on a corner pushes two walls at once.
+00:00:42,160 --> 00:00:43,790
+But the storm turned out to sea.
 
 16
-00:00:50,580 --> 00:00:56,290
-By his sums, that pulled forty percent harder on some braces, and one hundred and sixty percent harder on their bolts.
+00:00:43,840 --> 00:00:44,530
+Here is the flaw.
 
 17
-00:00:56,040 --> 00:01:00,230
-So two-inch steel plates were welded over more than two hundred joints.
+00:00:44,800 --> 00:00:46,990
+Wind on a corner pushes two walls at once.
 
 18
-00:01:00,660 --> 00:01:05,130
-The city's newspapers were on strike, and the public did not hear the full story until 1995.
+00:00:47,260 --> 00:00:50,450
+By his sums, that pulled one hundred and sixty percent harder on the bolts.
+
+19
+00:00:50,920 --> 00:00:53,550
+So steel plates were welded over more than two hundred joints.
+
+20
+00:00:53,820 --> 00:00:54,910
+The newspapers were on strike.
+
+21
+00:00:55,000 --> 00:00:57,410
+The full story stayed hidden for seventeen years.

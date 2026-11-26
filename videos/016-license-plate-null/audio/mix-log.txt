@@ -1,0 +1,122 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -28.0 dB  birds-isaiah658_0.ogg  house: birds
+  0.35 s   -14.0 dB  click_002.ogg  screwdriver on the plate bolt
+  0.40 s   -18.0 dB  glass_002.ogg  glint on the plate
+  0.75 s   -14.0 dB  click_002.ogg  screwdriver on the plate bolt
+  1.15 s   -14.0 dB  click_002.ogg  screwdriver on the plate bolt
+  3.72 s   -30.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  DMV: room hum
+  3.82 s   -17.0 dB  doorOpen_1.ogg  DMV doors
+  4.18 s   -15.0 dB  drop_001.ogg  SPRING 1979
+  5.44 s   -16.0 dB  drop_003.ogg  ROBERT BARBOUR
+  9.18 s   -11.0 dB  scratch_001.ogg  pen on the form
+  9.43 s   -13.0 dB  scratch_003.ogg  pen on the form
+ 10.07 s   -11.0 dB  scratch_002.ogg  pen on the form
+ 10.32 s   -13.0 dB  scratch_004.ogg  pen on the form
+ 10.74 s   -15.0 dB  error_004.ogg  NO 3RD CHOICE
+ 11.50 s   -11.0 dB  scratch_003.ogg  pen on the form
+ 11.75 s   -13.0 dB  scratch_005.ogg  pen on the form
+ 12.31 s   -12.0 dB  impactPlate_light_001.ogg  clerk lifts the plate
+ 13.21 s   -13.0 dB  impactPlate_light_003.ogg  he takes the plate
+ 13.38 s   -16.0 dB  glass_001.ogg  new plate shines
+ 14.15 s   -15.0 dB  swish-9.wav  whip pan
+ 14.24 s   -28.0 dB  birds-isaiah658_0.ogg  house: birds
+ 14.49 s   -12.0 dB  metalLatch.ogg  mailbox door
+ 15.04 s   -12.0 dB  bookFlip1.ogg  he takes the notice
+ 15.28 s   -15.0 dB  drop_001.ogg  SAN FRANCISCO COURT
+ 16.47 s   -14.0 dB  drop_002.ogg  UNPAID TICKET
+ 18.81 s   -15.0 dB  bookFlip1.ogg  dozens of notices tumble
+ 18.86 s   -15.0 dB  drop_003.ogg  DOZENS
+ 18.95 s   -15.0 dB  bookFlip2.ogg  dozens of notices tumble
+ 19.09 s   -15.0 dB  bookFlip3.ogg  dozens of notices tumble
+ 19.23 s   -15.0 dB  bookFlip1.ogg  dozens of notices tumble
+ 19.37 s   -15.0 dB  bookFlip2.ogg  dozens of notices tumble
+ 19.51 s   -15.0 dB  bookFlip3.ogg  dozens of notices tumble
+ 20.33 s   -14.0 dB  cloth2.ogg  sack tipped
+ 20.38 s   -13.0 dB  drop_004.ogg  HUNDREDS
+ 20.58 s   -12.0 dB  bookFlip2.ogg  hundreds of notices pour out
+ 20.70 s   -13.0 dB  bookFlip3.ogg  hundreds of notices pour out
+ 20.82 s   -14.0 dB  bookFlip1.ogg  hundreds of notices pour out
+ 20.94 s   -12.0 dB  bookFlip2.ogg  hundreds of notices pour out
+ 21.06 s   -13.0 dB  bookFlip3.ogg  hundreds of notices pour out
+ 21.18 s   -14.0 dB  bookFlip1.ogg  hundreds of notices pour out
+ 21.30 s   -12.0 dB  bookFlip2.ogg  hundreds of notices pour out
+ 21.42 s   -13.0 dB  bookFlip3.ogg  hundreds of notices pour out
+ 21.54 s   -14.0 dB  bookFlip1.ogg  hundreds of notices pour out
+ 21.66 s   -12.0 dB  bookFlip2.ogg  hundreds of notices pour out
+ 21.89 s   -15.0 dB  swish-4.wav  whip pan
+ 21.98 s   -30.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  DMV: room hum
+ 22.23 s   -13.0 dB  bookFlip2.ogg  his letter on the counter
+ 23.24 s   -17.0 dB  cloth1.ogg  clerk shrugs
+ 24.00 s   -16.0 dB  car1.wav  the Datsun rolls up to the crosswalk
+ 24.11 s   -15.0 dB  swish-6.wav  whip pan
+ 24.20 s   -29.0 dB  sfx100v2_loop_highway.ogg  street: traffic
+ 25.72 s   -15.0 dB  error_002.ogg  NO PLATE?!
+ 26.44 s    -7.0 dB  impactPunch_heavy_000.ogg  fist on the bonnet
+ 26.45 s   -11.0 dB  impactMetal_light_000.ogg  the bonnet rings
+ 26.80 s    -7.0 dB  impactPunch_heavy_001.ogg  fist on the bonnet
+ 26.81 s   -11.0 dB  impactMetal_light_001.ogg  the bonnet rings
+ 29.18 s   -28.0 dB  birds-isaiah658_0.ogg  house: birds
+ 29.28 s   -19.0 dB  bookFlip1.ogg  notices raining onto the heap
+ 29.50 s   -19.0 dB  bookFlip2.ogg  notices raining onto the heap
+ 29.58 s   -15.0 dB  drop_001.ogg  6 OR 7 MONTHS
+ 29.72 s   -19.0 dB  bookFlip3.ogg  notices raining onto the heap
+ 29.94 s   -19.0 dB  bookFlip1.ogg  notices raining onto the heap
+ 30.16 s   -19.0 dB  bookFlip2.ogg  notices raining onto the heap
+ 30.38 s   -19.0 dB  bookFlip3.ogg  notices raining onto the heap
+ 30.58 s   -11.0 dB  confirmation_001.ogg  2,500 NOTICES
+ 30.60 s   -19.0 dB  bookFlip1.ogg  notices raining onto the heap
+ 30.82 s   -16.0 dB  bookFlip2.ogg  notices raining onto the heap
+ 31.04 s   -16.0 dB  bookFlip3.ogg  notices raining onto the heap
+ 31.26 s   -16.0 dB  bookFlip1.ogg  notices raining onto the heap
+ 31.48 s   -16.0 dB  bookFlip2.ogg  notices raining onto the heap
+ 31.70 s   -16.0 dB  bookFlip3.ogg  notices raining onto the heap
+ 31.92 s   -16.0 dB  bookFlip1.ogg  notices raining onto the heap
+ 32.14 s   -16.0 dB  bookFlip2.ogg  notices raining onto the heap
+ 32.36 s   -16.0 dB  bookFlip3.ogg  notices raining onto the heap
+ 32.58 s   -16.0 dB  bookFlip1.ogg  notices raining onto the heap
+ 32.80 s   -16.0 dB  bookFlip2.ogg  notices raining onto the heap
+ 33.02 s   -19.0 dB  bookFlip3.ogg  notices raining onto the heap
+ 33.24 s   -19.0 dB  bookFlip1.ogg  notices raining onto the heap
+ 33.46 s   -19.0 dB  bookFlip2.ogg  notices raining onto the heap
+ 33.52 s   -15.0 dB  error_004.ogg  CARS HE NEVER SAW
+ 33.68 s   -19.0 dB  bookFlip3.ogg  notices raining onto the heap
+ 33.90 s   -19.0 dB  bookFlip1.ogg  notices raining onto the heap
+ 34.06 s   -12.0 dB  click_001.ogg  typewriter key
+ 34.23 s   -12.0 dB  click_002.ogg  typewriter key
+ 34.40 s   -12.0 dB  click_003.ogg  typewriter key
+ 34.57 s   -12.0 dB  click_004.ogg  typewriter key
+ 34.74 s   -12.0 dB  click_005.ogg  typewriter key
+ 34.91 s   -12.0 dB  click_001.ogg  typewriter key
+ 35.08 s   -12.0 dB  click_002.ogg  typewriter key
+ 35.25 s   -12.0 dB  click_003.ogg  typewriter key
+ 35.42 s   -12.0 dB  click_004.ogg  typewriter key
+ 35.59 s   -12.0 dB  click_005.ogg  typewriter key
+ 35.76 s   -18.0 dB  impactBell_heavy_000.ogg  typewriter bell
+ 36.00 s   -15.0 dB  swish-2.wav  whip pan
+ 36.09 s   -29.0 dB  sfx100v2_loop_highway.ogg  street: traffic
+ 37.62 s   -15.0 dB  error_002.ogg  NO PLATE ON CAR
+ 38.52 s   -12.0 dB  scratch_001.ogg  pen on the ticket
+ 38.94 s   -12.0 dB  scratch_002.ogg  pen on the ticket
+ 39.36 s   -12.0 dB  scratch_003.ogg  pen on the ticket
+ 39.78 s   -12.0 dB  scratch_004.ogg  pen on the ticket
+ 39.93 s   -11.0 dB  impactGlass_light_001.ogg  ticket on the windscreen
+ 39.96 s   -14.0 dB  drop_002.ogg  PLATE BOX
+ 40.84 s    -6.0 dB  impactPunch_heavy_002.ogg  UNPAID stamped
+ 41.17 s   -12.0 dB  sfx100v2_air_01.ogg  ticket slides into the computer
+ 41.52 s   -14.0 dB  lowRandom.ogg  computer lamps
+ 41.52 s   -22.0 dB  sfx100v2_loop_machine_02.ogg  reveal: the computer runs
+ 41.70 s   -13.0 dB  phaserUp1.ogg  scan beam sweeps
+ 41.80 s   -16.0 dB  drop_001.ogg  SEARCH: NO PLATE
+ 43.18 s    -9.0 dB  powerUp3.ogg  one car lights up
+ 43.42 s   -11.0 dB  confirmation_002.ogg  1 MATCH
+ 44.38 s   -12.0 dB  bong_001.ogg  HIS
+ 44.59 s   -30.0 dB  amb_outdoor1_loop.ogg  court: the city outside
+ 44.82 s   -15.0 dB  drop_003.ogg  2 YEARS IN
+ 45.68 s   -10.0 dB  bookPlace1.ogg  bulletin on the desk
+ 46.58 s   -12.0 dB  confirmation_003.ogg  WRITE "NONE"
+ 47.74 s   -16.0 dB  cloth3.ogg  official sighs (shoulders)
+ 49.74 s   -15.0 dB  swish-11.wav  whip pan
+ 49.83 s   -28.0 dB  birds-isaiah658_0.ogg  house: birds
+ 49.98 s   -15.0 dB  cloth1.ogg  rag on the plate
+ 50.43 s   -16.0 dB  cloth4.ogg  rag on the plate
+ 50.73 s   -14.0 dB  glass_003.ogg  the plate shines

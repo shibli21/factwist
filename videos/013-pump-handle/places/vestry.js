@@ -120,7 +120,7 @@ export function buildVestry() {
   const list = listSheet();
   g.add(list);
   cast.attach(list, -10, snow.actor.sockets.handL, { pos: [0, 0.1, 0.03], rot: [-0.3, 0, 0] });
-  snow.at(-1).carry({ hand: 'L', carry: [0.4, 0.05, 0.6] }).lookAt([-1.0, 1.3, -0.6]);
+  snow.at(-1).carry({ hand: 'L', carry: [0.5, -0.15, 0.6] }).lookAt([-1.0, 1.3, -0.6]);
   snow.at(CUT.s4 + 0.1).says(2.0);
   snow.at(W.told - 0.3).lookAt([-1.5, 1.35, -0.2], { dur: 2 });
   snow.at(W.shut - 0.45).point([1.0, TBL.h + 0.2, -1.0], { hand: 'R', hold: 1.0 });
@@ -152,7 +152,7 @@ export function buildVestry() {
     fov: [31, 32, 32, 31, 31], focus: [4.3, 4.8, 5.4, 4.2, 4.0], K: [56, 52, 52, 56, 56], band: 0.06,
   }];
   const labels = [
-    ['7 SEPTEMBER 1854', { at: [2.4, 2.35, -0.9], from: CUT.s4 + 0.15, to: W.board - 0.1, size: 0.05 }],
+    ['7 SEPTEMBER 1854', { at: [2.4, 2.35, -0.9], from: CUT.s4 + 0.1, to: W.shut - 0.25, size: 0.05 }],
     ['SHUT THE PUMP', { at: (t) => [SNOW_AT[0], 2.15, SNOW_AT[2]], from: W.shut - 0.2, to: W.believe - 0.1, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
     ["IT'S THE AIR", { at: [0, 2.15, -1.75], from: W.everyone + 0.25, to: CUT.s5 - 0.03, size: 0.055 }],
   ];

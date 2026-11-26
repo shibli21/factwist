@@ -296,7 +296,7 @@ export function buildOffice() {
     // ONE flight: her pen on the contract, across to him and his name plate, the envelope, the key, both of them, his
     // pad, both again for "a bargain"
     { name: 'office: the life sale; 2,500 francs a month; 90 and 47; a bargain', from: CUT.s3, to: CUT.s4, in: 'flash', mood: OFFICE_MOOD, shadow: 8, hazeD: 0.012, band: 0.03,
-      T: [CUT.s3, 9.7, W.raffray + 0.2, W.frenchWay + 0.2, W.francs + 0.3, W.long + 0.2, W.flatHis + 0.3, W.fortySeven, W.maths + 0.5, W.atMost, CUT.s4],
+      T: [CUT.s3, (W.sold + W.lawyer2) / 2, W.raffray + 0.2, W.frenchWay + 0.2, W.francs + 0.3, W.long + 0.2, W.flatHis + 0.3, W.fortySeven, W.maths + 0.5, W.atMost, CUT.s4],
       pos: [[-0.35, 1.55, 2.4], [-0.15, 1.6, 2.6], [0.7, 1.5, 2.9], [0.2, 1.75, 2.3], [-0.2, 1.75, 3.2], [-1.0, 1.45, 2.9], [0.55, 1.45, 2.75], [-0.25, 1.75, 3.9], [0.65, 1.7, 1.75], [0.55, 1.55, 2.6], [0.0, 1.6, 3.6]],
       look: [[-0.75, 0.95, -0.6], [-0.7, 0.95, -0.65], [0.05, 1.05, -1.45], [-0.4, 0.9, -0.75], [-0.4, 0.95, -0.85], [-1.2, 1.0, -0.6], [0.1, 1.15, -1.5], [-0.55, 1.05, -1.0], [0.25, 0.92, -1.15], [0.15, 1.0, -1.3], [-0.55, 1.0, -1.0]],
       fov: [34, 34, 34, 32, 36, 34, 34, 38, 32, 34, 37], focus: [3.3, 3.5, 4.4, 3.2, 4.2, 3.6, 4.3, 5.1, 3.0, 3.95, 4.7], K: [40, 40, 40, 44, 40, 40, 40, 36, 44, 40, 36] },

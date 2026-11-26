@@ -1,107 +1,87 @@
 1
-00:00:00,000 --> 00:00:04,810
+00:00:00,000 --> 00:00:03,950
 He asked the parish to take the handle off a water pump, in the middle of a cholera outbreak.
 
 2
-00:00:05,380 --> 00:00:08,450
+00:00:04,040 --> 00:00:07,250
 You see, in 1854, cholera struck Soho in London.
 
 3
-00:00:08,880 --> 00:00:12,690
+00:00:07,300 --> 00:00:11,070
 Around one street corner, more than five hundred people died in ten days.
 
 4
-00:00:13,500 --> 00:00:14,610
+00:00:11,280 --> 00:00:12,510
 Doctors blamed bad air.
 
 5
-00:00:14,360 --> 00:00:17,110
+00:00:12,260 --> 00:00:14,290
 Doctor John Snow blamed the water.
 
 6
-00:00:17,720 --> 00:00:19,850
-He took a list of the dead from door to door.
+00:00:14,280 --> 00:00:16,450
+He went house to house with a list of the dead.
 
 7
-00:00:20,280 --> 00:00:22,530
-Nearly all lived near the Broad Street pump.
+00:00:16,200 --> 00:00:18,670
+Nearly all lived near one pump, on Broad Street.
 
 8
-00:00:22,680 --> 00:00:24,750
+00:00:18,600 --> 00:00:20,510
 So he told the parish board to shut it.
 
 9
-00:00:25,200 --> 00:00:26,290
-Picture their faces.
+00:00:20,420 --> 00:00:21,290
+They didn't believe him.
 
 10
-00:00:26,820 --> 00:00:27,510
-The water?
+00:00:21,220 --> 00:00:22,610
+Everyone knew it was the air.
 
 11
-00:00:27,840 --> 00:00:29,470
-Everyone knows it is the air.
+00:00:22,640 --> 00:00:24,310
+But the next day, the handle came off anyway.
 
 12
-00:00:30,040 --> 00:00:31,370
-Nobody believed him.
+00:00:24,340 --> 00:00:26,570
+Snow admitted the outbreak was already fading.
 
 13
-00:00:31,920 --> 00:00:33,930
-But the next day, the handle came off.
+00:00:26,720 --> 00:00:27,970
+So he kept looking for proof.
 
 14
-00:00:34,320 --> 00:00:35,830
-The outbreak was already fading.
+00:00:27,720 --> 00:00:30,170
+A brewery near the pump had over seventy workers.
 
 15
-00:00:36,000 --> 00:00:37,190
-Snow said so himself.
+00:00:30,360 --> 00:00:32,770
+They drank beer, not water, and not one died.
 
 16
-00:00:37,880 --> 00:00:39,130
-But the proof remained.
+00:00:32,780 --> 00:00:34,330
+The workhouse nearby had its own well.
 
 17
-00:00:39,620 --> 00:00:42,730
-Three months later, he mapped it, with a black bar for each death.
+00:00:34,380 --> 00:00:37,010
+Of five hundred and thirty-five people, only five died.
 
 18
-00:00:43,100 --> 00:00:45,210
-The bars pile up around one pump.
+00:00:37,080 --> 00:00:39,050
+Months later, the parish dug beside the well.
 
 19
-00:00:45,840 --> 00:00:46,770
-Look who was spared.
+00:00:39,160 --> 00:00:42,030
+Less than three feet away sat a leaking cesspool.
 
 20
-00:00:47,240 --> 00:00:49,570
-A brewery near the pump had over seventy men.
+00:00:42,080 --> 00:00:45,270
+Into it, a mother had poured the water from her sick baby's nappies.
 
 21
-00:00:49,320 --> 00:00:51,810
-They drank beer, and not one died.
+00:00:45,400 --> 00:00:49,490
+The government's health board studied it all, and wrote: we see no reason to adopt this belief.
 
 22
-00:00:52,500 --> 00:00:53,870
-The workhouse had its own well.
-
-23
-00:00:54,320 --> 00:00:56,670
-Of five hundred and thirty-five people, five died.
-
-24
-00:00:57,520 --> 00:00:58,750
-Then diggers found the leak.
-
-25
-00:00:59,260 --> 00:01:01,750
-A cesspool sat less than three feet from the well.
-
-26
-00:01:02,180 --> 00:01:04,630
-A sick baby's nappy water had been tipped into it.
-
-27
-00:01:04,980 --> 00:01:10,390
-The government's health board wrote, after careful inquiry, we see no reason to adopt this belief.
+00:00:49,480 --> 00:00:51,430
+They took his advice, but never his reason.

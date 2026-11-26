@@ -143,7 +143,7 @@ export function buildBoard() {
   }];
   const labels = [
     ['BOARD OF HEALTH · 1855', { at: [0, 2.6, -1.4], from: W.government - 0.05, to: W.wrote - 0.2, size: 0.05 }],
-    ['REJECTED', { at: [0.25, 1.38, -1.1], from: W.belief + 0.05, to: CUT.s10 - 0.03, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
+    ['REJECTED', { at: [0.25, 1.38, -1.1], from: W.adopt, to: CUT.s10 - 0.03, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
   ];
   return {
     g, cast, shots, labels,

@@ -631,6 +631,17 @@ react('gasp', 0.9, ['body', 'armL', 'armR'], (P, w, lt, ctx, o) => {
   if (w > 0.3) P._face = 'shock';
 });
 
+// handsUp(dur, { face, high })   both hands up beside the head, palms out (a surrender, an arrest); added for 020
+react('handsUp', 2.0, ['armL', 'armR', 'body'], (P, w, lt, ctx, o) => {
+  const m = M(ctx.spec);
+  for (const s of ['L', 'R']) {
+    hand(P, ctx.spec, s, [sgn(s) * (m.sx + m.arm * 0.3), m.shY + P.hip + m.arm * (o.high ?? 0.6), m.arm * 0.06], w);
+    P['pole' + s] = [sgn(s), -0.7, -0.2];
+  }
+  P.pitch -= 0.05 * w;
+  if (w > 0.3 && o.face !== false) P._face = o.face || 'worried';
+});
+
 // The names of everything defined here, for the gym.
 export const ACTION_NAMES = ['stand', 'walkTo', 'runTo', 'turnTo', 'sit', 'kneel', 'climbTo', 'fall', 'point', 'wave', 'pickUp', 'carry', 'putDown', 'pour', 'pullLever', 'hammer', 'write', 'laugh', 'shrug', 'flinch', 'facepalm', 'cheer', 'nod', 'shakeHead', 'gasp'];
 export { antic, back, ease };

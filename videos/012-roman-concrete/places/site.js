@@ -20,7 +20,7 @@ const SUN_LOW = sunAt(MOOD.GOLDEN, 75, 16);
 const PIT = [0, 0, 0.3];
 const MIX_Y = 0.34; // the mortar's surface
 const WALL_Z = -3.6;
-const SCOOP = 16.55, POUR = 17.2, POUR_DUR = 1.4, TIP = POUR + 0.75; // the lime leaves the shovel at TIP
+const SCOOP = 16.71, POUR = 17.4, POUR_DUR = 1.4, TIP = POUR + 0.75; // the lime leaves the shovel at TIP
 const DROPS = [[-0.25, -0.05], [0.1, -0.2], [-0.05, 0.12], [0.3, -0.05], [-0.45, -0.18], [0.2, 0.2], [-0.15, -0.32]]; // where each lump lands, from the pit centre
 
 const WORKER = { costume: { kind: 'plain', color: '#c8a46a', button: '#c8a46a' }, hair: 'short', hairColor: '#2b2420', scarf: '#9a3a2a' };
@@ -160,13 +160,13 @@ export function buildSite() {
   wk.at(W.hisses - 0.05).flinch(0.6);
   wk.at(W.steams).lookAt([PIT[0], 1.8, PIT[2]], { dur: 0.9 }).face('happy');
   wk.at(W.doubter + 0.1).lookAt(fm, { dur: 2.6 }).face('calm');
-  wk.at(22.3).lookAt([PIT[0], MIX_Y, PIT[2]], { dur: 1.2 });
+  wk.at(22.52).lookAt([PIT[0], MIX_Y, PIT[2]], { dur: 1.2 });
   wk.at(W.heGets - 0.1).shrug(1.0).face('smug');
   fm.at(-1).handsOnHips().lookAt(wk);
   fm.at(W.scoffs - 0.08).laugh(0.75);
   fm.at(W.soak - 0.15).point([TUB[0], 0.6, TUB[2]], { hand: 'L', hold: 1.0 }).lookAt([TUB[0], 0.6, TUB[2]], { dur: 0.7 }).face('stern');
   fm.at(W.soak).says(1.85);
-  fm.at(22.2).point([PIT[0], MIX_Y, PIT[2]], { hand: 'R', hold: 0.8 }).lookAt(wk, { dur: 1.2 });
+  fm.at(22.42).point([PIT[0], MIX_Y, PIT[2]], { hand: 'R', hold: 0.8 }).lookAt(wk, { dur: 1.2 });
   fm.at(W.heGets).handsOnHips().nod(2).face('smug');
   // flight 9, later: by the low stretch of the new wall
   wk.at(CUT.s9).stand({ at: [-0.9, 0, WALL_Z + 0.5], yaw: 0.45 }).face('smug');
@@ -196,7 +196,7 @@ export function buildSite() {
   const shots = [
     // ONE flight: wide on the site, in to the scoop, the pour, up with the steam, across to the foreman, down to the lumps
     { name: 'site: quicklime straight into the mix, soak it first, he gets lumps', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: SUN, shadow: 12,
-      T: [CUT.s4, 16.9, 18.4, W.steams, W.soak, 23.0, CUT.s5],
+      T: [CUT.s4, 17.08, 18.6, W.steams, W.soak, 23.16, CUT.s5],
       pos: [[6.5, 5.0, 10.5], [0.2, 2.4, 5.8], [0.6, 2.6, 5.4], [0.9, 3.0, 5.8], [1.6, 2.3, 5.6], [0.9, 2.6, 5.4], [0.7, 2.4, 4.6]],
       look: [[0.3, 1.0, -0.8], [-0.5, 0.9, -0.7], [-0.1, 0.8, -0.3], [0.2, 1.5, -0.3], [1.0, 1.1, -0.5], [0.1, 0.85, -0.1], [0.05, 0.8, 0.0]],
       fov: [36, 32, 32, 34, 32, 31, 30], focus: [12.5, 6.6, 6.0, 6.4, 6.4, 5.4, 4.6], K: [100, 80, 80, 80, 80, 70, 60], band: 0.04 },
@@ -208,7 +208,7 @@ export function buildSite() {
       fov: [34, 32, 30], focus: [7.4, 6.6, 6.0], K: 80, band: 0.04 },
   ];
   const labels = [
-    ['QUICKLIME', { at: [HEAP[0] + 0.55, 1.15, HEAP[2] + 0.3], from: W.quicklime, to: 19.0, rim: '#f6c35a', size: 0.048 }],
+    ['QUICKLIME', { at: [HEAP[0] + 0.55, 1.15, HEAP[2] + 0.3], from: W.quicklime, to: 19.18, rim: '#f6c35a', size: 0.048 }],
     ['HISS!', { at: [PIT[0] + 0.5, 1.6, PIT[2]], from: W.hisses, to: W.doubter - 0.1, rim: '#ff6b5a', size: 0.05 }],
     ['SOAK IT FIRST!', { at: [1.0, 2.25, -0.5], from: W.soak, to: W.heGets - 0.1, rim: '#7fc4f0', size: 0.048 }],
     ['LUMPS', { at: [PIT[0] + 0.05, 0.85, PIT[2]], from: W.lumps2, to: CUT.s5 - 0.05, rim: '#ff6b5a', icon: 'dot', size: 0.05 }],

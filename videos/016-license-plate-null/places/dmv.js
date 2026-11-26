@@ -24,7 +24,7 @@ const lerp = (a, b, k) => a + (b - a) * k;
 export const DMV_MOOD = {
   ...MOOD.ROOM, sunDir: dir(18, 30), sun: '#ffe2b0', sunI: 3.6,
   top: '#c9cdb8', hor: '#efe3c8', gnd: '#6a6250', glow: 0.8, disc: 0, envI: 0.8,
-  haze: '#d9cdb0', hazeD: 0.012, charTint: '#fff6e2', charShadow: [0.8, 0.78, 0.8], bloom: 0.5, exposure: 0.76, sat: 1.12,
+  haze: '#d9cdb0', hazeD: 0.012, charTint: '#fff6e2', charShadow: [0.8, 0.78, 0.8], bloom: 0.5, exposure: 0.66, sat: 1.14,
 };
 
 const X0 = -6, X1 = 6, ZB = -4, ZF = 6.5, H = 3.4, WT = 0.24;
@@ -33,7 +33,7 @@ const FORM = { x: 0.12, z: 0.17 }; // the application form on the counter, top t
 const BAR = { x: 0.5, z: 0.8 }; // where Barbour stands at the counter
 const CLK = { x: -0.15, z: -0.78 }; // the clerk
 // times
-const ARRIVE = 8.95;
+const ARRIVE = W.datsun + 0.14; // he reaches the counter (his walking speed is set to make it)
 const LINES = [[W.sailing - 0.12, W.sailing + 0.42], [W.boating - 0.05, W.boating + 0.45], [W.wrote1 - 0.1, W.noPlate1 + 0.42]];
 const HAND_T = [W.exactly - 0.55, W.exactly + 0.05, W.exactly + 0.35]; // clerk lifts the plate, holds it out, Barbour takes it
 const SHOW = W.plates1 - 0.45; // he turns to us with it
@@ -236,7 +236,7 @@ export function buildDMV() {
 
   // ---- people ----
   const b = add('barbour', BARBOUR, { at: [2.0, 0, ZF - 0.7], yaw: Math.PI, face: 'happy' });
-  b.at(CUT.s2 + 0.15).walkTo([BAR.x, 0, BAR.z], { yaw: Math.PI + 0.15 });
+  b.at(CUT.s2 + 0.15).walkTo([BAR.x, 0, BAR.z], { yaw: Math.PI + 0.15, speed: Math.hypot(2.0 - BAR.x, ZF - 0.7 - BAR.z) / (ARRIVE - CUT.s2 - 0.27) });
   b.at(ARRIVE - 0.2).lookAt([CLK.x, 1.5, CLK.z], { dur: 0.9 }).says(0.6);
   b.at(ARRIVE + 0.35).pickUp(penP, { hand: 'R', grip: { pos: [0, 0, 0.02], rot: [-0.4, 0, 0] } });
   const lineAt = (i) => { const z = FORM.z + 0.24 - ((270 + i * 120 + 19) / 680) * 0.48; return [FORM.x, TOPY + 0.02, z]; };
@@ -246,12 +246,12 @@ export function buildDMV() {
   b.at(LINES[2][1] + 0.2).putDown(penP, penRest.pos, { hand: 'R', rot: penRest.rot });
   b.at(LINES[2][1] + 0.4).lookAt([CLK.x, 1.4, CLK.z], { dur: 1.0 }).face('happy');
   b.at(HAND_T[2] - 0.3).reach(() => plateAt(HAND_T[2] - 0.01), { hand: 'R', hold: 0.5 });
-  b.at(SHOW).carry({ hand: 'R', carry: [0.12, 0.12, 0.72] }).carry({ hand: 'L', carry: [0.12, 0.12, 0.72] });
+  b.at(SHOW).carry({ hand: 'R', carry: [0.12, 0.2, 0.72] }).carry({ hand: 'L', carry: [0.12, 0.2, 0.72] });
   b.at(SHOW + 0.1).lookAt([1.5, 1.5, -1.3], { dur: 2 }).face('happy');
   b.at(SHOW + 0.3).nod(2);
   const clerk = add('clerk', CLERK, { at: [CLK.x, 0, CLK.z], yaw: 0.25, face: 'deadpan' });
   clerk.at(CUT.s2).lookAt([2.0, 1.4, 4.0], { dur: 2.5 });
-  clerk.at(6.6).lookAt(b, { dur: 3.0 });
+  clerk.at(W.losAngeles).lookAt(b, { dur: 3.0 });
   clerk.at(ARRIVE).point([FORM.x, TOPY, FORM.z], { hand: 'L', hold: 0.7 });
   clerk.at(ARRIVE + 0.9).lookAt([FORM.x, TOPY, FORM.z], { dur: LINES[2][1] - ARRIVE - 0.9 });
   clerk.at(W.third).face('wide');
@@ -262,7 +262,7 @@ export function buildDMV() {
   // s4: the clerk alone with his letter
   const clerk4 = add('clerk4', CLERK, { at: [CLK.x + 0.1, 0, CLK.z + 0.05], yaw: 0, face: 'deadpan' });
   clerk4.at(CUT.s4 - 1).reach([0.42, TOPY + 0.02, 0.1], { hand: 'R', hold: 100 }).reach([0.0, TOPY + 0.02, -0.05], { hand: 'L', hold: 100 });
-  clerk4.at(CUT.s4 - 1).lookAt([0.45, TOPY, 0.18], { dur: W.answer - CUT.s4 + 0.6 });
+  clerk4.at(CUT.s4 - 1).lookAt([0.45, TOPY + 0.3, 0.6], { dur: W.answer - CUT.s4 + 0.6 });
   clerk4.at(W.answer - 0.1).lookAt([0.2, 1.6, 3.6], { dur: 3 }).face('smug');
   clerk4.at(W.change - 0.35).shrug(1.1).says(0.95);
   // a man waiting in the chairs and a woman in line, for life
@@ -325,8 +325,8 @@ export function buildDMV() {
       fov: [30, 30, 30, 32, 34, 32, 32, 34, 32, 31, 30], focus: [6.6, 5.4, 4.0, 2.2, 1.3, 0.92, 0.92, 2.2, 3.0, 2.9, 2.85], K: [60, 60, 60, 60, 40, 30, 30, 40, 50, 50, 50], band: 0.05 },
     { name: 'dmv: his letter; just change your plates', from: CUT.s4, to: CUT.s5, in: 'whip', dir: -1, mood: DMV_MOOD, shadow: 9, hazeD: 0.01,
       T: [CUT.s4, W.dmv + 0.2, W.answer, CUT.s5],
-      pos: [[1.0, 1.55, 1.9], [0.8, 1.55, 2.1], [0.5, 1.5, 2.6], [0.4, 1.5, 2.9]],
-      look: [[0.25, 1.25, -0.4], [0.3, 1.22, -0.4], [0.05, 1.2, -0.7], [0.0, 1.2, -0.7]],
+      pos: [[1.0, 1.4, 1.9], [0.8, 1.45, 2.1], [0.5, 1.5, 2.6], [0.4, 1.5, 2.9]],
+      look: [[0.2, 1.22, -0.6], [0.2, 1.25, -0.6], [0.05, 1.2, -0.7], [0.0, 1.2, -0.7]],
       fov: [32, 34, 34, 33], focus: [0.9, 1.9, 3.0, 3.3], K: [50, 50, 50, 50], band: 0.05 },
   ];
   const labels = [

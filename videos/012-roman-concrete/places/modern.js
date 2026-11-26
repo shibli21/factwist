@@ -152,7 +152,7 @@ export function buildModern() {
   const shots = [
     // ONE flight: low under the deck, up to the burst patch as it lets go, down with the chunk to the worker
     { name: 'modern: concrete crumbles after a few decades', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: SUN, shadow: 16,
-      T: [CUT.s3, 13.5, 14.3, CUT.s4],
+      T: [CUT.s3, 13.62, 14.48, CUT.s4],
       pos: [[9.5, 1.5, 10.0], [7.2, 1.4, 8.0], [6.6, 1.6, 7.6], [6.0, 1.8, 7.4]],
       look: [[3.0, 2.6, 0.8], [2.4, 3.6, 0.8], [2.6, 1.3, 1.3], [2.8, 1.2, 1.5]],
       fov: [36, 36, 36, 35], focus: [10, 7.6, 7.1, 6.6], K: 80, band: 0.04 },

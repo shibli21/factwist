@@ -1,0 +1,74 @@
+  0.00 s   -27.0 dB  amb_outdoor1_loop.ogg  street ambience
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.15 s   -14.0 dB  Stationery_05.wav  wrapped brick lifted out of the crate
+  0.60 s   -20.0 dB  impactPlate_light_000.ogg  trowel tap
+  1.10 s   -20.0 dB  impactPlate_light_000.ogg  trowel tap
+  1.36 s   -16.0 dB  drop_002.ogg  BY PARCEL POST pill
+  1.60 s   -20.0 dB  impactPlate_light_000.ogg  trowel tap
+  2.10 s   -20.0 dB  impactPlate_light_000.ogg  trowel tap
+  2.16 s    -9.0 dB  impactWood_medium_001.ogg  pressed brick set in the front
+  2.50 s   -26.0 dB  birds-isaiah658_0.ogg  valley birds
+  3.08 s   -16.0 dB  drop_001.ogg  1916 pill
+  6.14 s   -14.0 dB  drop_003.ogg  NO RAILROAD pill
+  6.62 s   -36.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  room tone, office and post office
+  9.02 s   -17.0 dB  drop_001.ogg  SALT LAKE CITY pill
+ 10.96 s    -6.0 dB  bookPlace2.ogg  freight bill slapped on the desk
+ 11.58 s   -15.0 dB  error_002.ogg  EXPENSIVE pill
+ 12.28 s   -14.0 dB  Stationery_02.wav  rate card picked up
+ 12.76 s   -16.0 dB  confirmation_002.ogg  PARCEL POST pill
+ 13.39 s   -15.0 dB  swish-9.wav  whip pan
+ 14.31 s    -6.0 dB  impactWood_heavy_002.ogg  first crate lands on the scale
+ 14.41 s   -18.0 dB  sfx100v2_metal_01.ogg  scale needle swings
+ 18.54 s   -14.0 dB  Stationery_08.wav  paper-wrapped brick lifted out
+ 19.22 s   -15.0 dB  drop_004.ogg  10 BRICKS = 50 LB pill
+ 19.78 s    -7.0 dB  impactWood_medium_003.ogg  clerk stamps the label
+ 19.96 s   -15.0 dB  swish-4.wav  whip pan
+ 20.05 s   -27.0 dB  amb_outdoor1_loop.ogg  street ambience
+ 21.30 s    -8.0 dB  impactWood_heavy_000.ogg  one more crate on the stack
+ 21.98 s   -28.0 dB  amb_outdoor1_loop.ogg  canyon air
+ 21.98 s   -15.0 dB  sfx100v2_loop_machine_01.ogg  truck grinding uphill
+ 25.00 s    -4.0 dB  sfx100v2_metal_hit_02.ogg  drive chain snaps
+ 25.05 s   -16.0 dB  error_001.ogg  CHAIN SNAPS pill
+ 25.06 s    -9.0 dB  impactMetal_light_002.ogg  chain whips the sprocket
+ 26.66 s    -8.0 dB  creak1.ogg  brake lever hauled back, nothing
+ 27.02 s   -10.0 dB  creak2.ogg  the truck starts to roll back
+ 27.32 s   -13.0 dB  sfx100v2_stones_02.ogg  tyres on gravel, rolling back
+ 28.48 s    -3.0 dB  impactMetal_heavy_003.ogg  truck lands on its side
+ 28.50 s    -5.0 dB  impactWood_heavy_003.ogg  crates and bed hit the ground
+ 28.64 s   -10.0 dB  impactPlank_medium_000.ogg  crate lands on the road
+ 28.66 s   -11.0 dB  fire-1.wav  truck on fire
+ 28.72 s   -10.0 dB  impactPlank_medium_001.ogg  crate lands on the road
+ 28.79 s   -11.0 dB  sfx100v2_stones_01.ogg  bricks scatter
+ 28.80 s   -10.0 dB  impactPlank_medium_002.ogg  crate lands on the road
+ 28.88 s   -10.0 dB  impactPlank_medium_003.ogg  crate lands on the road
+ 29.90 s   -17.0 dB  confirmation_001.ogg  DRIVER UNHURT pill
+ 30.56 s   -15.0 dB  error_003.ogg  MOST BRICKS LOST pill
+ 31.21 s   -15.0 dB  swish-6.wav  whip pan
+ 31.30 s   -27.0 dB  amb_outdoor1_loop.ogg  street ambience
+ 31.30 s   -19.0 dB  sfx100v2_loop_machine_01.ogg  mail truck arriving
+ 31.64 s   -21.0 dB  impactPlate_light_000.ogg  trowel tap
+ 32.12 s   -21.0 dB  impactPlate_light_001.ogg  trowel tap
+ 32.60 s   -21.0 dB  impactPlate_light_002.ogg  trowel tap
+ 33.04 s   -14.0 dB  drop_002.ogg  MORE THAN 37 TONS pill
+ 33.08 s   -21.0 dB  impactPlate_light_003.ogg  trowel tap
+ 33.56 s   -21.0 dB  impactPlate_light_000.ogg  trowel tap
+ 34.04 s   -21.0 dB  impactPlate_light_001.ogg  trowel tap
+ 34.52 s   -21.0 dB  impactPlate_light_002.ogg  trowel tap
+ 35.00 s   -21.0 dB  impactPlate_light_003.ogg  trowel tap
+ 35.48 s   -21.0 dB  impactPlate_light_000.ogg  trowel tap
+ 35.96 s   -21.0 dB  impactPlate_light_001.ogg  trowel tap
+ 36.44 s   -21.0 dB  impactPlate_light_002.ogg  trowel tap
+ 36.92 s   -21.0 dB  impactPlate_light_003.ogg  trowel tap
+ 38.64 s   -17.0 dB  drop_001.ogg  PRICED BY DISTANCE pill
+ 39.54 s   -18.0 dB  swish-11.wav  the crow line draws on
+ 40.00 s   -15.0 dB  drop_003.ogg  ABOUT 125 MILES pill
+ 40.74 s   -25.0 dB  sfx100v2_loop_machine_02.ogg  toy train chugging
+ 41.26 s   -15.0 dB  drop_004.ogg  NEARLY 400 MILES pill
+ 43.72 s   -26.0 dB  sfx100v2_loop_machine_01.ogg  toy truck on the last stretch
+ 46.08 s   -10.0 dB  handleCoins.ogg  75 cents paid out
+ 46.13 s   -17.0 dB  error_002.ogg  POST OFFICE PAID 75 pill
+ 48.72 s   -18.0 dB  confirmation_003.ogg  SENDER PAID 54 pill
+ 48.72 s   -10.0 dB  handleCoins2.ogg  54 cents paid in
+ 49.16 s   -15.0 dB  swish-2.wav  whip pan
+ 49.25 s   -27.0 dB  amb_outdoor1_loop.ogg  street ambience
+ 51.13 s   -14.0 dB  impactWood_light_001.ogg  last word

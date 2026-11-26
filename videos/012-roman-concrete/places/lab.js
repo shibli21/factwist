@@ -28,8 +28,8 @@ const SCOPE = [-1.8, TOP, -1.45];
 const STAGE = [SCOPE[0], TOP + 0.24, SCOPE[2] + 0.1];
 const CYL = [[2.85, -1.35], [3.95, -1.35]]; // with lumps, no lumps
 const CY = TOP + 0.3, CH = 0.26, CR = 0.095; // cylinder centre height, height, radius
-const CRACK_T = 42.1, OPEN_T = W.water + 0.05, FLOW_T = OPEN_T + 0.35;
-const SEAL0 = 44.3, SEAL1 = W.sealed + 0.1, STOP_T = W.stopped;
+const CRACK_T = 42.24, OPEN_T = W.water + 0.05, FLOW_T = OPEN_T + 0.35;
+const SEAL0 = 44.46, SEAL1 = W.sealed + 0.1, STOP_T = W.stopped;
 
 function bench(w = 2.6, d = 0.9, top = '#d6dadb', body = '#4f6f7c') {
   const g = new THREE.Group();
@@ -309,7 +309,7 @@ export function buildLab() {
       const run = lumpy ? Math.max(0, Math.min(t, STOP_T) - FLOW_T) : Math.max(0, t - FLOW_T);
       beakers[i].userData.setLevel(0.05 + Math.min(0.75, run * (t > CUT.s7 ? 0.06 : 0.05) + (t > CUT.s7 ? (lumpy ? 0.12 : 0.35) : 0)));
     });
-    mon.userData.set(t >= 38.45);
+    mon.userData.set(t >= 38.61);
     cal.material = calMats[t >= CUT.s7 ? 1 : 0];
     clock.userData.hands.m.rotation.z = -t * 0.8;
     clock.userData.hands.h.rotation.z = -t * 0.067 - (t >= CUT.s7 ? 2 : 0);
@@ -329,8 +329,8 @@ export function buildLab() {
   ma.at(W.why - 0.15).shrug(1.6).says(1.9);
   ma.at(W.careless + 0.2).lookAt(rock, { dur: 0.8 });
   ma.at(W.tested - 0.4).putDown(rock, STAGE, { hand: 'R', dur: 0.45 });
-  ma.at(35.2).lookAt([SCOPE[0], TOP + 0.6, SCOPE[2] - 0.1], { dur: 2.0 });
-  ma.at(37.4).turnTo(-0.45, { dur: 0.4 }).lookAt([-0.25, TOP + 0.48, -1.65], { dur: 1.5 });
+  ma.at(35.4).lookAt([SCOPE[0], TOP + 0.6, SCOPE[2] - 0.1], { dur: 2.0 });
+  ma.at(37.58).turnTo(-0.45, { dur: 0.4 }).lookAt([-0.25, TOP + 0.48, -1.65], { dur: 1.5 });
   ma.at(W.heat - 0.1).point([-0.25, TOP + 0.5, -1.6], { hand: 'L', hold: 0.9 }).face('wide');
   ma.at(W.pointed - 0.1).point([JAR[0], TOP + 0.15, JAR[2]], { hand: 'L', hold: 1.3 }).lookAt([JAR[0], TOP + 0.15, JAR[2]], { dur: 1.3 }).face('smug');
   const mal = mallet();
@@ -356,14 +356,14 @@ export function buildLab() {
   const dust = puffs();
   g.add(dust.g);
   dust.burst(CRACK_T, [CYL[0][0], CY + 0.06, CYL[0][1] + 0.1], { count: 6, size: 0.08, color: '#cfc8bc', life: 0.5, spread: 0.1, opacity: 0.6, seed: 4 });
-  const stars = glint([{ at: [CYL[0][0], CY + 0.02, CYL[0][1] + CR + 0.02], size: 0.16, t0: W.sealed + 0.05 }, { at: [JAR[0] - 0.05, TOP + 0.2, JAR[2] + 0.1], size: 0.18, t0: W.quicklime2 }, { at: [SCOPE[0], TOP + 0.45, SCOPE[2] + 0.1], size: 0.14, t0: 34.6 }]);
+  const stars = glint([{ at: [CYL[0][0], CY + 0.02, CYL[0][1] + CR + 0.02], size: 0.16, t0: W.sealed + 0.05 }, { at: [JAR[0] - 0.05, TOP + 0.2, JAR[2] + 0.1], size: 0.18, t0: W.quicklime2 }, { at: [SCOPE[0], TOP + 0.45, SCOPE[2] + 0.1], size: 0.14, t0: 34.76 }]);
   g.add(stars.g);
   timed.push((t) => { dust.update(t); stars.update(t); });
 
   const shots = [
     // ONE flight: Masic and his Roman chunk, the question, the microscope and its screen, the jar, on to the rig
     { name: 'lab: Masic, the question, the heat, quicklime, the cracked cylinder and the water', from: CUT.s6, to: CUT.s7, in: 'whip', dir: 1, mood: LAB, shadow: 9, hazeD: 0.004,
-      T: [CUT.s6, W.mit, W.careful, 35.6, W.heat, W.quicklime2, 41.6, CUT.s7],
+      T: [CUT.s6, W.mit, W.careful, 35.8, W.heat, W.quicklime2, 41.76, CUT.s7],
       pos: [[-0.8, 1.8, 2.6], [-1.0, 2.1, 3.5], [-1.5, 1.75, 2.3], [-0.5, 1.95, 1.9], [0.15, 1.55, 0.9], [0.5, 1.45, 0.75], [3.0, 1.95, 2.6], [3.3, 1.75, 2.1]],
       look: [[-1.2, 1.25, -2.0], [-1.2, 1.7, -2.6], [-1.25, 1.3, -2.1], [-0.9, 1.2, -1.6], [-0.3, 1.38, -1.6], [0.1, 1.1, -1.25], [3.25, 1.3, -1.5], [3.2, 1.25, -1.45]],
       fov: [32, 34, 32, 32, 30, 30, 32, 30], focus: [4.7, 6.4, 4.4, 3.6, 2.6, 2.1, 4.2, 3.6], K: [80, 80, 80, 90, 90, 90, 80, 80], band: 0.05 },
@@ -377,7 +377,7 @@ export function buildLab() {
   const labels = [
     ['ADMIR MASIC', { at: [-1.2, 2.25, -2.1], from: W.masic, to: W.question, rim: '#7fc4f0', size: 0.05 }],
     ['GREAT HEAT', { at: [-0.25, TOP + 0.95, -1.55], from: W.heat, to: W.pointed - 0.05, rim: '#ff9a3a', icon: 'dot', size: 0.05 }],
-    ['QUICKLIME', { at: [JAR[0], TOP + 0.48, JAR[2]], from: W.quicklime2, to: 41.2, rim: '#f6c35a', size: 0.05 }],
+    ['QUICKLIME', { at: [JAR[0], TOP + 0.48, JAR[2]], from: W.quicklime2, to: 41.38, rim: '#f6c35a', size: 0.05 }],
     ['CRACKED', { at: [CYL[0][0] + 0.4, CY + 0.35, CYL[0][1]], from: CRACK_T, to: CUT.s7 - 0.05, rim: '#ff6b5a', size: 0.045 }],
     ['1 MONTH', { at: [3.35, TOP + 1.25, -1.6], from: W.month, to: W.sealed - 0.05, rim: '#7fc4f0', size: 0.05 }],
     ['SEALED', { at: [CYL[0][0], CY + 0.45, CYL[0][1]], from: W.sealed, to: W.noLumps - 0.1, rim: '#49d67c', icon: 'tick', size: 0.055 }],

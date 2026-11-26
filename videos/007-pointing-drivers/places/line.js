@@ -242,9 +242,9 @@ export function buildLine() {
     // ONE flight at dawn: his tired face through the glass while S sweeps past unpointed; behind him to R far ahead;
     // up high over the line; down to R as he expects it (green); back along the side to his face as it turns red
     { name: 'line at dawn: tired, he skips it; the next signal is red', from: CUT.s5, to: CUT.s6, in: 'flash', mood: DAWN, shadow: 16, adjust: ride,
-      T: [CUT.s5, W.skip - 0.1, W.once, W.eyes, W.signal3, W.track, W.thousand + 0.4, W.expects, W.green + 0.1, W.but + 0.25, W.signal4 + 0.25, CUT.s6],
+      T: [CUT.s5, W.skip - 0.1, W.once, W.eyes, W.signal3, W.track, W.thousand + 0.4, W.expects, W.green + 0.1, W.but + 0.2, W.red - 0.1, CUT.s6],
       pos: [[3.9, 3.8, -0.8], [2.9, 3.7, -1.1], [2.6, 3.7, -1.0], [2.2, 3.6, -0.9], [-3.2, 4.6, -4.2], [-1.0, 9.0, -11.0], [6, 13, -16], [10, 6.5, -9], [14, 5.0, -6.8], [10, 4.2, -5.8], [5.0, 3.7, -3.3], [2.4, 3.5, -1.8]],
-      look: [[-1.3, 2.4, -0.75], [-1.3, 2.4, -0.8], [-1.3, 2.4, -0.8], [-1.35, 2.42, -0.75], [rel('R', W.signal3), HEADY, -2.6], [30, 1.0, 0], [40, 0.5, 0], [rel('R', W.expects), HEADY, -2.6], [rel('R', W.green), HEADY - 0.2, -2.6], [rel('R', W.but + 0.25), HEADY - 0.4, -2.6], [-1.0, 2.6, -0.9], [-1.3, 2.42, -0.78]],
+      look: [[-1.3, 2.4, -0.75], [-1.3, 2.4, -0.8], [-1.3, 2.4, -0.8], [-1.35, 2.42, -0.75], [rel('R', W.signal3), HEADY, -2.6], [30, 1.0, 0], [40, 0.5, 0], [rel('R', W.expects), HEADY, -2.6], [rel('R', W.green), HEADY - 0.2, -2.6], [rel('R', W.but + 0.2), HEADY - 0.4, -2.6], [-1.0, 2.6, -0.9], [-1.3, 2.42, -0.78]],
       fov: [28, 30, 30, 30, 26, 34, 36, 32, 32, 30, 32, 34], focus: [5.9, 4.6, 4.3, 3.8, 6.0, 15, 26, 16, 9, 7.5, 6.6, 4.0], K: [60, 60, 60, 56, 50, 80, 90, 70, 60, 60, 60, 56], band: 0.05 },
   ];
 
@@ -257,8 +257,8 @@ export function buildLine() {
     ['SKIPPED', { at: onTrain(-0.6, FLOOR + 1.75, -1.15), from: W.skip, to: W.eyes - 0.15, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
     ['1,000 TIMES', { at: onTrain(34, 4.5, 0), from: W.thousand - 0.05, to: W.sees - 0.1, size: 0.06 }],
     ['GREEN', { at: [SIG.R, HEAD + 1.3, SZ], from: W.green, to: W.but - 0.02, icon: 'tick', rim: '#49d67c', size: 0.06 }],
-    ['RED', { at: [SIG.R, HEAD + 1.3, SZ], from: W.but + 0.02, to: W.signal4 + 0.15, icon: 'x', rim: '#ff6b5a', size: 0.07 }],
-    ['RED', { at: onTrain(-0.2, FLOOR + 2.15, -1.2), from: W.signal4 + 0.3, to: CUT.s6 - 0.03, icon: 'x', rim: '#ff6b5a', size: 0.075 }],
+    ['RED', { at: [SIG.R, HEAD + 1.3, SZ], from: W.but + 0.02, to: W.red - 0.3, icon: 'x', rim: '#ff6b5a', size: 0.07 }],
+    ['RED', { at: onTrain(-0.2, FLOOR + 2.15, -1.2), from: W.red - 0.2, to: CUT.s6 - 0.03, icon: 'x', rim: '#ff6b5a', size: 0.075 }],
   ];
 
   return {

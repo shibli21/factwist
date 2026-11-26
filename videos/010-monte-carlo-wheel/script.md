@@ -1,6 +1,6 @@
 # The Wheel That Broke Monte Carlo
 
-Factwist video 010, remade on 2026-11-26 in the Glossy Toy look (the earlier Painted Cel version and its build files are gone). Format: mocked maker (the engineer the casino laughed at). Hook formula: the baffling act ("He paid six clerks to write down every number..."), then "You see,". 216 words (`voiceover.txt`, the former `voiceover.v2.txt`). Narration: the locked Fenrir style (preset `fenrir`: Gemini Fenrir, raised one semitone, pauses cut to 0.06 s), one request; 59.16 s from first word to last, 219 wpm. Video length: 60.0 s (1800 frames at 30 fps). Title is 32 characters.
+Factwist video 010, remade on 2026-11-26 in the Glossy Toy look (the earlier Painted Cel version and its build files are gone). Format: mocked maker (the engineer the casino laughed at). Hook formula: the baffling act ("He paid six clerks to write down every number..."), then "You see,". 216 words (`voiceover.txt`, the former `voiceover.v2.txt`). Narration: the locked Fenrir style (preset `fenrir`: Gemini Fenrir, raised one semitone, pauses cut to 0.06 s), one request; 59.34 s from first word to last, 218 wpm. Video length: 60.17 s (1805 frames at 30 fps). On 2026-11-26 the orchestrator rebuilt `voiceover.wav` from the same raw take with the opening cut moved back to the real speech onset (the first word had been clipped); no new request. Every word moved about 0.12 to 0.3 s later and the timing was redone from the new `sentence_times.json`. Title is 32 characters.
 
 Status: script, narration and timing locked. The plan for this remake is `breakdown.md`.
 
@@ -8,24 +8,24 @@ Status: script, narration and timing locked. The plan for this remake is `breakd
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 3.36 | He paid six clerks to write down every number the roulette wheels landed on. | 1 casino: the ball lands, a clerk writes |
-| Setup | 3.54 to 10.02 | You see, Joseph Jagger was no gambler. He worked with the machines of Yorkshire's textile mills, and he knew that no spinning wheel is perfect. | 2 mill |
-| Stakes | 10.40 to 15.78 | Monte Carlo's casino had six roulette tables. So for days his clerks sat at them, writing down every result. | 3 casino: along the six tables |
-| Mockery | 16.24 to 20.54 | The casino manager smiled. A notebook against pure chance? Let them scribble. | 3 casino: the manager |
-| Discovery | 20.74 to 25.82 | Every night, Jagger read the lists. Five wheels were fair. On the sixth, a few numbers came up far too often. | 4 hotel room |
-| Escalation | 26.06 to 32.48 | So he bet on them. He won. And won again. Day after day, the casino lost a fortune. The manager stopped smiling. | 5 casino: the wins |
-| Counterattack | 32.72 to 34.52 | One night, the wheels were swapped between tables. | 6 casino at night |
-| Disaster and twist | 34.90 to 44.52 | Next morning, Jagger sat at his usual table, and lost. And lost again. Then he remembered a tiny scratch on his wheel. He walked the room, found the scratch on another table, and started winning all over again. | 7 casino next morning |
-| Mechanism reveal | 44.74 to 53.62 | Here is why it worked. A roulette wheel is a machine. A tilted spindle or one worn pocket nudges the ball the same way, thousands of times. One spin shows nothing. Thousands show everything. | 8 reveal stage |
-| Last line | 53.62 to 59.16 | In the end, the casino rebuilt its wheels so they could be rearranged every night. He never beat chance. He beat the machine. | 9 casino, later |
+| Hook | 0.00 to 3.64 | He paid six clerks to write down every number the roulette wheels landed on. | 1 casino: the ball lands, a clerk writes |
+| Setup | 3.82 to 10.30 | You see, Joseph Jagger was no gambler. He worked with the machines of Yorkshire's textile mills, and he knew that no spinning wheel is perfect. | 2 mill |
+| Stakes | 10.64 to 16.04 | Monte Carlo's casino had six roulette tables. So for days his clerks sat at them, writing down every result. | 3 casino: along the six tables |
+| Mockery | 16.42 to 20.74 | The casino manager smiled. A notebook against pure chance? Let them scribble. | 3 casino: the manager |
+| Discovery | 21.00 to 26.00 | Every night, Jagger read the lists. Five wheels were fair. On the sixth, a few numbers came up far too often. | 4 hotel room |
+| Escalation | 26.20 to 32.66 | So he bet on them. He won. And won again. Day after day, the casino lost a fortune. The manager stopped smiling. | 5 casino: the wins |
+| Counterattack | 32.90 to 34.64 | One night, the wheels were swapped between tables. | 6 casino at night |
+| Disaster and twist | 35.04 to 44.66 | Next morning, Jagger sat at his usual table, and lost. And lost again. Then he remembered a tiny scratch on his wheel. He walked the room, found the scratch on another table, and started winning all over again. | 7 casino next morning |
+| Mechanism reveal | 44.92 to 53.80 | Here is why it worked. A roulette wheel is a machine. A tilted spindle or one worn pocket nudges the ball the same way, thousands of times. One spin shows nothing. Thousands show everything. | 8 reveal stage |
+| Last line | 54.12 to 59.34 | In the end, the casino rebuilt its wheels so they could be rearranged every night. He never beat chance. He beat the machine. | 9 casino, later |
 
 ## Rulebook check
 
-- Hook: 14 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," at 3.54 s.
-- Stakes by 15.8 s; mockery (the manager's dramatised line) 16.2 to 20.5 s.
-- Twist: the swap at 32.7 s and the losses at 36.9 and 37.5 s; the scratch found at 41.8 s.
-- Mechanism reveal in the last quarter (44.7 s of 60.0), the last line ends 0.8 s before the video does. No outro, no call to action.
-- 216 words (target 210 to 230), 60.0 s (target 55 to 70), 219 wpm (target 215 to 220).
+- Hook: 14 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," at 3.82 s.
+- Stakes by 16.0 s; mockery (the manager's dramatised line) 16.4 to 20.7 s.
+- Twist: the swap at 32.9 s and the losses at 37.1 and 37.7 s; the scratch found at 42.0 s.
+- Mechanism reveal in the last quarter (44.9 s of 60.2), the last line ends 0.8 s before the video does. No outro, no call to action.
+- 216 words (target 210 to 230), 60.2 s (target 55 to 70), 218 wpm (target 215 to 220).
 - 9 place visits (target 6 to 10) and 8 joins (target 8 to 12).
 - Title: "The Wheel That Broke Monte Carlo", 32 characters.
 
@@ -70,15 +70,15 @@ Checked on the web on 2026-11-26 (snopes.com answered 402 to the fetch, so its c
 
 | # | Place | From to (s) | Join in | What happens |
 |---|---|---|---|---|
-| 1 | Casino, table 6 | 0.00 to 3.45 | (start) | Close on the wheel as the ball drops into 17 on "number" (1.62); the camera pulls back to the clerk writing it down and the clerks beyond; Jagger behind them points at the notebook. Pill `6 CLERKS`. |
-| 2 | Mill | 3.45 to 10.21 | flash | Jagger with a hand on a spindle turns to us and shakes his head on "no gambler" (pill `JOSEPH JAGGER`); the camera sweeps the frames and workers on "machines", rises to the `YORKSHIRE MILL` board, then finds him beside the big flywheel, which wobbles as it turns; he points at it on "spinning", pill `NEVER PERFECT`. |
-| 3 | Casino, the six tables | 10.21 to 20.64 | whip | From high over the hall (the `CASINO DE MONTE-CARLO` board) down along the six tables, pill `6 TABLES`; low past clerks writing and balls landing; to the manager between tables 5 and 6, who smiles on "smiled", points at clerk 5's notebook on "notebook", waves and laughs on "scribble". |
-| 4 | Hotel room, night | 20.64 to 25.94 | flash | Jagger at the desk by lamplight reads six tally sheets; taps five on "five" (pill `5 FAIR`), points at sheet 6, where three bars stand tall, on "sixth"; turns to us on "often" (pill `TOO OFTEN`). Hat on the stand, fire in the grate, the town through the window. |
-| 5 | Casino, table 6 | 25.94 to 32.60 | flash | Jagger bets three stacks on "bet"; the ball lands on "won" (pill `WON`); the croupier pushes two piles over; his piles grow on "day after day" (pill `A FORTUNE`); the camera ends on the manager, whose smile drops on "stopped". |
-| 6 | Casino at night | 32.60 to 34.71 | whip | Two porters carry wheels 6 and 5 past each other in the dark hall; pill `SWAPPED`. |
-| 7 | Casino, next morning | 34.71 to 44.63 | flash | Jagger sits at table 6 on "sat", bets, the ball lands on "lost" (pill `LOST`), his bets are raked away twice; he looks at the rim, no scratch (pill `NO SCRATCH`, the camera close on the rim); he walks to table 5 on "walked", finds the scratch and points (pill `HIS WHEEL`, a glint on the scratch), the ball lands on "winning" and a pile is pushed to him; he cheers. |
-| 8 | Reveal stage | 44.63 to 53.56 | flash | The wheel three times life size on a plinth, its cabinet cut open: pill `A MACHINE`; the spindle and rotor lean against an upright cyan line on "tilted spindle"; one pocket glows on "worn pocket"; twelve ghost balls drop into and beside it; one bar of a ring of 37 rises on "one spin" (pill `1 SPIN`); all rise, three far taller, on "thousands" (pill `THOUSANDS OF SPINS`). |
-| 9 | Casino, later | 53.56 to 60.00 | whip | A wheel maker lifts the rotor of the scratched wheel off its spindle on "rebuilt" and turns it to a new place on "rearranged" (pill `REARRANGED NIGHTLY`); Jagger walks in front of the table and turns to us, smug, on "never beat chance", then looks at the wheel and nods on "machine". |
+| 1 | Casino, table 6 | 0.00 to 3.73 | (start) | Close on the wheel as the ball drops into 17 on "number" (1.90); the camera pulls back to the clerk writing it down and the clerks beyond; Jagger behind them points at the notebook. Pill `6 CLERKS`. |
+| 2 | Mill | 3.73 to 10.47 | flash | Jagger with a hand on a spindle turns to us and shakes his head on "no gambler" (pill `JOSEPH JAGGER`); the camera sweeps the frames and workers on "machines", rises to the `YORKSHIRE MILL` board, then finds him beside the big flywheel, which wobbles as it turns; he points at it on "spinning", pill `NEVER PERFECT`. |
+| 3 | Casino, the six tables | 10.47 to 20.87 | whip | From high over the hall (the `CASINO DE MONTE-CARLO` board) down along the six tables, pill `6 TABLES`; low past clerks writing and balls landing; to the manager between tables 5 and 6, who smiles on "smiled", points at clerk 5's notebook on "notebook", waves and laughs on "scribble". |
+| 4 | Hotel room, night | 20.87 to 26.10 | flash | Jagger at the desk by lamplight reads six tally sheets; taps five on "five" (pill `5 FAIR`), points at sheet 6, where three bars stand tall, on "sixth"; turns to us on "often" (pill `TOO OFTEN`). Hat on the stand, fire in the grate, the town through the window. |
+| 5 | Casino, table 6 | 26.10 to 32.78 | flash | Jagger bets three stacks on "bet"; the ball lands on "won" (pill `WON`); the croupier pushes two piles over; his piles grow on "day after day" (pill `A FORTUNE`); the camera ends on the manager, whose smile drops on "stopped". |
+| 6 | Casino at night | 32.78 to 34.84 | whip | Two porters carry wheels 6 and 5 past each other in the dark hall; pill `SWAPPED`. |
+| 7 | Casino, next morning | 34.84 to 44.79 | flash | Jagger sits at table 6 on "sat", bets, the ball lands on "lost" (pill `LOST`), his bets are raked away twice; he looks at the rim, no scratch (pill `NO SCRATCH`, the camera close on the rim); he walks to table 5 on "walked", finds the scratch and points (pill `HIS WHEEL`, a glint on the scratch), the ball lands on "winning" and a pile is pushed to him; he cheers. |
+| 8 | Reveal stage | 44.79 to 53.96 | flash | The wheel three times life size on a plinth, its cabinet cut open: pill `A MACHINE`; the spindle and rotor lean against an upright cyan line on "tilted spindle"; one pocket glows on "worn pocket"; twelve ghost balls drop into and beside it; one bar of a ring of 37 rises on "one spin" (pill `1 SPIN`); all rise, three far taller, on "thousands" (pill `THOUSANDS OF SPINS`). |
+| 9 | Casino, later | 53.96 to 60.17 | whip | A wheel maker lifts the rotor of the scratched wheel off its spindle on "rebuilt" and turns it to a new place on "rearranged" (pill `REARRANGED NIGHTLY`); Jagger walks in front of the table and turns to us, smug, on "never beat chance", then looks at the wheel and nods on "machine". |
 
 ## Place cards
 

@@ -1,0 +1,86 @@
+  0.00 s   -31.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  room tone
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  2.19 s   -12.0 dB  impactPlank_medium_001.ogg  model rocks on its board
+  2.76 s   -16.0 dB  cloth1.ogg  bankers start in their chairs
+  3.70 s   -26.0 dB  amb_outdoor1_loop.ogg  city air
+  3.70 s   -30.0 dB  sfx100v2_loop_highway.ogg  traffic on Lexington
+  4.18 s   -15.0 dB  drop_001.ogg  NEW YORK 1978
+  7.58 s   -15.0 dB  drop_002.ogg  9 STOREYS
+ 10.50 s   -16.0 dB  error_004.ogg  NOT THE CORNERS
+ 15.01 s   -15.0 dB  swish-9.wav  whip pan
+ 15.10 s   -31.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  room tone
+ 16.82 s   -16.0 dB  impactGeneric_light_000.ogg  pats the model
+ 17.17 s   -16.0 dB  impactGeneric_light_001.ogg  pats the model
+ 17.67 s   -12.0 dB  Phone2.wav  phone put down
+ 17.82 s   -20.0 dB  scratch_001.ogg  pencil on the pad
+ 18.04 s   -20.0 dB  scratch_002.ogg  pencil on the pad
+ 18.26 s   -20.0 dB  scratch_003.ogg  pencil on the pad
+ 18.48 s   -20.0 dB  scratch_004.ogg  pencil on the pad
+ 18.70 s   -20.0 dB  scratch_005.ogg  pencil on the pad
+ 18.73 s   -16.0 dB  click_002.ogg  calculator key
+ 18.92 s   -16.0 dB  click_002.ogg  calculator key
+ 18.98 s   -16.0 dB  click_002.ogg  calculator key
+ 20.98 s   -15.0 dB  error_004.ogg  BOLTED
+ 21.80 s   -16.0 dB  confirmation_001.ogg  DRAWN: WELDED
+ 23.65 s   -12.0 dB  sfx100v2_switch_01.ogg  fan switched on
+ 23.70 s   -24.0 dB  sfx100v2_loop_machine_02.ogg  fan whirr
+ 23.94 s   -14.0 dB  sfx100v2_air_01.ogg  gust on the model
+ 24.88 s    -9.0 dB  impactMetal_light_002.ogg  joint pops at the model's foot
+ 25.23 s    -9.0 dB  impactMetal_light_002.ogg  joint pops at the model's foot
+ 26.17 s    -9.0 dB  impactPlank_medium_002.ogg  model tips into his hand
+ 26.55 s   -15.0 dB  swish-4.wav  whip pan
+ 26.64 s   -31.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  room tone
+ 28.00 s   -20.0 dB  footstep_wood_000.ogg  footstep
+ 28.30 s   -20.0 dB  footstep_wood_001.ogg  footstep
+ 28.60 s   -20.0 dB  footstep_wood_002.ogg  footstep
+ 28.80 s    -9.0 dB  bookPlace1.ogg  folder down on the table
+ 28.90 s   -20.0 dB  footstep_wood_003.ogg  footstep
+ 29.08 s   -15.0 dB  fire-1.wav  arc crackle (stand-in)
+ 29.08 s   -27.0 dB  sfx100v2_loop_machine_01.ogg  welding machine hum
+ 29.34 s   -16.0 dB  drop_003.ogg  8 PM TO 4 AM
+ 29.43 s   -14.0 dB  impactPlank_medium_000.ogg  carpenter nails up plywood
+ 29.83 s   -14.0 dB  impactPlank_medium_000.ogg  carpenter nails up plywood
+ 30.23 s   -14.0 dB  impactPlank_medium_000.ogg  carpenter nails up plywood
+ 31.04 s   -14.0 dB  impactPlank_medium_000.ogg  carpenter nails up plywood
+ 31.44 s   -14.0 dB  impactPlank_medium_000.ogg  carpenter nails up plywood
+ 31.82 s   -18.0 dB  impactMetal_light_000.ogg  tool box set down
+ 33.16 s   -30.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  room tone, morning
+ 33.31 s   -21.0 dB  click_001.ogg  typewriter keys
+ 33.48 s   -21.0 dB  click_002.ogg  typewriter keys
+ 33.65 s   -21.0 dB  click_003.ogg  typewriter keys
+ 33.82 s   -21.0 dB  click_004.ogg  typewriter keys
+ 33.88 s   -15.0 dB  drop_004.ogg  TOLD: "STRENGTHENING"
+ 33.99 s   -21.0 dB  click_001.ogg  typewriter keys
+ 34.16 s   -21.0 dB  click_002.ogg  typewriter keys
+ 34.33 s   -21.0 dB  click_003.ogg  typewriter keys
+ 34.50 s   -21.0 dB  click_004.ogg  typewriter keys
+ 34.58 s   -18.0 dB  Stationery_05.wav  shrug, paper rustle
+ 35.51 s   -15.0 dB  swish-11.wav  whip pan
+ 35.60 s   -27.0 dB  1.ogg  rain on the storm room windows
+ 36.42 s   -10.0 dB  sfx100v2_thunder_01.ogg  thunder on HURRICANE ELLA
+ 38.72 s   -15.0 dB  error_002.ogg  REPAIRS UNFINISHED
+ 39.72 s   -15.0 dB  drop_002.ogg  EVACUATION PLAN
+ 41.16 s   -16.0 dB  maximize_004.ogg  the ring widens round the streets
+ 43.29 s   -13.0 dB  confirmation_002.ogg  OUT TO SEA
+ 44.60 s   -10.0 dB  sfx100v2_air_02.ogg  wind arrows fly in
+ 45.11 s    -9.0 dB  impactMetal_heavy_002.ogg  wind hits the corner
+ 45.46 s   -13.0 dB  swish-7.wav  wind splits onto two walls
+ 45.56 s   -16.0 dB  error_004.ogg  TWO WALLS AT ONCE
+ 47.42 s   -16.0 dB  drop_001.ogg  BY HIS SUMS
+ 47.84 s   -12.0 dB  sfx100v2_metal_03.ogg  joint strains
+ 48.75 s    -9.0 dB  impactMetal_medium_003.ogg  +160% ON THE BOLTS
+ 51.38 s    -7.0 dB  impactMetal_heavy_004.ogg  plate lands on the joint
+ 51.68 s   -13.0 dB  fire-1.wav  welding crackle (stand-in)
+ 52.14 s   -18.0 dB  tick_002.ogg  joints light up
+ 52.25 s   -18.0 dB  tick_002.ogg  joints light up
+ 52.36 s   -18.0 dB  tick_002.ogg  joints light up
+ 52.44 s   -13.0 dB  confirmation_003.ogg  200+ JOINTS
+ 52.47 s   -18.0 dB  tick_002.ogg  joints light up
+ 52.58 s   -18.0 dB  tick_002.ogg  joints light up
+ 52.69 s   -18.0 dB  tick_002.ogg  joints light up
+ 52.80 s   -18.0 dB  tick_002.ogg  joints light up
+ 52.91 s   -18.0 dB  tick_002.ogg  joints light up
+ 53.70 s   -26.0 dB  amb_outdoor1_loop.ogg  city air
+ 53.70 s   -30.0 dB  sfx100v2_loop_highway.ogg  traffic on Lexington
+ 54.48 s   -14.0 dB  error_004.ogg  ON STRIKE
+ 56.16 s   -14.0 dB  drop_004.ogg  HIDDEN UNTIL 1995
