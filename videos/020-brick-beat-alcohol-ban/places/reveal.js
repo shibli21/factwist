@@ -125,10 +125,10 @@ export function buildReveal() {
 
   const shots = [{
     name: 'reveal: the law, the brick, the jug, the warning on the scales', from: CUT.s9, to: CUT.s10, in: 'flash', mood: STAGE, shadow: 14, hazeD: 0.01,
-    T: [CUT.s9, W.law + 0.15, W.juice, W.brick2 + 0.1, W.alcohol, W.wine2 + 0.2, W.fermentation + 0.2, W.warning3 + 0.3, W.intent + 0.2, W.warnedOff + 0.2, CUT.s10],
+    T: [CUT.s9, W.law + 0.15, W.juice, W.brick2 + 0.1, W.alcohol, W.wine2 + 0.2, W.fermentation + 0.2, W.warning3, W.intent + 0.2, W.warnedOff + 0.2, CUT.s10],
     pos: [[-1.4, 2.7, 4.6], [-0.2, 2.55, 3.9], [0.3, 2.5, 3.8], [2.9, 2.15, 4.6], [3.7, 2.1, 4.4], [6.2, 2.15, 4.6], [7.1, 2.1, 4.4], [10.2, 2.6, 6.4], [10.45, 2.55, 6.2], [10.8, 2.55, 6.1], [11.0, 2.55, 6.0]],
     look: [[0.0, 1.35, 0.0], [0.15, 1.3, 0.0], [0.2, 1.3, 0.0], [3.4, 1.2, 0.0], [3.4, 1.2, 0.0], [6.95, 1.35, 0.0], [7.0, 1.35, 0.0], [10.6, 1.7, 0.0], [10.6, 1.7, 0.0], [10.6, 1.7, 0.0], [10.6, 1.7, 0.0]],
-    fov: [36, 34, 34, 36, 35, 36, 35, 38, 38, 38, 38], focus: [5.0, 4.2, 4.1, 5.1, 4.8, 4.9, 4.6, 6.5, 6.3, 6.2, 6.1], K: 55, band: 0.06,
+    fov: [36, 34, 34, 36, 35, 36, 35, 42, 42, 42, 42], focus: [5.0, 4.2, 4.1, 5.1, 4.8, 4.9, 4.6, 6.5, 6.3, 6.2, 6.1], K: 55, band: 0.06,
   }];
   const labels = [
     ['SECTION 29', { at: [XB + 0.35, 1.85, -0.2], from: W.law, to: W.homemade - 0.05, rim: '#f6c35a', size: 0.055 }],

@@ -1,6 +1,6 @@
 # Factwist: 10 video ideas
 
-Built from `research/RicksClips3000/report.md`. Each idea uses a format and a hook formula that worked on that channel: a person does something baffling, is doubted, and a mechanism shown near the end proves the point. All run about 60 seconds and about 220 words, in the Storybook Diorama look.
+Built from `research/RicksClips3000/report.md`. Each idea uses a format and a hook formula that worked on that channel: a person does something baffling, is doubted, and a mechanism shown near the end proves the point. All run about 60 seconds and about 220 words, in the Glossy Toy look.
 
 The channel's own stories are dramatised around a real mechanism. Do the same: invent the doubter and the dialogue, never the fact. "Check" lists what must be confirmed before scripting.
 
@@ -94,6 +94,30 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 - 011 to 015 are narrated with the Gemini voice Puck, not Alex (user's choice on 2026-11-25, when ElevenLabs had no credits).
 - `videos/003-elevator-rope/`: The Man Who Cut His Own Elevator Rope.
 - `videos/004-chat-moss/`: The Railway That Floats on a Swamp.
+
+## Remade and made on 2026-11-26/27 (all in the Glossy Toy look of 005)
+- 001 to 004 and 006 to 015 were rebuilt from scratch in 005's style, each with its `voiceover.v2.txt` script (now `voiceover.txt`) narrated in the Fenrir style. 005 was retimed to its v2 script and Fenrir narration, with one flight per place.
+- 016 to 030 were made from `backlog/` (folder number = backlog rank order; each has `facts.md` from a fresh fact check, and the scripts were corrected where it found errors):
+
+| Video | Backlog | Title idea |
+|---|---|---|
+| 016-license-plate-null | 04 | The licence plate that said NO PLATE |
+| 017-bet-against-a-90-year-old | 08 | The lawyer who bet against a 90-year-old |
+| 018-forger-banknotes-were-real | 12 | The forger whose money was real |
+| 019-bank-came-in-the-mail | 16 | The bank that came in the mail |
+| 020-brick-beat-alcohol-ban | 20 | The grape brick that beat Prohibition |
+| 021-dissolved-nobel-medals | 26 | The Nobel medals hidden in acid |
+| 022-rocket-sled-seat-belts | 27 | The doctor who rode a rocket sled |
+| 023-memorised-a-game-show | 28 | The man who memorised a game show |
+| 024-boat-gatecrashed-navy | 29 | The little boat faster than the navy |
+| 025-polka-jammed-mines | 30 | The polka that jammed the mines |
+| 026-pilots-cant-trust-ears | 31 | Why pilots can't trust their ears |
+| 027-irelands-worst-driver | 32 | Ireland's worst driver was a heading |
+| 028-forty-fat-pigs | 34 | The castle beaten by forty fat pigs |
+| 029-bird-silenced-bullet-train | 35 | The bird that silenced the bullet train |
+| 030-voltaire-beat-the-lottery | 36 | The writer who beat the king's lottery |
+
+Backlog scripts not used yet (over 230 words, need trimming first): 02, 06, 10, 14, 18, 22, 33, 37, 41, 45, 49, 50; unused at length: 24, 38, 39, 40, 42, 43, 44, 46, 47, 48.
 
 ## Order to make them
 All ten rows are made, so the next video needs five new ideas written with the formula in `CLAUDE.md`. Take the first row marked "To make", top to bottom. Idea 2 exists only as a 34-second clip; it can be remade at full length later. Ideas 1 and 3 are the purest "mocked maker" stories, the format behind the studied channel's two biggest Shorts. Ideas 4 and 5 test the "hidden system" format.

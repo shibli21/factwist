@@ -356,7 +356,7 @@ export function buildCalifornia() {
   offer.at(W.claimed - 0.25).reach(() => { const p = offer.rootAt(W.claimed); return [p.x - 0.05 * Math.sin(p.yaw), 1.0, p.z + 0.16]; }, { hand: 'R', hold: 1.3 }).face('stern');
   offer.at(W.claimed).says(W.indictments - W.claimed + 0.4);
   offer.at(W.included - 0.3).tap([WX + 1.95, 1.17, 0.45], [W.included, W.included + 0.35], { hand: 'L' });
-  offer.at(W.included - 0.3).lookAt([WX + 1.9, 1.1, 0.45], { dur: 0.8 });
+  offer.at(W.included - 0.3).lookAt([WX + 1.9, 1.6, 3.0], { dur: 1.2 });
   offer.at(W.indictments - 0.2).lookAt([WX + 0.2, 1.55, 3.6], { dur: 1 }).nod(1);
 
   // ---- effects: steam, dust of footfalls, glints ----
@@ -372,9 +372,9 @@ export function buildCalifornia() {
       fov: [38, 36, 34, 34, 34, 34], focus: [21.3, 9.2, 5.5, 5.0, 5.2, 5.3], K: [70, 70, 60, 60, 60, 60], band: 0.04 },
     { name: 'telegraph office: a telegram from California; Karl Offer claims responsibility', from: CUT.s8, to: CUT.s9, in: 'whip', dir: 1, mood: WIRE_MOOD, shadow: 9, hazeD: 0.01,
       T: [CUT.s8, W.telegram + 0.45, W.california2 + 0.25, W.national, W.responsibility + 0.4, W.included + 0.2, CUT.s9],
-      pos: [[WX - 0.5, 1.75, 2.7], [WX - 0.55, 1.72, 2.4], [WX - 0.1, 1.75, 3.1], [WX + 1.2, 1.65, 4.6], [WX + 1.6, 1.65, 4.2], [WX + 1.9, 1.95, 2.6], [WX + 1.9, 1.92, 2.4]],
-      look: [[WX - 1.0, 1.3, -1.0], [WX - 1.0, 1.28, -1.0], [WX + 0.6, 1.9, -2.6], [WX + 1.9, 1.3, -0.2], [WX + 1.9, 1.3, -0.2], [WX + 1.9, 1.3, 0.2], [WX + 1.9, 1.3, 0.2]],
-      fov: [34, 34, 36, 36, 34, 34, 34], focus: [3.7, 3.45, 6.3, 4.9, 4.5, 2.2, 2.0], K: [70, 70, 70, 60, 60, 70, 70], band: 0.05 },
+      pos: [[WX - 0.5, 1.75, 2.7], [WX - 0.55, 1.72, 2.4], [WX - 0.1, 1.75, 3.1], [WX + 1.2, 1.65, 4.6], [WX + 1.6, 1.65, 4.2], [WX + 1.9, 1.66, 3.0], [WX + 1.9, 1.65, 2.85]],
+      look: [[WX - 1.0, 1.3, -1.0], [WX - 1.0, 1.28, -1.0], [WX + 0.6, 1.9, -2.6], [WX + 1.9, 1.3, -0.2], [WX + 1.9, 1.3, -0.2], [WX + 1.9, 1.35, 0.3], [WX + 1.9, 1.35, 0.3]],
+      fov: [34, 34, 36, 36, 34, 34, 34], focus: [3.7, 3.45, 6.3, 4.9, 4.5, 2.7, 2.55], K: [70, 70, 70, 60, 60, 70, 70], band: 0.05 },
   ];
   const labels = [
     ['CALIFORNIA', { at: [-3.0, 6.6, -6], from: W.california, to: W.vinoSano - 0.1, rim: '#f6c35a', size: 0.065 }],
@@ -388,7 +388,7 @@ export function buildCalifornia() {
     ['KARL OFFER', { at: [WX + 1.95, 2.3, -0.2], from: W.karl, to: W.national - 0.05, rim: '#7fc4f0', size: 0.06 }],
     ['NATIONAL MANAGER', { at: [WX + 1.95, 2.3, -0.2], from: W.national, to: W.claimed - 0.05, rim: '#7fc4f0', size: 0.05 }],
     ['CLAIMS RESPONSIBILITY', { at: [WX + 1.95, 2.25, -0.2], from: W.claimed, to: W.included - 0.15, rim: '#f6c35a', size: 0.045 }],
-    ['INCLUDE ME', { at: [WX + 1.9, 1.5, 0.3], from: W.included, to: CUT.s9 - 0.03, rim: '#ff6b5a', icon: 'x', size: 0.06 }],
+    ['INCLUDE ME', { at: [WX + 1.9, 1.98, 0.1], from: W.included, to: CUT.s9 - 0.03, rim: '#ff6b5a', icon: 'x', size: 0.06 }],
   ];
   return {
     g, cast, shots, labels,

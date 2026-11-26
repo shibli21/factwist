@@ -97,7 +97,7 @@ describe('tools manifest', () => {
     expect(idOf('005-missing-bullet-holes')).toBe('missing-bullet-holes');
     expect(lookOf("export default { look: 'toy', fps: 30 }")).toBe('toy');
     expect(lookOf('export default { fps: 30 }')).toBe('toy');
-    expect(remotionArgs('still', 'x', 'o.png', { frame: 12, scale: 1.5 })).toEqual(['remotion', 'still', 'src/index.jsx', 'x', 'o.png', '--gl=angle', '--frame=12', '--log=error', '--scale=1.5']);
+    expect(remotionArgs('still', 'x', 'o.png', { frame: 12, scale: 1.5 })).toEqual(['remotion', 'still', 'src/index.jsx', 'x', 'o.png', '--gl=angle', '--timeout=120000', '--frame=12', '--log=error', '--scale=1.5']);
     expect(remotionArgs('render', 'x', 'o.mp4', { scale: 1 })).not.toContain('--scale=1');
   });
   test('contact sheet layout', () => {

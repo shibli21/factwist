@@ -32,7 +32,8 @@ export const findVideo = videoInfo;
 
 // The command line for one Remotion render or still (pure, so it can be tested).
 export function remotionArgs(kind, id, out, { frame, scale, extra = [] } = {}) {
-  const args = ['remotion', kind, 'src/index.jsx', id, out, '--gl=angle'];
+  // a heavy frame on this shared integrated card can take over Remotion's 30 s default
+  const args = ['remotion', kind, 'src/index.jsx', id, out, '--gl=angle', '--timeout=120000'];
   if (kind === 'still') args.push(`--frame=${frame ?? 0}`, '--log=error');
   // two tabs: four full-size tabs on this PC's shared Intel graphics lost WebGL (white frames, black textures)
   else args.push(`--concurrency=${process.env.FACTWIST_CONCURRENCY || 2}`, '--image-format=jpeg');

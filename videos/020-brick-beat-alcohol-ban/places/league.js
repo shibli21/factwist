@@ -168,7 +168,7 @@ export function buildLeague() {
 
   const shots = [{
     name: 'league: warnings that say exactly what to avoid; "Come on."; the League complained', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: LEAGUE_MOOD, shadow: 8, hazeD: 0.012,
-    T: [CUT.s4, W.warnings, W.avoid + 0.4, W.reads + 0.3, W.comeOn, W.accident, W.league + 0.2, CUT.s5],
+    T: [CUT.s4, W.mistakes, W.avoid + 0.4, W.reads + 0.3, W.comeOn, W.accident, W.league + 0.2, CUT.s5],
     pos: [[0.08, 1.5, -0.3], [0.1, 1.52, -0.22], [0.2, 1.42, 1.4], [0.55, 1.5, 2.7], [0.45, 1.48, 2.4], [0.35, 1.48, 2.3], [0.2, 1.95, 3.7], [0.15, 2.0, 3.95]],
     look: [[0.05, 0.8, -0.7], [0.05, 0.8, -0.72], [0.0, 1.05, -1.1], [0.0, 1.2, -1.3], [0.0, 1.22, -1.35], [0.0, 1.22, -1.35], [-0.3, 1.7, -2.2], [-0.35, 1.72, -2.25]],
     fov: [34, 33, 34, 36, 35, 34, 38, 38], focus: [0.85, 0.85, 2.7, 4.1, 3.8, 3.7, 5.5, 5.8], K: [25, 25, 50, 55, 55, 55, 50, 50], band: 0.05,

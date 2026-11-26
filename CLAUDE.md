@@ -34,7 +34,7 @@ engine/                  ONE Remotion + three.js project for every video
   src/index.jsx          registers every videos/*/video.js and every gym scene automatically
   test/                  `bun test` (actor, camera, world, tools) and `python -m unittest discover -s test` (mix, captions, narrate)
   public/fonts/          Poppins ExtraBold (OFL) for captions, labels, thumbnails and the wordmark
-  tools/                 new-video.mjs, narrate.py, stills.mjs, render.mjs, captions.py, mix.py + mixlib.py, gym.mjs,
+  tools/                 new-video.mjs, narrate.py, stills.mjs, render.mjs, render-queue.mjs, captions.py, mix.py + mixlib.py, gym.mjs,
                          thumbnail.mjs, regress.mjs + imgdiff.py (picture regression check), common.mjs (the video manifest)
   template/              the files a new video starts from (a working Glossy Toy starter)
 videos/<NNN-slug>/       one folder per video; its composition id is the slug without the number
@@ -129,7 +129,7 @@ Run commands from the workspace root unless a step says `engine/`.
 - Tie events to words: a label appears on its number, a hammer lands on its sound.
 
 ### 6. Check still frames before any render
-- In `engine/`: `node tools/stills.mjs NNN-slug <frames>`. For every flight, check stills at each beat and also between beats (the camera passes things on the way). Open `out/sheet.jpg`, and open single stills from `out/stills/` at full size where something looks off.
+- In `engine/`: `node tools/stills.mjs NNN-slug <frames>` (add `--scale 0.5` for quick sheets, `--every 30` for a frame a second). It bundles only that video, once, and reuses one browser. For every flight, check stills at each beat and also between beats (the camera passes things on the way). Open `out/sheet.jpg`, and open single stills from `out/stills/` at full size where something looks off.
 - Fix what `docs/house-style.md` lists under "What goes wrong", then render the stills again. Repeat until clean.
 - After a change to the animation framework or the kit: `bun test` and `node tools/gym.mjs` in `engine/`.
 - After a change to the engine (kit, stage, tools): `node tools/regress.mjs check` in `engine/` renders fixed frames of every video and gym scene (plus the frames round every cut) and compares them with `out-regress/ref/`. Any change it reports must be one you meant; then `node tools/regress.mjs save <id>` takes the new picture as the reference. `python -m unittest discover -s test` covers the Python tools.
@@ -145,7 +145,7 @@ Run commands from the workspace root unless a step says `engine/`.
 - Write `audio/CREDITS.md`. Library music by Kevin MacLeod is CC BY 4.0: its credit line must go in the video description.
 
 ### 8. Render and finish
-- In `engine/`: `node tools/render.mjs NNN-slug` renders `out/.build/silent.mp4` (about 15 to 30 minutes), burns the captions into `out/.build/captioned.mp4`, then runs `tools/mix.py`, which writes `out/final.mp4`.
+- In `engine/`: `node tools/render-queue.mjs NNN-slug [more...]` renders one video after another (the graphics card is shared), then checks each `final.mp4` (size, length, audio, blank frames) and writes `out/final-sheet.jpg`, twelve frames to look at. Underneath, `node tools/render.mjs NNN-slug` renders `out/.build/silent.mp4` (about 15 to 30 minutes), burns the captions into `out/.build/captioned.mp4`, then runs `tools/mix.py`, which writes `out/final.mp4`.
 - To change only the sound later: `python engine/tools/mix.py NNN-slug`. The picture is not rendered again (it uses `out/.build/captioned.mp4`, or the picture of an existing `final.mp4`).
 - `render.mjs` renders at 1080x1920 (about 5 minutes for a minute of video on this PC), burns word captions into the picture (`tools/captions.py`: Poppins ExtraBold, sentence case, 1 to 2 words, white with a black outline, 69% down) and writes `out/captions.en.srt` for upload.
 - Check `final.mp4` with `ffprobe` (1080x1920, 30 fps, expected length, an audio stream) and a contact sheet taken from it with several frames along every flight. Look at the sheet.
@@ -188,12 +188,16 @@ Limits to state every time: audience and revenue figures are not public; a befor
 
 - Nobody has confirmed sound sync by ear; placement is by word times and loudness measurements.
 - Generated sounds do not always match the request (the "four creaks" swing came out as one swell). Check each one's loudness shape before placing it.
-- 005 was checked on stills and frames from the final file only; nobody has watched it in motion. Its mix measures -15.2 LUFS against the -14 target.
+- None of 001 to 030 has been watched in motion at full length or listened to; each was checked on stills, one 3 s motion test and a contact sheet of the final file.
 - The Glossy Toy look is less saturated than its target on wide exteriors, its forest is chunkier, and it has no bounce light.
 - No crowds in the animation framework yet. The office in 005 poses its seated people with hand-written code blended into the timeline.
 - Subagents hit the account's weekly usage limit on 2026-11-26 while building sets; large builds may have to be done in the main session.
-- Alex's pace varies from take to take: 177 wpm at speed 1.04 (004); 202 wpm at 1.09 (005); and at 1.06, 192, 193, 176, 200 and 189 wpm (006 to 010). About 1.06 lands nearest 185 wpm, which is the tool's default.
 - The ElevenLabs account is on the free tier (10,000 credits a month, about 1,150 per narration). It ran out on 2026-11-25 while narrating 010; the quota resets about 2026-12-24. Check `elevenlabs user subscription get` before starting a video. 006 to 010 use library sounds only for this reason.
 - The Fenrir style has been checked by measurement and transcript only, on one script (008 v2). Nobody has listened to it in a finished video, and the pitch shift could add an edge on some takes. The direction is spoken by the model and cut off by finding the script's first words; a script whose opening words the transcriber mishears will stop with an error.
 - 001 to 030 were built on 2026-11-26/27 by parallel builders following `docs/builder-brief.md`, each with one or more rounds of still checks. Watch each before uploading.
+- Fenrir takes came back at 212 to 254 wpm (most about 230), faster than the 215 to 220 target, so several videos run 51 to 55 s.
+- The transcriber dates a take's first word late; cutting there clipped the first syllable (007's "Japanese"). `narrate.py` now snaps the cut back to the end of the silence before the speech (`speech_onset`); `--start S` overrides it.
+- Transcripts write "85%" as a sign: a word-by-word check must map "%" to "percent" before calling a word missing (007's first take was wrongly rejected for this).
+- Every video folder is bundled into every Remotion run unless `FACTWIST_ONLY` names one; the tools set it per video. Four full-size render tabs on this PC's Intel graphics lost WebGL (white frames, black textures), so renders use two tabs (`FACTWIST_CONCURRENCY`) and allow 120 s a frame.
+- Remotion leaves a ~50 MB bundle in Temp per CLI run; with many builders the C: drive filled up twice. `stills.mjs` deletes its own; delete old `remotion-webpack-bundle-*` folders in Temp now and then.
 - Gemini sometimes speaks all of the direction, only its tail ("only the story"), none of it, or the first sentence, then the direction, then the whole script (002's take). `narrate.py` picks the start whose following words best match the whole script; still check the opening of every `voiceover.wav`.

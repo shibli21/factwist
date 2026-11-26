@@ -601,3 +601,29 @@ export function starField({ count = 1400, radius = 600, size = 2.6, seed = 7, lo
     },
   };
 }
+
+// ---- snowfall ----------------------------------------------------------------------
+// Soft flakes falling through a box, drifting and swaying (added for 023). Each flake falls on a closed-form loop, so
+// any t can be drawn on its own.
+//   const snow = snowfall({ box: [x0, x1, y0, y1, z0, z1], count: 900, size: 0.05, speed: 0.9, drift: [0.25, 0.1], seed: 3 });
+//   g.add(snow.g); ... snow.update(t)
+export function snowfall({ box = [-10, 10, 0, 8, -10, 10], count = 900, size = 0.05, speed = 0.9, drift = [0.2, 0.08], sway = 0.25, color = '#ffffff', opacity = 0.9, seed = 3 } = {}) {
+  const [x0, x1, y0, y1, z0, z1] = box, H = y1 - y0, col = new THREE.Color(color);
+  const S = sprites(count, { map: softTex(), shade: 0, order: 7 });
+  const g = new THREE.Group();
+  g.add(S.mesh);
+  const f = Array.from({ length: count }, (_, i) => [hash(i, 1, seed), hash(i, 2, seed), hash(i, 3, seed), 0.6 + 0.8 * hash(i, 4, seed), hash(i, 5, seed) * 6.283, 0.5 + hash(i, 6, seed)]);
+  return {
+    g,
+    update(t) {
+      S.begin();
+      for (const [u, v, w, sp, ph, sz] of f) {
+        const fall = t * speed * sp + v * H, y = y1 - (fall % H);
+        const x = x0 + ((u * (x1 - x0) + t * drift[0] * sp + sway * Math.sin(t * 1.3 * sp + ph)) % (x1 - x0) + (x1 - x0)) % (x1 - x0);
+        const z = z0 + ((w * (z1 - z0) + t * drift[1] * sp + sway * Math.cos(t * 1.1 * sp + ph)) % (z1 - z0) + (z1 - z0)) % (z1 - z0);
+        S.put(x, y, z, size * sz, 0, col.r, col.g, col.b, opacity);
+      }
+      S.end();
+    },
+  };
+}

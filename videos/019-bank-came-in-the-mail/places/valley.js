@@ -108,7 +108,7 @@ export function buildValley() {
   ];
   const labels = [
     ['1916', { at: [-4, 26, -10], from: W.y1916, to: W.vernal - 0.05, size: 0.07, rim: '#f6c35a' }],
-    ['VERNAL, UTAH', { at: [-24, 26, -10], from: W.vernal, to: W.far - 0.2, size: 0.06 }],
+    ['VERNAL, UTAH', { at: [-14, 26, -10], from: W.vernal, to: W.far - 0.2, size: 0.06 }],
     ['NO RAILROAD', { at: [0, 14, 170], from: W.railroad - 0.05, to: CUT.s3 - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.06 }],
   ];
   return {

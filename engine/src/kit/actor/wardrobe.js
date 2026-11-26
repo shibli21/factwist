@@ -137,6 +137,35 @@ const PAINT = {
     poly(c, [[MID + 60, 392], [MID + 110, 392], [MID + 128, 500], [MID + 74, 486]], sash, 5); // sash ends
     poly(c, [[MID + 96, 392], [MID + 150, 392], [MID + 178, 486], [MID + 126, 496]], shadeHex(sash, -0.08), 5);
   },
+  // a medieval soldier: a mail shirt under a sleeveless surcoat with a belt and an emblem on the chest (added for 028)
+  // o: { mail, surcoat (colour, or false for mail only), trim, belt, emblem: 'cross' | 'lions' | 'bar' | null, mark (emblem colour) }
+  mail(c, o) {
+    const mail = o.mail || '#9aa0a8', coat = o.surcoat === undefined ? '#b3262a' : o.surcoat, mark = o.mark || '#f2c54e';
+    c.fillStyle = mail; c.fillRect(0, 0, CW, CH);
+    // the rings: rows of small arcs, offset every other row
+    c.strokeStyle = shadeHex(mail, -0.16); c.lineWidth = 3;
+    for (let y = 8, row = 0; y < CH; y += 16, row++) for (let x = (row % 2) * 9; x < CW; x += 18) { c.beginPath(); c.arc(x, y, 7, 0.2, Math.PI - 0.2); c.stroke(); }
+    if (coat) {
+      // the surcoat: front and back panels, open at the sides where the mail shows
+      for (const cx of [MID, 0, CW]) poly(c, [[cx - 300, 0], [cx + 300, 0], [cx + 340, CH], [cx - 340, CH]], coat, 6);
+      c.fillStyle = shadeHex(coat, -0.06);
+      for (const cx of [MID - 150, MID + 150]) c.fillRect(cx - 14, 230, 28, CH - 230); // two soft folds
+      poly(c, [[MID - 120, 0], [MID + 120, 0], [MID, 96]], mail, 5); // the neck opening shows the mail
+      if (o.trim) { c.fillStyle = o.trim; for (const cx of [MID, 0, CW]) { c.fillRect(cx - 340, CH - 26, 680, 26); } }
+      const em = o.emblem === undefined ? 'cross' : o.emblem;
+      if (em === 'cross') { poly(c, [[MID - 22, 120], [MID + 22, 120], [MID + 22, 196], [MID + 80, 196], [MID + 80, 236], [MID + 22, 236], [MID + 22, 330], [MID - 22, 330], [MID - 22, 236], [MID - 80, 236], [MID - 80, 196], [MID - 22, 196]], mark, 4); }
+      if (em === 'bar') { poly(c, [[MID - 200, 180], [MID + 200, 180], [MID + 200, 236], [MID - 200, 236]], mark, 4); }
+      if (em === 'lions') { // three gold beasts, one above the other, as simple striding shapes
+        for (const y of [130, 210, 290]) {
+          poly(c, [[MID - 70, y + 22], [MID - 40, y], [MID + 40, y + 4], [MID + 62, y - 16], [MID + 84, y - 6], [MID + 72, y + 18], [MID + 50, y + 22], [MID + 54, y + 44], [MID + 36, y + 44], [MID + 30, y + 26], [MID - 30, y + 26], [MID - 40, y + 44], [MID - 58, y + 44], [MID - 54, y + 26]], mark, 3);
+        }
+      }
+    }
+    // belt and buckle
+    c.fillStyle = o.belt || '#4b2f1c'; c.fillRect(0, 360, CW, 40);
+    line(c, 5); c.beginPath(); c.moveTo(0, 360); c.lineTo(CW, 360); c.moveTo(0, 400); c.lineTo(CW, 400); c.stroke();
+    c.fillStyle = BRASS; c.fillRect(MID - 26, 354, 52, 52); line(c, 4); c.strokeRect(MID - 26, 354, 52, 52);
+  },
   // an older lady's printed dress with a round white collar and a brooch, under an open cardigan (added for 017)
   // o: { color (dress), print (its small flowers), cardigan (colour, or false for none), collar, brooch }
   dress(c, o) {

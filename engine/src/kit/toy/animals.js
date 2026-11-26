@@ -466,3 +466,293 @@ export function elephantWalk(el, t, { from, to, t0 = 0, speed = 1.3, ease = 0.6,
   el.pose({ walk: w, phase: s / el.stride, t, trunk: typeof trunk === 'function' ? trunk(t) : trunk });
   return { s, done: x >= T, moving };
 }
+
+// ---- pig (added for 028) ---------------------------------------------------------------------------------------
+// A toy pig: a fat glossy barrel of a body, a round head with a flat snout disc and two nostrils, floppy ears, a curly
+// tail, four short legs with cloven trotters, and on request dark spots (an old-breed pig). A world prop, so no ink
+// line (ink: true adds one, for a pig held or carried by a person).
+//
+//   const pig = makePig({ size: 1.1, color: '#f0a7a0', spots: '#3a2a2c', seed: 3 });   // faces +z, feet on y = 0
+//   g.add(pig.g);
+//   pig.pose({ walk: 1, phase: s / pig.stride, t, root: 0 });  // walk 0 = standing (idle: breathing, ear flicks, sniffing);
+//                                                             // root 0..1 = snout down to the ground, rooting
+//   elephantWalk(pig, t, { from, to, t0, speed: 0.9 })        // a straight walk; ratRun(pig, t, { path, t0, speed }) for a path
+// size is nose to rump in metres (a fat pig about 1.1 to 1.4 against a 1.6 m stickman). The walk is a trot (diagonal
+// pairs together); pig.stride is the ground one cycle covers, so phase = distance / stride keeps the feet from sliding.
+// Pure function of its arguments.
+export const PIG = { skin: '#f2a9a2', snout: '#e98a86', nostril: '#5a2a30', eye: '#141016', hoof: '#3a2a2a', spot: '#3a2c2e' };
+
+export function makePig(o = {}) {
+  const L = o.size ?? 1.1, seed = o.seed ?? 1, r = rng(seed * 31 + 7);
+  const skinC = o.color || PIG.skin;
+  const skin = paint(skinC, { roughness: 0.44, clearcoat: 0.8, clearcoatRoughness: 0.28 });
+  const snoutM = paint(o.snout || new THREE.Color(skinC).offsetHSL(0, 0.02, -0.07).getStyle(), { roughness: 0.38, clearcoatRoughness: 0.2 });
+  const darkM = matte(PIG.nostril, 0.6);
+  const eyeM = paint(PIG.eye, { roughness: 0.08, clearcoatRoughness: 0.02 });
+  const hoofM = paint(PIG.hoof, { roughness: 0.35 });
+  const line = o.ink ? 0.01 * L : 0;
+  const inked = (m) => (line ? ink(m, line) : m);
+  const BALL = new THREE.SphereGeometry(1, 28, 18);
+  const legH = 0.2 * L, bodyY = legH + 0.25 * L;
+
+  const g = new THREE.Group();
+  const body = new THREE.Group();
+  body.position.y = bodyY;
+  g.add(body);
+  // the barrel: one fat ellipsoid, a rounder rump and a deep belly
+  body.add(inked(M(BALL, skin, { at: [0, 0, 0], scale: [0.3 * L, 0.29 * L, 0.46 * L] })));
+  body.add(M(BALL, skin, { at: [0, 0.01 * L, -0.24 * L], scale: [0.29 * L, 0.28 * L, 0.26 * L] }));
+  body.add(M(BALL, skin, { at: [0, -0.08 * L, 0.04 * L], scale: [0.27 * L, 0.22 * L, 0.38 * L] }));
+  // spots: flattened discs that sit on the skin
+  if (o.spots) {
+    const sm = paint(o.spots === true ? PIG.spot : o.spots, { roughness: 0.46, clearcoatRoughness: 0.3 });
+    for (let i = 0; i < 6; i++) {
+      const a = (r() - 0.5) * 2.6 + (i % 2 ? Math.PI : 0), z = (r() - 0.55) * 0.7 * L, e = 0.15 + r() * 0.6;
+      const n = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), 0).normalize();
+      const sp = M(BALL, sm, { at: [n.x * 0.29 * L, n.y * 0.28 * L, z], scale: [0.08 * L * (0.7 + r() * 0.6), 0.08 * L * (0.7 + r() * 0.6), 0.02 * L], cast: false });
+      sp.lookAt(sp.position.clone().add(n));
+      body.add(sp);
+    }
+  }
+  // head: hinged at the neck so it can nod, root and turn
+  const head = new THREE.Group();
+  head.position.set(0, 0.06 * L, 0.4 * L);
+  body.add(head);
+  head.add(inked(M(BALL, skin, { at: [0, 0, 0.1 * L], scale: [0.19 * L, 0.18 * L, 0.17 * L] })));
+  head.add(M(BALL, skin, { at: [0, -0.06 * L, 0.13 * L], scale: [0.16 * L, 0.11 * L, 0.15 * L] })); // jowls
+  const snout = new THREE.Group();
+  snout.position.set(0, -0.03 * L, 0.24 * L);
+  head.add(snout);
+  snout.add(inked(M(cyl(0.085 * L, 0.11 * L, 24, 0.075 * L), skin, { rot: [Math.PI / 2, 0, 0] })));
+  snout.add(M(cyl(0.083 * L, 0.012 * L, 24), snoutM, { at: [0, 0, 0.056 * L], rot: [Math.PI / 2, 0, 0] }));
+  for (const s of [-1, 1]) snout.add(M(BALL, darkM, { at: [s * 0.03 * L, 0.004 * L, 0.062 * L], scale: [0.014 * L, 0.024 * L, 0.006 * L], cast: false }));
+  for (const s of [-1, 1]) {
+    head.add(M(BALL, eyeM, { at: [s * 0.085 * L, 0.06 * L, 0.235 * L], scale: 0.022 * L, cast: false }));
+    head.add(M(BALL, glow('#ffffff', 1.6), { at: [s * 0.09 * L, 0.069 * L, 0.252 * L], scale: 0.007 * L, cast: false, receive: false }));
+  }
+  // ears: flat triangles hinged at the top of the head, flopping forward over the eyes
+  const ears = [];
+  const earGeo = new THREE.ConeGeometry(0.075 * L, 0.17 * L, 3);
+  earGeo.scale(1, 1, 0.28);
+  earGeo.translate(0, 0.085 * L, 0);
+  for (const s of [-1, 1]) {
+    const ear = new THREE.Group();
+    ear.position.set(s * 0.1 * L, 0.13 * L, 0.06 * L);
+    ear.rotation.set(0.95, 0, -s * 0.5);
+    head.add(ear);
+    ear.add(inked(M(earGeo, skin)));
+    ears.push({ ear, s });
+  }
+  // tail: a curly corkscrew at the rump
+  const tail = new THREE.Group();
+  tail.position.set(0, 0.1 * L, -0.47 * L);
+  body.add(tail);
+  const helix = [];
+  for (let i = 0; i <= 24; i++) { const u = i / 24, a = u * Math.PI * 4.2; helix.push(new THREE.Vector3(Math.sin(a) * 0.035 * L * (1 - 0.4 * u), Math.cos(a) * 0.035 * L * (1 - 0.4 * u) - 0.035 * L + u * 0.05 * L, -u * 0.12 * L)); }
+  tail.add(inked(M(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(helix), 48, 0.012 * L, 8, false), skin)));
+  // legs (on g, so the body's bob never moves the feet): a short thick leg and a cloven trotter
+  const legs = [];
+  for (const [x, z, front, off] of [[0.15, 0.26, 1, 0], [-0.15, 0.26, 1, 0.5], [0.15, -0.26, 0, 0.5], [-0.15, -0.26, 0, 0]]) {
+    const hip = new THREE.Group();
+    hip.position.set(x * L, legH + 0.06 * L, z * L);
+    g.add(hip);
+    hip.add(inked(M(cyl(0.05 * L, legH + 0.04 * L, 14, 0.065 * L), skin, { at: [0, -(legH + 0.04 * L) / 2 + 0.01 * L, 0] })));
+    for (const s of [-1, 1]) hip.add(M(BALL, hoofM, { at: [s * 0.022 * L, -legH - 0.035 * L, 0.012 * L], scale: [0.024 * L, 0.028 * L, 0.04 * L], cast: false }));
+    legs.push({ hip, front, off });
+  }
+
+  const A = 0.42, frac = (x) => x - Math.floor(x), q = seed * 1.91;
+  const pig = {
+    g, body, head, snout, ears, tail, legs, size: L, height: bodyY + 0.3 * L,
+    stride: 0.36 * L, // ground covered by one full trot cycle
+    // walk (or run) 0..1; phase: gait cycles so far; t: the clock (idle and tail); root 0..1: snout to the ground
+    pose({ walk, run, phase = 0, t = 0, root = 0 } = {}) {
+      const w = clamp01(walk ?? run ?? 0), id = 1 - w, a = phase * TAU, u = smooth(root);
+      body.position.y = bodyY + 0.02 * L * w * Math.abs(Math.sin(a)) + 0.005 * L * id * Math.sin(t * 2.3 + q);
+      body.rotation.z = 0.035 * w * Math.sin(a);
+      body.rotation.x = 0.02 * w * Math.sin(2 * a + 0.5) + 0.06 * u;
+      // head: nods with the trot; when still it sniffs about, or roots with the snout down
+      head.rotation.x = 0.07 * w * Math.sin(2 * a + 1) + id * (0.06 * Math.sin(t * 1.7 + q)) + 0.55 * u + 0.08 * u * Math.sin(t * 9 + q);
+      head.rotation.y = 0.05 * w * Math.sin(a) + id * (1 - u) * (0.28 * Math.sin(t * 0.8 + q) + 0.08 * Math.sin(t * 2.9 + q * 2));
+      snout.scale.setScalar(1 + 0.05 * id * Math.max(0, Math.sin(t * 14 + q))); // a twitch
+      for (const { ear, s } of ears) ear.rotation.x = 0.95 + 0.12 * w * Math.sin(2 * a + s) + 0.15 * id * Math.max(0, Math.sin(t * 1.3 + q + s * 2)) ** 8;
+      for (const l of legs) l.hip.rotation.x = A * w * Math.sin((phase + l.off) * TAU);
+      tail.rotation.z = 0.5 * Math.sin(t * (4 + 6 * w) + q);
+      tail.rotation.x = -0.2 + 0.15 * Math.sin(t * 3 + q);
+      return pig;
+    },
+  };
+  pig.pose();
+  return pig;
+}
+
+// ---- kingfisher (added for 029) --------------------------------------------------------------------------------
+// A toy common kingfisher: a cobalt-and-teal back with a bright streak down it, an orange breast and cheeks, a white
+// throat and neck flash, a long black dagger beak, a stubby dark tail and little red feet. Its wings fold along the
+// back or spread and flap; a dive pose sweeps them back so the bird becomes one straight line, beak first.
+// A world prop, so no ink line (ink: true adds one, for a bird held or drawn beside the people).
+//
+//   const kf = makeKingfisher({ size: 0.3 });   // beak toward +z, feet on y = 0 when perched (like the rat)
+//   g.add(kf.g);
+//   kf.pose({ perch: 1, spread: 0, flap: 0, dive: 0, t });   perch 1 = sitting upright; spread 0..1 = wings open;
+//                                                           flap = wingbeats so far; dive 0..1 = wings swept back
+//   kingfisherDive(kf, t, { perch, yaw, water, entry })     places and poses it at time t for one dive from a perch
+//                                                           into the water and back (entry = when the beak goes in)
+// size is beak tip to tail tip in metres (a real one is about 0.16; toy scenes use 0.25 to 0.4).
+// Pure functions of their arguments.
+export const KINGFISHER = { back: '#1f6fd0', teal: '#22b3c8', streak: '#5ff0ff', breast: '#f07a2a', throat: '#fbf3e4', beak: '#16141a', feet: '#e0453a', eye: '#141016' };
+
+function tintedBall(L, rx, ry, rz, colorAt, seg = 28) {
+  const geo = new THREE.SphereGeometry(1, seg, Math.round(seg * 0.7));
+  const p = geo.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) {
+    colorAt(p.getX(i), p.getY(i), p.getZ(i), c);
+    col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  geo.scale(rx * L, ry * L, rz * L);
+  return geo;
+}
+
+export function makeKingfisher(o = {}) {
+  const L = o.size ?? 0.3, K = { ...KINGFISHER, ...(o.colors || {}) };
+  const C = (h) => new THREE.Color(h);
+  const cBack = C(K.back), cTeal = C(K.teal), cBreast = C(K.breast), cThroat = C(K.throat), cDeep = C('#123a80');
+  const mix = (a, b, k, out) => out.copy(a).lerp(b, Math.min(1, Math.max(0, k)));
+  const feather = new THREE.MeshPhysicalMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.34, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 1.3 });
+  const line = o.ink ? 0.01 * L : 0;
+  const inked = (m) => (line ? ink(m, line) : m);
+  const BALL = new THREE.SphereGeometry(1, 14, 10);
+  const g = new THREE.Group();
+  // rig: pivots at the hip, the bird laid out along +z (beak forward); pitched up to sit, level to fly
+  const rig = new THREE.Group();
+  rig.position.y = 0.05 * L;
+  g.add(rig);
+  // body: blue above, orange below, and the bright streak down the back
+  rig.add(inked(M(tintedBall(L, 0.115, 0.105, 0.2, (x, y, z, c) => mix(cBreast, cBack, (y + 0.15) / 0.35, c)), feather, { at: [0, 0.04 * L, 0.02 * L] })));
+  rig.add(M(BALL, paint(K.streak, { roughness: 0.2, emissive: K.streak, emissiveIntensity: 0.25 }), { at: [0, 0.137 * L, -0.03 * L], scale: [0.03 * L, 0.012 * L, 0.14 * L], cast: false }));
+  // head: crown blue, cheek orange, throat white
+  const head = new THREE.Group();
+  head.position.set(0, 0.1 * L, 0.2 * L);
+  rig.add(head);
+  head.add(inked(M(tintedBall(L, 0.095, 0.09, 0.1, (x, y, z, c) => {
+    if (y > 0.2) return mix(cTeal, cBack, (y - 0.2) / 0.4, c);
+    if (y > -0.45) return mix(cBreast, cTeal, (y + 0.05) / 0.3, c);
+    return c.copy(cThroat);
+  }), feather)));
+  for (const s of [-1, 1]) {
+    head.add(M(BALL, paint(K.throat, { roughness: 0.3 }), { at: [s * 0.075 * L, -0.02 * L, -0.045 * L], scale: [0.02 * L, 0.03 * L, 0.03 * L], cast: false })); // the white neck flash
+    head.add(M(BALL, paint(K.eye, { roughness: 0.06, clearcoatRoughness: 0.02 }), { at: [s * 0.068 * L, 0.025 * L, 0.05 * L], scale: 0.022 * L, cast: false }));
+    head.add(M(BALL, glow('#ffffff', 1.6), { at: [s * 0.078 * L, 0.034 * L, 0.062 * L], scale: 0.007 * L, cast: false, receive: false }));
+    head.add(M(BALL, paint(K.back, { roughness: 0.3 }), { at: [s * 0.055 * L, -0.04 * L, 0.07 * L], scale: [0.012 * L, 0.012 * L, 0.035 * L], cast: false })); // the blue moustache stripe
+  }
+  // the dagger beak: long, straight, a little flattened, with a gape line
+  const beakGeo = new THREE.ConeGeometry(0.034 * L, 0.34 * L, 18);
+  beakGeo.rotateX(Math.PI / 2);
+  beakGeo.translate(0, 0, 0.17 * L);
+  beakGeo.scale(0.85, 1, 1);
+  const beak = inked(M(beakGeo, paint(K.beak, { roughness: 0.18, clearcoatRoughness: 0.05 }), { at: [0, -0.01 * L, 0.075 * L] }));
+  head.add(beak);
+  head.add(M(new THREE.BoxGeometry(0.05 * L, 0.003 * L, 0.18 * L), matte('#3a2a2a', 0.6), { at: [0, -0.012 * L, 0.16 * L], cast: false }));
+  // tail
+  const tail = new THREE.Group();
+  tail.position.set(0, 0.03 * L, -0.17 * L);
+  rig.add(tail);
+  tail.add(inked(M(BALL, paint('#173f8a', { roughness: 0.35 }), { at: [0, 0, -0.07 * L], scale: [0.045 * L, 0.014 * L, 0.09 * L] })));
+  // wings: span along x when spread; swung back along the body when folded
+  const wings = [];
+  for (const s of [-1, 1]) {
+    const pivot = new THREE.Group();
+    pivot.position.set(s * 0.085 * L, 0.09 * L, 0.07 * L);
+    rig.add(pivot);
+    const geo = tintedBall(L, 0.16, 0.016, 0.075, (x, y, z, c) => mix(cTeal, cDeep, Math.abs(x) * 1.1 - 0.1, c), 20);
+    geo.translate(s * 0.15 * L, 0, -0.02 * L);
+    pivot.add(inked(M(geo, feather)));
+    wings.push({ pivot, s });
+  }
+  // feet: two little red grips under the hip
+  const feet = new THREE.Group();
+  for (const s of [-1, 1]) feet.add(M(cyl(0.012 * L, 0.06 * L, 6), paint(K.feet, { roughness: 0.3 }), { at: [s * 0.03 * L, 0.025 * L, 0.0], cast: false }));
+  g.add(feet);
+
+  const kf = {
+    g, rig, head, beak, wings, tail, feet, size: L,
+    pose({ perch = 1, spread = 0, flap = 0, dive = 0, t = 0 } = {}) {
+      const p = clamp01(perch), sp = clamp01(spread), dv = clamp01(dive);
+      rig.rotation.x = -0.78 * p; // sitting upright on the branch, level in flight
+      rig.position.y = 0.05 * L + 0.06 * L * p;
+      head.rotation.x = 0.7 * p + 0.06 * p * Math.sin(t * 2.3) - 0.1 * dv; // head level while perched (watching the water)
+      head.rotation.y = 0.18 * p * Math.sin(t * 0.9 + 1);
+      tail.rotation.x = 0.35 * p - 0.1 * sp;
+      feet.visible = p > 0.3;
+      const a = flap * TAU, fold = 1 - sp;
+      for (const w of wings) {
+        // folded: the span swung back along the body; spread: out to the side and beating; diving: swept back
+        w.pivot.rotation.set(0, w.s * (Math.PI / 2) * (0.9 * fold + 0.25 * sp * dv + 0.12 * dv), w.s * (sp * (0.15 + 0.75 * Math.sin(a)) * (1 - dv) - 0.1 * fold));
+        w.pivot.position.y = 0.09 * L + 0.01 * L * fold;
+      }
+      return kf;
+    },
+  };
+  kf.pose();
+  return kf;
+}
+
+// One dive from a perch into the water and back, at time t.
+//   perch: [x, y, z] where it sits;  yaw: which way it faces there;  water: [x, y, z] where the beak goes in
+//   entry: the time the beak touches the water;  up / down / under / rise: seconds for the hop, the dive, under the
+//   water, the flight back. Before and after, it sits on the perch. The water surface hides it while it is under.
+//   Returns { stage: 'perch' | 'up' | 'dive' | 'under' | 'rise', entry, exit } (exit = when it comes out).
+const _kA = new THREE.Vector3(), _kB = new THREE.Vector3(), _kC = new THREE.Vector3(), _kQ = new THREE.Vector3(), _kP = new THREE.Vector3(), _kD = new THREE.Vector3();
+function bez(a, b, c, u, out, d) {
+  const v = 1 - u;
+  out.set(v * v * a.x + 2 * v * u * b.x + u * u * c.x, v * v * a.y + 2 * v * u * b.y + u * u * c.y, v * v * a.z + 2 * v * u * b.z + u * u * c.z);
+  d.set(2 * v * (b.x - a.x) + 2 * u * (c.x - b.x), 2 * v * (b.y - a.y) + 2 * u * (c.y - b.y), 2 * v * (b.z - a.z) + 2 * u * (c.z - b.z));
+  return out;
+}
+export function kingfisherDive(kf, t, { perch, yaw = 0, water, entry, up = 0.22, down = 0.42, under = 0.4, rise = 1.0 }) {
+  const P = _kA.set(...perch), Wp = _kB.set(...water), pos = _kP, d = _kD;
+  const tA = entry - down - up, tB = entry - down, tC = entry + under, tD = tC + rise;
+  const dx = Wp.x - P.x, dz = Wp.z - P.z, h = Math.hypot(dx, dz) || 1e-6, fx = dx / h, fz = dz / h;
+  const apex = _kC.set(P.x + fx * h * 0.25, P.y + 0.18 + kf.size * 0.4, P.z + fz * h * 0.25);
+  let stage = 'perch', pose = { perch: 1, spread: 0, flap: 0, dive: 0, t }, hidden = false;
+  if (t < tA || t >= tD) {
+    pos.copy(P);
+    d.set(fx, 0, fz);
+  } else if (t < tB) {
+    // a hop up and out, wings opening
+    const u = (t - tA) / up;
+    bez(P, _kQ.set(P.x + fx * h * 0.05, apex.y + 0.05, P.z + fz * h * 0.05), apex, u, pos, d);
+    stage = 'up';
+    pose = { perch: 1 - u, spread: Math.min(1, u * 2), flap: (t - tA) * 11, dive: 0, t };
+  } else if (t < tC) {
+    // the dive: straight at the water, wings sweeping back, on through the surface
+    const u = (t - tB) / down;
+    _kQ.set(apex.x + fx * h * 0.25, apex.y + 0.05, apex.z + fz * h * 0.25);
+    bez(apex, _kQ, Wp, Math.min(1, u), pos, d);
+    if (u > 1) pos.addScaledVector(_kQ.copy(d).normalize(), (u - 1) * down * 2.2);
+    stage = t < entry ? 'dive' : 'under';
+    pose = { perch: 0, spread: Math.max(0, 1 - u * 1.6), flap: (t - tB) * 9, dive: Math.min(1, u * 1.4), t };
+    hidden = t >= entry + 0.25;
+  } else {
+    // out of the water and back up to the perch, beating hard
+    const u = Math.min(1, ((t - tC) / rise) * 1.05);
+    _kQ.set((Wp.x + P.x) / 2 - fz * 0.15, Math.max(P.y, Wp.y) + 0.35, (Wp.z + P.z) / 2 + fx * 0.15);
+    bez(Wp, _kQ, P, u, pos, d);
+    stage = 'rise';
+    const land = Math.max(0, (u - 0.8) / 0.2);
+    pose = { perch: land, spread: 1 - land, flap: (t - tC) * 12, dive: 0, t };
+  }
+  let yawNow = yaw, pitch = 0;
+  if (stage !== 'perch' && pose.perch < 0.6) {
+    const hd = Math.hypot(d.x, d.z);
+    yawNow = Math.atan2(d.x, d.z);
+    pitch = -Math.atan2(d.y, Math.max(1e-4, hd));
+  }
+  kf.g.visible = !hidden;
+  kf.g.position.copy(pos);
+  kf.g.rotation.order = 'YXZ';
+  kf.g.rotation.set(pitch, yawNow, 0);
+  kf.pose(pose);
+  return { stage, entry, exit: tC };
+}

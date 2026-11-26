@@ -642,6 +642,29 @@ react('handsUp', 2.0, ['armL', 'armR', 'body'], (P, w, lt, ctx, o) => {
   if (w > 0.3 && o.face !== false) P._face = o.face || 'worried';
 });
 
+// coverEars(dur, { face })   both hands clapped over the ears, head ducked, a wince (a loud bang); added for 029
+react('coverEars', 1.6, ['armL', 'armR', 'body', 'headBob'], (P, w, lt, ctx, o) => {
+  const m = M(ctx.spec), R = ctx.spec.headR || m.arm * 0.5, hz = ctx.spec.head[2];
+  for (const s of ['L', 'R']) {
+    hand(P, ctx.spec, s, [sgn(s) * R * 1.02, m.headY + P.hip - R * 0.08, hz - R * 0.05], w);
+    P['pole' + s] = [sgn(s), -0.3, 0.2];
+  }
+  P.head[1] += 0.12 * w;
+  P.pitch += 0.06 * w;
+  P.hip -= 0.02 * w * (0.6 + 0.4 * Math.sin(lt * 18) * Math.exp(-lt * 3));
+  if (w > 0.3 && o.face !== false) P._face = o.face || 'angry';
+});
+// binoculars(dur, { face })   both hands up in front of the eyes, as if holding binoculars or a camera; put the prop in
+// the right hand with hold() or cast.attach(); added for 029
+react('binoculars', 2.0, ['armL', 'armR'], (P, w, lt, ctx, o) => {
+  const m = M(ctx.spec), R = ctx.spec.headR || m.arm * 0.5, hz = ctx.spec.head[2];
+  for (const s of ['L', 'R']) {
+    hand(P, ctx.spec, s, [sgn(s) * R * 0.3, m.headY + P.hip - R * 0.12, hz + R * 1.35], w);
+    P['pole' + s] = [sgn(s), -0.8, -0.1];
+  }
+  if (w > 0.3 && o.face) P._face = o.face;
+});
+
 // The names of everything defined here, for the gym.
 export const ACTION_NAMES = ['stand', 'walkTo', 'runTo', 'turnTo', 'sit', 'kneel', 'climbTo', 'fall', 'point', 'wave', 'pickUp', 'carry', 'putDown', 'pour', 'pullLever', 'hammer', 'write', 'laugh', 'shrug', 'flinch', 'facepalm', 'cheer', 'nod', 'shakeHead', 'gasp'];
 export { antic, back, ease };

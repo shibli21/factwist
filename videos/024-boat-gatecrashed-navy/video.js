@@ -1,4 +1,4 @@
-// The engine registers this folder as a composition named after it (the folder name without its number).
+// "The Little Boat That Outran the Navy". The engine registers this folder as the composition "boat-gatecrashed-navy".
 // `look: 'toy'` puts it on the Glossy Toy stage at 1080x1920.
 import timing from './timing.json';
 import { buildWorld } from './scene.js';
