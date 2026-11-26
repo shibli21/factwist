@@ -1,17 +1,17 @@
-// 002 "The Building That Turned Around": two places, built in world coordinates as before (each at origin [0, 0, 0]).
-// Everything is driven by t (seconds); story() in places/layout.js says how far the building has turned at any time.
+// 002: the world is four places, each built in its own file with its own acting, flights and labels.
+// makeWorld puts them far apart, shows only the one on screen and joins their flights into one camera.
 import { makeWorld } from '@kit/stage/world.js';
-import { buildSite } from './places/site.js';
-import { buildOperators } from './places/operators.js';
-import timing from './timing.json';
+import { buildStreet } from './places/street.js';
+import { buildBoardroom } from './places/boardroom.js';
+import { buildOffice } from './places/office.js';
+import { buildCutaway } from './places/cutaway.js';
 
-const SH = timing.CUT;
 export const buildWorld = () => makeWorld({
-  look: 'painted',
+  look: 'toy',
   places: [
-    { ...buildSite(), origin: [0, 0, 0] }, // the site (the building turns about the world origin) and the boardroom at x = 80, which sees the site's ground
-    { ...buildOperators(), origin: [0, 0, 0] }, // the operators' room at x = 160: the switchboards, the coffee cup
+    buildStreet(),                                // s1 hook, s2 before, s5 the work, s7 the snail, s9 the door and the turn
+    buildBoardroom(),                             // s3
+    buildOffice(),                                // s4, s6
+    buildCutaway(),                               // s8
   ],
-  // dip to cream only where the place or the time really changes
-  joins: [SH.setup, SH.plan, SH.problem, SH.idea, SH.cup, SH.lift, SH.nothing, SH.why].map((at) => ({ at, type: 'dip', w: 0.4 })),
 });

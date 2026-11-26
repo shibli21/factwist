@@ -1,69 +1,93 @@
-  0.00 s   -28.0 dB  amb_outdoor1_loop.ogg  open air: the Roman wall and the Pantheon square
+  0.00 s   -27.0 dB  amb_outdoor1_loop.ogg  ruin: open-air bed
   0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
-  1.24 s   -14.0 dB  glass_004.ogg  glints on the lumps
-  3.70 s    -9.0 dB  impactWood_light_000.ogg  the SLOPPY tag is hung
- 12.62 s   -11.0 dB  tick_002.ogg  counter rolls
- 12.80 s   -11.0 dB  tick_002.ogg  
- 12.98 s   -11.0 dB  tick_002.ogg  
- 13.16 s   -11.0 dB  tick_002.ogg  
- 13.34 s   -11.0 dB  tick_002.ogg  
- 13.52 s   -11.0 dB  tick_002.ogg  
- 13.68 s   -11.0 dB  tick_002.ogg  
- 13.82 s    -8.0 dB  impactPlank_medium_000.ogg  1,900 YEARS lands
- 15.07 s   -27.0 dB  sfx100v2_loop_highway.ogg  road by the ramp
- 15.50 s   -11.0 dB  sfx100v2_stones_01.ogg  crack runs down the pier
- 16.25 s   -11.0 dB  sfx100v2_stones_03.ogg  cracks along the deck
- 17.04 s    -8.0 dB  sfx100v2_stones_02.ogg  the chunk breaks off
- 17.83 s    -4.0 dB  impactPlate_heavy_000.ogg  the chunk lands
- 17.85 s    -8.0 dB  impactMining_000.ogg  rubble
- 18.63 s   -28.0 dB  amb_outdoor1_loop.ogg  open air: the building site and the ruin field
- 21.80 s   -11.0 dB  impactSoft_medium_000.ogg  first shovel of lime lands
- 22.87 s   -11.0 dB  impactSoft_medium_002.ogg  second shovel
- 23.60 s    -7.0 dB  sfx100v2_air_01.ogg  the mix hisses
- 23.75 s   -15.0 dB  loop_bubbles_1.ogg  it steams and bubbles
- 25.25 s   -17.0 dB  ogalaughter_2.ogg  the doubter laughs
- 26.60 s   -11.0 dB  impactWood_medium_000.ogg  SOAK FIRST sign
- 28.94 s   -11.0 dB  pluck_001.ogg  lumps show in the fresh wall
- 29.08 s   -11.0 dB  pluck_002.ogg  
- 29.22 s   -11.0 dB  pluck_001.ogg  
- 33.00 s    -6.0 dB  impactPunch_medium_000.ogg  stamp: POOR MIXING
- 33.30 s    -6.0 dB  impactPunch_medium_001.ogg  stamp
- 33.54 s    -5.0 dB  impactPunch_medium_002.ogg  stamp
- 34.29 s   -29.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  lab room tone
- 36.92 s   -13.0 dB  impactPlate_light_000.ogg  MIT door plate
- 40.25 s   -18.0 dB  footstep_concrete_000.ogg  the researcher walks to the scanner
- 40.55 s   -18.0 dB  footstep_concrete_001.ogg  
- 40.85 s   -18.0 dB  footstep_concrete_002.ogg  
- 41.15 s   -18.0 dB  footstep_concrete_003.ogg  
- 41.27 s   -12.0 dB  impactGeneric_light_000.ogg  the sample goes on the tray
- 41.50 s   -23.0 dB  sfx100v2_loop_machine_01.ogg  scanner hum
- 45.95 s   -17.0 dB  fire-1.wav  the lump glows hot on the screen
- 47.90 s    -9.0 dB  bookFlip2.ogg  the card flips to QUICKLIME
- 48.70 s   -19.0 dB  footstep_concrete_000.ogg  over to the bench
- 49.00 s   -19.0 dB  footstep_concrete_001.ogg  
- 49.30 s   -19.0 dB  footstep_concrete_002.ogg  
- 49.60 s   -19.0 dB  footstep_concrete_003.ogg  
- 50.88 s    -7.0 dB  sfx100v2_stones_02.ogg  the samples crack
- 51.70 s   -19.0 dB  loop_water_01.ogg  water through the sample with no lumps, which never stops
- 51.70 s   -15.0 dB  loop_water_02.ogg  water through the lumpy sample, thinning to nothing on 'stopped'
- 53.08 s   -13.0 dB  bookFlip3.ogg  calendar pages flip
- 53.38 s   -13.0 dB  bookFlip3.ogg  
- 53.68 s   -13.0 dB  bookFlip3.ogg  
- 53.98 s   -13.0 dB  bookFlip3.ogg  
- 54.95 s   -11.0 dB  drop_002.ogg  last drips
- 55.22 s   -13.0 dB  drop_002.ogg  
- 57.10 s    -9.0 dB  splash_03.ogg  the other beaker overflows
- 59.40 s    -8.0 dB  sfx100v2_stones_03.ogg  the crack runs down
- 60.38 s    -8.0 dB  impactMining_001.ogg  it splits the lump
- 61.14 s   -14.0 dB  loop_water_03.ogg  water gets in
- 62.00 s   -11.0 dB  bubble_01.ogg  the lime dissolves
- 62.45 s   -13.0 dB  bubble_03.ogg  
- 63.40 s   -11.0 dB  glass_002.ogg  crystal grows along the crack
- 63.75 s   -11.0 dB  glass_003.ogg  
- 64.05 s   -11.0 dB  glass_002.ogg  
- 64.35 s   -11.0 dB  glass_003.ogg  
- 64.68 s    -8.0 dB  impactPlank_medium_001.ogg  the gap is plugged
- 64.78 s   -13.0 dB  glass_004.ogg  glints on the healed crack
- 65.84 s   -13.0 dB  cloth1.ogg  the tag comes loose
- 66.36 s    -9.0 dB  dropLeather.ogg  it lands in the dust
- 66.60 s   -14.0 dB  glass_004.ogg  glints on the lumps
+  1.10 s   -17.0 dB  glass_002.ogg  glint on the magnifier
+  3.20 s   -14.0 dB  error_004.ogg  SLOPPY MIXING? label
+  3.32 s   -20.0 dB  ogalaughter_2.ogg  the clerk laughs
+  5.79 s   -15.0 dB  swish-9.wav  whip pan
+  5.88 s   -28.0 dB  amb_outdoor1_loop.ogg  piazza: open-air bed
+  5.88 s   -30.0 dB  loop_water_01.ogg  piazza: the fountain
+  8.10 s   -18.0 dB  glass_001.ogg  glint on the dome
+  9.02 s   -13.0 dB  error_002.ogg  NO STEEL label
+ 10.86 s   -12.0 dB  drop_003.ogg  1,900 YEARS label
+ 12.21 s   -15.0 dB  swish-7.wav  whip pan
+ 12.30 s   -27.0 dB  sfx100v2_loop_highway.ogg  car park: traffic
+ 13.86 s   -12.0 dB  sfx100v2_stones_01.ogg  concrete breaks away
+ 14.81 s    -6.0 dB  impactPunch_heavy_002.ogg  chunk hits the ground
+ 14.84 s   -11.0 dB  sfx100v2_stones_02.ogg  rubble scatters
+ 14.92 s   -15.0 dB  error_003.ogg  A FEW DECADES label
+ 15.28 s   -15.0 dB  swish-4.wav  whip pan
+ 15.37 s   -27.0 dB  amb_outdoor1_loop.ogg  building site: open air
+ 15.37 s   -30.0 dB  birds-isaiah658_0.ogg  building site: birds
+ 16.85 s   -14.0 dB  sfx100v2_stones_03.ogg  shovel into the quicklime
+ 17.60 s   -15.0 dB  drop_001.ogg  QUICKLIME label
+ 18.30 s   -10.0 dB  slime_04.ogg  lime lands in the wet mix
+ 18.40 s   -21.0 dB  loop_bubbles_1.ogg  the mix bubbles
+ 19.31 s    -9.0 dB  sfx100v2_air_01.ogg  the lime hisses
+ 19.86 s   -13.0 dB  sfx100v2_air_02.ogg  steam
+ 20.77 s   -14.0 dB  ogalaughter_2.ogg  the foreman scoffs
+ 21.38 s   -14.0 dB  drop_002.ogg  SOAK IT FIRST! label
+ 23.92 s   -13.0 dB  error_001.ogg  LUMPS label
+ 24.51 s   -27.0 dB  amb_outdoor1_loop.ogg  ruin B: open-air bed
+ 25.05 s   -14.0 dB  scratch_001.ogg  chalk ring round a lump
+ 25.45 s   -14.0 dB  scratch_002.ogg  chalk ring round a lump
+ 25.72 s   -14.0 dB  scratch_003.ogg  chalk ring round a lump
+ 25.95 s   -14.0 dB  scratch_004.ogg  chalk ring round a lump
+ 26.15 s   -14.0 dB  scratch_005.ogg  chalk ring round a lump
+ 26.48 s   -16.0 dB  drop_004.ogg  LUMPS EVERYWHERE label
+ 26.48 s   -14.0 dB  scratch_001.ogg  chalk ring round a lump
+ 27.18 s   -13.0 dB  error_005.ogg  LAZY MIXING label
+ 28.39 s   -15.0 dB  swish-9.wav  whip pan
+ 28.48 s   -30.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  lab: room tone
+ 29.44 s   -16.0 dB  drop_001.ogg  ADMIR MASIC label
+ 34.95 s   -11.0 dB  bookPlace1.ogg  the Roman chunk set on the microscope stage
+ 35.25 s   -17.0 dB  switch_002.ogg  monitor shows the lump
+ 38.45 s   -14.0 dB  switch_005.ogg  monitor switches to the heat map
+ 38.80 s   -14.0 dB  drop_003.ogg  GREAT HEAT label
+ 39.94 s   -15.0 dB  glass_004.ogg  glint on the quicklime jar
+ 42.10 s    -7.0 dB  impactMining_002.ogg  mallet cracks the lumpy cylinder
+ 42.69 s   -10.0 dB  metalClick.ogg  valve opens
+ 43.04 s   -20.0 dB  loop_water_02.ogg  water runs onto the cylinders
+ 43.48 s   -24.0 dB  loop_water_02.ogg  water trickling
+ 43.63 s   -21.0 dB  bubble_01.ogg  drip (with lumps)
+ 43.75 s   -20.0 dB  bubble_02.ogg  drip (no lumps)
+ 43.93 s   -21.0 dB  bubble_02.ogg  drip (with lumps)
+ 44.23 s   -21.0 dB  bubble_03.ogg  drip (with lumps)
+ 44.35 s   -20.0 dB  bubble_01.ogg  drip (no lumps)
+ 44.35 s   -17.0 dB  glass_001.ogg  crystals fill the crack
+ 44.48 s   -17.0 dB  glass_002.ogg  crystals fill the crack
+ 44.53 s   -21.0 dB  bubble_01.ogg  drip (with lumps)
+ 44.61 s   -17.0 dB  glass_003.ogg  crystals fill the crack
+ 44.74 s   -13.0 dB  confirmation_002.ogg  SEALED label
+ 44.74 s   -17.0 dB  glass_001.ogg  crystals fill the crack
+ 44.83 s   -21.0 dB  bubble_02.ogg  drip (with lumps)
+ 44.95 s   -20.0 dB  bubble_03.ogg  drip (no lumps)
+ 45.13 s   -21.0 dB  bubble_03.ogg  drip (with lumps)
+ 45.43 s   -21.0 dB  bubble_01.ogg  drip (with lumps)
+ 45.55 s   -20.0 dB  bubble_02.ogg  drip (no lumps)
+ 45.73 s   -21.0 dB  bubble_02.ogg  drip (with lumps)
+ 46.15 s   -20.0 dB  bubble_01.ogg  drip (no lumps)
+ 46.75 s   -20.0 dB  bubble_03.ogg  drip (no lumps)
+ 46.94 s   -14.0 dB  error_006.ogg  STILL LEAKING label
+ 47.35 s   -20.0 dB  bubble_02.ogg  drip (no lumps)
+ 47.95 s   -20.0 dB  bubble_01.ogg  drip (no lumps)
+ 49.34 s    -8.0 dB  impactMining_000.ogg  the crack runs down
+ 49.44 s   -14.0 dB  sfx100v2_stones_01.ogg  crack grinding
+ 50.32 s   -15.0 dB  drop_002.ogg  LIME LUMP label
+ 50.62 s   -19.0 dB  loop_water_03.ogg  water in the crack
+ 51.48 s   -21.0 dB  loop_bubbles_02.ogg  lime dissolves
+ 52.56 s   -17.0 dB  glass_004.ogg  crystals grow
+ 52.74 s   -17.0 dB  glass_005.ogg  crystals grow
+ 52.92 s   -17.0 dB  glass_006.ogg  crystals grow
+ 53.10 s   -17.0 dB  glass_004.ogg  crystals grow
+ 53.28 s   -17.0 dB  glass_005.ogg  crystals grow
+ 53.46 s   -17.0 dB  glass_006.ogg  crystals grow
+ 53.52 s   -11.0 dB  impactPlate_light_001.ogg  gap plugged
+ 53.57 s   -13.0 dB  confirmation_001.ogg  GAP PLUGGED label
+ 54.11 s   -15.0 dB  swish-7.wav  whip pan
+ 54.20 s   -27.0 dB  amb_outdoor1_loop.ogg  site, later: open air
+ 54.20 s   -30.0 dB  birds-isaiah658_0.ogg  site, later: birds
+ 54.67 s   -13.0 dB  impactSoft_medium_001.ogg  pat on the wall
+ 54.72 s   -16.0 dB  drop_001.ogg  NOT A MISTAKE label
+ 55.05 s   -13.0 dB  impactSoft_medium_001.ogg  pat on the wall
+ 55.86 s   -12.0 dB  confirmation_003.ogg  REPAIR KIT label
+ 55.86 s   -13.0 dB  impactSoft_medium_001.ogg  pat on the wall

@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-25T21:04:24.543Z",
+  "request_id": "10f2b309-52f2-40b1-a2db-750c80c2a710",
+  "text_sha256": "7a1eece4b6ad03a8c8d684160b71a31be24cf96d15bdf77912668c97aa94e035",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY",
+      "fp": "cd19a480b2cb",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 330,
+    "candidatesTokenCount": 2002,
+    "totalTokenCount": 2332,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 330
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2002
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\009-glass-drop\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\009-glass-drop\\audio\\voiceover.raw.wav",
+  "sha256": "5303c3b52305289fe5d49fe92497e2ee002962405c5d38e1044d932b47dc9a1e"
+}

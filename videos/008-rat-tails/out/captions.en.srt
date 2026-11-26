@@ -1,83 +1,123 @@
 1
-00:00:00,000 --> 00:00:03,730
-The city paid a coin for every rat tail, and ended up with more rats.
+00:00:00,000 --> 00:00:04,030
+The city paid a cent for every rat tail, and ended up with more rats.
 
 2
-00:00:04,400 --> 00:00:07,490
+00:00:04,180 --> 00:00:06,810
 You see, in 1902, Hanoi was ruled by France.
 
 3
-00:00:08,120 --> 00:00:11,710
-The French had built a modern quarter with miles of new sewers underneath.
+00:00:06,880 --> 00:00:11,190
+The French had built a modern quarter, with flush toilets and miles of new sewers.
 
 4
-00:00:12,320 --> 00:00:13,630
-Rats loved them.
+00:00:11,140 --> 00:00:12,910
+Rats loved those sewers.
 
 5
-00:00:13,940 --> 00:00:16,830
-They bred in the pipes and climbed up into French homes.
+00:00:12,920 --> 00:00:16,070
+They bred in the pipes, and climbed up out of the toilets in French homes.
 
 6
-00:00:18,660 --> 00:00:20,030
-And rats carried plague.
+00:00:16,300 --> 00:00:17,410
+And rats carry plague.
 
 7
-00:00:21,380 --> 00:00:24,890
-First the city hired rat catchers and sent them into the sewers.
+00:00:17,600 --> 00:00:20,750
+So the city sent Vietnamese workers down into the sewers to kill them.
 
 8
-00:00:25,640 --> 00:00:29,830
-On one day that June they killed more than twenty thousand.
+00:00:20,640 --> 00:00:23,890
+On one day in June, they killed more than twenty thousand.
 
 9
-00:00:29,580 --> 00:00:30,690
-It was not enough.
+00:00:23,640 --> 00:00:24,670
+It wasn't enough.
 
 10
-00:00:32,200 --> 00:00:33,890
-So officials tried something clever.
+00:00:24,420 --> 00:00:26,870
+Wading through filth, the workers went on strike.
 
 11
-00:00:34,180 --> 00:00:36,990
-Anyone in Hanoi could earn one cent for a rat.
+00:00:27,040 --> 00:00:28,570
+So an official had a clever idea.
 
 12
-00:00:37,000 --> 00:00:40,510
-Carrying whole bodies was messy, so you only had to hand in the tail.
+00:00:28,640 --> 00:00:29,610
+Let the whole city hunt.
 
 13
-00:00:40,700 --> 00:00:42,350
-Tails poured in by the thousand.
+00:00:29,360 --> 00:00:30,530
+One cent a rat.
 
 14
-00:00:42,400 --> 00:00:43,490
-The officials were delighted.
+00:00:30,580 --> 00:00:32,910
+And to keep the bodies away, just bring in the tail.
 
 15
-00:00:43,760 --> 00:00:47,450
-Then they began to notice rats running through the streets alive, with no tails.
+00:00:32,940 --> 00:00:34,250
+An old rat catcher laughed.
 
 16
-00:00:47,740 --> 00:00:48,950
-Here is what was happening.
+00:00:34,460 --> 00:00:35,830
+You're paying for tails, sir.
 
 17
-00:00:49,260 --> 00:00:54,170
-Hunters caught a rat, cut off the tail, and let it go, so it could breed more rats with more tails.
+00:00:35,800 --> 00:00:36,650
+Not for rats.
 
 18
-00:00:53,920 --> 00:00:56,530
-Some smuggled rats in from outside the city.
+00:00:36,760 --> 00:00:38,270
+Tails poured in by the thousand.
 
 19
-00:00:56,580 --> 00:01:00,050
-On the edge of town, inspectors found farms raising them just for the bounty.
+00:00:38,380 --> 00:00:39,330
+The official was delighted.
 
 20
-00:01:00,200 --> 00:01:01,570
-The city cancelled the reward.
+00:00:39,600 --> 00:00:42,150
+Then, one evening, a rat ran past his shoes.
 
 21
-00:01:01,720 --> 00:01:03,510
+00:00:41,900 --> 00:00:42,990
+Alive.
+
+22
+00:00:42,740 --> 00:00:43,530
+With no tail.
+
+23
+00:00:43,620 --> 00:00:44,230
+Then another.
+
+24
+00:00:44,260 --> 00:00:44,790
+And another.
+
+25
+00:00:44,820 --> 00:00:45,990
+Here is what was happening.
+
+26
+00:00:46,240 --> 00:00:50,590
+Hunters cut off the tail and let the rat go, so it could breed more rats, with more tails.
+
+27
+00:00:51,020 --> 00:00:52,670
+Others smuggled rats in from the countryside.
+
+28
+00:00:53,100 --> 00:00:56,370
+And outside town, people were breeding rats, just for their tails.
+
+29
+00:00:56,580 --> 00:00:57,870
+The city cancelled the reward.
+
+30
+00:00:57,620 --> 00:00:59,870
+In 1903, plague broke out anyway.
+
+31
+00:00:59,880 --> 00:01:01,570
 Pay for tails, and you get tails.

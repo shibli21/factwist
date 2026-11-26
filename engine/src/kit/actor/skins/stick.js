@@ -64,7 +64,7 @@ export function stickSkin(opt = {}) {
     skull.castShadow = skull.receiveShadow = true;
     ink(skull, lw, 0.24 * d);
     head.add(skull);
-    face = makeFace(R, { moustache: opt.moustache, freckles: opt.freckles });
+    face = makeFace(R, { moustache: opt.moustache, freckles: opt.freckles, wrinkles: opt.wrinkles });
     head.add(face.mesh);
     hat = makeHat(R, opt.hat, opt.hatOpt, lw * 0.8);
     // under a hat only the sides and back of the hair show

@@ -3,10 +3,18 @@
 // forested hills. Everything is geometry made in code; nothing is imported.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { rng } from '../kit.js';
 import { paint, metal, matte, mapped, brass, steel, iron, glow, canvasTex, BRASS } from './mat.js';
 
-export { rng };
+// Seeded random numbers (mulberry32): the same seed always gives the same stream, so seeded props never change.
+export function rng(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 // ---- basics -------------------------------------------------------------------
 // A mesh that casts and receives shadows. o: { at: [x,y,z], rot: [x,y,z], scale, cast, receive }

@@ -1,0 +1,62 @@
+# 023 Memorised a Game Show: fact check
+
+Checked 2026-11-26 against `voiceover.txt` (229 words). Pages fetched and read: Wikipedia (Michael Larson; Press Your Luck scandal), Adam Nedeff for The Strong National Museum of Play (two articles), Mental Floss (two articles), Biography.com, Damn Interesting, The A.V. Club. Snopes and The Hollywood Reporter returned HTTP 402 and were not read. No Washington Post, LA Times or NYT article turned up in search. The Brockman quote comes from TV Guide, 26 November 1994 ("The Day the Game Show Got Whammied", Peter Greenberg), as cited by Wikipedia; the magazine itself was not read.
+
+**Verdict: OK as written.** Every claim is supported. A few lines are dramatised or simplified (listed below), and none of them states a wrong fact.
+
+## Fact map
+
+| Claim in the script | Status | Sources |
+|---|---|---|
+| Hook: he pressed the button 29 times in a row and hit the money every time | Confirmed | From spin 16 to spin 44 he hit only squares 4 and 8, 29 spins in a row, and both squares always held cash plus a spin: [Wikipedia, scandal](https://en.wikipedia.org/wiki/Press_Your_Luck_scandal); [Wikipedia, Larson](https://en.wikipedia.org/wiki/Michael_Larson). Nedeff has him "about to take his 30th spin" as the taping ran long: [Museum of Play](https://www.museumofplay.org/blog/luckiest-man-in-game-shows/). Other counts measure other things (see "Left out on purpose") |
+| CBS launched Press Your Luck in 1983 | Confirmed | It premiered on Monday 19 September 1983: [Museum of Play, "48 hours"](https://www.museumofplay.org/blog/48-hours-that-changed-the-game-show-landscape-40-years-later/); [Wikipedia, Press Your Luck](https://en.wikipedia.org/wiki/Press_Your_Luck); [Mental Floss, 11 facts](https://www.mentalfloss.com/article/76656/11-whammy-free-facts-about-press-your-luck) (1983 to 1986) |
+| Lights jumped around a giant board; you stop the light with your button; you win cash, or a cartoon Whammy takes everything | Confirmed (simplified) | 18 squares held cash, trips and other prizes, and the animated Whammy "erased all of their money": [Mental Floss, 11 facts](https://www.mentalfloss.com/article/76656/11-whammy-free-facts-about-press-your-luck); [Wikipedia, Press Your Luck](https://en.wikipedia.org/wiki/Press_Your_Luck) |
+| The show's creator asked for more light patterns; CBS gave him five | Confirmed | Carruthers asked for a 12-pattern system and got five; CBS said "We just don't have the money for it": [Museum of Play](https://www.museumofplay.org/blog/luckiest-man-in-game-shows/). Five patterns were "a holdover from the pilot episode's limited budget": [Wikipedia, scandal](https://en.wikipedia.org/wiki/Press_Your_Luck_scandal). Carruthers is named as creator in both Nedeff articles; he co-created the show with Jan McCormack |
+| He warned them someone could memorise that | Confirmed | "we're going to have a situation where a contestant memorizes the board": [Museum of Play](https://www.museumofplay.org/blog/luckiest-man-in-game-shows/) |
+| A network man scoffed: "We should be so lucky to have viewers who care that much" | Confirmed (real line, shortened; one source) | An unnamed staffer replied "We should be so lucky if we get viewers who care about this show enough to watch it every day": [Museum of Play](https://www.museumofplay.org/blog/luckiest-man-in-game-shows/). Only Nedeff has it |
+| Michael Larson, in Ohio, drove an ice-cream truck | Confirmed | Born in Lebanon, Ohio: [Wikipedia, Larson](https://en.wikipedia.org/wiki/Michael_Larson); [Biography.com](https://www.biography.com/history-culture/a64341652/michael-larson-press-your-luck-scandal). Mister Softee truck in summer: [Damn Interesting](https://www.damninteresting.com/who-wants-to-be-a-thousandaire/). "the better part of ten years driving an ice cream truck": [Museum of Play](https://www.museumofplay.org/blog/luckiest-man-in-game-shows/) |
+| Every winter he was out of work | Confirmed | "rendered unemployed every year when autumn and winter struck Ohio": [Museum of Play](https://www.museumofplay.org/blog/luckiest-man-in-game-shows/); summers only, per [Damn Interesting](https://www.damninteresting.com/who-wants-to-be-a-thousandaire/) |
+| He bought a VCR, taped the show and played it back, pausing | Confirmed | [Wikipedia, Larson](https://en.wikipedia.org/wiki/Michael_Larson) (practised timing with the pause button); [A.V. Club](https://www.avclub.com/when-an-unemployed-ice-cream-truck-driver-whammied-pres-1798238679) ("He bought a VCR"); [Damn Interesting](https://www.damninteresting.com/who-wants-to-be-a-thousandaire/); [Mental Floss](https://www.mentalfloss.com/article/28588/man-who-pressed-his-luckand-won) |
+| In May 1984 he flew to Hollywood | Confirmed | Flew to Los Angeles in May 1984 and auditioned; taped 19 May 1984: [Wikipedia, Larson](https://en.wikipedia.org/wiki/Michael_Larson). "On the 19th of May 1984, at CBS Television City in Hollywood": [Damn Interesting](https://www.damninteresting.com/who-wants-to-be-a-thousandaire/); "flew to Hollywood": [Wikipedia, scandal](https://en.wikipedia.org/wiki/Press_Your_Luck_scandal) |
+| On his first spin he hit a Whammy | Confirmed | First spin (in round one) stopped on square 17, a Whammy: [Wikipedia, Larson](https://en.wikipedia.org/wiki/Michael_Larson); [Damn Interesting](https://www.damninteresting.com/who-wants-to-be-a-thousandaire/); [Biography.com](https://www.biography.com/history-culture/a64341652/michael-larson-press-your-luck-scandal); [Mental Floss, 11 facts](https://www.mentalfloss.com/article/76656/11-whammy-free-facts-about-press-your-luck) |
+| In round two he hit square four, then square eight, 29 times in a row | Confirmed | [Wikipedia, scandal](https://en.wikipedia.org/wiki/Press_Your_Luck_scandal); [Wikipedia, Larson](https://en.wikipedia.org/wiki/Michael_Larson); #4 and #8 never held Whammies: [Damn Interesting](https://www.damninteresting.com/who-wants-to-be-a-thousandaire/) |
+| The half-hour taping ran on and on | Confirmed | "The taping for this 30-minute game show was approaching the 45-minute mark": [Museum of Play](https://www.museumofplay.org/blog/luckiest-man-in-game-shows/). Aired as two parts, 8 and 11 June 1984: [Wikipedia, scandal](https://en.wikipedia.org/wiki/Press_Your_Luck_scandal); [A.V. Club](https://www.avclub.com/when-an-unemployed-ice-cream-truck-driver-whammied-pres-1798238679) |
+| In the control room the creator said "He's done it." | Confirmed (one source) | Carruthers, his own director, watched from the control room, pulled off his headset and said "He's done it": [Museum of Play](https://www.museumofplay.org/blog/luckiest-man-in-game-shows/) |
+| A CBS boss said something was very wrong | Confirmed (said later) | Michael Brockman, CBS head of daytime, to TV Guide in 1994: "Something was very wrong": [Wikipedia, scandal](https://en.wikipedia.org/wiki/Press_Your_Luck_scandal); [Damn Interesting](https://www.damninteresting.com/who-wants-to-be-a-thousandaire/). Booth operators called him during the taping |
+| He won a hundred and ten thousand dollars | Confirmed (rounded) | $110,237 in cash and prizes, "almost entirely cash", in every source: [Museum of Play](https://www.museumofplay.org/blog/luckiest-man-in-game-shows/); [Wikipedia, Larson](https://en.wikipedia.org/wiki/Michael_Larson); [Mental Floss](https://www.mentalfloss.com/article/28588/man-who-pressed-his-luckand-won); [Biography.com](https://www.biography.com/history-culture/a64341652/michael-larson-press-your-luck-scandal) |
+| The lights were never random; five fixed paths | Confirmed | "five predictable patterns": [Mental Floss](https://www.mentalfloss.com/article/28588/man-who-pressed-his-luckand-won); "always followed one of five lengthy sequences": [Damn Interesting](https://www.damninteresting.com/who-wants-to-be-a-thousandaire/); [Wikipedia, Larson](https://en.wikipedia.org/wiki/Michael_Larson). Biography.com says "six sequences" (outlier) |
+| Two squares always paid cash plus another spin | Confirmed | "the fourth and eighth squares always contained cash and an extra spin": [Wikipedia, scandal](https://en.wikipedia.org/wiki/Press_Your_Luck_scandal); [Wikipedia, Larson](https://en.wikipedia.org/wiki/Michael_Larson). In his spin table neither square is marked as a prize square |
+| CBS lawyers hunted for a broken rule; there wasn't one | Confirmed | "CBS executives and lawyers desperately searched ... wanted to find a rule to say that he wasn't entitled to the winnings"; producer Robert Noah: "nowhere in the rules did it say that you couldn't pay attention": [Museum of Play](https://www.museumofplay.org/blog/luckiest-man-in-game-shows/). No rule broken; cheque mailed weeks later: [Wikipedia, scandal](https://en.wikipedia.org/wiki/Press_Your_Luck_scandal); [Damn Interesting](https://www.damninteresting.com/who-wants-to-be-a-thousandaire/); [Biography.com](https://www.biography.com/history-culture/a64341652/michael-larson-press-your-luck-scandal) |
+
+## Left out on purpose
+
+- **Other streak counts.** Mental Floss gives "46 Whammy-free spins" after the first-spin Whammy. Damn Interesting gives "36 consecutive spins" in its intro and "40th spin" in its body. A Wikipedia-derived page says 40 Whammy-free spins, 37 of them for cash. All of these count something other than the 29 spins on squares 4 and 8, so the script keeps to 29, the number tied to the two squares. Total spins was 47.
+- **Patterns added afterwards:** 20 (Nedeff) against 27 (Wikipedia).
+- **Number of patterns:** five in nearly every source; Biography.com says six. The script says five.
+- **How long he studied:** six weeks (Mental Floss), months (Wikipedia, Mental Floss "11 facts"), six months (Biography.com).
+- **Whether CBS first refused to pay:** Mental Floss says producers "initially tried to avoid paying him"; the others say only that a cheque came weeks later.
+- **Tax:** $28,000 or $35,000.
+- **His unemployment scheme** (a fake business under a relative's name so he could lay himself off) and his later life (stolen cash, fraud, death in 1999).
+
+## Wording to watch
+
+- **"hit the money every time"**: true of the 29 spins on squares 4 and 8, each cash plus a spin. It is not true of his whole game: his first spin was a Whammy, which the script itself says.
+- **"you win cash, or a cartoon Whammy steals everything"**: the board also held trips, cars and other prizes, so this is a simplification.
+- **"The show's creator"**: Bill Carruthers, co-creator with Jan McCormack, also executive producer and director. Fine as "the creator" since the warning and "He's done it" are both his.
+- **"CBS gave him five"**: CBS on budget grounds (Nedeff). Wikipedia says only "the pilot's limited budget"; nobody says the board builders chose it.
+- **"A network man scoffed" and his line**: the real speaker is an unnamed staffer (gender not given, so "man" is our word). The line is shortened from the real quotation and keeps its meaning. The exchange happened at the pilot stage, before the series launched.
+- **"every winter he was out of work"**: sources say autumn and winter.
+- **"flew to Hollywood"**: Television City is in the Fairfax district of Los Angeles. Damn Interesting and Wikipedia both call it Hollywood, and this is the usual industry shorthand. Acceptable.
+- **"On his first spin, he hit a Whammy"**: this was in round one. "Then, in round two" follows correctly.
+- **"The half-hour taping ran on and on"**: it ran close to 45 minutes and aired as two episodes.
+- **"A CBS boss said something was very wrong"**: these are Michael Brockman's real words, but he said them to TV Guide in 1994. The script places them at the taping. The wording "said" does not claim he said them in the control room, so it is acceptable. Do not put the line in a speech bubble on screen at the taping.
+- **"He's done it"**: real, from a single source (Nedeff, a researcher for the National Archives of Game Show History).
+- **"He won a hundred and ten thousand dollars"**: this is cash and prizes, rounded down from $110,237, and almost all of it was cash.
+- **"The lights were never random"**: plain words for "five preset sequences".
+- **"He just knew when to press"**: he also had to earn spins by answering trivia. Left out.
+- **"CBS lawyers hunted for a broken rule"**: Nedeff says "executives and lawyers".
+- **Last line, "He never pressed his luck. He memorised it."**: a punchline, not a factual claim.
+
+## Proposed corrected script
+
+None needed. The script is OK as written (229 words, unchanged).

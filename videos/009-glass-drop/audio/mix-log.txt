@@ -1,28 +1,73 @@
   0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
-  1.58 s    -4.0 dB  impactMetal_heavy_000.ogg  hammer on the drop
-  1.60 s   -12.0 dB  impactBell_heavy_000.ogg  the glass rings, unbroken
-  9.14 s   -14.0 dB  impactGlass_light_001.ogg  drops glint on the tray
- 12.90 s   -15.0 dB  impactGlass_light_002.ogg  the thin tail
- 15.08 s   -13.0 dB  bookPlace1.ogg  tray handed over
- 21.24 s    -4.0 dB  impactMetal_heavy_001.ogg  first swing
- 21.26 s   -13.0 dB  impactBell_heavy_000.ogg  ring
- 23.66 s    -3.0 dB  impactMetal_heavy_002.ogg  harder swing
- 23.68 s   -12.0 dB  impactBell_heavy_000.ogg  ring
- 25.50 s   -17.0 dB  ogalaughter_2.ogg  the court laughs
- 29.36 s    -6.0 dB  tick_002.ogg  tail snaps
- 31.10 s    -2.0 dB  impactGlass_heavy_000.ogg  the drop explodes
- 31.16 s    -5.0 dB  impactGlass_heavy_001.ogg  shatter
- 31.50 s   -10.0 dB  sfx100v2_glass_02.ogg  powder settles
- 34.40 s   -13.0 dB  impactPlank_medium_001.ogg  1660 flips to 2017
- 36.30 s   -18.0 dB  fire-1.wav  furnace
- 40.26 s    -8.0 dB  splash_06.ogg  drop hits the water
- 40.50 s   -11.0 dB  bubble_01.ogg  quench
- 41.16 s   -13.0 dB  bubble_03.ogg  the outside freezes
- 45.00 s   -13.0 dB  drop_002.ogg  core shrinks
- 48.14 s   -11.0 dB  sfx100v2_metal_hit_01.ogg  shell squeezed
- 50.18 s    -9.0 dB  impactPlank_medium_003.ogg  50 TONS PER SQ INCH
- 52.82 s    -8.0 dB  impactMetal_heavy_003.ogg  hammer on the model
- 57.12 s    -6.0 dB  tick_002.ogg  tail breaks
- 58.04 s    -4.0 dB  impactGlass_heavy_002.ogg  cracks race to the head
- 59.90 s   -11.0 dB  impactPlank_medium_000.ogg  4,000 MPH
- 63.88 s   -11.0 dB  impactGlass_light_000.ogg  a pinch
+  1.30 s   -17.0 dB  swish-1.wav  hammer swing
+  1.50 s    -5.0 dB  impactMetal_heavy_002.ogg  hammer on the drop
+  1.51 s   -11.0 dB  impactBell_heavy_001.ogg  ring of the anvil
+  1.53 s   -12.0 dB  glass_001.ogg  the glass shrugs it off
+  3.00 s   -14.0 dB  drop_002.ogg  1660 label
+  5.35 s   -16.0 dB  cloth2.ogg  cushion lifted
+  7.15 s   -13.0 dB  glass_002.ogg  the king takes a drop
+  8.41 s   -18.0 dB  glass_004.ogg  glint
+  9.84 s   -16.0 dB  drop_001.ogg  HEAD label
+ 11.16 s   -16.0 dB  drop_003.ogg  TAIL label
+ 11.51 s   -15.0 dB  swish-3.wav  whip pan
+ 12.92 s   -14.0 dB  creak2.ogg  casket lid swings up
+ 13.47 s   -18.0 dB  glass_003.ogg  glint in the casket
+ 13.74 s   -14.0 dB  drop_004.ogg  ROYAL SOCIETY label
+ 15.05 s   -15.0 dB  swish-9.wav  whip pan
+ 15.81 s   -14.0 dB  ogalaughter_2.ogg  the strong man laughs
+ 18.10 s   -13.0 dB  glass_002.ogg  drop laid on the anvil
+ 19.35 s   -16.0 dB  swish-2.wav  hammer swing
+ 19.55 s    -6.0 dB  impactMetal_heavy_000.ogg  hammer on the drop
+ 19.56 s   -12.0 dB  impactBell_heavy_000.ogg  the anvil rings
+ 20.72 s   -14.0 dB  drop_002.ogg  NOT A CHIP label
+ 20.82 s   -17.0 dB  glass_005.ogg  the head glints, unmarked
+ 21.75 s   -14.0 dB  swish-6.wav  hammer swing
+ 21.95 s    -5.0 dB  impactMetal_heavy_003.ogg  hammer on the drop
+ 21.96 s   -11.0 dB  impactBell_heavy_002.ogg  the anvil rings
+ 23.14 s   -10.0 dB  ogalaughter_2.ogg  the court laughs at him
+ 23.64 s   -15.0 dB  ogalaughter_2.ogg  the court laughs (second voice)
+ 26.25 s   -12.0 dB  swish-11.wav  hammer swing
+ 26.45 s    -2.0 dB  impactMetal_heavy_004.ogg  hammer on the drop
+ 26.46 s    -8.0 dB  impactBell_heavy_003.ogg  the anvil rings
+ 26.47 s    -8.0 dB  impactPlate_heavy_002.ogg  the biggest blow
+ 28.10 s   -19.0 dB  footstep03.ogg  Rupert steps in
+ 28.55 s   -20.0 dB  footstep05.ogg  Rupert steps in
+ 29.30 s   -15.0 dB  glass_006.ogg  fingers on the tail
+ 31.60 s   -10.0 dB  impactGlass_light_002.ogg  the tail snaps
+ 31.62 s    -3.0 dB  impactGlass_heavy_000.ogg  the drop bursts
+ 31.64 s    -6.0 dB  sfx100v2_glass_03.ogg  the drop bursts (body)
+ 31.92 s   -15.0 dB  impactGlass_light_000.ogg  powder and shards settle
+ 32.17 s   -17.0 dB  impactGlass_light_003.ogg  powder and shards settle
+ 32.47 s   -19.0 dB  impactGlass_light_001.ogg  powder and shards settle
+ 32.82 s   -21.0 dB  impactGlass_light_004.ogg  powder and shards settle
+ 33.88 s   -15.0 dB  swish-5.wav  whip pan
+ 33.97 s   -21.0 dB  fire-1.wav  furnace roar
+ 35.90 s   -18.0 dB  sfx100v2_glass_05.ogg  the drip lets go
+ 36.12 s    -8.0 dB  splash_03.ogg  drip hits the water
+ 36.16 s   -13.0 dB  sfx100v2_air_01.ogg  hiss of steam
+ 36.22 s   -21.0 dB  loop_bubbles_1.ogg  bubbles
+ 37.06 s   -15.0 dB  drop_001.ogg  COLD WATER label
+ 38.26 s   -11.0 dB  glass_004.ogg  the skin sets
+ 38.31 s   -16.0 dB  drop_003.ogg  SKIN SETS label
+ 40.26 s   -15.0 dB  drop_002.ogg  HOT CORE label
+ 41.82 s   -18.0 dB  sfx100v2_metal_04.ogg  the core shrinks
+ 42.18 s   -16.0 dB  drop_003.ogg  squeeze arrows
+ 43.00 s   -15.0 dB  drop_001.ogg  HARD SHELL label
+ 44.76 s   -14.0 dB  sfx100v2_metal_hit_02.ogg  stress colours light up
+ 45.88 s   -10.0 dB  impactPlate_heavy_000.ogg  50 TONS label
+ 47.95 s   -11.0 dB  impactGlass_light_001.ogg  a crack tries to open
+ 48.40 s   -15.0 dB  drop_004.ogg  CAN'T OPEN label
+ 50.56 s   -15.0 dB  drop_002.ogg  WEAK POINT label
+ 51.42 s    -6.0 dB  impactGlass_medium_001.ogg  the tail snaps
+ 51.93 s    -9.0 dB  sfx100v2_glass_04.ogg  cracks race
+ 52.60 s    -9.0 dB  sfx100v2_glass_06.ogg  cracks race
+ 53.18 s   -13.0 dB  drop_004.ogg  4,000 MPH label
+ 53.36 s    -2.0 dB  impactGlass_heavy_002.ogg  the giant drop bursts
+ 53.39 s    -6.0 dB  sfx100v2_glass_01.ogg  the giant drop bursts (body)
+ 53.41 s    -6.0 dB  impactGlass_heavy_004.ogg  the giant drop bursts (tail)
+ 53.81 s   -14.0 dB  impactGlass_light_002.ogg  shards land
+ 54.16 s   -16.0 dB  impactGlass_light_000.ogg  shards land
+ 54.46 s   -18.0 dB  impactGlass_light_003.ogg  shards land
+ 54.79 s   -18.0 dB  ogalaughter_2.ogg  the court laughs
+ 55.22 s   -16.0 dB  impactMetal_light_002.ogg  the hammer on the anvil
+ 56.33 s   -12.0 dB  glass_001.ogg  glint on the fresh drop

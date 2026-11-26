@@ -1,6 +1,6 @@
 // The officers' hole chart: our own top-view drawing of a four-engine bomber on a board, red dots that are added
-// one by one, and steel cut-outs for the "armour here" plan. Used on the airfield (shots 6 and 7) and in Wald's
-// office (shot 11), so both show the same chart. It is set dressing: the dots are not real data (see script.md).
+// one by one, and steel cut-outs for the "armour here" plan. Used on the airfield (flight 3); Wald's office draws its
+// own chart (drawHitChart in places/office.js). It is set dressing: the dots are not real data (see script.md).
 import * as THREE from 'three';
 import { canvasTex, matte, mapped, paint, steel, brass } from '@kit/toy/mat.js';
 import { M, rbox, cyl, plankTex, rng } from '@kit/toy/parts.js';

@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-25T21:02:50.476Z",
+  "request_id": "3124c91b-b796-4fd0-b373-63cd8cd12275",
+  "text_sha256": "478d0e805db451ccb0e9d14e25d499e138c083bf29eec03a26cb2347aeb9bec6",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY",
+      "fp": "cd19a480b2cb",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 330,
+    "candidatesTokenCount": 2003,
+    "totalTokenCount": 2333,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 330
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2003
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\006-closed-street\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\006-closed-street\\audio\\voiceover.raw.wav",
+  "sha256": "f658080f5910ca053785b3b976b8e8fae17914b99f398ee4e256a96b1727079c"
+}

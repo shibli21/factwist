@@ -1,15 +1,14 @@
-// Place 3 of 005: Abraham Wald's office at the Statistical Research Group, Columbia University, New York, 1943.
+// 005 place: Abraham Wald's office at the Statistical Research Group, Columbia University, New York, 1943.
 // A warm lamp-lit room late in the afternoon. The sun really comes in through the window (walls and ceiling cast
 // shadows), so the shaft on the floor and the pane pattern are the stage's own shadow map; three small lamps fill the rest.
 //
-//   buildOffice({ blocking = true }) -> { g, update(t, cameraPos), shots, anchors, props, cast, mood }
+//   buildOffice() -> { g, update(t), shots }     ONE flight (CUT.s4 to s5)
 //
 // Local space: floor y = 0, back wall (with the window) at z = -2.6, side walls at x = -3 and +3, the fourth wall is
 // missing: every camera stands at +z and looks toward -z. Wald sits behind the desk facing +z.
 // Everything in update() is a pure function of t.
-// `blocking: true` poses the three people per shot (static stand-ins for the acting); pass false and drive them yourself.
 import * as THREE from 'three';
-import { paint, matte, mapped, brass, steel, glow, canvasTex } from '@kit/toy/mat.js';
+import { paint, matte, mapped, brass, glow, canvasTex } from '@kit/toy/mat.js';
 import { MOOD, dir } from '@kit/toy/env.js';
 import { M, G, at, lathe, pipe, rbox, cyl, scatter, rng } from '@kit/toy/parts.js';
 import * as F from '@kit/toy/furniture.js';
@@ -33,11 +32,6 @@ export const OFFICE_MOOD = {
   top: '#a88868', hor: '#ecd4ac', gnd: '#5c4636', glow: 1.3, disc: 0, envI: 0.72,
   haze: '#d6b48c', hazeD: 0.018, charTint: '#fff4de', charShadow: [0.86, 0.82, 0.82], bloom: 0.62, exposure: 1.0, sat: 1.1,
 };
-// Shot 17, later and lower: more orange.
-export const OFFICE_LATE = {
-  ...OFFICE_MOOD, sunDir: dir(199, 19), sun: '#ffb672', sunI: 5.0,
-  top: '#a27a5e', hor: '#f2c996', gnd: '#5c4234', haze: '#dcae82', charTint: '#ffeed2',
-};
 
 // ---- measures --------------------------------------------------------------------
 const X0 = -3, X1 = 3, ZB = -2.6, ZF = 9, H = 3.5, WT = 0.24; // room, wall thickness
@@ -47,14 +41,14 @@ const DESK = { x: -0.25, z: -0.7, w: 1.9, d: 1.0, h: 0.85 };
 const TOP = DESK.h;
 const PAGE = V(-0.2, TOP + 0.005, -0.9), PAGE_W = 0.48, PAGE_D = 0.6;
 const SEAT = { pos: [-0.25, 0, -1.5], yaw: 0, seatHip: -0.035 };
-const LATE = 46; // from here on the room is dressed for shot 17 (fresh page, the memo, the later light)
 
-// Times
-export const STAMP_T = W.barred; // the stamp lands
-export const SNATCH = [29.82, W.snatched]; // each sheet leaves the desk
-export const TAPS = [32.96, 33.32]; // Wald taps the clean engines
-export const RINGS_T = W.armor2; // the rings appear round the model's engines
+// Times (a sound is placed on the exported ones)
+const LOOM_T = W.officially - 0.2; // the official leans in with the stamp, Wald leans away
+export const STAMP_T = W.banned; // the stamp lands
+export const SNATCH = [W.page - 0.1, W.snatched]; // each sheet leaves the desk
 const HELD = 0.2; // seconds a snatched sheet stays in the hand
+const T_UP = W.snatched + 0.2; // the last page is gone: Wald puts his pen down and gets up
+export const TAPS = [W.everyPlane + 0.2, W.everyPlane + 0.72]; // Wald taps the clean engines on the chart
 
 // ---- drawings ---------------------------------------------------------------------
 const INKC = '#2a2430';
@@ -297,7 +291,7 @@ function wainscot(len, hgt = 1.05) {
   return g;
 }
 
-export function buildOffice({ blocking = true } = {}) {
+export function buildOffice() {
   const g = new THREE.Group();
   const plaster = matte('#a9ad98', 0.92), ceilM = matte('#d9cfb6', 0.95), trim = F.wood('#5c3722', 204);
 
@@ -391,16 +385,11 @@ export function buildOffice({ blocking = true } = {}) {
   chair.rotation.y = 0.12;
   g.add(chair);
 
-  // generic stack (before shot 17) and the memo stack (shot 17) share one spot at the front of the desk
-  const MEMO_AT = V(-0.2, TOP, -0.44);
-  const plainStack = F.paperStack({ w: 0.34, d: 0.44, h: 0.06, seed: 16 });
-  plainStack.position.copy(MEMO_AT);
-  plainStack.rotation.y = 0.08;
-  const memo = F.paperStack({ w: 0.34, d: 0.44, h: 0.085, seed: 17, top: F.typedTex({ seed: 18, w: 512, h: 660, head: ['A METHOD OF', 'ESTIMATING PLANE', 'VULNERABILITY'], sub: 'S.R.G.   1943', lines: 9, headSize: 0.082 }) });
-  memo.position.copy(MEMO_AT);
-  memo.rotation.y = 0.05;
-  memo.add(M(new THREE.TorusGeometry(0.022, 0.004, 5, 14, Math.PI * 1.5), steel(0.25), { at: [-0.13, 0.09, -0.19], rot: [Math.PI / 2, 0, 0.6], cast: false })); // paper clip
-  g.add(plainStack, memo);
+  // a stack of finished work at the front of the desk
+  const stack = F.paperStack({ w: 0.34, d: 0.44, h: 0.06, seed: 16 });
+  stack.position.set(-0.2, TOP, -0.44);
+  stack.rotation.y = 0.08;
+  g.add(stack);
 
   // ---- the page Wald writes on: three sheets, the top one takes the stamp ----
   const sheets = [];
@@ -422,19 +411,21 @@ export function buildOffice({ blocking = true } = {}) {
   g.add(stamp);
   const STAMP_REST = V(0.45, TOP + 0.036, -1.0), STAMP_DOWN = V(PAGE.x + MARK_AT[0], PAGE.y + 0.008, PAGE.z + MARK_AT[1]);
   const STAMP_HOVER = V(-0.04, TOP + 0.19, -1.1), STAMP_HIGH = V(-0.02, TOP + 0.31, -1.14), STAMP_AFTER = V(0.2, TOP + 0.3, -1.22);
-  // Where the stamp is at time t. Returns { pos, yaw, tilt, squash, down } (down = 1 while it is pressed on the page).
+  // Where the stamp is at time t: { pos, yaw, tilt, squash }. Lifted on "officially", slammed down on "banned",
+  // then put back where it was.
   const _sp = V(0, 0, 0);
   function stampAt(t) {
-    let yaw = -0.06, tilt = 0, squash = 1, down = 0;
-    const a = CUT.s9 + 0.2, b = a + 0.7, c = STAMP_T - 0.36, d = STAMP_T - 0.13, e = STAMP_T + 0.2, f = STAMP_T + 0.55;
-    if (t < a || t >= CUT.s10) _sp.copy(STAMP_REST);
+    let yaw = -0.06, tilt = 0, squash = 1;
+    const a = W.officially, b = a + 0.7, c = STAMP_T - 0.36, d = STAMP_T - 0.13, e = STAMP_T + 0.2, f = STAMP_T + 0.55, h = STAMP_T + 0.95;
+    if (t < a || t >= h) _sp.copy(STAMP_REST);
     else if (t < b) { const k = ease(seg(t, a, b)); _sp.lerpVectors(STAMP_REST, STAMP_HOVER, k); _sp.y += Math.sin(k * Math.PI) * 0.1; yaw = lerp(-0.06, MARK_YAW, k); tilt = 0.25 * Math.sin(k * Math.PI); }
     else if (t < c) { _sp.copy(STAMP_HOVER); _sp.y += Math.sin((t - b) * 7) * 0.012; yaw = MARK_YAW; }
     else if (t < d) { const k = ease(seg(t, c, d)); _sp.lerpVectors(STAMP_HOVER, STAMP_HIGH, k); yaw = MARK_YAW; tilt = -0.22 * k; }
     else if (t < STAMP_T) { const k = seg(t, d, STAMP_T); _sp.lerpVectors(STAMP_HIGH, STAMP_DOWN, k * k); yaw = MARK_YAW; tilt = -0.22 * (1 - k); }
-    else if (t < e) { _sp.copy(STAMP_DOWN); yaw = MARK_YAW; squash = 1 - 0.16 * Math.exp(-(t - STAMP_T) * 22); down = 1; }
-    else { const k = ease(seg(t, e, f)); _sp.lerpVectors(STAMP_DOWN, STAMP_AFTER, k); yaw = lerp(MARK_YAW, 0.45, k); tilt = -0.25 * k; }
-    return { pos: _sp, yaw, tilt, squash, down };
+    else if (t < e) { _sp.copy(STAMP_DOWN); yaw = MARK_YAW; squash = 1 - 0.16 * Math.exp(-(t - STAMP_T) * 22); }
+    else if (t < f) { const k = ease(seg(t, e, f)); _sp.lerpVectors(STAMP_DOWN, STAMP_AFTER, k); yaw = lerp(MARK_YAW, 0.45, k); tilt = -0.25 * k; }
+    else { const k = ease(seg(t, f, h)); _sp.lerpVectors(STAMP_AFTER, STAMP_REST, k); _sp.y += Math.sin(k * Math.PI) * 0.06; yaw = lerp(0.45, -0.06, k); tilt = -0.25 * (1 - k); }
+    return { pos: _sp, yaw, tilt, squash };
   }
   const _so = new THREE.Object3D();
   // The point a hand holds (top of the stamp's handle), in place space.
@@ -452,7 +443,7 @@ export function buildOffice({ blocking = true } = {}) {
   function sheetAt(i, t, o = _sh) {
     const s = sheets[i], rest = s.userData.rest, t0 = SNATCH[i];
     o.rotation.order = 'YXZ';
-    if (t0 === undefined || t < t0 || t >= LATE) { o.position.copy(rest); o.rotation.set(0, s.userData.yaw, 0); return 'rest'; }
+    if (t0 === undefined || t < t0) { o.position.copy(rest); o.rotation.set(0, s.userData.yaw, 0); return 'rest'; }
     const tau = t - t0;
     if (tau < HELD) {
       const k = tau / HELD, kk = k * k * (3 - 2 * k);
@@ -477,19 +468,10 @@ export function buildOffice({ blocking = true } = {}) {
     return out.copy(SHEET_CORNER).applyMatrix4(_sh.matrix);
   }
 
-  // ---- the model on its brass stand, with a ring for each engine ----
+  // ---- a model bomber on its brass stand ----
   const MODEL_S = 0.04, MODEL_AT = V(0.44, TOP + 0.37, -0.44);
   const model = new THREE.Group();
-  const bomber = makeBomber({ seed: 5, detail: false, holes: 0, flying: true, chocks: false });
-  model.add(bomber);
-  const rings = [];
-  for (const side of [1, -1]) for (const z of [2.55, 5.05]) {
-    const s = z / 7.6;
-    const ring = M(new THREE.TorusGeometry(1.06, 0.12, 10, 40), glow('#ffd23e', 3.2), { cast: false, receive: false, rot: [0, Math.PI / 2, 0], at: [2.35 - 0.7 * s + 0.1 + 1.45, -0.38 + Math.tan(0.07) * z - 0.06, side * (0.85 + z)] });
-    ring.userData.order = rings.length;
-    model.add(ring);
-    rings.push(ring);
-  }
+  model.add(makeBomber({ seed: 5, detail: false, holes: 0, flying: true, chocks: false }));
   model.scale.setScalar(MODEL_S);
   model.position.copy(MODEL_AT);
   model.rotation.set(0, -2.02, 0.16, 'YXZ'); // nose toward the camera side and a little to the left, climbing
@@ -521,6 +503,12 @@ export function buildOffice({ blocking = true } = {}) {
   const engMarks = engUV.map(([u, v]) => { const o = new THREE.Object3D(); o.position.set((u - 0.5) * CH_W, CH_Y + (v - 0.5) * CH_H, 0.018); board.add(o); return o; });
   const ptr = F.pointer(0.62);
   g.add(ptr);
+  // where the pointer lies until Wald takes it: along the easel's ledge, under the chart (the ledge top is 0.0025
+  // below the board's bottom edge in furniture.js; the stick is 0.011 thick); its grip end is to the left
+  const ptrRest = new THREE.Object3D();
+  ptrRest.position.set(-0.6, -1.72 / 2 + 0.009, 0.03);
+  ptrRest.rotation.z = -Math.PI / 2;
+  board.add(ptrRest);
 
   // ---- furniture round the walls ----
   const bc = F.bookcase({ w: 2.05, h: 2.45, d: 0.36, shelves: 5, seed: 3 });
@@ -598,66 +586,69 @@ export function buildOffice({ blocking = true } = {}) {
   const wald = makeStickman({ costume: { kind: 'suit', jacket: '#3f5488', tie: '#c44140' }, hair: 'side', hairColor: '#4a3020', glasses: true });
   const official = makeStickman({ costume: { kind: 'uniform' }, hat: 'peaked', moustache: true });
   const colleague = makeStickman({ costume: { kind: 'suit', jacket: '#5a4a3c', tie: '#2e7d4f' }, hair: 'short', hairColor: '#2b2420' });
-  g.add(wald.g, official.g, colleague.g);
   const pen = F.fountainPen();
   g.add(pen);
 
-  // ---- anchors ----
-  g.updateMatrixWorld(true);
-  const local = (o, v = V(0, 0, 0)) => o.localToWorld(v); // g is at the origin while it is built, so world = place space
-  const chartEngines = engMarks.map((o) => local(o).toArray());
+  // ---- marks and spots, in place space ----
+  g.updateMatrixWorld(true); // g is at the origin while it is built, so world = place space
+  const chartEngines = engMarks.map((o) => o.getWorldPosition(V(0, 0, 0)));
   const boardN = V(0, 0, 1).transformDirection(board.matrixWorld);
-  const arr = (v) => v.toArray().map((n) => Math.round(n * 1000) / 1000);
-  const anchors = {
-    waldSeat: { pos: SEAT.pos, yaw: SEAT.yaw, seatHip: SEAT.seatHip },
-    waldAtChart: { pos: [1.26, 0, 0.3], yaw: 0.3 },
-    officialStand: { pos: [0.38, 0, -1.45], yaw: -0.3 },
+  const PTR_REST = { pos: ptrRest.getWorldPosition(V(0, 0, 0)), quat: ptrRest.getWorldQuaternion(new THREE.Quaternion()) };
+  const SPOT = {
+    officialStand: { pos: [0.38, 0, -1.45], yaw: -0.3 }, // beside Wald, stamp in hand
+    officialBack: { pos: [0.55, 0, -2.05], yaw: -0.97 }, // behind the end of the desk, out of Wald's way
     colleagueStand: { pos: [-0.9, 0, -1.45], yaw: 0.32 },
-    door: { pos: [X0 + 0.45, 0, (DOOR.z0 + DOOR.z1) / 2], yaw: Math.PI / 2 },
-    deskPage: arr(PAGE),
-    chartEngines: chartEngines.map((p) => p.map((n) => Math.round(n * 1000) / 1000)),
-    chartNormal: arr(boardN),
-    chartCard: arr(local(cardM)),
-    stampRest: arr(STAMP_REST),
-    stampDown: arr(STAMP_DOWN),
-    sheetApex: arr(APEX),
-    suitcase: [SUIT.x, 0.014, SUIT.z],
-    suitcaseTag: arr(local(suit.userData.tag, V(0.12, 0, 0))),
-    doorPlate: arr(local(door.userData.plate)),
-    memo: arr(V(MEMO_AT.x, TOP + 0.09, MEMO_AT.z)),
-    model: arr(MODEL_AT),
-    lamp: arr(ll.position),
-    skyline: [WIN.x, 2.0, ZB],
+    waldPath: [[1.0, 0, -1.3], [1.32, 0, -0.62]], // round the end of the desk, then to the easel where the pointer lies
+    waldAtChart: { pos: [1.26, 0, 0.3], yaw: 0.3 },
   };
 
-  // ---- static stand-ins for the acting ----
+  // ---- the acting ----
+  // ONE flight, so nobody may pop in or out in view. Walking, reaching and turning are timeline cues; sitting at the
+  // desk, stamping, snatching and aiming the pointer are hand-written poses, blended with the timeline where they meet.
+  const cast = makeCast(g);
+  const waldR = cast.add('wald', wald, { at: SEAT.pos, yaw: SEAT.yaw, face: 'calm' });
+  const offR = cast.add('official', official, { at: SPOT.officialStand.pos, yaw: SPOT.officialStand.yaw, face: 'smug' });
+  const colR = cast.add('colleague', colleague, { at: [X0 + 0.5, 0, 1.2], yaw: Math.PI / 2, face: 'smug' });
+
+  // the official is there once the camera has turned to the suitcase; he stamps, puts the stamp back, steps back to watch
+  const T_OFF_IN = W.fled + 0.5, T_OFF_STEP = STAMP_T + 1.0;
+  offR.at(T_OFF_STEP).walkTo(SPOT.officialBack.pos, { yaw: SPOT.officialBack.yaw, speed: 0.9 });
+  offR.at(T_OFF_STEP + 0.5).lookAt(() => [SEAT.pos[0], 1.25, SEAT.pos[2]]);
+  offR.at(T_OFF_STEP + 0.9).handsOnHips();
+  offR.at(T_UP + 0.4).lookAt(waldR);
+
+  // the colleague comes in by the door while the camera is on the stamp, and is at the desk for "colleagues"
+  const T_COL = STAMP_T - 1.65;
+  const T_COL_AT = colR.at(T_COL).walkTo([-1.9, 0, 0.9], { speed: 1.4 }).then.walkTo([-1.6, 0, -1.45], { speed: 1.4 })
+    .then.walkTo(SPOT.colleagueStand.pos, { speed: 1.2, yaw: SPOT.colleagueStand.yaw }).then.t;
+
+  // Wald gets up, walks round the desk to the easel, takes the pointer off the ledge and turns to the chart
+  const [P1, P2] = SPOT.waldPath;
+  const atEasel = waldR.at(T_UP).walkTo(P1, { speed: 1.5 }).then.walkTo(P2, { speed: 1.5, yaw: Math.atan2(PTR_REST.pos.x - P2[0], PTR_REST.pos.z - P2[2]) - 0.6 }).then;
+  const T_GRAB = atEasel.t + 0.3;
+  atEasel.reach(PTR_REST.pos, { hand: 'L', hold: 0.32 }).lookAt(PTR_REST.pos, { dur: 0.7 });
+  waldR.at(T_GRAB).carry({ hand: 'L', carry: [0.42, -0.4, 0.5] });
+  const T_AIM = waldR.at(T_GRAB + 0.1).walkTo(SPOT.waldAtChart.pos, { speed: 1.4, yaw: SPOT.waldAtChart.yaw }).then.t;
+  const T_PEN = T_UP - 0.45; // he stops writing
+
+  // ---- hand-written poses ----
   const _v = V(0, 0, 0), _w = V(0, 0, 0), _q = new THREE.Quaternion(), UP = V(0, 1, 0);
-  const place = (a, an) => { a.g.position.set(...an.pos); a.g.rotation.y = an.yaw; };
+  const place = (a, s) => { a.g.position.set(...s.pos); a.g.rotation.y = s.yaw; };
   const toActor = (a, p) => { _v.copy(p).sub(a.g.position).applyAxisAngle(UP, -a.g.rotation.y); return [_v.x, _v.y, _v.z]; };
   const fromActor = (a, v) => v.applyAxisAngle(UP, a.g.rotation.y).add(a.g.position);
-  function seated(p, t, writing) {
+  // seated at the desk; w = how much he is writing (0 = both hands resting on the desk)
+  function seated(p, t, w) {
     p.hip = SEAT.seatHip; p.pitch = 0.1;
     p.footL = [0.13, 0, 0.19]; p.footR = [-0.13, 0, 0.19]; p.toeL = 0.2; p.toeR = -0.2;
     p.handL = [0.36, TOP + 0.05, 0.4]; p.poleL = [0.8, 0.5, -0.3];
-    p.handR = writing ? [-0.06 + Math.sin(t * 13) * 0.035, TOP + 0.11, 0.5 + Math.sin(t * 5.3) * 0.02] : [-0.2, TOP + 0.05, 0.4];
-    p.poleR = [-0.7, 0.75, -0.2]; p.gripR = writing ? 1 : 0;
-    p.head = [0, writing ? 0.24 : 0.05, 0];
+    const write = [-0.06 + Math.sin(t * 13) * 0.035, TOP + 0.11, 0.5 + Math.sin(t * 5.3) * 0.02], rest = [-0.2, TOP + 0.05, 0.4];
+    p.handR = rest.map((v, i) => lerp(v, write[i], w));
+    p.poleR = [-0.7, 0.75, -0.2]; p.gripR = w;
+    p.head = [0, lerp(0.05, 0.24, w), 0];
   }
-  // The desk scene is ONE flight, so nobody may pop in or out in view. People who come and go are walked by the
-  // animation framework; at the desk they take the hand-written poses, and the two are blended where they meet.
-  const cast = makeCast(g);
-  const T_OFF_IN = 23.9, T_OFF_STEP = STAMP_T + 0.8; // the official is there once the camera has looked at the suitcase; he steps back after stamping
-  const offR = cast.add('official', official, { at: anchors.officialStand.pos, yaw: anchors.officialStand.yaw, face: 'smug' });
-  offR.at(T_OFF_STEP).walkTo([0.98, 0, -1.62], { yaw: -0.55, speed: 0.9 });
-  offR.at(T_OFF_STEP + 0.5).lookAt(() => [SEAT.pos[0], 1.25, SEAT.pos[2]]);
-  offR.at(T_OFF_STEP + 0.9).handsOnHips();
-  const T_COL = 25.45; // the colleague comes in by the door while the camera is on the stamp
-  const colR = cast.add('colleague', colleague, { at: [X0 + 0.5, 0, 1.2], yaw: Math.PI / 2, face: 'smug' });
-  colR.at(T_COL).walkTo([-1.9, 0, 0.9], { speed: 1.25 }).then.walkTo([-1.6, 0, -1.45], { speed: 1.25 }).then.walkTo(anchors.colleagueStand.pos, { speed: 1.1, yaw: anchors.colleagueStand.yaw });
-  const lastLeg = colR.baseCues[colR.baseCues.length - 1], T_COL_AT = lastLeg.t0 + lastLeg.dur;
-
+  const writing = (t) => 1 - ease(seg(t, T_PEN, T_PEN + 0.35));
   function stampMods(p, t) {
-    const L = ease(seg(t, CUT.s9, CUT.s9 + 0.5)); // he leans away as the official looms
+    const L = ease(seg(t, LOOM_T, LOOM_T + 0.5)); // he leans away as the official looms
     p.roll = L * (t > STAMP_T - 0.45 ? -0.24 : -0.15); p.shift = [-0.07 * L, 0];
     p.face = t < STAMP_T ? (t > STAMP_T - 0.5 ? 'worried' : 'calm') : 'shock';
     if (t > STAMP_T - 0.45) { p.head = [0.25, t < STAMP_T ? -0.12 : 0.16, 0]; p.pitch = 0; p.handR = [-0.36, 1.12, 0.22]; p.handL = [0.4, 1.12, 0.2]; p.poleR = [-0.6, -0.8, -0.2]; p.poleL = [0.6, -0.8, -0.2]; p.gripR = 0; }
@@ -667,176 +658,154 @@ export function buildOffice({ blocking = true } = {}) {
     p.face = k ? 'worried' : 'deadpan';
     p.head = [k && t < SNATCH[0] + 0.6 ? -0.5 : 0, 0.2, 0];
   }
+  // at the desk: writing, the stamp, then the snatched pages
+  function waldAtDesk(t) {
+    const p = wald.rest();
+    seated(p, t, writing(t));
+    if (t < LOOM_T) return p;
+    const q = wald.rest();
+    seated(q, t, writing(t));
+    stampMods(p, t);
+    snatchMods(q, t);
+    return blendPose(wald.spec, p, q, ease(seg(t, W.colleagues - 0.3, W.colleagues + 0.15)), {});
+  }
+  // at the chart: the pointer runs from his left hand to an engine; it draws back a little and strikes on each tap
+  function aimAt(t) {
+    const tip = chartEngines[1].clone().lerp(chartEngines[2], ease(seg(t, TAPS[0] + 0.12, TAPS[1] - 0.1))).addScaledVector(boardN, 0.012);
+    const near = Math.min(Math.abs(t - TAPS[0] - 0.04), Math.abs(t - TAPS[1] - 0.04));
+    const back = t > TAPS[1] + 0.3 ? 0.02 : 0.11 * clamp01(near / 0.14);
+    const shoulder = fromActor(wald, V(wald.spec.shoulder[0], wald.spec.hipY + wald.spec.shoulder[1], 0));
+    const d = tip.clone().sub(shoulder).normalize();
+    return { hand: tip.clone().addScaledVector(d, -(ptr.userData.tip.y + back)), d };
+  }
+  function waldAiming(t, aim) {
+    const p = wald.rest();
+    p.handL = toActor(wald, aim.hand); p.gripL = 1; p.poleL = [0.5, -0.8, -0.4];
+    p.handR = [-0.26, 0.7, 0.12]; p.poleR = [-1, 0, -0.3];
+    p.twist = 0.3;
+    // he looks at the chart, turns to us on "home", and asks the question on "where"
+    const toUs = ease(seg(t, W.home - 0.45, W.home - 0.2)), ask = ease(seg(t, W.where - 0.25, W.where + 0.05));
+    p.head = [lerp(0.75, -0.1, toUs) + 0.06 * ask, lerp(-0.08, 0, toUs) + 0.06 * ask, 0.04 * toUs + 0.1 * ask];
+    p.face = t < W.home - 0.3 ? 'think' : t < W.where - 0.1 ? 'smug' : 'think';
+    return p;
+  }
+  // the pointer: on the ledge, then lifted in Wald's left hand (tip down and ahead), then aimed at the chart
+  const CARRY_DIR = V(0.12, -0.85, 0.5).normalize(); // in Wald's own space
+  const _carry = new THREE.Quaternion();
+  function pointerAt(t, aim) {
+    if (t < T_GRAB) { ptr.position.copy(PTR_REST.pos); ptr.quaternion.copy(PTR_REST.quat); return; }
+    const hand = fromActor(wald, wald.J.H.L.clone());
+    _carry.setFromUnitVectors(UP, _w.copy(CARRY_DIR).applyAxisAngle(UP, wald.g.rotation.y));
+    const lift = ease(seg(t, T_GRAB, T_GRAB + 0.3));
+    ptr.position.lerpVectors(PTR_REST.pos, hand, ease(seg(t, T_GRAB, T_GRAB + 0.12)));
+    ptr.quaternion.copy(PTR_REST.quat).slerp(_carry, lift);
+    if (aim) {
+      const k = ease(seg(t, T_AIM, T_AIM + 0.35));
+      ptr.position.lerp(aim.hand, k);
+      ptr.quaternion.slerp(_q.setFromUnitVectors(UP, aim.d), k);
+    }
+  }
+  // the pen: in his writing hand, nib down, then laid on the papers as he gets up
+  const PEN_REST = V(SEAT.pos[0] - 0.2, TOP + 0.014, SEAT.pos[2] + 0.42);
+  const PEN_HELD = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI - 0.5, 0, 0.25));
+  const PEN_DOWN = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0.5));
+  function penAt(t) {
+    const hr = wald.J.H.R, k = ease(seg(t, T_UP - 0.3, T_UP));
+    if (k >= 1) { pen.position.copy(PEN_REST); pen.quaternion.copy(PEN_DOWN); return; }
+    pen.position.lerpVectors(fromActor(wald, _v.set(hr.x + 0.02, hr.y - 0.015, hr.z + 0.01)), PEN_REST, k);
+    pen.quaternion.copy(PEN_HELD).slerp(PEN_DOWN, k);
+  }
+
   function block(t) {
-    const desk = t >= CUT.s9 && t < CUT.s11, s11 = t >= CUT.s11 && t < LATE, late = t >= LATE;
-    // Wald
-    let p = wald.rest();
-    if (s11) {
-      place(wald, anchors.waldAtChart);
-      // the pointer runs from his hand to an engine; it draws back a little and strikes on each tap
-      const k = ease(seg(t, TAPS[0] + 0.12, TAPS[1] - 0.1));
-      _w.set(...chartEngines[1]).lerp(_v.set(...chartEngines[2]), k);
-      const near = Math.min(Math.abs(t - TAPS[0] - 0.04), Math.abs(t - TAPS[1] - 0.04));
-      const back = t > TAPS[1] + 0.3 ? 0.02 : 0.11 * clamp01(near / 0.14);
-      _w.addScaledVector(boardN, 0.012);
-      const sh = fromActor(wald, V(wald.spec.shoulder[0], wald.spec.hipY + wald.spec.shoulder[1], 0));
-      const d = _w.clone().sub(sh), dist = d.length();
-      d.multiplyScalar(1 / dist);
-      const L = ptr.userData.tip.y, hand = _w.clone().addScaledVector(d, -(L + back));
-      p.handL = toActor(wald, hand); p.gripL = 1; p.poleL = [0.5, -0.8, -0.4];
-      p.handR = [-0.26, 0.7, 0.12]; p.poleR = [-1, 0, -0.3];
-      p.twist = 0.3; p.head = t < W.everyPlane - 0.1 ? [0.75, -0.08, 0] : [-0.1, 0, 0.04];
-      p.face = t < W.everyPlane - 0.1 ? 'think' : 'smug';
-      wald.setPose(p);
-      ptr.visible = true;
-      ptr.position.copy(hand);
-      ptr.quaternion.setFromUnitVectors(UP, d);
-      pen.visible = false;
-    } else {
-      place(wald, anchors.waldSeat);
-      seated(p, t, !late);
-      if (desk) {
-        const a = wald.rest(), b = wald.rest();
-        seated(a, t, true); stampMods(a, t);
-        seated(b, t, true); snatchMods(b, t);
-        p = blendPose(wald.spec, a, b, ease(seg(t, CUT.s10 - 0.3, CUT.s10 + 0.15)), {});
-      } else if (late) { p.face = 'happy'; p.head = [0.5, 0.12, 0]; p.handR = [-0.2, TOP + 0.05, 0.4]; }
-      wald.setPose(p);
-      ptr.visible = false;
-      pen.visible = true;
-      if (late) { pen.position.set(0.1, TOP + 0.014, -0.86); pen.rotation.set(Math.PI / 2, 0, 0.5); } else {
-        // in the writing hand, nib down on the page
-        const hr = wald.J.H.R;
-        _v.set(hr.x + 0.02, hr.y - 0.015, hr.z + 0.01);
-        fromActor(wald, _v);
-        pen.position.copy(_v);
-        pen.rotation.set(Math.PI - 0.5, 0, 0.25);
-      }
+    // Wald: the timeline moves him (and is all of him while he walks); at the desk and at the chart it is blended
+    // into the hand-written poses
+    let p = waldR.poseAt(t), aim = null;
+    if (t < T_UP + 0.45) p = blendPose(wald.spec, waldAtDesk(t), p, ease(seg(t, T_UP, T_UP + 0.45)), {});
+    else if (t >= T_AIM) {
+      aim = aimAt(t);
+      p = blendPose(wald.spec, p, waldAiming(t, aim), ease(seg(t, T_AIM, T_AIM + 0.35)), {});
     }
-    // the official: at the desk with the stamp, then a step back to watch
-    official.g.visible = t >= T_OFF_IN && t < CUT.s11;
+    wald.setPose(p);
+    pointerAt(t, aim);
+    penAt(t);
+    // the official: at the desk with the stamp, then the timeline walks him back to watch
+    official.g.visible = t >= T_OFF_IN;
     if (official.g.visible) {
-      place(official, anchors.officialStand);
-      const o = official.rest();
-      o.pitch = 0.15; o.twist = -0.15; o.roll = 0.04;
-      o.handR = toActor(official, stampGrip(t, _w)); o.gripR = 1; o.poleR = [-0.8, 0.5, -0.4];
-      o.handL = [0.23, 0.66, 0.06]; o.poleL = [1, 0, -0.3];
-      o.head = [-0.3, 0.04, 0]; o.face = t < STAMP_T + 0.3 ? 'stern' : 'smug';
-      if (t <= T_OFF_STEP) official.setPose(o);
+      const P = offR.poseAt(t); // also moves him
+      if (t >= T_OFF_STEP + 0.3) official.setPose(P);
       else {
-        const P = offR.poseAt(t); // also moves him
-        official.setPose(blendPose(official.spec, o, P, ease(seg(t, T_OFF_STEP, T_OFF_STEP + 0.3)), {}));
+        place(official, SPOT.officialStand);
+        const o = official.rest();
+        o.pitch = 0.15; o.twist = -0.15; o.roll = 0.04;
+        o.handR = toActor(official, stampGrip(t, _w)); o.gripR = 1; o.poleR = [-0.8, 0.5, -0.4];
+        o.handL = [0.23, 0.66, 0.06]; o.poleL = [1, 0, -0.3];
+        o.head = [-0.3, 0.04, 0]; o.face = t < STAMP_T + 0.3 ? 'stern' : 'smug';
+        official.setPose(blendPose(official.spec, o, offR.poseAt(t), ease(seg(t, T_OFF_STEP, T_OFF_STEP + 0.3)), {}));
       }
     }
-    // the colleague: walks in, then snatches the pages
-    colleague.g.visible = t >= T_COL && t < CUT.s11;
+    // the colleague: walks in, snatches the pages, and watches Wald go
+    colleague.g.visible = t >= T_COL;
     if (colleague.g.visible) {
       const P = colR.poseAt(t); // also moves him
       if (t < T_COL_AT) colleague.setPose(P);
       else {
-        place(colleague, anchors.colleagueStand);
+        place(colleague, SPOT.colleagueStand);
         const c = colleague.rest();
         c.pitch = 0.22; c.roll = -0.06;
         // the near hand goes to the page before each snatch, rides the sheet while it is held, then lets go
-        const idle = _w.set(-0.62, 1.12, -1.05);
+        const idle = V(-0.62, 1.12, -1.05);
         let hand = idle.clone(), grip = 0;
         for (let i = 0; i < SNATCH.length; i++) {
           const t0 = SNATCH[i];
-          if (t >= t0 - 0.42 && t < t0) hand = idle.clone().lerp(sheetGrip(i, t0, V(0, 0, 0)), ease(seg(t, t0 - 0.42, t0 - 0.04)));
+          if (t >= t0 - 0.36 && t < t0) hand = idle.clone().lerp(sheetGrip(i, t0, V(0, 0, 0)), ease(seg(t, t0 - 0.36, t0 - 0.04)));
           else if (t >= t0 && t < t0 + HELD) { hand = sheetGrip(i, t, V(0, 0, 0)); grip = 1; }
-          else if (t >= t0 + HELD && t < t0 + HELD + 0.35) hand = sheetGrip(i, t0 + HELD, V(0, 0, 0)).lerp(idle, ease(seg(t, t0 + HELD, t0 + HELD + 0.35)));
+          else if (t >= t0 + HELD && t < t0 + HELD + 0.3) hand = sheetGrip(i, t0 + HELD, V(0, 0, 0)).lerp(idle, ease(seg(t, t0 + HELD, t0 + HELD + 0.3)));
         }
         c.handL = toActor(colleague, hand); c.gripL = grip; c.poleL = [0.6, 0.6, -0.5];
         c.handR = [-0.33, 1.0, 0.16]; c.poleR = [-1, -0.3, -0.2];
-        c.head = [0.3, 0.1, -0.06]; c.face = t > SNATCH[0] - 0.3 ? 'laugh' : 'smug';
+        c.head = [lerp(0.3, 0.9, ease(seg(t, T_UP + 0.3, T_UP + 1.0))), 0.1, -0.06]; c.face = t > SNATCH[0] - 0.3 ? 'laugh' : 'smug';
         colleague.setPose(blendPose(colleague.spec, P, c, ease(seg(t, T_COL_AT, T_COL_AT + 0.35)), {}));
       }
     }
   }
 
   // ---- time ----
-  const skyBase = city.userData.sky.color.clone(), skyLate = new THREE.Color(1.5, 1.08, 0.74), hazeBase = new THREE.Color('#f0cf9e'), hazeLate = new THREE.Color('#f2b676');
   function update(t) {
-    const late = t >= LATE;
     // stamp and its mark
     const s = stampAt(t);
     stamp.position.copy(s.pos);
     stamp.rotation.set(s.tilt, s.yaw, 0, 'YXZ');
     stamp.scale.set(1, s.squash, 1);
-    mark.visible = t >= STAMP_T && !late;
+    mark.visible = t >= STAMP_T;
     // sheets
     for (let i = 0; i < sheets.length; i++) sheetAt(i, t, sheets[i]);
-    // shot 17 dressing
-    memo.visible = late;
-    plainStack.visible = !late;
-    for (const r of rings) {
-      const k = seg(t, RINGS_T + r.userData.order * 0.035, RINGS_T + r.userData.order * 0.035 + 0.24);
-      r.visible = k > 0;
-      const b = k - 1;
-      r.scale.setScalar(Math.max(0.001, 1 + 2.6 * b * b * b + 1.6 * b * b) * (1 + 0.05 * Math.sin((t - RINGS_T) * 9) * (k >= 1 ? 1 : 0)));
-    }
     // small life: clock, fan
-    const mins = (late ? 5 * 60 + 35 : 4 * 60 + 38) + t / 60, hands = clock.userData.hands;
+    const mins = 4 * 60 + 38 + t / 60, hands = clock.userData.hands;
     hands.s.rotation.z = -((t % 60) / 60) * TAU;
     hands.m.rotation.z = -((mins % 60) / 60) * TAU;
     hands.h.rotation.z = -((mins / 60) / 12) * TAU;
     fan.userData.blades.rotation.z = t * 19;
-    // the hour
-    city.userData.sky.color.copy(late ? skyLate : skyBase);
-    for (const h of city.userData.haze) h.color.copy(late ? hazeLate : hazeBase);
-    if (blocking) block(t);
-  }
-  if (!blocking) {
-    official.g.visible = colleague.g.visible = true;
-    wald.g.position.set(...SEAT.pos); official.g.position.set(...anchors.officialStand.pos); colleague.g.position.set(...anchors.colleagueStand.pos);
-    pen.position.set(0.1, TOP + 0.014, -0.86); pen.rotation.set(Math.PI / 2, 0, 0.5);
-    ptr.position.set(1.7, 0.6, -0.1); ptr.rotation.set(0, 0, 0.2);
+    block(t);
   }
   update(0);
 
-  const props = {
-    stamp, // driven by update(t) via stampAt(t); a hand holds it at stampGrip(t)
-    stampAt, stampGrip,
-    mark, // appears on sheets[0] at STAMP_T
-    sheets, // [0] top (takes the stamp, leaves at SNATCH[0]), [1] leaves at SNATCH[1], [2] stays; driven by update(t) via sheetAt(i, t)
-    sheetAt, sheetGrip,
-    memo, plainStack, // update(t) shows the memo from t = LATE on
-    model, rings, // rings pop at RINGS_T (update)
-    pen, // blocking puts it in Wald's writing hand; with blocking off it lies by the inkwell: parent it to wald.sockets.handR
-    pointer: ptr, // blocking aims it from Wald's hand at the chart; with blocking off it leans on the easel ledge
-    lampLight: ll, ceilingLight: pl,
-    times: { STAMP_T, SNATCH, HELD, TAPS, RINGS_T, LATE },
-  };
-  return { g, update, shots: officeShots(), anchors, props, cast: { wald, official, colleague }, mood: OFFICE_MOOD, moodLate: OFFICE_LATE };
-}
-
-// ---- the five shots (positions relative to the place origin; the caller adds `origin`) -------------------------
-export function officeShots() {
-  const base = { mood: OFFICE_MOOD, shadow: 8.5, hazeD: 0.018, band: 0.03 };
-  return [
-    { // ONE flight: door plate -> Wald -> the skyline -> the Vienna suitcase -> the stamp from above -> the snatched pages
-      ...base, name: 'office: Wald, New York, Vienna, RESTRICTED, pages snatched', from: CUT.s8, to: CUT.s11, in: 'flash',
-      T: [CUT.s8, 20.85, 21.5, W.newYork + 0.05, W.fled + 0.08, 24.7, 25.9, 26.6, STAMP_T - 0.06, 28.0, 29.0, 30.4, CUT.s11],
-      pos: [[-1.75, 1.3, 4.95], [-1.1, 1.5, 4.9], [-0.1, 1.7, 4.5], [0.75, 1.8, 4.3], [1.5, 1.2, 4.5], [1.6, 1.0, 4.1],
-        [-1.7, 1.75, 2.9], [-1.35, 2.3, 2.25], [-1.05, 2.7, 1.7], [-0.9, 2.6, 1.5], [0.95, 1.75, 2.4], [0.65, 1.8, 2.1], [0.4, 1.86, 1.85]],
-      look: [[-2.6, 1.24, 0.63], [-1.6, 1.3, -0.3], [-0.2, 1.45, -1.5], [-0.05, 1.9, -2.6], [1.78, 0.22, 1.7], [1.8, 0.18, 1.7],
-        [0.0, 1.2, -1.3], [-0.03, 1.1, -1.25], [-0.1, 0.96, -1.12], [-0.1, 0.94, -1.1], [-0.5, 1.22, -1.3], [-0.55, 1.26, -1.3], [-0.6, 1.3, -1.35]],
-      fov: [30, 30, 30, 30, 30, 30, 38, 40, 40, 40, 37, 36, 36],
-      focus: [4.2, 5.2, 6.0, 6.3, 3.0, 2.55, 4.37, 3.83, 3.49, 3.24, 4.0, 3.64, 3.34], K: [44, 40, 34, 22, 50, 56, 40, 40, 40, 40, 44, 44, 44],
-    },
-    { // he has got up and gone to the chart: the one join inside the office
-      ...base, name: 'office: the clean engines', from: CUT.s11, to: CUT.s12, in: 'whip', dir: 1,
-      T: [CUT.s11, 33.4, W.everyPlane + 0.1, CUT.s12],
-      pos: [[0.5, 1.5, 3.7], [0.85, 1.55, 3.2], [1.3, 1.78, 2.75], [1.55, 1.92, 2.45]],
-      look: [[1.7, 1.3, 0.0], [1.8, 1.35, -0.1], [2.0, 1.72, -0.2], [2.1, 1.95, -0.25]],
-      fov: 32, focusOn: [1.9, 1.5, -0.2], K: 40,
-    },
-    { // the memo, the model, the rings
-      ...base, mood: OFFICE_LATE, name: 'office: memo and model', from: CUT.s17, to: CUT.s18, in: 'flash',
-      T: [CUT.s17, 58.7, 59.9, CUT.s18],
-      pos: [[-0.2, 1.95, 0.55], [-0.08, 1.9, 0.62], [0.5, 1.62, 1.0], [0.7, 1.48, 1.3]],
-      look: [[-0.2, 0.92, -0.44], [-0.14, 0.96, -0.46], [0.34, 1.14, -0.46], [0.42, 1.2, -0.45]],
-      fov: 36, focus: [1.45, 1.45, 1.6, 1.85], K: 42,
-    },
-  ];
+  // ---- the flight (positions in this place's space) ----
+  const shots = [{
+    // ONE flight: door plate -> Wald writing -> the skyline -> the Vienna suitcase -> the stamp from above -> the snatched
+    // pages -> back with Wald as he crosses to the easel -> the chart's clean engines -> his taps and the card -> his question
+    name: 'office: Wald, New York, RESTRICTED, pages snatched, the clean engines', from: CUT.s4, to: CUT.s5, in: 'flash',
+    mood: OFFICE_MOOD, shadow: 8.5, hazeD: 0.018, band: 0.03,
+    T: [CUT.s4, W.wald, W.wald + 0.65, W.newYork + 0.05, W.fled + 0.08, W.fled + 0.9, W.officially + 0.35, STAMP_T - 0.66, STAMP_T - 0.06,
+      W.colleagues - 0.32, W.page - 0.34, W.snatched - 0.38, W.snatched + 0.75, W.noticed + 0.3, W.count + 0.1, T_AIM, W.home, CUT.s5],
+    pos: [[-1.75, 1.3, 4.95], [-1.1, 1.5, 4.9], [-0.1, 1.7, 4.5], [0.75, 1.8, 4.3], [1.5, 1.2, 4.5], [1.6, 1.0, 4.1],
+      [-1.7, 1.75, 2.9], [-1.35, 2.3, 2.25], [-1.05, 2.7, 1.7], [-0.9, 2.6, 1.5], [0.95, 1.75, 2.4], [0.65, 1.8, 2.1], [0.55, 1.75, 2.5],
+      [0.5, 1.65, 3.2], [1.2, 1.6, 3.4], [1.0, 1.6, 4.2], [0.85, 1.7, 4.0], [0.8, 1.55, 3.0]],
+    look: [[-2.6, 1.24, 0.63], [-1.6, 1.3, -0.3], [-0.2, 1.45, -1.5], [-0.05, 1.9, -2.6], [1.78, 0.22, 1.7], [1.8, 0.18, 1.7],
+      [0.0, 1.2, -1.3], [-0.03, 1.1, -1.25], [-0.1, 0.96, -1.12], [-0.1, 0.94, -1.1], [-0.5, 1.22, -1.3], [-0.55, 1.26, -1.3], [0.2, 1.15, -1.3],
+      [1.1, 1.1, -0.9], [1.85, 1.35, -0.1], [1.7, 1.3, 0.0], [1.65, 1.35, 0.0], [1.45, 1.35, 0.1]],
+    fov: [30, 30, 30, 30, 30, 30, 38, 40, 40, 40, 37, 36, 36, 36, 36, 38, 36, 36],
+    focus: [4.2, 5.2, 6.0, 6.3, 3.0, 2.55, 4.37, 3.83, 3.49, 3.24, 4.0, 3.64, 3.9, 4.05, 3.57, 4.0, 3.8, 2.75],
+    K: [44, 40, 34, 22, 50, 56, 40, 40, 40, 40, 44, 44, 44, 44, 40, 40, 40, 44],
+  }];
+  return { g, update, shots };
 }

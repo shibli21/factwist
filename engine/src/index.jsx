@@ -1,6 +1,6 @@
 // Registers every folder in ../../videos that has a video.js, and every test scene in ./gym. Nothing here needs editing.
 // A video's composition id is its folder name without the number ("005-missing-bullet-holes" -> "missing-bullet-holes");
-// its size comes from its look (Glossy Toy 1080x1920, Painted Cel 720x1280) unless it gives width and height.
+// its size comes from its look (Glossy Toy, 1080x1920) unless it gives width and height.
 import React from 'react';
 import { registerRoot, Composition } from 'remotion';
 import { makeClip, lookOf } from './kit/stage/stage.jsx';

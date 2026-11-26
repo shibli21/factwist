@@ -1,6 +1,6 @@
 # Factwist house style: Glossy Toy
 
-The fixed look of every Factwist video from `005-missing-bullet-holes` on. The user approved it on 2026-11-26 ("definitely the new look is better"), with one change: keep the first house style's long shots. The pipeline that uses it is in `CLAUDE.md`. Videos 001 to 004 and 006 to 015 use the earlier look, described in `docs/house-style-painted-cel.md`; they are not remade.
+The fixed look of every Factwist video; `005-missing-bullet-holes` is the worked example. The user approved it on 2026-11-26 ("definitely the new look is better"), with one change: keep the first house style's long shots. The pipeline that uses it is in `CLAUDE.md`. Every earlier video was remade in it on 2026-11-26 and the earlier Painted Cel look was removed; it must not come back.
 
 In one line: **a glossy, physically lit toy world with no outlines, peopled by flat two-tone stickmen with a near-black ink line, filmed in one long flight per place.**
 

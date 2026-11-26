@@ -1,0 +1,124 @@
+# Builder brief: one Factwist video in the house style of 005
+
+The brief given to each builder (an agent or a person) that builds one video's picture and cue sheet. The
+pipeline itself is `CLAUDE.md`; this file only says what a builder does, in what order, and what it must not touch.
+
+## The rule this brief exists for
+
+Every video on the channel matches `videos/005-missing-bullet-holes` in **style** (user's decision, 2026-11-26):
+
+- the **Glossy Toy** look (`look: 'toy'`, 1080x1920): a glossy, physically lit toy world with no outlines;
+- the **3D stickman actor framework** (`import { makeCast, makeStickman } from '@kit/actor'`): flat two-tone
+  stickmen with the near-black ink line, directed one line per action on narration words;
+- **one long camera flight per place**, joined only when the place or the time changes (`whip`, `flash`, `cut`);
+- pill labels on their words, signs in the world, burned captions, the cue-sheet mix with the music bed.
+
+Copy 005's style, never its content: no bombers, no Wald, no airfield, no chart unless the story itself needs one.
+
+**No legacy.** The earlier Painted Cel look and its kit (`kit.js`, `char.js`, `post.js`, `stage/painted.js`) were
+deleted on 2026-11-26. Never recreate them, never read or copy the Painted Cel place files of 001 to 015 from git
+history, never set `look: 'painted'`. Everything is built with `engine/src/kit/toy/`, `engine/src/kit/actor/` and
+`engine/src/kit/stage/`.
+
+## Already done before you start
+
+- The script is locked: `voiceover.txt`. Never change a word.
+- The narration is made in the locked Fenrir style: `audio/voiceover.raw.wav` (never delete it), `audio/voiceover.wav`,
+  `sentence_times.json` (every word's time), and `fps` and `frames` in `timing.json`.
+- **Never run anything that makes a narration request.** `narrate.py` makes none while the raw take exists, but there
+  is no reason to run it at all.
+
+## Two-phase build (when the narration is not made yet)
+
+The narration is limited to 10 Gemini requests a day, so a builder may start before its take exists.
+
+- **Phase 1, before narration.** Estimate word times at 218 words a minute from `voiceover.txt` (count words with a
+  script, first word at 0.0 s), and set `frames` to round((words / 218 * 60 + 0.5) * 30). Fill `W` and `CUT` from these
+  estimates, and keep the names of the `W` keys tied to words, so they can be retimed later. Do everything except the
+  sound: facts, `script.md`, the places, the acting, the flights, stills against the quality bar, a motion test,
+  `youtube.md`. Write in `script.md` that the times are estimates. Report, and say "phase 1 done".
+- **Phase 2, once `audio/voiceover.wav` and `sentence_times.json` exist** (the orchestrator tells you): put the real
+  word times into `W` and `CUT` (`narrate.py` has already set `frames`; keep it), adjust any hard-coded time literals,
+  re-check stills at every beat, write `sounds.py` and check it, make the thumbnail, clean up, report.
+
+## Read first
+
+1. `CLAUDE.md` (all of it), `docs/house-style.md`, `GLOSSARY.md`.
+2. 005, the worked example: `scene.js`, `timing.json`, `places/airfield.js` (every part of the kit and the timeline),
+   `places/office.js` (an interior with seated people), `places/sky.js`, `places/reveal.js` (the mechanism cutaway:
+   `xray`, labels), `bomber.js` (a hero prop with 8+ kinds of small part), `sounds.py`, `script.md`, `youtube.md`.
+3. The kit: `engine/src/kit/toy/` (`mat.js`, `parts.js`, `env.js`, `fx.js`, `labels.js`, `furniture.js`),
+   `engine/src/kit/actor/` (`index.js`, `timeline.js`, `actions.js`, `face.js`, `wardrobe.js`, `skins/stick.js`),
+   `engine/src/kit/stage/` (`world.js`, `flight.js`).
+4. Your video: `breakdown.md` if it has one (it is the plan), `voiceover.txt`, `sentence_times.json`.
+
+## Steps
+
+1. **Facts.** If `breakdown.md` has no fact map, check every date, name and number in the words on the web
+   (WebSearch, then WebFetch the pages; never trust a snippet for a number). If a locked word is wrong, do not change
+   it: write it under "Wording to watch" in `script.md` and say so in your report.
+2. **`script.md`**: title, format, hook formula, words, narration (Fenrir, length), status; the beat table with the real
+   times from `sentence_times.json`; the rulebook check; the fact map (claim | status | sources with URLs); left out on
+   purpose; wording to watch; then one **card per place**: purpose, hero prop, what each person does on which word,
+   the flight, foreground / midground / background dressing, light, labels.
+3. **`timing.json`**: fill `W` (named word times, from `sentence_times.json`) and `CUT` (place changes, each in the gap
+   between two sentences; `end` = frames / fps). Keep `fps` and `frames`. Aim for 6 to 10 place visits. Never put two
+   shots of the same place back to back unless the time jumps (then say why in the card).
+4. **Build**: rename `video.pending.js` to `video.js` (or copy `engine/template/video.js`); it must be
+   `{ look: 'toy', fps, frames, buildWorld }`. `scene.js` = `makeWorld({ look: 'toy', places: [...] })`. One file per place
+   in `places/`; video-local props in their own module beside them (like 005's `bomber.js`).
+   - World: hero prop with 8+ kinds of small part and trim; three depth layers; 12+ dressing props; textured ground
+     with scatter; a `MOOD` from `env.js` with `sunAt`; depth of field (`focus`/`focusOn`, `K`, `band`); effects from
+     `fx.js`; `signTex` signs for places, dates and names; pill labels on their words.
+   - People: `makeStickman` with `costume` (plain, suit, uniform, overalls, flight, labcoat, with colours), `hat`
+     (peaked, cap, flight, fedora, helmet, topper), `hair`, `hairColor`, `glasses`, `moustache`, `scarf`. One line per
+     action, timed to `W`. 35 to 50% of frame height when they act. The face visible at its line, `.says(dur)` on a
+     spoken line. Walk people in and out; nothing pops inside a flight.
+   - Everything is a pure function of `t`: no `Math.random`, clocks or per-frame accumulation.
+5. **Shared kit.** You may add a reusable prop, effect or action. Other builders work at the same time, so: never change
+   the behaviour or signature of anything that exists (005 and the other videos depend on it); only add new exports;
+   edit shared kit files with small `Edit` calls, never by rewriting the whole file; run `bun test` in `engine/` after an
+   actor change. When unsure, keep it in your own video folder.
+6. **Stills** (in `engine/`): `node tools/stills.mjs NNN-slug --scale 0.5 <frame> <frame> ...` bundles only your
+   video and writes `out/stills/` and `out/sheet.jpg`. Put many frames in one call (the graphics card is shared).
+   Check every flight at each beat and between beats; open the sheet and single stills (the Read tool shows
+   images). Fix everything in the "What goes wrong" table of `docs/house-style.md`, and re-check, until it is clean.
+7. **Motion test**: render 3 s of a flight where someone acts:
+   `FACTWIST_ONLY=NNN-slug bunx remotion render src/index.jsx <id> ../videos/NNN-slug/out/test.mp4 --frames=A-B --gl=angle --scale=0.5`
+   then pull six frames out with ffmpeg and look at them.
+8. **Sound**: `sounds.py` in the pattern of 005's. Library sounds only (`.claude/skills/directing-stickman-videos/assets/b-audio-library/`,
+   `catalog.json`); no ElevenLabs generation. A video restyled from an older version may reuse what is already in its
+   `audio/sfx/` (`m.sfx / "name.mp3"`). The music bed `music/bgm-decisions.mp3` from the first second to the last, about
+   -24 dB, up to about -17 at the disaster, back to -24 under the reveal. A swish on every whip. Check it with
+   `python engine/tools/mix.py NNN-slug --wav-only` (from the root). **Never run `mix.py` without `--wav-only`** and never
+   run `render.mjs`: the full render is queued centrally.
+9. **Publish files**: `audio/CREDITS.md`; `youtube.md` like 005's (title under 50 characters, description with the
+   Kevin MacLeod credit line, tags, settings, pinned source). Make the thumbnail:
+   `node tools/thumbnail.mjs NNN-slug --frame N --text "LINE ONE|LINE *TWO*"` (in `engine/`), and put the exact
+   command you used in `youtube.md`.
+10. **Clean up**: delete `out/stills/`, `out/sheet.jpg`, `out/test.mp4` and `out/.build/` leftovers. Keep `out/thumbnail.jpg`.
+
+## The quality bar (faults found in the first finished renders)
+
+Before reporting, look at a sheet of one frame per second over the whole video and hold every frame to 005:
+- **Faces, not backs of heads.** Anyone on screen shows the face (front or three-quarter), above all while they act or
+  speak. A back of a head reads as a black blob. Turn the actor or put the camera on the face side.
+- **No murky frames.** People and hero prop lit by the sun (`sunAt` turned for the camera); no back-lit silhouettes,
+  no near-black frames. Mean luma about 0.33 to 0.42.
+- **Rich rooms.** Every interior has three depth layers and 12+ dressing props, like 005's office; no bare walls.
+- **The reveal is a built, lit, in-world cutaway** (like 005's reveal: a glossy model, x-ray or cut-open, moving
+  parts, pills on their words, the camera orbiting), never a flat disc or a diagram drawn on a plane.
+- **Framing.** People 35 to 50% of frame height when they act, never cut by the frame edge at their beat; the camera
+  always aims at the beat, never at dressing.
+
+## Shared machine
+
+Several builders share one PC whose C: drive is nearly full. Delete stills, sheets and test renders as soon as you
+have looked at them. `stills.mjs` deletes its own webpack bundle; a CLI still or render leaves one in Temp. If a bundle
+fails with a webpack cache error ("reading 'call'"), another builder collided with you: retry. Run `mix.py` with
+`< /dev/null` when you background it.
+
+## Report (short)
+
+Places and shots (with their joins), the kit additions, what you checked (which frames, the motion test), what nobody has
+done (watched it in motion at full length, listened to it), weak spots, and any fact you could not confirm.

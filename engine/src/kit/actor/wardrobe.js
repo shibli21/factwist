@@ -122,6 +122,46 @@ const PAINT = {
     for (const y of [300, 380, 460]) dot(c, MID + 30, y, 11, '#d9d2c2');
     poly(c, [[MID + 150, 210], [MID + 258, 204], [MID + 258, 300], [MID + 150, 306]], null, 5);
   },
+  // a long wrap-over robe with a cloth sash and a trimmed edge (added for 011, old Persia)
+  // o: { color, sash, trim }
+  robe(c, o) {
+    const cloth = o.color || '#7a4a8a', sash = o.sash || '#e0a832', trim = o.trim || '#efe4cc';
+    c.fillStyle = cloth; c.fillRect(0, 0, CW, CH);
+    c.fillStyle = shadeHex(cloth, -0.05);
+    for (let x = 0; x < CW; x += 96) c.fillRect(x, 0, 30, CH); // soft folds
+    poly(c, [[MID - 110, 0], [MID + 110, 0], [MID + 40, 140]], o.shirt || trim, 0);
+    // the wrap-over front edge with its trim, from the right shoulder down to the left hip
+    poly(c, [[MID + 110, 0], [MID + 150, 0], [MID - 120, CH], [MID - 170, CH]], trim, 5);
+    c.fillStyle = sash; c.fillRect(0, 330, CW, 66);
+    line(c, 5); c.beginPath(); c.moveTo(0, 330); c.lineTo(CW, 330); c.moveTo(0, 396); c.lineTo(CW, 396); c.stroke();
+    poly(c, [[MID + 60, 392], [MID + 110, 392], [MID + 128, 500], [MID + 74, 486]], sash, 5); // sash ends
+    poly(c, [[MID + 96, 392], [MID + 150, 392], [MID + 178, 486], [MID + 126, 496]], shadeHex(sash, -0.08), 5);
+  },
+  // an older lady's printed dress with a round white collar and a brooch, under an open cardigan (added for 017)
+  // o: { color (dress), print (its small flowers), cardigan (colour, or false for none), collar, brooch }
+  dress(c, o) {
+    const dress = o.color || '#5f7fb0', print = o.print || '#f3e6c8', card = o.cardigan === undefined ? '#b0485a' : o.cardigan;
+    c.fillStyle = dress; c.fillRect(0, 0, CW, CH);
+    for (let y = 40; y < CH; y += 58) for (let x = (y / 58) % 2 ? 30 : 0; x < CW; x += 60) { // tiny four-petal flowers
+      c.fillStyle = print;
+      for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(x + Math.cos(k * 1.571) * 7, y + Math.sin(k * 1.571) * 7, 6, 0, 6.2832); c.fill(); }
+      c.fillStyle = shadeHex(dress, -0.12); c.beginPath(); c.arc(x, y, 4, 0, 6.2832); c.fill();
+    }
+    line(c, 5); c.beginPath(); c.moveTo(0, 360); c.lineTo(CW, 360); c.stroke(); // waist seam
+    if (card) {
+      for (const s of [-1, 1]) { // the open cardigan: two fronts, ribbed edges, buttons on one side
+        const front = [[MID + s * 120, 0], [MID + s * (CW / 2), 0], [MID + s * (CW / 2), CH], [MID + s * 150, CH], [MID + s * 110, 240]];
+        poly(c, front, card, 6);
+        c.strokeStyle = shadeHex(card, -0.1); c.lineWidth = 4;
+        for (let x = 0; x < 24; x++) { c.beginPath(); c.moveTo(MID + s * (200 + x * 26), 0); c.lineTo(MID + s * (200 + x * 26), CH); c.stroke(); }
+        poly(c, [[MID + s * 120, 0], [MID + s * 150, 0], [MID + s * 138, 240], [MID + s * 178, CH], [MID + s * 150, CH], [MID + s * 110, 240]], shadeHex(card, 0.06), 4);
+      }
+      for (const y of [290, 370, 450]) dot(c, MID + 160, y, 11, '#efe4cc');
+    }
+    // round collar and a brooch
+    for (const s of [-1, 1]) poly(c, [[MID, 6], [MID + s * 20, 4], [MID + s * 120, 8], [MID + s * 132, 62], [MID + s * 96, 104], [MID + s * 30, 96]], o.collar || '#fbf7ee', 5);
+    dot(c, MID, 132, 16, o.brooch || BRASS);
+  },
 };
 function shadeHex(hex, amt) {
   const c = new THREE.Color(hex);
@@ -289,6 +329,79 @@ export const HATS = {
     const g = new THREE.Group();
     g.add(part(lathe([[1.34, 0.26], [1.36, 0.3], [1.1, 0.42], [1.04, 0.8], [0.74, 1.1], [0.3, 1.2], [0, 1.21]], R), paint(o.color || '#5c6540', { roughness: 0.5, clearcoat: 0.3 }), lw));
     g.rotation.x = -0.1;
+    return g;
+  },
+  // 1830s bell-topped shako: tall felt crown wider at the top, glossy visor, brass plate, chin chain, ball tuft
+  // o: { color, plate, tuft, band }
+  shako(R, o, lw) {
+    const g = new THREE.Group(), felt = o.color || '#1d1c24';
+    g.add(part(lathe([[0.97, 0.3], [0.99, 0.5], [1.06, 1.3], [1.12, 1.62], [1.1, 1.68], [0, 1.7]], R), matte(felt, 0.6), lw));
+    const top = part(new THREE.CylinderGeometry(R * 1.13, R * 1.13, R * 0.08, 40, 1, true), matte(o.band || '#2a2832', 0.4), 0);
+    top.position.y = R * 1.6;
+    g.add(top);
+    const v = part(visor(R, 0.9, 1.34, 0.8, 0.035), matte('#17161c', 0.3), lw);
+    v.position.set(0, R * 0.36, R * 0.02);
+    v.rotation.x = 0.14;
+    g.add(v);
+    const plate = part(new THREE.SphereGeometry(R * 0.26, 18, 12), metal(o.plate || BRASS, 0.2), lw * 0.7);
+    plate.scale.set(0.9, 1.15, 0.28);
+    plate.position.set(0, R * 1.0, R * 1.08);
+    plate.rotation.x = -0.05;
+    g.add(plate);
+    const chain = part(new THREE.TorusGeometry(R * 0.98, R * 0.03, 6, 24, 2.2), metal(BRASS, 0.25), 0);
+    chain.rotation.set(Math.PI / 2, 0, Math.PI / 2 - 1.1);
+    chain.position.y = R * 0.34;
+    g.add(chain);
+    const tuft = part(new THREE.SphereGeometry(R * 0.2, 16, 12), matte(o.tuft || '#2f5a3c', 0.9), lw * 0.7);
+    tuft.position.set(0, R * 1.86, R * 0.55);
+    g.add(tuft);
+    g.rotation.x = -0.06;
+    g.position.y = R * 0.04;
+    return g;
+  },
+  // wrapped cloth turban: a soft crown with three tilted wraps and a knot at the front (added for 011, old Persia)
+  // o: { color, wrap (the wraps' colour), knot }
+  turban(R, o, lw) {
+    const g = new THREE.Group(), cloth = o.color || '#efe4cc', wrap = o.wrap || cloth;
+    g.add(part(lathe([[1.0, 0.2], [1.1, 0.45], [1.15, 0.8], [1.06, 1.15], [0.78, 1.42], [0.32, 1.56], [0, 1.57]], R), matte(cloth, 0.9), lw));
+    [[0.4, 1.1, 0.1], [0.74, 1.13, -0.13], [1.06, 1.0, 0.15]].forEach(([y, r, tilt]) => {
+      const w = part(new THREE.TorusGeometry(R * r, R * 0.1, 10, 36), matte(wrap, 0.9), lw * 0.8);
+      w.rotation.set(Math.PI / 2 + tilt, 0, tilt * 0.5);
+      w.position.y = R * y;
+      g.add(w);
+    });
+    const knot = part(new THREE.SphereGeometry(R * 0.17, 14, 10), matte(o.knot || wrap, 0.85), lw * 0.7);
+    knot.scale.set(1.1, 0.8, 0.6);
+    knot.position.set(0, R * 0.76, R * 1.17);
+    g.add(knot);
+    g.rotation.x = -0.08;
+    return g;
+  },
+  // welder's helmet (added for 015): a headband and a dark shield with a smoked window, hinged at the temples.
+  // o: { color, down (true = shield over the face; default up, so the face shows) }
+  welder(R, o, lw) {
+    const g = new THREE.Group(), col = o.color || '#2a2c34';
+    const band = part(new THREE.TorusGeometry(R * 1.02, R * 0.07, 8, 32), matte('#3a3036', 0.7), lw * 0.6);
+    band.rotation.x = Math.PI / 2;
+    band.position.y = R * 0.35;
+    g.add(band);
+    const hinge = new THREE.Group();
+    hinge.position.y = R * 0.35;
+    const shield = part(new THREE.SphereGeometry(R * 1.16, 32, 16, Math.PI / 2 - 1.05, 2.1, 0.55, 1.5), paint(col, { roughness: 0.45, clearcoat: 0.4, side: THREE.DoubleSide }), lw);
+    shield.position.y = -R * 0.35;
+    hinge.add(shield);
+    const win = part(new THREE.BoxGeometry(R * 0.62, R * 0.26, R * 0.06), paint('#1c5a3a', { roughness: 0.1, clearcoat: 1 }), lw * 0.5);
+    win.position.set(0, -R * 0.18, R * 1.15);
+    hinge.add(win);
+    for (const s of [-1, 1]) {
+      const pin = part(new THREE.CylinderGeometry(R * 0.12, R * 0.12, R * 0.08, 12), metal(BRASS, 0.25), 0);
+      pin.rotation.z = Math.PI / 2;
+      pin.position.set(s * R * 1.1, 0, 0);
+      hinge.add(pin);
+    }
+    hinge.rotation.x = o.down ? 0 : -1.5;
+    g.add(hinge);
+    g.userData.hinge = hinge;
     return g;
   },
   // top hat

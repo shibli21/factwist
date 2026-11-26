@@ -489,3 +489,115 @@ export function propDisc(r = 1.44, color = '#24262e', { tip = '#f0b83a', opacity
   g.add(mesh);
   return { g, update(t) { mesh.rotation.x = (t * turn) % (Math.PI * 2); } };
 }
+
+// ---- shatter -------------------------------------------------------------------
+// Glass bursting into powder: hundreds of tiny glassy shards fly out, spin, fall and settle on a floor, a few of them
+// glinting, inside a soft white cloud of glass dust. Added for 009 (Prince Rupert's drop); works for any breaking glass.
+//   const sh = shatter(); scene.add(sh.g);
+//   sh.burst(t0, [x,y,z], { count, size, speed, life, gravity, dir, cone, floor, color, seed, dust, dustColor, dustSize, along })
+//       size    a shard's span in m (each gets 40 to 100% of it)     speed  m/s at the start (25 to 100% of it)
+//       life    seconds a shard stays after it lands (then it shrinks away; Infinity = it stays on the floor)
+//       floor   the height it lands on (default pos[1] - 0.5)       dir/cone as for sparks
+//       dust    puffs in the glass-dust cloud (0 = none)             along: [x,y,z] spreads the start points along a
+//               line from pos to pos + along (a whole drop going at once, not one point)
+//   Register every burst before the first update(t). Pure function of t.
+export function shatter({ order = 6 } = {}) {
+  const list = [], g = new THREE.Group(), dustK = puffs({ order });
+  g.add(dustK.g);
+  let IM = null, X = null, total = 0;
+  const geo = new THREE.TetrahedronGeometry(1, 0);
+  const mat = new THREE.MeshPhysicalMaterial({ color: '#e4f6ff', roughness: 0.04, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 2.6, emissive: '#8fcfff', emissiveIntensity: 0.25, transparent: true, opacity: 0.9 });
+  const api = {
+    g,
+    burst(t0, pos, o = {}) {
+      if (IM) throw new Error('shatter: register every burst before the first update');
+      const { count = 160, size = 0.02, speed = 2.4, life = 1.6, gravity = 9.8, dir = null, cone = 1, floor = pos[1] - 0.5, seed = list.length + 1, dust = 9, dustColor = '#eef3f6', dustSize = size * 16, along = null } = o;
+      const r = rng(seed * 811 + 5), parts = [], D = dir ? new THREE.Vector3(...dir).normalize() : null, k = 2.4;
+      for (let i = 0; i < count; i++) {
+        const th = r() * 6.283, cz = r() * 2 - 1, sx = Math.sqrt(1 - cz * cz);
+        _d.set(sx * Math.cos(th), cz, sx * Math.sin(th));
+        if (D) _d.multiplyScalar(cone).addScaledVector(D, 1 - cone * 0.5).normalize();
+        const v = speed * (0.25 + 0.75 * r()), u = along ? r() : 0;
+        const p0 = [pos[0] + (along ? along[0] * u : 0), pos[1] + (along ? along[1] * u : 0), pos[2] + (along ? along[2] * u : 0)];
+        const vel = [_d.x * v, _d.y * v, _d.z * v];
+        // when it reaches the floor (worked out once, here, by bisection on the closed-form path)
+        const yAt = (a) => p0[1] + (vel[1] * (1 - Math.exp(-k * a))) / k - 0.5 * gravity * a * a;
+        let lo = 0, hi = 4;
+        if (yAt(hi) > floor) hi = 1e9; else for (let n = 0; n < 30; n++) { const m = (lo + hi) / 2; if (yAt(m) > floor) lo = m; else hi = m; }
+        const s = size * (0.4 + 0.6 * r());
+        parts.push({ p0, vel, land: hi, s, sc: [s, s * (0.15 + 0.15 * r()), s * (0.5 + 0.5 * r())], ax: new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize(), spin: 8 + r() * 26, rot0: r() * 6.283, glint: r() < 0.22 ? r() * 0.9 : -1 });
+      }
+      list.push({ t0, parts, life, k, gravity, floor, base: total });
+      total += count;
+      if (dust) {
+        dustK.burst(t0, pos, { count: dust, size: dustSize, spread: dustSize * 0.9, life: 2.4, rise: 0.05, color: [dustColor, '#cfd6dc'], opacity: 0.55, seed: seed * 3 + 1, flash: dustSize * 0.35, flashColor: '#f4fbff', hold: 0.35 });
+        if (along) dustK.burst(t0 + 0.02, [pos[0] + along[0] * 0.6, pos[1] + along[1] * 0.6, pos[2] + along[2] * 0.6], { count: Math.ceil(dust / 2), size: dustSize * 0.8, spread: dustSize * 0.7, life: 2.0, rise: 0.04, color: [dustColor, '#cfd6dc'], opacity: 0.45, seed: seed * 3 + 2 });
+      }
+      return api;
+    },
+    update(t) {
+      if (!IM) {
+        IM = new THREE.InstancedMesh(geo, mat, Math.max(1, total));
+        IM.frustumCulled = false;
+        IM.castShadow = false;
+        IM.receiveShadow = false;
+        X = sprites(Math.max(1, total), { map: starTex(), additive: true, shade: 0, order: order + 2, pull: 0.02 });
+        g.add(IM, X.mesh);
+      }
+      X.begin();
+      for (const b of list) {
+        const age = t - b.t0;
+        b.parts.forEach((p, i) => {
+          const idx = b.base + i;
+          if (age <= 0 || age > p.land + b.life) { IM.setMatrixAt(idx, ZERO); return; }
+          const a = Math.min(age, p.land), e = (1 - Math.exp(-b.k * a)) / b.k;
+          _a.set(p.p0[0] + p.vel[0] * e, Math.max(b.floor, p.p0[1] + p.vel[1] * e - 0.5 * b.gravity * a * a), p.p0[2] + p.vel[2] * e);
+          const fade = Number.isFinite(b.life) ? 1 - smooth((age - p.land - b.life * 0.6) / (b.life * 0.4)) : 1;
+          _q.setFromAxisAngle(p.ax, p.rot0 + p.spin * Math.min(a, 0.6) + p.spin * 0.3 * Math.max(0, Math.min(a, p.land) - 0.6));
+          IM.setMatrixAt(idx, _m.compose(_a, _q, _s.set(p.sc[0] * fade, p.sc[1] * fade, p.sc[2] * fade)));
+          if (p.glint >= 0) { // a short sparkle while it flies, at its own moment
+            const u = (age - p.glint * Math.min(1, p.land)) / 0.16;
+            if (u > 0 && u < 1) { const k2 = Math.sin(Math.PI * u); X.put(_a.x, _a.y, _a.z, p.s * 9 * k2, p.rot0, 5, 5.4, 6, k2); }
+          }
+        });
+      }
+      IM.instanceMatrix.needsUpdate = true;
+      X.end();
+      dustK.update(t);
+    },
+  };
+  return api;
+}
+
+// ---- star field -------------------------------------------------------------------
+// A clear night sky full of stars: soft glowing points spread over the upper sky, brighter than white so the bloom
+// gives the big ones a halo, each twinkling a little at its own rate. Added for 011 (desert nights); works for any night.
+//   const st = starField({ count, radius, size, seed, low, gain, color });  place.add(st.g)
+//   st.update(t, center)   center: where the camera is, in the space st.g sits in (the sky follows the camera)
+//       count   stars             radius  how far away they sit (keep it under the camera's far plane, 900)
+//       size    span of a big star in m at that radius     low  lowest elevation, 0..1 of the way up (0 = horizon)
+//       gain    brightness        color   one colour or a list the stars pick from
+// Pure function of t.
+export function starField({ count = 1400, radius = 600, size = 2.6, seed = 7, low = 0.04, gain = 3.2, color = ['#ffffff', '#dfe8ff', '#fff0d6', '#cfe0ff'] } = {}) {
+  const r = rng(seed), list = [], cols = (Array.isArray(color) ? color : [color]).map((c) => new THREE.Color(c));
+  for (let i = 0; i < count; i++) {
+    const az = r() * 6.283, el = Math.asin(low + (1 - low) * Math.pow(r(), 0.8)), m = Math.pow(r(), 3.2); // most stars are faint
+    list.push({ p: [Math.cos(az) * Math.cos(el) * radius, Math.sin(el) * radius, Math.sin(az) * Math.cos(el) * radius], s: size * (0.22 + 0.78 * m), b: 0.35 + 0.65 * m, c: cols[i % cols.length], f: 1.5 + r() * 4, ph: r() * 6.283 });
+  }
+  const S = sprites(count, { map: softTex(), additive: true, shade: 0, order: -5 });
+  S.mesh.renderOrder = -5;
+  const g = new THREE.Group();
+  g.add(S.mesh);
+  return {
+    g,
+    update(t, center) {
+      if (center) g.position.set(center.x ?? center[0], center.y ?? center[1], center.z ?? center[2]);
+      S.begin();
+      for (const o of list) {
+        const k = o.b * gain * (0.8 + 0.2 * Math.sin(t * o.f + o.ph));
+        S.put(o.p[0], o.p[1], o.p[2], o.s, 0, o.c.r * k, o.c.g * k, o.c.b * k, 1);
+      }
+      S.end();
+    },
+  };
+}

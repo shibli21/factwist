@@ -46,8 +46,12 @@ def load_preset(name=None):
 
 def transcribe(wav):
     from faster_whisper import WhisperModel
+    import numpy as np
     model = WhisperModel("base.en", device="cpu", compute_type="int8")
-    segments, _ = model.transcribe(str(wav), word_timestamps=True)
+    # decode with ffmpeg ourselves (16 kHz mono float), so the transcriber does not depend on PyAV's version
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         check=True, capture_output=True).stdout
+    segments, _ = model.transcribe(np.frombuffer(pcm, dtype=np.float32), word_timestamps=True)
     words = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)} for s in segments for w in s.words]
     sentences, cur = [], []
     for w in words:
@@ -67,18 +71,23 @@ def norm(text):
 def story_start(words, script, direction="", n=5):
     """Time (s) where the script's first words begin in a transcript that may open with the spoken direction.
 
-    words: [{"w", "s", "e"}]. Looks for the window of n transcript words that best matches the script's first
-    n words, starting no earlier than 60% of the way through the direction's length."""
+    words: [{"w", "s", "e"}]. Every window of n transcript words that matches the script's first n words well
+    (ratio 0.6 or more) is a candidate start. Gemini speaks all of the direction, only its last words ("only the
+    story"), none of it, or even the first sentence, then the direction, then the whole script; so the candidate
+    whose following words best match the WHOLE script wins (the earliest on a tie). `direction` is kept for callers."""
     heard = [(norm(w["w"]) or [""])[0] for w in words]
-    want = norm(script)[:n]
-    first = int(0.6 * len(norm(direction)))
-    best, at = 0.0, None
-    for i in range(first, max(first, len(heard) - n) + 1):
+    full = norm(script)
+    want = full[:n]
+    first, cands = 0.0, []
+    for i in range(0, max(0, len(heard) - n) + 1):
         r = difflib.SequenceMatcher(None, want, heard[i:i + n]).ratio()
-        if r > best + 1e-9:
-            best, at = r, i
-    if at is None or best < 0.6:
-        raise ValueError(f"could not find the script's opening words (best match {best:.2f})")
+        first = max(first, r)
+        if r >= 0.6:
+            cands.append(i)
+    if not cands:
+        raise ValueError(f"could not find the script's opening words (best match {first:.2f})")
+    score = lambda i: difflib.SequenceMatcher(None, full, heard[i:i + len(full) + 10], autojunk=False).ratio()
+    at = max(cands, key=lambda i: (round(score(i), 3), -i))
     return max(0.0, words[at]["s"] - 0.05)
 
 
@@ -102,7 +111,7 @@ def set_length(vdir, narration_s):
     t = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     fps = t.get("fps", 30)
     t = {"fps": fps, "frames": frames_for(narration_s, fps), "W": t.get("W", {}), "CUT": t.get("CUT", {})}
-    f.write_text(json.dumps(t, indent=2) + "\n", encoding="utf-8")
+    f.write_text(json.dumps(t, indent=2) + "\n", encoding="utf-8", newline="\n")
     return t["frames"]
 
 
@@ -178,11 +187,11 @@ def main():
         raw_mp3.unlink(missing_ok=True)
     else:
         request = audio / f"voiceover{sfx}.request.txt"
-        request.write_text((p["direction"] + "\n\n" if p.get("direction") else "") + script_text + "\n", encoding="utf-8")
+        request.write_text((p["direction"] + "\n\n" if p.get("direction") else "") + script_text + "\n", encoding="utf-8", newline="\n")
         subprocess.run(["node", str(GEMINI_TTS), "--text", str(request), "--output", str(raw), "--model", p["model"],
                         "--voice", p["voice"], "--allow-network"], check=True)
     if not preset_file.exists() and p["provider"] != "as-recorded":
-        preset_file.write_text(json.dumps({"name": name, "preset": p}, indent=2) + "\n", encoding="utf-8")
+        preset_file.write_text(json.dumps({"name": name, "preset": p}, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     if p["provider"] == "gemini":
         finish_gemini(raw, final, script_text, p, audio)
@@ -201,11 +210,11 @@ def main():
         ffmpeg("-i", slow, "-af", f"atempo={factor:.4f}", "-ar", "48000", "-ac", "1", final)
         slow.unlink()
         t = transcribe(final)
-    (vdir / f"sentence_times{sfx}.json").write_text(json.dumps(t, indent=1), encoding="utf-8")
+    (vdir / f"sentence_times{sfx}.json").write_text(json.dumps(t, indent=1), encoding="utf-8", newline="\n")
 
     s = t["sentences"]
     end = duration(final)
-    cuts = [0.0] + [round((s[i]["end"] + s[i + 1]["start"]) / 2, 2) for i in range(len(s) - 1)] + [round(end + 0.5, 2)]
+    cuts = [0.0] + [round(float(s[i]["end"] + s[i + 1]["start"]) / 2, 2) for i in range(len(s) - 1)] + [round(end + 0.5, 2)]
     print(f"\nPreset {name}. {n_words} words. Take pace {natural * 60:.0f} wpm; " +
           ("kept as generated." if factor == 1.0 else f"too slow, sped up x{factor:.3f} to {natural * factor * 60:.0f} wpm."))
     if a.version:

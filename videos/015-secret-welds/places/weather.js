@@ -1,170 +1,254 @@
-// 015, the weather room: wall map with HURRICANE ELLA, the EVACUATION PLAN table. Built round its own origin (scene.js places it), as before; camera positions are local.
+// 015 place: THE STORM ROOM, September 1978. One visit (s7, 37.33-46.41), one flight:
+//   "Then, in September, Hurricane Ella moved up the coast, with the repairs unfinished." The calendar, then the big
+//   wall map of the coast: a hurricane marker creeps north toward Cape Hatteras and New York; the board of joints
+//   welded is half full
+//   "A plan was ready to empty the tower and the streets around it." The table map of the blocks round the tower: a red
+//   ring round the toy tower, then round the streets too; the little figures move out
+//   "But the storm turned out to sea." The marker swings east, away from the coast; the men at the table cheer
+// Local space: floor y = 0, back wall z = -3.2, the map on the left wall (x = -3.8, facing +x), open toward +z.
+// Everything is a pure function of t.
 import * as THREE from 'three';
-import {
-  INK, rng, shade, toon, toonMap, flat, tex, wear, woodTex, signTex, hullMat, plasterTex,
-  Batch, boxMesh, building, canopyTree, stoneTex, edgeLines,
-} from '@kit/kit.js';
-import { makeSet, makeCharacter, walkPose } from '@kit/char.js';
-import { LIGHT } from '@kit/stage/painted.js';
+import { paint, matte, mapped, steel, metal, glow, glass, canvasTex, brass } from '@kit/toy/mat.js';
+import { MOOD, dir } from '@kit/toy/env.js';
+import { M, G, at, rbox, cyl, lathe, rng, scatter } from '@kit/toy/parts.js';
+import * as F from '@kit/toy/furniture.js';
+import { makeStickman, makeCast, back } from '@kit/actor';
+import { makeTower } from '../tower.js';
+import { shell } from '../room.js';
+import { textTex } from '../props.js';
+import { LEM } from './office.js';
 import timing from '../timing.json';
-import {
-  TAU, clamp01, smooth, lerp, pop, V3, show, TM, _tc, once, indexed, basicLabel, paintLabel, makeTag, speckTex, paveTex, towerTex, windowTex, skyTex, clockTex, glowTex, addMat, maskTex, spiralTex, COAST, mapTex, cityMapTex, calendarTex, sheetTex, sketchTex, padTex, shutterTex, wedgeGeo, addTower, sparkA, sparkB, makeSparks, runSparks, officeDesk, pendant, addMask, handItem, people,
-} from './props.js';
 
-const { W } = timing;
-const STORM = { key: '#dfe6f2', keyI: 1.75, sky: '#c2d2e8', gnd: '#62708a', hemiI: 1.5, fog: '#aebccc', dome: '#8fa0b8' };
+const { W, CUT } = timing;
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const seg = (t, a, b) => clamp01((t - a) / (b - a));
+const ease = (x) => x * x * (3 - 2 * x);
+const lerp = (a, b, k) => a + (b - a) * k;
+
+const STORM_ROOM = {
+  ...MOOD.OVERCAST, sunDir: dir(16, 52), sun: '#eef2fa', sunI: 2.2,
+  top: '#7a8496', hor: '#c2c4cc', gnd: '#4a4c54', glow: 0.4, disc: 0, envI: 1.0,
+  haze: '#a8acb6', hazeD: 0.012, charTint: '#f4f6ff', charShadow: [0.74, 0.76, 0.84], bloom: 0.55, exposure: 0.64, sat: 1.1,
+};
+const MAP = { x: -3.78, z: -0.9, y: 1.85, w: 3.8, h: 2.3 };
+const uvAt = (u, v) => [MAP.x + 0.04, MAP.y - MAP.h / 2 + v * MAP.h, MAP.z + MAP.w / 2 - u * MAP.w];
+// the storm's track on the map (u east, v north), keyed on the words
+const TRACK = [[W.september - 0.2, 0.6, 0.12], [W.coast, 0.64, 0.38], [W.unfinished, 0.63, 0.47], [W.plan + 0.6, 0.65, 0.53], [W.turned - 0.1, 0.66, 0.56], [W.sea + 0.1, 0.84, 0.64], [CUT.s8, 0.88, 0.66]];
+function stormUV(t) {
+  if (t <= TRACK[0][0]) return [TRACK[0][1], TRACK[0][2]];
+  for (let i = 0; i < TRACK.length - 1; i++) {
+    const [a, u0, v0] = TRACK[i], [b, u1, v1] = TRACK[i + 1];
+    if (t <= b) { const k = ease(seg(t, a, b)); return [lerp(u0, u1, k), lerp(v0, v1, k)]; }
+  }
+  const L = TRACK[TRACK.length - 1];
+  return [L[1], L[2]];
+}
+export const stormAt = (t) => uvAt(...stormUV(t));
+const TABLE = { x: -0.55, z: -0.45, w: 2.0, d: 1.3, h: 0.86 };
+
+function coastTex() {
+  return canvasTex(1024, 620, (c, w, h) => {
+    const X = (u) => u * w, Y = (v) => h - v * h;
+    c.fillStyle = '#5a8cbc'; c.fillRect(0, 0, w, h);
+    // the coast, land to the west
+    const coast = [[0.3, 0.0], [0.33, 0.06], [0.36, 0.2], [0.37, 0.3], [0.42, 0.38], [0.5, 0.45], [0.54, 0.49], [0.5, 0.52], [0.52, 0.58], [0.55, 0.64], [0.57, 0.68], [0.64, 0.69], [0.62, 0.71], [0.66, 0.76], [0.7, 0.78], [0.68, 0.83], [0.74, 0.9], [0.8, 0.96], [0.84, 1.0]];
+    c.fillStyle = '#d9cfa8';
+    c.beginPath(); c.moveTo(0, h); coast.forEach(([u, v]) => c.lineTo(X(u), Y(v))); c.lineTo(0, 0); c.closePath(); c.fill();
+    c.strokeStyle = '#3a4a5e'; c.lineWidth = 5; c.beginPath(); coast.forEach(([u, v], i) => (i ? c.lineTo(X(u), Y(v)) : c.moveTo(X(u), Y(v)))); c.stroke();
+    // state lines, a grid of latitude and longitude
+    c.strokeStyle = 'rgba(120,100,70,0.45)'; c.lineWidth = 2; c.setLineDash([8, 8]);
+    for (const [a, b] of [[[0.05, 0.3], [0.38, 0.32]], [[0.05, 0.42], [0.46, 0.42]], [[0.1, 0.55], [0.5, 0.55]], [[0.1, 0.66], [0.55, 0.67]], [[0.3, 0.74], [0.65, 0.76]]]) { c.beginPath(); c.moveTo(X(a[0]), Y(a[1])); c.lineTo(X(b[0]), Y(b[1])); c.stroke(); }
+    c.setLineDash([]);
+    c.strokeStyle = 'rgba(255,255,255,0.22)'; c.lineWidth = 1.5;
+    for (let u = 0.1; u < 1; u += 0.1) { c.beginPath(); c.moveTo(X(u), 0); c.lineTo(X(u), h); c.stroke(); }
+    for (let v = 0.1; v < 1; v += 0.1) { c.beginPath(); c.moveTo(0, Y(v)); c.lineTo(w, Y(v)); c.stroke(); }
+    // cities
+    c.font = '800 30px Poppins, "Arial Black", sans-serif'; c.textBaseline = 'middle';
+    for (const [n, u, v, col] of [['NEW YORK', 0.565, 0.685, '#b3262a'], ['CAPE HATTERAS', 0.53, 0.49, '#2a2430'], ['BOSTON', 0.68, 0.79, '#2a2430'], ['MIAMI', 0.355, 0.08, '#2a2430']]) {
+      c.fillStyle = col; c.beginPath(); c.arc(X(u), Y(v), n === 'NEW YORK' ? 13 : 9, 0, 6.283); c.fill();
+      c.textAlign = 'right'; c.fillText(n, X(u) - 18, Y(v));
+    }
+    c.fillStyle = 'rgba(255,255,255,0.75)'; c.textAlign = 'center'; c.font = '800 34px Poppins, sans-serif';
+    c.fillText('ATLANTIC OCEAN', X(0.8), Y(0.3));
+    c.fillStyle = '#2a2430'; c.font = '800 40px Poppins, sans-serif'; c.textAlign = 'left';
+    c.fillText('EAST COAST  1978', 24, 44);
+  });
+}
+function planTex() {
+  return canvasTex(1024, 640, (c, w, h) => {
+    c.fillStyle = '#e9e2cc'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#b9b3a6';
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) c.fillRect(20 + i * 112, 20 + j * 104, 92, 84);
+    c.fillStyle = '#7fa868'; c.fillRect(20 + 6 * 112, 20 + 4 * 104, 92, 84);
+    c.fillStyle = '#2a2430'; c.font = '800 22px Poppins, sans-serif';
+    c.fillText('LEXINGTON AV', 520, 330); c.fillText('E 53 ST', 140, 418); c.fillText('E 54 ST', 140, 314);
+    c.fillStyle = '#2a2430'; c.font = '800 34px Poppins, sans-serif'; c.fillText('PLAN', 30, h - 26);
+  });
+}
+function boardTex() {
+  return canvasTex(512, 640, (c, w, h) => {
+    c.fillStyle = '#f3eedf'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#2a2430'; c.font = '800 44px Poppins, sans-serif'; c.textAlign = 'center';
+    c.fillText('JOINTS', w / 2, 70); c.fillText('WELDED', w / 2, 120);
+    const cols = 8, rows = 9;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const done = j * cols + i < 38;
+      c.fillStyle = done ? '#2f8a4c' : '#d9d2c2';
+      c.fillRect(40 + i * 56, 160 + j * 50, 44, 38);
+      if (done) { c.strokeStyle = '#f3eedf'; c.lineWidth = 6; c.beginPath(); c.moveTo(50 + i * 56, 180 + j * 50); c.lineTo(60 + i * 56, 190 + j * 50); c.lineTo(76 + i * 56, 168 + j * 50); c.stroke(); }
+    }
+  });
+}
 
 export function buildWeather() {
-  const g = new THREE.Group();
-  const chars = [], anims = [];
-  const regChar = (pl, c, x, y, z, baseYaw = 0, fn = null, holder = null) => {
-    c.g.position.set(x, y, z);
-    (holder || pl).add(c.g);
-    chars.push({ c, baseYaw, fn, parent: pl });
-    return c;
-  };
-  const camV = new THREE.Vector3();
-  const { engHappy, engCalm, engWide, engStern, welderA, welderB, pedSets, studentSet, bankerSets, fcWide, fcHappy } = people();
+  const g = new THREE.Group(), timed = [];
+  const lino = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#9aa59a'; c.fillRect(0, 0, w, h); c.fillStyle = '#c9cfc4'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) c.fillRect(i * 64, j * 64, 64, 64); });
+  const { g: room } = shell({ x0: -3.8, x1: 3.8, zb: -3.2, zf: 6, h: 3.1, wall: '#a9b2ac', floor: mapped(lino, 0.35), seed: 2 });
+  room.traverse((o) => { if (o.isMesh) o.castShadow = false; });
+  g.add(room);
 
-  // =============================================================================
-  // 5. THE WEATHER ROOM (x = 400)
-  // =============================================================================
-  const WR = g; WR.name = 'weather';
-  const mapG = new THREE.Group(), marker = new THREE.Group(), ellaTag = makeTag(['HURRICANE ELLA'], 1.3, 0.3, { bg: '#e8392c', fg: '#fff6e6', k: 0.6 });
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.028, 6, 40), flat('#e8392c')), evacTag = makeTag(['EVACUATION PLAN'], 1.5, 0.34, { bg: '#f5be32', k: 0.6 });
-  const trackDots = [], pawns = [];
-  const TY = 0.86, TZ = -0.5; // table top, table centre
-  const track = (t) => {
-    if (t < W.turned) { const a = smooth((t - W.hurricane + 0.5) / (W.unfinished - W.hurricane + 0.5)), b = smooth((t - 40.7) / 3.9); return [0.85 + 0.07 * a, 1.3 + 1.15 * a + 0.2 * b]; }
-    const k = smooth((t - W.turned) / 1.0);
-    return [0.92 + 0.5 * k, 2.65 + 0.1 * k]; // veers east, away from the coast
-  };
-  {
-    const S = new Batch();
-    const wall = toon('#a9bdd6');
-    S.box(toonMap(speckTex('#5a7494', 12, [5, 5])), 7.0, 0.2, 8.0, 0, -0.1, 0.6, { noEdge: true });
-    S.box(wall, 7.0, 6.0, 0.3, 0, 3.0, -3.15, { noEdge: true });
-    for (const sx of [-3.45, 3.45]) S.box(wall, 0.3, 6.0, 8.0, sx, 3.0, 0.6, { noEdge: true });
-    S.box(toon('#dfe8f2'), 7.0, 0.2, 8.0, 0, 6.0, 0.6, { noEdge: true });
-    S.box(toon('#6f88a8'), 7.0, 1.0, 0.08, 0, 0.5, -2.97, { noEdge: true });
-    for (const z of [-1.2, 1.4]) S.box(toon('#8fa6c2'), 7.0, 0.26, 0.3, 0, 5.8, z, { noEdge: true });
-    WR.add(S.build({ cast: false }));
-    const B = new Batch();
-    const wood = toonMap(woodTex('#7a5a44', 4, 1));
-    // wall map in its frame
-    B.box(wood, 3.2, 4.4, 0.08, 0, 3.3, -2.96, { hull: 0.02 });
-    B.plane(new THREE.MeshBasicMaterial({ map: mapTex() }), 3.0, 4.2, 0, 3.3, -2.91);
-    // dials to the left, chart rolls and a clock-less shelf to the right
-    for (const [y, col] of [[4.6, '#f5be32'], [3.5, '#2f8a88'], [2.4, '#e8392c']]) {
-      B.cyl('#39445c', 0.42, 0.42, 0.1, -2.45, y, -2.92, { rx: Math.PI / 2, seg: 22, hull: 0.015, noEdge: true });
-      B.add(new THREE.CircleGeometry(0.36, 24), flat('#f6efdc'), TM(-2.45, y, -2.86));
-      B.box(flat(col), 0.05, 0.3, 0.01, -2.45 + 0.08, y + 0.1, -2.85, { rz: -0.6 + y * 0.3, noEdge: true });
-    }
-    for (const y of [2.2, 3.4, 4.6]) { B.box(wood, 1.1, 0.07, 0.4, 2.55, y, -2.75, { hull: 0.012 }); for (let i = 0; i < 4; i++) B.cyl(['#fbf6e6', '#d8e8f2', '#f3e6c2'][i % 3], 0.07, 0.07, 0.36, 2.2 + i * 0.22, y + 0.11, -2.75, { rx: Math.PI / 2, seg: 8, hull: 0.008 }); }
-    // the plan table
-    B.box(wood, 2.3, 0.08, 1.5, 0, TY - 0.04, TZ, { hull: 0.02 });
-    for (const [dx, dz] of [[-1.0, -0.6], [1.0, -0.6], [-1.0, 0.6], [1.0, 0.6]]) B.box(wood, 0.1, TY - 0.08, 0.1, dx, (TY - 0.08) / 2, TZ + dz, { hull: 0.012 });
-    B.plane(new THREE.MeshBasicMaterial({ map: cityMapTex() }), 2.14, 1.36, 0, TY + 0.004, TZ, { rx: -Math.PI / 2 });
-    const r = rng(14);
-    for (let i = -4; i <= 4; i++) for (let j = -2; j <= 2; j++) {
-      const x = i * 0.238, z = j * 0.238;
-      if (Math.hypot(x, z) < 0.32 || r() < 0.3) continue;
-      const hgt = 0.05 + r() * 0.13;
-      B.box(['#b9c6d6', '#d2bf9c', '#9fb4cc', '#c4957a'][Math.floor(r() * 4)], 0.14, hgt, 0.14, x, TY + 0.005 + hgt / 2, TZ + z, { hull: 0.006, noEdge: true });
-    }
-    addTower(B, TM(0, TY + 0.005, TZ, { s: 0.0068 }), { hull: 0.5, n: 10 });
-    for (const dx of [-0.6, 0.6]) B.box(wood, 0.04, 0.36, 0.04, dx, TY + 0.18, TZ - 0.68, { noEdge: true });
-    // pendant lamps and a teletype in the foreground corner
-    pendant(B, -1.0, 4.9, 0.4, '#2f6f6a', 5.9); pendant(B, 1.1, 4.9, 0.2, '#2f6f6a', 5.9);
-    B.box('#3f7a78', 0.9, 0.5, 0.6, -2.6, 1.05, 1.2, { hull: 0.02 });
-    B.box(wood, 1.2, 0.8, 0.8, -2.6, 0.4, 1.2, { hull: 0.02 });
-    WR.add(B.build());
-
-    mapG.position.set(-1.5, 1.2, -2.9); // map origin: u = x + 1.5, v = y
-    WR.add(mapG);
-    const U = (u, v, z = 0.02) => V3(u + 1.5, v, z);
-    // New York pin and plate
-    const pin = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), flat('#e8392c')), pinInk = new THREE.Mesh(new THREE.CircleGeometry(0.1, 14), flat(INK));
-    pin.position.copy(U(0.3, 3.25, 0.06)); pinInk.position.copy(U(0.3, 3.25, 0.012));
-    const ny = makeTag(['NEW YORK'], 0.92, 0.26, { bg: '#fff6e6', k: 0.5 });
-    ny.position.copy(U(-0.34, 3.28, 0.04));
-    mapG.add(pin, pinInk, ny);
-    // calendar page
-    const cal = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.04), new THREE.MeshBasicMaterial({ map: calendarTex() }));
-    cal.position.copy(U(-1.03, 3.65, 0.03)); cal.rotation.z = 0.04;
-    mapG.add(cal);
-    // storm marker with its tag, and the dots it leaves behind
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(0.3, 28), new THREE.MeshBasicMaterial({ map: spiralTex(), transparent: true, alphaTest: 0.5 }));
-    marker.add(disc); marker.userData.disc = disc;
-    mapG.add(marker, ellaTag);
-    for (let i = 0; i < 12; i++) {
-      const tt = lerp(W.hurricane - 0.3, W.sea + 0.1, i / 11), d = new THREE.Mesh(new THREE.CircleGeometry(0.035, 10), flat('#e8392c'));
-      const [u, v] = track(tt);
-      d.position.copy(U(u, v, 0.015));
-      mapG.add(d); trackDots.push({ d, tt });
-    }
-    ring.rotation.x = Math.PI / 2; ring.position.set(0, TY + 0.03, TZ);
-    WR.add(ring);
-    evacTag.position.set(0, TY + 0.46, TZ - 0.68); evacTag.rotation.x = -0.2;
-    WR.add(evacTag);
-    const pg = new THREE.CylinderGeometry(0.022, 0.032, 0.085, 8), hg = new THREE.SphereGeometry(0.032, 8, 6);
-    for (let i = 0; i < 16; i++) {
-      const row = i < 8 ? 0 : 1, k = i % 8, a = Math.PI * (0.18 + 0.64 * (k + 0.5 * row) / 8), rad = 0.6 + 0.085 * row;
-      const p = new THREE.Group(), col = toon(['#f5be32', '#2f8a88', '#e8392c', '#3f5f96'][i % 4]);
-      const b = new THREE.Mesh(pg, col), hd = new THREE.Mesh(hg, col);
-      b.position.y = 0.043; hd.position.y = 0.105;
-      p.add(b, hd);
-      p.position.set(rad * Math.cos(a), TY + 0.006, TZ + rad * Math.sin(a) * 0.9);
-      WR.add(p); pawns.push(p);
-    }
+  // ---- the wall map, its frame and the storm marker ----
+  const map = M(new THREE.PlaneGeometry(MAP.w, MAP.h), (() => { const tx = coastTex(); return new THREE.MeshStandardMaterial({ map: tx, roughness: 0.6, emissive: '#ffffff', emissiveMap: tx, emissiveIntensity: 0.35 }); })(), { at: [MAP.x + 0.02, MAP.y, MAP.z], rot: [0, Math.PI / 2, 0], cast: false });
+  g.add(map);
+  g.add(M(rbox(0.06, MAP.h + 0.12, MAP.w + 0.12, 0.02), F.wood('#5c3722', 5), { at: [MAP.x - 0.05, MAP.y, MAP.z] }));
+  // the forecast line from the storm toward New York, drawn on the map (dashes)
+  const dashes = [];
+  for (let k = 0; k < 10; k++) { const a = uvAt(lerp(0.64, 0.575, k / 10), lerp(0.38, 0.67, k / 10)); dashes.push(a); }
+  g.add(scatter(new THREE.BoxGeometry(0.012, 0.06, 0.035), glow('#ff6a4a', 1.3), dashes.length, (i, d) => { d.position.set(...dashes[i]); }, { cast: false }));
+  // the marker: a glossy red disc with three spiral arms, turning
+  const marker = new THREE.Group();
+  const red = paint('#d23b32', { roughness: 0.2 });
+  marker.add(M(cyl(0.11, 0.04, 24), red, { rot: [0, 0, Math.PI / 2] }));
+  for (let k = 0; k < 3; k++) {
+    const arm = M(new THREE.TorusGeometry(0.17, 0.028, 8, 20, 2.2), red);
+    arm.rotation.set(0, Math.PI / 2, (k * Math.PI * 2) / 3);
+    marker.add(arm);
   }
-  // two forecasters; each has a worried and a relieved version
-  const fcs = [[-1.1, 0.3], [1.2, -0.3]].map(([x, yaw], i) => [fcWide[i], fcHappy[i]].map((set, k) => {
-    const c = regChar(WR, makeCharacter(set), x, 0, -2.25, yaw, (t) => {
-      const rel = smooth((t - W.turned - 0.25) / 0.6);
-      if (i === 0) c.pose({ hip: -0.05 * rel + 0.008 * Math.sin(t * 2.4), lean: lerp(-0.05, 0.06, rel), head: lerp(-0.12, 0.1, rel),
-        armR: rel > 0.5 ? { hang: 0.16 } : { x: 0.5, y: 1.55 + 0.03 * Math.sin(t * 5), bend: 1 }, armL: { hang: -0.12 }, mouth: rel > 0.5 ? 'grin' : 'o', blink: false });
-      else c.pose({ hip: -0.05 * rel + 0.008 * Math.sin(t * 2.2 + 1), lean: lerp(0.04, -0.06, rel), head: lerp(0.14, -0.08, rel),
-        armL: rel > 0.5 ? { hang: -0.18 } : { x: -0.3, y: 1.3, bend: -1 }, armR: rel > 0.5 ? { hang: 0.14 } : { x: 0.28, y: 1.28, bend: 1 }, mouth: rel > 0.5 ? 'grin' : 'open', blink: false });
-    });
-    return c;
-  }));
-  anims.push((t) => {
-    const happy = t > W.turned + 0.45;
-    for (const [a, b] of fcs) { a.g.visible = !happy; b.g.visible = happy; }
-    const [u, v] = track(t);
-    marker.position.set(u + 1.5, v, 0.03);
-    marker.userData.disc.rotation.z = t * 2.6;
-    marker.scale.setScalar(1 + 0.05 * Math.sin(t * 6));
-    ellaTag.position.set(0.72 + 1.5, v - 0.52, 0.05); // under the marker, clear of the NEW YORK plate
-    show(ellaTag, t, W.hurricane - 0.05);
-    for (const { d, tt } of trackDots) d.visible = t > tt + 0.25;
-    show(ring, t, W.plan - 0.05);
-    show(evacTag, t, W.plan + 0.12);
-    if (t > 44.2) { const k = 1 - smooth((t - 44.2) / 0.3); evacTag.visible = k > 0.01; evacTag.scale.setScalar(Math.max(0.001, k)); } // folded away before the camera rises to the wall map
-    pawns.forEach((p, i) => show(p, t, lerp(W.empty, W.streets, i / 15), 0.18));
+  marker.add(M(cyl(0.04, 0.06, 12), paint('#f4efe2'), { rot: [0, 0, Math.PI / 2] }));
+  g.add(marker);
+  timed.push((t) => { const p = stormAt(t); marker.position.set(p[0] + 0.03, p[1], p[2]); marker.rotation.x = -t * 2.2; });
+  // the calendar, the board of welded joints, a sign, the clock
+  const cal = F.card(canvasTex(320, 420, (c, w, h) => { c.fillStyle = '#efe6cf'; c.fillRect(0, 0, w, h); c.fillStyle = '#b3262a'; c.fillRect(0, 0, w, 130); c.fillStyle = '#f6efdc'; c.font = '800 46px Poppins, sans-serif'; c.textAlign = 'center'; c.fillText('SEPTEMBER', w / 2, 70); c.font = '800 34px Poppins, sans-serif'; c.fillText('1978', w / 2, 112); c.fillStyle = '#3b3542'; for (let k = 0; k < 30; k++) c.fillRect(24 + (k % 7) * 40, 150 + Math.floor(k / 7) * 52, 30, 36); c.strokeStyle = '#b3262a'; c.lineWidth = 6; c.beginPath(); c.arc(24 + 5 * 40 + 15, 150 + 18, 26, 0, 6.28); c.stroke(); }), 0.62, 0.82);
+  at(cal, -2.6, 2.05, -3.18);
+  g.add(cal);
+  const board = F.card(boardTex(), 0.9, 1.12);
+  at(board, 1.6, 1.75, -3.18);
+  g.add(board, M(rbox(0.98, 1.2, 0.04, 0.02), F.wood('#5c3722', 6), { at: [1.6, 1.75, -3.2] }));
+  const sign = M(new THREE.PlaneGeometry(1.8, 0.36), new THREE.MeshStandardMaterial({ map: textTex(['STORM WATCH'], { w: 1024, h: 200, bg: '#2a2a33', fg: '#f2d79a', border: '#f2b24a' }), roughness: 0.4 }), { at: [-0.6, 2.75, -3.18], cast: false });
+  g.add(sign);
+  g.add(at(F.wallClock(0.22), 3.0, 2.5, -3.18));
+  const cork = new THREE.Group(), cr = rng(12);
+  cork.add(M(rbox(1.3, 0.9, 0.04, 0.02), matte('#b98a55', 0.9)), M(rbox(1.38, 0.98, 0.03, 0.02), F.wood('#5c3722', 8), { at: [0, 0, -0.01] }));
+  for (let i = 0; i < 7; i++) { const sh = F.card(F.typedTex({ seed: 80 + i, lines: 6 }), 0.24, 0.3); sh.position.set(-0.48 + (i % 4) * 0.32, 0.17 - Math.floor(i / 4) * 0.38, 0.025); sh.rotation.z = (cr() - 0.5) * 0.15; cork.add(sh, at(F.pin(['#b3262a', '#2f6fb0', '#f0b83a'][i % 3]), sh.position.x, sh.position.y + 0.12, 0.03)); }
+  at(cork, -1.0, 1.7, -3.17);
+  g.add(cork);
+  const shelf = new THREE.Group();
+  shelf.add(M(rbox(1.4, 0.04, 0.3, 0.01), F.wood('#8a5a34', 9), { at: [0, 0.9, 0] }), M(rbox(1.4, 0.04, 0.3, 0.01), F.wood('#8a5a34', 9), { at: [0, 0.45, 0] }));
+  for (const sx of [-0.68, 0.68]) shelf.add(M(rbox(0.04, 0.95, 0.3, 0.01), F.wood('#8a5a34', 9), { at: [sx, 0.47, 0] }));
+  for (let i = 0; i < 9; i++) shelf.add(M(rbox(0.1, 0.32, 0.26, 0.01), paint(['#2f6fb0', '#c44140', '#2f8a4c', '#f0b83a'][i % 4], { roughness: 0.4 }), { at: [-0.55 + i * 0.13, 0.63, 0], rot: [0, 0, i === 8 ? 0.3 : 0] }));
+  shelf.add(at(F.radio(), -0.3, 0.92, 0, 0.1), at(F.cup('#2f8a4c'), 0.4, 0.92, 0));
+  at(shelf, 0.4, 0, -3.0);
+  g.add(shelf);
+  // a barometer
+  const baro = G(M(cyl(0.2, 0.06, 28), F.wood('#5c3722', 7), { rot: [Math.PI / 2, 0, 0] }), M(new THREE.CircleGeometry(0.16, 28), matte('#f4efe2', 0.6), { at: [0, 0, 0.032], cast: false }), M(rbox(0.012, 0.13, 0.01, 0.003), paint('#b3262a'), { at: [0.03, 0.04, 0.04], rot: [0, 0, -0.6] }));
+  at(baro, 2.5, 1.75, -3.15);
+  g.add(baro);
+  // a teleprinter chattering out paper, a television with the storm on it, a radio, cabinets
+  const tele = new THREE.Group();
+  tele.add(M(rbox(0.7, 0.8, 0.55, 0.04), paint('#8a9a8a', { roughness: 0.4 }), { at: [0, 0.4, 0] }), M(rbox(0.66, 0.25, 0.5, 0.05), paint('#9aaa9a', { roughness: 0.35 }), { at: [0, 0.92, -0.02] }));
+  const ribbon = M(new THREE.PlaneGeometry(0.4, 1.0), new THREE.MeshStandardMaterial({ map: F.typedTex({ seed: 70, lines: 20, paper: '#f6f1e2' }), roughness: 0.8, side: THREE.DoubleSide }), { at: [0, 1.3, 0.05], cast: false });
+  tele.add(ribbon);
+  at(tele, 3.1, 0, -2.4, -0.5);
+  g.add(tele);
+  timed.push((t) => { ribbon.position.y = 1.3 + 0.02 * Math.sin(t * 30); });
+  const tv = new THREE.Group();
+  tv.add(M(rbox(0.9, 0.7, 0.55, 0.06), paint('#5a4a3a', { roughness: 0.4 }), { at: [0, 1.15, 0] }));
+  const screen = M(new THREE.PlaneGeometry(0.62, 0.46), new THREE.MeshBasicMaterial({ map: canvasTex(256, 192, (c, w, h) => { c.fillStyle = '#2f5a8a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#f4efe2'; c.lineWidth = 8; c.beginPath(); for (let a = 0; a < 12; a += 0.2) c.lineTo(w / 2 + Math.cos(a) * a * 7, h / 2 + Math.sin(a) * a * 7); c.stroke(); c.fillStyle = '#f4efe2'; c.font = '800 26px Poppins, sans-serif'; c.fillText('ELLA', 12, 30); }) }), { at: [-0.06, 1.15, 0.28], cast: false });
+  tv.add(screen);
+  for (const s of [-1, 1]) tv.add(M(cyl(0.02, 0.8, 6), steel(0.3), { at: [s * 0.35, 0.4, 0] }));
+  at(tv, 2.7, 0, 0.6, -1.1);
+  g.add(tv);
+  for (let i = 0; i < 3; i++) g.add(at(F.filingCabinet({ seed: 20 + i, color: '#6a7a8a' }), 3.48, 0, -1.4 + i * 0.6, -Math.PI / 2));
+  g.add(at(F.coatStand({ coat: '#3a4a5a', scarf: '#c9a24a' }), -3.3, 0, 2.2));
+
+  // ---- the table with the plan ----
+  g.add(at(F.desk({ w: TABLE.w, d: TABLE.d, h: TABLE.h, leather: '#3a4a3c' }), TABLE.x, 0, TABLE.z));
+  const plan = M(new THREE.PlaneGeometry(1.6, 1.0), new THREE.MeshStandardMaterial({ map: planTex(), roughness: 0.75 }), { at: [TABLE.x, TABLE.h + 0.004, TABLE.z + 0.05], rot: [-Math.PI / 2, 0, 0], cast: false });
+  g.add(plan);
+  const PT = [TABLE.x + 0.05, TABLE.h + 0.005, TABLE.z + 0.05]; // the tower on the plan
+  const toy = makeTower({ detail: false, church: true });
+  toy.scale.setScalar(0.0016);
+  toy.position.set(...PT);
+  g.add(toy);
+  const ringMat = glow('#ff4a3a', 1.6);
+  const ring = M(new THREE.TorusGeometry(1, 0.012, 6, 64), ringMat, { rot: [Math.PI / 2, 0, 0], cast: false });
+  ring.position.set(PT[0], PT[1] + 0.006, PT[2]);
+  g.add(ring);
+  // little figures (pegs) in the blocks round the tower that slide out of the ring on "empty"
+  const pr = rng(4), pegs = [];
+  for (let i = 0; i < 26; i++) {
+    const a = pr() * Math.PI * 2, r0 = 0.06 + pr() * 0.3;
+    const p = G(M(cyl(0.014, 0.05, 8), paint(['#2f6fb0', '#f0b83a', '#2f8a4c'][i % 3], { roughness: 0.3 }), { at: [0, 0.025, 0] }), M(new THREE.SphereGeometry(0.016, 8, 6), paint('#f4efe2'), { at: [0, 0.062, 0] }));
+    g.add(p);
+    pegs.push({ p, a, r0, d: 0.06 + pr() * 0.05 });
+  }
+  timed.push((t) => {
+    const rr = lerp(0.12, 0.42, back(seg(t, W.streets - 0.1, W.streets + 0.35)));
+    ring.visible = t >= W.plan;
+    ring.scale.setScalar(rr * back(seg(t, W.plan, W.plan + 0.25)) || 0.0001);
+    for (const o of pegs) {
+      const out = ease(seg(t, W.empty + o.d * 4, W.empty + 0.9 + o.d * 4));
+      const r = o.r0 + out * (0.48 - o.r0 + o.d);
+      o.p.position.set(PT[0] + Math.cos(o.a) * r * 1.3, PT[1], PT[2] + Math.sin(o.a) * r * 0.75);
+    }
   });
+  g.add(at(F.telephone(), TABLE.x - 0.8, TABLE.h, TABLE.z - 0.4, 0.4), at(F.cup('#c44140'), TABLE.x + 0.85, TABLE.h, TABLE.z - 0.45), at(F.radio(), TABLE.x + 0.75, TABLE.h, TABLE.z + 0.45, -0.4));
+  const chair = F.swivelChair({ seat: 0.5 });
+  g.add(at(chair, 1.8, 0, 0.8, 2.4));
+  const fill = new THREE.PointLight('#eef2fa', 2.4, 9, 2);
+  fill.position.set(0.5, 2.8, 1.8);
+  const mapL = new THREE.PointLight('#f4f2ea', 3.0, 6, 2);
+  mapL.position.set(-2.0, 2.6, -0.6);
+  g.add(fill, mapL);
 
-  // ---- the camera (positions local to this place)
-  const shots = [
-
-    {
-      name: 'place 5 (shots 9-10): the wall map as Ella climbs the coast, down to the evacuation table, back up as the storm turns out to sea',
-      from: 36.73, to: 46.23,
-      T: [36.73, 38.40, 40.69, 42.00, 43.60, 45.00, 46.23],
-      pos: [[0.5, 2.7, 1.9], [0.3, 2.8, 1.6], [0.1, 2.9, 1.3], [0.3, 2.4, 1.7], [-0.3, 2.25, 1.4], [0.0, 3.05, 1.4], [-0.05, 3.1, 1.2]],
-      look: [[0.1, 2.9, -3.0], [0.1, 3.0, -3.0], [0.05, 3.05, -3.0], [0.0, 1.0, -0.6], [0.0, 1.0, -0.7], [0.05, 3.4, -3.0], [0.0, 3.5, -3.0]],
-      focus: [4.9, 4.6, 4.3, 2.6, 2.4, 4.5, 4.3], K: [6, 6, 6, 5, 5, 6, 6], light: STORM, shadow: 12, fogD: [30, 90],
-    },
-  ];
-
-  function update(t, camPos) {
-    camV.copy(camPos);
-    for (const f of anims) f(t);
-    for (const { c, baseYaw, fn } of chars) {
-      if (fn) fn(t);
-      if (c.g.visible) c.face(camV, baseYaw);
-    }
+  // ---- people ----
+  const cast = makeCast(g);
+  const lem = cast.add('lem', makeStickman(LEM), { at: [0.05, 0, -1.5], yaw: -0.25, face: 'worried' });
+  const off = cast.add('official', makeStickman({ costume: { kind: 'plain', color: '#e9e4d8', button: '#2f6fb0' }, hair: 'side', hairColor: '#2b2420', moustache: true }), { at: [-1.15, 0, -1.45], yaw: 0.05, face: 'stern' });
+  // the two at the table: watching the map, then the plan, then the storm going away
+  for (const [r, k] of [[lem, 0], [off, 1]]) {
+    r.at(CUT.s7).lookAt(k ? lem : [PT[0], PT[1], PT[2]], { dur: W.hurricane - CUT.s7 });
+    r.at(W.hurricane).lookAt((t) => stormAt(t), { dur: W.plan - W.hurricane - 0.3 });
+    r.at(W.plan - 0.2).lookAt([PT[0], PT[1], PT[2]], { dur: W.turned - W.plan + 0.1 });
+    r.at(W.turned).lookAt((t) => stormAt(t), { dur: 0.7 });
+    r.at(W.sea - 0.3).lookAt([1.0, 1.7, 2.2], { dur: 1.2 });
   }
-  return { g, update, shots };
+  off.at(W.empty - 0.3).point([PT[0] - 0.25, PT[1] + 0.05, PT[2] + 0.1], { hand: 'L', hold: 1.4 });
+  off.at(W.empty - 0.2).says(1.3);
+  lem.at(W.unfinished - 0.2).face('worried');
+  off.at(W.sea - 0.25).cheer(1.3);
+  lem.at(W.sea - 0.2).nod(2).face('happy');
+
+  return {
+    g, cast,
+    shots: [{
+      // ONE flight: the calendar, across to the map as the storm creeps north, down over the plan, back for the turn
+      name: 'storm room: Hurricane Ella moved up the coast; a plan to empty the tower; the storm turned out to sea', from: CUT.s7, to: CUT.s8, in: 'whip', dir: -1,
+      mood: STORM_ROOM, shadow: 7, hazeD: 0.012, band: 0.035,
+      T: [CUT.s7, W.september + 0.2, W.ella, W.coast + 0.3, W.unfinished + 0.2, W.plan + 0.4, W.empty + 0.3, W.streets + 0.4, W.turned, W.sea, CUT.s8],
+      pos: [[0.6, 1.95, 2.4], [0.4, 1.95, 2.2], [0.0, 1.9, 1.5], [0.2, 1.85, 1.6], [0.6, 1.95, 1.9], [0.2, 2.25, 1.35], [0.1, 2.3, 1.2], [0.05, 2.3, 1.2], [0.2, 1.95, 1.7], [1.0, 1.8, 2.1], [1.15, 1.8, 2.25]],
+      look: [[-2.1, 1.95, -3.1], [-2.3, 1.95, -3.1], [-3.7, 1.55, -1.1], [-3.7, 1.75, -1.4], [-2.2, 1.95, -2.6], [-0.5, 1.05, -0.9], [-0.5, 1.05, -0.95], [-0.5, 1.05, -0.95], [-3.6, 1.85, -1.8], [-0.5, 1.35, -1.4], [-0.45, 1.35, -1.4]],
+      fov: [44, 44, 40, 40, 42, 44, 44, 44, 42, 44, 44], focus: [4.3, 4.3, 4.3, 4.4, 4.8, 3.0, 2.9, 2.9, 4.4, 4.2, 4.3], K: 45,
+    }],
+    labels: [
+      ['HURRICANE ELLA', { at: (t) => { const p = stormAt(t); return [p[0] + 0.1, p[1] + 0.32, p[2]]; }, from: W.hurricane, to: W.coast + 0.6, icon: 'dot', size: 0.045 }],
+      ['REPAIRS UNFINISHED', { at: [1.6, 2.5, -3.0], from: W.unfinished, to: W.plan + 0.2, icon: 'x', rim: '#ff6b5a', size: 0.04 }],
+      ['EVACUATION PLAN', { at: [PT[0], PT[1] + 0.5, PT[2]], from: W.plan, to: W.turned - 0.3, size: 0.042 }],
+      ['OUT TO SEA', { at: (t) => { const p = stormAt(t); return [p[0] + 0.1, p[1] + 0.3, p[2]]; }, from: W.sea - 0.05, to: CUT.s8 + 0.5, icon: 'tick', size: 0.045 }],
+    ],
+    update(t) {
+      for (const f of timed) f(t);
+      cast.update(t);
+    },
+  };
 }

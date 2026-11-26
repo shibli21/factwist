@@ -1,48 +1,99 @@
 """Sound for "The Glass a Hammer Can't Break" (009-glass-drop).
-Run: python engine/tools/mix.py 009-glass-drop
-Library sounds only (no generated effects: the ElevenLabs account had no credits left)."""
+Run: python engine/tools/mix.py 009-glass-drop --wav-only   (from the workspace root; the full mix is run centrally)
+Times follow the places in timing.json (CUT), the word times (W) and the event times in the place files
+(court.js STRIKE, T_LAY, T_SNAP; workshop.js T_DRIP, T_HIT; reveal.js T_SNAP, T_BURST). Library sounds only."""
 
-LAUGH = LIB / "supergeek-laughter/ogalaughter_2.ogg"
+STRIKE = (1.5, 19.55, 21.95, 26.45)  # court.js: the hammer lands
+T_SNAP = 31.62                        # court.js: the tail snaps and the drop bursts
+T_HIT = 36.12                         # workshop.js: the drip hits the water
+R_SNAP, R_BURST = W["snap"] + 0.08, 53.36  # reveal.js
 
-# Music: always there; rises to the explosion, low under the reveal, fades in the last second
-m.music(LIB / "music/bgm-decisions.mp3",
-        [(0.00, -40), (0.30, -24), (17.8, -23), (26.5, -20), (31.1, -17), (32.6, -19), (36.3, -24), (LENGTH - 1.0, -24), (LENGTH, -60)],
-        note="music bed, CC BY 4.0 Kevin MacLeod")
+# Music: a subtle suspense bed under the whole video, rising to the burst, low again under the reveal,
+# up a little as the crack races, fading only in the final second
+m.music(
+    LIB / "music/bgm-decisions.mp3",
+    [(0.00, -40), (0.30, -24), (15.0, -24), (24.6, -21), (28.0, -18), (31.7, -17), (33.9, -20), (35.0, -24), (51.3, -22), (53.4, -19), (54.7, -24), (56.2, -24), (LENGTH, -60)],
+    note="music bed, CC BY 4.0 Kevin MacLeod",
+)
 
-# Shot 1: the hammer bounces off the glass
-m.place(IMPACT / "impactMetal_heavy_000.ogg", 1.58, -4, note="hammer on the drop")
-m.place(IMPACT / "impactBell_heavy_000.ogg", 1.60, -12, length=0.9, fade_out=0.5, note="the glass rings, unbroken")
-# Shots 2-4: the court
-m.place(IMPACT / "impactGlass_light_001.ogg", 9.14, -14, note="drops glint on the tray")
-m.place(IMPACT / "impactGlass_light_002.ogg", 12.90, -15, note="the thin tail")
-m.place(LIB / "kenney-rpg/bookPlace1.ogg", 15.08, -13, note="tray handed over")
-# Shot 5: two swings, then the court laughs
-m.place(IMPACT / "impactMetal_heavy_001.ogg", 21.24, -4, note="first swing")
-m.place(IMPACT / "impactBell_heavy_000.ogg", 21.26, -13, length=0.8, fade_out=0.4, note="ring")
-m.place(IMPACT / "impactMetal_heavy_002.ogg", 23.66, -3, note="harder swing")
-m.place(IMPACT / "impactBell_heavy_000.ogg", 23.68, -12, length=0.8, fade_out=0.4, note="ring")
-m.place(LAUGH, 25.5, -17, fade_in=0.2, fade_out=0.5, length=2.2, note="the court laughs")
-# Shot 6: the pinch, the snap, the explosion
-m.place(UI / "tick_002.ogg", 29.36, -6, note="tail snaps")
-m.place(IMPACT / "impactGlass_heavy_000.ogg", 31.10, -2, note="the drop explodes")
-m.place(IMPACT / "impactGlass_heavy_001.ogg", 31.16, -5, note="shatter")
-m.place(GEN / "sfx100v2_glass_02.ogg", 31.5, -10, note="powder settles")
-# Shot 7
-m.place(IMPACT / "impactPlank_medium_001.ogg", 34.4, -13, note="1660 flips to 2017")
-# Shot 8: molten glass into cold water
-m.place(LIB / "antum-fire/fire-1.wav", 36.3, -18, fade_in=0.3, fade_out=0.5, length=4.0, note="furnace")
-m.place(WATER / "splash_06.ogg", 40.26, -8, note="drop hits the water")
-m.place(WATER / "bubble_01.ogg", 40.5, -11, note="quench")
-m.place(WATER / "bubble_03.ogg", 41.16, -13, note="the outside freezes")
-# Shot 9: the squeeze
-m.place(UI / "drop_002.ogg", 45.00, -13, note="core shrinks")
-m.place(GEN / "sfx100v2_metal_hit_01.ogg", 48.14, -11, note="shell squeezed")
-m.place(IMPACT / "impactPlank_medium_003.ogg", 50.18, -9, note="50 TONS PER SQ INCH")
-# Shot 10: a crack pressed shut, then the tail breaks
-m.place(IMPACT / "impactMetal_heavy_003.ogg", 52.82, -8, note="hammer on the model")
-m.place(UI / "tick_002.ogg", 57.12, -6, note="tail breaks")
-m.place(IMPACT / "impactGlass_heavy_002.ogg", 58.04, -4, note="cracks race to the head")
-m.place(IMPACT / "impactPlank_medium_000.ogg", 59.90, -11, note="4,000 MPH")
-# Shot 11
-m.place(IMPACT / "impactGlass_light_000.ogg", 63.88, -11, note="a pinch")
+# Whip pans where the place changes (the white flashes are left silent)
+for i, at in enumerate((CUT["s3"], CUT["s4"], CUT["s5"])):
+    m.place(SWISH / f"swish-{(3, 9, 5)[i]}.wav", at - 0.09, -15, note="whip pan")
 
+# Beds: the glasshouse furnace
+m.place(LIB / "antum-fire/fire-1.wav", CUT["s5"], -21, fade_in=0.3, fade_out=0.4, length=CUT["s6"] - CUT["s5"], loop=True, note="furnace roar")
+
+# Shot 1: the hook. A swing, a clang off the glass, a tiny glass tick
+m.place(SWISH / "swish-1.wav", STRIKE[0] - 0.2, -17, note="hammer swing")
+m.place(IMPACT / "impactMetal_heavy_002.ogg", STRIKE[0], -5, note="hammer on the drop")
+m.place(IMPACT / "impactBell_heavy_001.ogg", STRIKE[0] + 0.01, -11, note="ring of the anvil")
+m.place(UI / "glass_001.ogg", STRIKE[0] + 0.03, -12, note="the glass shrugs it off")
+
+# Shot 2: the king's drops
+m.place(UI / "drop_002.ogg", W["y1660"], -14, note="1660 label")
+m.place(RPG / "cloth2.ogg", 5.35, -16, note="cushion lifted")
+m.place(UI / "glass_002.ogg", 7.15, -13, note="the king takes a drop")
+m.place(UI / "glass_004.ogg", W["clear"] - 0.05, -18, note="glint")
+m.place(UI / "drop_001.ogg", W["head"], -16, note="HEAD label")
+m.place(UI / "drop_003.ogg", W["tail"], -16, note="TAIL label")
+
+# Shot 3: the Royal Society
+m.place(RPG / "creak2.ogg", W["sent"] - 0.1, -14, note="casket lid swings up")
+m.place(UI / "drop_004.ogg", W["royal"], -14, note="ROYAL SOCIETY label")
+m.place(UI / "glass_003.ogg", W["sent"] + 0.45, -18, note="glint in the casket")
+
+# Shot 4: the strong man
+m.place(LIB / "supergeek-laughter/ogalaughter_2.ogg", W["laughs"] - 0.05, -14, length=1.4, fade_out=0.4, note="the strong man laughs")
+m.place(UI / "glass_002.ogg", 18.1, -13, note="drop laid on the anvil")
+for i, (at, gain) in enumerate(zip(STRIKE[1:], (-6, -5, -2))):
+    m.place(SWISH / f"swish-{(2, 6, 11)[i]}.wav", at - 0.2, -16 + i * 2, note="hammer swing")
+    m.place(IMPACT / f"impactMetal_heavy_00{(0, 3, 4)[i]}.ogg", at, gain, note="hammer on the drop")
+    m.place(IMPACT / f"impactBell_heavy_00{(0, 2, 3)[i]}.ogg", at + 0.01, gain - 6, note="the anvil rings")
+m.place(IMPACT / "impactPlate_heavy_002.ogg", STRIKE[3] + 0.02, -8, note="the biggest blow")
+m.place(UI / "drop_002.ogg", W["chip"] - 0.1, -14, note="NOT A CHIP label")
+m.place(UI / "glass_005.ogg", W["chip"], -17, note="the head glints, unmarked")
+m.place(LIB / "supergeek-laughter/ogalaughter_2.ogg", W["laughing"] - 0.3, -10, length=2.6, fade_out=0.6, note="the court laughs at him")
+m.place(LIB / "supergeek-laughter/ogalaughter_2.ogg", W["laughing"] + 0.2, -15, length=2.0, fade_out=0.6, note="the court laughs (second voice)")
+m.place(RPG / "footstep03.ogg", 28.1, -19, note="Rupert steps in")
+m.place(RPG / "footstep05.ogg", 28.55, -20, note="Rupert steps in")
+m.place(UI / "glass_006.ogg", 29.3, -15, note="fingers on the tail")
+# the burst: a snap, a crystalline crash, then shards tinkling down on the anvil
+m.place(IMPACT / "impactGlass_light_002.ogg", T_SNAP - 0.02, -10, note="the tail snaps")
+m.place(IMPACT / "impactGlass_heavy_000.ogg", T_SNAP, -3, note="the drop bursts")
+m.place(GEN / "sfx100v2_glass_03.ogg", T_SNAP + 0.02, -6, note="the drop bursts (body)")
+for i, at in enumerate((T_SNAP + 0.3, T_SNAP + 0.55, T_SNAP + 0.85, T_SNAP + 1.2)):
+    m.place(IMPACT / f"impactGlass_light_00{(0, 3, 1, 4)[i]}.ogg", at, -15 - 2 * i, note="powder and shards settle")
+
+# Shot 5: the glasshouse
+m.place(GEN / "sfx100v2_glass_05.ogg", 35.9, -18, note="the drip lets go")
+m.place(WATER / "splash_03.ogg", T_HIT, -8, note="drip hits the water")
+m.place(GEN / "sfx100v2_air_01.ogg", T_HIT + 0.04, -13, fade_out=0.6, note="hiss of steam")
+m.place(WATER / "loop_bubbles_1.ogg", T_HIT + 0.1, -21, fade_in=0.1, fade_out=0.5, length=2.6, note="bubbles")
+m.place(UI / "drop_001.ogg", W["cold"], -15, note="COLD WATER label")
+m.place(UI / "glass_004.ogg", W["freezes"], -11, note="the skin sets")
+m.place(UI / "drop_003.ogg", W["freezes"] + 0.05, -16, note="SKIN SETS label")
+
+# Shot 6: the cutaway
+m.place(UI / "drop_002.ogg", W["hot"], -15, note="HOT CORE label")
+m.place(GEN / "sfx100v2_metal_04.ogg", W["shrinks"], -18, note="the core shrinks")
+m.place(UI / "drop_003.ogg", W["pulling"], -16, note="squeeze arrows")
+m.place(UI / "drop_001.ogg", W["shell"], -15, note="HARD SHELL label")
+m.place(GEN / "sfx100v2_metal_hit_02.ogg", W["squeezed"], -14, note="stress colours light up")
+m.place(IMPACT / "impactPlate_heavy_000.ogg", W["tons"], -10, note="50 TONS label")
+m.place(IMPACT / "impactGlass_light_001.ogg", W["crack"] + 0.05, -11, note="a crack tries to open")
+m.place(UI / "drop_004.ogg", W["crack"] + 0.5, -15, note="CAN'T OPEN label")
+m.place(UI / "drop_002.ogg", W["weak"], -15, note="WEAK POINT label")
+m.place(IMPACT / "impactGlass_medium_001.ogg", R_SNAP, -6, note="the tail snaps")
+m.place(GEN / "sfx100v2_glass_04.ogg", W["cracks"] + 0.05, -9, note="cracks race")
+m.place(GEN / "sfx100v2_glass_06.ogg", 52.6, -9, note="cracks race")
+m.place(UI / "drop_004.ogg", W["n4000"], -13, note="4,000 MPH label")
+m.place(IMPACT / "impactGlass_heavy_002.ogg", R_BURST, -2, note="the giant drop bursts")
+m.place(IMPACT / "impactGlass_heavy_004.ogg", R_BURST + 0.05, -6, note="the giant drop bursts (tail)")
+m.place(GEN / "sfx100v2_glass_01.ogg", R_BURST + 0.03, -6, note="the giant drop bursts (body)")
+for i, at in enumerate((R_BURST + 0.45, R_BURST + 0.8, R_BURST + 1.1)):
+    m.place(IMPACT / f"impactGlass_light_00{(2, 0, 3)[i]}.ogg", at, -14 - 2 * i, note="shards land")
+
+# Shot 7: the last line
+m.place(LIB / "supergeek-laughter/ogalaughter_2.ogg", CUT["s7"] + 0.1, -18, length=1.8, fade_out=0.6, note="the court laughs")
+m.place(IMPACT / "impactMetal_light_002.ogg", W["hammer3"], -16, note="the hammer on the anvil")
+m.place(UI / "glass_001.ogg", W["pinch"] - 0.05, -12, note="glint on the fresh drop")

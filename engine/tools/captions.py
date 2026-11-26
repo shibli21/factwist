@@ -9,10 +9,8 @@ Writes  out/captions.en.srt          one cue per sentence, for YouTube's caption
         out/.build/captioned.mp4     out/.build/silent.mp4 (the bare render) with the captions burned in
 Never touches out/silent or out/final in place, so running it twice cannot burn the captions twice.
 
-The style follows the picture's size (the look sets it):
-  Glossy Toy (1080 wide and up)  Poppins ExtraBold, sentence case with punctuation kept, 1 to 2 words, white with a
-                                 black outline, centred 69% down, no pop (research/SegmentZero/style-study.md, F)
-  Painted Cel (720x1280)         Archivo Black, 1 to 3 words, white with a #2b232c outline, 67% down, a small pop
+The style is the Glossy Toy house style: Poppins ExtraBold, sentence case with punctuation kept, 1 to 2 words,
+white with a black outline, centred 69% down, no pop (research/SegmentZero/style-study.md, F).
 """
 import argparse
 import difflib
@@ -28,7 +26,6 @@ norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 
 STYLES = {
     "toy": {"font": "Poppins ExtraBold", "fonts_dir": ROOT / "engine/public/fonts", "max_words": 2, "max_chars": 13},
-    "painted": {"font": "Archivo Black", "fonts_dir": ROOT / ".claude/skills/directing-stickman-videos/assets/fonts", "max_words": 3, "max_chars": 15},
 }
 
 
@@ -110,14 +107,12 @@ def ts_srt(t):
 
 def ass_style(look, w, h):
     """The [V4+ Styles] line and how each caption's text is written, for a look and a picture size."""
-    if look == "toy":
-        size = round(h * 0.0584)  # libass sizes by line height (1.4 em for Poppins): ascender comes out about 3.1% of the frame height
-        margin = round(h * 0.31 - size * 0.45)  # the middle of the glyph band sits 69% down
-        line = f"Style: Cap,Poppins ExtraBold,{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,0,0,1,{h * 6 / 1920:.1f},{h * 4 / 1920:.1f},2,40,40,{margin},1"
-        return line, lambda g: " ".join(x for x, _, _ in g)
-    ink = "&H002C232B"  # #2b232c as ASS BGR
-    line = f"Style: Cap,Archivo Black,64,&H00FFFFFF,&H00FFFFFF,{ink},&H8C2C232B,0,0,0,0,100,100,0,0,1,5.5,3,2,40,40,{round(h * 0.33)},1"
-    return line, lambda g: "{\\fscx78\\fscy78\\t(0,90,\\fscx100\\fscy100)}" + " ".join(x for x, _, _ in g).rstrip(".,;:")
+    if look not in STYLES:
+        raise ValueError(f"unknown look {look!r}")
+    size = round(h * 0.0584)  # libass sizes by line height (1.4 em for Poppins): ascender comes out about 3.1% of the frame height
+    margin = round(h * 0.31 - size * 0.45)  # the middle of the glyph band sits 69% down
+    line = f"Style: Cap,Poppins ExtraBold,{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,0,0,1,{h * 6 / 1920:.1f},{h * 4 / 1920:.1f},2,40,40,{margin},1"
+    return line, lambda g: " ".join(x for x, _, _ in g)
 
 
 def ass_text(gs, look, w, h):
@@ -159,12 +154,12 @@ def srt_text(words):
 
 def size_of(video):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(video)],
-                         capture_output=True, text=True, check=True).stdout
+                         capture_output=True, text=True, check=True, stdin=subprocess.DEVNULL).stdout
     return tuple(int(x) for x in out.strip().strip(",").split(",")[:2])
 
 
 def look_of(w):
-    return "toy" if w >= 1080 else "painted"
+    return "toy"  # the one look
 
 
 def main():
@@ -180,7 +175,7 @@ def main():
         sys.exit("No out/.build/silent.mp4 to burn into: render first (engine/tools/render.mjs). "
                  "An existing out/final.mp4 already has its captions; --srt-only rewrites just the .srt.")
     words = aligned_words(vdir)
-    (out / "captions.en.srt").write_text(srt_text(words), encoding="utf-8")
+    (out / "captions.en.srt").write_text(srt_text(words), encoding="utf-8", newline="\n")
     print(f"{len(words)} words; wrote out/captions.en.srt")
     if a.srt_only:
         return
@@ -188,11 +183,11 @@ def main():
     look = look_of(w)
     st = STYLES[look]
     gs = groups(words, max_words=st["max_words"], max_chars=st["max_chars"])
-    (build / "captions.ass").write_text(ass_text(gs, look, w, h), encoding="utf-8")
+    (build / "captions.ass").write_text(ass_text(gs, look, w, h), encoding="utf-8", newline="\n")
     fonts = os.path.relpath(st["fonts_dir"], build).replace("\\", "/")
     tmp = build / "captioned.tmp.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src.name, "-vf", f"subtitles=captions.ass:fontsdir={fonts}",
-                    "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy", tmp.name], cwd=build, check=True)
+                    "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy", tmp.name], cwd=build, check=True, stdin=subprocess.DEVNULL)
     tmp.replace(build / "captioned.mp4")
     print(f"{len(gs)} caption groups ({look} style); burned into out/.build/captioned.mp4")
 

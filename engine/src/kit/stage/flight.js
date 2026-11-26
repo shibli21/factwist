@@ -1,5 +1,5 @@
-// The camera: one flight per shot, joined by whips, flashes, pushes, dips or hard cuts. Shared by every look; a look
-// only changes the defaults (see PROFILE). Pure function of time: cameraAt(t) can be called for any t in any order.
+// The camera: one flight per shot, joined by whips, flashes, pushes, dips or hard cuts. The look's camera habits
+// are in PROFILE. Pure function of time: cameraAt(t) can be called for any t in any order.
 //
 // shot: {
 //   name, from, to,                 seconds; the shot is on screen from `from` until the next shot's `from`
@@ -8,7 +8,7 @@
 //   T: [t, ...]                     optional: the time each point is reached (default: evenly spread over from..to)
 //   fov: n | [n0, n1, ...],         vertical field of view, keyed along the flight
 //   focusOn: [x,y,z] | focus: n | [..],   what stays sharp; K = blur strength (n or keyed); band = sharp zone (1/m)
-//   mood, shadow, hazeD              (Glossy Toy light)   light, shadow, fogD   (Painted Cel light)
+//   mood, shadow, hazeD              the light (env.js MOOD), the shadow box size and the haze
 //   in: 'cut' | 'whip' | 'flash',   how the picture arrives at this shot; dir = +1 / -1 whip direction
 //   adjust(t, pos, look)            optional nudge after the flight is evaluated (e.g. ride along with a walker)
 // }
@@ -22,10 +22,6 @@ export const PROFILE = {
   toy: {
     ease: 'glide', curve: 'catmullrom', clamp: true, fov: 34, focus: 8, K: 60, band: 0.03, shadow: 20,
     whip: { w: 0.2, amp: 0.9, pow: 2 }, flash: { w: 0.16, pow: 1.4 }, push: { w: 0.3, amp: 1.6, pow: 2.2 }, dip: { w: 0.4 },
-  },
-  painted: {
-    ease: 'settle', curve: 'centripetal', clamp: false, fov: 80, focus: 8, K: 8, band: 0, shadow: 20,
-    whip: { w: 0.3, amp: 0.8, pow: 2.2 }, flash: { w: 0.16, pow: 1.4 }, push: { w: 0.3, amp: 1.6, pow: 2.2 }, dip: { w: 0.4 },
   },
 };
 

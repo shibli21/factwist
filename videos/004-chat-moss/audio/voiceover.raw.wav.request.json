@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-25T21:02:12.042Z",
+  "request_id": "238e3abf-a2c4-41ae-9a31-bee3b2540da1",
+  "text_sha256": "109bb0c002546fd38c6e3150390a14e781b4a3e04e4d5b0d0cc5ab6ec38b98e8",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY",
+      "fp": "cd19a480b2cb",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 336,
+    "candidatesTokenCount": 2005,
+    "totalTokenCount": 2341,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 336
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2005
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\004-chat-moss\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\004-chat-moss\\audio\\voiceover.raw.wav",
+  "sha256": "87aac8b3292580cb11a133d9b4bf36cb5ac8aa9a0192f8034f817ace82d822da"
+}

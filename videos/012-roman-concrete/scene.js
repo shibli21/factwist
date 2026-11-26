@@ -1,36 +1,68 @@
-// 012 "Why Rome's Lumpy Concrete Heals Itself": seven places, joined by whips and pushes (no fades).
+// 012: the world is six places, each built in its own file with its own acting, flights and labels.
+// makeWorld puts them far apart, shows only the one on screen and joins their flights into one camera.
+//
+// Texture warm-up: the full render runs several browser tabs on a shared integrated graphics card. In the first full
+// render, textures first drawn late in a tab (costumes, faces, signs) came out black. So every texture of the world,
+// and every face expression a stick figure can make, is created at build time and sent to the graphics card on the
+// first frame each tab draws, before anything else competes for memory.
+import * as THREE from 'three';
 import { makeWorld } from '@kit/stage/world.js';
-import { makeShared } from './places/layout.js';
-import { buildSite } from './places/site.js';
+import { makeFace } from '@kit/actor/face.js';
+import { EXPR } from '@kit/actor';
+import { buildRuin } from './places/ruin.js';
 import { buildPantheon } from './places/pantheon.js';
-import { buildDome } from './places/dome.js';
-import { buildRamp } from './places/ramp.js';
-import { buildRuins } from './places/ruins.js';
+import { buildModern } from './places/modern.js';
+import { buildSite } from './places/site.js';
 import { buildLab } from './places/lab.js';
-import { buildCutaway } from './places/cutaway.js';
+import { buildReveal } from './places/reveal.js';
+
+const MAPS = ['map', 'emissiveMap', 'alphaMap', 'roughnessMap', 'normalMap'];
+function texturesOf(root, out = new Set()) {
+  root.traverse((o) => {
+    const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+    for (const m of ms) {
+      for (const k of MAPS) if (m[k]?.isTexture) out.add(m[k]);
+      if (m.uniforms) for (const u of Object.values(m.uniforms)) if (u?.value?.isTexture) out.add(u.value);
+    }
+  });
+  return out;
+}
+// every expression, open-eyed and blinking, for plain faces and faces with a moustache: their textures are cached by the
+// face module, so the stick figures pick up these same ones
+function faceTextures() {
+  const out = new Set();
+  for (const o of [{}, { moustache: true }]) {
+    const f = makeFace(0.3, o);
+    for (const name of Object.keys(EXPR)) for (const b of [false, true]) { f.set(name); f.blink(b); if (f.mesh.material.map) out.add(f.mesh.material.map); }
+    f.blink(false);
+  }
+  return out;
+}
+function warmUp(g) {
+  const all = texturesOf(g, faceTextures());
+  const done = new WeakSet();
+  const m = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, 0], 3)), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }));
+  m.frustumCulled = false;
+  m.onBeforeRender = (renderer) => {
+    if (done.has(renderer)) return;
+    done.add(renderer);
+    for (const t of texturesOf(g, all)) renderer.initTexture(t); // includes the pill labels, built with the world
+  };
+  g.add(m);
+}
 
 export const buildWorld = () => {
-  const S = makeShared(); // the people and the shared concrete and brick materials
-  return makeWorld({
-    look: 'painted',
+  const w = makeWorld({
+    look: 'toy',
     places: [
-      { ...buildSite(S), origin: [0, 0, 0] }, // the Roman site: the finished wall (hook, last line) and the building site
-      { ...buildPantheon(S), origin: [100, 0, 0] }, // the Pantheon from the square
-      { ...buildDome(S), origin: [170, 0, 0] }, // inside the dome, the year counter
-      { ...buildRamp(S), origin: [240, 0, 0] }, // the modern car ramp
-      { ...buildRuins(S), origin: [320, 0, 0] }, // the ruin field
-      { ...buildLab(S), origin: [400, 0, 0] }, // the lab: chunk, MIT door, scanner, the two cracked cylinders
-      { ...buildCutaway(S), origin: [500, 0, 0] }, // cutaway INSIDE THE WALL
-    ],
-    joins: [
-      { at: 4.88, type: 'whip', dir: -1 }, // Roman wall -> the Pantheon
-      { at: 12.47, type: 'push', amp: 1.6 }, // down into the round hole -> inside the dome
-      { at: 15.07, type: 'whip', dir: 1 }, // year counter -> the modern ramp
-      { at: 18.63, type: 'push', amp: 1.2 }, // into the rubble -> pull out of the Roman builder
-      { at: 29.68, type: 'whip', dir: -1 }, // fresh wall -> the ruin field, centuries later
-      { at: 34.29, type: 'push', amp: 1.2 }, // into the stamped walls -> pull out of the researcher
-      { at: 57.96, type: 'push', amp: 1.4 }, // into the leaking crack -> INSIDE THE WALL
-      { at: 65.11, type: 'whip', dir: 1 }, // cutaway -> the wall at sunset
+      buildRuin(),                                  // flights 1 and 5
+      buildPantheon(),                              // flight 2
+      buildModern(),                                // flight 3
+      buildSite(),                                  // flights 4 and 9
+      buildLab(),                                   // flights 6 and 7
+      buildReveal(),                                // flight 8
     ],
   });
+  warmUp(w.g);
+  return w;
 };

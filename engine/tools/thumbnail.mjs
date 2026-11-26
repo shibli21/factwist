@@ -5,7 +5,7 @@
 //     in flame gold, centred in the caption zone (62-70% down) so it matches the video's own captions
 //   - badge: avatar circle + FACTWIST wordmark, top-left, same size and place on every thumbnail
 //   - a soft vignette
-// A `look: 'toy'` video gets the Glossy Toy type: Poppins ExtraBold with the near-black ink; older videos keep Archivo Black.
+// The Glossy Toy type: Poppins ExtraBold with the near-black ink #130c10.
 // Writes videos/<name>/out/thumbnail.jpg (1080x1920, under 2 MB: YouTube's Shorts thumbnail limit).
 // Why this design: research/RicksClips3000 (their thumbnails are video frames: one round-head character, centre,
 // one caption word) and YouTube Help (custom Shorts thumbnails: 9:16, uploaded in Studio on a computer).
@@ -25,12 +25,10 @@ const { dir, id, look, width } = videoInfo(name);
 const skill = path.join(ROOT, '.claude/skills/directing-stickman-videos');
 const require = createRequire(path.join(skill, 'package.json'));
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
-GlobalFonts.registerFromPath(path.join(skill, 'assets/fonts/ArchivoBlack.ttf'), 'Archivo Black');
 GlobalFonts.registerFromPath(path.join(ENGINE, 'public/fonts/Poppins-ExtraBold.ttf'), 'Poppins XB');
-const toy = look === 'toy';
-const FACE = toy ? 'Poppins XB' : 'Archivo Black';
+const FACE = 'Poppins XB';
 
-const INK = toy ? '#130c10' : '#2b232c', GOLD = '#f5be32', IVORY = '#faf8f5', W = 1080, H = 1920;
+const INK = '#130c10', GOLD = '#f5be32', IVORY = '#faf8f5', W = 1080, H = 1920;
 const raw = path.join(dir, 'out', '.build', 'thumb-frame.png');
 remotion('still', id, raw, { frame, scale: W / width }); // rendered at 1080 wide whatever the look's size
 

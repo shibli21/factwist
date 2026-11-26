@@ -1,11 +1,15 @@
-// 001: one place, the bridge (places/bridge.js). The dips to cream mark where the time jumps.
+// 001: the world is three places, each built in its own file with its own acting, flights and labels.
+// makeWorld puts them far apart, shows only the one on screen and joins their flights into one camera.
 import { makeWorld } from '@kit/stage/world.js';
-import { buildBridge } from './places/bridge.js';
-import timing from './timing.json';
+import { buildOrders } from './places/orders.js';
+import { buildBroughton } from './places/broughton.js';
+import { buildReveal } from './places/reveal.js';
 
-const C = timing.CUT;
 export const buildWorld = () => makeWorld({
-  look: 'painted',
-  places: [buildBridge()],
-  joins: [C[5], C[6], C[7]].map((at) => ({ at, type: 'dip', w: 0.4 })),
+  look: 'toy',
+  places: [
+    buildOrders(),      // shots 1 and 6: the order, the bridge that stays up
+    buildBroughton(),   // shots 2, 3 and 5: the road, the deck, the shallows
+    buildReveal(),      // shot 4: the beat and the swing
+  ],
 });

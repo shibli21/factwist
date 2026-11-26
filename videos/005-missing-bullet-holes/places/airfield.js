@@ -1,8 +1,8 @@
 // 005 place: the AIRFIELD at golden hour. Four spots along one apron, each with its own acting:
-//   HERO    x = 0      shots 1 and 2    Wald counts the holes, then points at the clean engine
-//   WEIGH + ROW  x = -116 to -86   one flight: armour on the weighbridge, TOO HEAVY, then along the apron to the
-//                officers, the dot chart, and steel over the clusters
-//   RUNWAY  z = 30     shot 18          the riddled bomber lands and rolls up
+//   HERO    x = 0      flight 1 (CUT.s1)   Wald counts the holes, then points at the clean engine
+//   WEIGH + ROW  x = -116 to -86   flight 3 (CUT.s3): armour on the weighbridge, TOO HEAVY, then along the apron to
+//                the officers, the dot chart, and steel over the clusters
+//   RUNWAY  z = 30     flight 7 (CUT.s7)   the riddled bomber lands and rolls up
 // Everything is a pure function of t.
 import * as THREE from 'three';
 import { paint, matte, mapped, brass, steel, iron, canvasTex, ink } from '@kit/toy/mat.js';
@@ -19,8 +19,10 @@ const { W, CUT } = timing;
 const SUN = sunAt(MOOD.GOLDEN, 82, 24);
 const SUN_LOW = sunAt(MOOD.GOLDEN, 96, 15);
 const ROW = -100, WEIGH = ROW - 16, RUN_Z = 30; // the weighbridge stands at the head of the row, so one flight covers both
-export const PLATE_T = [9.38, 9.63, 9.88, 10.13, 10.28, 10.43, 10.53]; // a sound is placed on each
-const SLAP_T = [18.41, 18.68, 19.36];
+export const PLATE_T = [8.22, 8.46, 8.7, 8.93, 9.07, 9.19, 9.29]; // from "armour" to just after "too heavy"; a sound is placed on each
+const SAG_T = W.tooHeavy + 0.26; // the tail sags onto the deck
+const SLAP_T = [W.cover + 0.05, W.places + 0.12, W.bulletsLand + 0.1]; // steel over the clusters
+const CHART_T = 12.9; // the camera reaches the chart; the marker starts tapping dots on
 const between = (t, a, b) => t >= a && t < b;
 
 // ---- held props (these get the ink line, like the people) ----
@@ -190,11 +192,11 @@ export function buildAirfield() {
     return Math.min(1.05, k);
   };
   timed.push((t) => {
-    if (!between(t, CUT.s4 - 0.4, CUT.s8 + 0.4)) return;
+    if (!between(t, CUT.s3 - 0.4, CUT.s4 + 0.4)) return;
     plates.forEach((p, i) => { const k = (t - PLATE_T[i]) / 0.09; p.visible = k > 0; p.scale.setScalar(k < 1 ? 1.25 - 0.25 * Math.max(0, k) : 1); });
     needle.rotation.z = Math.PI * 0.7 - load(t) * Math.PI * 1.4;
-    // 10.78: the tail sags onto the deck and the tyres squash
-    const s = t - 10.74, sag = s < 0 ? 0 : Math.min(1, s / 0.1) * (1 + 0.25 * Math.sin(s * 22) * Math.exp(-s * 7));
+    // the tail sags onto the deck and the tyres squash
+    const s = t - SAG_T, sag = s < 0 ? 0 : Math.min(1, s / 0.1) * (1 + 0.25 * Math.sin(s * 22) * Math.exp(-s * 7));
     air.position.y = airY - 0.2 * sag;
     air.rotation.z = heavy.userData.pitch + 0.03 * sag;
   });
@@ -211,11 +213,11 @@ export function buildAirfield() {
   g.add(h1, h2);
   cast.attach(h1, -10, m1.actor.sockets.handL, HAMMER_GRIP);
   cast.attach(h2, -10, m2.actor.sockets.handL, HAMMER_GRIP);
-  m1.at(CUT.s4 - 0.2).hammer([WEIGH + 0.45, 3.05, 1.12], { times: PLATE_T.slice(0, 4), hand: 'L', lift: 0.5 }).lookAt([WEIGH + 0.45, 3.05, 1.0]);
-  m2.at(CUT.s4 + 0.6).hammer([WEIGH + 2.05, 3.2, 1.12], { times: PLATE_T.slice(4), hand: 'L', lift: 0.5 }).lookAt([WEIGH + 2.05, 3.2, 1.0]);
-  m1.at(10.72).flinch(0.9);
-  m2.at(10.76).gasp(1.0);
-  chief.at(CUT.s4 - 1).handsOnHips().lookAt([WEIGH + 7.6, 3.6, 4.6]);
+  m1.at(CUT.s3 - 0.2).hammer([WEIGH + 0.45, 3.05, 1.12], { times: PLATE_T.slice(0, 4), hand: 'L', lift: 0.5 }).lookAt([WEIGH + 0.45, 3.05, 1.0]);
+  m2.at(PLATE_T[4] - 0.65).hammer([WEIGH + 2.05, 3.2, 1.12], { times: PLATE_T.slice(4), hand: 'L', lift: 0.5 }).lookAt([WEIGH + 2.05, 3.2, 1.0]);
+  m1.at(SAG_T - 0.02).flinch(0.9);
+  m2.at(SAG_T + 0.02).gasp(1.0);
+  chief.at(CUT.s3 - 1).handsOnHips().lookAt([WEIGH + 7.6, 3.6, 4.6]);
   chief.at(W.tooHeavy).gasp(1.3);
 
   // ================= ROW =================
@@ -229,9 +231,11 @@ export function buildAirfield() {
   at(chart.g, 11.2, 0, 7.0, -0.08);
   row.add(chart.g);
   const N = chart.dots.length;
-  const dotsAt = (t) => (t < W.studied ? 0 : t < CUT.s6 ? (t - W.studied) / 0.31 : Math.min(N, (CUT.s6 - W.studied) / 0.31 + ((t - CUT.s6) / (W.mostHoles - CUT.s6)) * (N - (CUT.s6 - W.studied) / 0.31)));
+  // a dot every 0.25 s from "studied" while the officers walk; once the marker is at it, the rest by "most holes"
+  const early = (CHART_T - W.studied) / 0.25;
+  const dotsAt = (t) => (t < W.studied ? 0 : t < CHART_T ? (t - W.studied) / 0.25 : Math.min(N, early + ((t - CHART_T) / (W.mostHoles - CHART_T)) * (N - early)));
   timed.push((t) => {
-    if (!between(t, CUT.s4 - 0.4, CUT.s8 + 0.4)) return;
+    if (!between(t, CUT.s3 - 0.4, CUT.s4 + 0.4)) return;
     chart.setDots(dotsAt(t));
     chart.setPlates([SLAP_T[0], SLAP_T[1], SLAP_T[2]].reduce((n, st) => n + Math.max(0, Math.min(1, (t - st + 0.07) / 0.07)), 0));
   });
@@ -244,17 +248,17 @@ export function buildAirfield() {
   cast.attach(cb2, -10, o2.actor.sockets.handR, CLIP_GRIP);
   o2.at(-10).carry({ hand: 'R', carry: [0.42, -0.32, 0.5] });
   // they walk past the returned bombers to the chart, in front of the easel, and are there when the camera arrives
-  o1.at(10.9).walkTo([ROW + 12.42, 0, 7.6], { speed: 1.42, yaw: -0.45 });
-  o2.at(10.9).walkTo([ROW + 13.35, 0, 8.3], { speed: 1.45, yaw: -1.0 });
-  o1.at(11.7).lookAt([ROW + 19, 3.0, -3.2], { dur: 2.2 }).after(0.5).point([ROW + 19, 2.8, -3.2], { hand: 'L', hold: 1.3 });
-  o2.at(12.0).lookAt([ROW + 19, 2.6, -3.2], { dur: 1.9 });
-  // shot 6: at the chart. The marker taps the dots on; the senior officer arrives and points at the thickest cluster.
-  [14.75, 15.06, 15.37, 15.68, 15.99].forEach((tt, i) => marker.at(tt - 0.24).tap(() => chart.world([-0.4, -0.3, -0.42, -0.25, -0.38][i], [0.03, -0.02, 0.05, 0.02, 0.0][i]).toArray(), [tt], { hand: 'L', after: 0.1 }));
-  marker.at(CUT.s6 - 0.5).lookAt(() => chart.world(0, 0).toArray());
-  marker.at(16.2).lookAt(o1, { dur: 1.2 });
-  o2.at(CUT.s6).lookAt(() => chart.world(0, 0).toArray());
-  o1.at(CUT.s6).lookAt(() => chart.world(0, -0.1).toArray()).after(W.mostHoles - CUT.s6 - 0.35).point(() => chart.world(0.03, -0.12).toArray(), { hand: 'R', hold: 0.75 });
-  // shot 7: "It seemed obvious." He shrugs at us, then slaps steel over each cluster and nods.
+  o1.at(9.3).walkTo([ROW + 12.42, 0, 7.6], { speed: 1.5, yaw: -0.45 });
+  o2.at(9.3).walkTo([ROW + 13.35, 0, 8.3], { speed: 1.53, yaw: -1.0 });
+  o1.at(W.studied - 0.9).lookAt([ROW + 19, 3.0, -3.2], { dur: 2.0 }).after(0.5).point([ROW + 19, 2.8, -3.2], { hand: 'L', hold: 1.2 });
+  o2.at(W.studied - 0.6).lookAt([ROW + 19, 2.6, -3.2], { dur: 1.8 });
+  // at the chart: the marker taps the dots on; the senior officer arrives and points at the thickest cluster
+  [0.05, 0.32, 0.59, 0.86, 1.13].map((d) => CHART_T + d).forEach((tt, i) => marker.at(tt - 0.24).tap(() => chart.world([-0.4, -0.3, -0.42, -0.25, -0.38][i], [0.03, -0.02, 0.05, 0.02, 0.0][i]).toArray(), [tt], { hand: 'L', after: 0.1 }));
+  marker.at(CHART_T - 0.5).lookAt(() => chart.world(0, 0).toArray());
+  marker.at(W.mostHoles - 0.2).lookAt(o1, { dur: 1.2 });
+  o2.at(CHART_T).lookAt(() => chart.world(0, 0).toArray());
+  o1.at(CHART_T).lookAt(() => chart.world(0, -0.1).toArray()).after(W.mostHoles - CHART_T - 0.35).point(() => chart.world(0.03, -0.12).toArray(), { hand: 'R', hold: 0.75 });
+  // "It seemed obvious." He shrugs at us, then slaps steel over each cluster and nods.
   o1.at(W.obvious - 0.25).lookAt([ROW + 13.5, 1.6, 14], { dur: 0.9 }).shrug(0.85);
   o1.at(W.obvious - 0.1).says(0.6);
   // steel over each cluster: the officer does the middle and his side, the marker does the far side
@@ -262,8 +266,8 @@ export function buildAirfield() {
   marker.at(SLAP_T[1] - 0.26).tap(() => chart.world(-0.36, 0.03).toArray(), [SLAP_T[1]], { hand: 'L', lift: 0.3, after: 0.1 });
   o1.at(SLAP_T[2] - 0.26).tap(() => chart.world(0.36, 0.03).toArray(), [SLAP_T[2]], { hand: 'R', lift: 0.3, after: 0.1 });
   o1.at(W.cover - 0.1).says(1.5).lookAt(() => chart.world(0.1, 0).toArray(), { dur: 1.3 });
-  o1.at(19.5).lookAt([ROW + 13.5, 1.6, 14], { dur: 1 }).nod(1).face('smug');
-  o2.at(19.45).nod(1);
+  o1.at(SLAP_T[2] + 0.14).lookAt([ROW + 13.5, 1.6, 14], { dur: 1 }).nod(1).face('smug');
+  o2.at(SLAP_T[2] + 0.09).nod(1);
 
   // ================= RUNWAY =================
   const lander = makeBomber({ seed: 5, chocks: false });
@@ -277,13 +281,12 @@ export function buildAirfield() {
   });
   const TD = W.land; // wheels touch on "land"
   const landX = (t) => {
-    const a = TD - CUT.s18;
     if (t < TD) return -18 - (TD - t) * 16; // 16 m/s on the approach
     const s = t - TD, T = 1.9; // then brake to a stop, nose about x = -3
     return -18 + 16 * (Math.min(s, T) - (Math.min(s, T) ** 2) / (2 * T));
   };
   timed.push((t) => {
-    const on = t >= CUT.s18;
+    const on = t >= CUT.s7;
     lander.visible = on;
     if (!on) return;
     const up = Math.max(0, TD - t), bounce = t > TD ? 0.12 * Math.abs(Math.sin((t - TD) * 9)) * Math.exp(-(t - TD) * 4) : 0;
@@ -295,8 +298,8 @@ export function buildAirfield() {
   // ground crew by the runway
   const c1 = add('c1', MECH, { at: [-24, 0, RUN_Z - 9.8], yaw: 0.35, face: 'happy' });
   const c2 = add('c2', MECH2, { at: [-22.3, 0, RUN_Z - 10.4], yaw: 0.2, face: 'happy' });
-  c1.at(CUT.s18).lookAt(lander).after(TD - CUT.s18 + 0.2).cheer(1.6);
-  c2.at(CUT.s18).lookAt(lander).wave({ hand: 'L', dur: 1.5 }).after(TD - CUT.s18 + 0.5).cheer(1.4);
+  c1.at(CUT.s7).lookAt(lander).after(TD - CUT.s7 + 0.2).cheer(1.6);
+  c2.at(CUT.s7).lookAt(lander).wave({ hand: 'L', dur: 1.5 }).after(TD - CUT.s7 + 0.5).cheer(1.4);
   g.add(at(windsock(6), 16, 0, RUN_Z + 12.5, 0.2), at(lampPole(4.4, false), -14, 0, RUN_Z + 10.5, 0), at(drum('#c44140'), 13.2, 0, RUN_Z + 12.6), at(crate(0.7, 30), 14.3, 0, RUN_Z + 12.2, 0.3));
 
   // ---- effects: dust, sparks, smoke, glints (all replayed from t) ----
@@ -306,8 +309,8 @@ export function buildAirfield() {
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], e.pos[1] + 0.04, e.pos[2]], { count: 3, size: 0.24, color: DUST, life: 0.55, spread: 0.2, opacity: 0.32, seed: Math.round(e.t * 100) });
   // hammer strikes throw sparks; the sag kicks dust out from under the tyres
   PLATE_T.forEach((pt, i) => sp.burst(pt, i < 4 ? [WEIGH + 0.45, 3.05, 1.14] : [WEIGH + 2.05, 3.2, 1.14], { count: 9, speed: 3.2, life: 0.32, streak: 0.05, dir: [0.2, 0.4, 1], cone: 0.55, seed: i + 1 }));
-  for (const z of [3.64, -3.64]) dust.burst(10.78, [WEIGH + 1.97, 0.25, z], { count: 8, size: 0.6, color: DUST, life: 1.1, spread: 0.9, opacity: 0.45, seed: 3 + z });
-  dust.burst(10.8, [WEIGH - 5.9, 0.3, 0], { count: 7, size: 0.5, color: DUST, life: 1.0, spread: 0.8, opacity: 0.45, seed: 9 });
+  for (const z of [3.64, -3.64]) dust.burst(SAG_T + 0.04, [WEIGH + 1.97, 0.25, z], { count: 8, size: 0.6, color: DUST, life: 1.1, spread: 0.9, opacity: 0.45, seed: 3 + z });
+  dust.burst(SAG_T + 0.06, [WEIGH - 5.9, 0.3, 0], { count: 7, size: 0.5, color: DUST, life: 1.0, spread: 0.8, opacity: 0.45, seed: 9 });
   // touchdown: a burst under each main wheel, then a fading trail while she brakes
   for (const z of [3.64, -3.64]) {
     dust.burst(TD, [landX(TD) + 1.97, 0.2, RUN_Z + z], { count: 10, size: 0.9, color: DUST, life: 1.3, spread: 1.4, opacity: 0.55, seed: 20 + z });
@@ -318,8 +321,8 @@ export function buildAirfield() {
   g.add(chimney.g);
   const stars = glint([
     { at: [4.15, 2.78, 3.86], size: 0.9, t0: 3.05 }, { at: [4.6, 2.34, 3.42], size: 0.6, t0: 3.95 },
-    { at: [WEIGH + 7.2, 4.5, 4.9], size: 1.0, t0: 10.62 }, { at: [WEIGH + 4.2, 2.9, 3.9], size: 0.7, t0: 9.5 },
-    { at: (t) => [landX(t) + 4.1, 2.75, RUN_Z + 3.86], size: 0.9, t0: 65.1 }, { at: (t) => [landX(t) + 4.55, 2.33, RUN_Z + 3.42], size: 0.6, t0: 65.9 },
+    { at: [WEIGH + 7.2, 4.5, 4.9], size: 1.0, t0: W.tooHeavy + 0.14 }, { at: [WEIGH + 4.2, 2.9, 3.9], size: 0.7, t0: W.armor + 0.22 },
+    { at: (t) => [landX(t) + 4.1, 2.75, RUN_Z + 3.86], size: 0.9, t0: TD + 1.8 }, { at: (t) => [landX(t) + 4.55, 2.33, RUN_Z + 3.42], size: 0.6, t0: TD + 2.6 },
   ]);
   g.add(stars.g);
   timed.push((t) => { dust.update(t); sp.update(t); chimney.update(t); stars.update(t); });
@@ -327,36 +330,36 @@ export function buildAirfield() {
   // ---- cameras: positions in this place's own space ----
   const shots = [
     // ONE flight: close on Wald counting, then out and round to the clean engine he points at
-    { name: 'airfield: he counts the holes, and points where they are missing', from: CUT.s1, to: CUT.s3, in: 'cut', mood: SUN, shadow: 24,
-      T: [CUT.s1, 2.0, 3.15, CUT.s3],
+    { name: 'airfield: he counts the holes, and points where they are missing', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN, shadow: 24,
+      T: [CUT.s1, 2.0, 3.1, CUT.s2],
       pos: [[8.4, 4.2, 2.9], [7.7, 4.4, 2.3], [10.4, 5.9, 9.6], [11.9, 6.5, 10.9]],
       look: [[1.5, 2.9, 1.3], [1.5, 3.0, 1.3], [2.6, 2.1, 1.9], [2.45, 1.95, 1.7]],
       fov: [24, 22, 28, 30], focus: [7.4, 6.7, 10.2, 11.9], K: [62, 62, 150, 190], band: 0.03 },
     // ONE flight: hammering on the wing, the dial, along the apron with the officers, the chart, the steel
-    { name: 'airfield: too heavy, so they count the holes', from: CUT.s4, to: CUT.s8, in: 'whip', dir: -1, mood: SUN, shadow: 26,
-      T: [CUT.s4, 9.95, 10.45, 11.6, 12.9, 14.6, 16.6, 18.2, CUT.s8],
+    { name: 'airfield: too heavy, so they count the holes', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: SUN, shadow: 26,
+      T: [CUT.s3, PLATE_T[3] - 0.1, W.tooHeavy + 0.06, 10.4, W.studied + 0.3, CHART_T, W.mostHoles + 0.16, W.cover - 0.15, CUT.s4],
       pos: [[WEIGH + 5.2, 4.6, 6.6], [WEIGH + 6.4, 4.6, 8.4], [WEIGH + 10.6, 5.0, 11.1], [WEIGH + 12.6, 5.2, 11.8], [ROW + 4.5, 2.3, 14.5], [ROW + 11.0, 2.3, 15.6], [ROW + 11.5, 2.1, 14.4], [ROW + 13.6, 1.9, 12.6], [ROW + 12.8, 1.8, 12.0]],
       look: [[WEIGH + 1.1, 2.9, 1.3], [WEIGH + 1.8, 2.8, 1.6], [WEIGH + 5.4, 2.9, 3.3], [WEIGH + 5.9, 2.9, 3.6], [ROW + 8.6, 1.5, 8.6], [ROW + 11.25, 1.45, 7.4], [ROW + 11.25, 1.45, 7.4], [ROW + 11.8, 1.5, 7.4], [ROW + 11.7, 1.5, 7.4]],
       fov: [30, 31, 34, 34, 36, 35, 33, 29, 27], focus: [6.9, 8.4, 9.0, 9.4, 7.3, 8.3, 7.1, 5.5, 4.75], K: [120, 120, 120, 120, 120, 90, 90, 70, 70], band: 0.04 },
-    { name: 'airfield: the riddled bomber comes home', from: CUT.s18, to: CUT.end, in: 'flash', mood: SUN_LOW, shadow: 26,
-      T: [CUT.s18, 63.2, 64.6, CUT.end],
+    { name: 'airfield: the riddled bomber comes home', from: CUT.s7, to: CUT.end, in: 'flash', mood: SUN_LOW, shadow: 26,
+      T: [CUT.s7, TD - 0.1, TD + 1.3, CUT.end],
       pos: [[-16, 1.4, RUN_Z + 15], [-9, 1.7, RUN_Z + 14], [2.6, 3.0, RUN_Z + 10.6], [4.4, 3.4, RUN_Z + 8.8]], look: [[-40, 3.2, RUN_Z], [-19, 2.2, RUN_Z], [-0.6, 2.25, RUN_Z + 2.8], [0.5, 2.3, RUN_Z + 3.3]], fov: [34, 26], focusOn: [0.6, 2.3, RUN_Z + 3.4], K: 110, band: 0.04 },
   ];
 
   // pill labels, in this place's own space
   const labels = [
-    ['TOO HEAVY', { at: [-116 + 7.2, 5.3, 4.9], from: W.tooHeavy, to: 12.1, rim: '#ff6b5a', icon: 'x', size: 0.052 }],
-    ['ARMOUR HERE', { at: [-100 + 11.62, 2.5, 7.1], from: 19.52, to: CUT.s8 - 0.05, icon: 'tick', size: 0.05 }],
+    ['TOO HEAVY', { at: [WEIGH + 7.2, 5.3, 4.9], from: W.tooHeavy, to: W.tooHeavy + 1.62, rim: '#ff6b5a', icon: 'x', size: 0.052 }],
+    ['ARMOUR HERE', { at: [ROW + 11.62, 2.5, 7.1], from: SLAP_T[0] + 0.15, to: CUT.s4 - 0.05, icon: 'tick', size: 0.05 }],
   ];
 
   return {
     g, cast, shots, chart, labels,
     update(t) {
       // which spot is on screen: the hero bomber (opening and landing), or the weighbridge and the row
-      const apron = between(t, CUT.s4, CUT.s8);
+      const apron = between(t, CUT.s3, CUT.s4);
       hills.forEach((h, i) => { h.visible = i === (apron ? 1 : 0); });
       wb.visible = row.visible = apron;
-      const show = { wald: t < CUT.s3, mech: t < CUT.s3, officer: t < CUT.s3, m1: apron, m2: apron, chief: apron, o1: apron, o2: apron, marker: apron, c1: t >= CUT.s18, c2: t >= CUT.s18 };
+      const show = { wald: t < CUT.s2, mech: t < CUT.s2, officer: t < CUT.s2, m1: apron, m2: apron, chief: apron, o1: apron, o2: apron, marker: apron, c1: t >= CUT.s7, c2: t >= CUT.s7 };
       for (const r of cast.roles) r.actor.g.visible = !!show[r.name];
       for (const f of timed) f(t);
       cast.update(t);

@@ -121,7 +121,7 @@ class Timeline:
 # ---- ffmpeg: the only part that touches files ----------------------------------------------------------------
 def decode(path, sr=SR):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"],
-                         capture_output=True, check=True).stdout
+                         capture_output=True, check=True, stdin=subprocess.DEVNULL).stdout
     return np.frombuffer(raw, dtype=np.float32).copy()
 
 
@@ -135,7 +135,7 @@ def attach(picture, wav, out, target_lufs=-14):
     """Copy the picture's video stream and put the mix under it, normalised to target_lufs."""
     tmp = out.with_suffix(".tmp.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-af", f"loudnorm=I={target_lufs}:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(tmp)], check=True)
+                    "-af", f"loudnorm=I={target_lufs}:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(tmp)], check=True, stdin=subprocess.DEVNULL)
     tmp.replace(out)
 
 
@@ -163,7 +163,7 @@ class Mix(Timeline):
         build.mkdir(parents=True, exist_ok=True)
         wav = build / "mix.wav"
         write_wav(wav, mix)
-        (self.dir / "audio/mix-log.txt").write_text(self.log_text(), encoding="utf-8")
+        (self.dir / "audio/mix-log.txt").write_text(self.log_text(), encoding="utf-8", newline="\n")
         if wav_only:
             print(f"wrote {wav} ({len(self.log)} sounds placed, pre-limit peak {peak:.2f})")
             return wav

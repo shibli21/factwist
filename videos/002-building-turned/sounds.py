@@ -1,81 +1,95 @@
-"""Sound for "The Building That Turned Around". Run: python engine/tools/mix.py 002-building-turned
-Edit the lines below to move, add or remove a sound, then run again; the picture is not re-rendered.
-Generated sounds are quiet files (peaks 0.07 to 0.43), so several carry a positive level."""
+"""Sound for "The Building That Turned Around" (002-building-turned).
+Run: python engine/tools/mix.py 002-building-turned --wav-only     (the full render is queued centrally)
+Times follow the places in timing.json (CUT) and the word times (W).
+Edit the lines below to adjust timing or levels and rerun; the picture is not rendered again.
+Generated sounds in audio/sfx/ were made for the first version of this video (ElevenLabs, 2026-11-23) and reused."""
 
-random.seed(1930)
-UI, RPG = LIB / "kenney-interface", LIB / "kenney-rpg"
-AMB = LIB / "kresiek-amb-outside/amb_outdoor1_loop.ogg"
+# Music: a subtle suspense bed from the first second to the last, rising through the cup test to the week that
+# changes nothing, low again under the reveal, a lift for the turn, fading only in the final second
+m.music(
+    MUSIC,
+    [(0.00, -40), (0.30, -24), (26.5, -23), (30.7, -21), (36.6, -17), (39.3, -18), (40.2, -24), (51.9, -22), (54.2, -21), (56.0, -24), (58.3, -24), (58.93, -60)],
+    note="music bed, CC BY 4.0 Kevin MacLeod",
+)
 
-# Music: suspense bed that builds to the push, drops out for "And nothing happened", sits low under the
-# explanation and is gone before the last sentence (61.26 s).
-m.music(LIB / "music/bgm-decisions.mp3",
-        [(0.0, -60), (0.4, -23), (27.4, -22), (33.4, -19), (37.9, -15), (38.4, -15), (38.8, -60), (43.9, -60),
-         (44.6, -24), (58.4, -24), (60.6, -60), (LENGTH, -60)],
-        note="music bed, CC BY 4.0 Kevin MacLeod")
+# Beds: street air on every street visit; the telephone exchange murmur in the office; the work site under the push
+for a, b in ((CUT["s1"], CUT["s3"]), (CUT["s5"], CUT["s6"]), (CUT["s7"], CUT["s8"]), (CUT["s9"], CUT["end"])):
+    m.place(OUTSIDE, a, -27, fade_in=0.2, fade_out=0.3, length=b - a, loop=True, note="street air")
+for a, b in ((CUT["s4"], CUT["s5"]), (CUT["s6"], CUT["s7"])):
+    m.place(m.sfx / "exchange.mp3", a, -28, fade_in=0.2, fade_out=0.3, length=b - a, loop=True, note="generated: switchboard bells, office bed")
+m.place(GEN / "sfx100v2_loop_construction_site.ogg", CUT["s5"], -27, fade_in=0.2, fade_out=0.3, length=CUT["s6"] - CUT["s5"], loop=True, note="work site")
 
-# Street air on the site shots
-for a, b in ((0.0, 11.1), (33.35, 38.3), (44.15, LENGTH)):
-    m.place(AMB, a, -27, fade_in=0.3, fade_out=0.4, length=b - a, loop=True, note="street air")
+# Whip pans where the place changes (the white flashes are left silent)
+for i, at in enumerate((CUT["s3"], CUT["s4"], CUT["s5"], CUT["s6"])):
+    m.place(SWISH / f"swish-{(9, 7, 4, 11)[i]}.wav", at - 0.09, -15, note="whip pan")
 
-# Shot 1 hook (0 to 5.16): rollers rumble, levers pumped 1.5 times a second
-m.place(m.sfx / "roller-rumble.mp3", 0.0, -2, fade_in=0.2, fade_out=0.5, length=5.0, note="generated: rollers")
-t = 0.3
-while t < 4.9:
-    m.place(IMPACT / f"impactMetal_light_00{int(t * 3) % 5}.ogg", t, -15, note="push lever")
-    t += 0.667
-# Shot 3 plan: the model block lands 0.48 s after "Knock" (12.24)
-m.place(IMPACT / "impactWood_medium_001.ogg", 12.72, -6, note="block knocked over")
-# Shot 4 problem (12.98 to 18.16): the exchange rings, then stops dead on "quiet" (17.46)
-m.place(m.sfx / "exchange.mp3", 12.9, 8, fade_in=0.1, fade_out=0.3, length=2.3, note="generated: exchange bells")
-m.place(m.sfx / "exchange.mp3", 15.2, 8, fade_in=0.1, fade_out=0.08, length=2.22, note="generated: exchange bells, cut on 'quiet'")
-t = 13.1
-while t < 17.3:
-    m.place(UI / f"click_00{random.randint(1, 5)}.ogg", t, -17, note="switchboard plug")
-    t += random.uniform(0.25, 0.5)
-# Shot 5 idea: the block is stood up ("Don't" 21.88) and turned ("Turn" 22.84)
-m.place(IMPACT / "impactWood_light_002.ogg", 22.4, -10, note="block stood up")
-m.place(RPG / "creak2.ogg", 22.8, -12, fade_out=0.2, length=0.9, note="block turned")
-# Shot 6 laugh (24.08 to 27.45): laughter from "laughed" (24.7), the plate from just before "dinner plate" (27.08)
-m.place(LIB / "supergeek-laughter/ogalaughter_2.ogg", 24.5, -11, fade_out=0.4, length=2.9, note="managers laugh")
-m.place(m.sfx / "plate-spin.mp3", 26.2, -12, fade_out=0.2, length=1.35, note="generated: plate spins")
-# Shot 7 cup (27.45 to 33.35): a quiet room, the wall clock
+# s1 (0.00-5.22): the building on its rollers, a jack being pumped, a phone answered inside
+m.place(m.sfx / "roller-rumble.mp3", 0.00, -15, fade_out=0.5, length=5.2, note="generated: rollers under the building")
+for at in (0.8, 2.4, 4.0):
+    m.place(RPG / "metalClick.ogg", at, -16, note="jack lever stroke")
+m.place(UI / "drop_002.ogg", W["n11000"], -15, note="11,000 TONS label")
+m.place(UI / "drop_003.ogg", W["n600"], -15, note="600 INSIDE label")
+m.place(m.sfx / "phone-ring.mp3", 3.55, -20, fade_out=0.3, length=0.9, note="generated: a phone rings inside, answered")
+
+# s2 (5.22-13.74): 1930; the crane draws its ball back; the phones would go quiet
+m.place(UI / "drop_001.ogg", W["y1930"], -14, note="1930 label")
+m.place(RPG / "creak2.ogg", W["knock"] - 0.1, -14, note="crane cable creaks as the ball is drawn back")
+m.place(SWISH / "swish-3.wav", W["knock"] + 0.45, -18, note="the wrecking ball swings")
+m.place(m.sfx / "phone-ring.mp3", W["phones"] - 0.55, -14, fade_out=0.12, length=0.65, note="generated: a ring cut off")
+m.place(UI / "error_004.ogg", W["phones"], -14, note="PHONES GO QUIET label")
+
+# s3 (13.74-22.06): the boardroom. The model turned, the laugh, the plate spun
+m.place(UI / "drop_003.ogg", W["kurt"], -16, note="KURT VONNEGUT SR. label")
+m.place(RPG / "creak3.ogg", W["turn"] - 0.1, -15, note="model turned on the plan")
+m.place(LIB / "supergeek-laughter/ogalaughter_2.ogg", W["laughed"] - 0.1, -11, fade_out=0.4, length=1.6, note="the managers laugh")
+m.place(m.sfx / "plate-spin.mp3", W["spin"] - 0.05, -10, fade_out=0.3, length=2.0, note="generated: plate spinning and wobbling down")
+
+# s4 (22.06-26.52): the cup set down
+m.place(IMPACT / "impactPlate_light_000.ogg", W["desk"], -12, note="cup and saucer on the desk")
+for i in range(9):
+    m.place(UI / f"click_00{1 + i % 5}.ogg", 22.3 + i * 0.47, -24, note="typewriter")
+
+# s5 (26.52-30.74): jacks lift, it settles on the rollers, the push jack starts it moving
+for i in range(4):
+    m.place(RPG / "metalClick.ogg", W["lifted"] - 0.15 + i * 0.42, -12, note="lift jack stroke")
+m.place(m.sfx / "lift-groan.mp3", W["lifted"], -9, fade_out=0.5, length=1.8, note="generated: building groans as it lifts")
+m.place(IMPACT / "impactPlate_heavy_002.ogg", W["onRollers"], -9, note="settles onto the rollers")
+for i in range(3):
+    m.place(RPG / "metalClick.ogg", W["began"] + i * 0.5, -13, note="push jack stroke")
+m.place(m.sfx / "roller-rumble.mp3", W["began"] + 0.2, -12, fade_in=0.3, fade_out=0.3, length=CUT["s6"] - W["began"], note="generated: it starts to roll")
+
+# s6 (30.74-39.45): the clock races all morning; not a ripple; the ledge; still nothing; a week of pages
+for i in range(14):
+    m.place(UI / "click_002.ogg", W["watched"] + i * 0.12, -24, note="the clock races")
+m.place(UI / "confirmation_001.ogg", W["notRipple"], -15, note="NOT A RIPPLE label")
+m.place(IMPACT / "impactPlate_light_001.ogg", 34.42, -15, note="cup lifted off the desk")
+for i, at in enumerate((34.85, 35.25, 35.65, 36.05)):
+    m.place(IMPACT / f"footstep_wood_00{i}.ogg", at, -21, note="footsteps to the window")
+m.place(IMPACT / "impactPlate_light_002.ogg", 36.55, -12, note="cup on the window ledge")
+m.place(UI / "confirmation_002.ogg", W["stillNothing"], -15, note="STILL NOTHING label")
 for i in range(6):
-    m.place(UI / ("tick_001.ogg" if i % 2 else "tick_002.ogg"), 27.9 + i, -16, note="clock")
-# Shot 8a lift (33.35 to 36.1): cranks, then the building groans up on "lifted" (35.04)
-t = 33.6
-while t < 36.0:
-    m.place(RPG / "metalClick.ogg", t, -13, note="jack crank")
-    t += 0.49
-m.place(m.sfx / "lift-groan.mp3", 34.75, 0, fade_out=0.3, length=2.4, note="generated: building lifted")
-# Shot 8b push (36.1 to 38.29): rollers under load, levers
-m.place(m.sfx / "roller-rumble.mp3", 36.1, 0, fade_in=0.15, fade_out=0.25, length=2.3, note="generated: rollers")
-for at in (36.5, 37.17, 37.84):
-    m.place(IMPACT / "impactMetal_light_002.ogg", at, -14, note="push lever")
-# Shot 9 nothing (38.29 to 44.15): silence and the clock; plugs again once "the staff kept working" (42.1)
-for i in range(6):
-    m.place(UI / ("tick_001.ogg" if i % 2 else "tick_002.ogg"), 38.6 + i, -15, note="clock")
-m.place(RPG / "cloth2.ogg", 39.3, -14, note="shrug")
-t = 42.0
-while t < 43.9:
-    m.place(UI / f"click_00{random.randint(1, 5)}.ogg", t, -17, note="switchboard plug")
-    t += random.uniform(0.25, 0.45)
-# Shot 10 why (44.15 to 49.28): the board pops up on "fifteen" (46.38)
-m.place(m.sfx / "roller-rumble.mp3", 44.3, -9, fade_in=0.5, fade_out=0.6, length=4.9, note="generated: rollers, far")
-m.place(UI / "drop_002.ogg", 46.33, -9, note="measuring board")
-# Shot 11 hoses (49.28 to 53.16)
-m.place(m.sfx / "roller-rumble.mp3", 49.3, -6, fade_in=0.3, fade_out=0.4, length=3.8, note="generated: rollers")
-for at, name in ((50.3, "creak1"), (51.6, "creak3"), (52.4, "creak2")):
-    m.place(RPG / f"{name}.ogg", at, -13, fade_out=0.2, length=0.9, note="hoses pull out")
-# Shot 12 door (53.16 to 58.5): feet on the plank ramp, the door
-t = 53.4
-while t < 58.3:
-    m.place(random.choice(STEPS_WOOD), t, -17 + random.uniform(-2, 2), note="people on the ramp")
-    t += random.uniform(0.3, 0.5)
-m.place(RPG / "doorOpen_1.ogg", 55.3, -14, note="front door")
-m.place(RPG / "doorClose_2.ogg", 57.2, -15, note="front door")
-# Shot 13 last (58.5 to 63.3): the turn finishes (60.6), the banner drops on "ninety" (59.12), one phone rings after "stopped" (62.1)
-m.place(m.sfx / "roller-rumble.mp3", 58.5, 0, fade_in=0.15, fade_out=0.3, length=2.2, note="generated: rollers")
-m.place(RPG / "cloth1.ogg", 59.12, -8, note="banner unfurls")
-m.place(IMPACT / "impactWood_heavy_002.ogg", 60.6, -7, note="building comes to rest")
-m.place(m.sfx / "phone-ring.mp3", 62.35, 8, fade_out=0.15, length=0.93, note="generated: one phone rings")
+    m.place(RPG / f"bookFlip{1 + i % 3}.ogg", 37.55 + i * 0.22, -17, note="calendar pages flip")
+for i, at in enumerate((37.3, 37.7, 38.1, 38.5)):
+    m.place(IMPACT / f"footstep_wood_00{(i + 2) % 5}.ogg", at, -22, note="footsteps back to the desk")
 
+# s7 (39.45-44.08): the corner creeps; a snail overtakes it
+m.place(m.sfx / "roller-rumble.mp3", CUT["s7"], -21, fade_in=0.2, fade_out=0.3, length=CUT["s8"] - CUT["s7"], note="generated: rollers, very low")
+m.place(UI / "drop_002.ogg", W["n15"], -14, note="15 INCHES AN HOUR label")
+m.place(LIB / "joedeshon-slide-whistle/79671__joedeshon__slide-whistle-down-01.wav", W["snail"] - 0.2, -18, fade_out=0.3, note="the snail goes past")
+
+# s8 (44.08-47.90): the cutaway. The lines grow, flex and stretch
+m.place(UI / "maximize_004.ogg", W["longer"] - 0.1, -14, note="lines grow longer")
+m.place(UI / "drop_001.ogg", W["longer"], -15, note="MADE LONGER label")
+m.place(UI / "drop_003.ogg", W["flexible"], -15, note="FLEXIBLE label")
+m.place(RPG / "creak1.ogg", W["stretched"], -15, note="lines stretch as it turns")
+
+# s9 (47.90-58.93): people come and go over the walkway; it turns 90 degrees; the phones never stop
+for i, at in enumerate((48.4, 48.8, 49.2, 49.6, 50.0, 50.4, 50.8, 51.2)):
+    m.place(STEPS_WOOD[i % 4], at, -20, note="footsteps on the walkway")
+m.place(SWISH / "swish-6.wav", 51.95, -16, note="the camera rises")
+m.place(m.sfx / "roller-rumble.mp3", 52.0, -9, fade_in=0.2, fade_out=0.6, length=2.6, note="generated: the turn, time-lapsed")
+m.place(UI / "drop_004.ogg", W["n90"], -13, note="90 degrees label")
+m.place(UI / "drop_002.ogg", W["about"], -15, note="ABOUT A MONTH label")
+m.place(m.sfx / "phone-ring.mp3", W["phonesNever"] - 0.1, -11, fade_out=0.4, length=1.6, note="generated: a phone rings, the phones never stopped")
+m.place(m.sfx / "exchange.mp3", W["phonesNever"], -25, fade_in=0.4, fade_out=0.6, length=CUT["end"] - W["phonesNever"], note="generated: switchboard bells under the end")
+m.place(UI / "drop_003.ogg", W["n600b"], -14, note="600 PEOPLE label")

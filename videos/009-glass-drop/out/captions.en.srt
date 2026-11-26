@@ -1,87 +1,95 @@
 1
-00:00:00,000 --> 00:00:03,170
+00:00:00,000 --> 00:00:02,570
 If you hit this glass drop with a hammer, the hammer loses.
 
 2
-00:00:03,480 --> 00:00:09,090
+00:00:02,660 --> 00:00:07,790
 You see, around 1660, Prince Rupert brought a strange toy to the court of King Charles the Second.
 
 3
-00:00:08,840 --> 00:00:13,490
+00:00:07,540 --> 00:00:11,730
 It was a tadpole of clear glass, with a fat round head and a long thin tail.
 
 4
-00:00:13,600 --> 00:00:17,850
-The king was so puzzled that he handed some to his new Royal Society to explain.
+00:00:11,740 --> 00:00:15,110
+The king was so puzzled he sent some to his new Royal Society to explain.
 
 5
-00:00:18,000 --> 00:00:18,930
-Picture the scene.
+00:00:15,420 --> 00:00:16,390
+A strong man laughs.
 
 6
-00:00:19,040 --> 00:00:21,710
-A strong man lays the drop on an anvil and swings.
+00:00:16,560 --> 00:00:17,730
+It's glass, he says.
 
 7
-00:00:21,960 --> 00:00:23,530
-The head does not even chip.
+00:00:17,860 --> 00:00:19,670
+He lays the drop on an anvil and swings.
 
 8
-00:00:23,580 --> 00:00:24,670
-He swings harder.
+00:00:19,900 --> 00:00:21,470
+The head doesn't even chip.
 
 9
-00:00:24,840 --> 00:00:25,470
-Nothing.
+00:00:21,440 --> 00:00:22,230
+He swings harder.
 
 10
-00:00:25,540 --> 00:00:26,770
-The court laughs at him.
+00:00:22,240 --> 00:00:22,670
+Nothing.
 
 11
-00:00:26,680 --> 00:00:30,290
-Then someone pinches the thin tail between two fingers and snaps it.
+00:00:22,860 --> 00:00:24,370
+Now the court is laughing at him.
 
 12
-00:00:30,220 --> 00:00:32,630
-The whole drop explodes into powder.
+00:00:24,120 --> 00:00:26,750
+Red-faced, he swings with everything he has.
 
 13
-00:00:32,720 --> 00:00:36,410
-For three hundred and fifty years, nobody could fully explain it.
+00:00:26,860 --> 00:00:27,830
+Still nothing.
 
 14
-00:00:36,360 --> 00:00:37,390
-Here is the secret.
+00:00:27,960 --> 00:00:32,430
+Then someone reaches past him, pinches the thin tail between two fingers, and snaps it.
 
 15
-00:00:37,500 --> 00:00:40,970
-The drop is made by dripping molten glass into cold water.
+00:00:32,300 --> 00:00:34,050
+The whole drop bursts into powder.
 
 16
-00:00:40,920 --> 00:00:42,550
-The outside freezes at once.
+00:00:33,800 --> 00:00:34,930
+Here is the secret.
 
 17
-00:00:42,720 --> 00:00:47,130
-The inside is still hot, and as it cools it shrinks, pulling the hard shell inward.
+00:00:35,120 --> 00:00:38,030
+The drop is made by dripping melted glass into cold water.
 
 18
-00:00:47,360 --> 00:00:52,630
-So the surface is squeezed with enormous force, about fifty tons on every square inch.
+00:00:38,060 --> 00:00:39,550
+The outside freezes at once.
 
 19
-00:00:52,740 --> 00:00:55,610
-A crack cannot open in glass squeezed that tight.
+00:00:39,660 --> 00:00:43,850
+The inside is still hot, and as it cools, it shrinks, pulling the hard shell inward.
 
 20
-00:00:55,680 --> 00:00:57,370
-But the tail is the weak point.
+00:00:44,160 --> 00:00:47,750
+So the surface is squeezed with about fifty tons on every square inch.
 
 21
-00:00:57,120 --> 00:01:01,630
-Break it, and cracks race to the head at over four thousand miles an hour.
+00:00:47,860 --> 00:00:49,850
+A crack can't open in glass squeezed that tight.
 
 22
-00:01:01,700 --> 00:01:04,390
-It can stop a hammer, and it dies to a pinch.
+00:00:49,760 --> 00:00:51,250
+But the tail is the weak point.
+
+23
+00:00:51,340 --> 00:00:54,850
+Snap it, and cracks race to the head at over four thousand miles an hour.
+
+24
+00:00:54,780 --> 00:00:56,730
+It can stop a hammer, and dies to a pinch.

@@ -1,186 +1,220 @@
-// 015, the street: the tower on four stilts, the church under its corner; later the news-stand at dawn. Built round its own origin (scene.js places it), as before; camera positions are local.
+// 015 place: LEXINGTON AVENUE at the Citicorp Center, New York, 1978. The tower stands at the origin (tower.js) on the
+// east half of its block; Lexington runs along z at x = 38 (traffic south, toward +z), 53rd Street along x at z = 36,
+// 54th Street at z = -36. The church sits under the tower's north-east corner (x 6..26, z -24..-6).
+// Two visits:
+//   s2  3.75-15.59   "You see, in 1978..." to "...a student questioned the design": low by the plaza, up the east stilt,
+//                    out over Lexington and 53rd to the hanging corner, along the avenue to the church, down to a
+//                    student on the phone at the corner of 54th
+//   s9  56.87-end    the same avenue in the morning: a news-stand with no papers ("on strike"), then up the tower
+// Everything is a pure function of t.
 import * as THREE from 'three';
-import {
-  INK, rng, shade, toon, toonMap, flat, tex, wear, woodTex, signTex, hullMat, plasterTex,
-  Batch, boxMesh, building, canopyTree, stoneTex, edgeLines,
-} from '@kit/kit.js';
-import { makeSet, makeCharacter, walkPose } from '@kit/char.js';
-import { LIGHT } from '@kit/stage/painted.js';
+import { paint, matte, mapped, glow } from '@kit/toy/mat.js';
+import { M, at } from '@kit/toy/parts.js';
+import { MOOD, sunAt } from '@kit/toy/env.js';
+import { puffs, glint, smoke } from '@kit/toy/fx.js';
+import { makeCar } from '@kit/toy/vehicles.js';
+import { makeStickman, makeCast } from '@kit/actor';
+import { makeTower, graniteTex, T } from '../tower.js';
+import { buildCity, AVE, ST53, ST54, CURB } from '../city.js';
+import { lampPost, trafficLight, cornerSign, hydrant, mailbox, trashCan, bench, planter, flagPole, phoneBooth, newsStand, paperBundle, handset, notebook, textTex, coffeeCup } from '../props.js';
 import timing from '../timing.json';
-import {
-  TAU, clamp01, smooth, lerp, pop, V3, show, TM, _tc, once, indexed, basicLabel, paintLabel, makeTag, speckTex, paveTex, towerTex, windowTex, skyTex, clockTex, glowTex, addMat, maskTex, spiralTex, COAST, mapTex, cityMapTex, calendarTex, sheetTex, sketchTex, padTex, shutterTex, wedgeGeo, addTower, sparkA, sparkB, makeSparks, runSparks, officeDesk, pendant, addMask, handItem, people,
-} from './props.js';
 
-const { W } = timing;
-const DAWN = { key: '#ffdcb0', keyI: 2.1, sky: '#ffeede', gnd: '#b0907a', hemiI: 1.45, fog: '#ffe4cc', dome: '#fff1e4' };
+const { W, CUT } = timing;
+const between = (t, a, b) => t >= a && t < b;
+const SUN = sunAt({ ...MOOD.DAY, exposure: 0.8 }, 108, 30);
+const MORNING = sunAt({ ...MOOD.GOLDEN, exposure: 1.2 }, 112, 34);
+const CAB = '#f2c12e';
+const COLORS = [CAB, '#c44140', CAB, '#2f6fb0', '#e9e4d8', CAB, '#2f8a4c', '#6b4a8a', CAB, '#8a5a34'];
+
+export const STUDENT = { costume: { kind: 'plain', color: '#e2622c', button: '#f4efe2' }, hair: 'tuft', hairColor: '#5b3a26', glasses: true };
+const WALKERS = [
+  { costume: { kind: 'suit', jacket: '#3f5488', tie: '#c44140' }, hair: 'side', hairColor: '#2b2420' },
+  { costume: { kind: 'plain', color: '#2f8a4c', button: '#f6c35a' }, hair: 'bun', hairColor: '#7a4a2a' },
+  { costume: { kind: 'suit', jacket: '#8a5a34', tie: '#2f6fb0' }, hat: 'fedora', hatOpt: { color: '#4a3a30' } },
+  { costume: { kind: 'plain', color: '#c44140' }, hair: 'side', hairColor: '#c9a060' },
+  { costume: { kind: 'suit', jacket: '#5c6a48', tie: '#f0b83a' }, hair: 'short', hairColor: '#1c1a20', glasses: true },
+  { costume: { kind: 'plain', color: '#7a3b6c' }, hair: 'bun', hairColor: '#2b2420' },
+];
+
+// cars down Lexington, one lane each, every car a pure function of t
+function traffic(g, lanes, span = 220) {
+  const cars = [];
+  lanes.forEach(([lx, v, gap], li) => {
+    const n = Math.floor((2 * span) / gap);
+    for (let k = 0; k < n; k++) {
+      const c = makeCar({ color: COLORS[(k * 3 + li * 5) % COLORS.length], kind: (k + li) % 3 === 0 ? 'cab' : 'sedan', detail: Math.abs(k * gap - span) < 120 });
+      c.rotation.y = -Math.PI / 2; // nose toward +z
+      g.add(c);
+      cars.push({ c, x: AVE + lx, v, z0: k * gap + ((k * 7 + li * 3) % 5) * 1.3 });
+    }
+  });
+  return (t) => {
+    for (const o of cars) {
+      const z = (((o.z0 + o.v * t) % (2 * span)) + 2 * span) % (2 * span) - span;
+      o.c.position.set(o.x, 0, z);
+      o.c.userData.roll(o.v * t);
+    }
+  };
+}
 
 export function buildStreet() {
   const g = new THREE.Group();
-  const chars = [], anims = [];
-  const regChar = (pl, c, x, y, z, baseYaw = 0, fn = null, holder = null) => {
-    c.g.position.set(x, y, z);
-    (holder || pl).add(c.g);
-    chars.push({ c, baseYaw, fn, parent: pl });
-    return c;
-  };
-  const camV = new THREE.Vector3();
-  const { engHappy, engCalm, engWide, engStern, welderA, welderB, pedSets, studentSet, bankerSets, fcWide, fcHappy } = people();
+  const cast = makeCast(g);
+  const add = (name, look, o) => cast.add(name, makeStickman(look), o);
+  const timed = [];
+  const { g: city } = buildCity();
+  g.add(city);
+  const tower = makeTower();
+  g.add(tower);
 
-  // =============================================================================
-  // 2. THE STREET (x = 100): the tower on stilts, the church under its corner; the news-stand at dawn
-  // =============================================================================
-  const ST = g; ST.name = 'street';
-  const banner = new THREE.Group(), poles = new THREE.Group(), churchSign = makeTag(["ST PETER'S CHURCH"], 3.9, 0.74, { bg: '#f3e6c2', paint: true, k: 1.6 });
-  const strikeSign = makeTag(['ON STRIKE'], 1.75, 0.56, { bg: '#fff6e6', fg: '#c8321f', paint: true });
-  const tag1995 = makeTag(['1995'], 2.9, 1.3, { bg: '#f5be32', k: 2 });
-  const KX = 7.0, KZ = 13.0;
-  {
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(420, 320), toonMap(speckTex('#6f7482', 2, [60, 46])));
-    ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
-    ST.add(ground);
-    const G = new Batch();
-    G.box(toonMap(paveTex('#d6cfbf', [22, 20])), 62, 0.12, 54, 0, 0.06, 0, { noEdge: true });
-    for (let x = -70; x <= 70; x += 8) G.box(flat('#f3ecd8'), 3.4, 0.02, 0.26, x, 0.02, 36, { noEdge: true });
-    addTower(G, TM(0, 0.12, 0), { hull: 0.1, n: 30 });
-    G.box(flat('#2b3f5c'), 3.8, 3.0, 0.1, 0, 1.62, 2.8, { noEdge: true }); // lobby doors in the core
-    for (const dx of [-1.25, 0, 1.25]) G.box('#dfe4ea', 0.1, 3.0, 0.14, dx, 1.62, 2.82, { noEdge: true });
-    // the church under the front-left corner
-    const CXc = -6.6, CZc = 6.4, stone = toonMap(stoneTex('#c4b59c', 4, [3, 2]));
-    G.box(stone, 6.4, 4.6, 8.0, CXc, 2.42, CZc, { hull: 0.06 });
-    {
-      const s = new THREE.Shape(); s.moveTo(-3.6, 0); s.lineTo(3.6, 0); s.lineTo(0, 3.1); s.closePath();
-      const rg = new THREE.ExtrudeGeometry(s, { depth: 8.5, bevelEnabled: false }); rg.translate(0, 0, -4.25);
-      const Mr = TM(CXc, 4.72, CZc);
-      G.edge(rg, Mr, 20);
-      G.add(indexed(rg), toon('#8a4a3c'), Mr);
-      const fg = new THREE.ShapeGeometry(s);
-      G.add(fg, stone, TM(CXc, 4.72, CZc + 4.01));
-    }
-    G.box(toonMap(woodTex('#6a4a34', 12, 2)), 1.4, 2.3, 0.12, CXc, 1.27, CZc + 4.02, { hull: 0.02 });
-    G.add(new THREE.CircleGeometry(0.7, 20, 0, Math.PI), toonMap(woodTex('#6a4a34', 12, 2)), TM(CXc, 2.42, CZc + 4.09));
-    G.add(new THREE.CircleGeometry(0.62, 20), flat('#3f6fb4'), TM(CXc, 6.05, CZc + 4.04));
-    G.add(new THREE.TorusGeometry(0.62, 0.07, 6, 22), toon('#f5be32'), TM(CXc, 6.05, CZc + 4.05));
-    G.box('#f5be32', 0.14, 1.3, 0.14, CXc, 8.45, CZc + 3.8, { hull: 0.02 });
-    G.box('#f5be32', 0.7, 0.14, 0.14, CXc, 8.65, CZc + 3.8, { hull: 0.02 });
-    for (const dz of [-2.4, 0, 2.4]) G.box(flat('#3f6fb4'), 0.06, 2.0, 0.7, CXc - 3.22, 2.7, CZc + dz, { noEdge: true });
-    for (const dx of [-2.3, 2.3]) G.box(flat('#3f6fb4'), 0.7, 2.0, 0.06, CXc + dx, 2.4, CZc + 4.02, { noEdge: true });
-    G.box(stone, 2.4, 0.2, 0.9, CXc, 0.22, CZc + 4.5, { hull: 0.02 });
-    // banner poles
-    { const pb = new Batch(); for (const x of [-0.3, 3.5]) pb.cyl('#39445c', 0.06, 0.08, 4.4, x, 2.3, 10.0, { seg: 8, hull: 0.015 }); poles.add(pb.build()); ST.add(poles); }
-    // the news-stand
-    G.box('#2f7a66', 2.6, 2.4, 1.6, KX, 1.32, KZ, { hull: 0.04 });
-    G.box('#245c4e', 3.1, 0.16, 2.1, KX, 2.6, KZ, { hull: 0.03 });
-    G.box(toonMap(shutterTex()), 2.2, 1.3, 0.06, KX, 1.45, KZ + 0.82, { hull: 0.015 });
-    G.box('#245c4e', 2.4, 0.07, 0.34, KX, 0.76, KZ + 0.95, { hull: 0.012 });
-    G.box(flat(INK), 2.28, 0.34, 0.04, KX, 2.3, KZ + 0.81, { noEdge: true });
-    G.plane(paintLabel(['NEWSPAPERS'], { w: 900, h: 130, bg: '#f3e6c2', pad: 0.1 }), 2.2, 0.28, KX, 2.3, KZ + 0.84);
-    for (const y of [0.55, 1.0, 1.45]) G.box('#8a8f92', 0.9, 0.04, 0.3, KX + 2.0, y, KZ + 0.5, { noEdge: true }); // empty paper rack
-    for (const dx of [-0.45, 0.45]) G.box('#8a8f92', 0.04, 1.6, 0.04, KX + 2.0 + dx, 0.9, KZ + 0.5, { noEdge: true });
-    // a taxi, street lights
-    {
-      const tx = 17, tz = 31;
-      G.box('#f5be32', 4.4, 0.75, 1.8, tx, 0.72, tz, { hull: 0.04 });
-      G.box('#f5be32', 2.3, 0.62, 1.66, tx - 0.2, 1.38, tz, { hull: 0.04 });
-      G.box(flat('#3d5f86'), 2.1, 0.44, 1.7, tx - 0.2, 1.38, tz, { noEdge: true });
-      G.box('#2b2a30', 0.5, 0.16, 0.3, tx - 0.2, 1.78, tz, { noEdge: true });
-      for (const dx of [-1.4, 1.4]) for (const dz of [-0.9, 0.9]) G.cyl('#2b2a30', 0.36, 0.36, 0.24, tx + dx, 0.36, tz + dz, { rx: Math.PI / 2, seg: 14, hull: 0.02, noEdge: true });
-    }
-    for (const [x, z] of [[14, 24], [-22, 24], [24, -6]]) {
-      G.cyl('#55606a', 0.09, 0.13, 7, x, 3.5, z, { seg: 8, hull: 0.02 });
-      G.box('#55606a', 1.6, 0.1, 0.16, x - 0.7, 7.0, z, { hull: 0.015 });
-      G.box(flat('#fff0b8'), 0.6, 0.08, 0.26, x - 1.3, 6.92, z, { noEdge: true });
-    }
-    // the city round it
-    let sd = 1;
-    for (const [x, z, w, d, h, col] of [
-      [-30, -38, 14, 14, 46, '#9fb4cc'], [-12, -44, 16, 14, 72, '#d2bf9c'], [8, -40, 13, 13, 54, '#8a9cc0'], [27, -42, 15, 14, 64, '#c4957a'],
-      [46, -32, 14, 14, 42, '#a8bcd0'], [-50, -28, 14, 16, 52, '#c2b094'], [50, 6, 14, 18, 38, '#98accc'], [-52, 4, 14, 18, 34, '#c8a898'],
-      [66, -14, 16, 16, 58, '#b4a0c0'], [-70, -12, 16, 16, 50, '#9cc0b8'], [-30, -70, 20, 16, 84, '#a8b4d0'], [20, -74, 20, 16, 90, '#d0b8a0'],
-    ]) G.box(toonMap(windowTex(col, sd++, [w / 5, h / 5])), w, h, d, x, h / 2, z, { hull: 0.12, noEdge: true });
-    canopyTree(ST, G, 13, 0.12, 15, { h: 4.6, seed: 5, canopyScale: 3.4, leanX: 0.4 });
-    canopyTree(ST, G, 21, 0.12, 4, { h: 5.0, seed: 6, canopyScale: 3.6, leanX: -0.3 });
-    canopyTree(ST, G, -22, 0.12, -4, { h: 5.0, seed: 8, canopyScale: 3.6, leanX: 0.3 });
-    ST.add(G.build());
-    for (const [x, z, ry, seed, brick] of [[-36, 8, Math.PI / 2, 3, '#a9573f'], [36, 16, -Math.PI / 2, 5, '#b9744f'], [-36, 24, Math.PI / 2, 7, '#8f5a4a']]) {
-      const b = building({ W: 11, D: 10, floors: 5, seed, brick, awning: true });
-      b.position.set(x, 0, z); b.rotation.y = ry;
-      ST.add(b);
-    }
-    // banner NEW YORK 1978 (hangs from its top edge so it can unroll)
-    const bb = new Batch();
-    bb.box(flat(INK), 3.72, 0.94, 0.03, 0, -0.45, 0, { noEdge: true });
-    bb.plane(paintLabel(['NEW YORK 1978'], { w: 1000, h: 240, bg: '#b5452f', fg: '#fff6e6' }), 3.6, 0.84, 0, -0.45, 0.025);
-    banner.add(bb.build({ cast: false }));
-    banner.position.set(1.6, 4.3, 10.0);
-    ST.add(banner);
-    churchSign.position.set(CXc, 4.05, CZc + 4.12);
-    ST.add(churchSign);
-    strikeSign.position.set(KX, 1.62, KZ + 0.9); strikeSign.rotation.z = -0.05;
-    ST.add(strikeSign);
-    tag1995.position.set(0, 3.9, 8.08);
-    ST.add(tag1995);
+  // ---- the plaza under the tower: granite paving, planters, benches, flags, the name on a low wall ----
+  const pave = new THREE.MeshStandardMaterial({ map: graniteTex('#a49ea2', 21).clone(), roughness: 0.55 });
+  pave.map.repeat.set(24, 24); pave.map.needsUpdate = true;
+  g.add(M(new THREE.PlaneGeometry(56, 56), pave, { rot: [-Math.PI / 2, 0, 0], at: [0, CURB + 0.005, 0], cast: false }));
+  for (const [x, z, s] of [[24, 12, 1], [24, -2, 2], [10, 24, 3], [-6, 24, 4], [24, 22, 5], [-14, 24, 6]]) g.add(at(planter(s, 4.2 + (s % 3) * 0.6), x, CURB, z));
+  for (const [x, z, ry] of [[25.5, 6, -Math.PI / 2], [25.5, -4.5, -Math.PI / 2], [4, 25.5, 0], [-10, 25.5, 0]]) g.add(at(bench(2.2), x, CURB, z, ry));
+  for (const [x, z, c] of [[26.5, 26.5, '#2f5f9e'], [24.5, 26.5, '#c44140'], [26.5, 24.5, '#f4efe2']]) g.add(at(flagPole(10, c), x, CURB, z, 0.6));
+  const nameWall = new THREE.Group();
+  nameWall.add(M(new THREE.BoxGeometry(0.6, 1.1, 7), new THREE.MeshStandardMaterial({ map: graniteTex('#6f6a72', 12), roughness: 0.5 }), { at: [0, 0.55, 0] }));
+  nameWall.add(M(new THREE.PlaneGeometry(6.4, 0.8), new THREE.MeshStandardMaterial({ map: textTex(['CITICORP CENTER'], { w: 1024, h: 128, bg: '#2a2a33', fg: '#e9edf2', border: null }), roughness: 0.3, metalness: 0.4 }), { at: [0.31, 0.6, 0], rot: [0, Math.PI / 2, 0], cast: false }));
+  at(nameWall, 26.6, CURB, 13.5);
+  g.add(nameWall);
+
+  // ---- street furniture along Lexington and the corners ----
+  for (const z of [-24, -8, 8, 24]) g.add(at(lampPost(), 30.6, CURB, z, Math.PI / 2));
+  for (const z of [-24, -8, 8, 24]) g.add(at(lampPost(), 45.4, CURB, z, -Math.PI / 2));
+  g.add(at(trafficLight('green'), 30.4, CURB, 30.4, Math.PI / 2), at(trafficLight('red'), 45.6, CURB, 30.6, Math.PI), at(trafficLight('green'), 30.4, CURB, -30.4, Math.PI / 2), at(trafficLight('red'), 45.6, CURB, -30.6, 0));
+  g.add(at(cornerSign('LEXINGTON AV', 'E 53 ST'), 30.2, CURB, 29.6, -Math.PI / 2), at(cornerSign('LEXINGTON AV', 'E 54 ST'), 30.2, CURB, -29.6, -Math.PI / 2));
+  g.add(at(hydrant(), 30.5, CURB, 18), at(hydrant('#e2b23a'), 45.5, CURB, -14), at(mailbox(), 30.3, CURB, 27, Math.PI / 2), at(trashCan(), 30.4, CURB, -19), at(trashCan(), 30.4, CURB, 21), at(trashCan(), 45.6, CURB, 4));
+  const booth = phoneBooth();
+  at(booth, 29.7, CURB, -29.2, -Math.PI / 2 + 0.3);
+  g.add(booth);
+  const stand = newsStand();
+  at(stand, 29.6, CURB, 10.5, Math.PI / 2); // its counter faces the avenue (+x)
+  g.add(stand);
+  for (const [z, s] of [[8.4, 1], [8.0, 2]]) g.add(at(paperBundle(s), 30.4, CURB, z));
+  // a banner for the year on the corner lamp
+  const banner = M(new THREE.PlaneGeometry(1.0, 2.0), new THREE.MeshStandardMaterial({ map: textTex(['NEW', 'YORK', { t: '1978', color: '#c44140' }], { w: 256, h: 512, bg: '#f4efe0', fg: '#2a2430', border: '#2f5f9e' }), roughness: 0.7, side: THREE.DoubleSide }), { at: [30.6, 5.2, 24.7], rot: [0, Math.PI / 2, 0], cast: false });
+  g.add(banner);
+  // parked cars along the far kerb, and the traffic
+  for (const [z, col, kind] of [[-20, '#2f6fb0', 'sedan'], [-12, CAB, 'cab'], [0, '#c44140', 'sedan'], [14, '#e9e4d8', 'sedan'], [21, CAB, 'cab']]) g.add(at(makeCar({ color: col, kind }), AVE + 5.3, 0, z, -Math.PI / 2));
+  timed.push(traffic(g, [[-4.5, 9.5, 19], [-1.2, 8.4, 23], [2.1, 10.2, 21]]));
+  // cars along 53rd and 54th, toward -x, far from the corners
+  const cross = [];
+  for (const [z, v, x0] of [[ST53 + 2, 7, 0], [ST54 - 2, 8, 40]]) for (let k = 0; k < 6; k++) {
+    const c = makeCar({ color: COLORS[(k * 7 + 1) % COLORS.length], kind: k % 2 ? 'cab' : 'sedan', detail: false });
+    c.rotation.y = Math.PI;
+    g.add(c);
+    cross.push({ c, z, v, x0: x0 + k * 37 });
   }
-  // shot 2: two people under the banner, one walking by; a churchgoer at the door
-  const ped1 = regChar(ST, makeCharacter(pedSets[0]), 0.8, 0.12, 11.0, 0, (t) => {
-    ped1.pose({ hip: 0.008 * Math.sin(t * 2.4), head: -0.12, lean: -0.03, armR: { x: 0.3, y: 1.72 + 0.02 * Math.sin(t * 4), bend: 1 }, armL: { hang: -0.1 }, mouth: 'o', blink: false });
+  timed.push((t) => { for (const o of cross) { let x = (((o.x0 - o.v * t) % 240) + 240) % 240 - 120; if (Math.abs(x - AVE) < 9) x += 18; o.c.position.set(x, 0, o.z); o.c.userData.roll(o.v * t); } });
+  // a steam vent on the avenue
+  const steam = smoke({ at: [AVE - 1, 0.2, 2], rate: 7, life: 3, rise: 1.4, drift: [0.4, 0.1], size: [0.5, 2.6], color: ['#f4f1f4', '#d8d3dc'], opacity: 0.35, seed: 6 });
+  g.add(steam.g);
+  timed.push((t) => steam.update(t));
+
+  // ================= people, visit s2 =================
+  const walks = [
+    // [look, from, to, start, speed]
+    [0, [29.4, CURB, 30], [29.4, CURB, 15], 2.8, 1.25],
+    [1, [24, CURB, -2], [24, CURB, 34], 2.0, 1.1],
+    [2, [22.5, CURB, 26], [5, CURB, 26], 3.0, 1.15],
+    [3, [29.0, CURB, 16], [29.0, CURB, 40], 2.2, 1.2],
+    [4, [12, CURB, 24.5], [27, CURB, 24.5], 3.4, 1.05],
+    [5, [46.6, CURB, 26], [46.6, CURB, -30], 2.0, 1.2],
+    [0, [46.4, CURB, -36], [46.4, CURB, 10], 3.2, 1.3],
+    [3, [29.6, CURB, -18], [29.6, CURB, 4], 9.2, 1.15],
+    [4, [30.0, CURB, -40], [30.0, CURB, -12], 9.8, 1.2],
+  ];
+  const s2People = walks.map(([li, from, to, t0, v], i) => {
+    const p = add('w' + i, WALKERS[li], { at: from, yaw: Math.atan2(to[0] - from[0], to[2] - from[2]), face: i % 2 ? 'happy' : 'calm' });
+    p.at(t0).walkTo(to, { speed: v });
+    return 'w' + i;
   });
-  const ped2 = regChar(ST, makeCharacter(pedSets[1]), 2.3, 0.12, 10.8, 0, (t) => {
-    ped2.pose({ hip: 0.008 * Math.sin(t * 2.1 + 1), head: 0.1, armL: { x: -0.32, y: 1.3, bend: -1 }, armR: { hang: 0.12 }, mouth: 'grin', blink: Math.abs((t % 2.7) - 1.1) < 0.07 });
-  });
-  const ped3 = regChar(ST, makeCharacter(pedSets[2]), -8.6, 0.12, 11.6, 0, (t) => {
-    ped3.pose({ hip: 0.008 * Math.sin(t * 2.2), head: 0.12, armR: { x: 0.34, y: 1.5, bend: 1 }, armL: { hang: -0.12 }, mouth: 'smile', blink: Math.abs((t % 3.1) - 1.3) < 0.07 });
-  });
-  // shot 12b: office workers walk in under the tower
-  const workers = [[7.5, 9.6, 2, 1.35], [8.6, 10.5, 3, 1.3], [14.5, 9.9, 4, 1.3], [17.0, 10.8, 5, 1.2]].map(([x0, z, si, sp]) => {
-    const c = regChar(ST, makeCharacter(pedSets[si]), x0, 0.12, z, -0.5, (t) => {
-      const x = x0 - sp * (t - 60.3);
-      c.g.position.x = x;
-      c.pose({ ...walkPose(-x), mouth: 'smile', blink: false });
-    });
-    return c;
-  });
-  anims.push((t) => {
-    const late = t > 40;
-    banner.visible = poles.visible = !late;
-    banner.scale.set(1, lerp(0.04, 1, smooth((t - W.y1978 + 0.25) / 0.35)), 1);
-    ped1.g.visible = ped2.g.visible = ped3.g.visible = !late;
-    for (const w of workers) w.g.visible = late;
-    show(churchSign, t, W.church - 0.05);
-    strikeSign.visible = late;
-    strikeSign.rotation.z = -0.05 + 0.02 * Math.sin(t * 1.7);
-    show(tag1995, t, W.y1995 - 0.02, 0.3);
-    if (!late) tag1995.visible = false;
+  // the student at the corner of 54th, on the phone, his notebook open: he points back up at the tower
+  const STU = [29.75, CURB, -27.1], CAM_END = [32.7, 1.5, -31.2];
+  const stu = add('student', STUDENT, { at: STU, yaw: Math.atan2(CAM_END[0] - STU[0], CAM_END[2] - STU[2]) + 0.25, face: 'think' });
+  const hs = handset(), nb = notebook();
+  g.add(hs, nb);
+  cast.attach(hs, -10, stu.actor.sockets.handR, { pos: [0, 0, 0.02], rot: [0.2, 0, 0.3] });
+  cast.attach(nb, -10, stu.actor.sockets.handL, { pos: [0, 0.03, 0.05], rot: [-0.9, 0, 0] });
+  stu.at(-10).carry({ hand: 'R', carry: [0.55, 0.6, 0.1], pole: [-1, -0.6, 0] });
+  stu.at(-10).carry({ hand: 'L', carry: [0.3, -0.3, 0.55] });
+  stu.at(CUT.s2).lookAt([31, 0.9, -25.6], { dur: 9.9 });
+  stu.at(W.student - 0.3).lookAt([16, 34, -14], { dur: 0.9 });
+  stu.at(W.questioned - 0.15).point([18, 30, -18], { hand: 'L', hold: 0.9 }).face('worried');
+  stu.at(W.questioned + 0.55).lookAt(CAM_END, { dur: 1.2 });
+  stu.at(W.student).says(1.4);
+
+  // ================= people, visit s9: the morning, no papers =================
+  const vendor = add('vendor', { costume: { kind: 'plain', color: '#7a5a3a' }, hat: 'cap', hatOpt: { color: '#2f3540' }, moustache: true }, { at: [31.0, CURB, 11.75], yaw: Math.PI / 2 - 0.15, face: 'deadpan' });
+  vendor.at(CUT.s9).handsOnHips();
+  vendor.at(W.strike - 0.25).shrug(1.1).face('deadpan');
+  const reader = add('reader', WALKERS[4], { at: [30.0, CURB, 2.0], yaw: 0, face: 'calm' });
+  const cup = coffeeCup();
+  g.add(cup);
+  cast.attach(cup, -10, reader.actor.sockets.handR, { pos: [0, 0.02, 0.03] });
+  reader.at(-10).carry({ hand: 'R', carry: [0.4, -0.25, 0.5] });
+  reader.at(CUT.s9 - 1.5).walkTo([31.25, CURB, 9.6], { speed: 1.2, yaw: 1.3 });
+  reader.at(W.newspapers + 0.1).lookAt([29.9, 1.4, 10.6], { dur: 1.1 });
+  reader.at(W.strike - 0.1).shakeHead(2).face('worried');
+  reader.at(W.full).lookAt([37, 1.6, 13], { dur: 1.5 });
+  const late = [[2, [29.2, CURB, -10], [29.2, CURB, 30], 54.5, 1.25], [1, [46.4, CURB, 30], [46.4, CURB, -10], 55, 1.2], [5, [24, CURB, 20], [24, CURB, -10], 56, 1.1]];
+  const s9People = late.map(([li, from, to, t0, v], i) => {
+    const p = add('m' + i, WALKERS[li], { at: from, yaw: Math.atan2(to[0] - from[0], to[2] - from[2]), face: 'calm' });
+    p.at(t0).walkTo(to, { speed: v });
+    return 'm' + i;
   });
 
-  // ---- the camera (positions local to this place)
+  // ---- effects ----
+  const dust = puffs();
+  g.add(dust.g);
+  for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], e.pos[1] + 0.04, e.pos[2]], { count: 2, size: 0.2, color: '#b9b0b4', life: 0.5, spread: 0.15, opacity: 0.2, seed: Math.round(e.t * 100) });
+  const stars = glint([
+    { at: [20, 27.4, 20], size: 2.6, t0: 10.9 },
+    { at: [20.1, 60, -20.1], size: 3.0, t0: 12.6 },
+    { at: [20, 140, 20.2], size: 5, t0: 59.6 },
+    { at: [20.2, 26, 4], size: 1.6, t0: 7.9 },
+  ]);
+  g.add(stars.g);
+  timed.push((t) => { dust.update(t); stars.update(t); });
+
+  // ---- flights ----
   const shots = [
-
-    {
-      name: 'place 2 (shots 2-3): people under the banner, up the stilt, out to the whole tower, round to the hanging corner, in to the church',
-      from: 7.00, to: 18.04,
-      T: [7.00, 8.60, 10.40, 12.60, 14.60, 16.20, 18.04],
-      pos: [[2.8, 1.5, 14.6], [3.4, 2.2, 15.8], [6.0, 6.0, 25.0], [8.0, 14.0, 46.0], [-9.0, 7.0, 35.0], [-15.0, 4.6, 25.0], [-11.0, 3.4, 20.5]],
-      look: [[1.6, 2.7, 10.0], [1.2, 4.6, 8.5], [0.5, 12.0, 6.0], [0.0, 30.0, 0.0], [-3.0, 13.0, 3.0], [-6.5, 7.2, 8.0], [-6.4, 4.7, 10.0]],
-      focus: [4.6, 7.5, 20.0, 50.0, 34.0, 19.0, 11.0], K: [7, 7, 8, 8, 8, 8, 7], light: LIGHT.DAY, shadow: 44, fogD: [70, 330],
-    },
-
-    {
-      name: 'place 7 (shot 12b): the shut news-stand ON STRIKE, along the pavement with the office workers, in to the stilt and 1995',
-      from: 60.32, to: 66.30,
-      T: [60.32, 61.90, 63.40, 64.60, 66.30],
-      pos: [[7.7, 1.7, 17.8], [6.5, 1.7, 18.0], [4.6, 1.7, 13.6], [1.8, 1.9, 14.4], [0.8, 1.9, 14.2]],
-      look: [[7.0, 1.65, 13.0], [6.7, 1.7, 13.0], [3.2, 1.9, 9.5], [0.2, 3.2, 8.0], [0.0, 3.5, 8.0]],
-      focus: [4.2, 4.4, 4.0, 6.5, 6.2], K: [7, 7, 7, 7, 7], light: DAWN, shadow: 40, fogD: [70, 330],
-    },
+    // ONE flight: low by the plaza, up the east stilt, out over the corner of 53rd to see the corners hang, along
+    // Lexington to the church under the north-east corner, and down to the student on the phone
+    { name: 'street: 1978, the Citicorp Center on its stilts; the church; a student calls', from: CUT.s2, to: CUT.s3, in: 'flash', mood: SUN, shadow: 60, hazeD: 0.0028,
+      T: [CUT.s2, W.citicorp, W.four, W.nine + 0.3, W.notCorners + 0.4, 11.5, W.church + 0.2, W.corner + 0.4, W.student, CUT.s3],
+      pos: [[45, 2.2, 31], [50, 6, 40], [60, 12, 52], [64, 14, 57], [63, 15, 59], [50, 12, 36], [44.5, 3.5, 4], [43, 2.6, -8], [35, 2.1, -33.2], [32.7, 1.6, -31.2]],
+      look: [[21, 12, 9], [16, 20, 8], [8, 30, 6], [6, 32, 5], [7, 34, 3], [18, 20, -2], [16, 19, -15], [17, 17, -18], [28.5, 4.5, -24], [29.6, 1.85, -26.9]],
+      fov: [50, 50, 50, 50, 50, 50, 56, 56, 40, 36], focus: [27, 45, 70, 82, 82, 45, 33, 32, 8, 5.1], K: [40, 20, 10, 8, 8, 14, 22, 26, 50, 80], band: 0.03 },
+    // ONE flight: the morning: the news-stand with no papers, then up the tower to its crown
+    { name: 'street: the newspapers were on strike; hidden for seventeen years', from: CUT.s9, to: CUT.end, in: 'flash', mood: MORNING, shadow: 40, hazeD: 0.0026,
+      T: [CUT.s9, W.strike + 0.3, W.full + 0.3, W.seventeen, CUT.end],
+      pos: [[37.2, 1.65, 13.6], [36.6, 1.65, 13.2], [38.0, 2.6, 15.5], [42.5, 5.5, 26], [43.5, 7.5, 30]],
+      look: [[30.6, 1.3, 10.7], [30.6, 1.35, 10.7], [27, 8, 6], [10, 70, 2], [8, 110, 0]],
+      fov: [38, 37, 42, 50, 52], focus: [7.2, 6.6, 12, 60, 100], K: [80, 80, 50, 12, 10], band: 0.03 },
+  ];
+  const labels = [
+    ['NEW YORK 1978', { at: [30.6, 7.0, 24.7], from: W.y1978, to: W.stood, size: 0.05 }],
+    ['9 STOREYS', { at: [21.2, 17, 3.6], from: W.nine, to: W.middle - 0.3, size: 0.05 }],
+    ['NOT THE CORNERS', { at: [20, 29, 20], from: W.notCorners, to: W.church - 0.4, icon: 'x', rim: '#ff6b5a', size: 0.048 }],
+    ['ON STRIKE', { at: [30.3, 3.0, 10.4], from: W.strike, to: W.full + 0.2, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
+    ['HIDDEN UNTIL 1995', { at: [20, 110, 20], from: W.seventeen - 0.05, to: CUT.end + 1, size: 0.05 }],
   ];
 
-  function update(t, camPos) {
-    camV.copy(camPos);
-    for (const f of anims) f(t);
-    for (const { c, baseYaw, fn } of chars) {
-      if (fn) fn(t);
-      if (c.g.visible) c.face(camV, baseYaw);
-    }
-  }
-  return { g, update, shots };
+  return {
+    g, cast, shots, labels,
+    update(t) {
+      const s2 = t < CUT.s3, s9 = t >= CUT.s9;
+      const show = { student: s2, vendor: s9, reader: s9 };
+      for (const n of s2People) show[n] = s2;
+      for (const n of s9People) show[n] = s9;
+      for (const r of cast.roles) r.actor.g.visible = !!show[r.name];
+      hs.visible = nb.visible = s2;
+      cup.visible = s9;
+      for (const f of timed) f(t);
+      cast.update(t);
+    },
+  };
 }

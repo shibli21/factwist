@@ -7,7 +7,7 @@
 //   labels   [[text, opts], ...] pill labels (Glossy Toy); opts.at is relative to the place, a point or a function of t
 //   origin   where the place sits in the world. Left out, places are spaced SPACING apart along x in list order.
 // A place is shown, and updated, only while one of its own shots is on screen.
-// `joins` adds joins that are not a shot's `in` (the older videos' dips and pushes); see flight.js.
+// `joins` adds joins that are not a shot's `in` (a dip or a push); see flight.js.
 // Returns { g, update(t, camPos, camera, c), cameraAt(t), shots }: everything the stage needs.
 import * as THREE from 'three';
 import { makeFlight } from './flight.js';

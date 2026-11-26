@@ -1,47 +1,64 @@
+  0.00 s   -27.0 dB  amb_outdoor1_loop.ogg  open desert air
   0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
-  0.30 s   -11.0 dB  sfx100v2_stones_01.ogg  shovel in the sand, on 'dug'
-  1.14 s   -14.0 dB  sfx100v2_stones_02.ogg  another shovelful
-  2.60 s    -9.0 dB  impactPlank_medium_000.ogg  ICE flag
-  5.58 s   -15.0 dB  scroll_001.ogg  mercury rising
-  7.20 s    -8.0 dB  impactPlank_medium_001.ogg  100 F
-  9.30 s   -14.0 dB  bookFlip1.ogg  notebook
- 10.96 s   -17.0 dB  scratch_001.ogg  pencil
- 11.98 s   -11.0 dB  bookPlace1.ogg  J. CHARDIN tag
- 14.02 s   -10.0 dB  cloth1.ogg  1600s banner unrolls
- 16.90 s   -15.0 dB  ogalaughter_2.ogg  the merchant laughs
- 19.98 s   -15.0 dB  sfx100v2_stones_03.ogg  sand runs out of his hand
- 21.86 s    -9.0 dB  impactSoft_heavy_000.ogg  mud brick laid, on 'raises'
- 22.20 s   -10.0 dB  impactSoft_heavy_001.ogg  mud brick
- 22.54 s    -9.0 dB  impactSoft_heavy_002.ogg  mud brick, on 'wall'
- 23.30 s   -10.0 dB  tick_002.ogg  E arrow
- 23.72 s   -10.0 dB  tick_002.ogg  W arrow
- 24.30 s   -11.0 dB  impactSoft_heavy_003.ogg  the wall climbs
- 24.96 s    -8.0 dB  impactPlank_medium_002.ogg  30 FT
- 27.38 s   -10.0 dB  impactPlank_medium_003.ogg  N marker
- 28.28 s   -11.0 dB  sfx100v2_stones_01.ogg  digging the ponds, on 'digs'
- 28.88 s   -12.0 dB  sfx100v2_stones_02.ogg  digging
- 30.50 s   -12.0 dB  ogalaughter_2.ogg  he laughs louder
- 34.26 s    -8.0 dB  creak1.ogg  sluice hauled up, on 'floods'
- 34.50 s    -9.0 dB  splash_06.ogg  water bursts out of the channel
- 34.60 s   -15.0 dB  loop_water_01.ogg  water spreads over the ponds
- 37.02 s   -13.0 dB  impactGlass_light_000.ogg  frost glints at dawn
- 38.42 s    -6.0 dB  impactGlass_medium_000.ogg  poles crack the ice, on 'ice'
- 38.70 s   -11.0 dB  impactGlass_light_001.ogg  slab levered up
- 39.54 s   -15.0 dB  footstep04.ogg  the carrier
- 39.94 s   -15.0 dB  footstep06.ogg  the carrier
- 40.48 s    -9.0 dB  impactGlass_medium_001.ogg  slab stacked in the pit
- 42.70 s    -5.0 dB  doorOpen_1.ogg  the south door opens
- 43.05 s   -12.0 dB  sfx100v2_air_01.ogg  cold mist rolls out
- 44.70 s    -9.0 dB  handleCoins.ogg  the merchant holds out a coin
- 46.98 s   -14.0 dB  drop_002.ogg  the diagram
- 50.96 s   -12.0 dB  sfx100v2_air_02.ogg  heat arrows rise
- 51.50 s   -10.0 dB  impactPlank_medium_000.ogg  HEAT OUT
- 52.20 s   -11.0 dB  impactGlass_light_002.ogg  the water turns to ice
- 52.92 s   -10.0 dB  impactPlank_medium_001.ogg  COLD SKY
- 53.90 s   -13.0 dB  maximize_001.ogg  the sun comes up
- 54.90 s   -11.0 dB  impactSoft_medium_000.ogg  sunbeams stop on the wall
- 60.52 s    -9.0 dB  impactPlank_medium_002.ogg  6 FT
- 63.26 s    -8.0 dB  impactPlank_medium_003.ogg  YAKHCHAL sign
- 65.40 s   -24.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  fridge hum
- 66.93 s    -8.0 dB  sfx100v2_door_01.ogg  the fridge door opens
- 67.62 s   -11.0 dB  impactGlass_light_003.ogg  ice in the tray, on 'fridge'
+  0.00 s   -19.0 dB  sfx100v2_air_01.ogg  hot wind over the sand
+  0.25 s   -13.0 dB  sfx100v2_stones_03.ogg  shovel bites the sand
+  0.96 s   -13.0 dB  sfx100v2_stones_01.ogg  shovel bites the sand
+  2.82 s   -15.0 dB  swish-9.wav  whip pan
+  2.91 s   -33.0 dB  crowd_shouting_0.ogg  market street murmur
+  6.87 s   -27.0 dB  amb_outdoor1_loop.ogg  open desert air
+  7.33 s   -11.0 dB  ogalaughter_2.ogg  the merchant laughs
+  7.74 s   -13.0 dB  sfx100v2_stones_03.ogg  shovel bites the sand
+  8.53 s   -13.0 dB  sfx100v2_stones_02.ogg  shovel bites the sand
+  9.38 s   -13.0 dB  sfx100v2_stones_02.ogg  shovel bites the sand
+  9.52 s   -20.0 dB  sfx100v2_stones_03.ogg  sand running through his fingers
+ 10.18 s   -13.0 dB  sfx100v2_stones_01.ogg  shovel bites the sand
+ 12.16 s   -23.0 dB  sfx100v2_loop_construction_site.ogg  mud bricks going up
+ 12.36 s   -16.0 dB  impactPunch_heavy_000.ogg  courses thump into place
+ 12.91 s   -16.0 dB  impactPunch_heavy_001.ogg  courses thump into place
+ 13.08 s   -15.0 dB  drop_001.ogg  EAST TO WEST label
+ 13.46 s   -16.0 dB  impactPunch_heavy_002.ogg  courses thump into place
+ 14.01 s   -16.0 dB  impactPunch_heavy_003.ogg  courses thump into place
+ 14.56 s   -16.0 dB  impactPunch_heavy_004.ogg  courses thump into place
+ 14.98 s   -12.0 dB  drop_002.ogg  30 FT label
+ 17.02 s   -15.0 dB  drop_003.ogg  NORTH SIDE label
+ 17.82 s   -14.0 dB  sfx100v2_stones_01.ogg  digging the ponds
+ 18.47 s   -14.0 dB  sfx100v2_stones_02.ogg  digging the ponds
+ 18.90 s   -14.0 dB  sfx100v2_stones_03.ogg  digging the ponds
+ 19.46 s    -8.0 dB  ogalaughter_2.ogg  the merchant laughs louder
+ 20.16 s   -14.0 dB  sfx100v2_stones_01.ogg  digging the ponds
+ 22.04 s   -18.0 dB  sfx100v2_air_01.ogg  cold night wind
+ 24.20 s    -9.0 dB  creak1.ogg  the wooden sluice board lifts
+ 24.70 s    -9.0 dB  splash_03.ogg  water bursts out of the channel
+ 24.75 s   -15.0 dB  loop_water_01.ogg  water running into the pond
+ 26.38 s   -27.0 dB  amb_outdoor1_loop.ogg  open desert air
+ 27.98 s   -15.0 dB  drop_001.ogg  FROZEN label
+ 28.32 s    -9.0 dB  impactGlass_heavy_000.ogg  the pole cracks the ice
+ 28.62 s    -9.0 dB  impactGlass_heavy_001.ogg  the pole cracks the ice
+ 29.04 s    -9.0 dB  impactGlass_heavy_002.ogg  the pole cracks the ice
+ 29.64 s    -9.0 dB  impactGlass_heavy_003.ogg  the pole cracks the ice
+ 30.95 s   -15.0 dB  swish-6.wav  whip pan
+ 31.04 s   -33.0 dB  crowd_shouting_0.ogg  market street murmur
+ 31.17 s   -15.0 dB  drop_002.ogg  100°F label (summer)
+ 32.14 s   -16.0 dB  cloth2.ogg  fanning himself
+ 33.30 s   -15.0 dB  swish-9.wav  whip pan
+ 33.39 s   -27.0 dB  amb_outdoor1_loop.ogg  open desert air
+ 33.85 s    -8.0 dB  doorOpen_1.ogg  the heavy wooden door swings open
+ 34.20 s   -15.0 dB  sfx100v2_air_02.ogg  cold air rolls out
+ 35.74 s   -14.0 dB  drop_004.ogg  ICE IN SUMMER label
+ 36.14 s   -12.0 dB  impactGlass_light_001.ogg  ice block lifted off the straw
+ 36.87 s    -8.0 dB  handleCoins.ogg  the merchant pays
+ 39.08 s   -15.0 dB  drop_001.ogg  DRY, CLEAR AIR label
+ 41.33 s   -17.0 dB  sfx100v2_air_01.ogg  heat rising away
+ 41.66 s   -14.0 dB  drop_002.ogg  HEAT OUT label
+ 42.96 s   -14.0 dB  drop_003.ogg  COLD SKY label
+ 43.48 s   -16.0 dB  sfx100v2_glass_01.ogg  the pond crackles into ice
+ 44.86 s   -15.0 dB  drop_004.ogg  SHADE label
+ 46.98 s   -15.0 dB  drop_001.ogg  MUD BRICK label
+ 49.36 s   -13.0 dB  drop_002.ogg  OVER 6 FT THICK label
+ 49.94 s   -20.0 dB  swish-2.wav  the height bar swings down onto the wall
+ 50.73 s   -15.0 dB  swish-6.wav  whip pan
+ 51.82 s   -15.0 dB  drop_003.ogg  YAKHCHAL label
+ 52.48 s   -16.0 dB  drop_001.ogg  = ICE PIT label
+ 54.08 s   -22.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  the fridge hums
+ 54.08 s   -13.0 dB  doorOpen_2.ogg  the fridge door opens
+ 54.78 s   -13.0 dB  drop_004.ogg  FRIDGE label

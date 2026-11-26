@@ -1,64 +1,138 @@
 # The Man Who Cut His Own Elevator Rope
 
-Factwist video 003, approved by the user 2026-11-23. Format: mocked maker (old engineering). Hook formula: the baffling act. 217 words, 64.23 s of narration (Gemini `gemini-3.8-flash-tts`, voice Puck, one request, sped up x1.25 to 3.40 wps). Video length: 64.73 s (1942 frames at 30 fps). Title is 37 characters.
+Factwist video 003, remade on 2026-11-26 in the Glossy Toy look from the version 2 script (formerly `voiceover.v2.txt`, now `voiceover.txt`). Format: mocked maker. Hook formula: the baffling act ("He stood on a wooden platform high above a crowd, and had the only rope cut."), then "You see,". 211 words. Narration: the Fenrir style (preset `fenrir`), one take, 57.2 s of speech; video length 57.9 s (1737 frames at 30 fps). Title is 37 characters.
 
-Status: locked after approval. Changing a word means new audio and new timing.
+Status: locked. The words, the narration and the timing were done before this build; no word was changed. The earlier Painted Cel version of this video was deleted and nothing was taken from it but the fact checks in its `script.md` (git history), which were re-checked where the sources could still be read (see the fact map).
 
-## Shots (times from the real audio, `sentence_times.json`)
+## Beats (real times from `sentence_times.json`)
 
-| Shot | Start | Beat | Line | On screen |
-|---|---|---|---|---|
-| 1 | 0.00 | Hook | He stood on a wooden platform high above a crowd, and had the only rope cut. | Crystal Palace hall. High by the open wooden hoist platform with Otis standing calmly, crane down past the single taut rope to the crowd below. Banner CRYSTAL PALACE 1854. |
-| 2 | 4.29 | Setup | You see, in 1854, buildings rarely passed five or six storeys. Nobody wanted more stairs, and nobody trusted a rope hoist. | 1854 New York street. Five-storey brick buildings with painted sign 5 STOREYS MAX; a tired man pausing on stairs beside a creaking outdoor hoist. |
-| 3 | 10.79 | Stakes | Ropes snapped. Freight platforms crashed through floors. So cities stayed flat, and upper floors sat cheap. | Warehouse shaft cutaway. A frayed rope snaps, a freight platform drops and smashes wooden floor joists in a burst of splinters and dust; wide reveal of flat skyline and TOP FLOOR — CHEAP sign. |
-| 4 | 16.68 | The strange idea | A mechanic named Elisha Otis built a safety brake in Yonkers, and opened a workshop. Nobody cared. | Yonkers workshop interior. Painted sign OTIS SAFETY HOIST — YONKERS. Otis stands beside his wooden test frame; an empty order ledger lies open on a bench. |
-| 5 | 22.03 | Mockery | Orders barely trickled in. One factory owner laughed at the frame. When a rope breaks, he said, everything falls. | Close on a top-hatted factory owner laughing and waving off Otis's frame, snapping a wooden rod in half and letting it drop. |
-| 6 | 27.93 | Escalation 1 | So Otis shipped his hoist to the New York Crystal Palace fair. He stepped onto the open platform himself. | Inside the iron-and-glass Crystal Palace hall. Banner CRYSTAL PALACE 1854. Visitors gather around the tall timber hoist tower as Otis steps onto the open platform. |
-| 7 | 33.01 | Escalation 2 | A steam engine hauled him high over the hall floor. The crowd stared up. The owner shouted he was crazy. | Camera cranes upward alongside the rising platform while the crowd below cranes their necks; the factory owner points up and shouts. |
-| 8 | 38.57 | Twist / Payoff | Then the rope was cut. The crowd gasped. The platform jerked down a few inches, and stopped dead. | Close on the taut rope parting at the top crossbeam; platform jerks downward a few inches in a puff of dust and halts abruptly while Otis stands calm and the crowd gasps. |
-| 9 | 44.25 | Reveal 1 | Here is how it worked. Across the top sat a curved steel wagon spring, pulled upward by the lifting rope. | Cutaway of the hoist overhead frame (cool blue reveal light). A curved steel flat-leaf wagon spring bolted across the top beam, bent upward by the taut rope. Painted label WAGON SPRING. |
-| 10 | 49.64 | Reveal 2 | While the rope stayed tight, it bowed the spring, holding two iron catches clear of the saw-toothed rails. | Side cutaway of the shaft rails. The bowed spring pulls iron catches inward so they glide freely past the vertical saw-toothed iron rack rails on both sides. |
-| 11 | 54.52 | Reveal 3 | The instant the rope went slack, the spring snapped flat, jamming both catches straight into the teeth. | The rope goes limp; the steel spring snaps straight, driving both iron catches outward into the ratchet teeth with sparks and a painted cutaway tag LOCKED. |
-| 12 | 59.48 | Last line | Three years later, Otis built New York's first safe passenger lift. Then cities started growing upward. | Warm gold New York street in 1857. Painted storefront sign OTIS PASSENGER LIFT 1857 on a five-storey store as taller buildings rise behind it; final push rests large on the sign. |
-
-Light: warm exhibition gold for shot 1 and shots 2 to 8 (cooler dusty shadow inside the warehouse failure in shot 3), cool workshop blue for the mechanism cutaway (shots 9 to 11), warm golden sunlight for shot 12.
+| Time | Beat | Words | Place |
+|---|---|---|---|
+| 0:00.0 | Hook | He stood on a wooden platform high above a crowd, and had the only rope cut. | Crystal Palace, a look ahead |
+| 0:04.3 | Setup | You see, in 1854, buildings rarely rose past five or six storeys. | New York street |
+| 0:08.3 | Stakes | Nobody wanted to climb more stairs, and nobody trusted a hoist. Ropes snapped. Platforms crashed through floors. | Warehouse |
+| 0:13.7 | The maker | A mechanic named Elisha Otis had built a safety brake in Yonkers. Almost nobody bought one. | Otis's workshop |
+| 0:18.6 | Mockery | A factory owner laughed at him. When a rope breaks, he said, everything falls. | Otis's workshop |
+| 0:22.4 | Escalation | So Otis took his hoist to the Crystal Palace fair in New York. He stepped onto the open platform himself. A steam engine hauled him high over the hall. The crowd stared up. The factory owner shouted that he was crazy. | Crystal Palace |
+| 0:32.7 | Disaster | Then the rope was cut. The crowd screamed. The platform dropped a few inches, and stopped dead. The factory owner's mouth fell open. | Crystal Palace (same flight) |
+| 0:39.3 | Mechanism reveal | Here is the trick. Across the top sat a bent steel spring, held bent by the tight rope. The moment the rope went slack, the spring snapped flat, and shoved two iron catches into teeth along the rails. Falling was what switched the brake on. | Reveal stage |
+| 0:51.1 | Payoff | Three years later, New York got its first safe passenger lift. | Broadway, 1857 |
+| 0:54.0 | Last line | Lifts today still work on the same idea. Start to fall, and they grab the rails. | A lift today |
 
 ## Rulebook check
 
-- Hook: 16 words, a concrete baffling act, first word at 0.0 s, no intro.
-- "You see," opens the setup (shot 2). Stakes by shot 3, about 0:15.
-- Mockery in shot 5, escalation in shots 6 to 7, both grounded in slow pre-fair sales with a dramatised doubter.
-- Twist / physical payoff in shot 8 (about 0:42): rope cut, short drop, abrupt stop.
-- Mechanism reveal is the last quarter (shots 9 to 11): three cutaway beats inside the hoist frame (wagon spring, bowed catches clearing saw-toothed rails, slack rope snapping spring flat).
-- Last line: 16 words, the 1857 milestone and the payoff. No outro, no call to action.
-- 217 words (target about 220), ~64 s at 3.4 words/s (target 55 to 65 s), 12 shots (target 9 to 12).
-- Title: "The Man Who Cut His Own Elevator Rope" — 37 characters (under 50).
+- Hook: a concrete baffling act in the first sentence, first word at 0.0 s; "You see," opens the setup at 4.3 s.
+- Stakes by 0:13 (snapping ropes, crashing platforms); mockery at 0:18.6 (the factory owner); escalation to 0:32; the disaster at 0:33 to 0:39; the mechanism reveal in the last quarter (0:39 to 0:51); the last line is the viewer's own lift. No outro, no call to action.
+- 211 words in 57.2 s of speech: about 221 words a minute (target 215 to 220). Length 57.9 s (target 55 to 70).
+- 8 place visits, 7 joins (house aim 6 to 10 visits; the CLAUDE.md aim of 8 to 12 joins is not met: the demonstration is one place and one time, so it is one 17-second flight by the house rule).
+- Title: "The Man Who Cut His Own Elevator Rope", 37 characters.
 
 ## Fact map
 
-| Claim | Status | Source |
+| Claim | Status | Sources |
 |---|---|---|
-| Elisha Graves Otis demonstrated his safety hoist at the New York Crystal Palace in 1854 | Confirmed | *New-York Daily Tribune* (30 May 1854); *Scientific American* (10 June & 25 Nov 1854); Dr. Lee Gray, *Elevator World* (Jan/Feb 2022); Britannica |
-| Rode on a plain open platform high above the floor and had the rope cut (or cut it himself) | Confirmed (*Tribune* says he "occasionally cuts the rope" while riding; ASME says he ordered it cut) | *New-York Daily Tribune* (30 May 1854); ASME biographical profile of Elisha Graves Otis |
-| Before safe elevators, buildings rarely exceeded 5 or 6 storeys because of stairs; upper floors were less desirable/cheaper | Confirmed | Library of Congress; American Business History Center |
-| Existing rope/chain freight hoists snapped and dropped loads | Confirmed | Britannica; ASME |
-| Otis invented his safety hoist in Yonkers, NY (1852), opened a shop, and had very few sales before the 1854 fair (first sale 20 Sep 1853, only 3 sold in 1853) | Confirmed | Britannica; Library of Congress |
-| Driven by steam power at the 1854 Crystal Palace exhibition | Confirmed | *Scientific American* (10 June 1854: "worked by steam power") |
-| Platform dropped only a few inches before locking | Confirmed | ASME; *Scientific American* (25 Nov 1854) |
-| Mechanism: curved steel wagon spring bolted across the top of the hoist, held bent/bowed by the taut lifting rope, keeping iron catches (pawls) clear of saw-toothed iron guide rails; when rope went slack, spring snapped straight and jammed catches into the teeth | Confirmed | *Scientific American* (25 Nov 1854); National Inventors Hall of Fame (`invent.org`); ASME; Britannica |
-| First commercial safety passenger elevator installed 3 years later (23 March 1857) in New York (E.V. Haughwout & Co., 488 Broadway) | Confirmed | Britannica; Guinness World Records; American Business History Center |
+| Elisha Graves Otis demonstrated his safety hoist at the New York Crystal Palace in 1854 | Confirmed | ASME, "Elisha Graves Otis" https://www.asme.org/topics-resources/content/Elisha-Graves-Otis ; Scientific American, "Hold the Elevator" https://www.scientificamerican.com/blog/anecdotes-from-the-archive/hold-the-elevator-how-otis-s-early-systems-worked/ ; Guinness World Records https://www.guinnessworldrecords.com/world-records/72451-first-safety-elevator-lift |
+| He stood on the raised platform and had the rope that held it cut; ASME and Guinness say an assistant cut it on his order (ASME: with an axe) | Confirmed (who swung the blade varies; see Left out) | ASME (above); Guinness (above); New-York Daily Tribune, 30 May 1854, says Otis "occasionally cuts the rope" (from the earlier fact check; not re-read) |
+| The platform fell only a few inches before the brake held | Confirmed | ASME ("fell only a few inches"); Guinness ("dropped only a few inches") |
+| The brake: a wagon spring between the platform's top and the lifting rope, held by the load; when the rope went slack the spring snapped open and its ends caught saw-toothed ratchet bars on either side | Confirmed | ASME (quoted: "a used wagon spring that was attached to both the top of the hoist platform and the overhead lifting cable", "saw-toothed ratchet-bar beams that Otis had installed on either side"); Scientific American (pawls held off racks on the posts while the rope pulls, catching them when it stops) |
+| By 1852 Otis was in Yonkers, building a bedstead factory, where he designed the safety device | Confirmed | ASME |
+| Sales were slow before the fair ("almost nobody bought one"); first sale 20 September 1853 | Confirmed | ASME ("business had been slow"); Library of Congress "Today in History, September 20" (via search; the page did not load for a direct read); earlier fact check: three sold in 1853 (Britannica, Library of Congress) |
+| Buildings before safe lifts rarely went past five or six storeys | Confirmed (general history) | Library of Congress material quoted in search results ("no more than five or six stories"); earlier fact check (Library of Congress; American Business History Center) |
+| The hoist at the fair was worked by steam power | From the earlier fact check | Scientific American, 10 June 1854 ("worked by steam power"), as recorded in the earlier fact map; could not be re-read on 2026-11-26 |
+| The first safe passenger lift was put in three years later, 23 March 1857, at E. V. Haughwout & Co., New York | Confirmed | Britannica (quoted in search results: "On March 23, 1857, Otis installed the first safety elevator for passenger service in the store of E.V. Haughwout & Co."); Guinness (above) |
+| Modern lifts grab the rails with safety gear when they over-speed | Confirmed (general engineering) | The breakdown's note: today's safety gear is tripped by a speed governor, not a slack rope; the script says "the same idea" |
 
 ## Left out on purpose
 
-- **"All safe, gentlemen, all safe!"**: absent from all contemporary 1854 press (*Tribune*, *Scientific American*) and traced by historians (Lee Gray, Andreas Bernard) to 20th-century Otis company storytelling. Omitted completely.
-- **Who swung the axe / whether an axe was used**: the 30 May 1854 *New-York Daily Tribune* says Otis himself "occasionally cuts the rope", while ASME and later lore describe an assistant cutting it with an axe on Otis's order. Script uses "had the only rope cut" and "the rope was cut" so it does not over-claim either way.
-- **Crates and barrels on the platform**: not in 1854 press or Charles R. Otis's 1911 account; originated in later commemorative illustrations (1953/1978). *Scientific American* (10 June 1854) calls it "a plain platform". Omitted.
-- **P.T. Barnum hiring or paying Otis $100**: Barnum led the 1854 Crystal Palace reopening, but Dr. Lee Gray found no primary evidence linking Barnum to funding Otis. Omitted.
-- **Exact platform height (30, 40, or 50 feet)**: sources vary, so the script says "high above a crowd" and "high over the hall floor".
-- **1861 patent date and earlier mine-hoist patents**: true, but outside a 60-second arc.
+- **"All safe, gentlemen, all safe!"** It is not in the 1854 press; historians trace it to later Otis company storytelling.
+- **Who swung the axe.** The Tribune (1854) has Otis cutting the rope himself; ASME and Guinness have an assistant doing it on his order. The words say "had the rope cut" and "the rope was cut". The picture shows an assistant with an axe, which fits the words.
+- **Crates and barrels on the platform.** They come from later commemorative pictures; Scientific American called it "a plain platform". The platform in the hall is empty except for Otis. (The freight hoist in the warehouse, a different hoist, carries crates.)
+- **P. T. Barnum paying Otis.** No primary evidence.
+- **The exact height** (30, 40 or 50 feet): sources vary; the words say "high", and the platform is drawn at about 8 m.
+- **The 1861 patent and the speed governor of modern lifts.**
 
 ## Wording to watch
 
-- The laughing factory owner who snaps a pencil and shouts at the fair is a dramatised composite representing buyer scepticism (real pre-fair sales were only a handful of hoists).
-- The signs `5 STOREYS MAX`, `OTIS SAFETY HOIST — YONKERS`, `CRYSTAL PALACE 1854`, `WAGON SPRING`, `LOCKED`, and `OTIS PASSENGER LIFT 1857` are set dressing and in-world labels, not quotes of surviving signs.
-- "New York's first safe passenger lift" refers to the 1857 E.V. Haughwout Building steam passenger safety elevator, widely cited as the world's first commercial passenger safety elevator.
+- **"Elisha"**: the transcriber heard "Elijah" (and "Rope snapped", "Across the tops at"); these are transcription slips in `sentence_times.json`, not in the script. Nobody has listened to the take to confirm the voice says "Elisha". Check by ear before upload.
+- **The factory owner** is a dramatised composite standing for the buyers who doubted Otis. He is not a known person, and the laugh, the line and the shout are ours.
+- **"A safety brake in Yonkers"**: he devised it in Yonkers in 1852 and set up his own shop there in 1853. The shop sign `E. G. OTIS · SAFETY HOISTS · YONKERS N.Y.` is set dressing.
+- **"Almost nobody bought one"**: the pill says `FEW BUYERS`, not a number, because the count (three in 1853) could not be re-read on the day.
+- **"Lifts today still work on the same idea"**: the idea is the same (grab the guide rails when the car falls); the trigger is a speed governor, not a slack rope. The pill says `GRABS THE RAILS`.
+- Signs and pills that are set dressing: `CRYSTAL PALACE`, `INDUSTRY OF ALL NATIONS`, `OTIS SAFETY HOIST`, `E. G. OTIS YONKERS N.Y.`, `NEW YORK 1854`, `1854`, `5 OR 6 STOREYS`, `HOIST · KEEP CLEAR`, `ORDERS 1853`, `FEW BUYERS`, `A FEW INCHES`, `WAGON SPRING`, `TIGHT ROPE`, `SLACK`, `CATCHES`, `LOCKED`, `FALLING SETS THE BRAKE`, `E. V. HAUGHWOUT & CO.`, `1857`, `FIRST SAFE PASSENGER LIFT`, `TODAY`, `GRABS THE RAILS`. The shop names on the 1854 street are invented.
+- The hook (0:00 to 0:04) shows the demonstration before it happens in the story (a look ahead). The time jumps there, so it is a separate visit of the hall.
+
+## Places and flights
+
+Joins: hall (cut in) | whip | street | whip | warehouse | flash | workshop | whip | hall | flash | reveal | flash | Broadway | whip | today.
+
+| Visit | Time | Place | Join in |
+|---|---|---|---|
+| 1 | 0.0 to 4.2 | Crystal Palace (look ahead) | cut (first shot) |
+| 2 | 4.2 to 8.2 | New York street, 1854 | whip |
+| 3 | 8.2 to 13.52 | Warehouse | whip |
+| 4 | 13.52 to 22.2 | Otis's workshop, Yonkers | flash |
+| 5 | 22.2 to 39.26 | Crystal Palace, the demonstration | whip |
+| 6 | 39.26 to 50.98 | Reveal stage | flash |
+| 7 | 50.98 to 53.87 | Broadway, 1857 | flash |
+| 8 | 53.87 to 57.9 | A lift today | whip |
+
+### Card: Crystal Palace (`places/hall.js`), visits 1 and 5
+
+- **Purpose:** the hook and the whole demonstration, with the doubter in the crowd.
+- **Hero prop** (`hoist.js`): a 12.5 m oak tower; two guide rails with iron racks of saw teeth (one InstancedMesh each, bolted with brass rivets), brass bands, back posts, side and back braces, a top beam with iron straps and brass end caps, two red-spoked iron sheaves on forks, an outrigger post, a navy and gold `OTIS SAFETY HOIST` board, bunting; the open plank platform with iron edges, side irons and stays, brass guide shoes, an oak crosshead with straps and rivets, the four-leaf wagon spring with a brass clamp and rope eye, two iron catches in brass guide boxes linked to the spring's ends; the rope over both sheaves to the winding drum; the steam engine (red riveted boiler with brass bands, iron stack with a brass crown, gauge, whistle, copper steam pipe, green cylinder, crank and rod, red-spoked flywheel, oak drum with rope coils, stop lever, coal bin).
+- **People:** Otis (navy suit, top hat). Visit 1: on the raised platform, waves on "stood", looks down at the axe, points at it on "only rope". The hand (overalls, cap) raises the axe from 2.55 s and holds it up. Visit 5: Otis waves to the crowd, walks onto the platform on "stepped" (25.38), hands on hips as it rises on "hauled", looks down at the crowd, points at the hand at 32.6, flinches as the rope parts (35.07), waves on "stopped" and smiles. The stoker pulls the engine lever on "steam". The factory owner (brown suit, grey top hat, glasses, moustache), front row at the barrier corner: hands on hips, laughs at 29.9, turns to camera and shouts, pointing up, on "shouted" (says 31.19 to 32.34), turns back, watches the rope, then turns to camera with his mouth open (shock face 37.68, gasp on "mouth"). The hand strikes the rope twice (33.42, 35.02); the second blow parts it. A crowd of about 30 (`crowd.js`) on the left and front: look up at Otis, point, some laugh, gasp or flinch on "screamed", cheer from 36.7. Six visitors on the gallery gasp too.
+- **Motion:** the platform rises from 27.88 to 29.4; the rope parts at 35.02, the spring flattens by 35.09, the platform drops 0.11 m from 35.12 to 35.26 and stops on the teeth with sparks off both racks.
+- **Flight, visit 1:** close on Otis and the spring high up, down past the tower's height to the crowd, round to the hand raising the axe.
+- **Flight, visit 5:** high and wide over the hall (`CRYSTAL PALACE` board, pill `NEW YORK 1854`), down to Otis stepping on, right to the engine and stoker, up with the platform to Otis at height, down over his shoulder onto the upturned faces, down to the owner shouting, across to the axe, back to the screaming crowd, up to the platform as it drops (pill `A FEW INCHES`), on Otis waving, down to the owner's open mouth.
+- **Dressing:** foreground brass stanchions and velvet rope, plaque, carpet runner; midground display cases, urns, press machines, palms, gas lamps, benches, crates, drums; background cream iron columns, the gallery with balusters, arches, banners, `CRYSTAL PALACE` and `INDUSTRY OF ALL NATIONS` boards, the window wall, the glass barrel vault with iron ribs (stripes of shade on the floor), a fountain, the dome drum.
+- **Light:** `HALL` (high warm sun through glass, lilac sky, light haze).
+
+### Card: New York street (`places/street.js`, STREET spot), visit 2
+
+- **Purpose:** 1854: buildings stopped at five or six storeys.
+- **Set:** eight brick fronts of four to six storeys (`city.js`: painted windows with lintels, 3D sills and string courses, cornices with brackets, chimneys, shop fronts with piers, glass, doors, signs and striped awnings), four more on the near side, cobbled road, flagstone pavements with kerbs, lamps, a handcart, barrels, crates, bollards, a pump and trough, pebbles, chimney smoke, a church spire far off above the roofs.
+- **People:** five passers-by walk along the pavements.
+- **Flight:** along the shop fronts at eye level (pill `1854` on "1854"), then craning up the fronts to the rooflines on "five or six" (pill `5 OR 6 STOREYS`), the spire beyond.
+- **Light:** `MOOD.DAY` with the sun turned.
+
+### Card: Warehouse (`places/street.js`, WAREHOUSE spot), visit 3
+
+- **Purpose:** nobody climbed stairs gladly, and nobody trusted a hoist.
+- **Set:** a brick warehouse opened like a doll's house; plank floors on beams with iron straps and posts; two flights of stairs; a freight hoist with plain wooden guides (no teeth), a wheel under the roof, a crank on the ground floor, a plank platform loaded with crates, a hatch over the shaft on floor 1, a `HOIST · KEEP CLEAR` board, sacks, barrels, crates, a handcart, lanterns.
+- **People:** a porter with a sack climbs the stairs, turns at the top and shrugs on "stairs"; two hands at the shaft look at the camera and shake their heads on "nobody trusted", gasp on "snapped", run clear, flinch at the crash; a loader on floor 2 reaches to the crates and gasps.
+- **Motion:** the rope snaps at the wheel on "snapped"; the platform falls from 11.62, bursts the hatch doors (planks fly) on "crashed" and hits the ground floor at 12.74 in a cloud of dust.
+- **Flight:** on the porter on the stairs, right to the hands and up to the loaded hoist, up to the wheel as the rope snaps, down with the falling platform to the dust.
+- **Light:** golden, the sun coming in through the open front.
+
+### Card: Otis's workshop, Yonkers (`places/workshop.js`), visit 4
+
+- **Purpose:** Otis builds the brake; nobody buys; the doubter laughs.
+- **Set:** plank walls, rafters, two bright windows, the `E. G. OTIS · SAFETY HOISTS · YONKERS N.Y.` board, a free-standing bench with a vise, tools and a fifth-size model of the hoist (tower, teeth, platform, spring), a ledger on a stand (`ORDERS 1853`, three lines), wagon springs, a stove with a glowing door, an anvil, a treadle lathe, a ladder, lumber, chains, crates, a drum, a lamp, shavings on the floor, a light shaft.
+- **People:** Otis hammers the model's spring (sparks) on "built" and "brake", turns to camera smug, walks to the ledger, looks at it and shrugs, sad, on "bought" (pill `FEW BUYERS`). The owner walks in at the door, laughs on "laughed", speaks his line to camera (says 20.08 to 21.96), points at the model, then points down at the floor on "everything falls". Otis watches him, stern, hands on hips.
+- **Flight:** on Otis at the bench, up to the sign on "Yonkers", across to the ledger, back to take in the owner, in on the owner.
+- **Light:** `SHOP` (warm, sun through the windows).
+
+### Card: Reveal stage (`places/reveal.js`), visit 6
+
+- **Purpose:** how the brake works.
+- **Set:** a dark showroom, a navy plinth with a brass edge, two oak rail sections with pale steel racks of saw teeth, the platform as a cyan x-ray with the spring in gold and the catches and links in hot orange, the rope as a bright white line.
+- **Motion:** spring bent and rope taut until "slack" (44.54); the rope loosens into loops; the spring snaps flat at 45.26 and the catches slide out; the platform sinks 0.16 m from 47.75 and its catches land on a tooth on "teeth" (sparks, glints).
+- **People:** Otis beside the model points at the spring and at a catch, then smiles to camera on "falling".
+- **Flight:** wide, in to the spring and the rope, onto the right catch and the teeth, out wide.
+- **Labels:** `WAGON SPRING`, `TIGHT ROPE`, `SLACK`, `CATCHES`, `LOCKED`, `FALLING SETS THE BRAKE`.
+- **Light:** the dark navy `STAGE` mood with strong bloom.
+
+### Card: Broadway, 1857 (`places/broadway.js`), visit 7
+
+- **Purpose:** three years later, the first safe passenger lift.
+- **Set:** a cream cast-iron front with arched windows and columns, brick neighbours, the `E. V. HAUGHWOUT & CO.` board, a cut-open corner with floors, red carpets, counters with glass cases, displays, brass shaft posts and rails; the walnut cabin with a brass grille, bench and lamp on its rope; cobbles, pavement, lamps, a cart, crates.
+- **People:** a lady and a gentleman ride the car (she waves, he nods); four people on the pavement look up, two point.
+- **Flight:** from the street and the shop's name up the front to the rising car. Pills `1857`, `FIRST SAFE PASSENGER LIFT`.
+
+### Card: A lift today (`places/today.js`), visit 8
+
+- **Purpose:** the same idea today.
+- **Set:** a bright atrium (stone floor, oak wall, white balconies with glass rails), a glass shaft with a steel frame, two T-rails, a brushed-steel car with a glass front, a light panel, buttons and a brass rail, three hoist ropes, a crosshead with guide shoes, and red safety gear under each side with two gold wedges either side of the rail blade; planters, a bench.
+- **People:** a passenger (teal top, glasses) rides down, flinches when the car slips on "fall", worried, then smiles; people on the balcony and in the lobby watch (lobby gasps).
+- **Motion:** the car rides down slowly, slips 0.75 m from "fall", the wedges close on "grab" with sparks off both rails, and it stops dead.
+- **Flight:** on the passenger (pill `TODAY`), down to the safety gear, close as it grabs (pill `GRABS THE RAILS`).

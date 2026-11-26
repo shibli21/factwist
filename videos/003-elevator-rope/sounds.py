@@ -1,92 +1,98 @@
 """Sound for "The Man Who Cut His Own Elevator Rope" (003-elevator-rope).
-Run: python engine/tools/mix.py 003-elevator-rope
-Edit the lines below to move, add or remove a sound, then run again; the picture is not re-rendered."""
+Run: python engine/tools/mix.py 003-elevator-rope --wav-only   (the full mix is made by the central render)
+Times follow the places in timing.json (CUT) and the word times (W).
+Edit the lines below to adjust timing or levels and rerun; the picture is not rendered again."""
 
-# Music: suspense bed rising to the rope cut at 39.46 s, sitting low under the cutaway reveal,
-# and gone cleanly before the closing 1857 line (59.48 s).
+CROWD = LIB / "starninjas-crowd/crowd_shouting_0.ogg"
+LAUGH = LIB / "supergeek-laughter/ogalaughter_2.ogg"
+APPLAUSE = LIB / "expl0it3r-applause/applause-clapping-church-crowd-immersive.wav"
+MACHINE = GEN / "sfx100v2_loop_machine_01.ogg"
+ROOMTONE = GEN / "sfx100v2_loop_ambient_02.ogg"
+
+# Music: a subtle suspense bed from the first second to the last, up to the cut and the drop, low under the reveal
 m.music(
-    LIB / "music/bgm-decisions.mp3",
-    [
-        (0.0, -60),
-        (0.5, -23),
-        (10.8, -21),
-        (16.7, -23),
-        (27.9, -21),
-        (33.0, -18),
-        (39.4, -15),
-        (42.3, -15),
-        (44.2, -24),
-        (56.6, -21),
-        (59.3, -24),
-        (61.8, -60),
-        (LENGTH, -60),
-    ],
+    MUSIC,
+    [(0.00, -40), (0.30, -24), (22.2, -24), (32.7, -22), (33.4, -17), (36.8, -17), (39.3, -24), (57.0, -24), (LENGTH, -60)],
     note="music bed, CC BY 4.0 Kevin MacLeod",
 )
 
-# ---- Ambient beds per location (-27 to -29 dB) ----
-# Crystal Palace hall: low indoor crowd murmur + subtle steam engine rhythm (Shots 1, 6, 7, 8)
-m.place(LIB / "starninjas-crowd/crowd_shouting_0.ogg", 0.0, -28, fade_in=0.4, fade_out=0.4, length=4.29, loop=True, note="fair crowd bed (hook)")
-m.place(GEN / "sfx100v2_loop_machine_01.ogg", 0.0, -29, fade_in=0.4, fade_out=0.4, length=4.29, loop=True, note="steam hall hum (hook)")
+# Whip pans where the place changes (the white flashes are left silent)
+for i, at in enumerate((CUT["s2"], CUT["s3"], CUT["s5"], CUT["s8"])):
+    m.place(SWISH / f"swish-{(9, 7, 4, 11)[i]}.wav", at - 0.09, -15, note="whip pan")
 
-# 1854 New York street + Warehouse (Shots 2 & 3: 4.29 - 16.68)
-m.place(LIB / "kresiek-amb-outside/amb_outdoor1_loop.ogg", 4.29, -27, fade_in=0.4, fade_out=0.4, length=12.39, loop=True, note="1854 outdoor street bed")
+# Shot 1 (0.0-4.2): the hall, a look ahead. Crowd murmur and the engine ticking over; the axe goes up
+m.place(CROWD, 0.0, -27, fade_in=0.2, fade_out=0.3, length=CUT["s2"], note="exhibition crowd")
+m.place(MACHINE, 0.0, -29, fade_in=0.2, fade_out=0.3, length=CUT["s2"], loop=True, note="steam engine idling")
+m.place(RPG / "drawKnife2.ogg", 3.0, -14, note="axe raised")
 
-# Yonkers workshop room tone (Shots 4 & 5: 16.68 - 27.93)
-m.place(GEN / "sfx100v2_loop_ambient_02.ogg", 16.68, -29, fade_in=0.4, fade_out=0.4, length=11.25, loop=True, note="Yonkers workshop room tone")
+# Shot 2 (4.2-8.2): the street
+m.place(OUTSIDE, CUT["s2"], -27, fade_in=0.2, fade_out=0.3, length=CUT["s3"] - CUT["s2"], loop=True, note="street air")
+m.place(UI / "drop_002.ogg", W["y1854"], -14, note="1854 label")
+m.place(UI / "drop_003.ogg", W["five"], -15, note="5 OR 6 STOREYS label")
 
-# Crystal Palace fair & climax (Shots 6, 7, 8: 27.93 - 44.25)
-m.place(LIB / "starninjas-crowd/crowd_shouting_0.ogg", 27.93, -28, fade_in=0.4, fade_out=0.5, length=16.32, loop=True, note="fair crowd murmur")
-m.place(GEN / "sfx100v2_loop_machine_01.ogg", 33.01, -24, fade_in=0.5, fade_out=0.6, length=6.45, loop=True, note="steam engine hauling hoist")
+# Shot 3 (8.2-13.5): the warehouse. The porter's steps, a creaking hoist, the snap and the crash through the hatch
+m.place(ROOMTONE, CUT["s3"], -29, fade_in=0.2, fade_out=0.3, length=CUT["s4"] - CUT["s3"], loop=True, note="warehouse room tone")
+for i, at in enumerate((8.3, 8.68, 9.06)):
+    m.place(STEPS_WOOD[i % 4], at, -17, note="porter on the stairs")
+m.place(RPG / "creak1.ogg", 10.6, -12, note="hoist rope creaks")
+m.place(RPG / "creak3.ogg", 11.05, -11, note="hoist rope creaks")
+m.place(m.sfx / "rope-cut.mp3", W["snapped"], -3, align="onset", note="old generated: rope snap (reused)")
+m.place(GEN / "sfx100v2_air_02.ogg", 11.7, -14, note="the platform drops")
+m.place(IMPACT / "impactPlank_medium_002.ogg", 12.43, -3, note="crashes through the hatch")
+m.place(IMPACT / "impactPlank_medium_000.ogg", 12.74, -2, note="hits the ground floor")
+m.place(IMPACT / "impactPlate_heavy_000.ogg", 12.76, -6, note="hits the ground floor")
+m.place(GEN / "sfx100v2_wood_hit_03.ogg", 12.9, -9, note="crates break")
 
-# Cutaway room tone (Shots 9, 10, 11: 44.25 - 59.48)
-m.place(GEN / "sfx100v2_loop_ambient_02.ogg", 44.25, -29, fade_in=0.4, fade_out=0.4, length=15.23, loop=True, note="cutaway workshop tone")
+# Shot 4 (13.5-22.2): the workshop. Hammer taps on the model, the ledger, the owner comes in and laughs
+m.place(ROOMTONE, CUT["s4"], -30, fade_in=0.2, fade_out=0.3, length=CUT["s5"] - CUT["s4"], loop=True, note="workshop room tone")
+for at in (14.0, 14.4, 15.38, 15.97):
+    m.place(IMPACT / "impactMetal_light_001.ogg", at, -11, note="hammer on the model's spring")
+m.place(RPG / "bookFlip2.ogg", 17.5, -12, note="ledger page")
+m.place(UI / "drop_001.ogg", W["bought"], -14, note="FEW BUYERS label")
+m.place(RPG / "doorOpen_1.ogg", 17.6, -15, note="door")
+for i, at in enumerate((17.75, 18.12, 18.5, 18.88)):
+    m.place(STEPS_WOOD[i % 4], at, -18, note="owner's steps")
+m.place(LAUGH, W["laughed"] - 0.05, -14, fade_out=0.3, length=1.3, note="owner laughs")
 
-# 1857 Golden New York street (Shot 12: 59.48 - 64.73)
-m.place(LIB / "kresiek-amb-outside/amb_outdoor1_loop.ogg", 59.48, -27, fade_in=0.5, fade_out=0.8, length=5.25, loop=True, note="1857 New York outdoor bed")
+# Shot 5 (22.2-39.3): the hall. Crowd, the engine hauls, the axe, the scream, the clack of the catches, applause
+m.place(CROWD, CUT["s5"], -26, fade_in=0.3, fade_out=0.5, length=CUT["s6"] - CUT["s5"], note="exhibition crowd")
+m.place(MACHINE, CUT["s5"], -29, fade_in=0.2, length=W["steam"] - CUT["s5"], loop=True, note="steam engine idling")
+for i, at in enumerate((25.45, 25.8, 26.15, 26.5)):
+    m.place(IMPACT / f"footstep_carpet_00{(0, 1, 3, 0)[i]}.ogg", at, -18, note="Otis steps onto the platform")
+m.place(RPG / "metalLatch.ogg", W["steam"], -9, note="stoker pulls the lever")
+m.place(GEN / "sfx100v2_air_01.ogg", W["steam"] + 0.05, -13, length=2.0, fade_out=0.4, note="steam hiss")
+m.place(MACHINE, W["steam"], -17, fade_in=0.1, fade_out=0.4, length=29.6 - W["steam"], loop=True, note="steam engine hauling")
+m.place(MACHINE, 29.6, -29, fade_in=0.3, fade_out=0.5, length=CUT["s6"] - 29.6, loop=True, note="steam engine idling")
+m.place(RPG / "creak2.ogg", 28.3, -12, note="rope creaks as it hauls")
+m.place(RPG / "creak1.ogg", 29.0, -13, note="rope creaks as it hauls")
+m.place(LAUGH, 29.9, -18, fade_out=0.3, length=0.9, note="the owner laughs up at him")
+m.place(RPG / "chop.ogg", W["cut2"], -2, note="axe bites the rope")
+m.place(m.sfx / "crowd-gasp.mp3", W["screamed"], 0, align="onset", note="old generated: crowd gasp (reused)")
+m.place(RPG / "chop.ogg", 35.02, -2, note="second blow")
+m.place(m.sfx / "rope-cut.mp3", 35.02, -4, align="onset", note="old generated: the rope parts (reused)")
+m.place(m.sfx / "spring-lock.mp3", 35.26, -2, align="onset", note="old generated: the catches lock (reused)")
+m.place(IMPACT / "impactMetal_heavy_002.ogg", 35.26, -5, note="the platform stops dead")
+m.place(UI / "drop_002.ogg", W["inches"], -14, note="A FEW INCHES label")
+m.place(APPLAUSE, 36.6, -14, fade_in=0.4, fade_out=0.5, length=CUT["s6"] - 36.6, note="applause")
 
-# ---- Shot 1 (Hook): subtle rope tension twang on "cut" (3.64 s) ----
-m.place(m.sfx / "rope-cut.mp3", 3.64, -9, align="onset", note="generated: hook rope glint")
+# Shot 6 (39.3-51.0): the reveal
+for at in (W["spring"], W["tight"], W["slack"], W["catches"], W["rails"], W["switched"]):
+    m.place(UI / "drop_003.ogg", at, -15, note="reveal label")
+m.place(GEN / "sfx100v2_air_02.ogg", W["slack"], -16, note="the rope goes slack")
+m.place(m.sfx / "spring-lock.mp3", W["snappedFlat"], -7, align="onset", note="old generated: spring snaps flat (reused)")
+m.place(IMPACT / "impactMetal_light_003.ogg", W["shoved"], -9, note="catches shoved out")
+m.place(IMPACT / "impactMetal_heavy_004.ogg", W["teeth"], -3, note="catches bite the teeth")
 
-# ---- Shot 2 (1854 Street): slow footsteps climbing exterior stairs ----
-for i, at in enumerate((5.0, 5.75, 6.5, 7.25, 8.0)):
-    m.place(STEPS_WOOD[i % 4], at, -19, note="tired stair footsteps")
+# Shot 7 (51.0-53.9): Broadway 1857
+m.place(OUTSIDE, CUT["s7"], -28, fade_in=0.2, fade_out=0.3, length=CUT["s8"] - CUT["s7"], loop=True, note="street air")
+m.place(UI / "drop_002.ogg", W["three"], -14, note="1857 label")
+m.place(MACHINE, CUT["s7"] + 0.2, -24, fade_in=0.3, fade_out=0.3, length=2.6, loop=True, note="lift machinery")
+m.place(IMPACT / "impactBell_heavy_001.ogg", W["first"], -16, note="lift bell")
 
-# ---- Shot 3 (Warehouse failure): frayed rope snaps (11.28 s), smashes 2 floors + ground ----
-m.place(m.sfx / "rope-cut.mp3", 11.28, -4, align="onset", note="generated: warehouse rope snap")
-m.place(IMPACT / "impactWood_heavy_000.ogg", 12.28, -4, align="onset", note="platform smashes 2nd floor")
-m.place(IMPACT / "impactWood_heavy_002.ogg", 12.88, -3, align="onset", note="platform smashes 1st floor")
-m.place(IMPACT / "impactWood_heavy_003.ogg", 13.32, -2, align="onset", note="platform hits ground floor")
-m.place(IMPACT / "impactWood_medium_000.ogg", 13.55, -10, align="onset", note="settling wooden debris")
-
-# ---- Shot 5 (Mockery): factory owner laughs (24.48 s), snaps rod (26.12 s), drops halves (27.22 s) ----
-m.place(LIB / "supergeek-laughter/ogalaughter_2.ogg", 24.48, -14, length=1.3, fade_out=0.25, note="factory owner laugh")
-m.place(IMPACT / "impactWood_medium_000.ogg", 26.12, -7, align="onset", note="wooden rod snapped in half")
-m.place(IMPACT / "impactWood_light_001.ogg", 27.45, -14, align="onset", note="broken rod lands on floor")
-
-# ---- Shot 6 (Crystal Palace fair): Otis steps onto platform (30.2 - 31.8 s) ----
-for i, at in enumerate((30.1, 30.6, 31.1, 31.55)):
-    m.place(STEPS_WOOD[i % 4], at, -16, note="Otis stepping onto hoist platform")
-
-# ---- Shot 7 (Going up): subtle mechanical ratchet clicks as hoist climbs ----
-for i, at in enumerate((33.9, 34.8, 35.7, 36.6)):
-    m.place(GEN / f"sfx100v2_metal_0{(i % 2) + 1}.ogg", at, -22, note="hoist pulley/rail click")
-
-# ---- Shot 8 (Climax / Twist): rope cut (39.46 s), crowd gasps (40.52 s), drop & dead stop (41.98 s) ----
-m.place(m.sfx / "rope-cut.mp3", 39.46, -2, align="onset", note="generated: Crystal Palace rope cut")
-m.place(m.sfx / "crowd-gasp.mp3", 40.42, -5, align="onset", note="generated: crowd gasps")
-m.place(m.sfx / "spring-lock.mp3", 41.98, -2, align="onset", note="generated: wagon spring snaps and locks")
-m.place(IMPACT / "impactMetal_heavy_001.ogg", 42.02, -5, align="onset", note="iron catches bite into rack rails")
-
-# ---- Shots 9-11 (Mechanism Cutaway): gentle rail glide, then crisp spring snap & lock ----
-for i, at in enumerate((50.8, 52.0, 53.2)):
-    m.place(GEN / f"sfx100v2_metal_0{(i % 2) + 1}.ogg", at, -21, note="cutaway carriage gliding past teeth")
-m.place(m.sfx / "rope-cut.mp3", 55.70, -8, align="onset", note="generated: cutaway rope goes slack")
-m.place(m.sfx / "spring-lock.mp3", 56.68, -3, align="onset", note="generated: cutaway spring snaps flat")
-m.place(IMPACT / "impactMetal_heavy_000.ogg", 57.42, -3, align="onset", note="cutaway iron catches jam into teeth")
-m.place(GEN / "sfx100v2_metal_hit_01.ogg", 57.46, -6, align="onset", note="cutaway metallic lock ring")
-
-# ---- Shot 12 (1857 NY): subtle strolling footsteps on sidewalk ----
-for i, at in enumerate((60.2, 60.9, 61.6, 62.3)):
-    m.place(STEPS_WOOD[i % 4], at, -20, note="1857 Broadway footsteps")
-
+# Shot 8 (53.9-57.9): a lift today
+m.place(ROOMTONE, CUT["s8"], -29, fade_in=0.2, fade_out=0.6, length=LENGTH - CUT["s8"], loop=True, note="atrium room tone")
+m.place(UI / "drop_001.ogg", W["today"], -15, note="TODAY label")
+m.place(GEN / "sfx100v2_air_02.ogg", W["fall"], -12, note="the car slips")
+m.place(IMPACT / "impactMetal_heavy_003.ogg", W["grab"], -3, note="safety gear grabs the rails")
+m.place(m.sfx / "spring-lock.mp3", W["grab"], -7, align="onset", note="old generated: wedges lock (reused)")
+m.place(UI / "confirmation_002.ogg", W["grab"] + 0.1, -16, note="GRABS THE RAILS label")

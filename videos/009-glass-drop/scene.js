@@ -1,23 +1,17 @@
-// 009 "The Glass a Hammer Can't Break": three places, each built in world coordinates (origin [0, 0, 0]),
-// joined by whips and pushes.
+// 009: the world is four places, each built in its own file with its own acting, flights and labels.
+// makeWorld puts them far apart, shows only the one on screen and joins their flights into one camera.
 import { makeWorld } from '@kit/stage/world.js';
-import { buildHall } from './places/hall.js';
+import { buildCourt } from './places/court.js';
+import { buildSociety } from './places/society.js';
 import { buildWorkshop } from './places/workshop.js';
-import { buildBlueprint } from './places/blueprint.js';
+import { buildReveal } from './places/reveal.js';
 
-const O = [0, 0, 0];
 export const buildWorld = () => makeWorld({
-  look: 'painted',
+  look: 'toy',
   places: [
-    { ...buildHall(), origin: O }, // the royal hall, London 1660 (x = 0): anvil, throne, the Royal Society table
-    { ...buildWorkshop(), origin: O }, // the glass workshop (x = 100): furnace, rod, cold-water tank
-    { ...buildBlueprint(), origin: O }, // the blueprint stage (x = 200): the giant cross-section
-  ],
-  joins: [
-    { at: 3.20, type: 'whip', dir: -1 }, // anvil -> the hall, 1660
-    { at: 17.80, type: 'push', amp: 1.3 }, // crash into ROYAL SOCIETY -> pull out of the anvil
-    { at: 36.25, type: 'whip', dir: 1 }, // hall -> the glass workshop
-    { at: 42.50, type: 'push', amp: 0.9 }, // crash into the drop in the tank -> pull out of the giant cross-section
-    { at: 61.50, type: 'whip', dir: -1 }, // cross-section -> back to the anvil
+    buildCourt(),    // shots 1, 2, 4, 7: the hook, Rupert and the king, the strong man and the pinch, the last line
+    buildSociety(),  // shot 3: the Royal Society can't explain it
+    buildWorkshop(), // shot 5: melted glass dripped into cold water
+    buildReveal(),   // shot 6: the cutaway: squeezed skin, hot core, the crack that races to the head
   ],
 });

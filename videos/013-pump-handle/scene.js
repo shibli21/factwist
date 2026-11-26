@@ -1,24 +1,23 @@
-// 013 "The Doctor Who Blamed a Water Pump": four places, built in world coordinates as before (each at origin [0, 0, 0]).
+// 013: the world is six places, each built in its own file with its own acting, flights and labels.
+// makeWorld puts them far apart, shows only the one on screen and joins their flights into one camera.
+// Ten flights, one per visit (CUT.s1 to s10 in timing.json):
+//   street, map room, street, vestry, street, brewery, workhouse, map room (the reveal), board of health, street.
 import { makeWorld } from '@kit/stage/world.js';
-import { buildCorner } from './places/street.js';
-import { buildHall } from './places/hall.js';
-import { buildMap } from './places/map.js';
-import { buildCutaway } from './places/cutaway.js';
+import { buildStreet } from './places/street.js';
+import { buildMapRoom } from './places/maproom.js';
+import { buildVestry } from './places/vestry.js';
+import { buildBrewery } from './places/brewery.js';
+import { buildWorkhouse } from './places/workhouse.js';
+import { buildBoard } from './places/board.js';
 
 export const buildWorld = () => makeWorld({
-  look: 'painted',
+  look: 'toy',
   places: [
-    { ...buildCorner(), origin: [0, 0, 0] }, // the Broad Street corner at x = 0: the pump, the terraces, the side street (shots 1-4, 7, 12)
-    { ...buildHall(), origin: [0, 0, 0] }, // the vestry hall at x = 100 (shots 5-6)
-    { ...buildMap(), origin: [0, 0, 0] }, // the paper map at x = 200, a black bar for each death (shots 8-10)
-    { ...buildCutaway(), origin: [0, 0, 0] }, // the cutaway under number 40 at x = 300 (shot 11)
-  ],
-  joins: [
-    { at: 14.76, type: 'whip', dir: 1 }, // roof -> the pavement, Snow at a door
-    { at: 22.48, type: 'push', amp: 1.3 }, // crash down on the pump -> pull out of the vestry door plate
-    { at: 31.52, type: 'whip', dir: -1 }, // hall -> back at the corner
-    { at: 39.25, type: 'push', amp: 1.2 }, // crash into the pump -> pull out of the toy pump on the map
-    { at: 56.97, type: 'whip', dir: 1 }, // map -> under the street
-    { at: 64.68, type: 'push', amp: 0.8 }, // crash into number 40 -> pull out of the report
+    buildStreet(),     // flights 1, 3, 5, 10: Broad Street and its pump
+    buildMapRoom(),    // flights 2 and 8: the lit model of Soho with the deaths as marks, and the cutaway of the well
+    buildVestry(),     // flight 4: the parish board does not believe him
+    buildBrewery(),    // flight 6: beer, not water
+    buildWorkhouse(),  // flight 7: its own well
+    buildBoard(),      // flight 9: the General Board of Health, 1855
   ],
 });

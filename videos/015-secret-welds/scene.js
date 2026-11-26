@@ -1,28 +1,23 @@
-// 015 "Why Welders Fixed a Skyscraper at Night": six places, each built round its own origin. The desk model is the only tower that tips.
+// 015: the world is six places, each built in its own file with its own acting, flights and labels.
+// makeWorld puts them far apart, shows only the one on screen and joins their flights into one camera.
+// Nine flights, one per visit: boardroom, street, office, boardroom, floor (night), floor (morning), storm room,
+// reveal, street (CUT.s1 to s9 in timing.json).
 import { makeWorld } from '@kit/stage/world.js';
-import { buildNightFloor } from './places/nightfloor.js';
 import { buildStreet } from './places/street.js';
 import { buildOffice } from './places/office.js';
 import { buildBoardroom } from './places/boardroom.js';
+import { buildFloor } from './places/floor.js';
 import { buildWeather } from './places/weather.js';
-import { buildCutaway } from './places/cutaway.js';
+import { buildReveal } from './places/reveal.js';
 
 export const buildWorld = () => makeWorld({
-  look: 'painted',
+  look: 'toy',
   places: [
-    { ...buildNightFloor(), origin: [0, 0, 0] }, // night office floor: the plywood box, the welders (shot 1)
-    { ...buildStreet(), origin: [100, 0, 0] }, // the street: tower on stilts, the church; the news-stand at dawn (shots 2-3, 12b)
-    { ...buildOffice(), origin: [200, 0, 0] }, // the engineer's office: the student, the desk model that tips (shots 4-7)
-    { ...buildBoardroom(), origin: [300, 0, 0] }, // the bank's boardroom (shot 8)
-    { ...buildWeather(), origin: [400, 0, 0] }, // the weather room: Hurricane Ella, the evacuation plan (shots 9-10)
-    { ...buildCutaway(), origin: [500, 0, 0] }, // the cutaway tower: wind on a corner, the braces, the plates (shots 11-12a)
-  ],
-  joins: [
-    { at: 7.00, type: 'push', amp: 1.3 }, // crash into the weld glare -> pull out on the street
-    { at: 18.04, type: 'whip', dir: -1 }, // church -> the engineer's office
-    { at: 33.36, type: 'push', amp: 1.0 }, // crash into the tipped model -> the boardroom
-    { at: 36.73, type: 'whip', dir: 1 }, // boardroom -> weather room
-    { at: 46.23, type: 'push', amp: 1.4 }, // crash into the storm marker -> pull out of the cutaway tower
-    { at: 60.32, type: 'whip', dir: -1 }, // cutaway -> the street at dawn
+    buildBoardroom(),                             // flights 1, 4: the bank's boardroom (the hook, then "he told the bank himself")
+    buildStreet(),                                // flights 2, 9: Lexington Avenue, the tower on its stilts, the church, the news-stand
+    buildOffice(),                                // flight 3: LeMessurier's office, the sums, bolted not welded, the model tips
+    buildFloor(),                                 // flights 5, 6: an office floor in the tower, night (welders) and morning (tenants)
+    buildWeather(),                               // flight 7: the storm room, Hurricane Ella, the evacuation plan
+    buildReveal(),                                // flight 8: the x-ray tower, corner wind, the joint, the welded plates
   ],
 });

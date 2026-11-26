@@ -9,12 +9,12 @@ import { fileURLToPath } from 'node:url';
 
 export const ENGINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ROOT = path.resolve(ENGINE, '..');
-export const SIZES = { toy: [1080, 1920], painted: [720, 1280] };
+export const SIZES = { toy: [1080, 1920] };
 
 // The composition id is the folder name without its number (src/index.jsx registers it that way).
 export const idOf = (name) => name.replace(/^\d{3}-/, '');
-// The look is the one thing read from video.js: `look: 'toy'` or `look: 'painted'` (Painted Cel if left out).
-export const lookOf = (source) => /look:\s*['"]toy['"]/.test(source) ? 'toy' : 'painted';
+// The look read from video.js. Glossy Toy is the only look (the Painted Cel look and its kit were removed 2026-11-26).
+export const lookOf = (source) => { const m = /look:\s*['"](\w+)['"]/.exec(source); return m ? m[1] : 'toy'; };
 
 export function videoInfo(name) {
   if (!name) throw new Error('Give a video folder name, e.g. 005-missing-bullet-holes');
@@ -34,13 +34,23 @@ export const findVideo = videoInfo;
 export function remotionArgs(kind, id, out, { frame, scale, extra = [] } = {}) {
   const args = ['remotion', kind, 'src/index.jsx', id, out, '--gl=angle'];
   if (kind === 'still') args.push(`--frame=${frame ?? 0}`, '--log=error');
-  else args.push('--concurrency=4', '--image-format=jpeg');
+  // two tabs: four full-size tabs on this PC's shared Intel graphics lost WebGL (white frames, black textures)
+  else args.push(`--concurrency=${process.env.FACTWIST_CONCURRENCY || 2}`, '--image-format=jpeg');
   if (scale && scale !== 1) args.push(`--scale=${scale}`);
   return [...args, ...extra];
 }
 
+// The video folder a composition id belongs to (null for a gym scene).
+export function folderOf(id) {
+  const vids = path.join(ROOT, 'videos');
+  return (fs.existsSync(vids) ? fs.readdirSync(vids) : []).find((d) => idOf(d) === id) || null;
+}
+
+// A single video's still or render bundles only that video's folder (see webpack-override.mjs), so another
+// video that is half built cannot break it.
 export function remotion(kind, id, out, opts) {
-  execFileSync('bunx', remotionArgs(kind, id, out, opts), { cwd: ENGINE, stdio: 'inherit', shell: true });
+  const only = process.env.FACTWIST_ONLY || folderOf(id) || '';
+  execFileSync('bunx', remotionArgs(kind, id, out, opts), { cwd: ENGINE, stdio: 'inherit', shell: true, env: { ...process.env, FACTWIST_ONLY: only } });
 }
 
 // ffmpeg filter that scales n inputs to w x h and tiles them in rows of `cols` (pure, so it can be tested).

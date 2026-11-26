@@ -222,6 +222,32 @@ defineAction('kneel', (cur, o = {}) => {
   });
 });
 
+// ride({ seat, bars: [halfWidth, y, z], crank: [y, z], r, angle: (t) => radians, lean })   ride a bicycle (added for 017)
+// On the saddle, hands on the bars, feet going round the cranks. All positions are in the actor's own space (+z ahead).
+// Put the actor in the bicycle's group (cast.add after bike.add(actor.g)) and move the bicycle: the rider goes with it.
+// angle(t) is the crank angle at video time t (pure function of t); feet are half a turn apart.
+defineAction('ride', (cur, o = {}) => {
+  cur.base({
+    blendIn: o.blend ?? 0.3,
+    init(s0) { this.s = { ...s0 }; this.dur = 0; },
+    root() { return this.s; },
+    pose(lt, P, role) {
+      const spec = role.spec, L = spec.legLen, t = this.t0 + lt;
+      const seat = o.seat ?? L * 1.02, [bx, by, bz] = o.bars || [0.18, L * 1.55, L * 0.7], [ky, kz] = o.crank || [L * 0.45, L * 0.15], r = o.r ?? L * 0.27;
+      const a = o.angle ? o.angle(t) : 0;
+      P.hip = seat - spec.hipY;
+      P.footL = [spec.stance * 0.85, ky + r * Math.cos(a), kz + r * Math.sin(a)];
+      P.footR = [-spec.stance * 0.85, ky - r * Math.cos(a), kz - r * Math.sin(a)];
+      P.bowL = [0.12, 1, 0.9]; P.bowR = [-0.12, 1, 0.9];
+      P.toeL = 0.05; P.toeR = -0.05;
+      P.handL = [bx, by, bz]; P.handR = [-bx, by, bz];
+      P.gripL = P.gripR = 1;
+      P.poleL = [1, -0.6, -0.2]; P.poleR = [-1, -0.6, -0.2];
+      P.pitch = o.lean ?? 0.22;
+    },
+  });
+});
+
 // climbTo(target, { dur })   hand over hand up a ladder or a step (the actor faces what it climbs)
 defineAction('climbTo', (cur, target, o = {}) => {
   cur.base({
@@ -473,6 +499,40 @@ defineAction('write', (cur, where, o = {}) => {
       P['grip' + s] = Math.min(1, Math.max(0, w));
       P.head[1] += 0.3 * w;
       P.pitch += 0.06 * w;
+    },
+  });
+});
+
+// swing(target, { at, wind, lift, back, rebound, after, hand, both })   one big overhead blow (a sledgehammer, an axe):
+// the hand winds up over the shoulder for `wind` seconds, comes down fast onto `target` (a hand position) at the video
+// time `at`, bounces back by `rebound` (share of an arm) and settles. both: the other hand grips just below it.
+// The body leans back on the windup and into the blow. The strike time goes to role.events as a 'hit'.
+defineAction('swing', (cur, target, o = {}) => {
+  const ts = (o.at ?? cur.t + (o.wind ?? 0.7) + 0.12) - cur.t, wind = o.wind ?? 0.7, fall = o.fall ?? 0.13, after = o.after ?? 0.5;
+  const lift = o.lift ?? 0.9, bk = o.back ?? 0.35, reb = o.rebound ?? 0.25;
+  let s = o.hand;
+  cur.role.events.push({ t: cur.t + ts, kind: 'hit', pos: cur.role.stagePos(target, cur.t + ts, new THREE.Vector3()).toArray() });
+  cur.over({
+    dur: ts + after, ch: o.both ? ['armL', 'armR', 'body'] : [...armCh(s || 'R'), 'body'], in: 0.01, easeIn: (x) => Math.min(1, Math.max(0, x)), out: 0.3,
+    fn(P, w, lt, ctx) {
+      const local = ctx.role.toLocal(target, ctx.t, _a), m = M(ctx.spec);
+      if (!s) s = pickSide(o, local);
+      const sh = shoulderAt(ctx.spec, P, s, _s);
+      const top = [sh.x * 0.4, sh.y + m.arm * lift, sh.z - m.arm * bk];
+      let pos, lean = 0, wk = w;
+      const t0 = ts - fall - wind, t1 = ts - fall;
+      if (lt < t1) { const k = ease((lt - t0) / wind); pos = top; wk = w * k; lean = -0.16 * k; } // from whatever the arm was doing up to the top
+      else if (lt < ts) { const k = ((lt - t1) / fall) ** 2; pos = [lerp(top[0], local.x, k), lerp(top[1], local.y, k), lerp(top[2], local.z, k)]; lean = lerp(-0.16, 0.2, k); }
+      else { const b = Math.sin(Math.PI * Math.min(1, (lt - ts) / (after * 0.7))) * Math.exp(-(lt - ts) * 2); pos = [local.x, local.y + m.arm * reb * b, local.z - m.arm * reb * 0.3 * b]; lean = 0.2 * (1 - ease((lt - ts) / after)); }
+      hand(P, ctx.spec, s, pos, wk);
+      P['grip' + s] = Math.min(1, Math.max(0, w));
+      if (o.both) {
+        const s2 = s === 'L' ? 'R' : 'L';
+        hand(P, ctx.spec, s2, [pos[0] - sgn(s) * m.sx * 0.15, pos[1] - m.arm * 0.12, pos[2] - m.arm * 0.06], wk);
+        P['grip' + s2] = Math.min(1, Math.max(0, w));
+      }
+      P.pitch += lean * w;
+      P.hip -= (lt > ts - 0.05 && lt < ts + 0.3 ? 0.03 * Math.sin(Math.PI * (lt - ts + 0.05) / 0.35) : 0) * w;
     },
   });
 });

@@ -1,88 +1,119 @@
 """Sound for "The Railway That Floats on a Swamp" (004-chat-moss).
-Run: python engine/tools/mix.py 004-chat-moss
-Edit the lines below to adjust timing or levels and rerun without re-rendering video."""
+Run: python engine/tools/mix.py 004-chat-moss --wav-only   (the full mix is run by the central render)
+Times follow the places in timing.json (CUT) and the word times (W).
+Edit the lines below to adjust timing or levels and rerun; the picture is not rendered again."""
 
-# Music: subtle suspense bed under the WHOLE video (never silent), rising to Rocket's crossing, low under the reveal, fading only in the last second
+LAUGH = LIB / "supergeek-laughter/ogalaughter_2.ogg"
+CROWD = LIB / "starninjas-crowd/crowd_shouting_0.ogg"
+CLAP = LIB / "expl0it3r-applause/applause-clapping-church-crowd-immersive.wav"
+FIRE = LIB / "antum-fire/fire-1.wav"
+
+# Music: a subtle suspense bed under the whole video, rising through the sinking works and the board meeting to
+# Rocket's crossing, low again under the reveal, fading only in the last second
 m.music(
     LIB / "music/bgm-decisions.mp3",
-    [
-        (0.00, -40),
-        (0.31, -24),
-        (17.23, -23),
-        (30.76, -20),
-        (42.80, -17),
-        (49.81, -18),
-        (51.18, -24),
-        (68.34, -24),
-        (72.14, -25),
-        (73.22, -60),
-    ],
+    [(0.00, -40), (0.30, -24), (22.5, -23), (27.0, -21), (31.1, -19), (35.2, -17), (42.0, -18), (43.9, -24), (55.4, -23), (59.0, -24), (60.0, -60)],
     note="music bed, CC BY 4.0 Kevin MacLeod",
 )
 
-# Outdoor bog beds: shots 1-3 (0..15.44), shots 5b-8 (25.43..44.60), shot 12 (59.40..63.90)
-m.place(LIB / "kresiek-amb-outside/amb_outdoor1_loop.ogg", 0.00, -28, fade_in=0.4, fade_out=0.4, length=17.23, loop=True, note="bog wind bed 1")
-m.place(LIB / "kresiek-amb-outside/amb_outdoor1_loop.ogg", 28.73, -28, fade_in=0.4, fade_out=0.4, length=21.95, loop=True, note="bog wind bed 2")
-m.place(LIB / "isaiah-birds/birds-isaiah658_0.ogg", 42.91, -27, fade_in=0.5, fade_out=0.5, length=7.75, loop=True, note="Jan 1830 morning birds")
-m.place(LIB / "isaiah-birds/birds-isaiah658_0.ogg", 68.54, -27, fade_in=0.4, fade_out=0.6, length=4.68, loop=True, note="modern countryside birds")
+# Beds: open moss (wind and birds) wherever we are out on the bog; a fire in the committee room
+for a, b in ((CUT["s1"], CUT["s2"]), (CUT["s3"], CUT["s4"]), (CUT["s5"], CUT["s7"]), (CUT["s7"], CUT["s8"]), (CUT["s9"], LENGTH)):
+    m.place(OUTSIDE, a, -28, fade_in=0.2, fade_out=0.3, length=b - a, loop=True, note="moss ambience")
+    m.place(BIRDS, a, -30, fade_in=0.2, fade_out=0.3, length=b - a, loop=True, note="moss birds")
+for a, b in ((CUT["s2"], CUT["s3"]), (CUT["s4"], CUT["s5"])):
+    m.place(FIRE, a, -31, fade_in=0.2, fade_out=0.3, length=b - a, note="committee room fire")
 
-# Shot 1 (0.00-3.31): boot squelching into soft bog on "too soft" (1.52 s)
-m.place(WATER / "slime_01.ogg", 1.76, -10, note="boot squelches into bog")
-m.place(WATER / "splash_02.ogg", 2.44, -13, note="wet peat splash")
+# Whip pans where the place changes (the cuts and white flashes are left silent)
+for i, at in enumerate((CUT["s2"], CUT["s3"], CUT["s4"], CUT["s5"], CUT["s9"])):
+    m.place(SWISH / f"swish-{(9, 7, 4, 11, 2)[i]}.wav", at - 0.09, -15, note="whip pan")
 
-# Shot 2 (3.31-9.24): surveyor map unfurl / ruler slide (6.18-8.52 s)
-m.place(RPG / "bookFlip1.ogg", 4.41, -14, note="route map rustle")
-m.place(IMPACT / "impactWood_light_000.ogg" if (IMPACT / "impactWood_light_000.ogg").exists() else IMPACT / "impactPlank_medium_000.ogg", 9.74, -13, note="straightedge tap on Chat Moss")
+# Shot 1 (0.00-3.31): the navvy steps off the line onto the moss and sinks to the knees
+m.place(GEN / "sfx100v2_footstep_wet_01.ogg", 1.15, -14, note="step onto the moss")
+m.place(GEN / "sfx100v2_footstep_wet_02.ogg", 1.5, -13, note="step onto the moss")
+m.place(WATER / "slime_03.ogg", 1.78, -7, note="squelch: he sinks")
+m.place(WATER / "slime_07.ogg", 2.15, -11, note="suck of the bog")
+m.place(UI / "error_004.ogg", W["soft"] + 0.05, -16, note="TOO SOFT label")
 
-# Shot 3 (9.24-15.44): plank steps, surveyor slips off plank into deep peat (13.72 s)
-m.place(STEPS_WOOD[0], 12.95, -18, note="step on narrow plank")
-m.place(STEPS_WOOD[1], 13.64, -18, note="step on narrow plank")
-m.place(RPG / "creak1.ogg", 15.04, -11, note="plank creaks")
-m.place(WATER / "splash_04.ogg", 15.33, -7, note="surveyor splashes into bog")
-m.place(WATER / "slime_03.ogg", 16.09, -9, note="deep mud squelch")
+# Shot 2 (3.31-7.55): the plan on the table, the red line drawn
+m.place(RPG / "bookFlip2.ogg", 3.45, -16, note="map on the table")
+m.place(UI / "drop_001.ogg", W["y1825"], -14, note="1825 label")
+for i in range(6):
+    m.place(UI / f"scratch_00{1 + i % 5}.ogg", 5.0 + i * 0.32, -19, note="pen on paper")
+m.place(UI / "drop_002.ogg", W["liverpool"], -15, note="LIVERPOOL label")
+m.place(UI / "drop_003.ogg", W["manchester"], -15, note="MANCHESTER label")
 
-# Shots 4-5a (15.44-25.43): Parliament room — scroll wave & chalkboard tap
-m.place(RPG / "bookFlip2.ogg", 19.66, -13, note="Giles waves rolled chart")
-m.place(IMPACT / "impactPlank_medium_001.ogg", 26.68, -10, note="tap on £270,000 chalkboard")
+# Shot 3 (7.55-14.74): the probe goes down; Dixon slips off the plank and sinks
+m.place(WATER / "slime_05.ogg", 10.0, -10, note="rod pushed into the peat")
+m.place(WATER / "slime_09.ogg", 10.7, -12, note="rod sliding down")
+m.place(WATER / "bubble_02.ogg", 11.3, -14, note="bubble as the rod goes")
+m.place(UI / "drop_004.ogg", W["n30"], -14, note="30 FT DEEP label")
+for i, at in enumerate((11.35, 11.75, 12.15)):
+    m.place(STEPS_WOOD[i % 4], at, -16, note="Dixon on the plank")
+m.place(GEN / "sfx100v2_footstep_wet_03.ogg", 12.6, -12, note="foot off the plank")
+m.place(WATER / "splash_04.ogg", 12.92, -8, note="he goes in")
+m.place(WATER / "slime_11.ogg", 13.1, -8, note="sinking")
+m.place(WATER / "slime_14.ogg", 13.95, -7, note="nearly vanished")
+m.place(WATER / "bubble_01.ogg", 14.25, -12, note="bubbles")
 
-# Shot 5b (25.43-27.26): wooden patten steps on planks
-m.place(STEPS_WOOD[2], 29.67, -14, note="Stephenson steps forward")
-m.place(STEPS_WOOD[3], 30.15, -15, note="patten board step")
+# Shot 4 (14.74-22.55): Giles mocks the plan; the committee laughs
+m.place(UI / "drop_001.ogg", W["giles"], -15, note="FRANCIS GILES label")
+m.place(LAUGH, W["mocked"] + 0.05, -14, fade_out=0.4, length=1.6, note="committee laughs")
+m.place(UI / "error_002.ogg", W["senses"], -13, note="IMPOSSIBLE label")
+for at in (W["dig"], 21.95, W["bottom"]):
+    m.place(GEN / "sfx100v2_wood_hit_01.ogg", at, -14, note="Giles taps the drawing")
+m.place(UI / "drop_002.ogg", W["dig"] + 0.02, -16, note="DIG TO THE BOTTOM label")
 
-# Shot 6 (27.26-32.95): tipper wagons dumping earth mounds that sink into wet bog
-m.place(RPG / "creak2.ogg", 31.66, -11, note="wagon 1 tilts")
-m.place(WATER / "splash_01.ogg", 32.27, -8, note="earth heap splashes into bog")
-m.place(WATER / "slime_02.ogg", 32.76, -10, note="earth sinks out of sight")
-m.place(RPG / "creak3.ogg", 33.91, -11, note="wagon 2 tilts")
-m.place(WATER / "splash_03.ogg", 34.38, -8, note="second earth heap splashes")
-m.place(WATER / "slime_04.ogg", 35.10, -10, note="bog swallows earth")
+# Shot 5 (22.55-31.09): wagons pushed and tipped; the spoil sinks; not an inch; the locals laugh
+for i, (start, tip) in enumerate(((21.8, 24.95), (23.45, 26.6), (24.0, 27.15))):
+    m.place(RPG / f"creak{1 + i}.ogg", max(CUT["s5"], tip - 1.6), -18, note="wagon rolling")
+    m.place(IMPACT / f"impactWood_heavy_00{i}.ogg", tip, -9, note="wagon tips")
+    m.place(WATER / f"slime_0{2 + i * 2}.ogg", tip + 0.52, -8, note="spoil hits the bog")
+    m.place(WATER / f"bubble_0{1 + i}.ogg", tip + 1.1, -13, note="it sinks, glug")
+    m.place(WATER / f"bubble_0{3 - i}.ogg", tip + 1.6, -15, note="it sinks, glug")
+m.place(UI / "error_005.ogg", W["rise"], -13, note="NOT AN INCH label")
+m.place(LAUGH, W["gilesRight"], -15, fade_out=0.3, length=1.2, note="locals laugh")
 
-# Shot 7 (32.95-38.01): board meeting footsteps on bog planks
-m.place(STEPS_WOOD[0], 37.64, -16, note="directors on planks")
-m.place(STEPS_WOOD[1], 40.78, -14, note="Stephenson steps forward")
+# Shot 6 (31.09-35.24): the directors on the bog; Stephenson bangs the table
+m.place(CROWD, CUT["s6"], -30, fade_in=0.2, fade_out=0.3, length=2.6, note="worried murmur")
+m.place(UI / "error_003.ogg", W["ready"], -13, note="READY TO QUIT label")
+for at in (33.86, 34.2):
+    m.place(IMPACT / "impactWood_heavy_003.ogg", at, -6, note="fist on the table")
+m.place(UI / "confirmation_001.ogg", W["keep"], -14, note="KEEP GOING label")
 
-# Shot 8 (38.01-44.60): Jan 1830 — Rocket steam locomotive rolls smoothly across + cheering onlookers
-m.place(m.sfx / "rocket-steam.mp3", 42.86, -11, fade_in=0.3, fade_out=0.6, length=7.57, note="generated: 1830 Rocket steam chugging & whistle")
-m.place(LIB / "expl0it3r-applause/applause-clapping-church-crowd-immersive.wav", 46.72, -19, fade_in=0.4, fade_out=0.7, length=3.78, note="onlookers cheering")
+# Shot 7 (35.24-43.85): Rocket crosses (generated steam clip: loud and steady from about 1.0 s in)
+m.place(m.sfx / "rocket-steam.mp3", CUT["s7"] - 0.9, -6, fade_in=0.4, fade_out=0.5, length=6.4, note="generated: Rocket steam, 2026-11-23")
+m.place(m.sfx / "rocket-steam.mp3", CUT["s7"] + 4.6, -9, fade_in=0.6, fade_out=0.8, length=4.0, note="generated: Rocket steam, running on")
+m.place(UI / "drop_001.ogg", W["january"], -15, note="JANUARY 1830 label")
+m.place(CROWD, 36.9, -17, fade_in=0.3, fade_out=0.6, length=3.4, note="crowd cheers")
+m.place(CLAP, 37.8, -20, fade_in=0.3, fade_out=0.8, length=3.4, note="applause")
+m.place(UI / "drop_003.ogg", W["rocket"], -16, note="ROCKET label")
+m.place(UI / "error_002.ogg", W["n270"], -12, note="GILES: 270,000 label")
+m.place(UI / "confirmation_002.ogg", W["n28"], -11, note="ACTUAL: 28,000 label")
 
-# Shot 9 (44.60-49.95): Reveal 1 — tar barrels drop into side drainage ditches + water drains
-for i, at in enumerate((54.22, 54.73, 55.16, 55.61)):
-    m.place(IMPACT / f"impactWood_heavy_00{i % 4}.ogg", at, -10, note="tar barrel drops into ditch")
-m.place(WATER / "loop_water_02.ogg", 55.47, -20, fade_in=0.25, fade_out=0.3, length=1.05, loop=True, note="water draining through tar barrels")
+# Shot 8 (43.85-55.44): the reveal
+for i in range(8):
+    m.place(UI / "tick_002.ogg", 44.9 + i * 0.11, -20, note="dashes run down to the bottom")
+m.place(UI / "drop_004.ogg", W["never"], -15, note="30 FT OF PEAT label")
+m.place(UI / "error_006.ogg", W["bottom2"], -13, note="THE BOTTOM label")
+m.place(RPG / "cloth1.ogg", W["heather"] - 0.1, -12, note="heather laid down")
+for i in range(5):
+    m.place(IMPACT / f"impactWood_light_00{i}.ogg", W["branches"] + i * 0.2, -17, note="branches dropped on")
+for i, at in enumerate((46.85, 47.15)):
+    m.place(IMPACT / f"impactPlank_medium_00{i}.ogg", at, -15, note="mat edge hammered down")
+for i, at in enumerate((W["hurdles"] + 0.05, W["hurdles"] + 0.45)):
+    m.place(IMPACT / f"impactPlank_medium_00{i + 2}.ogg", at, -17, note="hurdles laid on the mat")
+m.place(GEN / "sfx100v2_stones_02.ogg", W["gravel"], -10, note="gravel spread")
+for i in range(4):
+    m.place(IMPACT / f"impactMetal_light_00{i}.ogg", W["rails"] + i * 0.11, -14, note="rails laid")
+for at, f in ((W["heather"], "drop_001"), (W["branches"], "drop_002"), (W["hurdles"], "drop_003"), (W["gravel"], "drop_004"), (W["rails"], "drop_001")):
+    m.place(UI / f"{f}.ogg", at, -18, note="layer label")
+m.place(UI / "confirmation_003.ogg", W["snowshoe"], -14, note="LIKE A SNOWSHOE label")
+m.place(m.sfx / "rocket-steam.mp3", 50.9, -12, fade_in=0.5, fade_out=0.6, length=3.0, note="generated: Rocket rolls on")
+m.place(UI / "maximize_003.ogg", W["spread"], -12, note="weight arrows spread")
+m.place(WATER / "bubble_03.ogg", W["floats"], -15, note="the mat bobs")
+m.place(UI / "confirmation_004.ogg", W["floats"] + 0.02, -12, note="IT FLOATS label")
 
-# Shot 10 (49.95-54.80): Reveal 2 — layered floating raft builds on each material word
-m.place(IMPACT / "impactSoft_heavy_000.ogg", 58.02, -10, note="heather mat lands")
-m.place(IMPACT / "impactPlank_medium_002.ogg", 58.70, -10, note="branches bundle lands")
-m.place(IMPACT / "impactWood_heavy_001.ogg", 59.48, -8, note="woven wooden hurdles lock in")
-m.place(GEN / "sfx100v2_stones_01.ogg", 60.86, -10, note="gravel ballast pours")
-m.place(IMPACT / "impactWood_heavy_002.ogg", 61.67, -9, note="wooden sleepers drop")
-m.place(IMPACT / "impactMetal_heavy_000.ogg", 62.44, -9, note="iron rails bolt down")
-
-# Shot 11 (54.80-59.40): Reveal 3 — snowshoe narrow weight plunges vs wide raft settles gently
-m.place(WATER / "splash_02.ogg", 63.89, -9, note="narrow weight plunges into peat")
-m.place(WATER / "slime_01.ogg", 64.24, -11, note="narrow weight sinks deep")
-m.place(IMPACT / "impactSoft_heavy_001.ogg", 64.58, -10, note="wide raft settles buoyantly")
-
-# Shot 12 (59.40-63.90): Modern train glides smoothly across Chat Moss (+2 dB compensates for quiet source peak 0.06)
-m.place(m.sfx / "modern-train.mp3", 68.63, 2.0, fade_in=0.4, fade_out=0.8, length=4.54, note="generated: modern electric passenger train glide")
-
+# Shot 9 (55.44-60.00): a modern train runs over the same moss (generated clip: quiet, peaks about 2 s in)
+m.place(m.sfx / "modern-train.mp3", 56.6, 8, fade_in=0.4, fade_out=0.6, length=3.4, note="generated: modern electric train passes, 2026-11-23")
+m.place(UI / "drop_002.ogg", W["n200"], -16, note="NEARLY 200 YEARS LATER label")
+m.place(UI / "confirmation_001.ogg", W["carries"], -13, note="STILL FLOATING label")

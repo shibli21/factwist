@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:04,330
+He stood on a wooden platform high above a crowd, and had the only rope cut.
+
+2
+00:00:04,300 --> 00:00:08,570
+You see, in 1854, buildings rarely rose past five or six storeys.
+
+3
+00:00:08,320 --> 00:00:11,450
+Nobody wanted to climb more stairs, and nobody trusted a hoist.
+
+4
+00:00:11,200 --> 00:00:12,050
+Ropes snapped.
+
+5
+00:00:12,140 --> 00:00:13,610
+Platforms crashed through floors.
+
+6
+00:00:13,660 --> 00:00:17,330
+A mechanic named Elisha Otis had built a safety brake in Yonkers.
+
+7
+00:00:17,460 --> 00:00:18,770
+Almost nobody bought one.
+
+8
+00:00:18,640 --> 00:00:20,190
+A factory owner laughed at him.
+
+9
+00:00:20,080 --> 00:00:22,210
+When a rope breaks, he said, everything falls.
+
+10
+00:00:22,440 --> 00:00:25,390
+So Otis took his hoist to the Crystal Palace fair in New York.
+
+11
+00:00:25,420 --> 00:00:27,270
+He stepped onto the open platform himself.
+
+12
+00:00:27,460 --> 00:00:29,550
+A steam engine hauled him high over the hall.
+
+13
+00:00:29,300 --> 00:00:30,830
+The crowd stared up.
+
+14
+00:00:30,760 --> 00:00:32,550
+The factory owner shouted that he was crazy.
+
+15
+00:00:32,740 --> 00:00:33,850
+Then the rope was cut.
+
+16
+00:00:33,780 --> 00:00:34,490
+The crowd screamed.
+
+17
+00:00:34,840 --> 00:00:37,650
+The platform dropped a few inches, and stopped dead.
+
+18
+00:00:37,700 --> 00:00:39,450
+The factory owner's mouth fell open.
+
+19
+00:00:39,320 --> 00:00:40,330
+Here is the trick.
+
+20
+00:00:40,300 --> 00:00:43,910
+Across the top sat a bent steel spring, held bent by the tight rope.
+
+21
+00:00:43,860 --> 00:00:49,150
+The moment the rope went slack, the spring snapped flat, and shoved two iron catches into teeth along the rails.
+
+22
+00:00:49,320 --> 00:00:51,070
+Falling was what switched the brake on.
+
+23
+00:00:51,140 --> 00:00:53,950
+Three years later, New York got its first safe passenger lift.
+
+24
+00:00:54,040 --> 00:00:56,050
+Lifts today still work on the same idea.
+
+25
+00:00:55,980 --> 00:00:57,410
+Start to fall, and they grab the rails.

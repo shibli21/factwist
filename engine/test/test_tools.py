@@ -90,13 +90,11 @@ class CaptionsTest(unittest.TestCase):
     def test_ass_style_follows_the_look(self):
         gs = [[("Hello,", 0.0, 0.4)], [("world.", 0.5, 0.9)]]
         toy = captions.ass_text(gs, "toy", 1080, 1920)
-        painted = captions.ass_text(gs, "painted", 720, 1280)
         self.assertIn("Poppins ExtraBold", toy)
         self.assertIn("Hello,", toy)                 # toy keeps punctuation
-        self.assertIn("Archivo Black", painted)
-        self.assertIn("}Hello\n", painted)           # painted drops trailing punctuation and pops
         self.assertEqual(captions.look_of(1080), "toy")
-        self.assertEqual(captions.look_of(720), "painted")
+        with self.assertRaises(ValueError):
+            captions.ass_text(gs, "painted", 720, 1280)  # the Painted Cel look is gone
 
     def test_srt_has_one_cue_per_sentence(self):
         words = [("One.", 0.0, 0.5), ("Two", 1.0, 1.2), ("three!", 1.2, 1.6)]
@@ -120,6 +118,23 @@ class NarrateTest(unittest.TestCase):
         words = [{"w": w, "s": i * 0.5, "e": i * 0.5 + 0.4} for i, w in enumerate(heard)]
         t = narrate.story_start(words, "The city paid a cent for every rat tail.", "Read this aloud as a fast storyteller. Say only the story:")
         self.assertAlmostEqual(t, heard.index("city") * 0.5 - 0.5 - 0.05)
+
+    def test_story_start_is_zero_when_the_direction_was_not_spoken(self):
+        words = [{"w": w, "s": 0.2 + i * 0.3, "e": 0.4 + i * 0.3} for i, w in enumerate("He counted the bullet holes on planes".split())]
+        self.assertAlmostEqual(narrate.story_start(words, "He counted the bullet holes on warplanes.", "Read this aloud as a fast storyteller. Say only the story:"), 0.15)
+
+    def test_story_start_takes_the_full_read_after_a_false_start(self):
+        heard = ("he put a building on rollers use a gruff voice say only the story "
+                 "he put a building on rollers with people inside").split()
+        words = [{"w": w, "s": i * 0.2, "e": i * 0.2 + 0.15} for i, w in enumerate(heard)]
+        t = narrate.story_start(words, "He put a building on rollers, with people inside.")
+        self.assertAlmostEqual(t, heard.index("story") * 0.2 + 0.2 - 0.05)
+
+    def test_story_start_skips_a_spoken_tail_of_the_direction(self):
+        heard = "only the story he put an eleven thousand ton building on rollers".split()
+        words = [{"w": w, "s": i * 0.2, "e": i * 0.2 + 0.15} for i, w in enumerate(heard)]
+        t = narrate.story_start(words, "He put an eleven-thousand-ton building on rollers.", "Read this aloud as a fast storyteller, with big pitch swings and no pauses between sentences. Say only the story:")
+        self.assertAlmostEqual(t, 3 * 0.2 - 0.05)
 
     def test_story_start_fails_loudly_when_the_script_is_missing(self):
         words = [{"w": w, "s": i, "e": i + 0.5} for i, w in enumerate("nothing like it here at all".split())]

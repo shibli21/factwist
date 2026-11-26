@@ -1,7 +1,7 @@
 ### 1) TITLE-TOPIC
 **"The Railway That Floats on a Swamp"**: How George Stephenson carried the Liverpool and Manchester Railway across Chat Moss bog in 1830 on a floating mat, after a rival told Parliament no sane engineer would try.
 
-Script version 2 (rewrite of 2026-11-26), in `voiceover.v2.txt`. The words in `voiceover.txt` stay as they are, because they match the finished `out/final.mp4`. This plan is for a remake in the current look.
+Script version 2 (rewrite of 2026-11-26), now `voiceover.txt` (it was `voiceover.v2.txt`). This plan was for the remake in the Glossy Toy look; the built picture is described place by place in `script.md`.
 
 ### 2) VISUAL STYLE
 - **Medium**: Glossy Toy 3D world (physically lit, no outlines) with flat two-tone stickmen in near-black ink, per `docs/house-style.md`.

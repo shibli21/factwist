@@ -24,6 +24,7 @@ export const EXPR = {
   sad: ['sad', 'worried', 'frown'],
   talk: ['half', 'none', 'open'],
   think: ['side', 'one', 'flat'],
+  whistle: ['happy', 'up', 'o'], // added for 001: lips pursed, eyes smiling
 };
 
 function eye(c, kind, x, y, side) {
@@ -181,11 +182,25 @@ function extras(c, o) {
     }
     c.fillStyle = INK;
   }
+  if (o.wrinkles) { // an old face: crow's feet at the outer eye corners and soft smile lines (added for 017)
+    c.save();
+    c.strokeStyle = 'rgba(19,12,16,0.62)';
+    c.lineWidth = 0.014 * S;
+    c.lineCap = 'round';
+    for (const s of [-1, 1]) {
+      for (const [dy, len] of [[0.025, 0.06], [-0.012, 0.065], [-0.05, 0.05]]) {
+        c.beginPath(); c.moveTo(cx(s * 0.255), cy(-0.045 + dy * 0.4)); c.lineTo(cx(s * (0.255 + len)), cy(-0.045 + dy)); c.stroke();
+      }
+      c.beginPath(); c.moveTo(cx(s * 0.11), cy(-0.13)); c.quadraticCurveTo(cx(s * 0.17), cy(-0.2), cx(s * 0.135), cy(-0.27)); c.stroke();
+      c.beginPath(); c.moveTo(cx(s * 0.08), cy(0.13)); c.lineTo(cx(s * 0.2), cy(0.135)); c.stroke(); // a line on the brow
+    }
+    c.restore();
+  }
 }
 
 const cache = new Map();
 function faceTex(eyes, brows, mth, o) {
-  const k = [eyes, brows, mth, o.moustache || '', o.freckles ? 1 : 0].join('|');
+  const k = [eyes, brows, mth, o.moustache || '', o.freckles ? 1 : 0].join('|') + (o.wrinkles ? '|w' : '');
   if (!cache.has(k)) {
     cache.set(k, canvasTex(PX, PX, (c) => {
       c.clearRect(0, 0, PX, PX);

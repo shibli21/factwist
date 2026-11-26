@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-25T21:03:37.971Z",
+  "request_id": "e31fdee5-7317-4576-a722-5812e87a8fc8",
+  "text_sha256": "def9cb3d162620903c4feea739cfa63735084d266083e3ad373389e82d7f3eba",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY",
+      "fp": "cd19a480b2cb",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 318,
+    "candidatesTokenCount": 1907,
+    "totalTokenCount": 2225,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 318
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1907
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\007-pointing-drivers\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\007-pointing-drivers\\audio\\voiceover.raw.wav",
+  "sha256": "a69d84b4f756d721120265cf9b64e9a2c8eaedb33851975d6ea16c0c54d0d3d6"
+}

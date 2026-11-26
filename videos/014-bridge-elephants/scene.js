@@ -1,24 +1,20 @@
-// 014: "Why 21 Elephants Crossed the Brooklyn Bridge". Every place is built in world coordinates, so each sits at the origin.
+// 014: the world is four places, each built in its own file with its own acting, flights and labels.
+// makeWorld puts them far apart, shows only the one on screen and joins their flights into one camera.
+// Eight flights: promenade, manhattan, manhattan, office, promenade, reveal, reveal, promenade (CUT.s1 to s8).
+// Two back-to-back pairs share a place because the time jumps: manhattan (opening day, then six days later) and
+// reveal (the design, then 1878).
 import { makeWorld } from '@kit/stage/world.js';
-import { buildBridgePlace } from './places/bridge.js';
+import { buildPromenade } from './places/promenade.js';
+import { buildManhattan } from './places/manhattan.js';
 import { buildOffice } from './places/office.js';
-import { buildBlueprint } from './places/blueprint.js';
+import { buildReveal } from './places/reveal.js';
 
 export const buildWorld = () => makeWorld({
-  look: 'painted',
+  look: 'toy',
   places: [
-    { ...buildBridgePlace(), origin: [0, 0, 0] }, // the bridge over the river: night crossing, 1883 day, today
-    { ...buildOffice(), origin: [0, 0, 0] }, // the bridge office (x = 600)
-    { ...buildBlueprint(), origin: [0, 0, 0] }, // the blueprint cutaway (x = 900)
-  ],
-  joins: [
-    { at: 4.34, type: 'push', amp: 1.2 }, // crash into the lead elephant -> pull out of the tower banner
-    { at: 9.51, type: 'whip', dir: -1 }, // river bank -> the Manhattan gate
-    { at: 11.32, type: 'whip', dir: 1 }, // gate -> six days later, the stairs
-    { at: 22.59, type: 'push', amp: 1.4 }, // crash toward the tower -> pull out of the office door plate
-    { at: 30.13, type: 'whip', dir: -1 }, // office -> the deck at night
-    { at: 36.85, type: 'whip', dir: -1 }, // down the line -> the back of the line
-    { at: 46.80, type: 'push', amp: 1.6 }, // crash into the main cable -> pull out of the model
-    { at: 64.91, type: 'whip', dir: 1 }, // blueprint -> today
+    buildPromenade(),   // flights 1, 5, 8: the night of 17 May 1884 on the promenade
+    buildManhattan(),   // flights 2, 3: May 1883 by day, the ferry, then the stairs
+    buildOffice(),      // flight 4: the offer, NO, a year later YES
+    buildReveal(),      // flights 6, 7: the cables and wires, then 1878's bad wire
   ],
 });

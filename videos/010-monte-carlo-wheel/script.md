@@ -1,54 +1,123 @@
 # The Wheel That Broke Monte Carlo
 
-Factwist video 010, approved by the user 2026-11-25. Format: mocked maker. Hook formula: the baffling act. 184 words. Narration: ElevenLabs Alex (`yl2ZDV1MzN4HbQJbMihG`, speed 1.06), one request, 189 wpm, used as generated. Video length: 59.6 s (1788 frames at 30 fps). Title is 32 characters.
+Factwist video 010, remade on 2026-11-26 in the Glossy Toy look (the earlier Painted Cel version and its build files are gone). Format: mocked maker (the engineer the casino laughed at). Hook formula: the baffling act ("He paid six clerks to write down every number..."), then "You see,". 216 words (`voiceover.txt`, the former `voiceover.v2.txt`). Narration: the locked Fenrir style (preset `fenrir`: Gemini Fenrir, raised one semitone, pauses cut to 0.06 s), one request; 59.16 s from first word to last, 219 wpm. Video length: 60.0 s (1800 frames at 30 fps). Title is 32 characters.
 
-Status: locked after approval. A changed word means new audio and new timing. Real cut times are in `camera.js` `CUTS`.
+Status: script, narration and timing locked. The plan for this remake is `breakdown.md`.
 
-## Shots
+## Beats (real times from `sentence_times.json`)
 
-| Shot | Beat | Line | On screen |
+| Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| 1 | Hook | He paid six clerks to write down every number the roulette wheels landed on. | Casino hall, chandeliers. A bearded man in a plain suit hands coins to a row of six clerks with notebooks. |
-| 2 | Setup | You see, Joseph Jagger was no gambler. He worked with the machines of Yorkshire's textile mills, and he knew that no spinning wheel is perfect. | Mill floor: Jagger watches a spinning frame; one spindle wobbles; he taps it with a pencil. Sign `YORKSHIRE MILL`. |
-| 3 | The plan | Monte Carlo had six roulette tables. For days his clerks sat at them, noting every result. | Casino from above: six tables, one clerk at each scribbling; numbers pile up on their pads. Brass plate `MONTE CARLO`. |
-| 4 | Mockery | The casino let them be. Everyone knows a notebook cannot beat pure chance. | A sleek manager and a croupier smirk at a clerk and shrug. |
-| 5 | Discovery | Jagger read the lists at night. Five wheels were fair. On the sixth, a few numbers came up far too often. | Hotel room by lamplight: six long paper lists pinned up; on the sixth, some numbers are ringed again and again. Tag `TABLE 6`. |
-| 6 | Payoff | So he bet on them. He won, and kept winning, until the casino was losing a fortune. | Jagger at table 6; chips slide to him in growing stacks; the manager sweats. |
-| 7 | Escalation | The managers fought back. Overnight they moved the wheels between tables. Jagger started losing. | Night: porters carry wheels from table to table. Next day Jagger's stack shrinks; the manager smiles. |
-| 8 | Twist | Then he remembered a tiny scratch on his wheel. He found it, and won again. | Jagger walks the hall peering at wheel rims; close on a small scratch; he sits and the chips flow back. |
-| 9 | Reveal 1 | Here is why it worked. A roulette wheel is a machine. A tilted spindle or one worn pocket nudges the ball the same way thousands of times. | Cutaway wheel, blueprint light: the spindle leans a hair, a level bubble sits off-centre; the ball drifts to the same side each spin. |
-| 10 | Reveal 2 | One spin shows nothing. Thousands show everything. | A bar chart grows above the wheel: flat after one spin, then a few bars tower over the rest. |
-| 11 | Last line | In the end the casino rebuilt its wheels so they could be rearranged every night. | A workman lifts the dividers out of a wheel and slots them back in a new order. |
+| Hook | 0.00 to 3.36 | He paid six clerks to write down every number the roulette wheels landed on. | 1 casino: the ball lands, a clerk writes |
+| Setup | 3.54 to 10.02 | You see, Joseph Jagger was no gambler. He worked with the machines of Yorkshire's textile mills, and he knew that no spinning wheel is perfect. | 2 mill |
+| Stakes | 10.40 to 15.78 | Monte Carlo's casino had six roulette tables. So for days his clerks sat at them, writing down every result. | 3 casino: along the six tables |
+| Mockery | 16.24 to 20.54 | The casino manager smiled. A notebook against pure chance? Let them scribble. | 3 casino: the manager |
+| Discovery | 20.74 to 25.82 | Every night, Jagger read the lists. Five wheels were fair. On the sixth, a few numbers came up far too often. | 4 hotel room |
+| Escalation | 26.06 to 32.48 | So he bet on them. He won. And won again. Day after day, the casino lost a fortune. The manager stopped smiling. | 5 casino: the wins |
+| Counterattack | 32.72 to 34.52 | One night, the wheels were swapped between tables. | 6 casino at night |
+| Disaster and twist | 34.90 to 44.52 | Next morning, Jagger sat at his usual table, and lost. And lost again. Then he remembered a tiny scratch on his wheel. He walked the room, found the scratch on another table, and started winning all over again. | 7 casino next morning |
+| Mechanism reveal | 44.74 to 53.62 | Here is why it worked. A roulette wheel is a machine. A tilted spindle or one worn pocket nudges the ball the same way, thousands of times. One spin shows nothing. Thousands show everything. | 8 reveal stage |
+| Last line | 53.62 to 59.16 | In the end, the casino rebuilt its wheels so they could be rearranged every night. He never beat chance. He beat the machine. | 9 casino, later |
+
+## Rulebook check
+
+- Hook: 14 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," at 3.54 s.
+- Stakes by 15.8 s; mockery (the manager's dramatised line) 16.2 to 20.5 s.
+- Twist: the swap at 32.7 s and the losses at 36.9 and 37.5 s; the scratch found at 41.8 s.
+- Mechanism reveal in the last quarter (44.7 s of 60.0), the last line ends 0.8 s before the video does. No outro, no call to action.
+- 216 words (target 210 to 230), 60.0 s (target 55 to 70), 219 wpm (target 215 to 220).
+- 9 place visits (target 6 to 10) and 8 joins (target 8 to 12).
+- Title: "The Wheel That Broke Monte Carlo", 32 characters.
 
 ## Fact map
 
-| Claim | Status | Source |
+Checked on the web on 2026-11-26 (snopes.com answered 402 to the fetch, so its claims are taken from search results and the earlier fact map of this video, not read in full).
+
+| Claim | Status | Sources |
 |---|---|---|
-| Joseph Jagger, from the Yorkshire textile trade, had clerks record the results of Monte Carlo's roulette wheels | Confirmed | Wikipedia "Joseph Jagger"; Snopes; Anne Fletcher, *From the Mill to Monte Carlo* (2018) |
-| Six clerks, six wheels | Confirmed | Snopes; Today I Found Out |
-| One wheel was biased towards certain numbers and he bet on them and won heavily | Confirmed | Same sources |
-| The casino moved the wheels; he lost, then found his wheel by a scratch | Confirmed | Same sources |
-| The casino later had wheels made with movable dividers (frets) that could be rearranged | Confirmed | Snopes |
+| Joseph Jagger was from Yorkshire and worked in the textile trade; called a textile engineer | Confirmed | Wikipedia "Joseph Jagger" (https://en.wikipedia.org/wiki/Joseph_Jagger): "English textile industry businessman from Yorkshire", "worked in the textile trade in Bradford"; Wikipedia "Men who broke the bank at Monte Carlo" (https://en.wikipedia.org/wiki/Men_who_broke_the_bank_at_Monte_Carlo): "a Bradford textile engineer"; Grunge (https://www.grunge.com/471983/how-a-broke-businessman-took-the-monte-carlo-casino-for-millions-using-math/): "an engineer in the textile industry" |
+| He knew spinning wheels are never perfectly balanced | Confirmed (as reported) | Wikipedia "Joseph Jagger": he may have noticed that "spinning wheels were never perfectly balanced and always had some form of bias"; Grunge |
+| He paid six clerks to log the numbers | Confirmed by two sources, disputed by others | Today I Found Out (https://www.todayifoundout.com/index.php/2015/08/man-broke-bank-monte-carlo/): "with the help of six hired clerks"; Snopes "Jagger's edge" (https://www.snopes.com/luck/monte.asp, via search result). Wikipedia says he travelled with his son Alfred and nephew Oates; Grunge says his son and nephew recorded the numbers. See "Wording to watch" |
+| The casino had six roulette wheels; five were fair, one was biased toward a few numbers | Confirmed | Today I Found Out ("the casino's six roulette wheels", "one of the wheels wasn't giving truly random results"); Snopes (five of six wheels random, nine numbers on the sixth, via search result) |
+| He bet on those numbers and won heavily, over several days | Confirmed; amount disputed | Wikipedia ("reputed to have won over 2 million francs over several days"); Today I Found Out (different dollar figures). The script names no amount |
+| The casino moved the wheels between tables; he lost | Confirmed | Today I Found Out (the casino moved the wheel "without Jagger knowing"); Grunge ("employees rearranged the wheels"); Snopes (via search result) |
+| He found his wheel again by a small scratch | Confirmed | Today I Found Out ("a small scratch it had on one of the numbers"); Snopes (via search result); Grunge calls it "a minor flaw in the wood" |
+| The wheels were rebuilt so they could be rearranged | Confirmed | Wikipedia "Joseph Jagger": manufacturers "introduced movable partitions into their tables to frustrate Jagger's method"; Wikipedia "Men who broke the bank": "redesigning the wheels with moveable partitions"; Today I Found Out: "moving around the frets dividing each number" |
+| A tilted spindle or a worn pocket biases a wheel | General fact about wheel bias | Wikipedia "Men who broke the bank" (imperfections in the balance of a wheel; spirit levels introduced afterwards). No source records what was wrong with Jagger's wheel |
 
 ## Left out on purpose
 
-- **The year.** Sources say 1873 or 1880 to 1881; his biographer points to 1880. No year is stated.
-- **How much he won.** Figures vary widely.
-- **"Nine numbers".** Only one source gives the count, so the script says "a few numbers".
-- **The song** "The Man Who Broke the Bank at Monte Carlo" is usually linked to Charles Wells, not Jagger.
+- **The year.** Snopes and Today I Found Out say 1873; Wikipedia says about 1880 to 1881. No year is stated.
+- **How much he won.** 2 million francs (Wikipedia), various dollar sums elsewhere. "A fortune" only.
+- **"Nine numbers"** and which ones. The script says "a few numbers"; the numbers marked on screen (12, 15, 18) are set dressing.
+- **His son and nephew**, who some sources say did the recording.
+- **The song** "The Man Who Broke the Bank at Monte Carlo", usually linked to Charles Wells.
+- **His bankruptcy before the trip** and what he did with the money.
 
 ## Wording to watch
 
-- "worked with the machines of Yorkshire's textile mills": sources call him a mill engineer or a textile businessman. He had gone bankrupt before the trip.
-- "let them be" and the smirking manager are dramatised.
-- The locked words are the 184-word version in `voiceover.txt`; the first approved draft had 213 words.
-- "A tilted spindle or one worn pocket" explains how wheel bias arises in general. No source records what was wrong with his wheel.
-- "rebuilt its wheels so they could be rearranged every night": Snopes says the movable dividers could be changed daily.
-- The title's "broke" is a figure of speech: he won heavily, the casino did not close.
+- **"six clerks"**: two sources say six hired clerks; Wikipedia and Grunge name his son and nephew instead. The locked word stays; the six clerks on screen follow it.
+- **"worked with the machines of Yorkshire's textile mills"**: sources call him a textile businessman, a piece worker (1871 census) or a textile engineer. "Machines" is fair for an engineer; "mill engineer" is not in every source.
+- **"Every night, Jagger read the lists"**, the manager, his smile and his lines are dramatised.
+- **"One night, the wheels were swapped between tables"**: the sources say the wheels were moved; that it happened overnight is from Snopes (via the search result only).
+- **"rearranged every night"**: the sources say movable partitions or frets that could be changed; "every night" (Snopes: daily) is not in Wikipedia.
+- **"A tilted spindle or one worn pocket"** is how wheel bias arises in general. Nobody recorded his wheel's fault; the reveal says so in its pills' shape (`TILTED SPINDLE`, `WORN POCKET` are examples).
+- **The title's "broke"** is a figure of speech: he won heavily; the casino did not close.
+- **The take.** The transcriber writes "every number **of** the roulette wheels landed on", "And **one** again" and "one **warm** pocket". The second and third are homophones of the script's "won" and "worn"; the first may be an extra "of" Gemini added. Nobody has listened to it; check by ear before upload.
+- Signs and pills on screen are set dressing: `YORKSHIRE MILL`, `CASINO DE MONTE-CARLO`, `CAISSE`, `TABLE 1` to `TABLE 6`, `BRADFORD` (suitcase tag), `6 CLERKS`, `6 TABLES`, `5 FAIR`, `TOO OFTEN`, `WON`, `A FORTUNE`, `SWAPPED`, `LOST`, `NO SCRATCH`, `HIS WHEEL`, `NEVER PERFECT`, `A MACHINE`, `TILTED SPINDLE`, `WORN POCKET`, `1 SPIN`, `THOUSANDS OF SPINS`, `REARRANGED NIGHTLY`. The tally sheets and the bar ring are our own drawings, not data.
 
-## Changed while building (pictures only)
+## Shot list (nine flights, one per place visit)
 
-- The approved 213-word script was replaced by the 184-word version the user approved on 2026-11-25, to fit the remaining ElevenLabs credits.
-- Jagger wears a bowler hat and brown suit; the character kit has no beard.
-- Extra labels: table plaques `TABLE 1` to `TABLE 6`, `TILTED SPINDLE`, `NOT LEVEL`, `WORN POCKET`, `HOW OFTEN EACH NUMBER WINS`, `1 SPIN`, `NEW ORDER EVERY NIGHT`.
-- Sound is library-only; no effects were generated.
+| # | Place | From to (s) | Join in | What happens |
+|---|---|---|---|---|
+| 1 | Casino, table 6 | 0.00 to 3.45 | (start) | Close on the wheel as the ball drops into 17 on "number" (1.62); the camera pulls back to the clerk writing it down and the clerks beyond; Jagger behind them points at the notebook. Pill `6 CLERKS`. |
+| 2 | Mill | 3.45 to 10.21 | flash | Jagger with a hand on a spindle turns to us and shakes his head on "no gambler" (pill `JOSEPH JAGGER`); the camera sweeps the frames and workers on "machines", rises to the `YORKSHIRE MILL` board, then finds him beside the big flywheel, which wobbles as it turns; he points at it on "spinning", pill `NEVER PERFECT`. |
+| 3 | Casino, the six tables | 10.21 to 20.64 | whip | From high over the hall (the `CASINO DE MONTE-CARLO` board) down along the six tables, pill `6 TABLES`; low past clerks writing and balls landing; to the manager between tables 5 and 6, who smiles on "smiled", points at clerk 5's notebook on "notebook", waves and laughs on "scribble". |
+| 4 | Hotel room, night | 20.64 to 25.94 | flash | Jagger at the desk by lamplight reads six tally sheets; taps five on "five" (pill `5 FAIR`), points at sheet 6, where three bars stand tall, on "sixth"; turns to us on "often" (pill `TOO OFTEN`). Hat on the stand, fire in the grate, the town through the window. |
+| 5 | Casino, table 6 | 25.94 to 32.60 | flash | Jagger bets three stacks on "bet"; the ball lands on "won" (pill `WON`); the croupier pushes two piles over; his piles grow on "day after day" (pill `A FORTUNE`); the camera ends on the manager, whose smile drops on "stopped". |
+| 6 | Casino at night | 32.60 to 34.71 | whip | Two porters carry wheels 6 and 5 past each other in the dark hall; pill `SWAPPED`. |
+| 7 | Casino, next morning | 34.71 to 44.63 | flash | Jagger sits at table 6 on "sat", bets, the ball lands on "lost" (pill `LOST`), his bets are raked away twice; he looks at the rim, no scratch (pill `NO SCRATCH`, the camera close on the rim); he walks to table 5 on "walked", finds the scratch and points (pill `HIS WHEEL`, a glint on the scratch), the ball lands on "winning" and a pile is pushed to him; he cheers. |
+| 8 | Reveal stage | 44.63 to 53.56 | flash | The wheel three times life size on a plinth, its cabinet cut open: pill `A MACHINE`; the spindle and rotor lean against an upright cyan line on "tilted spindle"; one pocket glows on "worn pocket"; twelve ghost balls drop into and beside it; one bar of a ring of 37 rises on "one spin" (pill `1 SPIN`); all rise, three far taller, on "thousands" (pill `THOUSANDS OF SPINS`). |
+| 9 | Casino, later | 53.56 to 60.00 | whip | A wheel maker lifts the rotor of the scratched wheel off its spindle on "rebuilt" and turns it to a new place on "rearranged" (pill `REARRANGED NIGHTLY`); Jagger walks in front of the table and turns to us, smug, on "never beat chance", then looks at the wheel and nods on "machine". |
+
+## Place cards
+
+### Casino (`places/casino.js`), flights 1, 3, 5, 6, 7 and 9
+
+- **Purpose:** the hook, the six tables and the mockery, the wins, the swap, the losses and the scratch, the ending.
+- **Hero prop:** the roulette wheel (`roulette.js`): mahogany cabinet with brass bands, maple ball track, eight brass diamonds, a numbered rotor (37 pockets in the European order) with brass frets, a polished cone with brass rings, the brass turret with four spokes and knobs, a steel spindle, the ball (a pure function of t: it runs the track, skips over the frets and lands on its `land` time), and on wheel 6 the scratch on the rim. The table: felt layout with the number grid, padded leather rail, brass trim, six turned legs with brass shoes, a `TABLE n` plaque, the bank's chip stacks.
+- **People:** six clerks (seated, notebooks and pencils, writing after each landing); six croupiers behind the wheels (they reach to spin the turret before each ball); Jagger (brown suit, blue tie, moustache); the manager (navy suit, glasses, grey hair, moustache); two porters in overalls and caps (night); a wheel maker in a lab coat (flight 9).
+- **Flights:** as in the shot list. Every flight is written as aim points and camera points pulled back from each aim (`fly()`), with focus following the distance.
+- **Dressing:** foreground: palms, a side table with glasses and a smoking ashtray, the runner; midground: the six tables on blue rugs, chairs, chandeliers with crystal drops over every table, marble columns with gilt capitals, stanchions and velvet ropes; background: arched gilt mirrors between curtains and pilasters, sconces, settees, the cashier's cage `CAISSE` with chip stacks, the `CASINO DE MONTE-CARLO` board, windows and paintings on the side walls, a wall clock, a coat stand. Dropped chips and cards on the parquet.
+- **Light:** a warm hall (`CASINO`, sun turned to suit each flight with `sunAt`), point lights at the chandeliers and sconces; moonlit blue for the swap (`HALL_NIGHT`); a warmer evening light for flight 9.
+- **Labels:** `6 CLERKS`, `6 TABLES`, `WON`, `A FORTUNE`, `SWAPPED`, `LOST`, `NO SCRATCH`, `HIS WHEEL`, `REARRANGED NIGHTLY`.
+
+### Mill (`places/mill.js`), flight 2
+
+- **Purpose:** who Jagger was: a machine man, not a gambler.
+- **Hero prop:** the big flywheel on its A-frame (red rim with brass ring, six spokes, brass hub, a chalk mark), turning and wobbling; two spinning frames with rows of spindles, cotton bobbins, threads, roller beams and brass gear trains.
+- **People:** Jagger; two mill workers minding the frames.
+- **Flight:** on Jagger at the frame, across the frames, up to the `YORKSHIRE MILL` board, down and round to him beside the flywheel.
+- **Dressing:** brick walls with tall iron-barred windows, cast iron columns, the overhead line shaft with pulleys and belts, cotton bales, baskets of bobbins, a workbench with an oil can and tools, drums, crates, a wall clock, wall lamps, lint drifting, cotton fluff on the planks.
+- **Light:** golden afternoon (`sunAt(MOOD.GOLDEN, -20, 42)`).
+- **Labels:** `JOSEPH JAGGER`, `NEVER PERFECT`.
+
+### Hotel room (`places/room.js`), flight 4
+
+- **Purpose:** the discovery in the lists.
+- **Hero prop:** the six tally sheets on the desk (`TABLE 1` to `TABLE 6`; sheet 6 with three tall red bars), the clerks' six notebooks.
+- **People:** Jagger, seated, hat off.
+- **Flight:** from the room in to the desk, over the sheets from above, round to sheet 6 and back to him.
+- **Dressing:** desk with a banker's lamp, inkwell and cup; swivel chair; bed with a quilt; wardrobe; washstand with jug and bowl; fireplace with a fire and a mantel clock; gilt mirror; pictures; rug; coat stand with his coat and hat; suitcase tagged `BRADFORD`; striped wallpaper over dark panelling; the sash window with the town lit at night.
+- **Light:** lamplight and firelight (`NIGHT_ROOM`).
+- **Labels:** `5 FAIR`, `TOO OFTEN`.
+
+### Reveal (`places/reveal.js`), flight 8
+
+- **Purpose:** why a wheel can be beaten: it is a machine, and small faults repeat.
+- **Hero prop:** the wheel three times life size, its cabinet cut open (cyan lines on the cut), the steel spindle with a glowing gold sleeve and brass bearings inside; the leaning gold axis against an upright cyan line; the glowing worn pocket; twelve ghost balls; a ring of 37 glossy bars on the plinth, three of them gold.
+- **People:** none.
+- **Flight:** round and in through the cut to the spindle, up over the pockets, then up and back over the bar ring.
+- **Dressing:** dark glossy floor with a glowing grid, a navy back wall with brass ribs, a stepped plinth with brass rings, two glowing lamp stands.
+- **Light:** a dark showroom with a strong key from the front (`SHOW`), bloom on the glowing parts.
+- **Labels:** `A MACHINE`, `TILTED SPINDLE`, `WORN POCKET`, `1 SPIN`, `THOUSANDS OF SPINS`.

@@ -1,41 +1,242 @@
+  0.00 s   -31.0 dB  amb_outdoor1_loop.ogg  street air through the office door
   0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
-  0.62 s    -8.0 dB  Money_02.wav  coin paid
-  1.55 s   -13.0 dB  impactGlass_light_000.ogg  tail into the jar
-  2.96 s   -12.0 dB  squeak toy - squeak2.wav  more rats
-  3.90 s   -28.0 dB  amb_outdoor1_loop.ogg  Hanoi street air
-  3.90 s   -29.0 dB  birds-isaiah658_0.ogg  street birds
- 11.90 s   -24.0 dB  loop_water_02.ogg  sewer water
- 12.54 s   -13.0 dB  squeak toy - squeak1.wav  rat squeak
- 14.10 s   -14.0 dB  squeak toy - squeak2.wav  rat squeak
- 15.20 s   -13.0 dB  squeak toy - squeak3.wav  rat squeak
- 16.22 s   -14.0 dB  squeak toy - squeak1.wav  rat squeak
- 17.40 s   -13.0 dB  squeak toy - squeak2.wav  rat squeak
- 19.52 s   -12.0 dB  error_004.ogg  PLAGUE
- 22.30 s   -11.0 dB  impactMetal_heavy_001.ogg  manhole cover
- 23.40 s   -16.0 dB  sfx100v2_footstep_wood_01.ogg  down the ladder
- 23.80 s   -16.0 dB  sfx100v2_footstep_wood_02.ogg  down the ladder
- 28.38 s    -9.0 dB  impactPlank_medium_001.ogg  20,114 on the board
- 29.90 s   -13.0 dB  squeak toy - squeak2.wav  still not enough
- 33.38 s   -11.0 dB  bookFlip1.ogg  notice unrolled
- 35.38 s   -10.0 dB  Money_05.wav  one cent
- 40.10 s   -11.0 dB  tick_002.ogg  TAIL ONLY pencilled in
- 40.90 s   -13.0 dB  Money_02.wav  coins for tails
- 41.30 s   -13.0 dB  Money_03.wav  coins for tails
- 41.72 s   -13.0 dB  Money_04.wav  coins for tails
- 42.20 s   -13.0 dB  Money_05.wav  coins for tails
- 42.70 s   -13.0 dB  Money_02.wav  coins for tails
- 43.50 s   -28.0 dB  amb_outdoor1_loop.ogg  street and outskirts air
- 44.88 s   -11.0 dB  squeak toy - squeak1.wav  tailless rat
- 45.60 s   -11.0 dB  squeak toy - squeak2.wav  tailless rat
- 46.30 s   -11.0 dB  squeak toy - squeak3.wav  tailless rat
- 46.74 s   -11.0 dB  squeak toy - squeak1.wav  tailless rat
- 50.12 s    -9.0 dB  switch_002.ogg  snip
- 51.18 s   -11.0 dB  squeak toy - squeak3.wav  let go
- 52.60 s   -14.0 dB  squeak toy - squeak1.wav  nest
- 53.38 s   -14.0 dB  squeak toy - squeak2.wav  more tails
- 54.46 s   -12.0 dB  creak1.ogg  smugglers' cart
- 58.00 s   -13.0 dB  squeak toy - squeak1.wav  rat farm
- 58.50 s   -13.0 dB  squeak toy - squeak2.wav  rat farm
- 59.00 s   -13.0 dB  squeak toy - squeak3.wav  rat farm
- 60.60 s    -9.0 dB  impactPlank_medium_002.ogg  reward sign taken down
- 62.84 s   -12.0 dB  squeak toy - squeak2.wav  tailless rat by the jar
+  0.72 s   -11.0 dB  Money_03.wav  the cent laid on the counter
+  1.37 s   -17.0 dB  handleCoins.ogg  the hunter takes his cent
+  2.07 s   -19.0 dB  slime_02.ogg  the tail dropped in the basket
+  2.50 s   -17.0 dB  scratch_002.ogg  tiny claws
+  2.61 s   -18.0 dB  scratch_003.ogg  tiny claws
+  2.72 s   -19.0 dB  scratch_004.ogg  tiny claws
+  2.83 s   -17.0 dB  scratch_005.ogg  tiny claws
+  2.94 s   -18.0 dB  scratch_001.ogg  tiny claws
+  2.95 s   -15.0 dB  squeak toy - squeak1.wav  rat squeak
+  3.05 s   -19.0 dB  scratch_002.ogg  tiny claws
+  3.16 s   -17.0 dB  scratch_003.ogg  tiny claws
+  3.27 s   -18.0 dB  scratch_004.ogg  tiny claws
+  3.30 s   -14.0 dB  squeak toy - squeak3.wav  rat squeak
+  3.32 s   -14.0 dB  drop_002.ogg  MORE RATS
+  3.38 s   -19.0 dB  scratch_005.ogg  tiny claws
+  3.49 s   -17.0 dB  scratch_001.ogg  tiny claws
+  3.91 s   -15.0 dB  swish-9.wav  whip pan
+  4.00 s   -27.0 dB  birds-isaiah658_0.ogg  French quarter birds
+  4.60 s   -15.0 dB  drop_001.ogg  HANOI 1902
+  6.20 s   -17.0 dB  drop_003.ogg  RULED BY FRANCE
+  8.52 s   -14.0 dB  metalClick.ogg  the chain is pulled
+  8.60 s   -11.0 dB  loop_water_03.ogg  the flush
+  8.72 s   -15.0 dB  splash_03.ogg  the flush
+  8.94 s   -16.0 dB  drop_002.ogg  FLUSH TOILETS
+  9.20 s   -26.0 dB  loop_water_01.ogg  sewer water under the street
+ 10.42 s   -16.0 dB  drop_001.ogg  NEW SEWERS
+ 11.20 s   -21.0 dB  scratch_003.ogg  tiny claws
+ 11.31 s   -22.0 dB  scratch_004.ogg  tiny claws
+ 11.42 s   -23.0 dB  scratch_005.ogg  tiny claws
+ 11.50 s   -20.0 dB  squeak toy - squeak2.wav  rat squeak
+ 11.53 s   -21.0 dB  scratch_001.ogg  tiny claws
+ 11.64 s   -22.0 dB  scratch_002.ogg  tiny claws
+ 11.75 s   -23.0 dB  scratch_003.ogg  tiny claws
+ 11.86 s   -21.0 dB  scratch_004.ogg  tiny claws
+ 11.97 s   -22.0 dB  scratch_005.ogg  tiny claws
+ 13.00 s   -19.0 dB  squeak toy - squeak5.wav  the young in the nest
+ 13.25 s   -20.0 dB  squeak toy - squeak2.wav  the young in the nest
+ 14.30 s   -31.0 dB  birds-isaiah658_0.ogg  birds, heard from the bathroom
+ 14.70 s   -14.0 dB  splash_05.ogg  a rat comes up through the water in the bowl
+ 14.90 s   -12.0 dB  squeak toy - squeak3.wav  rat squeak
+ 15.65 s   -14.0 dB  squeak toy - squeak1.wav  rat squeak
+ 16.84 s   -10.0 dB  impactBell_heavy_000.ogg  PLAGUE: a low bell
+ 17.29 s   -15.0 dB  swish-7.wav  whip pan
+ 17.38 s   -24.0 dB  loop_water_02.ogg  sewer channel
+ 17.75 s   -21.0 dB  impactMetal_light_000.ogg  hands and feet on the iron rungs
+ 18.04 s   -21.0 dB  impactMetal_light_001.ogg  hands and feet on the iron rungs
+ 18.33 s   -21.0 dB  impactMetal_light_002.ogg  hands and feet on the iron rungs
+ 18.62 s   -21.0 dB  impactMetal_light_003.ogg  hands and feet on the iron rungs
+ 18.91 s   -21.0 dB  impactMetal_light_004.ogg  hands and feet on the iron rungs
+ 19.20 s   -21.0 dB  impactMetal_light_000.ogg  hands and feet on the iron rungs
+ 19.30 s   -20.0 dB  scratch_004.ogg  tiny claws
+ 19.50 s   -21.0 dB  scratch_005.ogg  tiny claws
+ 19.70 s   -22.0 dB  scratch_001.ogg  tiny claws
+ 19.90 s   -20.0 dB  scratch_002.ogg  tiny claws
+ 20.10 s   -21.0 dB  scratch_003.ogg  tiny claws
+ 20.18 s   -14.0 dB  sfx100v2_hit_01.ogg  a net slapped down on the walkway
+ 20.30 s   -22.0 dB  scratch_004.ogg  tiny claws
+ 20.30 s   -15.0 dB  splash_02.ogg  a net slapped into the channel
+ 20.45 s   -14.0 dB  sfx100v2_hit_01.ogg  a net slapped down on the walkway
+ 20.50 s   -20.0 dB  scratch_005.ogg  tiny claws
+ 20.70 s   -21.0 dB  scratch_001.ogg  tiny claws
+ 20.75 s   -14.0 dB  sfx100v2_hit_01.ogg  a net slapped down on the walkway
+ 20.90 s   -22.0 dB  scratch_002.ogg  tiny claws
+ 21.00 s   -15.0 dB  splash_02.ogg  a net slapped into the channel
+ 21.05 s   -14.0 dB  sfx100v2_hit_01.ogg  a net slapped down on the walkway
+ 21.10 s   -20.0 dB  scratch_003.ogg  tiny claws
+ 21.30 s   -21.0 dB  scratch_004.ogg  tiny claws
+ 21.35 s   -14.0 dB  sfx100v2_hit_01.ogg  a net slapped down on the walkway
+ 21.50 s   -22.0 dB  scratch_005.ogg  tiny claws
+ 22.40 s   -13.0 dB  drop_003.ogg  20,000+ IN ONE DAY
+ 22.60 s   -15.0 dB  scratch_005.ogg  the flood of rats
+ 22.69 s   -16.0 dB  scratch_001.ogg  the flood of rats
+ 22.78 s   -17.0 dB  scratch_002.ogg  the flood of rats
+ 22.87 s   -15.0 dB  scratch_003.ogg  the flood of rats
+ 22.90 s   -17.0 dB  squeak toy - squeak1.wav  rat squeak
+ 22.96 s   -16.0 dB  scratch_004.ogg  the flood of rats
+ 23.00 s   -12.0 dB  impactWood_light_001.ogg  a full cage set down on the stack
+ 23.05 s   -17.0 dB  scratch_005.ogg  the flood of rats
+ 23.14 s   -15.0 dB  scratch_001.ogg  the flood of rats
+ 23.20 s   -19.0 dB  squeak toy - squeak2.wav  rat squeak
+ 23.23 s   -16.0 dB  scratch_002.ogg  the flood of rats
+ 23.32 s   -17.0 dB  scratch_003.ogg  the flood of rats
+ 23.41 s   -15.0 dB  scratch_004.ogg  the flood of rats
+ 23.50 s   -16.0 dB  scratch_005.ogg  the flood of rats
+ 23.50 s   -17.0 dB  squeak toy - squeak3.wav  rat squeak
+ 23.59 s   -17.0 dB  scratch_001.ogg  the flood of rats
+ 23.68 s   -15.0 dB  scratch_002.ogg  the flood of rats
+ 23.75 s   -19.0 dB  squeak toy - squeak5.wav  rat squeak
+ 23.77 s   -16.0 dB  scratch_003.ogg  the flood of rats
+ 23.86 s   -17.0 dB  scratch_004.ogg  the flood of rats
+ 23.95 s   -15.0 dB  scratch_005.ogg  the flood of rats
+ 24.00 s   -17.0 dB  squeak toy - squeak1.wav  rat squeak
+ 24.04 s   -16.0 dB  scratch_001.ogg  the flood of rats
+ 24.13 s   -17.0 dB  scratch_002.ogg  the flood of rats
+ 24.14 s   -14.0 dB  drop_004.ogg  NOT ENOUGH
+ 24.65 s   -16.0 dB  sfx100v2_footstep_wet_01.ogg  wading through the channel
+ 24.89 s   -16.0 dB  sfx100v2_footstep_wet_02.ogg  wading through the channel
+ 25.13 s   -16.0 dB  sfx100v2_footstep_wet_03.ogg  wading through the channel
+ 25.37 s   -16.0 dB  sfx100v2_footstep_wet_01.ogg  wading through the channel
+ 25.61 s   -16.0 dB  sfx100v2_footstep_wet_02.ogg  wading through the channel
+ 25.85 s   -16.0 dB  sfx100v2_footstep_wet_03.ogg  wading through the channel
+ 26.09 s   -16.0 dB  sfx100v2_footstep_wet_01.ogg  wading through the channel
+ 26.20 s   -11.0 dB  sfx100v2_wood_hit_01.ogg  nets thrown down
+ 26.30 s   -11.0 dB  sfx100v2_wood_hit_02.ogg  nets thrown down
+ 26.38 s   -11.0 dB  sfx100v2_wood_hit_01.ogg  nets thrown down
+ 26.40 s    -9.0 dB  impactPunch_heavy_000.ogg  ON STRIKE
+ 26.74 s   -15.0 dB  swish-4.wav  whip pan
+ 26.83 s   -31.0 dB  amb_outdoor1_loop.ogg  street air through the office door
+ 27.30 s   -16.0 dB  confirmation_001.ogg  the idea
+ 28.65 s   -20.0 dB  doorOpen_1.ogg  the street door
+ 28.90 s   -22.0 dB  footstep_concrete_000.ogg  the queue walks in on the tiles
+ 29.19 s   -22.0 dB  footstep_concrete_001.ogg  the queue walks in on the tiles
+ 29.36 s   -11.0 dB  Money_07.wav  1 CENT A RAT
+ 29.48 s   -22.0 dB  footstep_concrete_002.ogg  the queue walks in on the tiles
+ 29.77 s   -22.0 dB  footstep_concrete_003.ogg  the queue walks in on the tiles
+ 30.06 s   -22.0 dB  footstep_concrete_004.ogg  the queue walks in on the tiles
+ 30.35 s   -22.0 dB  footstep_concrete_000.ogg  the queue walks in on the tiles
+ 30.64 s   -22.0 dB  footstep_concrete_001.ogg  the queue walks in on the tiles
+ 30.93 s   -22.0 dB  footstep_concrete_002.ogg  the queue walks in on the tiles
+ 31.22 s   -22.0 dB  footstep_concrete_003.ogg  the queue walks in on the tiles
+ 31.51 s   -22.0 dB  footstep_concrete_004.ogg  the queue walks in on the tiles
+ 32.35 s   -17.0 dB  slime_04.ogg  a tail laid on the counter
+ 32.40 s   -15.0 dB  drop_002.ogg  JUST THE TAIL
+ 37.05 s   -18.0 dB  slime_05.ogg  tails pouring into the basket
+ 37.21 s   -18.0 dB  slime_06.ogg  tails pouring into the basket
+ 37.37 s   -18.0 dB  slime_07.ogg  tails pouring into the basket
+ 37.53 s   -18.0 dB  slime_08.ogg  tails pouring into the basket
+ 37.69 s   -18.0 dB  slime_09.ogg  tails pouring into the basket
+ 37.72 s   -14.0 dB  drop_003.ogg  THOUSANDS
+ 37.85 s   -18.0 dB  slime_10.ogg  tails pouring into the basket
+ 38.01 s   -18.0 dB  slime_05.ogg  tails pouring into the basket
+ 38.17 s   -18.0 dB  slime_06.ogg  tails pouring into the basket
+ 38.33 s   -18.0 dB  slime_07.ogg  tails pouring into the basket
+ 38.70 s   -13.0 dB  handleCoins2.ogg  the official counts his tails
+ 39.34 s   -28.0 dB  amb_outdoor1_loop.ogg  evening street
+ 39.34 s   -31.0 dB  fire-1.wav  charcoal stove at the food stall
+ 39.45 s   -19.0 dB  doorClose_2.ogg  the office door shut behind him
+ 39.60 s   -19.0 dB  footstep_concrete_000.ogg  his steps
+ 39.96 s   -19.0 dB  footstep_concrete_001.ogg  his steps
+ 40.30 s   -12.0 dB  scratch_001.ogg  claws on the flagstones
+ 40.32 s   -19.0 dB  footstep_concrete_002.ogg  his steps
+ 40.38 s   -13.0 dB  scratch_002.ogg  claws on the flagstones
+ 40.46 s   -14.0 dB  scratch_003.ogg  claws on the flagstones
+ 40.54 s   -12.0 dB  scratch_004.ogg  claws on the flagstones
+ 40.62 s   -13.0 dB  scratch_005.ogg  claws on the flagstones
+ 40.70 s   -14.0 dB  scratch_001.ogg  claws on the flagstones
+ 40.78 s   -12.0 dB  scratch_002.ogg  claws on the flagstones
+ 40.86 s   -13.0 dB  scratch_003.ogg  claws on the flagstones
+ 42.30 s   -12.0 dB  squeak toy - squeak2.wav  rat squeak
+ 42.86 s   -12.0 dB  drop_001.ogg  NO TAIL
+ 43.23 s   -14.0 dB  scratch_003.ogg  tiny claws
+ 43.31 s   -15.0 dB  scratch_004.ogg  tiny claws
+ 43.39 s   -16.0 dB  scratch_005.ogg  tiny claws
+ 43.47 s   -14.0 dB  scratch_001.ogg  tiny claws
+ 43.55 s   -15.0 dB  scratch_002.ogg  tiny claws
+ 43.63 s   -16.0 dB  scratch_003.ogg  tiny claws
+ 43.78 s   -14.0 dB  squeak toy - squeak5.wav  rat squeak
+ 43.90 s   -15.0 dB  scratch_005.ogg  tiny claws
+ 43.98 s   -16.0 dB  scratch_001.ogg  tiny claws
+ 44.06 s   -17.0 dB  scratch_002.ogg  tiny claws
+ 44.14 s   -15.0 dB  scratch_003.ogg  tiny claws
+ 44.22 s   -16.0 dB  scratch_004.ogg  tiny claws
+ 44.38 s   -15.0 dB  squeak toy - squeak1.wav  rat squeak
+ 44.68 s   -33.0 dB  amb_outdoor1_loop.ogg  night yard
+ 46.86 s    -9.0 dB  knifeSlice.ogg  the shears snip the tail
+ 46.92 s   -15.0 dB  drop_002.ogg  CUT
+ 47.34 s   -18.0 dB  slime_01.ogg  the tail lands in the basket
+ 47.61 s   -13.0 dB  squeak toy - squeak3.wav  rat squeak
+ 47.66 s   -16.0 dB  drop_003.ogg  LET GO
+ 47.76 s   -17.0 dB  scratch_002.ogg  tiny claws
+ 47.86 s   -18.0 dB  scratch_003.ogg  tiny claws
+ 47.96 s   -19.0 dB  scratch_004.ogg  tiny claws
+ 48.06 s   -17.0 dB  scratch_005.ogg  tiny claws
+ 48.16 s   -18.0 dB  scratch_001.ogg  tiny claws
+ 48.26 s   -19.0 dB  scratch_002.ogg  tiny claws
+ 48.36 s   -17.0 dB  scratch_003.ogg  tiny claws
+ 48.46 s   -18.0 dB  scratch_004.ogg  tiny claws
+ 48.56 s   -19.0 dB  scratch_005.ogg  tiny claws
+ 48.66 s   -17.0 dB  scratch_001.ogg  tiny claws
+ 48.78 s   -15.0 dB  drop_001.ogg  BREEDS
+ 49.10 s   -19.0 dB  squeak toy - squeak2.wav  the young leave the nest
+ 49.45 s   -19.0 dB  squeak toy - squeak3.wav  the young leave the nest
+ 49.80 s   -19.0 dB  squeak toy - squeak5.wav  the young leave the nest
+ 49.90 s   -13.0 dB  drop_004.ogg  MORE TAILS
+ 50.59 s   -15.0 dB  swish-3.wav  whip pan
+ 50.68 s   -27.0 dB  AmbientNatureBirdsWater01.wav  paddies: birds and water
+ 51.00 s   -21.0 dB  creak1.ogg  the hand cart's wheels
+ 51.22 s   -15.0 dB  drop_002.ogg  SMUGGLED IN
+ 51.50 s   -15.0 dB  squeak toy - squeak1.wav  the smuggled rat looks out
+ 52.20 s   -22.0 dB  creak3.ogg  the hand cart's wheels
+ 53.50 s   -22.0 dB  scratch_004.ogg  rats in the pens
+ 53.68 s   -23.0 dB  scratch_005.ogg  rats in the pens
+ 53.86 s   -24.0 dB  scratch_001.ogg  rats in the pens
+ 53.90 s   -24.0 dB  sfx100v2_stones_01.ogg  feed scattered into the pens
+ 54.00 s   -21.0 dB  squeak toy - squeak1.wav  rat squeak
+ 54.04 s   -22.0 dB  scratch_002.ogg  rats in the pens
+ 54.22 s   -23.0 dB  scratch_003.ogg  rats in the pens
+ 54.34 s   -14.0 dB  drop_001.ogg  RAT FARMS
+ 54.40 s   -24.0 dB  scratch_004.ogg  rats in the pens
+ 54.58 s   -22.0 dB  scratch_005.ogg  rats in the pens
+ 54.60 s   -21.0 dB  squeak toy - squeak2.wav  rat squeak
+ 54.76 s   -23.0 dB  scratch_001.ogg  rats in the pens
+ 54.90 s   -24.0 dB  sfx100v2_stones_01.ogg  feed scattered into the pens
+ 54.94 s   -24.0 dB  scratch_002.ogg  rats in the pens
+ 55.12 s   -22.0 dB  scratch_003.ogg  rats in the pens
+ 55.30 s   -23.0 dB  scratch_004.ogg  rats in the pens
+ 55.30 s   -21.0 dB  squeak toy - squeak3.wav  rat squeak
+ 55.48 s   -24.0 dB  scratch_005.ogg  rats in the pens
+ 55.66 s   -22.0 dB  scratch_001.ogg  rats in the pens
+ 55.80 s   -24.0 dB  sfx100v2_stones_01.ogg  feed scattered into the pens
+ 55.82 s   -15.0 dB  drop_003.ogg  JUST FOR TAILS
+ 55.84 s   -23.0 dB  scratch_002.ogg  rats in the pens
+ 56.35 s   -29.0 dB  amb_outdoor1_loop.ogg  1903 street
+ 56.72 s   -14.0 dB  cloth2.ogg  the CANCELLED strip brushed on
+ 57.34 s   -14.0 dB  drop_004.ogg  REWARD CANCELLED
+ 57.90 s   -15.0 dB  drop_001.ogg  1903
+ 58.20 s   -19.0 dB  scratch_003.ogg  tailless rats all over the street
+ 58.37 s   -20.0 dB  scratch_004.ogg  tailless rats all over the street
+ 58.54 s   -21.0 dB  scratch_005.ogg  tailless rats all over the street
+ 58.71 s   -19.0 dB  scratch_001.ogg  tailless rats all over the street
+ 58.84 s   -11.0 dB  impactBell_heavy_002.ogg  PLAGUE: the low bell again
+ 58.88 s   -20.0 dB  scratch_002.ogg  tailless rats all over the street
+ 59.05 s   -21.0 dB  scratch_003.ogg  tailless rats all over the street
+ 59.22 s   -19.0 dB  scratch_004.ogg  tailless rats all over the street
+ 59.30 s   -19.0 dB  squeak toy - squeak1.wav  rat squeak
+ 59.39 s   -20.0 dB  scratch_005.ogg  tailless rats all over the street
+ 59.56 s   -21.0 dB  scratch_001.ogg  tailless rats all over the street
+ 59.73 s   -19.0 dB  scratch_002.ogg  tailless rats all over the street
+ 59.90 s   -20.0 dB  scratch_003.ogg  tailless rats all over the street
+ 60.07 s   -21.0 dB  scratch_004.ogg  tailless rats all over the street
+ 60.20 s   -19.0 dB  squeak toy - squeak2.wav  rat squeak
+ 60.24 s   -19.0 dB  scratch_005.ogg  tailless rats all over the street
+ 60.41 s   -20.0 dB  scratch_001.ogg  tailless rats all over the street
+ 60.58 s   -21.0 dB  scratch_002.ogg  tailless rats all over the street
+ 60.75 s   -19.0 dB  scratch_003.ogg  tailless rats all over the street
+ 60.92 s   -20.0 dB  scratch_004.ogg  tailless rats all over the street
+ 61.00 s   -19.0 dB  squeak toy - squeak3.wav  rat squeak
+ 61.09 s   -21.0 dB  scratch_005.ogg  tailless rats all over the street
+ 61.26 s   -19.0 dB  scratch_001.ogg  tailless rats all over the street
+ 61.43 s   -20.0 dB  scratch_002.ogg  tailless rats all over the street

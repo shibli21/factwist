@@ -1,39 +1,39 @@
 {
   "kind": "speech",
   "model": "gemini-3.8-flash-tts",
-  "voice": "Puck",
-  "requested_at": "2026-11-25T09:47:16.491Z",
-  "request_id": "5bdc31f8-0823-4aa7-804e-d77e160413b0",
-  "text_sha256": "a30d8e3c6725f20a5103d7c0b08846176c245ff6e02d0c1f12ffbab17aac3b6c",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-25T21:06:16.086Z",
+  "request_id": "17eb95ca-d7ea-4465-9101-11c45f570271",
+  "text_sha256": "23bdf74f7529fced74b3a3eab0a48700d82d3c80adb6367431f5cbfa6a8a6cf6",
   "status": "complete",
   "attempts": [
     {
-      "slot": "GEMINI_API_KEY_1",
-      "fp": "d219f2e34f2c",
+      "slot": "GEMINI_API_KEY",
+      "fp": "cd19a480b2cb",
       "status": 200
     }
   ],
-  "key_slot": "GEMINI_API_KEY_1",
+  "key_slot": "GEMINI_API_KEY",
   "native_mime": "audio/wav",
   "usage": {
-    "promptTokenCount": 259,
-    "candidatesTokenCount": 1879,
-    "totalTokenCount": 2138,
+    "promptTokenCount": 331,
+    "candidatesTokenCount": 1908,
+    "totalTokenCount": 2239,
     "promptTokensDetails": [
       {
         "modality": "TEXT",
-        "tokenCount": 259
+        "tokenCount": 331
       }
     ],
     "candidatesTokensDetails": [
       {
         "modality": "AUDIO",
-        "tokenCount": 1879
+        "tokenCount": 1908
       }
     ],
     "serviceTier": "standard"
   },
-  "native_file": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\012-roman-concrete\\audio\\voiceover.raw.native.wav",
-  "output": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\012-roman-concrete\\audio\\voiceover.raw.wav",
-  "sha256": "1e642c1a3dd63491bc97e719e1f74c28d22fa89c3d147996bd9b3aebf88d4959"
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\012-roman-concrete\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\012-roman-concrete\\audio\\voiceover.raw.wav",
+  "sha256": "b4f74d630ebca18f53b92f068e85a21a626a66a6488c4fc939ee5aa142176701"
 }

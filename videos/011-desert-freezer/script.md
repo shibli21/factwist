@@ -1,102 +1,115 @@
 # The Freezer Built in a Desert
 
-Factwist video 011, draft for approval (not yet approved, not narrated). Format: mocked maker. Hook formula: the baffling act. 209 words. Title is 29 characters.
+Factwist video 011. Format: mocked maker. Hook formula: the baffling act. 214 words (`voiceover.txt`, script version 2 of 2026-11-26, the former `voiceover.v2.txt`). Narration: the locked Fenrir style (preset `fenrir`: Gemini Fenrir, raised one semitone, pauses cut to 0.06 s), one request; 54.88 s from first word to last, about 234 wpm. Video length: 55.63 s (1669 frames at 30 fps). Title is 29 characters.
 
-Idea 9 in `ideas.md` had the hook "He dug a pit in the desert and told the king it would hold ice all summer" and the last line "Persia had ice in July, 2,400 years ago." The fact check broke both. No source gives evidence for the 400 BC date, and no king or court is recorded. The hook lost the king, the story moved to the 1600s where eyewitness accounts exist, and the last line is now the word itself. See "Left out on purpose".
+Status: locked. A changed word means new audio and new timing. Version 1 (68.8 s, Gemini Puck, with Jean Chardin and "Picture the scene") and its Painted Cel picture are in git history; this is a remake from scratch in the Glossy Toy look, built from `breakdown.md`.
 
-Status: approved by the user on 2026-11-25, words locked, and made (68.8 s). Narrated with Gemini `gemini-3.8-flash-tts`, voice Puck (user's choice; ElevenLabs had no credits). Lines above and below that say "draft" or "not narrated" describe the script before approval.
+## Beats (real times from `sentence_times.json`)
 
-## Shots
-
-| Shot | Beat | Line | On screen |
+| Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| 1 | Hook | He dug a pit in the desert and said it would hold ice all summer. | Flat tan desert at noon, heat shimmer. A builder with a shovel stands waist-deep in a wide round pit; he points down into it. A small flag in the spoil heap reads `ICE`. |
-| 2 | Setup | You see, in central Persia, summer days can top one hundred degrees Fahrenheit. | Mud-brick town with a blue-tiled dome on the skyline. Stick people slump in thin shade; a big wall thermometer climbs past `100°F`. Sign `ISFAHAN`. |
-| 3 | Setup 2 | Nobody knows who first tried it. But a French traveller, Jean Chardin, watched it done in Isfahan in the sixteen hundreds. | Same town edge. A man in a wide hat and long coat sketches in a notebook on his knee; satchel tag `J. CHARDIN`; a painted banner `1600s`. |
-| 4 | Mockery | Picture the scene. A merchant laughs at the builder. Ice does not grow in sand, he says. | Beside the pit. A round merchant with a loaded donkey laughs, scoops up sand and lets it run through his hand; the builder keeps working. |
-| 5 | The odd build | The builder raises a mud wall, running east to west. Some stood thirty feet high. | The wall rises course by course on wooden scaffolding, far taller than the people. A ground compass shows `E` and `W` along it; a measuring pole reads `30 FT`. |
-| 6 | Escalation | In its shadow, on the north side, he digs long shallow ponds. The merchant laughs louder. | High view: sun to the south, the wall's long shadow lying over a row of empty shallow ponds. The merchant doubles over; compass `N` on the pond side. |
-| 7 | Winter night | Then, on the coldest winter nights, the builder floods the ponds from an underground channel. | Deep blue night, hard stars. The builder lifts a wooden sluice; water runs out of a stone-lined tunnel mouth and spreads thin across the ponds. Breath puffs. |
-| 8 | Payoff | By dawn, the water is ice. Workers pile it in the pit. | Pink dawn. The ponds are white sheets; workers crack them with poles and carry slabs down a ramp through the north door into the pit. |
-| 9 | Twist | In midsummer, he opens the door. The pit still holds ice. | Blazing white summer light. The builder swings open a small south door; cold mist rolls out over stacked blue-white blocks. The merchant stands with his mouth open, then holds out a coin. |
-| 10 | Reveal 1 | Here is the secret. Desert air is dry and clear. So at night, the heat in the water escapes straight up into the cold sky. | Cutaway diagram world, night. One pond in cross-section; wavy orange arrows rise from the water into a starry sky labelled `COLD SKY`; the water turns from blue to white. Tag `HEAT OUT`. |
-| 11 | Reveal 2 | The wall keeps the sun off all day. And over the pit stands a mud brick dome. One surviving dome has walls more than six feet thick at the base. | Same diagram, day. The sun arcs over; its rays stop on the wall, the pond stays in shade. Camera slides to a cut-open stepped cone dome over the pit, ice inside; a bracket on the wall base reads `6 FT`, a stick person beside it for scale. |
-| 12 | Last line | Persians called it a yakhchal, meaning ice pit. In Iran today, that is still the word for a fridge. | Golden hour. The finished dome and wall in the desert, sign `YAKHCHAL` over the door. Push in through the door to a small modern fridge standing in the sand with the same word on it; its door swings open on a tray of ice. |
-
-Light: bleached noon for shots 1, 2, 4 and 9; warm afternoon for shots 3, 5 and 6; deep blue night for shot 7; pink dawn for shot 8; cool diagram blue for shots 10 and 11; golden hour for shot 12.
-
-Places: the pit site (shots 1, 4 to 9, one continuous flight through day, night, dawn and summer), the town edge (shots 2 and 3), the diagram world (shots 10 and 11), the finished ice house (shot 12).
+| Hook | 0.00 to 2.76 | He dug a pit in the desert, and said it would hold ice all summer. | 1 site: the builder in his pit |
+| Setup and stakes | 3.06 to 6.64 | You see, in central Persia, summer days can top one hundred degrees Fahrenheit. | 2 market: the hot street, `100°F` |
+| Doubter | 7.10 to 10.74 | A merchant laughs at the builder. Ice doesn't grow in sand, he says. | 3 site: the merchant at the rim |
+| The odd build | 11.06 to 18.98 | The builder ignores him. He raises a mud wall, running east to west. Some of these walls stood thirty feet high. In its shadow, on the north side, he digs long shallow ponds. | 3 site: the wall rises, the ponds are dug |
+| Mockery doubled | 19.38 to 21.62 | The merchant laughs louder. Ponds, in a desert? | 3 site: the merchant by the ponds |
+| Escalation | 22.16 to 26.26 | Then winter comes. On the coldest nights, the builder floods the ponds from an underground channel. | 4 site, night: the sluice |
+| Payoff 1 | 26.50 to 30.90 | By dawn, the water is a sheet of ice. Workers break it up and pile it in the pit, night after night. | 5 site, dawn: the ice |
+| Twist | 31.12 to 33.20 | Summer arrives. The merchant is sweating in the market. | 6 market: the merchant sweats |
+| Payoff 2 | 33.58 to 37.30 | The builder opens the door. The pit still holds ice. And the merchant buys some. | 7 site, summer: the south door |
+| Mechanism reveal | 37.50 to 43.82 | Here is the secret. Desert air is dry and clear. So at night, the water's heat escapes straight up into the cold, empty sky. | 8 reveal, night |
+| Mechanism reveal | 44.20 to 50.62 | The wall keeps the sun off all day. And over the pit stands a mud brick dome. One surviving dome has walls thicker than a man is tall. | 9 reveal, day |
+| Last line | 51.02 to 54.88 | Persians called it a yakhchal, an ice pit. In Iran today, it's still the word for a fridge. | 10 kitchen |
 
 ## Rulebook check
 
 - Hook: 14 words, a concrete baffling act, first word at 0.0 s, no intro.
-- "You see," opens the setup (shot 2). Stakes by shot 3.
-- Mockery in shot 4 (the merchant), doubled in shot 6.
-- Escalation in shots 5 to 7: a wall, empty ponds, water poured out on a freezing night.
-- Payoff in shot 8 (ice at dawn) and twist in shot 9 (ice in midsummer), at about 60% of the words. There is no disaster in this story; the payoff is the open door.
-- Mechanism reveal cutaway in shots 10 and 11, the last third.
-- Last line: 12 words, a final fact. No outro, no call to action.
-- 209 words (asked for 195 to 210), counted with a script. At 185 wpm that is about 68 s. 12 shots.
+- "You see," opens the setup at 3.06 s; the stakes (100 °F) by 5.3 s.
+- Doubter at 7.2 s (the merchant laughs), doubled at 19.4 s ("laughs louder", "Ponds, in a desert?").
+- Escalation from 22.2 s (winter, floods); the payoff in two steps: ice at dawn (26.5 s) and ice in summer (34.8 s), with the merchant paying (36.8 s). There is no disaster in this story; the music peaks on the open door.
+- Mechanism reveal from 37.5 s (two thirds in): radiation to the night sky, then shade and the thick dome, in a cut-open model.
+- Last line: 12 words on a word origin; ends 0.75 s before the video does. No outro, no call to action.
+- 214 words (target 210 to 230), 55.6 s (target 55 to 70). The Fenrir take came back at about 234 wpm, above the 215 to 220 house pace; kept, since the narration is locked.
+- 10 place visits (target 6 to 10), 9 joins (whips between places, flashes where only the time jumps, hard cuts into flight 3 and into the reveal's day half): site, market, site (day), site (night), site (dawn), market, site (summer), reveal (night), reveal (day), kitchen. The site comes three times running (flights 3 to 5) because the time jumps each time: building day, a winter night, the next dawn.
 - Title: "The Freezer Built in a Desert", 29 characters.
 
 ## Fact map
 
-| Claim | Status | Source |
+| Claim | Status | Sources |
 |---|---|---|
-| Ice houses with a pit stored winter ice for use through the summer in hot, dry central Iran | Confirmed | Hosseini and Namazian, "An Overview of Iranian Ice Repositories", *METU JFA* 29:2 (2012), pp. 223 to 234, DOI 10.4305/METU.JFA.2012.2.10 (read in full); Pochee, Gunstone and Wilton, summary at maxfordham.com |
+| Ice houses with a pit stored winter ice for use through the summer in hot, dry central Iran | Confirmed | Hosseini and Namazian, "An Overview of Iranian Ice Repositories", *METU JFA* 29:2 (2012), pp. 223 to 234, DOI 10.4305/METU.JFA.2012.2.10 (https://eclass.uniwa.gr/modules/document/file.php/EEE195/2023-2024/The%20fridge/Ancient%20fridges%20Iran.pdf, read in full for version 1); Max Fordham, "The physics of freezing at the Iranian yakhchal" (https://www.maxfordham.com/practice-people/journal/the-physics-of-freezing-at-the-iranian-yakhchal) |
 | Summer days can top 100 °F | Confirmed | Max Fordham: summer temperatures in Yazd "reaching 40°C" (104 °F); Hosseini and Namazian: "around forty degree Celsius in cities like Kerman or Shiraz" |
-| Nobody knows who first built one | Confirmed | Hosseini and Namazian: "The historical background of Iranian ice repositories is not exactly clear before the Safavid era"; older texts mention ice but not how it was produced |
-| Jean Chardin, French traveller, described ice making in Isfahan in the 1600s | Confirmed, with a caution | Hosseini and Namazian quote his *Voyages en Perse* (cited as 1677); Wikipedia "Jean Chardin" for his stays in Persia in the 1660s and 1670s. The original French passage was not found, so no detail in the script rests on his wording alone |
-| A long shading wall stands south of the ponds and runs east to west | Confirmed | Hosseini and Namazian, "The Shading Wall" |
-| Some shading walls were about 10 m (33 ft) high | One source | Hosseini and Namazian: "comes up to nearly 10 m. height sometimes" (citing Mokhlesi 1985); repeated by Wikipedia from the same paper |
-| Shallow ponds lie on the north side, in the wall's shadow | Confirmed | Hosseini and Namazian, "The Provision Pool"; Max Fordham ("a shading wall shields the pond from low-angle winter sun") |
-| Ponds were filled at night in winter, usually from a qanat | Confirmed | Hosseini and Namazian ("generally water was procured from water systems known as qanats"); Max Fordham ("filled each night from a qanat"); Encyclopaedia Iranica "Ice houses" (seen in a search excerpt only; the site refused the fetch) |
-| The water froze overnight; workers broke the ice at dawn and moved it into the pit | Confirmed | Hosseini and Namazian (their own text and the Chardin quotation); Iranica excerpt (a thin layer "would freeze overnight") |
-| Stored ice lasted into the summer | Confirmed | Hosseini and Namazian (the south door "was usually opened at summers in order to serve and sell ice"; in Isfahan some ice remained for the next year); Pochee and others' model: about 20% melted by September |
-| Heat lost by radiation to the night sky is the main way the pond froze | Confirmed (a model, not a measurement) | Pochee, Gunstone and Wilton, "New insight on passive ice making and seasonal storage of the Iranian Yakhchal", PLEA 2017; their summary: "the dominant cooling mechanism was heat loss by radiation from the pond to the night sky, which in the case of Yazd is particularly cold" |
-| The dome is mud brick (adobe) | Confirmed | Hosseini and Namazian ("a big adobe vault"); Max Fordham ("local adobe") |
-| One surviving dome (Meybod, Yazd province) has walls more than six feet thick at the base | Confirmed | Max Fordham: "around 2m thick at the base and 0.5m thick at the top"; Hosseini and Namazian: "around 240 cm" at the bottom. Both are over 6 ft (1.83 m) |
-| *Yakhchal* means "ice pit" and is the modern Persian word for a refrigerator | Confirmed | Hosseini and Namazian (*yakh* ice, *chal* pit); Wiktionary entry for the Persian word (senses: refrigerator; icehouse) |
+| A long shading wall runs east to west, south of the ponds | Confirmed | Hosseini and Namazian, "The Shading Wall" |
+| Some shading walls were about 10 m (33 ft) high | One source | Hosseini and Namazian: "comes up to nearly 10 m. height sometimes" (citing Mokhlesi 1985); repeated by Wikipedia from the same paper (https://en.wikipedia.org/wiki/Yakhch%C4%81l) |
+| Long shallow ponds lie on the north side, in the wall's shadow | Confirmed | Hosseini and Namazian, "The Provision Pool"; Max Fordham ("a shading wall shields the pond from low-angle winter sun") |
+| The ponds were filled at night in winter from a qanat (an underground channel) | Confirmed | Hosseini and Namazian ("generally water was procured from water systems known as qanats"); Max Fordham ("filled each night from a qanat"); Encyclopaedia Iranica "Ice houses" (https://www.iranicaonline.org/articles/ice-houses, search excerpt only; the site refused the fetch) |
+| The water froze overnight; workers broke the ice and moved it into the pit, night after night | Confirmed | Hosseini and Namazian (their own text and a translated passage of Chardin); Iranica excerpt (a thin layer "would freeze overnight") |
+| Ice was still there in summer and was sold | Confirmed | Hosseini and Namazian (the south door "was usually opened at summers in order to serve and sell ice"; in Isfahan some ice remained for the next year); Pochee and others' model: about 20% melted by September |
+| Desert air is dry and clear; the pond's heat radiates to the cold night sky | Confirmed (a model, not a measurement) | Pochee, Gunstone and Wilton, "New insight on passive ice making and seasonal storage of the Iranian Yakhchal", PLEA 2017 (https://discovery-pp.ucl.ac.uk/10087896/1/PLEA%202017%20paper%20Pochee%20Gunstone%20Wilton.pdf, refused the fetch; read through the authors' summary at Max Fordham): "the dominant cooling mechanism was heat loss by radiation from the pond to the night sky, which in the case of Yazd is particularly cold" |
+| The wall keeps the sun off the ponds | Confirmed | Hosseini and Namazian, "The Shading Wall"; Max Fordham |
+| A mud-brick (adobe) dome stands over the pit | Confirmed | Hosseini and Namazian ("a big adobe vault"); Max Fordham ("local adobe") |
+| One surviving dome (Meybod, Yazd province) has walls thicker than a man is tall | Confirmed | Max Fordham: "around 2m thick at the base and 0.5m thick at the top"; Hosseini and Namazian: "around 240 cm" at the bottom. Both exceed a man's height (about 1.75 m) |
+| *Yakhchal* means "ice pit" and is the modern Persian word for a fridge | Confirmed | Hosseini and Namazian (*yakh* ice, *chal* pit); Wiktionary entry for یخچال (https://en.wiktionary.org/wiki/%DB%8C%D8%AE%DA%86%D8%A7%D9%84; senses: refrigerator; icehouse) |
 
-Source addresses:
-
-- https://eclass.uniwa.gr/modules/document/file.php/EEE195/2023-2024/The%20fridge/Ancient%20fridges%20Iran.pdf (copy of Hosseini and Namazian 2012)
-- https://www.maxfordham.com/practice-people/journal/the-physics-of-freezing-at-the-iranian-yakhchal
-- https://discovery-pp.ucl.ac.uk/10087896/1/PLEA%202017%20paper%20Pochee%20Gunstone%20Wilton.pdf (the PLEA paper; refused the fetch, read through the authors' summary above)
-- https://www.iranicaonline.org/articles/ice-houses (refused the fetch; search excerpt only)
-- https://en.wikipedia.org/wiki/Yakhch%C4%81l
-- https://en.wikipedia.org/wiki/Jean_Chardin
-- https://en.wiktionary.org/wiki/%DB%8C%D8%AE%DA%86%D8%A7%D9%84
+The facts were checked on the web for version 1 (2026-11-25); version 2 adds no new claim, so the map is carried over and trimmed to what the new words say (see `breakdown.md`, section 9).
 
 ## Left out on purpose
 
-- **"400 BC" and "2,400 years ago".** Wikipedia and most popular pages give this date and trace it to Hosseini and Namazian. That paper says only that the history "is not exactly clear before the Safavid era" and that "the estimated time according to evidence dates back to before around 400 BCE", with no evidence named; the next sentence says the practice was "possibly introduced by the Mongols". The standing ice houses are a few hundred years old (Meybod: "around 400 years old"). The date is not used anywhere, in words or on screen.
-- **The king and the court.** No source records one. The doubter is now a merchant, inside "Picture the scene".
-- **Sarooj.** Sources disagree on what it is made of (clay, water and egg white; or sand, clay, egg white, lime, goat hair and ash), and Hosseini and Namazian place it in the underground type of ice house, not the domes, which are adobe with thatch. The script says "mud brick".
-- **Pond depth and nightly ice thickness.** Chardin as translated says ponds 40 to 50 cm deep that froze completely; Iranica says a layer of 5 to 10 cm was poured each night. The script says "shallow".
-- **Pit depth.** 5 m (Max Fordham) or 6 m (Hosseini and Namazian) at Meybod.
-- **Dome height.** About 15 m at Meybod in both texts, but the Max Fordham model diagram says 11 m.
-- **The shade being 15 to 20 degrees cooler.** One source.
-- **Ice forming while the air is above freezing.** Often claimed; the model paper could not be opened to check it. The script says "the coldest winter nights".
-- **Evaporation.** The model finds it also cools the pond. Left out to keep the reveal to one idea.
-- **How much ice.** The model made only about 50 cubic metres in a winter at Meybod, a fifth of the pit; the authors call that "a little on the low side" and suggest ice was also brought in. Some ice houses were filled from mountain ice.
-- **Chardin's details.** Eight nights of work, ice 1.5 to 2 m thick, and neighbours celebrating with music at the pit. They come from one translated quotation.
-- **Straw between the ice layers, the drain well under the pit, the thatch coat on the dome.** True, cut for length.
-- **Whether food was kept in them.** Popular pages say yes; Iranica says they stored ice only.
-- **John Fryer's line** that the poor of Isfahan spent half their penny on snow and tobacco. True and good, cut for length.
+- **"400 BC" and "2,400 years ago".** The often-repeated date traces to one paper that gives no evidence for it and calls the history "not exactly clear before the Safavid era". No date is said or shown.
+- **Jean Chardin** and the 1600s setting (in version 1): cut for length. Without a date, the old "Nobody knows who first tried it" line was not needed.
+- **A king or court.** No source records one. The doubter is an invented merchant.
+- **Sarooj** (the "waterproof mortar" of popular pages): sources disagree on what it is and the domes are adobe. The script says "mud brick".
+- **Pond depth, nightly ice thickness, pit depth (5 or 6 m), dome height (11 to 15 m), how much ice a winter made, straw between the layers, the drain under the pit, the thatch on the dome, evaporation as a second cooling path, whether food was stored.** True or disputed details, cut for length.
 
 ## Wording to watch
 
-- **"He", the builder, and the merchant** are invented people who stand for the real practice. "Picture the scene" marks the start of the dramatised part, but the hook comes before it. Nobody is named and no line is a quotation.
-- **"said it would hold ice all summer"**: the practice did this; nobody is recorded saying it.
-- **"watched it done in Isfahan in the sixteen hundreds"** rests on the paper's quotation of Chardin. His book describes Isfahan at length and he lived there in the 1660s and 1670s, but the passage itself was not seen in the original.
-- **"Some stood thirty feet high"**: "nearly 10 m sometimes", one source. It is the tallest, not the usual.
-- **"Nobody knows who first tried it"** must stay if the story is set in the 1600s, or the viewer will think the method began then.
-- **"By dawn, the water is ice"**: only on freezing nights, which the line before says. One night gives a thin sheet, and the pit took many nights to fill; shot 8 should show several mornings' worth of slabs, not one.
+- **The builder, the merchant and the purchase are invented** people standing for the real practice; the sourced fact is that ice was sold from the south door in summer. Nobody is named and no line is a quotation.
+- **"Some of these walls stood thirty feet high"**: "nearly 10 m sometimes", one source. It is the tallest, not the usual.
+- **"By dawn, the water is a sheet of ice"**: only on freezing nights (the line before says "the coldest nights"); one night makes a thin sheet, which is why the next line says "night after night".
 - **"The pit still holds ice"**, not "is still full": some melts.
-- **"the heat in the water escapes straight up into the cold sky"**: radiation to the night sky, the main mechanism in the Pochee model. It is a model result for Yazd.
-- **"more than six feet thick"** is the Meybod dome only (2 m or 2.4 m). "One surviving dome" keeps it from reading as every dome.
-- **"yakhchal"**: the text-to-speech voice may say it badly. The sound wanted is "yakh-CHAAL", with the "kh" of "loch". Listen to this word first; a respelling changes the words and needs approval.
-- **"one hundred degrees Fahrenheit"** matches the feet used elsewhere; the sources give 40 °C.
-- **"central Persia"** is the historical name; the last line says "Iran today".
-- Shot 12's fridge is a picture of the word, not a claim about the old buildings. Signs `ICE`, `ISFAHAN`, `100°F`, `J. CHARDIN`, `1600s`, `30 FT`, `E`, `W`, `N`, `COLD SKY`, `HEAT OUT`, `6 FT` and `YAKHCHAL` are set dressing. The dome on screen should be the stepped cone of Meybod or Abarkuh, and the pit in shot 1 becomes the pit under it.
+- **"the water's heat escapes straight up into the cold, empty sky"** is radiation to the night sky, the main mechanism in the Pochee model, a model result for Yazd.
+- **"walls thicker than a man is tall"** is the Meybod dome only (2 or 2.4 m at the base); "One surviving dome" keeps it from reading as every dome. The pill says `OVER 6 FT THICK` (2 m is 6.6 ft) and the model's plaque says `MEYBOD, IRAN`.
+- **The take.** The transcript of `voiceover.wav` has 215 words against the script's 214: it hears "**The** ice doesn't grow in sand" where the script says "Ice doesn't grow in sand", and "flicker" for "thicker" (a mishearing). Nobody has listened to check whether the voice added "The"; if it did, the line still says the same thing. Listen to how the voice says "yakhchal" (wanted: yakh-CHAAL, the "kh" of "loch").
+- The signs `CENTRAL PERSIA`, `E`, `W`, `N`, `ICE PIT`, `MEYBOD, IRAN`, the Persian word یخچال on the old dome and on the fridge, and the calendar `1405` (the Iranian year of 2026) are set dressing.
+
+## Place cards
+
+### Site (`places/site.js`), flights 1, 3, 4, 5 and 7
+
+- **Purpose:** the hook, the mockery and the build, the winter night, the dawn ice, the summer door. One place in four states (pit; build; winter with the dome; summer), changed only at joins.
+- **Hero prop** (`yakhchal.js`): the stepped mud-brick cone over the pit, with a plinth ring, eleven steps, a vent cap, putlog sticks, drain spouts, a pole ladder, two vaulted vestibules with studded double doors and ring pulls, a Persian sign; the long shade wall in twelve segments with buttresses, a rounded cap and putlog holes; two long ponds with mud kerbs, water and a sheet of ice tiles; the qanat mouth (stone arch, channel, wooden sluice gate) and its line of shaft mounds.
+- **People:** the builder (blue robe, white turban) digs on "dug" and "pit", points into the pit and speaks (1.3 to 2.7 s); in flight 3 he keeps digging while the merchant laughs, looks at us blank on "ignores" as he climbs out, walks to the wall's foot pointing east then west on "east to west", points up at the wall top on "walls" (`30 FT`), then goes round to the ponds and stands over the diggers. While the wall rises a brick-maker kneels at his mould tapping out bricks and a worker carries a basket of mud on his head; a worker digs each pond on "digs", "ponds" and "louder"; the merchant's caravan driver tends his camels. The merchant (red robe, gold turban) laughs on "laughs", points at the builder on "builder", holds out sand that runs through his fingers while he says his line (8.6 to 10.6 s), walks to the ponds, laughs louder on "laughs louder", points on "Ponds?" and shrugs on "In a desert?". A worker digs the second pond. Night: the builder walks in with a lantern on "winter" and lifts the sluice on "floods"; water bursts out and runs along the pond. Dawn: a worker cracks the ice with a pole (28.3 to 29.6 s, ice shards fly), a second lifts a loose slab on "break" and carries it to the open west door; the builder waves him in on "pile". Summer: the builder pulls the south door open on "opens", cold mist rolls out over stacked ice on "still holds ice"; he lifts a block from the straw, the merchant pays a coin and takes it on "buys".
+- **Flights:** 1: over the pit, close on the builder (about half the frame height) while he digs and speaks. 3 (a hard cut in, so the merchant is in frame on his first word): close on the merchant across the pit, down to the builder climbing out, out to the brick-makers and the builder walking to the wall as it rises east to west (`EAST TO WEST`), low under the builder and the whole wall (`30 FT`), up over its end and down to its shaded north side (`NORTH SIDE`) and the builder digging, then to the merchant laughing. 4: from the stars down to the builder at the sluice, then east along the flooding pond to the dome. 5: high over the iced ponds, down to the pole, along with the slab to the open door. 7: the dome and its south vestibule, the door opening, into the doorway on the ice, back for the sale.
+- **Dressing:** foreground: brick rows drying, straw bales and loose straw, jars, baskets, a cart with sacks, tools, spoil heaps, compass stones `E`, `W`, `N`, an ice crate on straw; midground: the wall, ponds, qanat shafts, date palms; the merchant's caravan resting north of the pit (three camels, one kneeling, a donkey with baskets, jars, sacks, the driver), the brick-makers' mud heap, mould and drying rows; background: a hamlet of mud-brick houses with domes and badgir wind towers to the north and north-west, palms all round, a second line of qanat shafts, dunes, violet ridges, a town with blue domes and wind towers on the southern skyline. Sand with ripples, pebbles and dry tufts.
+- **Light:** blazing noon (`HOT`, sun turned to the camera side for each flight); a bright moonlit night (`MOON`) with a star field and the lantern's glow; a pink winter dawn (`DAWN`).
+- **Labels:** `EAST TO WEST`, `30 FT`, `NORTH SIDE`, `FROZEN`, `ICE IN SUMMER`.
+
+### Market (`places/market.js`), flights 2 and 6
+
+- **Purpose:** where we are and how hot it gets; later, the merchant sweating through the summer.
+- **Hero prop:** the street itself: mud-brick shops with arched dark fronts, striped awnings, latticed windows, parapets, four wind towers, shade cloths across the street, the entrance arch with its `CENTRAL PERSIA` board, a turquoise tiled dome with two minarets at the far end.
+- **People:** two townsmen wilting on a bench in the shade (one facepalms on "summer days"), a woman carrying a water jar, the merchant fanning himself behind his stall; in flight 6 he fans harder and sweats (drops fly off his head).
+- **Flights:** 2: in under the sign, down to the bench, up the sunny street (`100°F`), round to the merchant. 6: in on the merchant's face as he sweats.
+- **Dressing:** two stalls with pomegranate and lemon heaps, melons, spice cones, copper pots; jars, baskets, sacks, two hanging rugs, hanging copper pans, palms; packed earth with pebbles and straw; heat shimmer.
+- **Light:** blazing noon (`HOT`).
+- **Labels:** `100°F` (both visits).
+
+### Reveal (`places/reveal.js`), flights 8 and 9
+
+- **Purpose:** why it works: radiation to the night sky; shade by day; the thick dome.
+- **Hero prop:** the whole yakhchal built as a cut-open model on a dark glossy stage: a block of desert cut down the middle (soil strata on the cut face), the pit in section with eleven layers of ice blocks and straw between them, the dome cut in half with its wall in section, the shade wall and the pond, shaft mounds, palms, jars, straw bales, brass plaques `ICE PIT` and `MEYBOD, IRAN`.
+- **Moving parts:** glowing wavy heat arrows rise off the pond straight up into a starry sky; the pond turns from blue water to white ice; by day, sunbeams draw in and stop on the wall while the pond stays in its real shadow; a gold bar spans the dome wall's thickness; the man's height, a blue bar beside him, swings down and lies along the wall, shorter than it.
+- **People:** the builder, small, by the pond at night, pointing up at the rising heat on "heat"; by day, for scale beside the cut dome, he points at the wall on "surviving" and looks at us on "thicker".
+- **Flights:** 8: an orbit of the cut side, never leaving the model: the dome's section and the ice pit with the pond and wall beside it under a moon (`DRY, CLEAR AIR` over the pond), round to the pond as the heat rises and the builder points at it (`HEAT OUT`), tilting up after the arrows into the stars (`COLD SKY`) while the pond turns to ice. 9 (a hard cut to day): the same view with sunbeams stopping on the wall and the pond in its shadow (`SHADE`), in to the cut-open dome (`MUD BRICK`), down to the builder and the two bars (`OVER 6 FT THICK`).
+- **Light:** a navy showroom under real stars and a moon (`STAGE_NIGHT`, key from the west, cool fill lights from the front and the back so the model reads); a clean bright day (`STAGE_DAY`, the model's sun behind the wall so its shadow falls on the pond, a warm front fill on the cut faces). The model is laid out with the pond on the camera side of the wall so every view shows pond, wall and dome section together.
+- **Labels:** `DRY, CLEAR AIR`, `HEAT OUT`, `COLD SKY`, `SHADE`, `MUD BRICK`, `OVER 6 FT THICK`.
+
+### Kitchen (`places/kitchen.js`), flight 10
+
+- **Purpose:** the last line: the word is still in every Iranian kitchen.
+- **Hero prop:** the fridge: a glossy white body open inside (glowing back, glass shelves, bottles, fruit, an ice tray), a hinged door with a chrome handle, magnets, a note and a maker's plate reading یخچال; out of the window, an old yakhchal dome with the same word on its sign.
+- **People:** a woman (red top, hair in a bun) at the fridge; she looks at us, pulls the door open on "fridge" and smiles.
+- **Flight:** through the window on the old dome (`YAKHCHAL`, `= ICE PIT`), back and round into the room to the fridge as it opens (`FRIDGE`).
+- **Dressing:** counter with sink and tap, stove and kettle, a samovar with a teapot and tea glasses, turquoise tiled splashback, upper cupboards, a jar shelf, a wall clock, a framed picture, a calendar, a table with a brass tray of tea, a fruit bowl, two chairs, a Persian rug, curtains, two plants; outside, sand, palms and the town.
+- **Light:** late-afternoon sun (`KITCHEN`); the ceiling (with a cornice and a hanging lamp) casts no shadow, so the sun still falls into the room; a cold light inside the fridge.
+- **Labels:** `YAKHCHAL`, `= ICE PIT`, `FRIDGE`.

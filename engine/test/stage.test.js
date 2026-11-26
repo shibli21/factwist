@@ -51,14 +51,14 @@ describe('makeFlight', () => {
     expect(Math.sign(side(before) - 0)).not.toBe(Math.sign(side(after) - 0));
   });
   test('flash, push and dip joins', () => {
-    const f = makeFlight([shot(0, 2), shot(2, 4, { in: 'flash' })], { look: 'painted', joins: [{ at: 3, type: 'push' }, { at: 3.5, type: 'dip' }] });
+    const f = makeFlight([shot(0, 2), shot(2, 4, { in: 'flash' })], { look: 'toy', joins: [{ at: 3, type: 'push' }, { at: 3.5, type: 'dip' }] });
     expect(f.cameraAt(2).flash).toBe(1);
     expect(f.cameraAt(3).zoomBlur).toBe(1);
     expect(f.cameraAt(3.5).dip).toBe(1);
     expect(f.cameraAt(1).dip).toBe(0);
   });
   test('a look sets the defaults', () => {
-    expect(makeFlight([shot(0, 1)], { look: 'painted' }).cameraAt(0.5).fov).toBe(PROFILE.painted.fov);
+    expect(() => makeFlight([shot(0, 1)], { look: 'painted' })).toThrow(); // the Painted Cel look is gone
     expect(makeFlight([shot(0, 1)]).cameraAt(0.5).fov).toBe(PROFILE.toy.fov);
     expect(() => makeFlight([shot(0, 1)], { look: 'nope' })).toThrow();
     expect(() => makeFlight([shot(0, 1), shot(1, 2, { in: 'spin' })])).toThrow();
@@ -96,7 +96,7 @@ describe('tools manifest', () => {
   test('ids, looks and Remotion command lines', () => {
     expect(idOf('005-missing-bullet-holes')).toBe('missing-bullet-holes');
     expect(lookOf("export default { look: 'toy', fps: 30 }")).toBe('toy');
-    expect(lookOf('export default { fps: 30 }')).toBe('painted');
+    expect(lookOf('export default { fps: 30 }')).toBe('toy');
     expect(remotionArgs('still', 'x', 'o.png', { frame: 12, scale: 1.5 })).toEqual(['remotion', 'still', 'src/index.jsx', 'x', 'o.png', '--gl=angle', '--frame=12', '--log=error', '--scale=1.5']);
     expect(remotionArgs('render', 'x', 'o.mp4', { scale: 1 })).not.toContain('--scale=1');
   });

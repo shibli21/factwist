@@ -6,7 +6,7 @@ How to make Factwist videos in this workspace. This file is the single source of
 
 **Factwist** (`@Factwist`, tagline "True stories with a twist.") posts vertical 9:16 YouTube Shorts: one-minute true stories with a mechanism reveal, in the **Glossy Toy** look (a glossy, physically lit toy world with no outlines, flat two-tone stickmen with a near-black ink line, one long camera flight per place). The story formula comes from the channel Ricks Clips, taken apart in `research/RicksClips3000/report.md`; the look is matched to Segment Zero's train Short, measured in `research/SegmentZero/style-study.md`.
 
-- The look changed on 2026-11-26 (user's decision). `videos/005-missing-bullet-holes` is the first video in it and the worked example (it was rebuilt in the new look; its first Painted Cel version is in git history). Videos 001 to 004 and 006 to 015 use the earlier Painted Cel look and the old kit; they are not remade, and their look is described in `docs/house-style-painted-cel.md`.
+- The look changed on 2026-11-26 (user's decision). `videos/005-missing-bullet-holes` is the worked example: every video copies its style (look, stickman actors, one flight per place, labels, mix), never its content. The same day the user had 001 to 004 and 006 to 015 remade in it from scratch (their `voiceover.v2.txt` scripts became `voiceover.txt`, narrated in the Fenrir style) and 016 to 030 made from `backlog/`. The earlier Painted Cel look, its kit and its build files were deleted; they are only in git history and must not come back (no `look: 'painted'`, no copying from the old place files).
 
 - The folder is still named `Quipwick`, the channel's first name. Only the folder keeps that name.
 - The handle `@Factwist` had no channel on it on 2026-11-23. It may not be claimed yet.
@@ -20,17 +20,16 @@ GLOSSARY.md              the words for the parts of a video (place, shot, join, 
 ideas.md                 backlog of video ideas, in the order to make them
 brand/                   avatar, banner, watermark, mascot, colours; BRAND.md, CHANNEL.md; build.py renders them all from the 3D Twist
 docs/house-style.md      the fixed look: world, people, animation, camera, words on screen, common faults
-docs/house-style-painted-cel.md   the earlier look (videos 001 to 004 and 006 to 015)
+docs/builder-brief.md    what one builder (agent or person) does to build one video in the house style, and must not touch
 docs/stickman-skill.md   maintaining the stickman skill the pipeline borrows from
 research/<handle>/       competitor studies: report.md, video-review.md, style-study.md, agy/ notes, sheets/
 engine/                  ONE Remotion + three.js project for every video
-  src/kit/stage/         shared by both looks: world.js (makeWorld: places -> one scene and one camera), flight.js (the
-                         camera: shots and joins), stage.jsx (frame loop), painted.js and toy.js (each look's light and post)
+  src/kit/stage/         world.js (makeWorld: places -> one scene and one camera), flight.js (the camera: shots and
+                         joins), stage.jsx (frame loop), toy.js (the Glossy Toy light and post)
   src/kit/toy/           the Glossy Toy look: mat.js (paint, metal, ink), env.js (moods, sky), post.js,
                          parts.js (props, scatter), fx.js (smoke, dust, sparks), labels.js (pills, x-ray), furniture.js
   src/kit/actor/         the animation framework, one import: `import { makeCast, makeStickman } from '@kit/actor'`
                          (index.js; inside: core.js, timeline.js, actions.js, face.js, wardrobe.js, skins/)
-  src/kit/*.js           the Painted Cel kit, used by the earlier videos (kit.js, char.js, post.js)
   src/gym/               test scenes: stickman sheets, the action reel, the brand pictures
   src/index.jsx          registers every videos/*/video.js and every gym scene automatically
   test/                  `bun test` (actor, camera, world, tools) and `python -m unittest discover -s test` (mix, captions, narrate)
@@ -112,7 +111,7 @@ Run commands from the workspace root unless a step says `engine/`.
 ### 3. Narration and timing
 - `python engine/tools/narrate.py NNN-slug` makes one Gemini request in the locked Fenrir style (preset `fenrir` from `engine/tools/voices.json`; `--preset achird` for the backup style, `--preset alex` for ElevenLabs). It sends the preset's direction, a blank line and the script (saved as `audio/voiceover.request.txt`), saves `audio/voiceover.raw.wav` and the preset used (`audio/voiceover.preset.json`), and builds `audio/voiceover.wav`: cut where the script's first words begin (Gemini also speaks the direction), pitch raised (ffmpeg `rubberband`, formant kept), every pause cut to 0.06 s (`tools/tighten.py`), peak at -1 dBFS. **Check the opening of `voiceover.wav`**: none of the direction may be left. It also writes `sentence_times.json`, sets `fps` and `frames` in `timing.json` (narration + 0.5 s), and prints sentence times and suggested cuts. Run it again with the raw take present and it makes no request and rebuilds the same narration. `--version v2` works on `voiceover.v2.txt` and writes `.v2` files without touching `timing.json`.
 - Check the take against the script before going on: transcribe `voiceover.wav` and compare word by word. Gemini sometimes changes a word, ad-libs or skips one; then make one new request (delete `voiceover.raw.wav` first), not more.
-- The key client `.claude/skills/directing-stickman-videos/scripts/gemini-tts.mjs` rotates `GEMINI_API_KEY_1..3` on HTTP 429 (`node <it> --status` shows which are blocked). It refuses a `--direction` flag, so the direction travels inside the text; that is why the cut is needed.
+- The key client `.claude/skills/directing-stickman-videos/scripts/gemini-tts.mjs` rotates the keys it finds (`GEMINI_API_KEY`, `GEMINI_API_KEY_1..3`) on HTTP 429 (`node <it> --status` shows which are blocked). It refuses a `--direction` flag, so the direction travels inside the text; that is why the cut is needed.
 - If the user supplies their own recording, save it as `audio/voiceover.raw.wav` first; the tool then makes no request.
 - The transcriber sometimes joins two sentences; use the word times in `sentence_times.json` to split them.
 - Video length = narration length + 0.5 s. Joins between places fall in the gaps between sentences.
@@ -172,7 +171,7 @@ Limits to state every time: audience and revenue figures are not public; a befor
 ## Tools and accounts on this PC
 
 - **agy CLI** (`agy -p "..." --model gemini-3.8-flash-high --dangerously-skip-permissions --print-timeout 560s`): watches local video files. It leaves scratch files (frames, audio, scripts) in the folder it runs in; `.gitignore` keeps them out of git.
-- **Gemini narration (the channel voice):** `engine/tools/narrate.py` with the presets in `engine/tools/voices.json`, through `.claude/skills/directing-stickman-videos/scripts/gemini-tts.mjs`. Keys are Windows user environment variables `GEMINI_API_KEY_1..3`; never print them. Free tier; on 2026-11-26 key 1 took 12 TTS requests in a row without a 429.
+- **Gemini narration (the channel voice):** `engine/tools/narrate.py` with the presets in `engine/tools/voices.json`, through `.claude/skills/directing-stickman-videos/scripts/gemini-tts.mjs`. Keys are Windows user environment variables (`GEMINI_API_KEY`, optionally `GEMINI_API_KEY_1..3`); never print them. On 2026-11-26 only `GEMINI_API_KEY` was set, and the free tier allows **10 TTS requests a day** per key for `gemini-3.8-flash-tts` (it resets at 08:00 UTC, 14:00 here). Plan narration in batches of 10.
 - **ElevenLabs CLI (`elevenlabs`) — sound effects:** signed in through the Windows credential store. `eleven_text_to_sound_v3` for custom sound effects. Narration with Alex (`yl2ZDV1MzN4HbQJbMihG`) only on request, as `--preset alex`.
 - **Transcription:** Python `faster_whisper` (model `base.en`, on the CPU), used by `narrate.py`.
 - **Remotion** renders with `--gl=angle` on this PC's graphics card. Node 24, bun, ffmpeg and yt-dlp are installed. On this PC `ffprobe -of csv` ends lines with a trailing comma and CR.
@@ -195,7 +194,6 @@ Limits to state every time: audience and revenue figures are not public; a befor
 - Subagents hit the account's weekly usage limit on 2026-11-26 while building sets; large builds may have to be done in the main session.
 - Alex's pace varies from take to take: 177 wpm at speed 1.04 (004); 202 wpm at 1.09 (005); and at 1.06, 192, 193, 176, 200 and 189 wpm (006 to 010). About 1.06 lands nearest 185 wpm, which is the tool's default.
 - The ElevenLabs account is on the free tier (10,000 credits a month, about 1,150 per narration). It ran out on 2026-11-25 while narrating 010; the quota resets about 2026-12-24. Check `elevenlabs user subscription get` before starting a video. 006 to 010 use library sounds only for this reason.
-- 011 to 015 are narrated with plain Gemini voice Puck, the user's one-off choice on 2026-11-25 while ElevenLabs had no credits; 001 to 010 with ElevenLabs. None of 001 to 015 is in the Fenrir style. Running `narrate.py` on them with their old raw take and no `--preset` keeps that take as it is.
 - The Fenrir style has been checked by measurement and transcript only, on one script (008 v2). Nobody has listened to it in a finished video, and the pitch shift could add an edge on some takes. The direction is spoken by the model and cut off by finding the script's first words; a script whose opening words the transcriber mishears will stop with an error.
-- 008's new script (`voiceover.v2.txt`) and its Fenrir narration (`audio/voiceover.v2.wav`, 61.5 s) are not built into a video yet; `out/final.mp4` is still the earlier version.
-- 001 to 004 and 006 to 015 are in the earlier Painted Cel look (old kit, 720x1280). 006 to 015 were built in batches with one round of still checks each; watch each before uploading.
+- 001 to 030 were built on 2026-11-26/27 by parallel builders following `docs/builder-brief.md`, each with one or more rounds of still checks. Watch each before uploading.
+- Gemini sometimes speaks all of the direction, only its tail ("only the story"), none of it, or the first sentence, then the direction, then the whole script (002's take). `narrate.py` picks the start whose following words best match the whole script; still check the opening of every `voiceover.wav`.

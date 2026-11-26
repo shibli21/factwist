@@ -1,7 +1,7 @@
-// 005, place: THE SKY. Three shots high above a cloud deck.
-//   shot 3   (CUT.s3 to s4)    nine bombers stacked up in flak; one is hit on "losing" and drops away
-//   shot 12  (CUT.s12 to s13)  three bombers; tracers land evenly from nose to tail, engines included
-//   shot 13  (CUT.s13 to s14)  the two with engine hits burn and fall; the third flies on toward the low sun
+// 005, place: THE SKY. Two visits high above a cloud deck, one flight each.
+//   flight 2 (CUT.s2 to s3)  nine bombers stacked up in flak; one is hit on "losing" and drops away
+//   flight 5 (CUT.s5 to s6)  three bombers; tracers land evenly from nose to tail, engines included; close on the
+//                            engine holes; the two hit there burn and fall, and the third flies on
 //
 // buildSky() -> { g, update(t, cameraPos), shots, labels }. Everything is built round the local origin: the planes
 // fly along +x at y = 0 and the clouds reach down to y = -262. Put `g` anywhere far from the other places, with a
@@ -20,9 +20,9 @@ const { W, CUT } = timing;
 
 const AIR = 34;   // m/s the air streams back past the planes (smoke, contrails)
 const CLOUD = 42; // m/s the cloud decks slide back below them
-const T_HIT = W.losing; // shot 3: the hero is hit
-const T_FIRE = 41.85, T_FALL_A = 42.05, T_FALL_B = 42.35; // shot 13
-const FLAK_T = [5.35, 5.95, 6.5, 6.96, 7.75, 8.3]; // a sound sits on each of these
+const T_HIT = W.losing; // flight 2: the hero is hit
+const T_FIRE = W.hitThere, T_FALL_A = T_FIRE + 0.2, T_FALL_B = T_FIRE + 0.5; // flight 5: the engine-hit pair
+const FLAK_T = [4.95, 5.45, 5.95, 6.44, 7.05, 7.55]; // a sound sits on each of these
 
 // ---- light: cold and thin at altitude -------------------------------------------------
 // Modelled on MOOD.DAY, but deeper overhead and paler at the horizon, with a brighter, cooler sun and lilac-grey haze.
@@ -31,9 +31,8 @@ const COLD = {
   sun: '#fff4e0', sunI: 2.7, top: '#1f4688', hor: '#8fabd0', gnd: '#8799bd', glow: 0.9, disc: 16, envI: 0.72,
   haze: '#8799bd', hazeD: 0.0022, charTint: '#f7faff', charShadow: [0.6, 0.63, 0.75], bloom: 0.45, exposure: 0.95, sat: 1.08,
 };
-export const SKY_HIGH = { ...COLD, sunDir: dir(52, 40) }; // shot 3: a high cool sun from ahead and to the right
-export const SKY_LOW = { ...COLD, sun: '#ffe2b6', sunI: 3.1, top: '#26467f', hor: '#a3a3bd', haze: '#8b90ae', gnd: '#8b90ae', glow: 1.1, disc: 16, envI: 0.66, exposure: 0.92, sunDir: dir(76, 17) }; // shot 12: a low sun ahead of the planes
-export const SKY_SUNWARD = { ...SKY_LOW, sun: '#ffd6a0', hor: '#b9a3a2', haze: '#91889f', gnd: '#91889f', glow: 0.9, disc: 9, envI: 0.85, sunDir: dir(90, 8) }; // shot 13: the sun low and dead ahead
+export const SKY_HIGH = { ...COLD, sunDir: dir(52, 40) }; // flight 2: a high cool sun from ahead and to the right
+export const SKY_LOW = { ...COLD, sun: '#ffe2b6', sunI: 3.1, top: '#26467f', hor: '#a3a3bd', haze: '#8b90ae', gnd: '#8b90ae', glow: 1.1, disc: 16, envI: 0.66, exposure: 0.92, sunDir: dir(76, 17) }; // flight 5: a low sun ahead of the planes
 
 // ---- small helpers -----------------------------------------------------------------
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -294,7 +293,7 @@ export function buildSky() {
   const towers = buildTowers();
   g.add(clouds, towers);
 
-  // ================= shot 3: nine bombers in flak =================
+  // ================= flight 2: nine bombers in flak =================
   const nine = new THREE.Group();
   g.add(nine);
   const F3 = frame(28); // the camera looks back along the formation from ahead and a little to the right
@@ -339,20 +338,14 @@ export function buildSky() {
   flak.burst(T_HIT, hitAt(T_HIT), { count: 9, size: 2.2, spread: 1.8, life: 1.1, color: ['#1c1718', '#5a5052'], opacity: 0.9, drift: [-AIR * 0.5, 0.4, 0], flash: 1.0, seed: 31 });
   add(nine, sparks()).burst(T_HIT, hitAt(T_HIT), { count: 30, speed: 17, life: 0.75, streak: 0.06, width: 0.05, drift: [-AIR * 0.3, 0, 0], seed: 5 });
   add(nine, fire({ at: hitAt, size: 1.9, from: T_HIT, drift: [-AIR, 0], rise: 0.6, smokeLife: 2.8, smokeSize: [0.8, 3.8], seed: 3 }));
-  add(nine, glint([0, 1, 2, 3].map((k) => ({ at: (t) => hero.pointAt(t, hero.engines[k].at(1.82, 0.42, 0.25)), size: 2.4, t0: CUT.s3 + 0.35 + k * 0.42, every: 2.6, gain: 6 }))));
+  add(nine, glint([0, 1, 2, 3].map((k) => ({ at: (t) => hero.pointAt(t, hero.engines[k].at(1.82, 0.42, 0.25)), size: 2.4, t0: CUT.s2 + 0.35 + k * 0.42, every: 2.6, gain: 6 }))));
 
-  // ================= shots 12 and 13: three bombers =================
+  // ================= flight 5: three bombers =================
   const trio = new THREE.Group();
   g.add(trio);
-  const F12 = frame(35);
-  // Two layouts, one for each camera: a stack seen from ahead (12), and a line seen from behind (13). `late` is set
-  // from t at the top of update(), so a smoke trail born before the cut is drawn where the new layout would have left it.
-  let late = false;
-  const LAY = {
-    A: [F12(0, 0, 0), [0, 0, 4]],
-    B: [F12(26, -2.5, 5.5), [18, 2, 0.5]],
-    C: [F12(54, 4, 11), [38, 6, 1.5]],
-  };
+  const F5 = frame(35); // the flight starts ahead of the stack and a little to the right, looking back along it
+  // A leads, the survivor C flies second and out to the side (so B falls clear of it), B brings up the rear
+  const LAY = { A: F5(0, 0, 0), C: F5(26, 8, 2), B: F5(54, 4, 11) };
   const fall = (t, t0, side) => {
     const s = Math.max(0, t - t0);
     return { x: -3.5 * s * s, y: -6 * s * s, z: side * 5 * s * s, roll: side * 1.0 * (1 - Math.exp(-s * 1.8)), pitch: -0.4 * smooth(s / 1.3), yaw: side * -0.2 * smooth(s / 1.4) };
@@ -360,13 +353,13 @@ export function buildSky() {
   const mk3 = (name, i, fallT, side) => {
     const pl = makePlane({ detail: true, shadows: true, seed: 11 + i * 3 });
     pl.motion = (t) => {
-      const base = LAY[name][late ? 1 : 0], b = bob(t, 11 + i * 3), f = fallT ? fall(t, fallT, side) : { x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0 };
+      const base = LAY[name], b = bob(t, 11 + i * 3), f = fallT ? fall(t, fallT, side) : { x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0 };
       return { x: base[0] + f.x, y: base[1] + b.y + f.y, z: base[2] + b.z + f.z, roll: b.roll + f.roll, pitch: b.pitch + f.pitch, yaw: f.yaw };
     };
     trio.add(pl.g);
     return pl;
   };
-  const A = mk3('A', 0, T_FALL_A, 1), B = mk3('B', 1, T_FALL_B, -1), C = mk3('C', 2, 0, 0);
+  const A = mk3('A', 0, T_FALL_A, 1), B = mk3('B', 1, T_FALL_B, 1), C = mk3('C', 2, 0, 0); // both fall away toward the camera's side
 
   // Hits: tracers come in from ahead, above and the camera's side, and land evenly. A and B take them on the engines
   // too (6 of 23, about the engines' share of the plane); C, by luck, only on the body and wings.
@@ -376,12 +369,12 @@ export function buildSky() {
     ...findHits(B, { body: 8, wing: 9, engine: 6 }, D12, 202).map((h) => ({ ...h, pl: B })),
     ...findHits(C, { body: 9, wing: 10, engine: 0 }, D12, 303).map((h) => ({ ...h, pl: C })),
   ];
-  // arrival times: the first lands on "Bullets" on the hero's body, most are in by "equally", the last at 38.9
+  // arrival times: the first lands on "Bullets" on A's body, most are in by "equally", the last soon after
   const order = hits.map((_, i) => i), rr = rng(77);
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rr() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   const first = order.findIndex((k) => hits[k].pl === A && hits[k].kind === 'body' && hits[k].p.x > 0);
   if (first > 0) [order[0], order[first]] = [order[first], order[0]];
-  const T0 = W.bullets, T1 = 38.5, T2 = 38.9, nMain = Math.round(order.length * 0.9);
+  const T0 = W.bullets, T1 = W.equally, T2 = W.equally + 0.44, nMain = Math.round(order.length * 0.9);
   order.forEach((k, j) => { hits[k].t = j < nMain ? T0 + ((T1 - T0) * j) / (nMain - 1) : T1 + ((T2 - T1) * (j - nMain + 1)) / (order.length - nMain); });
   const holeGeo = new THREE.CircleGeometry(1, 14), Z = V(0, 0, 1);
   const holeMats = [1, 2, 3].map((s) => {
@@ -407,61 +400,54 @@ export function buildSky() {
       holes.push(mesh);
     });
   }
-  // the engines that were hit: a grey wisp from "missing", fire at 41.85
+  // the engines that were hit: a grey wisp from "engines", fire on "hit there"
   const burning = [[A, 0, 2.0, 1], [A, 1, 1.3, 2], [B, 2, 2.0, 3], [B, 0, 1.3, 4]];
   for (const [pl, k, size, seed] of burning) {
     const at = (t) => pl.pointAt(t, pl.engines[k].at(0.9, 0.2, 0));
-    add(trio, smoke({ at, rate: 44, life: 1.9, rise: 0.3, drift: [-AIR, 0], size: [0.6, 2.2], soft: true, color: ['#6f6a70', '#a7a3aa'], opacity: (b) => 0.5 * smooth((b - W.missing2) / 1.2), from: W.missing2, to: T_FIRE, seed: 60 + seed, order: 5 }));
+    add(trio, smoke({ at, rate: 44, life: 1.9, rise: 0.3, drift: [-AIR, 0], size: [0.6, 2.2], soft: true, color: ['#6f6a70', '#a7a3aa'], opacity: (b) => 0.5 * smooth((b - W.engines) / 1.2), from: W.engines, to: T_FIRE, seed: 60 + seed, order: 5 }));
     add(trio, fire({ at, size, from: T_FIRE, drift: [-AIR, 0], rise: 0.6, smokeLife: 2.4, smokeSize: [0.8, 3.6], seed: 70 + seed }));
     pl.deadAt[k] = T_FIRE + 0.15;
   }
   const boom = add(trio, puffs()), boomSparks = add(trio, sparks());
   for (const [pl, k, size, seed] of burning) {
-    late = true; // the fire starts in shot 13, so its place is taken from that shot's layout
     const p = pl.pointAt(T_FIRE, pl.engines[k].at(0.9, 0.2, 0));
-    late = false;
     boom.burst(T_FIRE, p, { count: 7, size: size, spread: size * 0.8, life: 0.9, color: ['#1c1718', '#5a5052'], opacity: 0.85, drift: [-AIR * 0.5, 0.4, 0], flash: size * 0.55, seed: 80 + seed });
     boomSparks.burst(T_FIRE, p, { count: 20, speed: 14, life: 0.7, streak: 0.06, width: 0.05, drift: [-AIR * 0.3, 0, 0], seed: 90 + seed });
   }
   addCrew(A, { face: shock(T_FIRE, -0.7) });
   addCrew(B, { face: shock(T_FIRE, 0.7) });
   addCrew(C, {});
-  for (const pl of [A, B, C]) add(trio, ...contrails(pl, { opacity: () => (late ? 0 : 0.1) })); // none in shot 13: seen from astern they read as beams
-  add(trio, glint([A, B, C].flatMap((pl, i) => [0, 1].map((k) => ({ at: (t) => pl.pointAt(t, pl.engines[k].at(1.82, 0.42, 0.25)), size: 2.2, t0: CUT.s12 + 0.5 + i * 0.7 + k * 0.33, every: 2.9, gain: 6 })))));
+  for (const pl of [A, B, C]) add(trio, ...contrails(pl, { opacity: 0.1 }));
+  add(trio, glint([A, B, C].flatMap((pl, i) => [0, 1].map((k) => ({ at: (t) => pl.pointAt(t, pl.engines[k].at(1.82, 0.42, 0.25)), size: 2.2, t0: CUT.s5 + 0.5 + i * 0.7 + k * 0.33, every: 2.9, gain: 6 })))));
 
-  // ---- the three shots (positions relative to this place; the scene adds `origin`) ----
+  // ---- the two flights (positions relative to this place; the scene adds `origin`) ----
   const shots = [
     {
-      name: 'sky-1943', from: CUT.s3, to: CUT.s4, in: 'flash',
+      name: 'sky: 1943, losing planes', from: CUT.s2, to: CUT.s3, in: 'flash',
       pos: [F3(-80, 7, -9.5), F3(-72, 1.5, -8), F3(-65, -4, -6.2)],
       look: [F3(14, 0.2, 5.2), F3(13, -0.4, 4.6), F3(12, -1.2, 3.4)],
       // focus 95 m with a wide sharp zone: sharp from the hero to the last row, and the clouds go soft
       fov: 32, focus: 95, K: 1900, band: 0.0058, mood: SKY_HIGH, shadow: 32, hazeD: 0.0022,
     },
     {
-      name: 'sky-evenly', from: CUT.s12, to: CUT.s13, in: 'whip', dir: 1,
-      pos: [F12(-67, 6, 16), F12(-60, 0, 14.5), F12(-52, -7, 12.5)],
-      look: [F12(10, 0, 1.6), F12(8, 0, 1.4), F12(5, 0, 0.8)],
-      fov: 30, focusOn: [0, 0, 0], K: 1700, band: 0.0075, mood: SKY_LOW, shadow: 34, hazeD: 0.0022,
-    },
-    {
-      name: 'sky-never-back', from: CUT.s13, to: CUT.s14, in: 'cut',
-      // starts high over the two burning planes, then cranes down and tilts up to the survivor and the sun
-      T: [CUT.s13, 42.3, 43.2, CUT.s14],
-      pos: [[-60, 30, 4], [-52, 26, 3.5], [-38, 16, 2.4], [-28, 11, 1.5]],
-      look: [[20, -4, 2.5], [24, -2, 2], [34, 2.5, 1.5], [38, 4, 1.5]],
-      fov: 34, focusOn: [22, 3, 2], K: 1700, band: 0.0075, mood: SKY_SUNWARD, shadow: 46, hazeD: 0.0022,
+      // ONE flight: ahead of the stack while the tracers land evenly, in close past A's holed engines, then up and
+      // back as A and B burn and fall, ending on C flying on
+      name: 'sky: bullets do not aim, the engine hits never came back', from: CUT.s5, to: CUT.s6, in: 'whip', dir: 1,
+      T: [CUT.s5, W.bullets, W.equally, W.engines, W.holes, T_FIRE + 0.1, W.neverBack - 0.6, CUT.s6],
+      pos: [F5(-82, 8, 19), F5(-67, 6, 16), F5(-55, -2, 12), [14, 4.5, 16], [10, 3.0, 12.5], [22, 9, 24], [30, 22, 34], [12, 18, 16]],
+      look: [F5(14, 0, 2), F5(10, 0, 1.6), F5(7, 0, 1.2), [2.0, -0.2, 4.6], [1.8, -0.3, 4.2], [-6, 0, -6], [-14, -2, -12], [-16, 1, -20]],
+      fov: [30, 30, 30, 30, 30, 32, 34, 34], focus: [85, 69, 56, 17.2, 12.1, 38, 68, 50], K: [1700, 1700, 1700, 420, 340, 800, 1300, 1300], band: 0.0075,
+      mood: SKY_LOW, shadow: 34, hazeD: 0.0022,
     },
   ];
 
   function update(t) {
-    late = t >= CUT.s13;
-    const second = t >= (CUT.s4 + CUT.s12) / 2; // which block of shots this is
+    const second = t >= (CUT.s3 + CUT.s5) / 2; // which visit this is
     nine.visible = !second;
     trio.visible = second;
-    const t0 = second ? CUT.s12 : CUT.s3;
-    RIM.color.value.set(late ? '#e8cdb8' : second ? '#e4d8d4' : '#dfe6f4');
-    RIM.amt.value = late ? 0.16 : second ? 0.26 : 0.3; // the puffs' pale edge takes the colour of the light
+    const t0 = second ? CUT.s5 : CUT.s2;
+    RIM.color.value.set(second ? '#e4d8d4' : '#dfe6f4');
+    RIM.amt.value = second ? 0.26 : 0.3; // the puffs' pale edge takes the colour of the light
     clouds.rotation.y = second ? Math.PI : 0; // the same decks turned round: a different stretch of cloud for the second visit
     clouds.position.x = -CLOUD * (t - t0) + (second ? 60 : 0);
     towers.position.x = -6 * (t - t0);
@@ -475,7 +461,7 @@ export function buildSky() {
   }
   update(0);
 
-  // where a "1943" label reads best in shot 3 (local): clear sky above and to the right of the hero at W.y1943
-  const labels = [['1943', { at: F3(60, -2.9, 38.5), from: W.y1943, to: CUT.s4 - 0.05, size: 0.07 }]];
+  // where a "1943" label reads best in flight 2 (local): clear sky above and to the right of the hero at W.y1943
+  const labels = [['1943', { at: F3(60, -2.9, 38.5), from: W.y1943, to: CUT.s3 - 0.05, size: 0.07 }]];
   return { g, update, shots, labels };
 }

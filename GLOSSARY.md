@@ -4,7 +4,7 @@ The words used for the parts of a Factwist video, in the code and in the docs. O
 
 **Video**: one Short, one folder in `videos/` (`NNN-slug`). Its composition id is the slug without the number.
 
-**Look**: the visual style a video is drawn in. Two exist: **Glossy Toy** (`look: 'toy'`, 1080x1920, from video 005 on) and **Painted Cel** (`look: 'painted'`, 720x1280, videos 001 to 004 and 006 to 015). A look decides the light, the materials, the finishing pass and the camera's habits; it never decides the story.
+**Look**: the visual style a video is drawn in. There is one: **Glossy Toy** (`look: 'toy'`, 1080x1920), used by every video (the earlier Painted Cel look was removed on 2026-11-26). A look decides the light, the materials, the finishing pass and the camera's habits; it never decides the story.
 
 **Place**: one location in a video, built in its own file (`places/<place>.js`) in its own coordinates: its set, its acting, its flights and its labels. A place is on screen only while one of its own shots is.
 
@@ -22,6 +22,6 @@ The words used for the parts of a Factwist video, in the code and in the docs. O
 
 **Beat**: one step of the story (hook, setup, mockery, escalation, disaster, reveal, last line), about 1.5 to 4 seconds of screen time.
 
-**Label**: a pill that pops up beside a thing on its word (a number, a verdict). Glossy Toy only.
+**Label**: a pill that pops up beside a thing on its word (a number, a verdict).
 
 **Cue sheet**: a video's `sounds.py`: one line per sound with its time and level, run by `engine/tools/mix.py`.

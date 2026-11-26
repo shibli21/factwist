@@ -1,72 +1,88 @@
 """Sound for "The Freezer Built in a Desert" (011-desert-freezer).
-Run: python engine/tools/mix.py 011-desert-freezer
-Library sounds only (no generated effects: the ElevenLabs account had no credits left)."""
+Run: python engine/tools/mix.py 011-desert-freezer --wav-only   (the full mix runs after the central render)
+Times follow the flights in timing.json (CUT) and the word times (W); the few literal offsets are the place files'
+own beats (named beside each line). Library sounds only. Edit the lines below and rerun; the picture is not rendered again."""
 
+AMB = LIB / "kresiek-amb-outside/amb_outdoor1_loop.ogg"
+CROWD = LIB / "starninjas-crowd/crowd_shouting_0.ogg"
 LAUGH = LIB / "supergeek-laughter/ogalaughter_2.ogg"
 FRIDGE = LIB / "the-shop/TheShopCollection_convenience_store_drinks_fridge_drone.wav"
 
-# Music: always there; rises to the ice at dawn and the open door, low under the reveal, fades in the last second
-m.music(LIB / "music/bgm-decisions.mp3",
-        [(0.00, -40), (0.30, -24), (26.0, -23), (32.0, -21), (36.9, -18), (42.7, -17), (45.4, -19), (46.4, -24),
-         (LENGTH - 1.0, -24), (LENGTH, -60)],
-        note="music bed, CC BY 4.0 Kevin MacLeod")
+# Music: a subtle suspense bed under the whole video, rising to the open door and the ice in summer,
+# low again under the reveal, fading only in the last second
+m.music(
+    LIB / "music/bgm-decisions.mp3",
+    [(0.00, -40), (0.30, -24), (CUT["s4"], -23), (CUT["s5"], -21), (CUT["s7"], -19), (W["holdsIce"], -17), (W["some"], -18),
+     (CUT["s8"], -24), (CUT["s10"], -23), (LENGTH - 1.0, -24), (LENGTH, -60)],
+    note="music bed, CC BY 4.0 Kevin MacLeod",
+)
 
-# Shot 1: the builder digs, the ICE flag goes up
-m.place(GEN / "sfx100v2_stones_01.ogg", 0.30, -11, note="shovel in the sand, on 'dug'")
-m.place(GEN / "sfx100v2_stones_02.ogg", 1.14, -14, note="another shovelful")
-m.place(IMPACT / "impactPlank_medium_000.ogg", 2.60, -9, note="ICE flag")
-# Shot 2: the thermometer climbs past 100 F
-m.place(UI / "scroll_001.ogg", 5.58, -15, note="mercury rising")
-m.place(IMPACT / "impactPlank_medium_001.ogg", 7.20, -8, note="100 F")
-# Shot 3: Chardin sketches; his tag; the 1600s banner
-m.place(RPG / "bookFlip1.ogg", 9.30, -14, note="notebook")
-m.place(UI / "scratch_001.ogg", 10.96, -17, note="pencil")
-m.place(RPG / "bookPlace1.ogg", 11.98, -11, note="J. CHARDIN tag")
-m.place(RPG / "cloth1.ogg", 14.02, -10, note="1600s banner unrolls")
-# Shot 4: the merchant laughs, sand runs through his hand
-m.place(LAUGH, 16.90, -15, fade_in=0.1, fade_out=0.4, length=1.6, note="the merchant laughs")
-m.place(GEN / "sfx100v2_stones_03.ogg", 19.98, -15, note="sand runs out of his hand")
-# Shot 5: the wall rises; E, W; 30 FT
-m.place(IMPACT / "impactSoft_heavy_000.ogg", 21.86, -9, note="mud brick laid, on 'raises'")
-m.place(IMPACT / "impactSoft_heavy_001.ogg", 22.20, -10, note="mud brick")
-m.place(IMPACT / "impactSoft_heavy_002.ogg", 22.54, -9, note="mud brick, on 'wall'")
-m.place(UI / "tick_002.ogg", 23.30, -10, note="E arrow")
-m.place(UI / "tick_002.ogg", 23.72, -10, note="W arrow")
-m.place(IMPACT / "impactSoft_heavy_003.ogg", 24.30, -11, note="the wall climbs")
-m.place(IMPACT / "impactPlank_medium_002.ogg", 24.96, -8, note="30 FT")
-# Shot 6: N marker; the ponds are dug; the merchant laughs louder
-m.place(IMPACT / "impactPlank_medium_003.ogg", 27.38, -10, note="N marker")
-m.place(GEN / "sfx100v2_stones_01.ogg", 28.28, -11, note="digging the ponds, on 'digs'")
-m.place(GEN / "sfx100v2_stones_02.ogg", 28.88, -12, note="digging")
-m.place(LAUGH, 30.50, -12, fade_in=0.1, fade_out=0.4, length=1.2, note="he laughs louder")
-# Shot 7: winter night, the sluice lifts, the ponds flood
-m.place(RPG / "creak1.ogg", 34.26, -8, note="sluice hauled up, on 'floods'")
-m.place(WATER / "splash_06.ogg", 34.50, -9, note="water bursts out of the channel")
-m.place(WATER / "loop_water_01.ogg", 34.60, -15, fade_in=0.2, fade_out=0.5, length=1.9, note="water spreads over the ponds")
-# Shot 8: dawn, the ice is cracked and carried to the pit
-m.place(IMPACT / "impactGlass_light_000.ogg", 37.02, -13, note="frost glints at dawn")
-m.place(IMPACT / "impactGlass_medium_000.ogg", 38.42, -6, note="poles crack the ice, on 'ice'")
-m.place(IMPACT / "impactGlass_light_001.ogg", 38.70, -11, note="slab levered up")
-m.place(RPG / "footstep04.ogg", 39.54, -15, note="the carrier")
-m.place(RPG / "footstep06.ogg", 39.94, -15, note="the carrier")
-m.place(IMPACT / "impactGlass_medium_001.ogg", 40.48, -9, note="slab stacked in the pit")
-# Shot 9: midsummer, the door opens on ice; the merchant pays
-m.place(RPG / "doorOpen_1.ogg", 42.70, -5, note="the south door opens")
-m.place(GEN / "sfx100v2_air_01.ogg", 43.05, -12, fade_out=0.4, length=1.4, note="cold mist rolls out")
-m.place(RPG / "handleCoins.ogg", 44.70, -9, note="the merchant holds out a coin")
-# Shot 10: the heat leaves the water for the cold sky
-m.place(UI / "drop_002.ogg", 46.98, -14, note="the diagram")
-m.place(GEN / "sfx100v2_air_02.ogg", 50.96, -12, fade_out=0.4, length=1.3, note="heat arrows rise")
-m.place(IMPACT / "impactPlank_medium_000.ogg", 51.50, -10, note="HEAT OUT")
-m.place(IMPACT / "impactGlass_light_002.ogg", 52.20, -11, note="the water turns to ice")
-m.place(IMPACT / "impactPlank_medium_001.ogg", 52.92, -10, note="COLD SKY")
-# Shot 11: the sun stops on the wall; the dome; 6 FT
-m.place(UI / "maximize_001.ogg", 53.90, -13, note="the sun comes up")
-m.place(IMPACT / "impactSoft_medium_000.ogg", 54.90, -11, note="sunbeams stop on the wall")
-m.place(IMPACT / "impactPlank_medium_002.ogg", 60.52, -9, note="6 FT")
-# Shot 12: YAKHCHAL over the door, then on a fridge
-m.place(IMPACT / "impactPlank_medium_003.ogg", 63.26, -8, note="YAKHCHAL sign")
-m.place(FRIDGE, 65.40, -24, fade_in=0.3, fade_out=0.8, length=LENGTH - 65.40, note="fridge hum")
-m.place(GEN / "sfx100v2_door_01.ogg", 66.93, -8, note="the fridge door opens")
-m.place(IMPACT / "impactGlass_light_003.ogg", 67.62, -11, note="ice in the tray, on 'fridge'")
+# Beds: desert air at the site by day; a murmuring street in the market; wind at night; the fridge's hum at the end
+for a, b in (("s1", "s2"), ("s3", "s4"), ("s5", "s6"), ("s7", "s8")):
+    m.place(AMB, CUT[a], -27, fade_in=0.25, fade_out=0.3, length=CUT[b] - CUT[a], loop=True, note="open desert air")
+for a, b in (("s2", "s3"), ("s6", "s7")):
+    m.place(CROWD, CUT[a], -33, fade_in=0.3, fade_out=0.3, length=CUT[b] - CUT[a], note="market street murmur")
+m.place(GEN / "sfx100v2_air_01.ogg", 0.0, -19, fade_out=0.4, note="hot wind over the sand")
+m.place(GEN / "sfx100v2_air_01.ogg", CUT["s4"], -18, fade_in=0.2, fade_out=0.6, length=CUT["s5"] - CUT["s4"], loop=True, note="cold night wind")
+m.place(FRIDGE, W["fridge"] - 0.7, -22, fade_in=0.3, fade_out=0.6, length=LENGTH - W["fridge"] + 0.7, note="the fridge hums")
 
+# Whip pans where the place changes (the white flashes are left silent)
+for i, cut in enumerate(("s2", "s6", "s7", "s10")):
+    m.place(SWISH / f"swish-{(9, 6, 9, 6)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
+
+# Flight 1 and 3: the shovel in the pit (site.js: builder swings)
+for at in (0.26, 0.98, 7.75, 8.55, 9.4, 10.2):
+    m.place(GEN / f"sfx100v2_stones_0{1 + int(at * 10) % 3}.ogg", at, -13, align="onset", note="shovel bites the sand")
+# the merchant laughs, and laughs louder
+m.place(LAUGH, W["laughs"] - 0.05, -11, fade_in=0.05, fade_out=0.3, length=1.3, note="the merchant laughs")
+m.place(LAUGH, W["laughs2"] - 0.1, -8, fade_in=0.05, fade_out=0.3, length=1.4, note="the merchant laughs louder")
+m.place(GEN / "sfx100v2_stones_03.ogg", W["sand"] - 0.2, -20, fade_out=0.6, note="sand running through his fingers")
+# the wall goes up east to west (site.js RISE), the ponds are dug
+m.place(GEN / "sfx100v2_loop_construction_site.ogg", W["mud"] - 0.2, -23, fade_in=0.3, fade_out=0.5, length=W["ft30"] - W["mud"] + 0.4, note="mud bricks going up")
+for i in range(5):
+    m.place(IMPACT / f"impactPunch_heavy_00{i}.ogg", W["mud"] + i * 0.55, -16, note="courses thump into place")
+m.place(UI / "drop_001.ogg", W["east"], -15, note="EAST TO WEST label")
+m.place(UI / "drop_002.ogg", W["ft30"], -12, note="30 FT label")
+for i, at in enumerate((W["digs"] + 0.1, W["digs"] + 0.75, W["ponds"] + 0.25, W["louder"] + 0.2)):
+    m.place(GEN / f"sfx100v2_stones_0{1 + i % 3}.ogg", at, -14, align="onset", note="digging the ponds")
+m.place(UI / "drop_003.ogg", W["north"], -15, note="NORTH SIDE label")
+
+# Flight 4: the sluice lifts and the qanat water floods out (site.js LIFT_T, FLOW_T)
+m.place(RPG / "creak1.ogg", W["floods"] - 0.2, -9, note="the wooden sluice board lifts")
+m.place(WATER / "splash_03.ogg", W["floods"] + 0.3, -9, note="water bursts out of the channel")
+m.place(WATER / "loop_water_01.ogg", W["floods"] + 0.35, -15, fade_in=0.2, fade_out=0.4, length=CUT["s5"] - W["floods"] - 0.35, loop=True, note="water running into the pond")
+
+# Flight 5: dawn, the pole cracks the ice (site.js STRIKES), the slab is carried off
+m.place(UI / "drop_001.ogg", W["iceSheet"], -15, note="FROZEN label")
+for i, at in enumerate((W["break"] - 0.3, W["break"], W["break"] + 0.42, W["pile"] + 0.3)):
+    m.place(IMPACT / f"impactGlass_heavy_00{i}.ogg", at, -9, align="onset", note="the pole cracks the ice")
+
+# Flight 6: the merchant sweats
+m.place(UI / "drop_002.ogg", W["summerArr"] + 0.05, -15, note="100°F label (summer)")
+m.place(RPG / "cloth2.ogg", W["sweating"] - 0.2, -16, note="fanning himself")
+
+# Flight 7: the south door opens on ice; a coin for a block
+m.place(RPG / "doorOpen_1.ogg", W["opens"] + 0.05, -8, note="the heavy wooden door swings open")
+m.place(GEN / "sfx100v2_air_02.ogg", W["opens"] + 0.4, -15, fade_out=0.4, note="cold air rolls out")
+m.place(IMPACT / "impactGlass_light_001.ogg", W["holdsIce"] + 0.4, -12, note="ice block lifted off the straw")
+m.place(UI / "drop_004.ogg", W["holdsIce"], -14, note="ICE IN SUMMER label")
+m.place(RPG / "handleCoins.ogg", W["buys"] + 0.05, -8, note="the merchant pays")
+
+# Flight 8: the reveal at night: heat rising, the pond freezing
+m.place(UI / "drop_001.ogg", W["dry"] - 0.1, -15, note="DRY, CLEAR AIR label")
+m.place(GEN / "sfx100v2_air_01.ogg", W["heat"] - 0.15, -17, fade_in=0.2, fade_out=0.6, length=2.2, note="heat rising away")
+m.place(UI / "drop_002.ogg", W["escapes"], -14, note="HEAT OUT label")
+m.place(UI / "drop_003.ogg", W["coldSky"], -14, note="COLD SKY label")
+m.place(GEN / "sfx100v2_glass_01.ogg", W["sky"] - 0.1, -16, note="the pond crackles into ice")
+
+# Flight 9: the reveal by day: shade, the dome, his height laid along its wall (reveal.js SWING)
+m.place(UI / "drop_004.ogg", W["sun"], -15, note="SHADE label")
+m.place(UI / "drop_001.ogg", W["mudBrick"], -15, note="MUD BRICK label")
+m.place(UI / "drop_002.ogg", W["thicker"], -13, note="OVER 6 FT THICK label")
+m.place(SWISH / "swish-2.wav", W["man"] - 0.2, -20, note="the height bar swings down onto the wall")
+
+# Flight 10: the kitchen
+m.place(UI / "drop_003.ogg", W["yakhchal"], -15, note="YAKHCHAL label")
+m.place(UI / "drop_001.ogg", W["icePit"], -16, note="= ICE PIT label")
+m.place(RPG / "doorOpen_2.ogg", W["fridge"] - 0.7, -13, note="the fridge door opens")
+m.place(UI / "drop_004.ogg", W["fridge"], -13, note="FRIDGE label")

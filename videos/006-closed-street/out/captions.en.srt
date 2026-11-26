@@ -1,83 +1,91 @@
 1
-00:00:00,000 --> 00:00:04,090
+00:00:00,000 --> 00:00:03,870
 New York closed one of its busiest streets for a day, and the traffic got better.
 
 2
-00:00:04,120 --> 00:00:09,350
+00:00:04,080 --> 00:00:09,070
 You see, on Earth Day in 1990, the city shut Forty-second Street, right across the middle of Manhattan.
 
 3
-00:00:09,800 --> 00:00:11,090
-Drivers expected the worst.
+00:00:09,400 --> 00:00:11,710
+The city's own transport chief expected trouble.
 
 4
-00:00:11,320 --> 00:00:15,310
-Close a main road, and every car has to squeeze onto the streets beside it.
+00:00:11,840 --> 00:00:15,190
+Close a main road, and every car squeezes onto the streets beside it.
 
 5
-00:00:15,380 --> 00:00:16,690
-People braced for gridlock.
+00:00:14,940 --> 00:00:16,930
+A cab driver laughed at the whole idea.
 
 6
-00:00:16,720 --> 00:00:17,630
-It never came.
+00:00:16,960 --> 00:00:18,730
+Gridlock by lunch, he said.
 
 7
-00:00:17,980 --> 00:00:21,610
-Traffic around Forty-second Street flowed more easily than on a normal day.
+00:00:18,640 --> 00:00:21,510
+That morning he crawled toward the barriers, ready to be right.
 
 8
-00:00:21,740 --> 00:00:22,590
-It sounds impossible.
+00:00:21,560 --> 00:00:22,210
+He wasn't.
 
 9
-00:00:22,820 --> 00:00:27,030
-But a German mathematician named Dietrich Braess had predicted it in 1968.
+00:00:22,120 --> 00:00:25,610
+Traffic around Forty-second Street flowed more easily than on a normal day.
 
 10
-00:00:27,220 --> 00:00:28,290
-Here is his puzzle.
+00:00:25,720 --> 00:00:26,810
+It sounds impossible.
 
 11
-00:00:28,440 --> 00:00:29,850
-Two routes cross a city.
+00:00:26,900 --> 00:00:30,830
+But a German mathematician named Dietrich Braess had predicted it in 1968.
 
 12
-00:00:29,840 --> 00:00:33,510
-Each has one short narrow road, and one long wide one.
+00:00:31,200 --> 00:00:32,050
+Here is his puzzle.
 
 13
-00:00:33,420 --> 00:00:36,150
-Drivers split evenly, and everyone gets through.
+00:00:32,040 --> 00:00:33,230
+Two routes cross a city.
 
 14
-00:00:36,160 --> 00:00:38,790
-Now add a shortcut linking the two short roads.
+00:00:33,120 --> 00:00:36,410
+Each has one narrow road that clogs, and one wide road that never does.
 
 15
-00:00:38,980 --> 00:00:42,510
-Every driver takes it, because for each one alone it is quicker.
+00:00:36,160 --> 00:00:37,310
+Drivers split evenly.
 
 16
-00:00:42,800 --> 00:00:45,750
-So all of them pile onto the same two narrow roads.
+00:00:37,540 --> 00:00:39,670
+Now add a shortcut between the two narrow roads.
 
 17
-00:00:45,980 --> 00:00:48,850
-Both jam, and every trip gets slower than before.
+00:00:39,780 --> 00:00:42,010
+Every driver takes it, because alone, it's quicker.
 
 18
-00:00:48,980 --> 00:00:51,270
-Nobody can fix it by changing route alone.
+00:00:42,180 --> 00:00:44,270
+So everyone piles onto the narrow roads.
 
 19
-00:00:51,440 --> 00:00:54,230
-Take the shortcut away, and the cars spread out again.
+00:00:44,340 --> 00:00:46,730
+They jam, and every trip gets slower than before.
 
 20
-00:00:53,980 --> 00:01:00,230
-Seoul later tore down a whole elevated highway through its centre, and the chaos people feared did not arrive.
+00:00:47,100 --> 00:00:48,870
+No single driver can fix it by switching.
 
 21
-00:01:00,420 --> 00:01:02,350
+00:00:48,820 --> 00:00:51,150
+Take the shortcut away, and the cars spread out again.
+
+22
+00:00:50,900 --> 00:00:55,750
+Seoul later tore down a whole highway through its centre, and the chaos people feared never came.
+
+23
+00:00:55,500 --> 00:00:57,990
 Sometimes the road is the traffic jam.

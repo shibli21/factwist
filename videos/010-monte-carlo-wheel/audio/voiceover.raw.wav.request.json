@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-25T21:05:01.664Z",
+  "request_id": "39538d7d-583e-43bf-9874-ab0562089e63",
+  "text_sha256": "4f6e286af1618143ca3e9f3f72c17efe6c214f8758f9b6079a9d7a983365a65a",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY",
+      "fp": "cd19a480b2cb",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 327,
+    "candidatesTokenCount": 2049,
+    "totalTokenCount": 2376,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 327
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2049
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\010-monte-carlo-wheel\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\010-monte-carlo-wheel\\audio\\voiceover.raw.wav",
+  "sha256": "95e132878a2a7542473eb4a792c42ba11553d36cd924c8712c43be246a3c2ac7"
+}

@@ -1,14 +1,14 @@
-// 005 place: the REVEAL. A dark stage where Wald's worked example is shown with toys:
-//   shot 14  a cyan x-ray bomber: 78 hits light up on the body, then 39 on the engines
-//   shot 15  twenty toy bombers, each hit once on the body: one goes down           (1 in 20)
-//   shot 16  ten toy bombers, each hit once on an engine: four go down               (nearly 4 in 10)
-// The numbers are from the hypothetical example in Wald's memo, so the pill "WALD'S EXAMPLE" stays up throughout.
+// 005 place: the REVEAL. A dark stage where Wald's worked example is shown with toys, in ONE flight (CUT.s6):
+//   a cyan x-ray bomber with gold engines: one hit lands on its body
+//   twenty toy bombers, each hit once on the body: one goes down           (1 in 20)
+//   ten toy bombers, each hit once on an engine: four go down               (nearly 4 in 10)
+// The numbers are from the hypothetical example in Wald's memo, so a pill "WALD'S EXAMPLE" is up over each group.
 import * as THREE from 'three';
-import { paint, matte, mapped, brass, steel, glow, canvasTex } from '@kit/toy/mat.js';
-import { M, G, at, rbox, cyl, lathe, rng } from '@kit/toy/parts.js';
+import { paint, matte, brass, glow, canvasTex } from '@kit/toy/mat.js';
+import { M, G, at, rbox, cyl, lathe } from '@kit/toy/parts.js';
 import { dir } from '@kit/toy/env.js';
 import { xray, xrayMat } from '@kit/toy/labels.js';
-import { makeStickman, makeCast, ease, back } from '@kit/actor';
+import { back } from '@kit/actor';
 import { makeBomber, miniBomber, rAt } from '../bomber.js';
 import timing from '../timing.json';
 
@@ -24,10 +24,10 @@ const STAGE = {
 const X15 = 11, X16 = 21; // the two counting rows stand beside the x-ray, so one flight covers all three
 const DOWN20 = 13; // which of the twenty goes down
 const DOWN10 = [1, 4, 6, 8]; // which four of the ten
+const AT20 = W.down - 0.27, AT10 = W.engineHit + 0.38; // the camera is over the twenty, then over the ten
 
 export function buildReveal() {
-  const g = new THREE.Group(), r = rng(31), timed = [];
-  const cast = makeCast(g);
+  const g = new THREE.Group(), timed = [];
   // floor: dark glossy panels that catch the glow
   const floor = M(new THREE.PlaneGeometry(260, 80), new THREE.MeshStandardMaterial({ map: canvasTex(256, 256, (c, w, h) => {
     c.fillStyle = '#1a2450'; c.fillRect(0, 0, w, h);
@@ -36,55 +36,36 @@ export function buildReveal() {
   g.add(floor);
   g.add(M(new THREE.PlaneGeometry(260, 40), matte('#0b1024', 1), { at: [40, 20, -14], cast: false }));
 
-  // ================= shot 14: the x-ray bomber =================
-  const s14 = new THREE.Group();
-  g.add(s14);
-  s14.add(M(lathe([[0, 0], [1.5, 0], [1.5, 0.12], [1.3, 0.22], [0.3, 0.27], [0.12, 0.45], [0.1, 1.2], [0, 1.2]], 48), paint('#22346a', { roughness: 0.2 })));
-  s14.add(M(new THREE.TorusGeometry(1.5, 0.045, 10, 64), brass(0.18), { at: [0, 0.12, 0], rot: [Math.PI / 2, 0, 0] }));
+  // ================= the x-ray bomber =================
+  const plinth = new THREE.Group();
+  g.add(plinth);
+  plinth.add(M(lathe([[0, 0], [1.5, 0], [1.5, 0.12], [1.3, 0.22], [0.3, 0.27], [0.12, 0.45], [0.1, 1.2], [0, 1.2]], 48), paint('#22346a', { roughness: 0.2 })));
+  plinth.add(M(new THREE.TorusGeometry(1.5, 0.045, 10, 64), brass(0.18), { at: [0, 0.12, 0], rot: [Math.PI / 2, 0, 0] }));
   // the bomber as a see-through model about four metres long, turning slowly above its plinth
   const spin = new THREE.Group();
   spin.position.y = 2.4;
   spin.scale.setScalar(0.3);
-  s14.add(spin);
+  plinth.add(spin);
   const plane = makeBomber({ flying: true, holes: 0, detail: false, seed: 5, propTurn: () => 0.4 });
   spin.add(plane);
   const bodyMat = xray(plane, '#59d8ff', { gain: 0.8, fill: 0.03 });
   const engMat = xrayMat('#ffd27a', { gain: 0.9, fill: 0.05 });
   for (const e of plane.userData.engines) e.traverse((o) => { if (o.isMesh) o.material = engMat; });
-  // the hits: exactly 78 on the body and 39 on the engines, each a small hot dot on the skin
-  const air = plane.userData.air, hot = glow('#ff6a3c', 3.2), dotG = new THREE.SphereGeometry(0.085, 8, 6);
-  const bodyDots = [], engDots = [];
-  for (let i = 0; i < 78; i++) {
-    const x = -5.6 + r() * 9.8, a = r() * Math.PI * 2, rr = rAt(x) + 0.02;
-    const d = new THREE.Mesh(dotG, hot);
-    d.position.set(x, Math.cos(a) * rr, Math.sin(a) * rr);
-    air.add(d);
-    bodyDots.push(d);
-  }
-  for (let i = 0; i < 39; i++) {
-    const e = plane.userData.engines[i % 4], x = 0.05 + r() * 1.5, a = r() * Math.PI * 2;
-    const d = new THREE.Mesh(dotG, hot);
-    d.position.set(x, Math.cos(a) * 0.69, Math.sin(a) * 0.69);
-    e.add(d);
-    engDots.push(d);
-  }
-  const pop = (list, t, t0, t1) => list.forEach((d, i) => { const k = (t - (t0 + ((t1 - t0) * i) / list.length)) / 0.1; d.visible = k > 0; d.scale.setScalar(k < 1 ? 0.4 + 1.3 * Math.max(0, k) : 1 + 0.5 * Math.exp(-(k - 1) * 0.6)); });
+  // "one hit on the body": a hot dot pops onto the skin, on top of the body where the camera looks down on it
+  const hot = glow('#ff6a3c', 3.2);
+  const hit = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), hot);
+  const HIT_X = 0.9, HIT_A = 0.35;
+  hit.position.set(HIT_X, Math.cos(HIT_A) * (rAt(HIT_X) + 0.02), Math.sin(HIT_A) * (rAt(HIT_X) + 0.02));
+  plane.userData.air.add(hit);
   timed.push((t) => {
-    spin.rotation.y = -0.75 + 0.1 * (t - CUT.s14);
+    spin.rotation.y = -0.75 + 0.1 * (t - CUT.s6);
     spin.position.y = 2.4 + 0.05 * Math.sin(t * 1.3);
-    pop(bodyDots, t, W.n78 - 0.9, W.n78 - 0.02);
-    pop(engDots, t, W.n39 - 0.75, W.n39 - 0.02);
-    // the part being counted glows brighter for a moment
-    bodyMat.uniforms.uGain.value = 0.8 + 0.9 * Math.exp(-Math.max(0, t - W.n78) * 2.2) * (t > W.n78 ? 1 : 0);
-    engMat.uniforms.uGain.value = 0.9 + 1.3 * Math.exp(-Math.max(0, t - W.n39) * 2.2) * (t > W.n39 ? 1 : 0);
+    const k = (t - W.oneHit) / 0.12;
+    hit.visible = k > 0;
+    hit.scale.setScalar(k < 1 ? 0.4 + 1.3 * Math.max(0, k) : 1 + 0.5 * Math.exp(-(k - 1) * 0.6));
+    // the body glows brighter for a moment as it is hit
+    bodyMat.uniforms.uGain.value = 0.8 + 0.9 * Math.exp(-Math.max(0, t - W.oneHit) * 2.2) * (k > 0 ? 1 : 0);
   });
-  const WALD = { costume: { kind: 'suit', jacket: '#3f5488', tie: '#c44140' }, hair: 'side', hairColor: '#4a3020', glasses: true };
-  const mk = (name, o) => cast.add(name, makeStickman(WALD), o);
-  const w14 = mk('wald14', { at: [-1.7, 0, 3.7], yaw: 0.5, face: 'calm' });
-  w14.at(CUT.s14).lookAt(spin);
-  w14.at(W.n78 - 0.75).point(spin, { hand: 'L', hold: 1.3 });
-  w14.at(W.n39 - 0.7).point(() => [0.9, 2.2, 0.9], { hand: 'L', hold: 1.4 }).face('smug');
-  w14.at(CUT.s14 + 0.2).says(0.9);
 
   // ================= toy rows =================
   const standGeo = cyl(0.014, 0.42, 8), baseGeo = cyl(0.11, 0.03, 16);
@@ -130,39 +111,29 @@ export function buildReveal() {
     });
     return { grp, toys };
   }
-  const r20 = row(X15, 4, 5, 1.3, 1.3, 1, false, [DOWN20], W.oneIn20);
-  const r10 = row(X16, 2, 5, 1.95, 1.4, 1.3, true, DOWN10, W.fourIn10);
-  const w15 = mk('wald15', { at: [X15 + 3.3, 0, 3.4], yaw: -0.9, face: 'calm' });
-  w15.at(CUT.s15).lookAt(() => [X15, 0.5, 0]).after(W.oneIn20 - CUT.s15 - 0.4).point(() => [X15 + r20.toys[DOWN20].cx, 0.4, r20.toys[DOWN20].cz], { hand: 'R', hold: 1.3 });
-  const w16 = mk('wald16', { at: [X16 + 2.9, 0, 3.6], yaw: -0.8, face: 'calm' });
-  w16.at(CUT.s16).lookAt(() => [X16, 0.5, 0]).after(W.fourIn10 - CUT.s16 - 0.2).gasp(0.8);
-  w16.at(W.fourIn10 + 0.7).face('stern');
+  row(X15, 4, 5, 1.3, 1.3, 1, false, [DOWN20], W.down);
+  row(X16, 2, 5, 1.95, 1.4, 1.3, true, DOWN10, W.fourIn10);
 
   const shots = [
-    // ONE flight: round the x-ray while the hits light up, then up and over the twenty, and across to the ten
-    { name: 'reveal: 78 and 39, one in twenty, nearly four in ten', from: CUT.s14, to: CUT.s17, in: 'flash', mood: STAGE, shadow: 14, hazeD: 0.012,
-      T: [CUT.s14, W.n78, W.n39, 49.4, 50.7, 54.1, 55.2, CUT.s17],
-      pos: [[4.6, 6.4, 12.6], [3.6, 6.0, 11.8], [2.6, 5.6, 11.2], [2.2, 5.4, 10.9], [X15 - 1.6, 15.5, 13.4], [X15 + 0.6, 14.2, 11.8], [X16 + 1.8, 15.2, 13.2], [X16 - 0.2, 13.8, 11.6]],
-      look: [[0.3, 1.7, 0.9], [0.4, 1.65, 0.9], [0.5, 1.6, 0.9], [0.5, 1.6, 0.9], [X15 + 0.3, 0, 1.2], [X15 + 0.5, 0, 1.2], [X16 + 0.4, 0, 1.3], [X16 + 0.3, 0, 1.3]],
-      fov: [34, 33.5, 33, 33, 34, 32, 33, 31], focus: [13.5, 12.3, 11.4, 11.0, 19.9, 17.8, 19.6, 17.7], K: 60, band: 0.06 },
+    // ONE flight: round the x-ray while the hit lands, then up and over the twenty, and across to the ten
+    { name: 'reveal: one in twenty, nearly four in ten', from: CUT.s6, to: CUT.s7, in: 'flash', mood: STAGE, shadow: 14, hazeD: 0.012,
+      T: [CUT.s6, W.example + 0.1, W.oneHit + 0.25, AT20, W.oneIn20 + 0.86, AT10, CUT.s7],
+      pos: [[4.6, 6.4, 12.6], [3.6, 6.0, 11.8], [2.6, 5.6, 11.2], [X15 - 1.6, 15.5, 13.4], [X15 + 0.6, 14.2, 11.8], [X16 + 1.8, 15.2, 13.2], [X16 - 0.2, 13.8, 11.6]],
+      look: [[0.3, 1.7, 0.9], [0.4, 1.65, 0.9], [0.5, 1.6, 0.9], [X15 + 0.3, 0, 1.2], [X15 + 0.5, 0, 1.2], [X16 + 0.4, 0, 1.3], [X16 + 0.3, 0, 1.3]],
+      fov: [34, 33.5, 33, 34, 32, 33, 31], focus: [13.5, 12.3, 11.4, 19.9, 17.8, 19.6, 17.7], K: 60, band: 0.06 },
   ];
   // pill labels, in this place's own space
   const labels = [
-    ["WALD'S EXAMPLE", { at: [0, 4.3, -1.5], from: W.example, to: 49.5, size: 0.05 }],
-    ['78 HITS', { at: () => [-1.3, 3.3, -0.6], from: W.n78, to: 49.5, size: 0.06, icon: 'dot' }],
-    ['39 HITS', { at: () => [0.7, 1.2, 2.2], from: W.n39, to: 49.5, size: 0.06, icon: 'dot', rim: '#ffd27a' }],
-    ["WALD'S EXAMPLE", { at: [X15 + 0.2, 0.5, -4.9], from: 50.8, to: 54.2, size: 0.042 }],
-    ['1 IN 20', { at: [X15 + 0.2, 0.5, -3.75], from: 53.54, to: 54.2, size: 0.075, icon: 'x', rim: '#ff6b5a' }],
-    ["WALD'S EXAMPLE", { at: [X16 + 0.2, 0.5, -5.0], from: 55.3, to: CUT.s17 - 0.05, size: 0.042 }],
-    ['NEARLY 4 IN 10', { at: [X16 + 0.2, 0.5, -3.85], from: 56.76, to: CUT.s17 - 0.05, size: 0.07, icon: 'x', rim: '#ff6b5a' }],
+    ["WALD'S EXAMPLE", { at: [0, 4.3, -1.5], from: W.example, to: AT20 - 0.4, size: 0.05 }],
+    ["WALD'S EXAMPLE", { at: [X15 + 0.2, 0.5, -4.9], from: AT20 - 0.1, to: AT10 - 0.7, size: 0.042 }],
+    ['1 IN 20', { at: [X15 + 0.2, 0.5, -3.75], from: W.oneIn20, to: AT10 - 0.7, size: 0.075, icon: 'x', rim: '#ff6b5a' }],
+    ["WALD'S EXAMPLE", { at: [X16 + 0.2, 0.5, -5.0], from: AT10 - 0.2, to: CUT.s7 - 0.05, size: 0.042 }],
+    ['NEARLY 4 IN 10', { at: [X16 + 0.2, 0.5, -3.85], from: W.fourIn10 + 0.4, to: CUT.s7 - 0.05, size: 0.07, icon: 'x', rim: '#ff6b5a' }],
   ];
   return {
-    g, cast, shots, labels,
+    g, shots, labels,
     update(t) {
-      const show = { wald14: true }; // the two counting shots are seen from above: no room for him in frame
-      for (const role of cast.roles) role.actor.g.visible = !!show[role.name];
       for (const f of timed) f(t);
-      cast.update(t);
     },
   };
 }

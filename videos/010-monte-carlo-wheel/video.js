@@ -2,4 +2,4 @@
 import timing from './timing.json';
 import { buildWorld } from './scene.js';
 
-export default { look: 'painted', fps: timing.fps, frames: timing.frames, buildWorld };
+export default { look: 'toy', fps: timing.fps, frames: timing.frames, buildWorld };

@@ -1,0 +1,11 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-25T21:07:10.801Z",
+  "request_id": "29e1c3ef-01a7-4e53-b4ea-390372145186",
+  "text_sha256": "1e9be99c8e898e24d460b4fb87251b429299edc3c20c2b5f978eaeb218883f19",
+  "status": "failed_or_unknown",
+  "attempts": [],
+  "error": "All 1 keys are rate-limited; earliest reset 2026-11-26T07:59:59.965Z"
+}

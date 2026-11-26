@@ -1,18 +1,17 @@
 // The stage every video and gym scene is rendered on. It owns the camera, the frame loop and the finishing pass; the
-// look (painted.js or toy.js) supplies the lights, the fog, the background, the fonts and the post pass.
-// A video is { look: 'toy' | 'painted', fps, frames, buildWorld() -> { g, update(t, camPos, camera, c), cameraAt(t) } }.
+// look (toy.js, the Glossy Toy look) supplies the lights, the fog, the background, the fonts and the post pass.
+// A video is { look: 'toy', fps, frames, buildWorld() -> { g, update(t, camPos, camera, c), cameraAt(t) } }.
 // makeWorld() (world.js) builds that from places. cameraAt(t) returns at least { pos, look, focus, K }; see flight.js.
 import React, { useMemo, useRef, useState, useEffect } from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, delayRender, continueRender, staticFile } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
 import { useThree, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { painted } from './painted.js';
 import { toy } from './toy.js';
 
-export const LOOKS = { painted, toy };
+export const LOOKS = { toy };
 export function lookOf(video) {
-  const look = LOOKS[video.look || 'painted'];
+  const look = LOOKS[video.look || 'toy'];
   if (!look) throw new Error(`${video.id}: unknown look "${video.look}"`);
   return look;
 }
