@@ -1,6 +1,6 @@
 # YouTube upload: 030-voltaire-beat-the-lottery
 
-Files: `out/final.mp4` (1080x1920, 30 fps, about 57 s, burned-in captions; not rendered yet, the full render is queued centrally after the narration), `out/thumbnail.jpg` (1080x1920; made in phase 2), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 53.3 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (38 characters)
 
@@ -28,9 +28,9 @@ the writer who beat the kings lottery, voltaire, voltaire lottery, la condamine,
 
 ## Thumbnail
 
-- Made in phase 2 with `node tools/thumbnail.mjs 030-voltaire-beat-the-lottery --frame N --text "..."` (in `engine/`); the exact command goes here.
-- Candidates: the hook's cheer beside the drum and the pile of bonds (about frame 80), or La Condamine by the winners board on "thirteen" (about frame 1095).
-- Upload in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. If the option is missing, pick the same frame in the frame selector.
+- Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
+- If it is missing, pick the frame at about 0:36.4 in the frame selector (Desforts points at La Condamine in front of the drum). It is the thumbnail's own moment (frame 1092).
+- Text: HE BEAT THE / KING'S *LOTTERY*. Made with `node tools/thumbnail.mjs 030-voltaire-beat-the-lottery --frame 1092 --text "HE BEAT THE|KING'S *LOTTERY*"` (in `engine/`). Frames 80 (the hook's cheer beside the drum) and 66 were tried and were weaker: Voltaire cut by the edge, the drawer's back of head.
 
 ## Settings
 
@@ -39,9 +39,13 @@ the writer who beat the kings lottery, voltaire, voltaire lottery, la condamine,
 - Visibility: not uploaded yet.
 - Pinned comment: source link https://www.laphamsquarterly.org/luck/voltaires-luck (Pearson, "Voltaire's Luck").
 
-## Known faults (phase 1: checked on stills and one 3 s motion test on estimated times; nobody has watched it in motion at full length or listened to it)
+## Known faults (checked on stills at every beat on the real times, and one 3 s motion test in phase 1; nobody has watched it in motion at full length or listened to it)
 
-- Word times are estimates at 218 wpm until the narration is made; every beat must be re-checked on the real times.
+- The narration runs at about 235 wpm, above the 215 to 220 house pace, so the video is 53.3 s (target 55 to 70).
 - The drawer at the drum shows the back of his head for a moment while he reaches into the hatch.
-- La Condamine writes with his head down (wig top to camera) for the first second of the salon flight.
-- In the reveal close-ups the drum is cut by the frame edge.
+- Desforts walks in side-on; his face shows only as he arrives on "object".
+- La Condamine writes with his head down for the first second of the salon flight; the councillors look down at the decree for most of their short flight.
+- In the reveal close-ups the drum is cut by the frame edge; the hall's swing from the drum to the winners board takes 0.8 s and is fast.
+- Interior frames measure mean luma about 0.47 to 0.52, above the 0.33 to 0.42 target.
+- The thumbnail frame carries the in-world DESFORTS pill.
+- The mix is checked as `out/.build/mix.wav` only (-19.9 LUFS before the final normalisation to -14); sound sync is by word times, not by ear.

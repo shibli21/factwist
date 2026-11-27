@@ -1,0 +1,1153 @@
+{
+ "estimated": true,
+ "wpm": 218,
+ "words": [
+  {
+   "i": 0,
+   "word": "A",
+   "t": 0.0
+  },
+  {
+   "i": 1,
+   "word": "blind",
+   "t": 0.28
+  },
+  {
+   "i": 2,
+   "word": "engineer",
+   "t": 0.55
+  },
+  {
+   "i": 3,
+   "word": "screwed",
+   "t": 0.83
+  },
+  {
+   "i": 4,
+   "word": "a",
+   "t": 1.1
+  },
+  {
+   "i": 5,
+   "word": "lighthouse",
+   "t": 1.38
+  },
+  {
+   "i": 6,
+   "word": "into",
+   "t": 1.65
+  },
+  {
+   "i": 7,
+   "word": "a",
+   "t": 1.93
+  },
+  {
+   "i": 8,
+   "word": "sandbank.",
+   "t": 2.2
+  },
+  {
+   "i": 9,
+   "word": "You",
+   "t": 2.48
+  },
+  {
+   "i": 10,
+   "word": "see,",
+   "t": 2.75
+  },
+  {
+   "i": 11,
+   "word": "in",
+   "t": 3.03
+  },
+  {
+   "i": 12,
+   "word": "the",
+   "t": 3.3
+  },
+  {
+   "i": 13,
+   "word": "1830s,",
+   "t": 3.58
+  },
+  {
+   "i": 14,
+   "word": "Alexander",
+   "t": 3.85
+  },
+  {
+   "i": 15,
+   "word": "Mitchell",
+   "t": 4.13
+  },
+  {
+   "i": 16,
+   "word": "had",
+   "t": 4.4
+  },
+  {
+   "i": 17,
+   "word": "a",
+   "t": 4.68
+  },
+  {
+   "i": 18,
+   "word": "problem",
+   "t": 4.95
+  },
+  {
+   "i": 19,
+   "word": "that",
+   "t": 5.23
+  },
+  {
+   "i": 20,
+   "word": "had",
+   "t": 5.5
+  },
+  {
+   "i": 21,
+   "word": "sunk",
+   "t": 5.78
+  },
+  {
+   "i": 22,
+   "word": "plenty",
+   "t": 6.06
+  },
+  {
+   "i": 23,
+   "word": "of",
+   "t": 6.33
+  },
+  {
+   "i": 24,
+   "word": "ships.",
+   "t": 6.61
+  },
+  {
+   "i": 25,
+   "word": "Sandbanks",
+   "t": 6.88
+  },
+  {
+   "i": 26,
+   "word": "were",
+   "t": 7.16
+  },
+  {
+   "i": 27,
+   "word": "dangerous",
+   "t": 7.43
+  },
+  {
+   "i": 28,
+   "word": "enough",
+   "t": 7.71
+  },
+  {
+   "i": 29,
+   "word": "to",
+   "t": 7.98
+  },
+  {
+   "i": 30,
+   "word": "need",
+   "t": 8.26
+  },
+  {
+   "i": 31,
+   "word": "a",
+   "t": 8.53
+  },
+  {
+   "i": 32,
+   "word": "light,",
+   "t": 8.81
+  },
+  {
+   "i": 33,
+   "word": "and",
+   "t": 9.08
+  },
+  {
+   "i": 34,
+   "word": "soft",
+   "t": 9.36
+  },
+  {
+   "i": 35,
+   "word": "enough",
+   "t": 9.63
+  },
+  {
+   "i": 36,
+   "word": "to",
+   "t": 9.91
+  },
+  {
+   "i": 37,
+   "word": "be",
+   "t": 10.18
+  },
+  {
+   "i": 38,
+   "word": "a",
+   "t": 10.46
+  },
+  {
+   "i": 39,
+   "word": "terrible",
+   "t": 10.73
+  },
+  {
+   "i": 40,
+   "word": "place",
+   "t": 11.01
+  },
+  {
+   "i": 41,
+   "word": "to",
+   "t": 11.28
+  },
+  {
+   "i": 42,
+   "word": "put",
+   "t": 11.56
+  },
+  {
+   "i": 43,
+   "word": "one.",
+   "t": 11.83
+  },
+  {
+   "i": 44,
+   "word": "There",
+   "t": 12.11
+  },
+  {
+   "i": 45,
+   "word": "was",
+   "t": 12.39
+  },
+  {
+   "i": 46,
+   "word": "no",
+   "t": 12.66
+  },
+  {
+   "i": 47,
+   "word": "handy",
+   "t": 12.94
+  },
+  {
+   "i": 48,
+   "word": "rock",
+   "t": 13.21
+  },
+  {
+   "i": 49,
+   "word": "to",
+   "t": 13.49
+  },
+  {
+   "i": 50,
+   "word": "build",
+   "t": 13.76
+  },
+  {
+   "i": 51,
+   "word": "on.",
+   "t": 14.04
+  },
+  {
+   "i": 52,
+   "word": "A",
+   "t": 14.31
+  },
+  {
+   "i": 53,
+   "word": "ship",
+   "t": 14.59
+  },
+  {
+   "i": 54,
+   "word": "could",
+   "t": 14.86
+  },
+  {
+   "i": 55,
+   "word": "go",
+   "t": 15.14
+  },
+  {
+   "i": 56,
+   "word": "aground",
+   "t": 15.41
+  },
+  {
+   "i": 57,
+   "word": "there,",
+   "t": 15.69
+  },
+  {
+   "i": 58,
+   "word": "but",
+   "t": 15.96
+  },
+  {
+   "i": 59,
+   "word": "the",
+   "t": 16.24
+  },
+  {
+   "i": 60,
+   "word": "sand",
+   "t": 16.51
+  },
+  {
+   "i": 61,
+   "word": "couldn't",
+   "t": 16.79
+  },
+  {
+   "i": 62,
+   "word": "carry",
+   "t": 17.06
+  },
+  {
+   "i": 63,
+   "word": "the",
+   "t": 17.34
+  },
+  {
+   "i": 64,
+   "word": "weight",
+   "t": 17.61
+  },
+  {
+   "i": 65,
+   "word": "of",
+   "t": 17.89
+  },
+  {
+   "i": 66,
+   "word": "a",
+   "t": 18.17
+  },
+  {
+   "i": 67,
+   "word": "stone",
+   "t": 18.44
+  },
+  {
+   "i": 68,
+   "word": "tower.",
+   "t": 18.72
+  },
+  {
+   "i": 69,
+   "word": "A",
+   "t": 18.99
+  },
+  {
+   "i": 70,
+   "word": "sailor",
+   "t": 19.27
+  },
+  {
+   "i": 71,
+   "word": "might",
+   "t": 19.54
+  },
+  {
+   "i": 72,
+   "word": "have",
+   "t": 19.82
+  },
+  {
+   "i": 73,
+   "word": "asked,",
+   "t": 20.09
+  },
+  {
+   "i": 74,
+   "word": "what",
+   "t": 20.37
+  },
+  {
+   "i": 75,
+   "word": "happens",
+   "t": 20.64
+  },
+  {
+   "i": 76,
+   "word": "when",
+   "t": 20.92
+  },
+  {
+   "i": 77,
+   "word": "a",
+   "t": 21.19
+  },
+  {
+   "i": 78,
+   "word": "storm",
+   "t": 21.47
+  },
+  {
+   "i": 79,
+   "word": "gets",
+   "t": 21.74
+  },
+  {
+   "i": 80,
+   "word": "hold",
+   "t": 22.02
+  },
+  {
+   "i": 81,
+   "word": "of",
+   "t": 22.29
+  },
+  {
+   "i": 82,
+   "word": "it?",
+   "t": 22.57
+  },
+  {
+   "i": 83,
+   "word": "Mitchell",
+   "t": 22.84
+  },
+  {
+   "i": 84,
+   "word": "proposed",
+   "t": 23.12
+  },
+  {
+   "i": 85,
+   "word": "a",
+   "t": 23.39
+  },
+  {
+   "i": 86,
+   "word": "light",
+   "t": 23.67
+  },
+  {
+   "i": 87,
+   "word": "on",
+   "t": 23.94
+  },
+  {
+   "i": 88,
+   "word": "iron",
+   "t": 24.22
+  },
+  {
+   "i": 89,
+   "word": "legs",
+   "t": 24.5
+  },
+  {
+   "i": 90,
+   "word": "that",
+   "t": 24.77
+  },
+  {
+   "i": 91,
+   "word": "would",
+   "t": 25.05
+  },
+  {
+   "i": 92,
+   "word": "go",
+   "t": 25.32
+  },
+  {
+   "i": 93,
+   "word": "down",
+   "t": 25.6
+  },
+  {
+   "i": 94,
+   "word": "into",
+   "t": 25.87
+  },
+  {
+   "i": 95,
+   "word": "the",
+   "t": 26.15
+  },
+  {
+   "i": 96,
+   "word": "sand.",
+   "t": 26.42
+  },
+  {
+   "i": 97,
+   "word": "He'd",
+   "t": 26.7
+  },
+  {
+   "i": 98,
+   "word": "already",
+   "t": 26.97
+  },
+  {
+   "i": 99,
+   "word": "patented",
+   "t": 27.25
+  },
+  {
+   "i": 100,
+   "word": "a",
+   "t": 27.52
+  },
+  {
+   "i": 101,
+   "word": "way",
+   "t": 27.8
+  },
+  {
+   "i": 102,
+   "word": "to",
+   "t": 28.07
+  },
+  {
+   "i": 103,
+   "word": "screw",
+   "t": 28.35
+  },
+  {
+   "i": 104,
+   "word": "the",
+   "t": 28.62
+  },
+  {
+   "i": 105,
+   "word": "legs",
+   "t": 28.9
+  },
+  {
+   "i": 106,
+   "word": "into",
+   "t": 29.17
+  },
+  {
+   "i": 107,
+   "word": "place.",
+   "t": 29.45
+  },
+  {
+   "i": 108,
+   "word": "Men",
+   "t": 29.72
+  },
+  {
+   "i": 109,
+   "word": "walked",
+   "t": 30.0
+  },
+  {
+   "i": 110,
+   "word": "round",
+   "t": 30.28
+  },
+  {
+   "i": 111,
+   "word": "a",
+   "t": 30.55
+  },
+  {
+   "i": 112,
+   "word": "capstan,",
+   "t": 30.83
+  },
+  {
+   "i": 113,
+   "word": "turning",
+   "t": 31.1
+  },
+  {
+   "i": 114,
+   "word": "one",
+   "t": 31.38
+  },
+  {
+   "i": 115,
+   "word": "pile",
+   "t": 31.65
+  },
+  {
+   "i": 116,
+   "word": "after",
+   "t": 31.93
+  },
+  {
+   "i": 117,
+   "word": "another.",
+   "t": 32.2
+  },
+  {
+   "i": 118,
+   "word": "From",
+   "t": 32.48
+  },
+  {
+   "i": 119,
+   "word": "above,",
+   "t": 32.75
+  },
+  {
+   "i": 120,
+   "word": "the",
+   "t": 33.03
+  },
+  {
+   "i": 121,
+   "word": "finished",
+   "t": 33.3
+  },
+  {
+   "i": 122,
+   "word": "legs",
+   "t": 33.58
+  },
+  {
+   "i": 123,
+   "word": "looked",
+   "t": 33.85
+  },
+  {
+   "i": 124,
+   "word": "thin.",
+   "t": 34.13
+  },
+  {
+   "i": 125,
+   "word": "The",
+   "t": 34.4
+  },
+  {
+   "i": 126,
+   "word": "sailor",
+   "t": 34.68
+  },
+  {
+   "i": 127,
+   "word": "could",
+   "t": 34.95
+  },
+  {
+   "i": 128,
+   "word": "still",
+   "t": 35.23
+  },
+  {
+   "i": 129,
+   "word": "point",
+   "t": 35.5
+  },
+  {
+   "i": 130,
+   "word": "at",
+   "t": 35.78
+  },
+  {
+   "i": 131,
+   "word": "them",
+   "t": 36.06
+  },
+  {
+   "i": 132,
+   "word": "and",
+   "t": 36.33
+  },
+  {
+   "i": 133,
+   "word": "say,",
+   "t": 36.61
+  },
+  {
+   "i": 134,
+   "word": "that's",
+   "t": 36.88
+  },
+  {
+   "i": 135,
+   "word": "all",
+   "t": 37.16
+  },
+  {
+   "i": 136,
+   "word": "you've",
+   "t": 37.43
+  },
+  {
+   "i": 137,
+   "word": "got",
+   "t": 37.71
+  },
+  {
+   "i": 138,
+   "word": "between",
+   "t": 37.98
+  },
+  {
+   "i": 139,
+   "word": "the",
+   "t": 38.26
+  },
+  {
+   "i": 140,
+   "word": "light",
+   "t": 38.53
+  },
+  {
+   "i": 141,
+   "word": "and",
+   "t": 38.81
+  },
+  {
+   "i": 142,
+   "word": "the",
+   "t": 39.08
+  },
+  {
+   "i": 143,
+   "word": "sea?",
+   "t": 39.36
+  },
+  {
+   "i": 144,
+   "word": "In",
+   "t": 39.63
+  },
+  {
+   "i": 145,
+   "word": "1840,",
+   "t": 39.91
+  },
+  {
+   "i": 146,
+   "word": "the",
+   "t": 40.18
+  },
+  {
+   "i": 147,
+   "word": "Wyre",
+   "t": 40.46
+  },
+  {
+   "i": 148,
+   "word": "light",
+   "t": 40.73
+  },
+  {
+   "i": 149,
+   "word": "came",
+   "t": 41.01
+  },
+  {
+   "i": 150,
+   "word": "on",
+   "t": 41.28
+  },
+  {
+   "i": 151,
+   "word": "off",
+   "t": 41.56
+  },
+  {
+   "i": 152,
+   "word": "Fleetwood.",
+   "t": 41.83
+  },
+  {
+   "i": 153,
+   "word": "The",
+   "t": 42.11
+  },
+  {
+   "i": 154,
+   "word": "lantern",
+   "t": 42.39
+  },
+  {
+   "i": 155,
+   "word": "stood",
+   "t": 42.66
+  },
+  {
+   "i": 156,
+   "word": "high",
+   "t": 42.94
+  },
+  {
+   "i": 157,
+   "word": "above",
+   "t": 43.21
+  },
+  {
+   "i": 158,
+   "word": "the",
+   "t": 43.49
+  },
+  {
+   "i": 159,
+   "word": "water.",
+   "t": 43.76
+  },
+  {
+   "i": 160,
+   "word": "Waves",
+   "t": 44.04
+  },
+  {
+   "i": 161,
+   "word": "could",
+   "t": 44.31
+  },
+  {
+   "i": 162,
+   "word": "roll",
+   "t": 44.59
+  },
+  {
+   "i": 163,
+   "word": "right",
+   "t": 44.86
+  },
+  {
+   "i": 164,
+   "word": "between",
+   "t": 45.14
+  },
+  {
+   "i": 165,
+   "word": "the",
+   "t": 45.41
+  },
+  {
+   "i": 166,
+   "word": "legs.",
+   "t": 45.69
+  },
+  {
+   "i": 167,
+   "word": "Here",
+   "t": 45.96
+  },
+  {
+   "i": 168,
+   "word": "is",
+   "t": 46.24
+  },
+  {
+   "i": 169,
+   "word": "the",
+   "t": 46.51
+  },
+  {
+   "i": 170,
+   "word": "trick.",
+   "t": 46.79
+  },
+  {
+   "i": 171,
+   "word": "At",
+   "t": 47.06
+  },
+  {
+   "i": 172,
+   "word": "the",
+   "t": 47.34
+  },
+  {
+   "i": 173,
+   "word": "bottom",
+   "t": 47.61
+  },
+  {
+   "i": 174,
+   "word": "of",
+   "t": 47.89
+  },
+  {
+   "i": 175,
+   "word": "each",
+   "t": 48.17
+  },
+  {
+   "i": 176,
+   "word": "pile",
+   "t": 48.44
+  },
+  {
+   "i": 177,
+   "word": "was",
+   "t": 48.72
+  },
+  {
+   "i": 178,
+   "word": "a",
+   "t": 48.99
+  },
+  {
+   "i": 179,
+   "word": "broad",
+   "t": 49.27
+  },
+  {
+   "i": 180,
+   "word": "screw",
+   "t": 49.54
+  },
+  {
+   "i": 181,
+   "word": "blade.",
+   "t": 49.82
+  },
+  {
+   "i": 182,
+   "word": "The",
+   "t": 50.09
+  },
+  {
+   "i": 183,
+   "word": "sand",
+   "t": 50.37
+  },
+  {
+   "i": 184,
+   "word": "sat",
+   "t": 50.64
+  },
+  {
+   "i": 185,
+   "word": "on",
+   "t": 50.92
+  },
+  {
+   "i": 186,
+   "word": "top",
+   "t": 51.19
+  },
+  {
+   "i": 187,
+   "word": "of",
+   "t": 51.47
+  },
+  {
+   "i": 188,
+   "word": "it.",
+   "t": 51.74
+  },
+  {
+   "i": 189,
+   "word": "Pull",
+   "t": 52.02
+  },
+  {
+   "i": 190,
+   "word": "on",
+   "t": 52.29
+  },
+  {
+   "i": 191,
+   "word": "the",
+   "t": 52.57
+  },
+  {
+   "i": 192,
+   "word": "pile,",
+   "t": 52.84
+  },
+  {
+   "i": 193,
+   "word": "and",
+   "t": 53.12
+  },
+  {
+   "i": 194,
+   "word": "that",
+   "t": 53.39
+  },
+  {
+   "i": 195,
+   "word": "buried",
+   "t": 53.67
+  },
+  {
+   "i": 196,
+   "word": "blade",
+   "t": 53.94
+  },
+  {
+   "i": 197,
+   "word": "has",
+   "t": 54.22
+  },
+  {
+   "i": 198,
+   "word": "a",
+   "t": 54.5
+  },
+  {
+   "i": 199,
+   "word": "whole",
+   "t": 54.77
+  },
+  {
+   "i": 200,
+   "word": "mass",
+   "t": 55.05
+  },
+  {
+   "i": 201,
+   "word": "of",
+   "t": 55.32
+  },
+  {
+   "i": 202,
+   "word": "sand",
+   "t": 55.6
+  },
+  {
+   "i": 203,
+   "word": "resisting",
+   "t": 55.87
+  },
+  {
+   "i": 204,
+   "word": "it.",
+   "t": 56.15
+  },
+  {
+   "i": 205,
+   "word": "The",
+   "t": 56.42
+  },
+  {
+   "i": 206,
+   "word": "sandbank",
+   "t": 56.7
+  },
+  {
+   "i": 207,
+   "word": "became",
+   "t": 56.97
+  },
+  {
+   "i": 208,
+   "word": "the",
+   "t": 57.25
+  },
+  {
+   "i": 209,
+   "word": "anchor.",
+   "t": 57.52
+  }
+ ],
+ "sentences": [
+  {
+   "text": "A blind engineer screwed a lighthouse into a sandbank.",
+   "start": 0.0,
+   "end": 2.48
+  },
+  {
+   "text": "You see, in the 1830s, Alexander Mitchell had a problem that had sunk plenty of ships.",
+   "start": 2.48,
+   "end": 6.88
+  },
+  {
+   "text": "Sandbanks were dangerous enough to need a light, and soft enough to be a terrible place to put one.",
+   "start": 6.88,
+   "end": 12.11
+  },
+  {
+   "text": "There was no handy rock to build on.",
+   "start": 12.11,
+   "end": 14.31
+  },
+  {
+   "text": "A ship could go aground there, but the sand couldn't carry the weight of a stone tower.",
+   "start": 14.31,
+   "end": 18.99
+  },
+  {
+   "text": "A sailor might have asked, what happens when a storm gets hold of it?",
+   "start": 18.99,
+   "end": 22.84
+  },
+  {
+   "text": "Mitchell proposed a light on iron legs that would go down into the sand.",
+   "start": 22.84,
+   "end": 26.7
+  },
+  {
+   "text": "He'd already patented a way to screw the legs into place.",
+   "start": 26.7,
+   "end": 29.72
+  },
+  {
+   "text": "Men walked round a capstan, turning one pile after another.",
+   "start": 29.72,
+   "end": 32.48
+  },
+  {
+   "text": "From above, the finished legs looked thin.",
+   "start": 32.48,
+   "end": 34.4
+  },
+  {
+   "text": "The sailor could still point at them and say, that's all you've got between the light and the sea?",
+   "start": 34.4,
+   "end": 39.63
+  },
+  {
+   "text": "In 1840, the Wyre light came on off Fleetwood.",
+   "start": 39.63,
+   "end": 42.11
+  },
+  {
+   "text": "The lantern stood high above the water.",
+   "start": 42.11,
+   "end": 44.04
+  },
+  {
+   "text": "Waves could roll right between the legs.",
+   "start": 44.04,
+   "end": 45.96
+  },
+  {
+   "text": "Here is the trick.",
+   "start": 45.96,
+   "end": 47.06
+  },
+  {
+   "text": "At the bottom of each pile was a broad screw blade.",
+   "start": 47.06,
+   "end": 50.09
+  },
+  {
+   "text": "The sand sat on top of it.",
+   "start": 50.09,
+   "end": 52.02
+  },
+  {
+   "text": "Pull on the pile, and that buried blade has a whole mass of sand resisting it.",
+   "start": 52.02,
+   "end": 56.42
+  },
+  {
+   "text": "The sandbank became the anchor.",
+   "start": 56.42,
+   "end": 57.8
+  }
+ ]
+}

@@ -145,7 +145,7 @@ export function buildVan() {
   R2.at(0.2).tap(() => [0.45 + (-0.36) * 0.85, VAN.FLOOR + 0.7 * 0.85, -0.82 + 0.3 * 0.85], [0.7, 1.5], { hand: 'R' });
 
   // flight 5: the officer walks up and hears the plan
-  OF.at(CUT.s5 - 0.2).stand({ at: [4.6, 0, 2.6], yaw: -1.6 }).then.walkTo(OFF_SPOT, { speed: 1.6, yaw: OFF_YAW });
+  OF.at(CUT.s5 - 0.2).stand({ at: [3.2, 0, 2.4], yaw: -1.6 }).then.walkTo(OFF_SPOT, { speed: 1.6, yaw: OFF_YAW });
   OF.at(CUT.s5 + 1.2).lookAt(R1, { dur: 2.4 });
   R1.at(CUT.s5 - 0.5).lookAt(OF, { dur: 3.2 });
   R1.at(W.officer - 0.3).pickUp(sleeve, { hand: 'L', grip: { pos: [0, 0.05, 0.05], rot: [0, 0.4, 0] } });
@@ -160,7 +160,7 @@ export function buildVan() {
   R1.at(W.crew + 0.1).lookAt(() => ttP([-0.07, 0.15, 0]), { dur: 2.6 }).face('calm');
   R1.at(DROP5 - 0.55).tap(tip(0), [DROP5], { hand: 'L', after: 0.35 });
   R2.at(CUT.s5).lookAt(TXF, { dur: 30 });
-  R2.at(W.record).tap(() => [0.45 + (-0.18) * 0.85, VAN.FLOOR + 0.7 * 0.85, -0.82 + 0.3 * 0.85], [W.record + 0.35, W.anyway + 0.1], { hand: 'R' });
+  R2.at(W.record - 0.15).tap(() => [0.45 + (-0.18) * 0.85, VAN.FLOOR + 0.7 * 0.85, -0.82 + 0.3 * 0.85], [W.record + 0.2, W.anyway + 0.35], { hand: 'R' });
   R2.at(W.anyway + 0.4).lookAt(US, { dur: 1.6 }).face('smug');
   // "It was the Säkkijärvi Polka. The tune came round again. Then it came round again."
   R1.at(W.saekki).lookAt(US, { dur: 1.3 }).face('happy');

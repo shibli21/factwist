@@ -1,0 +1,65 @@
+  0.00 s   -30.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  exam room tone
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -25.0 dB  sfx100v2_loop_machine_03.ogg  chair bearing whirr (flight 1, spinning)
+  0.25 s   -17.0 dB  creak3.ogg  the chair creaks round
+  3.50 s   -27.0 dB  birds-isaiah658_0.ogg  airfield birds
+  3.70 s   -24.0 dB  footstep_concrete_000.ogg  footsteps on the path
+  4.04 s   -15.0 dB  drop_003.ogg  SAN FRANCISCO, 1926 label
+  4.12 s   -24.0 dB  footstep_concrete_001.ogg  footsteps on the path
+  4.54 s   -24.0 dB  footstep_concrete_002.ogg  footsteps on the path
+  4.96 s   -24.0 dB  footstep_concrete_003.ogg  footsteps on the path
+  5.38 s   -24.0 dB  footstep_concrete_004.ogg  footsteps on the path
+  5.80 s   -24.0 dB  footstep_concrete_000.ogg  footsteps on the path
+  6.22 s   -24.0 dB  footstep_concrete_001.ogg  footsteps on the path
+  6.64 s   -24.0 dB  footstep_concrete_002.ogg  footsteps on the path
+  7.06 s   -24.0 dB  footstep_concrete_003.ogg  footsteps on the path
+  7.54 s   -16.0 dB  Stationery_01.wav  pencil on the clipboard
+  7.88 s   -16.0 dB  drop_004.ogg  WILLIAM OCKER label
+  8.81 s   -15.0 dB  swish-9.wav  whip pan
+  8.90 s   -19.0 dB  sfx100v2_loop_machine_02.ogg  biplane engine drone (flight 3)
+  9.36 s   -14.0 dB  sfx100v2_air_01.ogg  into the cloud: the air goes grey and loud
+ 11.34 s   -16.0 dB  drop_001.ogg  TURNING label
+ 13.09 s   -16.0 dB  confirmation_002.ogg  FEELS LEVEL label
+ 13.50 s    -9.0 dB  sfx100v2_air_01.ogg  the spiral: wind screams in the wires
+ 14.42 s   -12.0 dB  impactPunch_heavy_001.ogg  pulled out, just in time
+ 15.17 s   -15.0 dB  swish-4.wav  whip pan
+ 15.26 s   -30.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  exam room tone
+ 15.74 s   -14.0 dB  beltHandle1.ogg  hand on the push handle
+ 15.94 s   -15.0 dB  creak1.ogg  the chair starts to turn
+ 16.14 s   -26.0 dB  sfx100v2_loop_machine_03.ogg  chair bearing whirr (flight 4)
+ 17.40 s   -15.0 dB  drop_002.ogg  CAN'T TELL label
+ 17.56 s   -15.0 dB  ogalaughter_2.ogg  the pilots laugh
+ 20.14 s   -15.0 dB  swish-7.wav  whip pan
+ 20.23 s   -28.0 dB  amb_outdoor1_loop.ogg  outdoor air at the hangar
+ 24.92 s   -17.0 dB  Stationery_01.wav  cardboard box on the bench
+ 25.22 s   -16.0 dB  drop_001.ogg  TURN NEEDLE label
+ 25.77 s   -14.0 dB  impactWood_light_001.ogg  the dial set down in the box
+ 26.14 s   -16.0 dB  drop_002.ogg  LIGHT label
+ 26.54 s   -15.0 dB  impactWood_light_003.ogg  the penlight set down in the box
+ 26.59 s    -9.0 dB  sfx100v2_switch_01.ogg  the light clicks on
+ 27.23 s   -30.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  exam room tone
+ 27.38 s   -14.0 dB  beltHandle1.ogg  hand on the push handle
+ 27.58 s   -15.0 dB  creak2.ogg  the chair starts to turn
+ 27.78 s   -26.0 dB  sfx100v2_loop_machine_03.ogg  chair bearing whirr (flight 6)
+ 28.96 s   -17.0 dB  erase_0.wav  the box turns see-through
+ 29.92 s   -16.0 dB  drop_001.ogg  TURNING LEFT label
+ 31.98 s   -13.0 dB  confirmation_001.ogg  LEFT label with its tick
+ 33.21 s   -15.0 dB  swish-3.wav  whip pan
+ 33.30 s   -20.0 dB  sfx100v2_air_01.ogg  air over the plains
+ 33.30 s   -20.0 dB  sfx100v2_loop_machine_02.ogg  biplane engine drone (flight 7)
+ 33.48 s   -16.0 dB  drop_003.ogg  1930 label
+ 35.60 s   -16.0 dB  drop_004.ogg  COVERED COCKPIT label
+ 36.33 s   -17.0 dB  erase_0.wav  the hood turns see-through
+ 38.37 s   -28.0 dB  sfx100v2_loop_ambient_01.ogg  showroom hum
+ 39.74 s   -16.0 dB  drop_001.ogg  label on 'ear'
+ 41.18 s   -27.0 dB  loop_bubbles_02.ogg  fluid in the loops
+ 41.38 s   -16.0 dB  drop_002.ogg  label on 'fluid'
+ 42.14 s   -23.0 dB  sfx100v2_loop_machine_03.ogg  the turntable turns
+ 43.28 s   -16.0 dB  drop_003.ogg  label on 'lags'
+ 44.08 s   -16.0 dB  confirmation_003.ogg  label on 'feel'
+ 45.00 s   -16.0 dB  drop_004.ogg  label on 'steady'
+ 45.78 s   -16.0 dB  drop_001.ogg  label on 'up'
+ 46.58 s   -16.0 dB  drop_002.ogg  label on 'slow'
+ 48.64 s   -16.0 dB  error_004.ogg  label on 'suddenly'
+ 50.64 s   -30.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  exam room tone
+ 50.64 s   -25.0 dB  sfx100v2_loop_machine_03.ogg  chair bearing whirr (flight 9)

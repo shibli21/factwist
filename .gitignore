@@ -54,3 +54,7 @@ research/*/agy/*
 # Test renders of the gym scenes (stickman sheets, action reel, place checks)
 engine/out-gym/
 engine/out-regress/
+
+# Over GitHub's 100 MB file limit: kept on disk only
+videos/014-bridge-elephants/out/final.mp4
+videos/024-boat-gatecrashed-navy/out/final.mp4

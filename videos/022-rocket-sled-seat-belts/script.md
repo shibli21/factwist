@@ -1,35 +1,35 @@
 # The Rocket Sled That Changed Car Safety
 
-Factwist video 022. Format: the mocked maker (a doctor tests the harness on himself). Hook formula: the baffling act ("An Air Force doctor strapped himself to a rocket sled to test a harness."), then "You see," in sentence two. 213 words (`voiceover.txt`, locked; the last line was corrected after the fact check from "the fastest man alive" to "the fastest man on Earth"). Narration: the locked Fenrir style (preset `fenrir`), not made yet: it is requested after 08:00 UTC on 2026-11-27. Title is 39 characters.
+Factwist video 022. Format: the mocked maker (a doctor tests the harness on himself). Hook formula: the baffling act ("An Air Force doctor strapped himself to a rocket sled to test a harness."), then "You see," in sentence two. 213 words (`voiceover.txt`, locked; the last line was corrected after the fact check from "the fastest man alive" to "the fastest man on Earth"). Narration: the locked Fenrir style (preset `fenrir`), one request; 51.22 s from first word to last (249 wpm, above the 215 to 220 house pace; kept, since the narration is locked). The transcript matches the script; it writes "40s", "632", "earth", "and cars" and hears "seat or harness" as "cedar harness" (the voice says it fast). Video length: 52.13 s (1564 frames at 30 fps). Title is 39 characters.
 
-**Status: phase 1 (picture built on estimated times).** Every time below and in `timing.json` is an estimate at 218 words a minute from `voiceover.txt`, first word at 0.0 s, no pauses: 58.6 s of speech, 59.13 s of video (1774 frames at 30 fps). In phase 2 the real word times from `sentence_times.json` replace `W` and `CUT`, and `frames` comes from `narrate.py`.
+**Status: phase 2.** `W` and `CUT` in `timing.json` are the real word times from `sentence_times.json`; "thirty-two" is placed at 31.55 s inside the transcriber's single "632" token (30.68 to 32.02 s). Joins fall in the gaps between sentences.
 
-## Beats (estimated times)
+## Beats (real times from `sentence_times.json`)
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 3.85 | An Air Force doctor strapped himself to a rocket sled to test a harness. | 1 Muroc: he pulls the straps down and clicks the buckle; out to the rockets and the rails |
-| Setup | 3.85 to 8.53 | You see, in the late forties, John Stapp was testing what happened to pilots in a crash. | 2 lab: Stapp beside a crashed cockpit |
-| Stakes | 8.53 to 14.04 | A pilot might survive the force of a sudden stop and still die if his seat or harness gave way. | 2 lab: the cockpit held; the seat tore loose, the strap snapped |
-| Mockery | 14.04 to 19.27 | An officer pointed to the test dummy. That's what we put on the sled, Doctor. Stapp climbed aboard himself. | 3 Muroc: the officer, the dummy, Stapp climbs in |
-| Escalation | 19.27 to 22.02 | Out in the California desert, he rode again and again. | 3 Muroc: buckled; the rockets fire and the sled tears off |
-| Escalation | 22.02 to 28.62 | He broke his wrist. He kept riding. The dummy could tell him how hard the sled stopped. It couldn't tell him what he felt. | 4 lab (later): the cast; the dummy's dial; his own chest |
-| The final test | 28.62 to 36.06 | Then in December 1954, in New Mexico, the officer watched him buckle up again. In five seconds the sled hit six hundred and thirty-two miles an hour. | 5 Holloman: the blockhouse, the buckle, the run |
-| Payoff | 36.06 to 41.83 | It stopped in under a second and a half. Stapp was still in his seat. For a while, he couldn't see. | 5 Holloman: the water brake; his eyes shut |
-| Mechanism reveal | 41.83 to 52.29 | Here is why the straps mattered. When the sled stopped, his body wanted to keep going. The harness held him back across several strong parts of his body at once. His seat stayed put, and so did he. | 6 reveal: the x-ray model |
-| Aftermath | 52.29 to 56.15 | His sight came back. He went on to push for seat belts in cars. | 7 drive: his eyes open; the convertible |
-| Last line | 56.15 to 58.62 | The fastest man on Earth wanted you strapped in. | 7 drive: the buckle clicks |
+| Hook | 0.00 to 3.30 | An Air Force doctor strapped himself to a rocket sled to test a harness. | 1 Muroc: he pulls the straps down and clicks the buckle; out to the rockets and the rails |
+| Setup | 3.76 to 7.22 | You see, in the late forties, John Stapp was testing what happened to pilots in a crash. | 2 lab: Stapp beside a crashed cockpit |
+| Stakes | 7.74 to 11.98 | A pilot might survive the force of a sudden stop and still die if his seat or harness gave way. | 2 lab: the cockpit held; the seat tore loose, the strap snapped |
+| Mockery | 12.30 to 16.26 | An officer pointed to the test dummy. That's what we put on the sled, Doctor. Stapp climbed aboard himself. | 3 Muroc: the officer, the dummy, Stapp climbs in |
+| Escalation | 16.64 to 19.34 | Out in the California desert, he rode again and again. | 3 Muroc: buckled; the rockets fire and the sled tears off |
+| Escalation | 19.62 to 24.82 | He broke his wrist. He kept riding. The dummy could tell him how hard the sled stopped. It couldn't tell him what he felt. | 4 lab (later): the cast; the dummy's dial; his own chest |
+| The final test | 25.04 to 32.92 | Then in December 1954, in New Mexico, the officer watched him buckle up again. In five seconds the sled hit six hundred and thirty-two miles an hour. | 5 Holloman: the blockhouse, the buckle, the run |
+| Payoff | 33.06 to 37.44 | It stopped in under a second and a half. Stapp was still in his seat. For a while, he couldn't see. | 5 Holloman: the water brake; his eyes shut |
+| Mechanism reveal | 37.64 to 46.58 | Here is why the straps mattered. When the sled stopped, his body wanted to keep going. The harness held him back across several strong parts of his body at once. His seat stayed put, and so did he. | 6 reveal: the x-ray model |
+| Aftermath | 46.76 to 49.04 | His sight came back. He went on to push for seat belts in cars. | 7 drive: his eyes open; the convertible |
+| Last line | 49.32 to 51.50 | The fastest man on Earth wanted you strapped in. | 7 drive: the buckle clicks on "strapped" |
 
 ## Rulebook check
 
 - Hook: 14 words, a concrete baffling act, first word at 0.0 s, no intro.
-- "You see," opens the setup at about 3.9 s; the stakes ("still die if his seat or harness gave way") by about 14 s.
-- Doubter: the officer and his line (about 14 to 18 s, dramatised); escalation: the broken wrist and "he kept riding" (about 22 to 24 s).
-- Physical payoff: the 632 mph run and the stop in under a second and a half (about 33 to 38 s); he cannot see (about 40 s).
-- Mechanism reveal in the last quarter (from about 41.8 s of 59.1), in-world: an x-ray model of the sled with the harness taking the load.
-- Last line: 9 words, ends about 0.5 s before the video does. No outro, no call to action.
-- 213 words (target 210 to 230); estimated 59.1 s (target 55 to 70).
-- 7 place visits (target 6 to 10) and 6 joins, fewer than the 8 to 12 a 60 s video usually has; like 005, the words fall into seven long flights. Flight 5 (13 s) carries the run, the stop and the blindness in one continuous move, because the place and the time do not change.
+- "You see," opens the setup at 3.76 s; the stakes ("still die if his seat or harness gave way") by 12 s.
+- Doubter: the officer and his line (12.3 to 15.0 s, dramatised); escalation: the broken wrist and "he kept riding" (19.6 to 21.2 s).
+- Physical payoff: the 632 mph run and the stop in under a second and a half (29.3 to 35.0 s); he cannot see (36.4 s).
+- Mechanism reveal from 37.6 s of 52.1 (the last 28%), in-world: an x-ray model of the sled with the harness taking the load.
+- Last line: 9 words, ends 0.6 s before the video does. No outro, no call to action.
+- 213 words (target 210 to 230); 52.1 s, under the 55 to 70 s target, because the take runs at 249 wpm.
+- 7 place visits (target 6 to 10) and 6 joins, fewer than the 8 to 12 a 60 s video usually has; like 005, the words fall into seven long flights. Flight 5 (12.6 s) carries the run, the stop and the blindness in one continuous move, because the place and the time do not change.
 - Title: "The Rocket Sled That Changed Car Safety", 39 characters.
 
 ## Fact map
@@ -81,12 +81,12 @@ Checked 2026-11-26 (see `facts.md`). Pages were fetched and read, not taken from
 | # | Place | From (s) | Join in | What the camera does |
 |---|---|---|---|---|
 | 1 | muroc | 0.00 | cut | Close on Stapp in the seat as he pulls both straps down and clicks the buckle; back and up past the rockets to the rails |
-| 2 | lab | 3.80 | whip | The workshop; on Stapp at his name; along the crashed cockpit; into the cockpit; the torn-out seat and the snapped strap |
-| 3 | muroc | 13.98 | whip | Across the track to the officer, the dummy and Stapp; Stapp walks to the sled and climbs in; buckled; the rockets fire and the camera rides beside the sled |
-| 4 | lab (later) | 21.97 | flash | The cast on his wrist; he gets up and crosses to the dummy; its dial; his own chest |
-| 5 | holloman | 28.57 | whip | The officer at the blockhouse; Stapp buckles up; the rockets fire; beside the sled to 632 mph; the water brake; round to his face, eyes shut |
-| 6 | reveal | 41.78 | flash | Round the x-ray model as it rolls and stops; the red ghost of his body slides forward; the straps pull it back; the seat bolts |
-| 7 | drive | 52.24 | flash | Close on his shut eyes, they open; back to the convertible; he shows the belt; in on the buckle as it clicks |
+| 2 | lab | 3.55 | whip | The workshop; on Stapp at his name; along the crashed cockpit; into the cockpit; the torn-out seat and the snapped strap |
+| 3 | muroc | 12.15 | whip | Across the track to the officer, the dummy and Stapp; Stapp walks to the sled and climbs in; buckled; the rockets fire and the camera rides beside the sled |
+| 4 | lab (later) | 19.50 | flash | The cast on his wrist; he gets up and crosses to the dummy; its dial; his own chest |
+| 5 | holloman | 24.94 | whip | The officer at the blockhouse; Stapp buckles up; the rockets fire; beside the sled to 632 mph; the water brake; round to his face, eyes shut |
+| 6 | reveal | 37.55 | flash | Round the x-ray model as it rolls and stops; the red ghost of his body slides forward; the straps pull it back; the seat bolts |
+| 7 | drive | 46.68 | flash | Close on his shut eyes, they open; back to the convertible; he shows the belt; in on the buckle as it clicks |
 
 ## Place cards
 

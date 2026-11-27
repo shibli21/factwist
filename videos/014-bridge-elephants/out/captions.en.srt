@@ -1,103 +1,115 @@
 1
-00:00:00,000 --> 00:00:04,190
-He marched twenty-one elephants across the Brooklyn Bridge to prove it would not fall.
+00:00:00,000 --> 00:00:03,530
+He marched twenty-one elephants across the Brooklyn Bridge, to prove it would not fall.
 
 2
-00:00:04,740 --> 00:00:09,450
+00:00:03,700 --> 00:00:07,870
 You see, in May 1883, New York opened the longest suspension bridge in the world.
 
 3
-00:00:09,820 --> 00:00:11,250
+00:00:08,060 --> 00:00:09,610
 Many people did not trust it.
 
 4
-00:00:11,000 --> 00:00:14,470
+00:00:09,660 --> 00:00:12,290
 Six days later, a holiday crowd packed the bridge stairs.
 
 5
-00:00:14,960 --> 00:00:15,630
+00:00:12,460 --> 00:00:13,250
 A woman fell.
 
 6
-00:00:16,340 --> 00:00:18,010
+00:00:13,660 --> 00:00:15,330
 Someone screamed that the bridge was falling.
 
 7
-00:00:18,640 --> 00:00:20,550
+00:00:15,580 --> 00:00:17,610
 In the crush to get off, twelve people died.
 
 8
-00:00:21,380 --> 00:00:22,350
-Nothing was wrong with the bridge.
+00:00:17,780 --> 00:00:18,910
+The bridge itself was fine.
 
 9
-00:00:22,100 --> 00:00:23,790
-Showman P.
+00:00:18,820 --> 00:00:19,810
+But the fear stayed.
 
 10
-00:00:23,540 --> 00:00:23,990
-T.
+00:00:19,880 --> 00:00:20,550
+Showman P.
 
 11
-00:00:23,880 --> 00:00:25,970
-Barnum had offered to walk his star elephant across.
+00:00:20,300 --> 00:00:20,770
+T.
 
 12
-00:00:26,420 --> 00:00:27,230
-He was turned down.
+00:00:20,700 --> 00:00:22,790
+Barnum offered to walk his star elephant across.
 
 13
-00:00:27,620 --> 00:00:29,830
-A year later, the answer was yes.
+00:00:22,960 --> 00:00:23,730
+He was turned down.
 
 14
-00:00:30,680 --> 00:00:36,730
-On the night of May 17, 1884, twenty-one elephants and seventeen camels walked from Manhattan to Brooklyn.
+00:00:23,680 --> 00:00:24,930
+A circus stunt, on a bridge?
 
 15
-00:00:37,220 --> 00:00:39,550
-At the back came Jumbo, his giant star.
+00:00:25,140 --> 00:00:26,910
+A year later, the answer was yes.
 
 16
-00:00:39,980 --> 00:00:40,870
-Thousands watched.
+00:00:26,660 --> 00:00:32,110
+On the night of May 17, 1884, twenty-one elephants and seventeen camels set off from Manhattan.
 
 17
-00:00:41,660 --> 00:00:42,090
-Nothing broke.
+00:00:32,380 --> 00:00:33,290
+Thousands watched.
 
 18
-00:00:42,620 --> 00:00:44,330
-It was great advertising for his circus.
+00:00:33,540 --> 00:00:35,810
+At the back came Jumbo, Barnum's giant star.
 
 19
-00:00:44,840 --> 00:00:46,710
-But the bridge really was that strong.
+00:00:35,920 --> 00:00:37,150
+The crowd held its breath.
 
 20
-00:00:46,460 --> 00:00:47,750
-Here is why.
+00:00:37,160 --> 00:00:37,790
+Nothing broke.
 
 21
-00:00:48,340 --> 00:00:49,770
-It hangs from four main cables.
+00:00:37,880 --> 00:00:39,650
+It was great advertising for the circus.
 
 22
-00:00:50,200 --> 00:00:53,050
-Each one is a bundle of more than five thousand steel wires.
+00:00:39,660 --> 00:00:41,450
+But the bridge really was that strong.
 
 23
-00:00:53,480 --> 00:00:57,470
-Its designer, John Roebling, planned it about six times as strong as it needed to be.
+00:00:41,200 --> 00:00:42,150
+Here is why.
 
 24
-00:00:58,000 --> 00:01:00,150
-Then a supplier was caught slipping in bad wire.
+00:00:42,180 --> 00:00:46,250
+It hangs from four main cables, each a bundle of more than five thousand steel wires.
 
 25
-00:01:00,660 --> 00:01:04,850
-So Roebling's son, Washington, added about one hundred and fifty wires to every cable.
+00:00:46,460 --> 00:00:49,370
+Its designer planned it about six times as strong as it needed to be.
 
 26
-00:01:05,220 --> 00:01:08,830
-Today, it still carries about one hundred thousand vehicles a day.
+00:00:49,420 --> 00:00:51,650
+Then a supplier was caught slipping in bad wire.
+
+27
+00:00:51,400 --> 00:00:54,830
+So the builders added about one hundred and fifty wires to every cable.
+
+28
+00:00:54,880 --> 00:00:56,350
+The bridge was never the danger.
+
+29
+00:00:56,100 --> 00:00:57,270
+The panic was.

@@ -1,34 +1,36 @@
 # Why Pilots Can't Trust Their Ears
 
-Factwist video 026. Format: the mocked maker (a pilot whose own senses fail him, doubted by other pilots). Hook formula: the baffling act ("He sat in a spinning chair with his eyes shut, and thought it had stopped."). 217 words (`voiceover.txt`, locked; corrected after the fact check: "Now the surgeon spun him in a chair"). Narration: the locked Fenrir style (preset `fenrir`), one request, **not made yet** (it is due after 08:00 UTC on 2026-11-27). Title is 33 characters.
+Factwist video 026. Format: the mocked maker (a pilot whose own senses fail him, doubted by other pilots). Hook formula: the baffling act ("He sat in a spinning chair with his eyes shut, and thought it had stopped."). 217 words (`voiceover.txt`, locked; corrected after the fact check: "Now the surgeon spun him in a chair"). Title is 33 characters.
 
-**All times in this file and in `timing.json` are estimates** (phase 1 of the builder brief): 217 words at 218 words a minute from 0.0 s, so 59.72 s of speech and `frames` = round((217 / 218 x 60 + 0.5) x 30) = 1807 (60.23 s). Phase 2 puts the real word times from `sentence_times.json` into `W` and `CUT` (the key names are tied to words), keeps the `frames` that `narrate.py` sets, and re-checks every beat.
+Narration: one Gemini request in the locked Fenrir style (made 2026-11-27, checked by the orchestrator); 52.46 s from first word to last, so about 248 words a minute. Video length: 53.37 s (1601 frames at 30 fps, set by `narrate.py`). The transcriber writes "spiraled", "He felt" and "When you feel"; spelling and hearing only.
 
-Status: phase 1 (picture built on estimated times, no sound yet).
+Status: picture built on the real word times (phase 2); sound cue sheet written and checked with `mix.py --wav-only`; the full render is queued centrally.
 
-## Beats (estimated times)
+## Beats (real times from `sentence_times.json`)
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 4.05 | He sat in a spinning chair with his eyes shut, and thought it had stopped. | 1 exam room: the chair spins, the camera locks on and he seems still |
-| Setup | 4.13 to 8.90 | You see, in 1926, at an Army airfield in San Francisco, a flight surgeon was testing William Ocker. | 2 Crissy Field: crane down to the surgeon walking Ocker in |
-| Stakes (the old fright) | 9.08 to 16.10 | The pilot had once flown into a cloud. His turn needle showed a turn. His body said he was level. He nearly spiralled into the ground. | 3 sky: into the cloud, the needle, his calm face, the spiral out over farmland |
-| The test | 16.24 to 22.40 | Now the surgeon spun him in a chair. Ocker couldn't tell whether it was moving. He'd felt that same thing in the plane. | 4 exam room: the push, the shrug |
-| Mockery | 22.57 to 27.70 | Other pilots doubted his answer. Trust a needle over your own body? Ocker had a way to show them. | 5 hangar: two pilots laugh |
-| Escalation | 27.80 to 30.95 | He put a turn needle and a little light in a shoebox. | 5 hangar bench: needle and light into the box |
-| Payoff | 31.10 to 38.40 | The surgeon spun him again. This time there was nothing to see but the needle. Eyes on the needle, Ocker called the direction as the chair turned. | 6 exam room: the box goes see-through on the needle; he points the right way |
-| Proof | 38.53 to 43.90 | Years later, he flew across several states in a covered cockpit. The instruments were his only view of the turn. | 7 sky, 1930: the hooded biplane; the hood goes see-through |
-| Mechanism reveal | 44.04 to 57.40 | Here is why. Your inner ear has tiny loops filled with fluid. When a turn starts, the fluid lags, and you feel the motion. In a steady turn, it catches up. Slow the turn down and the fluid keeps moving. Suddenly it feels like you're turning the other way. | 8 reveal: the x-ray head on a turntable, the loops, the beads and the flap |
-| Last line | 57.52 to 59.72 | The chair was spinning. His ears said otherwise. | 9 exam room: spinning, then locked on, he looks perfectly still |
+| Hook | 0.00 to 3.24 | He sat in a spinning chair with his eyes shut, and thought it had stopped. | 1 exam room: the chair spins past, then the camera locks on and he seems still |
+| Setup | 3.74 to 8.72 | You see, in 1926, at an Army airfield in San Francisco, a flight surgeon was testing William Ocker. | 2 Crissy Field: crane down to the surgeon walking Ocker in |
+| Stakes (the old fright) | 9.08 to 15.02 | The pilot had once flown into a cloud. His turn needle showed a turn. His body said he was level. He nearly spiralled into the ground. | 3 sky: into the cloud, the needle, his calm face, the spiral out over farmland |
+| The test | 15.50 to 19.96 | Now the surgeon spun him in a chair. Ocker couldn't tell whether it was moving. He'd felt that same thing in the plane. | 4 exam room: the push, the shrug |
+| Mockery | 20.50 to 24.70 | Other pilots doubted his answer. Trust a needle over your own body? Ocker had a way to show them. | 5 hangar: two pilots laugh |
+| Escalation | 24.92 to 27.12 | He put a turn needle and a little light in a shoebox. | 5 hangar bench: needle and light into the box |
+| Payoff | 27.34 to 33.12 | The surgeon spun him again. This time there was nothing to see but the needle. Eyes on the needle, Ocker called the direction as the chair turned. | 6 exam room: the box goes see-through on the needle; he points the right way |
+| Proof | 33.48 to 38.24 | Years later, he flew across several states in a covered cockpit. The instruments were his only view of the turn. | 7 sky, 1930: the hooded biplane; the hood goes see-through |
+| Mechanism reveal | 38.50 to 50.50 | Here is why. Your inner ear has tiny loops filled with fluid. When a turn starts, the fluid lags, and you feel the motion. In a steady turn, it catches up. Slow the turn down and the fluid keeps moving. Suddenly it feels like you're turning the other way. | 8 reveal: the x-ray head on a turntable, the loops, the beads and the flap |
+| Last line | 50.78 to 52.46 | The chair was spinning. His ears said otherwise. | 9 exam room: spinning, then locked on, he looks perfectly still |
+
+Joins (CUT, in the gaps between sentences): s2 3.50, s3 8.90, s4 15.26, s5 20.23, s6 27.23, s7 33.30, s8 38.37, s9 50.64, end 53.37.
 
 ## Rulebook check
 
-- Hook: 15 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," opens the setup at about 4.1 s; the stakes (the near crash) by 16 s.
-- Mockery: the documented doubt of other pilots, with one dramatised line ("Trust a needle over your own body?") at about 24 s.
-- Escalation and payoff: the shoebox (28 s) and the second spin (31 to 38 s); the covered-cockpit flight as proof (38.5 s).
-- Mechanism reveal in the last quarter (from 44 s of 60.2), inside the world: a see-through head on a turntable with the inner ear in it.
-- Last line: 8 words, ends about 0.5 s before the video does. No outro, no call to action.
-- 217 words (target 210 to 230); about 60.2 s (target 55 to 70) at the estimated pace.
+- Hook: 15 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," opens the setup at 3.74 s; the stakes (the near crash) by 15 s.
+- Mockery: the documented doubt of other pilots, with one dramatised line ("Trust a needle over your own body?") at 21.9 s.
+- Escalation and payoff: the shoebox (24.9 s) and the second spin (27.3 to 33.1 s); the covered-cockpit flight as proof (33.5 s).
+- Mechanism reveal from 38.5 s of 53.4 (the last 28%), inside the world: a see-through head on a turntable with the inner ear in it.
+- Last line: 8 words, ends 0.9 s before the video does. No outro, no call to action.
+- 217 words (target 210 to 230). The take runs at about 248 words a minute (target 215 to 220), so the video is 53.4 s, under the 55 to 70 s target; kept, since the narration is locked.
 - 9 place visits (target 6 to 10), 8 joins (target 8 to 12): cut, flash, whip, whip, whip, flash, whip, flash, flash.
 - Title: "Why Pilots Can't Trust Their Ears", 33 characters ("Why Humans Can't [Simple Task]" pattern).
 
@@ -76,11 +78,13 @@ Checked 2026-11-26 (see `facts.md`; pages fetched and read).
 
 ## Places (cards)
 
+Times in the cards below are word names (`W`), so they follow the real narration.
+
 ### Place: exam room (flights 1, 4, 6, 9) — `places/exam.js`
 - **Purpose:** the hero set. The spinning chair, the test, the second test with the box, the last line.
 - **Hero prop:** the Barany-type chair (`props.js baranyChair`): cast-iron foot with bolts and a brass ring, enamelled column with brass bands, brass bearing bell, a turn counter, a brake pedal; the turning part: hub, leather seat and back with brass buttons, a headrest on a bent bracket, wooden arms on steel posts, a ribbed footrest, a push handle with a wooden grip, a brass BÁRÁNY plate. Its angle is a pure function of t (`SPIN`, keyed speeds integrated exactly): spinning in flights 1 and 9, pushed into a spin in 4 and 6.
 - **People:** Ocker (flight jacket, white scarf) sits in the chair's turning group, eyes shut. Flight 1: smirk on "thought". Flight 4: shrug on "couldn't", worried from "felt". Flight 6: the shoebox at his eyes in both hands; on "called" his left hand lets go and points to his left (the way the chair turns) and he speaks. The surgeon (white coat, glasses, moustache, head mirror, a stopwatch): stands behind the handle, pushes it on "spun" and "spun again", walks out past the camera's circle, nods on the call.
-- **Flight:** the camera circles the chair's axis (`orbitAngle`): free, then locked to the chair, so Ocker stands still while the room turns behind him. 1: from a near-still camera (the chair visibly spins) to locked on from "eyes shut". 4: a slow orbit on the push, locked from "chair". 6: locked from the spin-up, round to over his left shoulder for "nothing to see but the needle" (the box fades to a see-through glow and the lit needle shows), back round to the front for the call. 9: the chair spins past, then locked for "his ears said otherwise".
+- **Flight:** the camera circles the chair's axis (`orbitAngle`): free, then locked to the chair, so Ocker stands still while the room turns behind him. 1: from a near-still camera (the chair visibly spins) to locked on from "thought". 4: a slow orbit on the push, locked from "chair". 6: locked from the spin-up, round to over his left shoulder for "nothing to see but the needle" (the box fades to a see-through glow and the lit needle shows), back round to the front for the call. 9: the chair spins past, then locked for "his ears said otherwise".
 - **Dressing:** four dressed walls (the camera sees them all): a sash window onto the field and bay, radiators, eye charts, an ear chart, a clock, a bookcase, shelves with jars and books; the desk with lamp, typewriter, telephone and papers; filing cabinets, a globe, a coat stand with a flight jacket, certificates, a bay map, photographs of biplanes; the door with its FLIGHT SURGEON plate, side chairs, a waste basket; an examination couch, a medicine cabinet, a beam scale, a sink and mirror; an instrument trolley, a stool, a rug, four pendant lamps, a checker linoleum floor.
 - **Light:** `EXAM`, a high warm sun as through skylights (walls and ceiling cast no shadow).
 - **Labels:** CAN'T TELL ("couldn't"), TURNING LEFT (by the box, on "needle"), LEFT with a tick ("direction").
@@ -112,8 +116,9 @@ Checked 2026-11-26 (see `facts.md`; pages fetched and read).
 - **Light:** a dark showroom with a cool key (`STAGE`).
 - **Labels:** INNER EAR, FLUID, FLUID LAGS, FEELS THE TURN, STEADY TURN, FEELS NOTHING, SLOWING DOWN, FEELS THE OTHER WAY, each on its word.
 
-## Checks (phase 1, 2026-11-26)
+## Checks
 
-- Still frames at half size: one a second over the whole video, plus stills at and between the beats of every flight, re-rendered after each fix. One 3 s motion test (frames 500 to 589, flight 4: the push, the spin-up, the lock-on, the shrug), six frames looked at.
-- Nobody has watched it in motion at full length; there is no sound yet.
-- Weak spots: the cockpit close-ups (flights 3 and 7) are cramped, the pilot's head fills a third of the frame and his face is seen from above under the hood; the over-the-box shot in flight 6 sees the box from above and beside, not his face; the field opening shows grass and hangars more than the bay; the hangar flight starts on the two pilots with Ocker out of frame; flight 1 shows the back of Ocker's head for about half a second at "spinning" (the chair turns past the camera); the reveal holds one close framing on the loops for about 10 s (the beads, flap, arrows and pills change, and the room wheels behind).
+- Phase 1 (estimated times): half-size stills one a second over the whole video and at and between the beats of every flight, re-rendered after each fix; one 3 s motion test (flight 4: the push, the spin-up, the lock-on, the shrug), six frames looked at.
+- Phase 2 (real times): half-size stills at every beat of every flight (64 frames), then flight 2 again after moving the surgeon to the camera side of Ocker and reframing its end. `mix.py --wav-only`: 65 sounds placed, -19.7 LUFS before the final -14 normalisation (the narration alone measures -19.8, so the voice leads), peak -0.9 dBFS, 53.37 s long.
+- Nobody has watched it in motion at full length or listened to the mix.
+- Weak spots: the cockpit close-ups (flights 3 and 7) are cramped, the pilot's head fills a third of the frame and under the hood it is seen from above; the box shot in flight 6 sees the see-through box from above and beside, not his face; the field opening shows grass and hangars more than the bay; the hangar flight opens on the two pilots with Ocker just out of frame; flight 1 shows the back of Ocker's head for about a second (0.4 to 1.4 s, on "spinning chair") as the chair turns past the camera; the reveal holds one close framing on the loops for about 9 s (the beads, flap, arrows and pills change, and the room wheels behind); the biplane engine is a library machine loop, not a propeller recording; the narration is fast (248 wpm) and the video is 53 s, under the 55 s floor.

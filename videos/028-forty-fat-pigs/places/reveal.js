@@ -169,15 +169,15 @@ export function buildReveal() {
 
   const shots = [
     { name: 'reveal: the mine under the corner; the fat, the fire, the cave-in, the fall', from: CUT.s9, to: CUT.s10, in: 'flash', mood: STAGE, shadow: 22,
-      T: [CUT.s9, 43.2, 45.4, 47.6, 49.4, 50.9, 52.3, CUT.s10],
+      T: [CUT.s9, W.fatPigs, W.fire, W.tunnel, W.caved + 0.6, W.blows, W.hang, CUT.s10],
       pos: [[30, 6, 32], [15.4, -2.9, 13.8], [14.0, -2.9, 13.4], [19, 0.5, 22], [26, 9, 28], [26.5, 11, 28.5], [30, 10, 34], [33, 10, 38]],
       look: [[11, -2.5, 5], [11.1, -3.5, 7.1], [10.0, -3.5, 7.0], [7, -1.6, 6], [7, 6, 6], [7, 8, 6], [6, 4, 6], [6, 2, 6]],
       fov: [36, 34, 34, 35, 36, 36, 37, 38], focus: [34, 7.8, 7.7, 20, 29, 30, 37.5, 42.6], K: 60, band: 0.05 },
   ];
   const labels = [
     ['PIG FAT', { at: [10.7, -2.8, 7.8], from: W.fatPigs, to: W.fire - 0.1, size: 0.055, rim: '#ffb0a8' }],
-    ['TIMBER PROPS', { at: [5.6, -1.4, 8.8], from: W.fire, to: W.tunnel - 0.1, size: 0.05 }],
-    ['TUNNEL', { at: [15, -1.3, 8.8], from: W.tunnel, to: W.stone, size: 0.055 }],
+    ['TIMBER PROPS', { at: [8.0, -1.4, 8.8], from: W.fire, to: W.tunnel - 0.1, size: 0.05 }],
+    ['TUNNEL', { at: [9.8, -1.2, 8.8], from: W.tunnel, to: W.stone, size: 0.055 }],
     ['STONE: FINE', { at: [12, 11.6, 8], from: W.blows, to: W.hang - 0.1, size: 0.05, icon: 'tick' }],
     ['NO SUPPORT', { at: [6.2, -0.6, 10], from: W.hang, to: CUT.s10 - 0.05, size: 0.058, icon: 'x', rim: '#ff6b5a' }],
   ];

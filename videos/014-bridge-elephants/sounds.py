@@ -85,8 +85,8 @@ m.place(RPG / "cloth4.ogg", W["turned"] - 0.3, -15, note="the official lifts the
 m.place(UI / "error_002.ogg", W["turned"] + 0.1, -11, note="NO")
 m.place(LIB / "supergeek-laughter/ogalaughter_2.ogg", W["circus"] - 0.15, -12, fade_out=0.4, length=1.4, note="the official laughs: a circus stunt?")
 m.place(RPG / "bookFlip1.ogg", W["yearLater"] + 0.05, -10, note="the calendar page flips to 1884")
-m.place(RPG / "bookFlip3.ogg", W["yes"] - 1.05, -14, note="the card turns over")
-m.place(UI / "confirmation_002.ogg", W["yes"] - 0.7, -10, note="YES")
+m.place(RPG / "bookFlip3.ogg", W["yes"] - 0.5, -14, note="the card turns over")
+m.place(UI / "confirmation_002.ogg", W["yes"] - 0.15, -10, note="YES")
 m.place(APPLAUSE, W["yes"] - 0.1, -26, fade_in=0.05, fade_out=0.4, length=CUT["s5"] - W["yes"] + 0.2, note="Barnum cheers (a few claps)")
 
 # ---- flight 5: the parade ----

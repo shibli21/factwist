@@ -1,34 +1,34 @@
 # The Forty Pigs That Broke a Castle
 
-Factwist video 028. Format: the mocked maker (siege engineering; the doubter is a rebel knight on the walls). Hook formula: the baffling act ("King John sent for forty fat pigs"), then "You see," in sentence two. 210 words (`voiceover.txt`, locked; sentence 20 corrected after the fact check to "After the fire, a tunnel under one corner caved in."). Narration: the locked Fenrir style (preset `fenrir`), one request, **not made yet**. Title: 34 characters.
+Factwist video 028. Format: the mocked maker (siege engineering; the doubter is a rebel knight on the walls). Hook formula: the baffling act ("King John sent for forty fat pigs"), then "You see," in sentence two. 210 words (`voiceover.txt`, locked; sentence 20 corrected after the fact check to "After the fire, a tunnel under one corner caved in."). Narration: the locked Fenrir style (preset `fenrir`), one request; 51.42 s from first word to last, 245 wpm (well above the 215 to 220 house pace; the narration is locked). Video length 52.1 s (1563 frames at 30 fps). Title: 34 characters.
 
-**Status: phase 1 (picture on estimated times).** Every time below is an ESTIMATE: 218 words a minute from `voiceover.txt`, first word at 0.0 s, 0.2752 s a word. Estimated length 57.80 s from first word to last; video 58.3 s (1749 frames at 30 fps). Phase 2 puts the real word times from `sentence_times.json` into `timing.json` (`W`, `CUT`); the `W` keys are named after their words so they can be retimed.
+Status: locked. Times below are the real ones from `sentence_times.json` (phase 2). The transcript matches the script except where the transcriber mishears: "40" for "forty", "For a while you like" for "Throw all you like", "as he run out of stones, as he's sending a supper" for "Has he run out of stones? Is he sending us supper?" (the orchestrator checked the take against the script).
 
-## Beats (estimated times)
+## Beats (real times from `sentence_times.json`)
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 3.58 | In the middle of a siege, King John sent for forty fat pigs. | 1 camp: a fat pig in a pen; the king points at it with his order; `40 FAT PIGS` |
-| Setup | 3.58 to 8.81 | You see, in 1215, rebels were holding Rochester Castle in England. The king had come to take it back. | 2 castle: from the Medway over the bailey wall to the keep (`ROCHESTER, 1215`, `REBELS`), round to the king's camp |
-| Stakes | 8.81 to 10.73 | His men hurled stones at the castle. | 3 camp: an engine throws |
-| False alarm | 10.73 to 15.69 | But the defenders still had the great stone tower, and it was strong enough to give them hope. | 4 castle: stones bounce off the keep (`GREAT TOWER`); up the south face |
-| Mockery | 15.69 to 20.37 | A rebel knight looked down from the wall. Throw all you like. This tower isn't going anywhere. | 4 castle: the knight in the crenel, waves at the camp, slaps the merlon |
-| Escalation | 20.37 to 23.12 | The defenders fell back into the tower and held on. | 5 hall: they run in, the door is shut and barred |
-| Escalation | 23.12 to 30.55 | Then, late in November, the king sent his order. He wanted the fattest pigs, the sort least fit to eat. And he wanted them brought to Rochester. | 6 camp: the king dictates, the clerk writes and seals (`25 NOVEMBER 1215`, `THE FATTEST PIGS`, `LEAST FIT TO EAT`); pigs come up the road |
-| Doubter doubles down | 30.55 to 34.95 | The knight looked out again. Has he run out of stones? Is he sending us supper? | 7 castle: the knight jokes and laughs |
-| Disaster | 34.95 to 37.43 | Then a corner of the tower came crashing down. | 7 castle: pull back; the south-east corner falls |
-| Aftermath | 37.43 to 41.56 | The defenders drew back behind an inner wall, with rubble where the corner had been. | 8 hall: behind the arcade (`INNER WALL`); rubble and sky where the corner was |
-| Mechanism reveal | 41.56 to 53.39 | Here is why the king wanted fat pigs. The fat was fuel for a fire beneath the tower. After the fire, a tunnel under one corner caved in. The stone could stand up to blows from outside. It couldn't hang in thin air. | 9 reveal: the cut-open mine (`PIG FAT`, `TIMBER PROPS`, `TUNNEL`, `STONE: FINE`, `NO SUPPORT`) |
-| Repair | 53.39 to 55.87 | The castle was repaired. That corner was rebuilt round. | 10 round: masons finish the round tower (`REBUILT ROUND`) |
-| Last line | 55.87 to 57.80 | One corner still gives the game away. | 11 round: today; a visitor points at it (`THE ROUND CORNER`) |
+| Hook | 0.00 to 2.94 | In the middle of a siege, King John sent for forty fat pigs. | 1 camp: a fat pig in a pen; the king points at it with his order; `40 FAT PIGS` |
+| Setup | 3.38 to 7.86 | You see, in 1215, rebels were holding Rochester Castle in England. The king had come to take it back. | 2 castle: from the Medway over the bailey wall to the keep (`ROCHESTER, 1215`, `REBELS`), round to the king's camp |
+| Stakes | 8.04 to 9.52 | His men hurled stones at the castle. | 3 camp: an engine throws |
+| False alarm | 9.86 to 13.54 | But the defenders still had the great stone tower, and it was strong enough to give them hope. | 4 castle: stones bounce off the keep (`GREAT TOWER`); up the south face |
+| Mockery | 13.86 to 17.64 | A rebel knight looked down from the wall. Throw all you like. This tower isn't going anywhere. | 4 castle: the knight in the crenel, waves at the camp, slaps the merlon |
+| Escalation | 17.94 to 20.04 | The defenders fell back into the tower and held on. | 5 hall: they run in, the door is shut and barred |
+| Escalation | 20.38 to 26.72 | Then, late in November, the king sent his order. He wanted the fattest pigs, the sort least fit to eat. And he wanted them brought to Rochester. | 6 camp: the king dictates, the clerk writes and seals (`25 NOVEMBER 1215`, `THE FATTEST PIGS`, `LEAST FIT TO EAT`); pigs come up the road |
+| Doubter doubles down | 27.26 to 30.38 | The knight looked out again. Has he run out of stones? Is he sending us supper? | 7 castle: the knight jokes and laughs |
+| Disaster | 30.74 to 32.58 | Then a corner of the tower came crashing down. | 7 castle: pull back; the south-east corner falls |
+| Aftermath | 33.02 to 36.12 | The defenders drew back behind an inner wall, with rubble where the corner had been. | 8 hall: behind the arcade (`INNER WALL`); rubble and sky where the corner was |
+| Mechanism reveal | 36.44 to 47.10 | Here is why the king wanted fat pigs. The fat was fuel for a fire beneath the tower. After the fire, a tunnel under one corner caved in. The stone could stand up to blows from outside. It couldn't hang in thin air. | 9 reveal: the cut-open mine (`PIG FAT`, `TIMBER PROPS`, `TUNNEL`, `STONE: FINE`, `NO SUPPORT`) |
+| Repair | 47.34 to 49.40 | The castle was repaired. That corner was rebuilt round. | 10 round: masons finish the round tower (`REBUILT ROUND`) |
+| Last line | 49.78 to 51.42 | One corner still gives the game away. | 11 round: today; a visitor points at it (`THE ROUND CORNER`) |
 
 ## Rulebook check
 
-- Hook: 13 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," at 3.6 s.
-- Doubter: the rebel knight mocks at 16 to 20 s and doubles down at 31 to 35 s; the disaster lands at about 36 s (target about 45 s; this story's payoff comes early and the reveal is long).
-- Mechanism reveal in the last quarter (from 41.6 s of 58.3), as a built, cut-open diorama in the world.
-- Last line: 7 words, ends about 0.5 s before the video does. No outro, no call to action.
-- 210 words (target 210 to 230); estimated 57.8 s at 218 wpm (target 55 to 70).
+- Hook: 13 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," at 3.4 s.
+- Doubter: the rebel knight mocks at 13.9 to 17.6 s and doubles down at 27.3 to 30.4 s; the disaster lands at 30.9 to 32.1 s (target about 45 s of 60; this story's payoff comes early and the reveal is long).
+- Mechanism reveal from 36.4 s of 52.1, as a built, cut-open diorama in the world.
+- Last line: 7 words, ends 0.7 s before the video does. No outro, no call to action.
+- 210 words (target 210 to 230); 52.1 s, under the 55 to 70 s target because the take runs at 245 wpm.
 - 11 place visits and 10 joins (targets 6 to 10 and 8 to 12): camp, castle, camp, castle, hall, camp, castle, hall, reveal, round, round. The two `round` flights are back to back on purpose: the time jumps from the 1220s to today (a flash join).
 - Title "The Forty Pigs That Broke a Castle", 34 characters.
 
@@ -70,19 +70,19 @@ From `facts.md` (checked 2026-11-26; English Heritage and Historic England pages
 
 ## Shot list (eleven flights, one per place visit)
 
-| # | Place | From (est.) | Join in | What the camera does |
+| # | Place | From (s) | Join in | What the camera does |
 |---|---|---|---|---|
 | 1 | camp | 0.00 | cut | close on a pig's face through the pen gate; back and up past the king pointing; tilt to the engines |
-| 2 | castle | 3.50 | whip | over the Medway toward the bailey wall and keep; swing south to the king's camp |
-| 3 | camp | 8.73 | whip | beside an engine as the gunner gives the word and the arm whips over |
-| 4 | castle | 10.65 | whip | low on the south face as stones bounce off; crane up the face to the knight in his crenel |
-| 5 | hall | 20.30 | whip | push in down the hall as the defenders run in and the door is barred |
-| 6 | camp | 23.05 | flash | in on the king's table, over the parchment, then round to the road and the pigs |
-| 7 | castle | 30.48 | flash | in front of the knight while he jokes; a fast pull back to the south-east; the corner falls |
-| 8 | hall | 37.36 | cut | at the arcade on the defenders' faces, then round to the open corner |
-| 9 | reveal | 41.48 | flash | wide on the cut-open diorama, down into the tunnel, out and up to the corner as it sags, is hit and falls |
-| 10 | round | 53.32 | flash | round the scaffold at the top of the new round tower |
-| 11 | round | 55.80 | flash | low on the visitors, then up and round to the three square corners and the round one |
+| 2 | castle | 3.16 | whip | over the Medway toward the bailey wall and keep; swing south to the king's camp |
+| 3 | camp | 7.95 | whip | beside an engine as the gunner gives the word and the arm whips over |
+| 4 | castle | 9.69 | whip | low on the south face as stones bounce off; crane up the face to the knight in his crenel |
+| 5 | hall | 17.79 | whip | push in down the hall as the defenders run in and the door is barred |
+| 6 | camp | 20.21 | flash | in on the king's table, over the parchment, then round to the road and the pigs |
+| 7 | castle | 26.99 | flash | in front of the knight while he jokes; a fast pull back to the south-east; the corner falls |
+| 8 | hall | 32.80 | cut | at the arcade on the defenders' faces, then round to the open corner |
+| 9 | reveal | 36.28 | flash | wide on the cut-open diorama, down into the tunnel, out and up to the corner as it sags, is hit and falls |
+| 10 | round | 47.22 | flash | round the scaffold at the top of the new round tower |
+| 11 | round | 49.59 | flash | low on the visitors, then up and round to the three square corners and the round one |
 
 ## Place cards
 

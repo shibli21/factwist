@@ -152,15 +152,15 @@ export function buildReveal() {
   const shots = [
     { name: 'reveal: the blunt nose shoves the air all at once; the long nose pushes it aside gradually', from: CUT.s7, to: CUT.s8, in: 'flash', mood: STAGE, shadow: 16, hazeD: 0.01,
       T: [CUT.s7, W.trick + 0.2, W.blunt + 0.3, W.allAtOnce + 0.2, W.travels, W.pressureWave + 0.15, W.tapered - 0.3, W.pushes + 0.1, W.gradually, CUT.s8],
-      pos: [[-10, 9, 1.5], [-8.5, 8.5, 3.0], [6.5, 7.5, ZA + 7.5], [7.5, 7.2, ZA + 7.2], [17, 7.2, ZA + 7.0], [L + 5, 6.8, ZA + 7.2], [L + 3, 8.5, 2], [16.5, 7.0, -ZA + 7.6], [4, 7.0, -ZA + 7.6], [-5.2, 6.8, -ZA + 7.4]],
-      look: [[11, 0.6, 0], [11, 0.8, 0], [0, 1.2, ZA], [2.5, 1.2, ZA], [11, 1.2, ZA], [L - 1, 1.2, ZA], [L + 0.5, 1.2, -ZA], [19.5, 1.2, -ZA], [8.4, 1.2, -ZA], [-0.5, 1.2, -ZA]],
+      pos: [[-10, 9, 1.5], [-8.5, 8.5, 3.0], [6.5, 7.5, ZA + 7.5], [7.5, 7.2, ZA + 7.2], [17, 7.2, ZA + 7.0], [L + 5, 6.8, ZA + 7.2], [L + 3, 8.5, 2], [16.5, 7.0, -ZA + 7.6], [6.2, 7.0, -ZA + 7.6], [-5.2, 6.8, -ZA + 7.4]],
+      look: [[11, 0.6, 0], [11, 0.8, 0], [0, 1.2, ZA], [2.5, 1.2, ZA], [11, 1.2, ZA], [L - 1, 1.2, ZA], [L + 0.5, 1.2, -ZA], [19.5, 1.2, -ZA], [10.6, 1.2, -ZA], [-0.5, 1.2, -ZA]],
       fov: [36, 35, 32, 32, 32, 32, 34, 32, 32, 32], focus: [22, 20, 11.7, 11.2, 11.3, 11.5, 9.2, 11.5, 11.4, 11.0], K: [30, 30, 35, 35, 35, 35, 35, 35, 35, 35], band: 0.06 },
   ];
   const labels = [
     ['BLUNT NOSE', { at: (t) => [noseA(t) - 0.6, Y + 2.0, ZA], from: W.blunt, to: W.tunnel - 0.2, size: 0.05, rim: '#ff8a5a' }],
     ['PRESSURE WAVE', { at: [L - 0.6, Y + 2.9, ZA], from: W.pressureWave - 0.05, to: W.tapered - 0.5, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
     ['TAPERED NOSE', { at: (t) => [noseB(t) + 1.2, Y + 2.0, -ZA], from: W.tapered - 0.05, to: W.gradually, size: 0.05, rim: '#5ff0ff' }],
-    ['GENTLER', { at: [-0.6, Y + 2.8, -ZA], from: OUT_B + 0.05, to: CUT.s8 - 0.03, size: 0.06, icon: 'tick', rim: '#49d67c' }],
+    ['GENTLER', { at: [1.2, Y + 2.6, -ZA], from: W.wave2, to: CUT.s8 - 0.03, size: 0.06, icon: 'tick', rim: '#49d67c' }],
   ];
   return { g, shots, labels, update(t) { for (const f of timed) f(t); } };
 }

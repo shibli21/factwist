@@ -129,10 +129,10 @@ export function buildSalon() {
   cond.at(W.bigger - 0.3).point([SLATE.x + 0.05, 1.3, SLATE.z + 0.1], { hand: 'L', hold: 1.4 });
   cond.at(W.friend).lookAt(volt, { dur: 1.2 });
   cond.at(W.group).lookAt([0.3, 1.6, 6], { dur: 1 }).nod(2).face('happy');
-  volt.at(25.0).walkTo([1.15, 0, -0.75], { speed: 1.6, yaw: -0.55 });
+  volt.at(W.friend - 1.75).walkTo([1.15, 0, -0.75], { speed: 1.6, yaw: -0.55 });
   volt.at(W.voltaire - 0.1).wave({ hand: 'R', dur: 1.0 }).lookAt([0.6, 1.6, 6], { dur: 1.4 });
-  fa.at(25.9).walkTo([-1.15, 0, -0.35], { speed: 1.9, yaw: 0.45 });
-  fb.at(26.0).walkTo([-0.45, 0, 0.25], { speed: 2.0, yaw: 0.2 });
+  fa.at(W.together - 1.6).walkTo([-1.15, 0, -0.35], { speed: 1.9, yaw: 0.45 });
+  fb.at(W.together - 2.0).walkTo([-0.45, 0, 0.25], { speed: 2.0, yaw: 0.2 });
   fa.at(W.together).cheer(0.9);
   fb.at(W.together + 0.1).lookAt(cond, { dur: 1 });
   // flight 9: Voltaire alone at the table with a ticket and a magnifying glass

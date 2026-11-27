@@ -1,6 +1,6 @@
 # YouTube upload: 014-bridge-elephants
 
-Files: `out/final.mp4` (1080x1920, 30 fps, 60.0 s, burned-in captions; the full render of this Glossy Toy remake is queued centrally, the `final.mp4` on disk until then is the old Painted Cel version), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 57.8 s, burned-in captions; the full render of this Glossy Toy remake is queued centrally, the `final.mp4` on disk until then is the old Painted Cel version), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (44 characters)
 
@@ -29,8 +29,8 @@ why 21 elephants crossed the brooklyn bridge, brooklyn bridge elephants, p t bar
 ## Thumbnail
 
 - Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
-- If it is missing, pick the frame at about 0:36 in the frame selector (Jumbo on the promenade, the crowd at the railing). It is the thumbnail's own moment (frame 1090).
-- Text: 21 *ELEPHANTS* / ON A BRIDGE. Made with `node tools/thumbnail.mjs 014-bridge-elephants --frame 1090 --text "21 *ELEPHANTS*|ON A BRIDGE"` (in `engine/`).
+- If it is missing, pick the frame at about 0:34 in the frame selector (Jumbo on the promenade, the crowd at the railing). It is the thumbnail's own moment (frame 1020).
+- Text: 21 *ELEPHANTS* / ON A BRIDGE. Made with `node tools/thumbnail.mjs 014-bridge-elephants --frame 1020 --text "21 *ELEPHANTS*|ON A BRIDGE"` (in `engine/`).
 
 ## Settings
 
@@ -41,7 +41,7 @@ why 21 elephants crossed the brooklyn bridge, brooklyn bridge elephants, p t bar
 
 ## Known faults (checked on stills, one frame a second and at each beat, and a 3 s motion test; nobody has watched it in motion at full length or listened to it)
 
-- The narration says "set off **for** Manhattan" where the script says "from Manhattan" (heard by `faster_whisper` `small.en`), and "Here's why" for "Here is why". The first is a wrong fact in the audio; see `script.md`.
+- The narration's transcript shows "Here's why" for "Here is why" and a few other small differences (see `script.md`); nobody has listened to the take.
 - The night flights sit at the low end of the house target (mean luma about 0.28 to 0.35) and the dark reveal below it (about 0.22 to 0.30).
 - The camels are simple shapes; the far crowds are small instanced figures with drawn faces.
 - No elephant trumpet and no scream (the library has neither).

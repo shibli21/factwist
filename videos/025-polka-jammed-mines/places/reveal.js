@@ -153,7 +153,7 @@ export function buildReveal() {
       fov: [40, 42, 42, 42, 42, 42, 40, 38, 36, 35], focus: [8.2, 10.6, 10.6, 10.6, 11.0, 10.0, 7.7, 6.1, 5.0, 4.5], K: 55, band: 0.06 },
   ];
   const labels = [
-    ['RADIO COMMAND', { at: [-3.6, 6.0, -1.8], from: W.command - 0.05, to: POLKA_T + 0.5, size: 0.055, rim: '#ff6b5a' }],
+    ['RADIO COMMAND', { at: [1.3, 6.0, -0.8], from: W.command - 0.05, to: W.broadcast - 0.45, size: 0.055, rim: '#ff6b5a' }],
     ['SÄKKIJÄRVI POLKA', { at: [ACCX - 0.3, 4.4, -1.8], from: POLKA_T + 0.15, to: W.signal, size: 0.05, rim: '#f6c35a' }],
     ['DROWNED OUT', { at: [0.4, 2.9, 0.6], from: W.through - 0.05, to: CUT.s9 - 0.05, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
   ];

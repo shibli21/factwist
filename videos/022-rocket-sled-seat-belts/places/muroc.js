@@ -21,12 +21,12 @@ const SUN = sunAt(MOOD.GOLDEN, 58, 24);
 const SUN_HI = sunAt(MOOD.GOLDEN, 40, 30);
 const WALK3 = W.doctor2 - 0.15; // Stapp sets off for the sled
 const BOARD = [1.2, -RAIL, -1.2]; // where he climbs in (sled space, far side)
-const FIRE_T = W.again - 0.25; // the rockets light
+const FIRE_T = W.aboard + 2.5; // the rockets light, once he is buckled (between "again" and "and")
 const ACC = 40; // m/s^2 down the track
 export const sledX = (t) => (t < FIRE_T ? 0 : 0.5 * ACC * (t - FIRE_T) ** 2);
 // the harness: open until his hands bring it down, buckled on "strapped" (flight 1); open again, then buckled after he climbs in (flight 3)
 const B1 = [W.strapped - 0.1, W.strapped + 0.75];
-const B3 = [W.aboard + 1.6, W.aboard + 2.05];
+const B3 = [WALK3 + 2.75, WALK3 + 3.25]; // walk (about 2 s), climb (0.6 s), then the straps
 const harnessK = (t) => {
   if (t < CUT.s2) return Math.min(1, Math.max(0, (t - B1[0]) / (B1[1] - B1[0])));
   if (t < CUT.s3) return 1;

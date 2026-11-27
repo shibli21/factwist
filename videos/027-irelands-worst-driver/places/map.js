@@ -201,8 +201,8 @@ export function buildMap() {
     // ONE flight: in from the south over the sea, past the plaque, down to the records in Dublin and the question mark
     { name: 'map: Ireland, 2007, the records held a puzzle', from: CUT.s2, to: CUT.s3, in: 'flash', mood: SUN, shadow: 22, hazeD: 0.006,
       T: [CUT.s2, W.y2007 + 0.2, W.records, CUT.s3],
-      pos: [[-1.0, 9.5, 16.0], [2.5, 7.0, 10.0], [REC[0] + 1.6, 3.2, REC[2] + 4.2], [REC[0] + 1.1, 2.3, REC[2] + 3.0]],
-      look: [[0, 0, 1.0], [2.5, 0.4, -1.0], [REC[0], 0.9, REC[2]], [REC[0], 1.05, REC[2]]],
+      pos: [[-1.0, 9.5, 16.0], [2.5, 7.0, 10.0], [REC[0] + 1.6, 3.2, REC[2] + 4.2], [REC[0] + 1.1, 2.55, REC[2] + 3.2]],
+      look: [[0, 0, 1.0], [2.5, 0.4, -1.0], [REC[0], 0.9, REC[2]], [REC[0], 1.3, REC[2]]],
       fov: [40, 38, 34, 32], focus: [17, 12, 4.8, 3.4], K: [30, 40, 70, 80], band: 0.05 },
     // ONE flight: high over the island, turning slowly, as the pins pop up from Cork round to Athlone
     { name: 'map: every new address, the same name', from: CUT.s5, to: CUT.s6, in: 'whip', dir: 1, mood: SUN, shadow: 26, hazeD: 0.006,

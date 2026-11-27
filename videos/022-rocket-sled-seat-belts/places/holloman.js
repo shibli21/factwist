@@ -149,8 +149,8 @@ export function buildHolloman() {
       adjust: (t, pos, look) => { const x = sledX(t) + over(t); pos.x += x; look.x += x; } },
   ];
   const labels = [
-    ['DECEMBER 1954', { at: [-2.4, 3.6, -9.0], from: W.december, to: W.watched - 0.2, size: 0.055 }],
-    ['NEW MEXICO', { at: [-2.4, 3.05, -9.0], from: W.newMexico, to: W.watched - 0.2, icon: 'dot', size: 0.05 }],
+    ['DECEMBER 1954', { at: [-2.4, 3.35, -9.0], from: W.december, to: W.watched - 0.2, size: 0.055 }],
+    ['NEW MEXICO', { at: [-2.4, 2.85, -9.0], from: W.newMexico, to: W.watched - 0.2, icon: 'dot', size: 0.05 }],
     ['632 MPH', { at: (t) => [sledX(t) + 0.6, RAIL + 2.6, 0], from: W.thirtyTwo, to: TB - 0.05, rim: '#ffb84a', size: 0.075 }],
     ['UNDER 1.5 SECONDS', { at: (t) => [sledX(t) + 0.8, RAIL + 2.7, 0], from: W.under, to: W.stapp3 - 0.1, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
   ];

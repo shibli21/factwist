@@ -213,9 +213,11 @@ export function buildStation() {
   chairB.rotation.y = -0.5;
   g.add(chairB);
   // the calendar: 2007 until the June flight, then JUNE 2007 (it changes behind the flash)
-  const calA = F.card(calendarTex('2007'), 0.36, 0.49, { rough: 0.8 }), calB = F.card(calendarTex('JUNE 2007'), 0.36, 0.49, { rough: 0.8 });
-  for (const c of [calA, calB]) { c.position.set(3.68, 1.95, ZB + 0.012); g.add(c); }
-  g.add(M(cyl(0.008, 0.02, 6), brass(0.2), { at: [3.68, 2.22, ZB + 0.012], rot: [Math.PI / 2, 0, 0], cast: false }));
+  // a standing desk calendar on the window desk
+  const CAL = [2.98, DB.h, -1.92];
+  const calA = F.card(calendarTex('2007'), 0.24, 0.33, { rough: 0.8 }), calB = F.card(calendarTex('JUNE 2007'), 0.24, 0.33, { rough: 0.8 });
+  for (const c of [calA, calB]) { c.position.set(CAL[0], CAL[1] + 0.175, CAL[2] + 0.012); c.rotation.x = -0.25; g.add(c); }
+  g.add(M(rbox(0.26, 0.35, 0.02, 0.006), paint('#1f6f4a', { roughness: 0.4 }), { at: [CAL[0], CAL[1] + 0.175, CAL[2]], rot: [-0.25, 0, 0] }), M(rbox(0.26, 0.02, 0.14, 0.006), paint('#1f6f4a', { roughness: 0.4 }), { at: [CAL[0], CAL[1] + 0.01, CAL[2] - 0.03] }));
 
   // ---- round the walls ----
   for (const [i, z] of [[1, -2.55], [2, -1.95], [3, -1.35]]) { const fc = F.filingCabinet({ seed: i, color: '#7d8a96' }); fc.position.set(X1 - 0.33, 0, z); fc.rotation.y = -Math.PI / 2; g.add(fc); }
@@ -325,7 +327,7 @@ export function buildStation() {
   const shots = [
     // ONE flight: on him typing, round to the screen as the same name fills it
     { name: 'station: the same name in the police computer', from: CUT.s4, to: CUT.s5, in: 'flash', mood: ROOM, shadow: 9, hazeD: 0.006,
-      T: [CUT.s4, 11.3, CUT.s5],
+      T: [CUT.s4, W.name + 0.3, CUT.s5],
       pos: [[0.35, 1.75, 1.8], [-0.35, 1.55, 0.75], [-0.98, 1.32, -0.62]],
       look: [[-0.9, 1.0, -1.45], [-0.6, 1.08, -1.4], [-0.38, 1.18, -1.3]],
       fov: [36, 34, 30], focus: [3.2, 2.0, 0.9], K: [40, 46, 60], band: 0.04 },
@@ -338,15 +340,15 @@ export function buildStation() {
     // ONE flight (June): the calendar, down to the note, back to the two of them, the card, the slip beside it
     { name: 'station, June: the note; Prawo Jazdy means driving licence; the slip beside the card', from: CUT.s7, to: CUT.s8, in: 'flash', mood: JUNE, shadow: 9, hazeD: 0.006,
       T: [CUT.s7, W.note, W.fifty2, W.prawo, W.driving, W.put + 0.4, W.card, CUT.s8],
-      pos: [[3.4, 1.92, -1.5], [2.75, 1.75, -0.45], [2.68, 1.5, -1.0], [2.28, 1.62, 2.4], [2.0, 1.55, 1.6], [1.9, 1.45, 0.9], [1.87, 1.72, -1.33], [1.87, 1.7, -1.36]],
-      look: [[3.68, 1.92, -3.2], [2.65, 0.95, -1.8], [2.64, 0.8, -1.8], [2.25, 1.22, -2.1], [1.95, 1.05, -1.95], [1.85, 0.92, -1.9], [1.87, 0.79, -1.8], [1.87, 0.79, -1.8]],
-      fov: [32, 34, 32, 36, 34, 33, 30, 30], focus: [1.75, 1.6, 0.95, 4.6, 3.6, 2.8, 1.04, 1.02], K: [40, 46, 60, 40, 44, 50, 70, 70], band: 0.05 },
+      pos: [[3.06, 1.25, -0.95], [2.75, 1.75, -0.45], [2.68, 1.5, -1.0], [2.28, 1.62, 2.4], [2.0, 1.55, 1.6], [1.9, 1.45, 0.9], [1.87, 1.72, -1.33], [1.87, 1.7, -1.36]],
+      look: [[3.03, 0.97, -1.92], [2.65, 0.95, -1.8], [2.64, 0.8, -1.8], [2.25, 1.22, -2.1], [1.95, 1.05, -1.95], [1.85, 0.92, -1.9], [1.87, 0.79, -1.8], [1.87, 0.79, -1.8]],
+      fov: [32, 34, 32, 36, 34, 33, 30, 30], focus: [0.92, 1.6, 0.95, 4.6, 3.6, 2.8, 1.04, 1.02], K: [40, 46, 60, 40, 44, 50, 70, 70], band: 0.05 },
   ];
   const labels = [
     ['SAME NAME', { at: [-0.4, 1.42, -1.3], from: W.name, to: CUT.s5 - 0.02, size: 0.05, rim: '#f6c35a' }],
     ['50+ IDENTITIES', { at: [2.64, 1.02, -1.8], from: W.fifty2, to: W.name2 + 0.4, size: 0.05, rim: '#f6c35a' }],
     ['PRAWO JAZDY', { at: [2.25, 2.15, -2.3], from: W.prawo, to: W.driving - 0.1, size: 0.055, rim: '#f6c35a' }],
-    ['= DRIVING LICENCE', { at: [1.96, 0.95, -1.6], from: W.driving, to: W.put + 0.3, size: 0.05, icon: 'tick' }],
+    ['= DRIVING LICENCE', { at: [2.2, 0.93, -1.5], from: W.driving, to: W.put + 0.3, size: 0.05, icon: 'tick' }],
   ];
   return {
     g, cast, shots, labels,

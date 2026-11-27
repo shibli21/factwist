@@ -148,18 +148,18 @@ export function buildField() {
   // the surgeon walks Ocker in from the planes along the path
   const SA = [5.0, 0, -3.8], SB = [2.6, 0, 0.0];
   const ock = add('ockA', OCKER, { at: SA, yaw: -0.6, face: 'calm' });
-  const sur = add('surA', SURGEON, { at: [SA[0] - 1.0, 0, SA[2] - 0.55], yaw: -0.6, face: 'calm' });
+  const sur = add('surA', SURGEON, { at: [SA[0] + 1.0, 0, SA[2] + 0.4], yaw: -0.6, face: 'calm' });
   const cb = clipboard();
   g.add(cb);
   cast.attach(cb, -10, sur.actor.sockets.handR, CLIP_GRIP);
   sur.at(-10).carry({ hand: 'R', carry: [0.42, -0.3, 0.52] });
   const WALK0 = CUT.s2 - 1.2;
-  ock.at(WALK0).walkTo(SB, { speed: 1.05, yaw: 0.3 });
-  sur.at(WALK0).walkTo([SB[0] - 1.05, 0, SB[2] - 0.35], { speed: 1.05, yaw: 0.85 });
+  ock.at(WALK0).walkTo(SB, { speed: 1.05, yaw: 0.45 });
+  sur.at(WALK0).walkTo([SB[0] + 1.0, 0, SB[2] + 0.45], { speed: 1.05, yaw: -0.45 });
   sur.at(WALK0).lookAt(ock, { dur: 3.2 });
   ock.at(WALK0).lookAt([0, 1.6, 12], { dur: 3 });
   sur.at(W.surgeon - 0.1).says(0.9);
-  sur.at(W.testing - 0.2).lookAt(cb, { dur: 1.2 }).write([SB[0] - 0.85, 1.0, SB[2] - 0.0], { hand: 'L', dur: 1.0 });
+  sur.at(W.testing - 0.2).lookAt(cb, { dur: 1.2 }).write([SB[0] + 0.85, 1.0, SB[2] + 0.75], { hand: 'L', dur: 1.0 });
   ock.at(W.testing).lookAt(sur, { dur: 1.2 }).nod(1);
   ock.at(W.ocker - 0.1).face('smug');
 
@@ -220,10 +220,10 @@ export function buildField() {
   ock2.at(W.put - 0.35).lookAt(DIAL0, { dur: 0.8 }).face('think');
   ock2.at(W.put - 0.2).pickUp(dial, { hand: 'R', dur: 0.35, grip: { pos: [0, 0, 0.03], rot: [0, 0, 0] } });
   ock2.at(W.turnNeedle + 0.15).lookAt(IN_DIAL, { dur: 1.0 }).putDown(dial, IN_DIAL, { hand: 'R', dur: 0.4, rot: [0, 0, 0] });
-  ock2.at(W.light - 1.0).lookAt(TORCH0, { dur: 0.6 });
-  ock2.at(W.light - 0.85).pickUp(torch, { hand: 'L', dur: 0.3, grip: { pos: [0, 0, 0.02], rot: [Math.PI / 2, 0, 0] } });
-  ock2.at(W.light - 0.1).lookAt(IN_TORCH, { dur: 1.0 }).putDown(torch, IN_TORCH, { hand: 'L', dur: 0.35, rot: [0, Math.PI, 0] });
-  const LIT = W.light + 0.3;
+  ock2.at(W.light - 0.55).lookAt(TORCH0, { dur: 0.5 });
+  ock2.at(W.light - 0.4).pickUp(torch, { hand: 'L', dur: 0.3, grip: { pos: [0, 0, 0.02], rot: [Math.PI / 2, 0, 0] } });
+  ock2.at(W.light + 0.05).lookAt(IN_TORCH, { dur: 1.0 }).putDown(torch, IN_TORCH, { hand: 'L', dur: 0.35, rot: [0, Math.PI, 0] });
+  const LIT = W.light + 0.45;
   ock2.at(LIT + 0.2).lookAt([HX + 0.4, 1.6, 6], { dur: 2 }).face('smug');
   timed.push((t) => {
     const k = t >= LIT ? 1 : 0;
@@ -246,8 +246,8 @@ export function buildField() {
   const shots = [
     { name: 'field: Crissy Field, 1926; the surgeon walks Ocker in', from: CUT.s2, to: CUT.s3, in: 'flash', mood: SUN_A, shadow: 22,
       T: [CUT.s2, W.y1926 + 0.1, W.sanFran, W.surgeon, W.ocker, CUT.s3],
-      pos: [[16, 13, 22], [12, 9, 18], [8.5, 5.0, 13], [5.6, 2.4, 8.2], [4.2, 1.75, 6.1], [3.9, 1.7, 5.6]],
-      look: [[8, 3, -40], [7, 2.2, -28], [5, 1.6, -10], [3.4, 1.25, -1.6], [2.3, 1.15, -0.2], [2.2, 1.15, 0]],
+      pos: [[16, 13, 22], [12, 9, 18], [8.5, 5.0, 13], [5.9, 2.4, 8.2], [4.8, 1.75, 6.3], [4.6, 1.7, 5.9]],
+      look: [[8, 3, -40], [7, 2.2, -28], [5, 1.6, -10], [3.6, 1.25, -1.4], [3.05, 1.15, 0.1], [3.0, 1.15, 0.2]],
       fov: [40, 38, 36, 34, 33, 33], focus: [40, 30, 17, 10.3, 6.3, 5.8], K: [260, 220, 160, 110, 90, 90], band: 0.04 },
     { name: 'field: pilots laugh; he puts a needle and a light in a shoebox', from: CUT.s5, to: CUT.s6, in: 'whip', dir: -1, mood: SUN_B, shadow: 10,
       T: [CUT.s5, W.trust, W.ownBody + 0.2, W.way, W.put, W.turnNeedle + 0.5, W.light, CUT.s6],
@@ -256,8 +256,8 @@ export function buildField() {
       fov: [38, 36, 36, 36, 34, 33, 33, 33], focus: [4.9, 4.4, 4.1, 3.9, 3.0, 2.5, 2.35, 2.3], K: [90, 90, 90, 80, 60, 50, 50, 50], band: 0.05 },
   ];
   const labels = [
-    ['SAN FRANCISCO, 1926', { at: [7, 4.5, -30], from: W.y1926, to: W.surgeon - 0.2, size: 0.06 }],
-    ['WILLIAM OCKER', { at: [SB[0] + 0.3, 2.25, SB[2]], from: W.ocker, to: CUT.s3 - 0.05, size: 0.05 }],
+    ['SAN FRANCISCO, 1926', { at: [4.5, 4.5, -30], from: W.y1926, to: W.surgeon - 0.2, size: 0.06 }],
+    ['WILLIAM OCKER', { at: [SB[0] - 0.1, 2.15, SB[2]], from: W.ocker, to: CUT.s3 - 0.05, size: 0.05 }],
     ['TURN NEEDLE', { at: [HX - 0.45, 1.2, 0.3], from: W.turnNeedle, to: W.light - 0.3, size: 0.045 }],
     ['LIGHT', { at: [HX + 0.45, 1.12, 0.35], from: W.light, to: CUT.s6 - 0.05, size: 0.05, rim: '#f6c35a' }],
   ];

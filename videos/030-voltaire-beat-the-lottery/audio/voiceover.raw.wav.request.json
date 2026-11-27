@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-27T08:09:10.451Z",
+  "request_id": "6f63aed2-74f8-42a0-b772-3b2a9c2877ee",
+  "text_sha256": "d09d4c30c75beba97fadca457b037788e37ad83886fd7cb2490d43eb5665f907",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY",
+      "fp": "cd19a480b2cb",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 309,
+    "candidatesTokenCount": 1879,
+    "totalTokenCount": 2188,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 309
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1879
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\030-voltaire-beat-the-lottery\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\030-voltaire-beat-the-lottery\\audio\\voiceover.raw.wav",
+  "sha256": "17fd8df5c209462bd87e512eb8ebbd343401252914ffaad68b5b1d6adf6a0941"
+}

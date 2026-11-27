@@ -30,9 +30,9 @@ const N1 = sunAt(NIGHT, 75, 34), N5 = sunAt(NIGHT, 60, 38), N8 = sunAt(NIGHT, 30
 export const SPEED = 1.4;
 const PATH = makePath([[-262, 0, 0], [-138, 0, 0], [-126, 0, -5.6], [-94, 0, -5.6], [-82, 0, 0], [82, 0, 0], [94, 0, 5.6], [126, 0, 5.6], [138, 0, 0], [262, 0, 0]]);
 // distance along the path of Jumbo (the last animal) at story time tau; tau = t in flights 5 and 8
-const PARADE_T = 37.1; // Jumbo reaches the place the flights were planned round at this story time
+const PARADE_T = 34.8; // Jumbo reaches the place the flights were planned round at this story time
 const sJ = (tau) => 186.5 + SPEED * (tau - PARADE_T);
-const TAU1 = -71.46; // flight 1 happens earlier: tau = t + TAU1 (the head of the line is coming out of the arch)
+const TAU1 = -73.78; // flight 1 happens earlier: tau = t + TAU1 (the head of the line is coming out of the arch)
 const tauOf = (t) => (t < CUT.s2 ? t + TAU1 : t);
 // the line, front to back: 21 elephants, 17 camels, then Jumbo
 const EL_GAP = 3.6, CA_GAP = 2.9;
@@ -153,7 +153,7 @@ export function buildPromenade() {
       T: [CUT.s5, W.twentyOne - 0.05, W.manhattan - 0.3, W.watched, W.jumbo + 0.05, W.held + 0.2, W.broke + 0.05, W.advertising + 0.4, W.really + 0.3, CUT.s6],
       pos: [[12, 21, 32], [-4, 5.6, 0.4], [-38, 4.8, 0.3], [-54, 4.2, 0.2], [-66.6, 2.9, 1.9], [-66.5, 5.6, 3.0], [-66.8, 1.2, 2.0], [-52.5, 3.9, 1.2], [-50, 9.5, 1.2], [-48, 14, 0.6]],
       look: [[-24, 3, 0], [-24, 2.2, 0], [-62, 1.7, -0.3], [-75, 1.6, -0.5], [-78.5, 2.5, -0.3], [-74.8, 1.1, -2.5], [-74.2, 1.25, -0.2], [-66, 4.0, 0], [-80, 14, 1.5], [-100, 22, 2]],
-      fov: [34, 36, 36, 36, 37, 36, 40, 36, 38, 38], focus: [48, 19, 22, 22, 11.9, 8.0, 7.6, 13.6, 30, 52], K: [40, 60, 60, 60, 70, 75, 75, 70, 50, 40], band: 0.04 },
+      fov: [34, 36, 36, 36, 37, 36, 40, 36, 38, 38], focus: [48, 6, 9, 22, 11.9, 8.0, 7.6, 13.6, 30, 52], K: [40, 35, 40, 60, 70, 75, 75, 70, 50, 40], band: 0.04 },
     // ONE flight: up and away over the river; the whole lit tower and the line on the deck
     { name: 'promenade: the bridge was never the danger, the panic was', from: CUT.s8, to: CUT.end, in: 'flash', mood: N8, shadow: 40, hazeD: 0.003,
       T: [CUT.s8, (CUT.s8 + CUT.end) / 2, CUT.end],

@@ -1,6 +1,6 @@
 # YouTube upload: 027-irelands-worst-driver
 
-Files: `out/final.mp4` (1080x1920, 30 fps, about 60 s, burned-in captions; the narration and the full render are not made yet), `out/thumbnail.jpg` (made in phase 2), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 55.8 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (33 characters)
 
@@ -28,8 +28,9 @@ prawo jazdy, the name that fooled irish police, ireland's worst driver, garda, i
 
 ## Thumbnail
 
-- Not made yet (phase 2, after the narration and the real timing). The plan: the hook's close frame of the slip on the car window with NAME: PRAWO JAZDY, or the station's two-shot with the slip held up; hook text such as "HE DIDN'T|*EXIST*".
-- The exact `node tools/thumbnail.mjs 027-irelands-worst-driver --frame N --text "..."` command (in `engine/`) goes here once it is made.
+- Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
+- If it is missing, pick the frame at about 0:01.3 in the frame selector (the officer on the pavement writing the ticket). It is the thumbnail's own moment (frame 40).
+- Text: HE NEVER / *EXISTED*. Made with `node tools/thumbnail.mjs 027-irelands-worst-driver --frame 40 --text "HE NEVER|*EXISTED*"` (in `engine/`). Frame 905 (the desk officer's worried face) was tried and not kept: no police or ticket in it.
 
 ## Settings
 
@@ -38,6 +39,10 @@ prawo jazdy, the name that fooled irish police, ireland's worst driver, garda, i
 - Visibility: not uploaded yet.
 - Pinned comment: source link https://www.irishtimes.com/news/dictionary-helps-crack-case-of-notorious-polish-serial-offender-1.702863 (The Irish Times, 2009: the letter, the "more than 50 separate entries", and where the words sit on the card).
 
-## Known faults
+## Known faults (checked on stills only; nobody has watched it in motion at full length or listened to the mix)
 
-- Phase 1 only: the picture is timed to estimated word times (218 wpm). Nobody has heard the narration, watched it in motion at full length or listened to a mix.
+- The narration runs at about 237 wpm, above the 215 to 220 house pace.
+- The traffic officer walks with her back to the camera for about half a second near 22.6 s; the June flight opens close on the desk calendar with her body filling the top of the frame.
+- Two stretches of the reveal (around 46.7 s and 47.4 s, while the heading copy flies) are dark, mostly empty frames on the navy stage.
+- The prize flight swings fast (about 1 s) from the front row to the trophy; only two audience faces are in frame.
+- The mix measured -18.7 LUFS before the final normalisation to -14 (done by the central render).

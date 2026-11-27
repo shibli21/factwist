@@ -1,6 +1,6 @@
 # YouTube upload: 022-rocket-sled-seat-belts
 
-Files: `out/final.mp4` (1080x1920, 30 fps, about 59 s, burned-in captions; the full render is queued centrally after the narration is made), `out/thumbnail.jpg` (1080x1920, made in phase 2), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 52.1 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (39 characters)
 
@@ -28,8 +28,9 @@ the rocket sled that changed car safety, john paul stapp, john stapp, rocket sle
 
 ## Thumbnail
 
-- Not made yet: it is made in phase 2, once the narration and the real word times exist, with `node tools/thumbnail.mjs 022-rocket-sled-seat-belts --frame N --text "LINE ONE|LINE *TWO*"` (in `engine/`). The exact command goes here.
-- Candidates: Stapp in the seat as the Sonic Wind rockets fire (flight 5), or the buckle closing in the hook.
+- Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
+- If it is missing, pick the frame at about 0:29.8 in the frame selector (Stapp gritting his teeth in Sonic Wind as the nine rockets light).
+- Text: HE RODE THE / *ROCKET* HIMSELF. Made with `node tools/thumbnail.mjs 022-rocket-sled-seat-belts --frame 895 --text "HE RODE THE|*ROCKET* HIMSELF"` (in `engine/`).
 
 ## Settings
 
@@ -38,12 +39,13 @@ the rocket sled that changed car safety, john paul stapp, john stapp, rocket sle
 - Visibility: not uploaded yet.
 - Pinned comment: source link https://www.smithsonianmag.com/blogs/air-space-museum/2018/04/13/record-breaking-rocket-sled-created-modern-safety-standards/ (Smithsonian National Air and Space Museum on the record run).
 
-## Known faults
+## Known faults (checked on stills at every beat and a one-frame-per-second sheet, plus a 3 s motion test of the hook; nobody has watched it in motion at full length or listened to the mix)
 
-- Phase 1: the picture is built on estimated word times (218 wpm). Nobody has heard the narration, watched the video in motion at full length, or listened to a mix.
-- Checked: stills at every beat of every flight, a one-frame-per-second sheet of the whole video, and a 3 s motion test of the hook (frames 10 to 100).
-- The Holloman camera passes the bare blockhouse for about a second between the officer and Stapp (about 30.5 s).
+- The narration runs at 249 wpm, above the 215 to 220 house pace, so the video is 52 s (under the 55 to 70 s target).
+- The Holloman camera passes the bare blockhouse for about a second between the officer and Stapp (about 27 s).
 - During the 632 mph run Stapp sits at the left edge with the rockets and flames on the right; the flames read pale against the daylight.
-- The water-brake spray briefly whitens the frame round Stapp (about 37.5 s).
-- At the dial (about 26 s) Stapp is seen three-quarter from behind at the frame edge.
+- The water-brake spray briefly whitens the frame round Stapp (about 34 s).
+- At the dial (about 22.4 s) Stapp is seen three-quarter from behind at the frame edge.
 - In the reveal the gold pull arrows are partly cut by the right edge.
+- The library has no rocket sound: the roar is thunder, fire and rushing air layered; nobody has listened to it.
+- The wav-only mix measured -20.1 LUFS before the render's normalisation to -14 LUFS.

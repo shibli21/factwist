@@ -1,0 +1,1133 @@
+{
+ "estimated": true,
+ "wpm": 218,
+ "words": [
+  {
+   "i": 0,
+   "word": "A",
+   "t": 0.0
+  },
+  {
+   "i": 1,
+   "word": "doctor",
+   "t": 0.28
+  },
+  {
+   "i": 2,
+   "word": "swallowed",
+   "t": 0.55
+  },
+  {
+   "i": 3,
+   "word": "living",
+   "t": 0.83
+  },
+  {
+   "i": 4,
+   "word": "bacteria",
+   "t": 1.1
+  },
+  {
+   "i": 5,
+   "word": "to",
+   "t": 1.38
+  },
+  {
+   "i": 6,
+   "word": "show",
+   "t": 1.65
+  },
+  {
+   "i": 7,
+   "word": "his",
+   "t": 1.93
+  },
+  {
+   "i": 8,
+   "word": "own",
+   "t": 2.2
+  },
+  {
+   "i": 9,
+   "word": "stomach",
+   "t": 2.48
+  },
+  {
+   "i": 10,
+   "word": "could",
+   "t": 2.75
+  },
+  {
+   "i": 11,
+   "word": "get",
+   "t": 3.03
+  },
+  {
+   "i": 12,
+   "word": "infected.",
+   "t": 3.3
+  },
+  {
+   "i": 13,
+   "word": "You",
+   "t": 3.58
+  },
+  {
+   "i": 14,
+   "word": "see,",
+   "t": 3.85
+  },
+  {
+   "i": 15,
+   "word": "in",
+   "t": 4.13
+  },
+  {
+   "i": 16,
+   "word": "Perth",
+   "t": 4.4
+  },
+  {
+   "i": 17,
+   "word": "in",
+   "t": 4.68
+  },
+  {
+   "i": 18,
+   "word": "the",
+   "t": 4.95
+  },
+  {
+   "i": 19,
+   "word": "early",
+   "t": 5.23
+  },
+  {
+   "i": 20,
+   "word": "1980s,",
+   "t": 5.5
+  },
+  {
+   "i": 21,
+   "word": "doctors",
+   "t": 5.78
+  },
+  {
+   "i": 22,
+   "word": "commonly",
+   "t": 6.06
+  },
+  {
+   "i": 23,
+   "word": "blamed",
+   "t": 6.33
+  },
+  {
+   "i": 24,
+   "word": "stomach",
+   "t": 6.61
+  },
+  {
+   "i": 25,
+   "word": "ulcers",
+   "t": 6.88
+  },
+  {
+   "i": 26,
+   "word": "on",
+   "t": 7.16
+  },
+  {
+   "i": 27,
+   "word": "things",
+   "t": 7.43
+  },
+  {
+   "i": 28,
+   "word": "like",
+   "t": 7.71
+  },
+  {
+   "i": 29,
+   "word": "stress",
+   "t": 7.98
+  },
+  {
+   "i": 30,
+   "word": "and",
+   "t": 8.26
+  },
+  {
+   "i": 31,
+   "word": "acid.",
+   "t": 8.53
+  },
+  {
+   "i": 32,
+   "word": "At",
+   "t": 8.81
+  },
+  {
+   "i": 33,
+   "word": "the",
+   "t": 9.08
+  },
+  {
+   "i": 34,
+   "word": "hospital,",
+   "t": 9.36
+  },
+  {
+   "i": 35,
+   "word": "Robin",
+   "t": 9.63
+  },
+  {
+   "i": 36,
+   "word": "Warren",
+   "t": 9.91
+  },
+  {
+   "i": 37,
+   "word": "kept",
+   "t": 10.18
+  },
+  {
+   "i": 38,
+   "word": "seeing",
+   "t": 10.46
+  },
+  {
+   "i": 39,
+   "word": "little",
+   "t": 10.73
+  },
+  {
+   "i": 40,
+   "word": "spirals",
+   "t": 11.01
+  },
+  {
+   "i": 41,
+   "word": "in",
+   "t": 11.28
+  },
+  {
+   "i": 42,
+   "word": "samples",
+   "t": 11.56
+  },
+  {
+   "i": 43,
+   "word": "from",
+   "t": 11.83
+  },
+  {
+   "i": 44,
+   "word": "inflamed",
+   "t": 12.11
+  },
+  {
+   "i": 45,
+   "word": "stomachs.",
+   "t": 12.39
+  },
+  {
+   "i": 46,
+   "word": "He",
+   "t": 12.66
+  },
+  {
+   "i": 47,
+   "word": "and",
+   "t": 12.94
+  },
+  {
+   "i": 48,
+   "word": "Barry",
+   "t": 13.21
+  },
+  {
+   "i": 49,
+   "word": "Marshall",
+   "t": 13.49
+  },
+  {
+   "i": 50,
+   "word": "thought",
+   "t": 13.76
+  },
+  {
+   "i": 51,
+   "word": "the",
+   "t": 14.04
+  },
+  {
+   "i": 52,
+   "word": "spirals",
+   "t": 14.31
+  },
+  {
+   "i": 53,
+   "word": "might",
+   "t": 14.59
+  },
+  {
+   "i": 54,
+   "word": "have",
+   "t": 14.86
+  },
+  {
+   "i": 55,
+   "word": "something",
+   "t": 15.14
+  },
+  {
+   "i": 56,
+   "word": "to",
+   "t": 15.41
+  },
+  {
+   "i": 57,
+   "word": "do",
+   "t": 15.69
+  },
+  {
+   "i": 58,
+   "word": "with",
+   "t": 15.96
+  },
+  {
+   "i": 59,
+   "word": "the",
+   "t": 16.24
+  },
+  {
+   "i": 60,
+   "word": "damage.",
+   "t": 16.51
+  },
+  {
+   "i": 61,
+   "word": "A",
+   "t": 16.79
+  },
+  {
+   "i": 62,
+   "word": "sceptical",
+   "t": 17.06
+  },
+  {
+   "i": 63,
+   "word": "doctor",
+   "t": 17.34
+  },
+  {
+   "i": 64,
+   "word": "could",
+   "t": 17.61
+  },
+  {
+   "i": 65,
+   "word": "have",
+   "t": 17.89
+  },
+  {
+   "i": 66,
+   "word": "said,",
+   "t": 18.17
+  },
+  {
+   "i": 67,
+   "word": "the",
+   "t": 18.44
+  },
+  {
+   "i": 68,
+   "word": "stomach",
+   "t": 18.72
+  },
+  {
+   "i": 69,
+   "word": "is",
+   "t": 18.99
+  },
+  {
+   "i": 70,
+   "word": "full",
+   "t": 19.27
+  },
+  {
+   "i": 71,
+   "word": "of",
+   "t": 19.54
+  },
+  {
+   "i": 72,
+   "word": "acid.",
+   "t": 19.82
+  },
+  {
+   "i": 73,
+   "word": "What",
+   "t": 20.09
+  },
+  {
+   "i": 74,
+   "word": "could",
+   "t": 20.37
+  },
+  {
+   "i": 75,
+   "word": "possibly",
+   "t": 20.64
+  },
+  {
+   "i": 76,
+   "word": "live",
+   "t": 20.92
+  },
+  {
+   "i": 77,
+   "word": "in",
+   "t": 21.19
+  },
+  {
+   "i": 78,
+   "word": "there?",
+   "t": 21.47
+  },
+  {
+   "i": 79,
+   "word": "Even",
+   "t": 21.74
+  },
+  {
+   "i": 80,
+   "word": "if",
+   "t": 22.02
+  },
+  {
+   "i": 81,
+   "word": "Warren",
+   "t": 22.29
+  },
+  {
+   "i": 82,
+   "word": "was",
+   "t": 22.57
+  },
+  {
+   "i": 83,
+   "word": "right",
+   "t": 22.84
+  },
+  {
+   "i": 84,
+   "word": "about",
+   "t": 23.12
+  },
+  {
+   "i": 85,
+   "word": "the",
+   "t": 23.39
+  },
+  {
+   "i": 86,
+   "word": "bacteria,",
+   "t": 23.67
+  },
+  {
+   "i": 87,
+   "word": "maybe",
+   "t": 23.94
+  },
+  {
+   "i": 88,
+   "word": "they",
+   "t": 24.22
+  },
+  {
+   "i": 89,
+   "word": "only",
+   "t": 24.5
+  },
+  {
+   "i": 90,
+   "word": "showed",
+   "t": 24.77
+  },
+  {
+   "i": 91,
+   "word": "up",
+   "t": 25.05
+  },
+  {
+   "i": 92,
+   "word": "after",
+   "t": 25.32
+  },
+  {
+   "i": 93,
+   "word": "the",
+   "t": 25.6
+  },
+  {
+   "i": 94,
+   "word": "damage",
+   "t": 25.87
+  },
+  {
+   "i": 95,
+   "word": "was",
+   "t": 26.15
+  },
+  {
+   "i": 96,
+   "word": "done.",
+   "t": 26.42
+  },
+  {
+   "i": 97,
+   "word": "So",
+   "t": 26.7
+  },
+  {
+   "i": 98,
+   "word": "in",
+   "t": 26.97
+  },
+  {
+   "i": 99,
+   "word": "1984",
+   "t": 27.25
+  },
+  {
+   "i": 100,
+   "word": "Marshall",
+   "t": 27.52
+  },
+  {
+   "i": 101,
+   "word": "made",
+   "t": 27.8
+  },
+  {
+   "i": 102,
+   "word": "himself",
+   "t": 28.07
+  },
+  {
+   "i": 103,
+   "word": "the",
+   "t": 28.35
+  },
+  {
+   "i": 104,
+   "word": "test.",
+   "t": 28.62
+  },
+  {
+   "i": 105,
+   "word": "His",
+   "t": 28.9
+  },
+  {
+   "i": 106,
+   "word": "stomach",
+   "t": 29.17
+  },
+  {
+   "i": 107,
+   "word": "had",
+   "t": 29.45
+  },
+  {
+   "i": 108,
+   "word": "been",
+   "t": 29.72
+  },
+  {
+   "i": 109,
+   "word": "checked",
+   "t": 30.0
+  },
+  {
+   "i": 110,
+   "word": "first.",
+   "t": 30.28
+  },
+  {
+   "i": 111,
+   "word": "Then",
+   "t": 30.55
+  },
+  {
+   "i": 112,
+   "word": "he",
+   "t": 30.83
+  },
+  {
+   "i": 113,
+   "word": "swallowed",
+   "t": 31.1
+  },
+  {
+   "i": 114,
+   "word": "the",
+   "t": 31.38
+  },
+  {
+   "i": 115,
+   "word": "bacteria.",
+   "t": 31.65
+  },
+  {
+   "i": 116,
+   "word": "Days",
+   "t": 31.93
+  },
+  {
+   "i": 117,
+   "word": "later",
+   "t": 32.2
+  },
+  {
+   "i": 118,
+   "word": "he",
+   "t": 32.48
+  },
+  {
+   "i": 119,
+   "word": "felt",
+   "t": 32.75
+  },
+  {
+   "i": 120,
+   "word": "sick.",
+   "t": 33.03
+  },
+  {
+   "i": 121,
+   "word": "The",
+   "t": 33.3
+  },
+  {
+   "i": 122,
+   "word": "sceptic's",
+   "t": 33.58
+  },
+  {
+   "i": 123,
+   "word": "objection",
+   "t": 33.85
+  },
+  {
+   "i": 124,
+   "word": "was",
+   "t": 34.13
+  },
+  {
+   "i": 125,
+   "word": "about",
+   "t": 34.4
+  },
+  {
+   "i": 126,
+   "word": "to",
+   "t": 34.68
+  },
+  {
+   "i": 127,
+   "word": "meet",
+   "t": 34.95
+  },
+  {
+   "i": 128,
+   "word": "a",
+   "t": 35.23
+  },
+  {
+   "i": 129,
+   "word": "second",
+   "t": 35.5
+  },
+  {
+   "i": 130,
+   "word": "look",
+   "t": 35.78
+  },
+  {
+   "i": 131,
+   "word": "inside",
+   "t": 36.06
+  },
+  {
+   "i": 132,
+   "word": "the",
+   "t": 36.33
+  },
+  {
+   "i": 133,
+   "word": "same",
+   "t": 36.61
+  },
+  {
+   "i": 134,
+   "word": "stomach.",
+   "t": 36.88
+  },
+  {
+   "i": 135,
+   "word": "This",
+   "t": 37.16
+  },
+  {
+   "i": 136,
+   "word": "time",
+   "t": 37.43
+  },
+  {
+   "i": 137,
+   "word": "the",
+   "t": 37.71
+  },
+  {
+   "i": 138,
+   "word": "lining",
+   "t": 37.98
+  },
+  {
+   "i": 139,
+   "word": "was",
+   "t": 38.26
+  },
+  {
+   "i": 140,
+   "word": "inflamed,",
+   "t": 38.53
+  },
+  {
+   "i": 141,
+   "word": "and",
+   "t": 38.81
+  },
+  {
+   "i": 142,
+   "word": "the",
+   "t": 39.08
+  },
+  {
+   "i": 143,
+   "word": "bacteria",
+   "t": 39.36
+  },
+  {
+   "i": 144,
+   "word": "were",
+   "t": 39.63
+  },
+  {
+   "i": 145,
+   "word": "there.",
+   "t": 39.91
+  },
+  {
+   "i": 146,
+   "word": "The",
+   "t": 40.18
+  },
+  {
+   "i": 147,
+   "word": "experiment",
+   "t": 40.46
+  },
+  {
+   "i": 148,
+   "word": "showed",
+   "t": 40.73
+  },
+  {
+   "i": 149,
+   "word": "the",
+   "t": 41.01
+  },
+  {
+   "i": 150,
+   "word": "infection",
+   "t": 41.28
+  },
+  {
+   "i": 151,
+   "word": "could",
+   "t": 41.56
+  },
+  {
+   "i": 152,
+   "word": "come",
+   "t": 41.83
+  },
+  {
+   "i": 153,
+   "word": "first.",
+   "t": 42.11
+  },
+  {
+   "i": 154,
+   "word": "Here",
+   "t": 42.39
+  },
+  {
+   "i": 155,
+   "word": "is",
+   "t": 42.66
+  },
+  {
+   "i": 156,
+   "word": "the",
+   "t": 42.94
+  },
+  {
+   "i": 157,
+   "word": "trick.",
+   "t": 43.21
+  },
+  {
+   "i": 158,
+   "word": "The",
+   "t": 43.49
+  },
+  {
+   "i": 159,
+   "word": "stomach",
+   "t": 43.76
+  },
+  {
+   "i": 160,
+   "word": "has",
+   "t": 44.04
+  },
+  {
+   "i": 161,
+   "word": "a",
+   "t": 44.31
+  },
+  {
+   "i": 162,
+   "word": "layer",
+   "t": 44.59
+  },
+  {
+   "i": 163,
+   "word": "of",
+   "t": 44.86
+  },
+  {
+   "i": 164,
+   "word": "mucus.",
+   "t": 45.14
+  },
+  {
+   "i": 165,
+   "word": "The",
+   "t": 45.41
+  },
+  {
+   "i": 166,
+   "word": "spiral",
+   "t": 45.69
+  },
+  {
+   "i": 167,
+   "word": "bacteria",
+   "t": 45.96
+  },
+  {
+   "i": 168,
+   "word": "can",
+   "t": 46.24
+  },
+  {
+   "i": 169,
+   "word": "live",
+   "t": 46.51
+  },
+  {
+   "i": 170,
+   "word": "close",
+   "t": 46.79
+  },
+  {
+   "i": 171,
+   "word": "to",
+   "t": 47.06
+  },
+  {
+   "i": 172,
+   "word": "the",
+   "t": 47.34
+  },
+  {
+   "i": 173,
+   "word": "lining,",
+   "t": 47.61
+  },
+  {
+   "i": 174,
+   "word": "where",
+   "t": 47.89
+  },
+  {
+   "i": 175,
+   "word": "they're",
+   "t": 48.17
+  },
+  {
+   "i": 176,
+   "word": "protected",
+   "t": 48.44
+  },
+  {
+   "i": 177,
+   "word": "from",
+   "t": 48.72
+  },
+  {
+   "i": 178,
+   "word": "the",
+   "t": 48.99
+  },
+  {
+   "i": 179,
+   "word": "harshest",
+   "t": 49.27
+  },
+  {
+   "i": 180,
+   "word": "acid.",
+   "t": 49.54
+  },
+  {
+   "i": 181,
+   "word": "The",
+   "t": 49.82
+  },
+  {
+   "i": 182,
+   "word": "infection",
+   "t": 50.09
+  },
+  {
+   "i": 183,
+   "word": "can",
+   "t": 50.37
+  },
+  {
+   "i": 184,
+   "word": "inflame",
+   "t": 50.64
+  },
+  {
+   "i": 185,
+   "word": "that",
+   "t": 50.92
+  },
+  {
+   "i": 186,
+   "word": "lining.",
+   "t": 51.19
+  },
+  {
+   "i": 187,
+   "word": "Marshall",
+   "t": 51.47
+  },
+  {
+   "i": 188,
+   "word": "and",
+   "t": 51.74
+  },
+  {
+   "i": 189,
+   "word": "Warren",
+   "t": 52.02
+  },
+  {
+   "i": 190,
+   "word": "went",
+   "t": 52.29
+  },
+  {
+   "i": 191,
+   "word": "on",
+   "t": 52.57
+  },
+  {
+   "i": 192,
+   "word": "to",
+   "t": 52.84
+  },
+  {
+   "i": 193,
+   "word": "share",
+   "t": 53.12
+  },
+  {
+   "i": 194,
+   "word": "the",
+   "t": 53.39
+  },
+  {
+   "i": 195,
+   "word": "2005",
+   "t": 53.67
+  },
+  {
+   "i": 196,
+   "word": "Nobel",
+   "t": 53.94
+  },
+  {
+   "i": 197,
+   "word": "Prize.",
+   "t": 54.22
+  },
+  {
+   "i": 198,
+   "word": "The",
+   "t": 54.5
+  },
+  {
+   "i": 199,
+   "word": "spirals",
+   "t": 54.77
+  },
+  {
+   "i": 200,
+   "word": "were",
+   "t": 55.05
+  },
+  {
+   "i": 201,
+   "word": "worth",
+   "t": 55.32
+  },
+  {
+   "i": 202,
+   "word": "a",
+   "t": 55.6
+  },
+  {
+   "i": 203,
+   "word": "second",
+   "t": 55.87
+  },
+  {
+   "i": 204,
+   "word": "look.",
+   "t": 56.15
+  }
+ ],
+ "sentences": [
+  {
+   "text": "A doctor swallowed living bacteria to show his own stomach could get infected.",
+   "start": 0.0,
+   "end": 3.58
+  },
+  {
+   "text": "You see, in Perth in the early 1980s, doctors commonly blamed stomach ulcers on things like stress and acid.",
+   "start": 3.58,
+   "end": 8.81
+  },
+  {
+   "text": "At the hospital, Robin Warren kept seeing little spirals in samples from inflamed stomachs.",
+   "start": 8.81,
+   "end": 12.66
+  },
+  {
+   "text": "He and Barry Marshall thought the spirals might have something to do with the damage.",
+   "start": 12.66,
+   "end": 16.79
+  },
+  {
+   "text": "A sceptical doctor could have said, the stomach is full of acid.",
+   "start": 16.79,
+   "end": 20.09
+  },
+  {
+   "text": "What could possibly live in there?",
+   "start": 20.09,
+   "end": 21.74
+  },
+  {
+   "text": "Even if Warren was right about the bacteria, maybe they only showed up after the damage was done.",
+   "start": 21.74,
+   "end": 26.7
+  },
+  {
+   "text": "So in 1984 Marshall made himself the test.",
+   "start": 26.7,
+   "end": 28.9
+  },
+  {
+   "text": "His stomach had been checked first.",
+   "start": 28.9,
+   "end": 30.55
+  },
+  {
+   "text": "Then he swallowed the bacteria.",
+   "start": 30.55,
+   "end": 31.93
+  },
+  {
+   "text": "Days later he felt sick.",
+   "start": 31.93,
+   "end": 33.3
+  },
+  {
+   "text": "The sceptic's objection was about to meet a second look inside the same stomach.",
+   "start": 33.3,
+   "end": 37.16
+  },
+  {
+   "text": "This time the lining was inflamed, and the bacteria were there.",
+   "start": 37.16,
+   "end": 40.18
+  },
+  {
+   "text": "The experiment showed the infection could come first.",
+   "start": 40.18,
+   "end": 42.39
+  },
+  {
+   "text": "Here is the trick.",
+   "start": 42.39,
+   "end": 43.49
+  },
+  {
+   "text": "The stomach has a layer of mucus.",
+   "start": 43.49,
+   "end": 45.41
+  },
+  {
+   "text": "The spiral bacteria can live close to the lining, where they're protected from the harshest acid.",
+   "start": 45.41,
+   "end": 49.82
+  },
+  {
+   "text": "The infection can inflame that lining.",
+   "start": 49.82,
+   "end": 51.47
+  },
+  {
+   "text": "Marshall and Warren went on to share the 2005 Nobel Prize.",
+   "start": 51.47,
+   "end": 54.5
+  },
+  {
+   "text": "The spirals were worth a second look.",
+   "start": 54.5,
+   "end": 56.42
+  }
+ ]
+}

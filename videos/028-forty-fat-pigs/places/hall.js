@@ -19,7 +19,7 @@ const { W, CUT } = timing;
 const INSIDE = { ...sunAt(MOOD.ROOM, 18, 52), envI: 1.25 };
 const BREACH = { ...sunAt(MOOD.GOLDEN, 135, 34), envI: 1.2, hazeD: 0.0015 };
 const H = 7.5;
-const DOOR_X = 3.5, SHUT = [21.35, 21.8], BAR = [21.95, 22.25];
+const DOOR_X = 3.5, SHUT = [W.heldOn - 1.1, W.heldOn - 0.65], BAR = [W.heldOn - 0.5, W.heldOn - 0.2]; // the bar lands just before "held on"
 
 function archShape(w, hRect) {
   const s = new THREE.Path();
@@ -155,7 +155,7 @@ export function buildHall() {
   // s5: two run in toward us, the third shuts the door behind them and drops the bar
   men[0].at(CUT.s5 - 0.2).runTo([2.5, 0, -3.0], { speed: 3.4, yaw: 0.2 });
   men[1].at(CUT.s5 + 0.05).runTo([4.2, 0, -3.7], { speed: 3.6, yaw: -0.25 });
-  men[2].at(CUT.s5 + 0.35).walkTo([4.35, 0, -5.05], { speed: 2.2 }).then.turnTo(Math.PI + 0.5, { dur: 0.3 });
+  men[2].at(CUT.s5 - 0.25).walkTo([4.35, 0, -5.05], { speed: 3.0 }).then.turnTo(Math.PI + 0.5, { dur: 0.3 });
   const handle = (t) => { const a = doorAngle(t); return [DOOR_X - 0.95 + Math.cos(a) * 1.55, 1.2, -6.0 - Math.sin(a) * 1.55]; };
   men[2].at(SHUT[0] - 0.25).reach(handle, { hand: 'R', hold: SHUT[1] - SHUT[0] + 0.25 });
   men[2].at(BAR[0] - 0.2).reach([DOOR_X - 0.2, 1.4, -5.75], { hand: 'L', hold: 0.5 });
@@ -180,11 +180,11 @@ export function buildHall() {
 
   const shots = [
     { name: 'hall: they fall back inside and bar the door', from: CUT.s5, to: CUT.s6, in: 'whip', dir: 1, mood: INSIDE, shadow: 12, hazeD: 0.004,
-      T: [CUT.s5, 21.5, CUT.s6],
+      T: [CUT.s5, 18.9, CUT.s6],
       pos: [[3.7, 1.95, 5.0], [3.6, 1.85, 4.0], [3.5, 1.8, 3.1]], look: [[3.6, 1.35, -5], [3.6, 1.4, -5], [3.6, 1.45, -5]],
-      fov: [36, 35, 34], focus: [6.6, 6.6, 6.4], K: 70, band: 0.05 },
+      fov: [37, 37, 38], focus: [6.6, 6.6, 6.4], K: 70, band: 0.05 },
     { name: 'hall: behind the inner wall; rubble where the corner was', from: CUT.s8, to: CUT.s9, in: 'cut', mood: BREACH, shadow: 12, hazeD: 0.0015,
-      T: [CUT.s8, 39.2, 40.2, CUT.s9],
+      T: [CUT.s8, 34.3, 35.1, CUT.s9],
       pos: [[5.8, 1.9, 0.2], [4.8, 1.85, 0.4], [1.6, 2.4, -1.2], [1.0, 2.6, -1.8]], look: [[-1.3, 1.5, 0.2], [-1.3, 1.5, 0.4], [6.0, 3.2, 5.0], [6.2, 3.6, 5.8]],
       fov: [40, 38, 42, 44], focus: [7.1, 6.1, 6.6, 7.6], K: 70, band: 0.05 },
   ];

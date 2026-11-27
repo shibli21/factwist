@@ -219,7 +219,7 @@ export function buildManhattan() {
     ['LONGEST IN THE WORLD', { at: [-30, 16, 0], from: W.longest, to: W.world + 0.3, size: 0.05, rim: '#ffd27a', icon: 'tri' }],
     ['MAY 30, 1883', { at: [-258, 1.2, 0], from: W.sixDays, to: W.packed, size: 0.065, rim: '#ffd27a' }],
     ["IT'S FALLING!", { at: [sc.x + 0.2, sc.y + 2.35, 0.2], from: W.screamed + 0.25, to: W.crush - 0.1, size: 0.06, rim: '#ff6b5a', icon: 'x' }],
-    ['12 DIED', { at: [-262, -1.5, 0], from: W.twelve, to: W.itself - 0.15, size: 0.065, rim: '#b9c2d6' }],
+    ['12 DIED', { at: [-262, -1.5, 2.2], from: W.twelve, to: W.itself - 0.15, size: 0.065, rim: '#b9c2d6' }],
     ['THE BRIDGE: FINE', { at: [-112, 36, -7], from: W.itself, to: W.fear - 0.1, size: 0.05, icon: 'tick' }],
   ];
 

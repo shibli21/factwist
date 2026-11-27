@@ -1,0 +1,68 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -31.0 dB  birds-isaiah658_0.ogg  birds over the anchorage
+  0.00 s   -25.0 dB  loop_water_02.ogg  open water at Spithead
+  0.00 s   -21.0 dB  loop_water_03.ogg  her wake
+  0.00 s   -20.0 dB  sfx100v2_loop_machine_02.ogg  Turbinia at full speed (hook)
+  0.46 s   -12.0 dB  splash_05.ogg  bow wave as she shoots past
+  3.20 s   -15.0 dB  splash_07.ogg  she passes the pinnace
+  4.48 s   -16.0 dB  drop_001.ogg  pill label
+  8.60 s   -16.0 dB  drop_002.ogg  pill label
+  9.07 s   -15.0 dB  swish-9.wav  whip pan
+  9.16 s   -29.0 dB  sfx100v2_loop_construction_site.ogg  workshop room tone
+  9.16 s   -24.0 dB  sfx100v2_loop_machine_01.ogg  piston engine, far
+  9.46 s   -16.0 dB  drop_003.ogg  pill label
+ 13.10 s   -16.0 dB  drop_001.ogg  pill label
+ 13.10 s   -16.0 dB  sfx100v2_loop_machine_01.ogg  pistons back and forth
+ 14.96 s   -11.0 dB  sfx100v2_air_01.ogg  steam valve opens
+ 15.06 s   -17.0 dB  sfx100v2_loop_machine_02.ogg  the rotor spins up
+ 15.50 s   -16.0 dB  drop_002.ogg  pill label
+ 16.65 s   -15.0 dB  swish-4.wav  whip pan
+ 16.74 s   -28.0 dB  birds-isaiah658_0.ogg  gulls at the pier
+ 16.74 s   -24.0 dB  loop_water_02.ogg  the sea off the pier
+ 16.74 s   -15.0 dB  loop_water_03.ogg  all froth at the stern
+ 16.74 s   -17.0 dB  sfx100v2_loop_machine_02.ogg  the engine spinning furiously
+ 17.06 s   -16.0 dB  drop_003.ogg  pill label
+ 18.62 s   -12.0 dB  splash_05.ogg  screw thrashing
+ 20.79 s   -17.0 dB  error_004.ogg  TOO SLOW
+ 22.39 s   -10.0 dB  officer-laugh.wav  the officer laughs
+ 26.23 s   -27.0 dB  sfx100v2_loop_construction_site.ogg  workshop room tone
+ 26.85 s   -16.0 dB  sfx100v2_metal_01.ogg  crane chain starts paying out (workshop.js DROP[0])
+ 27.21 s   -14.0 dB  impactMetal_light_002.ogg  hammer on the staging
+ 27.58 s   -14.0 dB  impactMetal_light_002.ogg  hammer on the staging
+ 27.94 s   -16.0 dB  drop_001.ogg  pill label
+ 27.94 s   -14.0 dB  impactMetal_light_002.ogg  hammer on the staging
+ 28.27 s   -14.0 dB  impactMetal_light_002.ogg  hammer on the staging
+ 28.86 s   -13.0 dB  impactMetal_heavy_002.ogg  turbine sets down in her hull (DROP[1])
+ 28.87 s   -15.0 dB  swish-7.wav  whip pan
+ 28.96 s   -31.0 dB  birds-isaiah658_0.ogg  birds over the anchorage
+ 28.96 s   -25.0 dB  loop_water_02.ogg  open water at Spithead
+ 31.86 s   -16.0 dB  drop_002.ogg  pill label
+ 31.95 s   -24.0 dB  sfx100v2_loop_machine_02.ogg  she sets off (spithead.js REV.t0 = rt(32.6))
+ 32.98 s   -19.0 dB  loop_water_03.ogg  her wake up the lines
+ 33.38 s   -10.0 dB  splash_01.ogg  she tears off
+ 35.52 s   -11.0 dB  splash_11.ogg  bow wave past the camera
+ 36.18 s   -15.0 dB  officer-laugh.wav  the officer laughing ... stops
+ 36.48 s   -13.0 dB  splash_04.ogg  bright wake
+ 38.50 s   -24.0 dB  crowd_shouting_0.ogg  sailors cheer her past the destroyer
+ 38.60 s   -16.0 dB  drop_003.ogg  pill label
+ 38.90 s   -16.0 dB  swish-9.wav  she flashes past the destroyer (overtake at about rt(40.6))
+ 40.85 s   -22.0 dB  loop_bubbles_02.ogg  under water
+ 40.85 s   -21.0 dB  sfx100v2_loop_machine_02.ogg  the single screw spinning
+ 43.38 s   -12.0 dB  bubble_01.ogg  vapour pockets form
+ 43.68 s   -12.0 dB  bubble_02.ogg  vapour pockets form
+ 43.88 s   -12.0 dB  bubble_03.ogg  vapour pockets form
+ 43.88 s   -16.0 dB  drop_001.ogg  pill label
+ 44.13 s   -12.0 dB  bubble_01.ogg  vapour pockets form
+ 44.76 s   -12.0 dB  bubble_02.ogg  vapour pockets form
+ 45.38 s   -16.0 dB  drop_004.ogg  pill label
+ 45.38 s   -12.0 dB  impactPunch_heavy_000.ogg  it lost thrust
+ 46.26 s   -17.0 dB  swish-7.wav  across to the nine screws
+ 46.36 s   -16.0 dB  drop_002.ogg  pill label
+ 47.10 s   -16.0 dB  drop_003.ogg  pill label
+ 48.32 s   -19.0 dB  sfx100v2_loop_machine_02.ogg  nine screws gripping
+ 49.76 s   -11.0 dB  splash_01.ogg  she takes off
+ 50.41 s   -29.0 dB  birds-isaiah658_0.ogg  gulls
+ 50.41 s   -25.0 dB  loop_water_02.ogg  water along the pier
+ 51.30 s   -16.0 dB  drop_001.ogg  pill label
+ 53.54 s   -14.0 dB  impactBell_heavy_002.ogg  x-ray: the turbines inside
+ 53.63 s   -16.0 dB  drop_002.ogg  pill label

@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-27T08:04:29.094Z",
+  "request_id": "4c2ee8a0-fc0a-4e0a-a35b-5e27e11dcabe",
+  "text_sha256": "da0f94a7a90d28220f6d5a336c2c2facc402819163a2500adc2001654b2eb981",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY",
+      "fp": "cd19a480b2cb",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 369,
+    "candidatesTokenCount": 2161,
+    "totalTokenCount": 2530,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 369
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2161
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\023-memorised-a-game-show\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\023-memorised-a-game-show\\audio\\voiceover.raw.wav",
+  "sha256": "6ff73a9b301141a956b72bbf80a7008873a0ea4a6ba87d4eef431eb37e1c44a3"
+}

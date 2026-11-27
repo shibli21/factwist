@@ -2,32 +2,32 @@
 
 Factwist video 027. Format: the hidden system (an ordinary form turns into a phantom person). Hook formula: the paradox ("one Polish driver with more than fifty identities"), with "You see," opening the setup in sentence two. 217 words (`voiceover.txt`, locked; corrected after the fact check: "Ireland's Garda records held a puzzle" replaced "Ireland's Garda traffic division had a puzzle"). Narration: the locked Fenrir style (preset `fenrir`), **not made yet**. Title is 33 characters.
 
-Status: script locked. **Phase 1 (picture on estimated times).** Every time below is an estimate at 218 words a minute with the first word at 0.0 s (`timing.json` has `_note` saying so); video length estimated at 60.23 s (1807 frames at 30 fps). In phase 2 the real word times from `sentence_times.json` replace `W` and `CUT` (same key names), and `frames` comes from `narrate.py`.
+Status: locked. Narration made in the Fenrir style (one request): 55.00 s from first word to last, 217 words, about 237 wpm (above the 215 to 220 house pace; kept, since the narration is locked). Video length 55.77 s (1673 frames at 30 fps). The transcript matches the script word for word apart from spelling ("50", "license", "Garter Records" for "Garda records", "Provly Ozzity" for "Prawo Jazdy", "of the desk" for "at the desk"); the word times were taken by position, which lines up exactly (217 words both).
 
-## Beats (ESTIMATED times, 218 wpm; replace in phase 2)
+## Beats (real times from `sentence_times.json`)
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 3.85 | Irish police kept writing tickets for one Polish driver with more than fifty identities. | 1 street: the officer writes a ticket, sticks it on a car window; NAME: PRAWO JAZDY |
-| Setup | 3.85 to 6.61 | You see, by 2007, Ireland's Garda records held a puzzle. | 2 map: toy Ireland, the records, a question mark |
-| Stakes | 6.61 to 9.91 | Officers had written up drivers for things like speeding and bad parking. | 3 street: a driver written up, a car flashed, a car on the lines |
-| The puzzle | 9.91 to 12.94 | But the same name kept showing up in the police computer. | 4 station: the screen fills with PRAWO JAZDY |
-| | 12.94 to 16.79 | And every new address made it look like the same person had moved again. | 5 map: pins pop town after town; one toy car hops between them |
-| Doubter | 16.79 to 22.57 | One officer flicked through the records. Here he is again. And here. But the addresses never led back to one man. | 6 station: the records, the board of strings |
-| Turn | 22.57 to 32.20 | Then someone in the traffic division noticed something. This thing they've been typing in might not even be a name. The officer at the desk looked at the pile. Then who have we been booking? | 6 station: the traffic officer comes in with a slip; the pile; his question |
-| Payoff | 32.20 to 42.66 | By June, an internal note had counted more than fifty identities. It gave the name they'd all been seeing. Prawo Jazdy. In Polish, that means driving licence. The officer put one of the slips next to the card. | 7 station, June: the note, the card, the slip beside it |
-| Mechanism reveal | 42.66 to 55.05 | Here is the trick. On a Polish licence, those words sit at the top, like a title on a form. The driver's own name is farther down. Copy the title into the name box, and people with completely different names all become the same driver. | 8 reveal: the heading lifts into the NAME box, for six different people |
-| Aftermath | 55.05 to 58.07 | In 2009, the mistake won the force an Ig Nobel Prize. | 9 prize: the trophy, the audience laughs |
-| Last line | 58.07 to 59.73 | Ireland's worst driver was the heading. | 9 prize: close on the framed card's heading |
+| Hook | 0.00 to 3.76 | Irish police kept writing tickets for one Polish driver with more than fifty identities. | 1 street: the officer writes a ticket, sticks it on a car window; NAME: PRAWO JAZDY |
+| Setup | 4.28 to 6.80 | You see, by 2007, Ireland's Garda records held a puzzle. | 2 map: toy Ireland, the records, a question mark |
+| Stakes | 7.22 to 10.30 | Officers had written up drivers for things like speeding and bad parking. | 3 street: a driver written up, a car flashed, a car on the lines |
+| The puzzle | 10.62 to 12.90 | But the same name kept showing up in the police computer. | 4 station: the screen fills with PRAWO JAZDY |
+| | 13.30 to 16.02 | And every new address made it look like the same person had moved again. | 5 map: pins pop town after town; one toy car hops between them |
+| Doubter | 16.52 to 21.78 | One officer flicked through the records. Here he is again. And here. But the addresses never led back to one man. | 6 station: the records, the board of strings |
+| Turn | 22.18 to 30.62 | Then someone in the traffic division noticed something. This thing they've been typing in might not even be a name. The officer at the desk looked at the pile. Then who have we been booking? | 6 station: the traffic officer comes in with a slip; the pile; his question |
+| Payoff | 31.00 to 39.82 | By June, an internal note had counted more than fifty identities. It gave the name they'd all been seeing. Prawo Jazdy. In Polish, that means driving licence. The officer put one of the slips next to the card. | 7 station, June: the note, the card, the slip beside it |
+| Mechanism reveal | 40.10 to 50.24 | Here is the trick. On a Polish licence, those words sit at the top, like a title on a form. The driver's own name is farther down. Copy the title into the name box, and people with completely different names all become the same driver. | 8 reveal: the heading lifts into the NAME box, for six different people |
+| Aftermath | 50.54 to 53.06 | In 2009, the mistake won the force an Ig Nobel Prize. | 9 prize: the trophy, the audience laughs |
+| Last line | 53.76 to 55.00 | Ireland's worst driver was the heading. | 9 prize: close on the framed card's heading |
 
 ## Rulebook check
 
 - Hook: 14 words, a concrete odd fact with a number, first word at 0.0 s, no intro. "You see," opens sentence two.
 - Doubter / false alarm: the desk officer finds him "again" and "here", but the addresses lead nowhere (17 to 22 s).
-- Turn at about 22.6 s; the payoff (the name is the Polish for driving licence) at about 37.4 s.
-- Mechanism reveal in the last quarter (from about 42.7 s of 60.2), as a built, lit, in-world cutaway: a giant card, a giant form, six people.
-- Last line: 6 words, ends about 0.5 s before the video does. No outro, no call to action.
-- 217 words (target 210 to 230), about 60 s (target 55 to 70).
+- Turn at 22.2 s; the payoff (the name is the Polish for driving licence) at 35.4 to 37.7 s.
+- Mechanism reveal from 40.1 s of 55.8 (the last 28%), as a built, lit, in-world cutaway: a giant card, a giant form, six people.
+- Last line: 6 words, ends 0.77 s before the video does. No outro, no call to action.
+- 217 words (target 210 to 230), 55.8 s (target 55 to 70). The take runs at about 237 wpm, faster than the 215 to 220 house pace.
 - 9 place visits (target 6 to 10) and 8 joins (target 8 to 12).
 - Title: "The Name That Fooled Irish Police", 33 characters (pattern "The [Thing] That [Beat A Powerful Group]").
 
@@ -70,19 +70,19 @@ Checked 2026-11-26 against `voiceover.txt` (pages fetched and read; see `facts.m
 
 ## Shot list (nine flights, one per place visit)
 
-| # | Place | From (est.) | Join in | Flight |
+| # | Place | From (s) | Join in | Flight |
 |---|---|---|---|---|
 | 1 | street (hook) | 0.00 | cut | up the pavement onto the officer writing; he turns and sticks the slip on the car's side window; in to the slip: NAME PRAWO JAZDY; pill 50+ IDENTITIES |
-| 2 | map | 3.78 | flash | in from the south over the toy sea, past the IRELAND plaque, down to the records by the toy station in Dublin; a question mark rises; pill IRELAND, 2007 |
-| 3 | street (speed) | 6.52 | whip | the officer writing up a shrugging driver; along the street as a red car is flashed by the speed camera (SPEEDING); to a green car on the yellow lines with a ticket (BAD PARKING) |
-| 4 | station | 9.83 | flash | the officer types; round to the screen as row after row reads PRAWO JAZDY; the printer feeds a record; pill SAME NAME |
-| 5 | map | 12.86 | whip | high over the island: pins pop at Cork, Galway, Sligo, Limerick, Dublin, Tralee, Kilkenny, Dundalk, Athlone, each tagged PRAWO JAZDY; one toy car hops pin to pin; pills NEW ADDRESS, MOVED AGAIN? |
-| 6 | station | 16.70 | flash | flicking the records; "here he is again", "and here"; up past the board whose strings lead to slips everywhere; round to the door as the traffic officer comes in; her line with the slip; the pile; "who have we been booking?" |
-| 7 | station (June) | 32.12 | flash | the calendar JUNE 2007; down to the note (50+ IDENTITIES, PRAWO JAZDY); back to the two of them; the card (= DRIVING LICENCE); he puts the slip beside it; close on both: the same two words |
-| 8 | reveal | 42.58 | flash | the giant card: heading (TITLE), the name lower (NAME); a copy of the heading flies into the form's NAME box (NAME BOX); over to six different people: each one's heading flies into the same NAME box (SAME DRIVER) |
-| 9 | prize | 54.97 | flash | on the stage past the trophy at the laughing front row; round to the front (IG NOBEL PRIZE, 2009); close on the framed card's heading |
+| 2 | map | 4.10 | flash | in from the south over the toy sea, past the IRELAND plaque, down to the records by the toy station in Dublin; a question mark rises; pill IRELAND, 2007 |
+| 3 | street (speed) | 7.08 | whip | the officer writing up a shrugging driver; along the street as a red car is flashed by the speed camera (SPEEDING); to a green car on the yellow lines with a ticket (BAD PARKING) |
+| 4 | station | 10.46 | flash | the officer types; round to the screen as row after row reads PRAWO JAZDY; the printer feeds a record; pill SAME NAME |
+| 5 | map | 13.16 | whip | high over the island: pins pop at Cork, Galway, Sligo, Limerick, Dublin, Tralee, Kilkenny, Dundalk, Athlone, each tagged PRAWO JAZDY; one toy car hops pin to pin; pills NEW ADDRESS, MOVED AGAIN? |
+| 6 | station | 16.36 | flash | flicking the records; "here he is again", "and here"; up past the board whose strings lead to slips everywhere; round to the door as the traffic officer comes in; her line with the slip; the pile; "who have we been booking?" |
+| 7 | station (June) | 30.86 | flash | the desk calendar JUNE 2007; across to the note (50+ IDENTITIES, PRAWO JAZDY); back to the two of them; the card (= DRIVING LICENCE); he puts the slip beside it; close on both: the same two words |
+| 8 | reveal | 40.00 | flash | the giant card: heading (TITLE), the name lower (NAME); a copy of the heading flies into the form's NAME box (NAME BOX); over to six different people: each one's heading flies into the same NAME box (SAME DRIVER) |
+| 9 | prize | 50.40 | flash | on the stage past the trophy at the laughing front row; round to the front (IG NOBEL PRIZE, 2009); close on the framed card's heading |
 
-Flights 6 and 7 are the same room back to back: the time jumps to June (the calendar, the light and the clock change behind the flash), and flight 7 is at the other desk, by the window.
+Flights 6 and 7 are the same room back to back: the time jumps to June (the desk calendar, the light and the clock change behind the flash), and flight 7 is at the other desk, by the window.
 
 ## Place cards
 
@@ -110,7 +110,7 @@ Flights 6 and 7 are the same room back to back: the time jumps to June (the cale
 - **Purpose:** the computer, the doubt, the turn, the payoff.
 - **Hero props:** the 2007 computer (beige monitor with foot and neck, screen with a header bar and up to 8 record rows that scroll, power lamp, buttons, a tower with drive bays and lamp, a keyboard of 61 keys, a mouse and cable); the printer (paper feeding out, output stack); the pile of 70 slips with a readable top slip; the flicking stack of printed records; the internal note with highlighted lines; the licence card (invented); the corkboard with a paper map, pins and red strings to eight slips.
 - **People:** the desk officer (uniform, glasses, no cap) seated: types (taps both hands on word-spread times), flicks the records (six sheets turn over from "flicked"), points on "here" and "and here" with a spoken line each, shakes his head on "addresses", watches the traffic officer, looks at the pile on "looked", shrugs at us on "who". The traffic officer (uniform, red hair in a bun) walks in at the door from "someone", lifts her slip on "noticed", points at its NAME box and speaks her line. In June both stand at the window desk: she taps the note on "fifty", points at the card on "driving", he puts the slip down beside the card on "put".
-- **Flights:** 4: front of him, round toward the screen, ending close on the rows. 6: on him; up past the board; left to the door; the two of them; the pile; in on his face. 7: the calendar, down to the note, back for both faces, down onto the card and the slip.
+- **Flights:** 4: front of him, round toward the screen, ending close on the rows. 6: on him; up past the board; left to the door; the two of them; the pile; in on his face. 7: the desk calendar, the note, back for both faces, down onto the card and the slip.
 - **Dressing:** foreground: the desks' fronts, a waste basket, tickets books; midground: printer, phone, mug, trays, chair; background: two sash windows onto the town, radiators, corkboard, wall clock, calendar, filing cabinets, a shelf of binders, a coat stand with a hi-vis coat, a water cooler, a noticeboard, a plant, strip lights, the doorway with the TRAFFIC DIVISION sign and the corridor.
 - **Light:** a room mood with the sun coming in from the open front (az 28, el 38); June: lower and warmer (az -24, el 26).
 - **Labels:** SAME NAME (on "name"); 50+ IDENTITIES (on "fifty"); PRAWO JAZDY (on "Prawo"); = DRIVING LICENCE (on "driving").

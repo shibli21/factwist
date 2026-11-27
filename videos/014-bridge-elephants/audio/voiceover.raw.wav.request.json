@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-27T08:03:07.898Z",
+  "request_id": "048db66e-e73b-46e5-a6ef-73bdf8fa7cc1",
+  "text_sha256": "e4f1febdb57fc393a36753a1dc809d3f38effaa3a1dac803f930310eef82a3e9",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY",
+      "fp": "cd19a480b2cb",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 331,
+    "candidatesTokenCount": 1771,
+    "totalTokenCount": 2102,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 331
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1771
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\014-bridge-elephants\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\014-bridge-elephants\\audio\\voiceover.raw.wav",
+  "sha256": "41fd023f3657808aa8f7c0a14a0cc4e9904e923939b6af5a7ad9ccf8348c4a0e"
+}

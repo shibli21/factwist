@@ -20,7 +20,7 @@ const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const sm = (x) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
 
 // times
-const OPEN_T = W.sight - 0.05; // his eyes open
+const OPEN_T = W.came - 0.02; // his eyes open
 const LIFT = [W.seatBelts - 0.25, W.seatBelts + 0.35]; // he lifts the belt to show it
 const ACROSS = [W.wanted - 0.1, W.strapped2]; // and pulls it across to the buckle
 export const CLICK_T = W.strapped2; // the buckle clicks
@@ -190,7 +190,7 @@ export function buildDrive() {
   stapp.at(-10).reach(fromR([-0.13, s + 0.22, 0.42]), { hand: 'R', hold: LIFT[0] - CUT.s7 + 9.5 }).reach(fromR([0.13, s + 0.24, 0.42]), { hand: 'L', hold: LIFT[0] - CUT.s7 + 9.3 });
   stapp.at(-10).face(['closed', 'none', 'flat']);
   stapp.at(OPEN_T).face('wide');
-  stapp.at(W.came).face('happy');
+  stapp.at(W.came + 0.25).face('happy');
   stapp.at(CUT.s7).lookAt([1.6, 1.6, -1.9], { dur: W.came - CUT.s7 + 0.1 });
   stapp.at(W.came - 0.05).lookAt([3.0, 1.75, -4.0], { dur: LIFT[0] - W.came + 0.2 });
   stapp.at(LIFT[0] - 0.3).reach((t) => fromR(tongueAt(t)), { hand: 'L', hold: ACROSS[1] - LIFT[0] + 0.55 }).face('calm');

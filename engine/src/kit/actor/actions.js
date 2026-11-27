@@ -665,6 +665,116 @@ react('binoculars', 2.0, ['armL', 'armR'], (P, w, lt, ctx, o) => {
   if (w > 0.3 && o.face) P._face = o.face;
 });
 
+// clutchBelly(dur, { face })   both hands pressed on the stomach, hunched forward (feeling sick); added for 034
+react('clutchBelly', 2.0, ['armL', 'armR', 'body', 'headBob'], (P, w, lt, ctx, o) => {
+  const m = M(ctx.spec);
+  for (const s of ['L', 'R']) {
+    hand(P, ctx.spec, s, [sgn(s) * m.sx * 0.32, ctx.spec.hipY + P.hip + m.arm * 0.3, m.arm * 0.44], w);
+    P['pole' + s] = [sgn(s), -0.5, -0.3];
+  }
+  P.pitch += 0.2 * w;
+  P.hip -= 0.025 * w;
+  P.head[1] += 0.08 * w;
+  P.roll += 0.035 * w * Math.sin(lt * 2.4);
+  if (w > 0.3 && o.face !== false) P._face = o.face || 'sad';
+});
+// drink(prop, { hand, dur, grip: { pos }, tilt })   bring what is held up to the mouth, tip it and the head back,
+// then lower it to where it was carried. While it lasts the prop is kept upright in the actor's own frame and tipped
+// toward the face by up to `tilt` radians (negative = rim toward the face); added for 034
+const _dq = new THREE.Quaternion(), _dq2 = new THREE.Quaternion(), _de = new THREE.Euler();
+defineAction('drink', (cur, prop, o = {}) => {
+  const s = o.hand || 'R', role = cur.role, dur = o.dur ?? 1.4, grip = o.grip || {}, tip = o.tilt ?? -1.2;
+  const tipK = (lt) => ease((lt - 0.3) / 0.3) * ease((dur - 0.25 - lt) / 0.3);
+  role.cast.attach(prop, cur.t, role.actor.sockets['hand' + s], {
+    ...grip,
+    spin(p, lt) {
+      p.parent.updateWorldMatrix(true, false);
+      const inv = p.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+      role.actor.g.getWorldQuaternion(_dq);
+      p.position.set(...(grip.pos || [0, 0, 0])).applyQuaternion(_dq).applyQuaternion(inv); // the grip offset, in the actor's frame
+      _dq.multiply(_dq2.setFromEuler(_de.set(tip * tipK(lt), 0, 0)));
+      p.quaternion.copy(inv.multiply(_dq));
+    },
+  });
+  cur.over({
+    dur, ch: ['arm' + s, 'head'], in: 0.3, out: 0.35,
+    fn(P, w, lt, ctx) {
+      const m = M(ctx.spec), R = ctx.spec.headR || m.arm * 0.5, hz = ctx.spec.head[2], k = tipK(lt);
+      hand(P, ctx.spec, s, [sgn(s) * R * 0.3, m.headY + P.hip - R * (0.75 - 0.2 * k), hz + R * (1.25 - 0.15 * k)], w);
+      P['pole' + s] = [sgn(s), -0.7, -0.2];
+      P['grip' + s] = 1;
+      P.head[1] -= 0.32 * k * w;
+      P.pitch -= 0.05 * k * w;
+    },
+  });
+  role.cast.attach(prop, cur.t + dur, role.actor.sockets['hand' + s], grip);
+  cur.end = cur.t + dur;
+});
+
+// crackKnuckles({ hand, dur, pops: [video times], face })   both hands together in front of the chest, the other hand
+// pressing the knuckles of `hand` (default 'L'); before each pop time a squeeze builds, and on it the hands snap apart a
+// little and the shoulders jolt. Pure function of t; added for 038
+defineAction('crackKnuckles', (cur, o = {}) => {
+  const s = o.hand || 'L', other = s === 'L' ? 'R' : 'L', dur = o.dur ?? 1.4;
+  const pops = (o.pops || [cur.t + dur * 0.45]).map((p) => p - cur.t);
+  cur.over({
+    dur, ch: ['armL', 'armR', 'body'], in: o.in ?? 0.25, out: 0.3,
+    fn(P, w, lt, ctx) {
+      const m = M(ctx.spec);
+      let k = 0, snap = 0;
+      for (const p of pops) {
+        const d = lt - p;
+        if (d > -0.16 && d <= 0) k = Math.max(k, 1 + d / 0.16);
+        if (d > 0 && d < 0.35) snap = Math.max(snap, Math.exp(-d * 12));
+      }
+      const y = m.shY + P.hip - m.arm * 0.5, z = m.arm * 0.52, cx = sgn(s) * m.sx * 0.18;
+      hand(P, ctx.spec, s, [cx, y - 0.01 * k + 0.015 * snap, z - 0.02 * k], w);
+      hand(P, ctx.spec, other, [cx - sgn(s) * m.sx * (0.3 - 0.12 * k + 0.18 * snap), y + 0.01 + 0.02 * snap, z + 0.05 - 0.03 * k + 0.03 * snap], w);
+      P['pole' + s] = [sgn(s), -0.6, -0.3];
+      P['pole' + other] = [-sgn(s), -0.6, -0.3];
+      P.pitch += (0.06 + 0.04 * k) * w;
+      P.hip -= 0.012 * k * w;
+      P.roll += 0.03 * snap * w * sgn(s);
+      if (w > 0.3 && o.face) P._face = o.face;
+    },
+  });
+});
+
+// walkRound({ centre: [x, z], r, angle: (t) => radians, off, y, lean, dur })   walk round and round a circle (men pushing
+// a capstan's bars). The actor stands at centre + r * (cos a, sin a), a = angle(t) + off, facing the way round, and
+// steps in time with the distance covered, so feet never slide. angle(t) is a pure function of video time that only
+// grows or only shrinks (the place turns its capstan with the same function). Put the hands on the bar with reach().
+// Footfalls go to cast.events() for the first `dur` seconds (default 12). Added for 040
+defineAction('walkRound', (cur, o = {}) => {
+  const [cx, cz] = o.centre || [0, 0], r = o.r ?? 2, y = o.y ?? 0, off = o.off ?? 0, ang = o.angle || (() => 0);
+  const st = { half: 0.34, duty: 0.56, lift: 0.07, crouch: 0.03, swing: 0 };
+  cur.base({
+    blendIn: o.blend ?? 0.3,
+    init(s0, role) {
+      this.dur = Infinity;
+      this.a0 = ang(this.t0);
+      this.half = st.half * role.spec.legLen;
+      const stride = this.half / st.duty, span = o.dur ?? 12;
+      let k = 1;
+      for (let lt = 0; lt <= span; lt += 1 / 60) {
+        if (Math.abs(ang(this.t0 + lt) - this.a0) * r < k * stride) continue;
+        const a = ang(this.t0 + lt) + off;
+        role.stepEvents.push({ t: this.t0 + lt, kind: 'step', pos: [cx + r * Math.cos(a), y, cz + r * Math.sin(a)] });
+        k++;
+      }
+    },
+    root(lt) {
+      const t = this.t0 + lt, a = ang(t) + off, d = Math.sign(ang(t + 0.05) - ang(t - 0.05)) || 1;
+      return { x: cx + r * Math.cos(a), y, z: cz + r * Math.sin(a), yaw: Math.atan2(-Math.sin(a) * d, Math.cos(a) * d) };
+    },
+    pose(lt, P, role) {
+      const gone = Math.abs(ang(this.t0 + lt) - this.a0) * r, L = role.spec.legLen;
+      gait(P, role.spec, (gone * st.duty) / (2 * this.half) + 0.25, { ...st, half: this.half, lift: st.lift * L, crouch: st.crouch * L });
+      P.pitch += o.lean ?? 0.22;
+    },
+  });
+});
+
 // The names of everything defined here, for the gym.
 export const ACTION_NAMES = ['stand', 'walkTo', 'runTo', 'turnTo', 'sit', 'kneel', 'climbTo', 'fall', 'point', 'wave', 'pickUp', 'carry', 'putDown', 'pour', 'pullLever', 'hammer', 'write', 'laugh', 'shrug', 'flinch', 'facepalm', 'cheer', 'nod', 'shakeHead', 'gasp'];
 export { antic, back, ease };

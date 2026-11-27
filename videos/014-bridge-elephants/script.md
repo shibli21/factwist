@@ -2,34 +2,34 @@
 
 Factwist video 014, remade in the Glossy Toy look on 2026-11-26 from scratch (the earlier Painted Cel build was deleted; only the facts of its old `script.md` were reused). Format: mocked maker (the distrusted bridge). Hook formula: the baffling act. 212 words (`voiceover.txt`, script version 2, the former `voiceover.v2.txt`). Narration: the locked Fenrir style (preset `fenrir`). Title is 44 characters.
 
-Narration: one request in the Fenrir style; 59.3 s from first word to last (about 215 wpm). Video length 60.0 s (1800 frames at 30 fps).
+Narration: the Fenrir style, second take (the first said "set off for Manhattan"); 57.0 s from first word to last (about 223 wpm). Video length 57.83 s (1735 frames at 30 fps).
 
 Status: words, narration and timing locked. Phase 1 was built on estimated times (218 wpm); phase 2 put in the real word times from `sentence_times.json` (below).
 
-**Word check (phase 2):** `faster_whisper` `small.en` on the take (2026-11-26) hears "Showman P.T. Barnum" and "each a bundle" as written (the `base.en` transcript in `sentence_times.json` had misheard them), but two words differ from the locked script: **"set off for Manhattan"** (script: "from Manhattan"; this changes the fact, the animals walked from Manhattan to Brooklyn) and **"Here's why"** (script: "Here is why"; harmless). The take was kept; the orchestrator decides whether to make one new request. The picture shows the walk from Manhattan either way.
+**Word check:** the first take said "set off **for** Manhattan"; the orchestrator had one new take made, which says "from Manhattan" (checked by the orchestrator). Its `base.en` transcript still shows "Here's why" (script: "Here is why"), "each bundle" (script: "each a bundle"), "planted about" (script: "planned it about") and "Then the supplier" (script: "Then a supplier"); in the first take `small.en` heard "each a bundle" correctly where `base.en` did not, so some of these may be the transcriber. Nobody has listened to the take.
 
 ## Beats (real times from `sentence_times.json`)
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 4.28 | He marched twenty-one elephants across the Brooklyn Bridge, to prove it would not fall. | 1 promenade, night 1884 |
-| Setup | 4.72 to 9.10 | You see, in May 1883, New York opened the longest suspension bridge in the world. | 2 the river, May 1883 |
-| Stakes | 9.34 to 10.52 | Many people did not trust it. | 2 the Fulton ferry |
-| False alarm | 10.76 to 18.58 | Six days later, a holiday crowd packed the bridge stairs. A woman fell. Someone screamed that the bridge was falling. In the crush to get off, twelve people died. | 3 the stairs |
-| Turn | 18.84 to 21.06 | The bridge itself was fine. But the fear stayed. | 3 up to the tower |
-| Mockery | 21.52 to 26.38 | Showman P. T. Barnum offered to walk his star elephant across. He was turned down. A circus stunt, on a bridge? | 4 the office |
-| Escalation | 26.78 to 38.02 | A year later, the answer was yes. On the night of May 17, 1884, twenty-one elephants and seventeen camels set off from Manhattan. Thousands watched. At the back came Jumbo, Barnum's giant star. | 4 office, 5 promenade |
-| Payoff | 38.22 to 43.70 | The crowd held its breath. Nothing broke. It was great advertising for the circus. But the bridge really was that strong. | 5 promenade, up to the cable |
-| Reveal | 43.90 to 57.06 | Here is why. It hangs from four main cables, each a bundle of more than five thousand steel wires. Its designer planned it about six times as strong as it needed to be. Then a supplier was caught slipping in bad wire. So the builders added about one hundred and fifty wires to every cable. | 6 reveal model and cable, 7 reveal 1878 |
-| Last line | 57.06 to 59.30 | The bridge was never the danger. The panic was. | 8 promenade, up and away |
+| Hook | 0.00 to 3.28 | He marched twenty-one elephants across the Brooklyn Bridge, to prove it would not fall. | 1 promenade, night 1884 |
+| Setup | 3.70 to 7.62 | You see, in May 1883, New York opened the longest suspension bridge in the world. | 2 the river, May 1883 |
+| Stakes | 8.06 to 9.36 | Many people did not trust it. | 2 the Fulton ferry |
+| False alarm | 9.66 to 17.36 | Six days later, a holiday crowd packed the bridge stairs. A woman fell. Someone screamed that the bridge was falling. In the crush to get off, twelve people died. | 3 the stairs |
+| Turn | 17.78 to 19.56 | The bridge itself was fine. But the fear stayed. | 3 up to the tower |
+| Mockery | 19.88 to 24.68 | Showman P. T. Barnum offered to walk his star elephant across. He was turned down. A circus stunt, on a bridge? | 4 the office |
+| Escalation | 25.14 to 35.56 | A year later, the answer was yes. On the night of May 17, 1884, twenty-one elephants and seventeen camels set off from Manhattan. Thousands watched. At the back came Jumbo, Barnum's giant star. | 4 office, 5 promenade |
+| Payoff | 35.92 to 41.20 | The crowd held its breath. Nothing broke. It was great advertising for the circus. But the bridge really was that strong. | 5 promenade, up to the cable |
+| Reveal | 41.60 to 54.58 | Here is why. It hangs from four main cables, each a bundle of more than five thousand steel wires. Its designer planned it about six times as strong as it needed to be. Then a supplier was caught slipping in bad wire. So the builders added about one hundred and fifty wires to every cable. | 6 reveal model and cable, 7 reveal 1878 |
+| Last line | 54.88 to 57.02 | The bridge was never the danger. The panic was. | 8 promenade, up and away |
 
 ## Rulebook check
 
 - Hook: 14 words, a concrete baffling act, first word at 0.0 s, no intro.
-- "You see," opens the setup (4.72 s). Stakes ("Many people did not trust it") by 10.5 s.
-- False alarm with a real disaster (the crush, 10.8 to 18.6 s); mockery by the bridge company ("A circus stunt, on a bridge?", dramatised, 25.3 s).
-- Payoff: nothing breaks under Jumbo (39.6 s). Mechanism reveal from 43.9 s of 60.0 (73% in), 13 s long; the last line ends 0.7 s before the video.
-- 212 words, 60.0 s (target 55 to 70), about 215 wpm.
+- "You see," opens the setup (3.70 s). Stakes ("Many people did not trust it") by 9.4 s.
+- False alarm with a real disaster (the crush, 9.7 to 17.4 s); mockery by the bridge company ("A circus stunt, on a bridge?", dramatised, 23.7 s).
+- Payoff: nothing breaks under Jumbo (37.2 s). Mechanism reveal from 41.6 s of 57.8 (72% in), 13 s long; the last line ends 0.8 s before the video.
+- 212 words, 57.8 s (target 55 to 70), about 223 wpm (a little above the 215 to 220 house pace; the take is locked).
 - 8 place visits (target 6 to 10), 7 joins. Two back-to-back pairs share a place because the time jumps (opening day, then six days later; the design, then 1878).
 - Title: "Why 21 Elephants Crossed the Brooklyn Bridge", 44 characters.
 

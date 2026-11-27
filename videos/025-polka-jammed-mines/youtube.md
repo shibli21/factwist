@@ -1,6 +1,6 @@
 # YouTube upload: 025-polka-jammed-mines
 
-Files: `out/final.mp4` (1080x1920, 30 fps, about 57 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`. Not made yet: the narration and the thumbnail come in phase 2.
+Files: `out/final.mp4` (1080x1920, 30 fps, 52.9 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (39 characters)
 
@@ -28,8 +28,9 @@ the polka that protected a finnish city, säkkijärven polkka, sakkijarven polkk
 
 ## Thumbnail
 
-- Not made yet (phase 2). Planned: the operator setting the needle on the polka record in the van, or the officer's "An accordion?" moment, with a hook like "THE TUNE THAT|STOPPED *MINES*".
-- Command: to be written here once run (`node tools/thumbnail.mjs 025-polka-jammed-mines --frame N --text "..."` in `engine/`).
+- Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
+- If it is missing, pick the frame at about 0:02 in the frame selector (the operator, smug, as the needle goes down on the polka). It is the thumbnail's own moment (frame 60).
+- Text: AN *ACCORDION* / VS. A MINE. Made with `node tools/thumbnail.mjs 025-polka-jammed-mines --frame 60 --text "AN *ACCORDION*|VS. A MINE"` (in `engine/`). Frame 692 (the officer's "An accordion?") was tried and is weaker: the hook text covers the crew.
 
 ## Settings
 
@@ -38,6 +39,10 @@ the polka that protected a finnish city, säkkijärven polkka, sakkijarven polkk
 - Visibility: not uploaded yet.
 - Pinned comment: source link https://yle.fi/a/20-117679 (Yle's archive story on the polka and the Viipuri radio mines, with an interview).
 
-## Known faults
+## Known faults (checked on stills and one 3 s motion test; nobody has watched it in motion at full length or listened to it)
 
-- Phase 1 only: built on estimated word times; no narration, no sound, no thumbnail yet. Nobody has watched it in motion at full length or listened to it.
+- The narration runs at 237 wpm, above the 215 to 220 house pace, so the video is 52.9 s (target 55 to 70).
+- No accordion sound in the library, so the polka itself is never heard; the music bed stands in.
+- The far blasts in the city (the first one by the castle, the bridge blast) are small and hazy at that distance.
+- The far mast in the river flight is hidden behind the forest; only its red rings show.
+- The mix has not been measured after normalisation (it is normalised to -14 LUFS when the central render attaches it; the pre-normalisation wav measured -21.4 LUFS).

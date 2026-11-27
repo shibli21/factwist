@@ -16,6 +16,7 @@ import { makeTurbinia, makeDestroyer, makeRowboat, makeBuoy, T_L, D_L } from '..
 import { turbineUnit } from '../machines.js';
 import { PARSONS, OFFICER, MECH2, rider, stopwatch, WATCH_GRIP, telescope, SCOPE_GRIP } from '../crew.js';
 import timing from '../timing.json';
+import { rt } from '../retime.js';
 
 const { W, CUT } = timing;
 const NORTH = { ...MOOD.GOLDEN, hazeD: 0.0035, sat: 1.1, sunI: 3.2, envI: 0.8, top: '#8ea0c0', hor: '#d9d3d6', exposure: 0.9 };
@@ -214,24 +215,24 @@ export function buildTyne() {
   const dust = puffs();
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], e.pos[1] + 0.04, e.pos[2]], { count: 3, size: 0.2, color: '#a8a296', life: 0.5, spread: 0.18, opacity: 0.25, seed: Math.round(e.t * 100) });
-  const stars = glint([{ at: [24, PY + 17.2, 1.5], size: 1.2, t0: 19.6, every: 2.2 }, { at: [17, 2.2, DZ - 3.3], size: 0.6, t0: W.bought + 0.3 }]);
+  const stars = glint([{ at: [24, PY + 17.2, 1.5], size: 1.2, t0: rt(19.6), every: 2.2 }, { at: [17, 2.2, DZ - 3.3], size: 0.6, t0: W.bought + 0.3 }]);
   g.add(stars.g);
   timed.push((t) => { dust.update(t); stars.update(t); });
 
   const shots = [
     { name: 'tyne: the first trials; all that spin and froth, too slow; the officer laughs at Parsons', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: SUN, shadow: 20,
-      T: [CUT.s3, W.spun, W.short, 22.3, W.naval, W.mrParsons, CUT.s4],
+      T: [CUT.s3, W.spun, W.short, rt(22.3), W.naval, W.mrParsons, CUT.s4],
       pos: [[tX(CUT.s3) - 26, 2.4, BOAT_Z + 9], [tX(W.spun) - 21, 2.0, BOAT_Z + 6.5], [tX(W.short) - 6, 7.5, BOAT_Z + 20], [-5, 6.4, 22], [3.0, 5.0, 13.4], [2.0, 4.75, 11.0], [1.6, 4.6, 10.3]],
       look: [[tX(CUT.s3) - 6, 1.0, BOAT_Z], [tX(W.spun) - 13, 0.8, BOAT_Z], [tX(W.short) + 2, 1.0, BOAT_Z], [0, 3.6, 2.3], [1.5, 4.0, 2.3], [1.45, 3.95, 2.25], [1.45, 3.95, 2.2]],
       fov: [32, 30, 34, 33, 32, 31, 31], focus: [21, 10, 26, 20, 11.2, 8.8, 8.1], K: [70, 80, 60, 70, 90, 90, 90], band: 0.035 },
     { name: 'tyne: the navy ordered turbine destroyers; it could not catch him, so it bought his engine', from: CUT.s7, to: CUT.end, in: 'flash', mood: SUN7, shadow: 22,
-      T: [CUT.s7, W.order, 54.95, W.couldnt, 56.4, W.bought, CUT.end],
+      T: [CUT.s7, W.order, rt(54.95), W.couldnt, W.catchHim + 0.3, W.hisEngine, CUT.end],
       pos: [[62, 4.4, 28], [30, 4.6, 26], [8, 7.5, 20], [-2.4, 4.7, 10.6], [-2.0, 4.75, 11.0], [5, 6.8, 27], [8, 7, 28.5]],
       look: [[44, 3.2, DZ], [14, 3.0, DZ], [-2, 3.8, 3.5], [-4.0, 3.95, 2.3], [-3.7, 3.95, 2.3], [16, 1.6, DZ], [17, 1.4, DZ]],
       fov: [34, 34, 32, 31, 31, 34, 34], focus: [24, 22, 13, 8.4, 8.8, 19, 19], K: [60, 60, 70, 90, 90, 70, 70], band: 0.035 },
   ];
   const labels = [
-    ['FIRST TRIALS', { at: (t) => [tX(t) + 4, 5.4, BOAT_Z], from: W.firstTried, to: W.spun - 0.2, size: 0.052, rim: '#f6c35a' }],
+    ['FIRST TRIALS', { at: (t) => [tX(t) - 7, 5.4, BOAT_Z], from: W.firstTried, to: W.spun - 0.2, size: 0.052, rim: '#f6c35a' }],
     ['TOO SLOW', { at: (t) => [tX(t) + 2, 5.6, BOAT_Z], from: W.short, to: W.naval - 0.2, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
     ['TURBINE DESTROYERS', { at: [9, 8, DZ], from: W.order, to: W.couldnt - 0.2, size: 0.05, icon: 'tick' }],
     ['PARSONS TURBINES', { at: [16, 4.2, DZ], from: W.hisEngine - 0.25, to: CUT.end, size: 0.05, rim: '#f6c35a' }],

@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-27T08:07:08.540Z",
+  "request_id": "57f31060-802c-4d6e-9bac-f30292200871",
+  "text_sha256": "8b5fdf802269f03faf95609b78da6650940873a699d79c35c521913ace38f696",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY",
+      "fp": "cd19a480b2cb",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 330,
+    "candidatesTokenCount": 1890,
+    "totalTokenCount": 2220,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 330
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1890
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\027-irelands-worst-driver\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\027-irelands-worst-driver\\audio\\voiceover.raw.wav",
+  "sha256": "f1b45efc50b1faeea0774887c7744f8dda1b2b880e22c836d9934e5c934ce78a"
+}

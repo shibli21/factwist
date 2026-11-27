@@ -160,7 +160,7 @@ export function buildDen() {
   const FACE = [SEAT[0], 0.98, SEAT[2]];
   const shots = [{
     name: 'den: VCR, REC, PLAY, Pause Play Pause', from: CUT.s5, to: CUT.s6, in: 'cut', mood: SUN, shadow: 6, hazeD: 0.006,
-    T: [CUT.s5, W.vcr + 0.2, W.taped + 0.3, W.played, W.pause1, CUT.s6],
+    T: [CUT.s5, W.vcr + 0.1, W.taped, W.back, W.pause1 + 0.2, CUT.s6],
     pos: [tvp(-0.3, 1.2, 2.9), tvp(-0.15, 1.0, 2.4), tvp(-1.1, 1.05, 1.5), tvp(-1.15, 1.05, 0.45), tvp(-1.0, 1.05, 0.25), tvp(-0.98, 1.02, 0.2)],
     look: [tvp(-0.1, 0.55, 0), tvp(-0.12, 0.35, 0.1), tvp(-0.1, 0.75, 0), [FACE[0], 0.7, FACE[2]], [FACE[0], 0.68, FACE[2]], [FACE[0], 0.68, FACE[2]]],
     fov: [36, 34, 34, 34, 34, 34], focus: [2.9, 2.3, 1.6, 2.5, 2.4, 2.35], K: 40, band: 0.1,

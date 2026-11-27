@@ -380,8 +380,8 @@ export function buildExam() {
     rotY(pos, C, a);
     rotY(look, C, a);
   };
-  // flight 1: chasing round faster and faster; from "eyes shut" locked to the chair, so he seems to stop
-  const L1 = W.eyes + 0.1;
+  // flight 1: the chair spins past a near-still camera; from "thought" locked to the chair, so he seems to stop
+  const L1 = W.thought - 0.1;
   const psi1 = orbitAngle({ psi0: th(L1) - 0.2 + 0.05 * L1, t0: 0, wf: -0.05, th, lock: L1, dur: 0.8 });
   // flight 4: a slow orbit while the surgeon pushes; from "Ocker couldn't tell" locked on
   const L4 = W.chair + 0.05;
@@ -396,7 +396,7 @@ export function buildExam() {
   const FOC = [0, 1.15, 0];
   const shots = [
     { name: 'exam: he spins with his eyes shut and thinks it stopped', from: CUT.s1, to: CUT.s2, in: 'cut', mood: EXAM, shadow: 7,
-      T: [0, 1.3, L1, W.thought, CUT.s2], adjust: turnCam(psi1),
+      T: [0, 1.2, L1, W.stopped, CUT.s2], adjust: turnCam(psi1),
       pos: [[0.2, 1.75, 3.95], [0.2, 1.65, 3.8], [0.15, 1.55, 3.6], [0.1, 1.5, 3.35], [0.05, 1.47, 3.2]],
       look: [[0, 1.0, 0], [0, 1.02, 0], [0, 1.08, 0.05], [0, 1.12, 0.05], [0, 1.13, 0.05]],
       fov: [40, 39, 37, 36, 35.5], focusOn: FOC, K: 70, band: 0.05 },

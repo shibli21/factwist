@@ -1,6 +1,6 @@
 # YouTube upload: 029-bird-silenced-bullet-train
 
-Files: `out/final.mp4` (1080x1920, 30 fps, about 57 s, burned-in captions; the full render is queued centrally after the narration), `out/thumbnail.jpg` (1080x1920, made in phase 2), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 51.8 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (42 characters)
 
@@ -28,8 +28,8 @@ the bird that quieted japan's bullet train, kingfisher bullet train, shinkansen,
 
 ## Thumbnail
 
-- Made in phase 2, after the narration fixes the timing. Planned command (in `engine/`): `node tools/thumbnail.mjs 029-bird-silenced-bullet-train --frame N --text "A BIRD|BEAT THE *BOOM*"`, with N chosen from: the hook (the kingfisher diving, frame about 60), the boom in the village (the resident covering her ears with the shock ring, frame about 465), or the lookout (the colleague staring as the long nose passes, frame about 1250). Put the exact command used here.
-- Upload `out/thumbnail.jpg` in YouTube Studio on a computer (Content, open the Short, Thumbnail, Upload). If custom Shorts thumbnails are not available, pick the same frame in the frame selector.
+- Upload `out/thumbnail.jpg` in YouTube Studio on a computer (Content, open the Short, Thumbnail, Upload). Custom Shorts thumbnails need a verified channel and are still rolling out; if the option is missing, pick the frame at about 0:01.7 in the frame selector (the kingfisher diving beak first).
+- Text: A BIRD BEAT / THE *BOOM*. Made with `node tools/thumbnail.mjs 029-bird-silenced-bullet-train --frame 51 --text "A BIRD BEAT|THE *BOOM*"` (in `engine/`). Tried and dropped: frame 408 (the resident covering her ears at the boom; the hook text covered her face) and frame 42 (the `KINGFISHER` pill ran into the badge).
 
 ## Settings
 
@@ -38,11 +38,11 @@ the bird that quieted japan's bullet train, kingfisher bullet train, shinkansen,
 - Visibility: not uploaded yet.
 - Pinned comment: source link https://www.japanfs.org/en/news/archives/news_id027795.html (Nakatsu in his own words: the tunnel booms, the kingfisher, the pipe tests).
 
-## Known faults (phase 1: checked on stills and one 3 s motion test on estimated times; nobody has watched it in motion at full length or listened to it)
+## Known faults (checked on stills at every beat and one 3 s motion test; nobody has watched it in motion at full length or listened to it)
 
-- All times are estimates until the narration exists; every beat must be re-checked on stills after retiming.
-- The fly-over in flight 3 passes close over the forested hill (about 12.6 to 13.2 s): for half a second the frame is all trees.
-- The wing wall of the east portal fills the left of the village frames.
-- At the lookout the two men are about 25% of the frame height, below the 35% target; the colleague's stare is in near-profile.
-- The reveal reads best in motion; on single stills the bead rows and the wave face are busy.
-- 205 words, under the 210 to 230 house range (the script is locked).
+- The take runs at about 241 wpm, above the 215 to 220 house pace; the video is 51.8 s, under the 55 s floor (locked narration).
+- The fly-over in flight 3 lasts only 1.8 s (the train enters on "into" at 11.15 s, the boom is on "bang" at 13.16 s); the frame passes close over the forested hill for about 0.3 s.
+- A side wall of the tunnel mouth fills the left of the village frames.
+- At the noise meter the two men are about 25% of the frame height, under the 35% target; the colleague's stare is in near-profile.
+- In the last flight the kingfisher's dive is quick and partly leaves the frame before it surfaces.
+- The train sound is a passing car from the library (cut to 4 s, kept low); a real train rush would be better. Sound placement is by word times and loudness measurements only; nobody has listened to the mix. The wav-only mix measured -22.2 LUFS before the final normalisation to -14.

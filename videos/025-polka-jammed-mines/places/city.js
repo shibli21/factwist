@@ -23,7 +23,7 @@ const STREET = sunAt(MOOD.GOLDEN, -55, 26);
 const QUIET = { ...sunAt(MOOD.GOLDEN, 20, 32), sun: '#ffe6bc' };
 const between = (t, a, b) => t >= a && t < b;
 const NZ = -6, SZ = 11, PAVE = 0.14, QX = 10, BZ = 2.5, WY = -2.4;
-const BLAST1 = [100, 6, -28], BLAST2 = [36.5, 0.6, BZ + 1];
+const BLAST1 = [55, 8, -8], BLAST2 = [36.5, 0.6, BZ + 1];
 const CAFE_X = -28;
 
 export function buildCity() {
@@ -154,7 +154,6 @@ export function buildCity() {
   l2.at(-1).sit({ seat: 0.5, yaw: -0.4 });
   l1.at(CUT.s7 - 0.5).lookAt(() => [CAFE_X, PAVE + 1.0, NZ + 0.85], { dur: 1.8 });
   l2.at(CUT.s7 - 0.5).lookAt([CAFE_X - 0.2, 1.5, 3], { dur: 1.6 });
-  l2.at(W.music - 0.2).says(0.0);
   l1.at(W.anyone - 0.3).lookAt([CAFE_X + 0.4, 1.5, 3], { dur: 1.5 }).shrug(1.0).face('deadpan');
   l2.at(W.anyone).lookAt(() => [CAFE_X, PAVE + 1.0, NZ + 0.85], { dur: 1.6 }).nod(2).face('calm');
   const cs = add('cs', SAPPER, { at: [22, 0.43, BZ - 0.6], yaw: -Math.PI / 2, face: 'calm' });
@@ -190,12 +189,12 @@ export function buildCity() {
     { name: 'city: the troops march back into Viipuri', from: CUT.s2, to: CUT.s3, in: 'whip', dir: 1, mood: MARCH, shadow: 30,
       T: [CUT.s2, W.y1941 + 0.2, W.viipuri + 0.1, CUT.s3],
       pos: [[-58.0, 1.7, 5.6], [-57.6, 1.75, 5.6], [-56.8, 2.1, 6.0], [-55.5, 2.8, 6.6]],
-      look: [[-64.5, 1.45, 1.8], [-63.0, 1.6, 1.4], [-50, 2.4, 1.5], [-20, 4.5, 2.5]],
+      look: [[-64.5, 1.45, 1.8], [-63.0, 1.6, 1.4], [-40, 2.8, 5.5], [-20, 4.5, 2.5]],
       fov: [38, 38, 38, 38], focus: [7.3, 6.5, 8, 14], K: [60, 60, 45, 30], band: 0.03 },
     // ONE flight: up at the smoke over the roofs; down to the patrol coming toward us; along the bridge to its two
     // sentries; the blast at the far end behind them; up with the smoke
     { name: 'city: the explosions kept coming; the streets, the bridges, and a blast', from: CUT.s3, to: CUT.s4, in: 'cut', mood: STREET, shadow: 30,
-      T: [CUT.s3, W.coming + 0.2, W.streets - 0.2, W.bridges + 0.1, W.goOff + 0.2, W.behind, CUT.s4],
+      T: [CUT.s3, W.explosions + 0.4, W.streets - 0.2, W.bridges + 0.1, W.goOff + 0.2, W.behind, CUT.s4],
       pos: [[-12, 2.0, 6.5], [-9, 2.0, 6.0], [-1, 2.0, 4.5], [4, 2.1, 3.2], [6.0, 2.2, 3.0], [7.0, 4.0, 3.4], [7.6, 5.0, 3.6]],
       look: [[5.2, 3.6, 1.2], [8.2, 3.4, 0.6], [5, 1.6, -2.0], [20, 1.7, 2.6], [22, 2.2, 2.6], [28, 5, 2.0], [30, 7, 1.5]],
       fov: [40, 40, 36, 34, 34, 36, 38], focus: [30, 30, 7.6, 9.6, 8.0, 22, 24], K: [25, 25, 50, 45, 45, 30, 28], band: 0.03 },
@@ -203,7 +202,7 @@ export function buildCity() {
     { name: 'city: music to anyone with a radio; the city kept from more damage', from: CUT.s7, to: CUT.s8, in: 'whip', dir: -1, mood: QUIET, shadow: 30,
       T: [CUT.s7, W.anyone + 0.2, W.radio3 + 0.3, W.keeping + 0.3, W.damage, CUT.s8],
       pos: [[CAFE_X + 0.2, 1.3, NZ + 5.6], [CAFE_X + 0.4, 1.4, NZ + 6.0], [CAFE_X + 2.0, 2.6, NZ + 7.4], [-12, 5.5, 6.5], [0, 4.2, 5.8], [3, 3.6, 5.2]],
-      look: [[CAFE_X, 1.0, NZ + 1.1], [CAFE_X, 1.0, NZ + 1.1], [CAFE_X + 3, 1.4, NZ + 1.2], [6, 2.5, 1], [14, 1.4, 2.5], [15, 1.4, 2.5]],
+      look: [[CAFE_X, 1.0, NZ + 1.1], [CAFE_X, 1.0, NZ + 1.1], [CAFE_X + 12, 2.0, 1.5], [6, 2.5, 1], [14, 1.4, 2.5], [15, 1.4, 2.5]],
       fov: [40, 40, 38, 38, 34, 32], focus: [4.5, 4.9, 6.8, 18, 14.5, 12], K: [60, 60, 50, 30, 40, 45], band: 0.03 },
   ];
   const labels = [

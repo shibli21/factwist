@@ -17,6 +17,8 @@ import timing from '../timing.json';
 const { W, CUT } = timing;
 const SUN1 = sunAt(MOOD.GOLDEN, 24, 26), SUN3 = sunAt(MOOD.GOLDEN, 58, 28), SUN6 = sunAt(MOOD.GOLDEN, 40, 30);
 const PEN = [-11, 1, -3, 7.5], GATE = [-7.3, -5.3];
+const FIRE1 = W.hurled - 0.2; // the engine in flight 3 lets go just before "hurled"
+const ROAD = W.eat - 1.6; // the pigs set off up the road
 export const KING = { costume: { kind: 'robe', color: '#b3202a', sash: '#f2c54e', trim: '#f4efe2', shirt: '#f4efe2' }, moustache: true, hair: 'short', hairColor: '#4a2a1a' };
 const SOLDIER = { costume: { kind: 'mail', surcoat: '#b3202a', emblem: 'lions', mark: '#f2c54e' }, hair: 'short', hairColor: '#2a1d18' };
 const CREW = (c) => ({ costume: { kind: 'plain', color: c, button: '#e9d9b8' }, hat: 'cap', hatOpt: { color: '#6a4a3a', band: '#3a2a22' }, hair: 'short', hairColor: '#3a2418', moustache: true });
@@ -64,7 +66,7 @@ export function buildCamp() {
   timed.push((t) => flame.update(t));
 
   // ---- the engines, aimed north at the castle ----
-  const engines = [[2, -22, [9.15]], [-16, -27, [1.35, 21]], [17, -26, [8.45]]].map(([x, z, fires], i) => { const tb = trebuchet({ fires, seed: i + 4 }); at(tb.g, x, 0, z, Math.PI); g.add(tb.g); return tb; });
+  const engines = [[2, -22, [FIRE1]], [-16, -27, [1.2, 18]], [17, -26, [7.5]]].map(([x, z, fires], i) => { const tb = trebuchet({ fires, seed: i + 4 }); at(tb.g, x, 0, z, Math.PI); g.add(tb.g); return tb; });
   timed.push((t) => engines.forEach((e) => e.update(t)));
   for (const [x, z] of [[-17, -36], [-4, -33], [8, -34], [20, -35]]) g.add(at(mantlet(), x, 0, z, Math.PI));
   for (const [x, z] of [[5.6, -18], [-12.4, -23], [20.4, -22]]) g.add(at(stonePile(16, Math.round(x)), x, 0, z));
@@ -107,7 +109,7 @@ export function buildCamp() {
   timed.push((t) => {
     for (const q of pigs) {
       if (t < CUT.s3) { at(q.p.g, q.penAt[0], 0, q.penAt[2], q.penAt[3]); q.p.g.rotation.x = 0; q.p.pose({ walk: 0, t, root: q.root ? 0.5 + 0.5 * Math.sin(t * 1.2) : 0 }); }
-      else ratRun(q.p, t, { path: q.path, t0: 26.3, speed: 1.6, accel: 0.4 });
+      else ratRun(q.p, t, { path: q.path, t0: ROAD, speed: 1.6, accel: 0.4 });
     }
   });
 
@@ -144,26 +146,26 @@ export function buildCamp() {
   const gunner = add('gunner', { ...SOLDIER, costume: { kind: 'mail', surcoat: '#b3202a', emblem: 'cross', mark: '#f2c54e' } }, { at: [5.0, 0, -19.6], yaw: 0.95, face: 'angry' });
   helm(gunner.actor); coif(gunner.actor);
   gunner.at(CUT.s3 - 0.3).point([0, 40, -170], { hand: 'R', hold: 0.55 }).says(0.4);
-  gunner.at(9.3).lookAt([0, 14, -60], { dur: 1.4 }).face('smug');
+  gunner.at(FIRE1 + 0.15).lookAt([0, 14, -60], { dur: 1.4 }).face('smug');
   const puller = add('puller', CREW('#7a5a3a'), { at: [-0.7, 0, -17.5], yaw: Math.PI / 2, face: 'stern' });
-  puller.at(8.7).pullLever([0.7, 0.95, -17.5], { hand: 'R', dir: [-1, 0, 0], dist: 0.4, dur: 0.3, hold: 0.6 });
-  puller.at(9.5).lookAt([0, 12, -60], { dur: 1.0 });
+  puller.at(FIRE1 - 0.45).pullLever([0.7, 0.95, -17.5], { hand: 'R', dir: [-1, 0, 0], dist: 0.4, dur: 0.3, hold: 0.6 });
+  puller.at(FIRE1 + 0.35).lookAt([0, 12, -60], { dur: 1.0 });
   const loader = add('loader', CREW('#4a6a8a'), { at: [6.2, 0, -12.8], yaw: -0.4, face: 'calm' });
-  loader.at(8.8).lookAt([2, 6, -24], { dur: 1.8 }).face('wide');
+  loader.at(FIRE1 - 0.35).lookAt([2, 6, -24], { dur: 1.8 }).face('wide');
   // the swineherd and his staff (s6), and in the pen for the hook
   const herd = add('herd', { costume: { kind: 'plain', color: '#8a6a3a', button: '#5a3a22' }, hat: 'cap', hatOpt: { color: '#5a6a3a', band: '#3a2a22' }, hair: 'short', hairColor: '#7a4a2a' }, { at: [-2.4, 0, 3.2], yaw: -1.2, face: 'happy' });
   const st = staff(1.5);
   g.add(st);
   cast.attach(st, -10, herd.actor.sockets.handR, { pos: [0, 0, 0] });
   herd.at(CUT.s3 + 1).stand({ at: [-6.4, 0, 27.4], yaw: Math.PI });
-  herd.at(26.3).walkTo([-6.5, 0, 21.2], { speed: 1.5 });
+  herd.at(ROAD).walkTo([-6.5, 0, 21.2], { speed: 1.5 });
   herd.at(W.brought).wave({ hand: 'L', dur: 1.0 });
 
   // dust under feet and trotters
   const dust = puffs();
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step' && e.t > CUT.s6) dust.burst(e.t, [e.pos[0], 0.04, e.pos[2]], { count: 3, size: 0.24, color: '#b9a88a', life: 0.55, spread: 0.2, opacity: 0.32, seed: Math.round(e.t * 100) });
-  for (let k = 0; k < 18; k++) { const tt = 26.6 + k * 0.22, q = pigs[k % 12], pp = new THREE.Vector3(); void pp; dust.burst(tt, [-8.2 + ((k % 3) - 1) * 0.7, 0.05, 25 - (tt - 26.3) * 1.6 + Math.floor((k % 12) / 3) * 1.6], { count: 3, size: 0.35, color: '#b9a88a', life: 0.8, spread: 0.35, opacity: 0.3, seed: 80 + k }); void q; }
+  for (let k = 0; k < 18; k++) { const tt = ROAD + 0.3 + k * 0.22, q = pigs[k % 12], pp = new THREE.Vector3(); void pp; dust.burst(tt, [-8.2 + ((k % 3) - 1) * 0.7, 0.05, 25 - (tt - ROAD) * 1.6 + Math.floor((k % 12) / 3) * 1.6], { count: 3, size: 0.35, color: '#b9a88a', life: 0.8, spread: 0.35, opacity: 0.3, seed: 80 + k }); void q; }
   timed.push((t) => dust.update(t));
   const smokes = [[-22, 6], [18, 20], [26, -6]].map(([x, z], i) => { const s = smoke({ at: [x, 0.5, z], rate: 3, life: 6, rise: 1.3, drift: [0.5, -0.3], size: [0.8, 5], color: ['#cfc8cc', '#a9a2ae'], opacity: 0.32, seed: 90 + i }); g.add(s.g); return s; });
   timed.push((t) => smokes.forEach((s) => s.update(t)));
@@ -172,17 +174,17 @@ export function buildCamp() {
   // ---- flights ----
   const shots = [
     { name: 'camp: a fat pig; the king points at it with his order; the engines and the castle', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN1, shadow: 18,
-      T: [CUT.s1, 1.4, 2.6, CUT.s2],
+      T: [CUT.s1, 1.26, 2.35, CUT.s2],
       pos: [[-6.25, 1.0, 8.8], [-4.6, 1.9, 11.8], [-2.2, 2.6, 13.8], [-1.0, 3.0, 15.0]],
       look: [[-6.25, 0.62, 6.2], [-5.0, 1.0, 6.4], [-4.3, 1.5, 5.8], [-3.4, 2.6, -8]],
       fov: [30, 31, 33, 35], focus: [2.65, 6.0, 8.4, 9.5], K: [80, 70, 60, 50], band: 0.04 },
     { name: 'camp: the engine throws', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: SUN3, shadow: 22,
-      T: [CUT.s3, 9.4, 10.0, CUT.s4],
+      T: [CUT.s3, 8.56, 9.11, CUT.s4],
       pos: [[11.5, 2.4, -10.5], [11.2, 3.2, -11.4], [10.8, 3.8, -12.0], [10.4, 4.2, -12.5]],
       look: [[2.5, 2.8, -19.5], [2.0, 4.6, -21], [1.4, 5.8, -24], [1.0, 6.2, -27]],
       fov: [36, 38, 40, 40], focus: [12, 12.5, 16, 24], K: 60, band: 0.04 },
     { name: 'camp: the king dictates the order; the pigs come up the road', from: CUT.s6, to: CUT.s7, in: 'flash', mood: SUN6, shadow: 18,
-      T: [CUT.s6, 24.6, 26.2, 27.8, 28.7, 29.5, CUT.s7],
+      T: [CUT.s6, 21.62, 23.08, 24.54, 25.36, 26.09, CUT.s7],
       pos: [[11.5, 2.6, 14.0], [9.8, 2.3, 11.6], [8.0, 2.4, 10.6], [7.4, 2.4, 10.8], [4.2, 2.4, 12.4], [-2.2, 1.9, 14.2], [-3.6, 1.6, 13.0]],
       look: [[7.6, 1.3, 6.2], [7.4, 1.2, 6.2], [7.6, 1.15, 6.5], [7.6, 1.2, 6.6], [-6, 1.0, 17], [-8.2, 0.8, 21], [-8.0, 0.7, 20]],
       fov: [34, 32, 31, 31, 34, 34, 34], focus: [8.9, 6.0, 3.9, 4.1, 6, 8.4, 8.3], K: 70, band: 0.04 },
@@ -190,8 +192,8 @@ export function buildCamp() {
   const labels = [
     ['40 FAT PIGS', { at: [-6.8, 2.5, 4.6], from: W.forty, to: CUT.s2 - 0.05, size: 0.06, rim: '#ffb0a8' }],
     ['25 NOVEMBER 1215', { at: [7.1, 2.3, 6.2], from: W.november, to: W.fattest - 0.25, size: 0.05 }],
-    ['THE FATTEST PIGS', { at: [6.8, 1.8, 6.9], from: W.fattest - 0.05, to: 28.75, size: 0.05, rim: '#ffb0a8' }],
-    ['LEAST FIT TO EAT', { at: [6.8, 1.45, 6.9], from: W.least, to: 28.75, size: 0.046, icon: 'x', rim: '#ff6b5a' }],
+    ['THE FATTEST PIGS', { at: [7.3, 2.1, 6.9], from: W.fattest - 0.05, to: W.eat + 0.25, size: 0.05, rim: '#ffb0a8' }],
+    ['LEAST FIT TO EAT', { at: [7.3, 1.83, 6.9], from: W.least, to: W.eat + 0.25, size: 0.046, icon: 'x', rim: '#ff6b5a' }],
   ];
   return {
     g, cast, shots, labels,

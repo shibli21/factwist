@@ -32,19 +32,19 @@ const DRUM = { x: 0, z: -2.5 };
 const HATCH_A = 0.6; // the drum stops with its hatch low at the front, where the drawer can reach it
 const BOARD = { x: -3.55, z: -2.6, yaw: 0.55 };
 // the drum's turn: spinning, slowing to a stop with the hatch at the front for each draw, then turning again
-const STOP1 = 1.95, STOP6 = 32.0, GO6 = 33.2;
+const STOP1 = 1.95, STOP6 = CUT.s6 + 0.45, GO6 = STOP6 + 1.2;
 function drumAngle(t) {
   if (t < CUT.s2 + 0.5) { // flight 1
     if (t < STOP1) { const u = clamp01(t / STOP1); return HATCH_A - TAU * 1.6 * (1 - u) * (1 - u); }
     return HATCH_A + (t > 2.9 ? TAU * 0.4 * ((t - 2.9) ** 2) : 0);
   }
-  if (t < STOP6) { const u = clamp01((t - CUT.s6) / (STOP6 - CUT.s6)); return HATCH_A - TAU * 1.1 * (1 - u) * (1 - u); }
+  if (t < STOP6) { const u = clamp01((t - CUT.s6) / (STOP6 - CUT.s6)); return HATCH_A - TAU * 0.4 * (1 - u) * (1 - u); }
   if (t < GO6) return HATCH_A;
   const x = t - GO6;
   return HATCH_A + (TAU * 0.25 * x * x) / (1 + x);
 }
 // the drawn slip: picked from the hatch, held up
-const PICK1 = 2.05, PICK6 = 32.05;
+const PICK1 = 2.05, PICK6 = STOP6 + 0.05;
 
 // the winners board: three panels of names, one per draw, each behind a blue shutter that opens on its word
 const OPEN = [W.names - 0.15, W.again - 0.1, W.again2 - 0.1];
@@ -234,15 +234,15 @@ export function buildHall() {
   volt.at(W.alone).nod(2);
   // Desforts: in from the right while the camera is on the board, then points at the pair
   desf.at(CUT.s6 - 1).stand({ at: [4.6, 0, 0.3], yaw: -1.6 });
-  desf.at(35.45).walkTo([-0.25, 0, 0.35], { speed: 2.2, yaw: -1.25 });
-  desf.at(W.object - 0.15).point(cond, { hand: 'R', hold: 2.2 }).lookAt(cond, { dur: 1.0 }).face('angry');
+  desf.at(W.object - 2.35).walkTo([-0.25, 0, 0.35], { speed: 2.2, yaw: -0.6 });
+  desf.at(W.object - 0.15).point(cond, { hand: 'R', hold: 2.2 }).lookAt([0.6, 1.6, 6], { dur: 1.0 }).face('angry');
   desf.at(W.must - 0.1).lookAt([0.6, 1.6, 6], { dur: 1.6 }).says(1.65);
   cond.at(W.object + 0.1).lookAt(desf, { dur: 2.5 }).face('calm');
   volt.at(W.object + 0.2).lookAt(desf, { dur: 1.2 }).after(1.2).shrug(1.0).face('smug');
   extras.forEach((e, i) => { e.at(CUT.s6 - 1).stand(); e.at(CUT.s6).lookAt(drawer, { dur: 2 }).after(W.object - CUT.s6 + i * 0.1).lookAt(desf, { dur: 2 }); });
 
   // ---- effects: a glint on the drum's brass, dust under feet ----
-  const stars = glint([{ at: [DRUM.x + 0.4, DAIS.h + D.ax + 0.8, DRUM.z + 0.3], size: 0.5, t0: 1.0 }, { at: [DRUM.x - 0.9, DAIS.h + D.ax + 0.2, DRUM.z + 0.6], size: 0.4, t0: 32.6 }, { at: [-1.55, DAIS.h + 0.55, -1.4], size: 0.4, t0: 3.0 }]);
+  const stars = glint([{ at: [DRUM.x + 0.4, DAIS.h + D.ax + 0.8, DRUM.z + 0.3], size: 0.5, t0: 1.0 }, { at: [DRUM.x - 0.9, DAIS.h + D.ax + 0.2, DRUM.z + 0.6], size: 0.4, t0: W.same }, { at: [-1.55, DAIS.h + 0.55, -1.4], size: 0.4, t0: 3.0 }]);
   const dust = puffs();
   g.add(stars.g, dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], e.pos[1] + 0.03, e.pos[2]], { count: 2, size: 0.16, color: '#d8c8a8', life: 0.5, spread: 0.15, opacity: 0.22, seed: Math.round(e.t * 100) });
@@ -255,7 +255,7 @@ export function buildHall() {
       look: [[-1.75, 1.15, 0.0], [-1.2, 1.35, -0.3], [-0.4, 1.6, -0.7], [-0.3, 1.65, -0.8]],
       fov: [32, 32, 34, 35], focus: [6.1, 6.2, 7.2, 7.7], K: 70 },
     { name: 'hall: the draws, the same name, thirteen wins, Desforts objects', from: CUT.s6, to: CUT.s7, in: 'whip', dir: 1, mood: HALL_MOOD, shadow: 9, band: 0.04,
-      T: [CUT.s6, W.draws + 0.2, W.names, W.again2, W.alone, W.wins, W.object, W.rules, CUT.s7],
+      T: [CUT.s6, W.draws, W.names, W.again2, W.alone, W.wins, W.object, W.rules, CUT.s7],
       pos: [[-1.6, 2.3, 5.6], [-1.5, 2.2, 5.3], [0.0, 2.2, 3.9], [-0.5, 2.1, 3.5], [-0.4, 1.7, 5.0], [-0.1, 1.75, 5.4], [0.6, 1.8, 6.2], [0.7, 1.75, 5.9], [0.75, 1.75, 5.7]],
       look: [[0.3, 1.9, -1.8], [0.4, 1.85, -1.6], [-3.2, 2.05, -2.5], [-3.4, 2.0, -2.6], [-1.6, 1.25, -0.6], [-1.4, 1.25, -0.5], [-0.85, 1.2, -0.3], [-0.8, 1.15, -0.3], [-0.8, 1.15, -0.3]],
       fov: [34, 33, 34, 33, 31, 31, 34, 33, 33], focus: [7.6, 7.0, 7.2, 7.2, 6.0, 6.3, 6.9, 6.6, 6.4], K: 70 },

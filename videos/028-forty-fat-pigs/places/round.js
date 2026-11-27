@@ -13,6 +13,7 @@ import { flag, curtain, house, cathedral, mallet, barrel, woodStack, cart, DARKW
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
+const HITS = [0.33, 0.73, 1.13, 1.53].map((d) => CUT.s10 + d); // the mallet strikes
 const SUN10 = sunAt(MOOD.GOLDEN, 40, 30), SUN11 = sunAt(MOOD.DAY, 50, 40);
 
 function stGeorge() {
@@ -80,8 +81,8 @@ export function buildRound() {
   cast.attach(mal, -10, m1.actor.sockets.handR, { pos: [0, 0, 0.02], rot: [1.2, 0, 0] });
   const strike = onDeck(0.45, RR - 0.35);
   strike[1] = 22.15;
-  m1.at(CUT.s10 - 0.3).hammer(strike, { times: [53.7, 54.15, 54.6, 55.05], hand: 'R', lift: 0.5 }).lookAt(strike, { dur: 2 });
-  m1.at(55.2).lookAt([22, 16, 26], { dur: 0.6 }).face('happy');
+  m1.at(CUT.s10 - 0.3).hammer(strike, { times: HITS, hand: 'R', lift: 0.5 }).lookAt(strike, { dur: 0.7 }).after(0.75).lookAt([13.4, 23.8, 16.2], { dur: 1.6 });
+  m1.at(HITS[3] + 0.15).lookAt([22, 16, 26], { dur: 0.6 }).face('happy');
   m2.at(CUT.s10).lookAt([hoist ? hoist.x : 10, 23, hoist ? hoist.z : 10], { dur: 1.4 });
   m2.at(W.rebuilt - 0.2).point([C[0], 23, C[1]], { hand: 'L', hold: 0.6 }).face('happy');
   const boss = add('boss', { costume: { kind: 'robe', color: '#2f5d50', sash: '#c9a24a', trim: '#e9dfc6' }, hair: 'side', hairColor: '#6a4a2a' }, { at: [15.4, 0, 12.6], yaw: -2.4, face: 'calm' });
@@ -103,7 +104,7 @@ export function buildRound() {
 
   const dust = puffs();
   g.add(dust.g);
-  for (const tt of [53.7, 54.15, 54.6, 55.05]) dust.burst(tt, strike, { count: 4, size: 0.35, spread: 0.4, life: 0.8, color: ['#efe6d0', '#c9bda4'], opacity: 0.6, seed: Math.round(tt * 10) });
+  for (const tt of HITS) dust.burst(tt, strike, { count: 4, size: 0.35, spread: 0.4, life: 0.8, color: ['#efe6d0', '#c9bda4'], opacity: 0.6, seed: Math.round(tt * 10) });
   timed.push((t) => {
     dust.update(t);
     if (hoist) { // the block rides up the rope to the top of the scaffold
@@ -116,17 +117,17 @@ export function buildRound() {
 
   const shots = [
     { name: 'round: the masons finish the round tower', from: CUT.s10, to: CUT.s11, in: 'flash', mood: SUN10, shadow: 22,
-      T: [CUT.s10, 54.6, CUT.s11],
+      T: [CUT.s10, 48.4, CUT.s11],
       pos: [[13.6, 23.5, 16.4], [12.4, 23.9, 15.2], [11.8, 24.6, 14.0]], look: [[7.3, 22.8, 8.4], [7.5, 22.9, 8.1], [7.3, 22.6, 7.6]],
       fov: [34, 33, 34], focus: [9.6, 8.1, 7.2], K: 60, band: 0.04 },
     { name: 'round: today, the round corner among the square ones', from: CUT.s11, to: CUT.end, in: 'flash', mood: SUN11, shadow: 26,
-      T: [CUT.s11, 56.6, 57.4, CUT.end],
+      T: [CUT.s11, 50.3, 51.0, CUT.end],
       pos: [[20.6, 1.8, 25.0], [21.4, 2.2, 25.4], [25, 5.5, 30], [30, 8, 32]], look: [[17.2, 1.4, 19.8], [16.8, 2.6, 18.6], [8, 11, 7], [2, 13, 1]],
       fov: [34, 36, 42, 44], focus: [6.0, 7.5, 28, 42], K: [70, 60, 45, 40], band: 0.04 },
   ];
   const labels = [
     ['REBUILT ROUND', { at: [6.4, 27.5, 6.4], from: W.thatCorner, to: CUT.s11 - 0.05, size: 0.055, icon: 'tick' }],
-    ['THE ROUND CORNER', { at: [10.2, 22, 10.2], from: W.oneCorner + 0.1, to: CUT.end, size: 0.055, rim: '#f6c35a' }],
+    ['THE ROUND CORNER', { at: [10.2, 17, 10.2], from: W.oneCorner + 0.1, to: CUT.end, size: 0.055, rim: '#f6c35a' }],
   ];
   return {
     g, cast, shots, labels,

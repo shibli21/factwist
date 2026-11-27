@@ -1,6 +1,6 @@
 # YouTube upload: 026-pilots-cant-trust-ears
 
-Files: `out/final.mp4` (1080x1920, 30 fps, about 60 s, burned-in captions; not rendered yet: the narration is made after 08:00 UTC on 2026-11-27 and the full render is queued centrally), `out/thumbnail.jpg` (1080x1920, made in phase 2), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 53.4 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (33 characters)
 
@@ -28,8 +28,9 @@ why pilots can't trust their ears, william ocker, spatial disorientation, barany
 
 ## Thumbnail
 
-- Made in phase 2 with `node tools/thumbnail.mjs 026-pilots-cant-trust-ears --frame N --text "LINE ONE|LINE *TWO*"` (in `engine/`); the exact command goes here then. Candidate: Ocker in the spinning chair with his eyes shut (flight 1 or 4), text along the lines of "HE CAN'T *FEEL* IT".
-- Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing; if so, pick the same moment in the frame selector.
+- Ocker in the spinning chair with his eyes shut, just after the push (0:17), the room blurred behind him. Text: IS IT / *SPINNING*? Made with `node tools/thumbnail.mjs 026-pilots-cant-trust-ears --frame 512 --text "IS IT|*SPINNING*?"` (in `engine/`). Frame 535 (mid-shrug) was stronger but its CAN'T TELL pill ran into the channel badge.
+- If custom thumbnails are missing, pick the frame at about 0:17 in the frame selector.
+- Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
 
 ## Settings
 

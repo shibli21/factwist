@@ -2,36 +2,36 @@
 
 Factwist video 023. Format: the hidden system (a "random" board that was not random) beaten by one person, with a real doubter. Hook formula: the baffling act ("An ice-cream man pressed a game show button twenty-nine times in a row"); "You see," opens the setup. 229 words (`voiceover.txt`, locked). Title is 33 characters.
 
-Narration: the locked Fenrir style (preset `fenrir`), **not made yet** (it is made after 08:00 UTC on 2026-11-27). **Every time below is an estimate** at 218 words a minute from the word count, first word at 0.0 s: about 63.0 s of speech, 63.5 s of video (1906 frames at 30 fps). `wordmap.py` fills `timing.json` from word numbers; in phase 2, `python videos/023-memorised-a-game-show/wordmap.py --real` puts the real word times in from `sentence_times.json` (it keeps `frames`, which `narrate.py` sets).
+Narration: the locked Fenrir style (preset `fenrir`), one request, made 2026-11-27: 61.24 s from first word to last (about 224 wpm). Video length 61.87 s (1856 frames at 30 fps). `timing.json` was filled with `python videos/023-memorised-a-game-show/wordmap.py --real` (word numbers aligned to `sentence_times.json`; the transcriber writes "ice cream", "half hour", "Here's", "The CBS boss" and "$110,000", spelling and transcription only as checked by the orchestrator). Phase 1 was built on estimates at 218 wpm and retimed.
 
-Status: phase 1 (picture built on estimated times; no sound yet).
+Status: picture and cue sheet done on the real times; full render queued centrally.
 
 The set is our own invented game show: a tall board of sixteen glossy tiles with chasing bulbs, three podiums with red buttons and LED scores, and our own cartoon thief creature (a purple bandit that springs out of a lose tile on a coil). Nothing copies the real show's logo, set, Whammy character or name styling. The show's name appears only as plain text in one pill ("PRESS YOUR LUCK, 1983").
 
-## Beats (estimated times, 218 wpm)
+## Beats (real times from `sentence_times.json`)
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 4.95 | An ice-cream man pressed a game show button twenty-nine times in a row, and hit the money every time. | 1 studio, the streak (flash-forward) |
-| Setup | 5.23 to 13.49 | You see, in 1983, CBS launched Press Your Luck. Lights jumped around a giant board. Press your button, the light stops, and you win cash, or a cartoon Whammy steals everything. | 2 studio, 1983 |
-| Stakes, warning | 13.76 to 18.72 | The show's creator asked for more light patterns. CBS gave him five. He warned them someone could memorise that. | 3 office |
-| Mockery | 18.99 to 23.12 | A network man scoffed. We should be so lucky to have viewers who care that much. | 3 office |
-| The odd act | 23.39 to 27.52 | In Ohio, Michael Larson drove an ice-cream truck, and every winter he was out of work. | 4 Ohio street |
-| The odd act | 27.80 to 31.93 | So he bought a VCR. He taped the show, and played it back. Pause. Play. Pause. | 5 den |
-| False alarm, escalation | 32.20 to 42.39 | In May 1984, he flew to Hollywood. On his first spin, he hit a Whammy. Then, in round two, he hit square four. Then square eight. Twenty-nine times in a row. The half-hour taping ran on and on. | 6 studio, May 1984 |
-| Twist | 42.66 to 49.54 | In the control room, the creator said, He's done it. A CBS boss said something was very wrong. He won a hundred and ten thousand dollars. | 7 control room |
-| Mechanism reveal | 49.82 to 57.80 | Here is the trick. The lights were never random. They ran in five fixed paths, and two squares always paid cash plus another spin. He just knew when to press. | 8 reveal |
-| Aftermath | 58.07 to 60.55 | CBS lawyers hunted for a broken rule. There wasn't one. | 9 office, the lawyers |
-| Last line | 60.83 to 62.75 | He never pressed his luck. He memorised it. | 10 studio |
+| Hook | 0.00 to 5.30 | An ice-cream man pressed a game show button twenty-nine times in a row, and hit the money every time. | 1 studio, the streak (flash-forward) |
+| Setup | 5.62 to 14.42 | You see, in 1983, CBS launched Press Your Luck. Lights jumped around a giant board. Press your button, the light stops, and you win cash, or a cartoon Whammy steals everything. | 2 studio, 1983 |
+| Stakes, warning | 14.80 to 19.52 | The show's creator asked for more light patterns. CBS gave him five. He warned them someone could memorise that. | 3 office |
+| Mockery | 19.68 to 22.90 | A network man scoffed. We should be so lucky to have viewers who care that much. | 3 office |
+| The odd act | 23.16 to 26.86 | In Ohio, Michael Larson drove an ice-cream truck, and every winter he was out of work. | 4 Ohio street |
+| The odd act | 27.14 to 30.72 | So he bought a VCR. He taped the show, and played it back. Pause. Play. Pause. | 5 den |
+| False alarm, escalation | 30.86 to 41.78 | In May 1984, he flew to Hollywood. On his first spin, he hit a Whammy. Then, in round two, he hit square four. Then square eight. Twenty-nine times in a row. The half-hour taping ran on and on. | 6 studio, May 1984 |
+| Twist | 42.10 to 48.88 | In the control room, the creator said, He's done it. A CBS boss said something was very wrong. He won a hundred and ten thousand dollars. | 7 control room |
+| Mechanism reveal | 49.40 to 56.78 | Here is the trick. The lights were never random. They ran in five fixed paths, and two squares always paid cash plus another spin. He just knew when to press. | 8 reveal |
+| Aftermath | 57.08 to 59.38 | CBS lawyers hunted for a broken rule. There wasn't one. | 9 office, the lawyers |
+| Last line | 59.52 to 61.24 | He never pressed his luck. He memorised it. | 10 studio |
 
 ## Rulebook check
 
-- Hook: 19 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," opens the setup (about 5.2 s).
-- Doubter: the real network staffer's line (about 19 to 23 s), after the creator's real warning.
-- False alarm: his first spin is a thief (about 35 s). Escalation: 4, 8, 29 in a row, the taping running long. Twist at about 43 to 49 s (the control room, the total).
-- Mechanism reveal in the last quarter (about 50 to 58 s of 63.5): five fixed paths, squares 4 and 8.
+- Hook: 19 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," opens the setup (5.62 s).
+- Doubter: the real network staffer's line (19.7 to 22.9 s), after the creator's real warning.
+- False alarm: his first spin is a thief (34.0 s). Escalation: 4, 8, 29 in a row, the taping running long. Twist at 42.1 to 48.9 s (the control room, the total).
+- Mechanism reveal in the last quarter (49.4 to 56.8 s of 61.9): five fixed paths, squares 4 and 8.
 - Last line: 8 words, a punchline on the show's name. No outro, no call to action.
-- 229 words (target 210 to 230), about 63.5 s estimated (target 55 to 70).
+- 229 words (target 210 to 230), 61.9 s of video (target 55 to 70).
 - 10 place visits (target 6 to 10), 9 joins: flash, whip, whip, cut, flash, whip, flash, whip, whip.
 - Title: "The Man Who Memorised a Game Show", 33 characters.
 
@@ -99,7 +99,7 @@ Checked 2026-11-26 (copied from `facts.md`). Pages fetched: Wikipedia (Michael L
 - The reveal's five coloured paths are a picture of "five fixed sequences", not the real sequences; its Larson presses without looking as a picture of "he just knew when to press".
 - The real show's name appears once, as plain pill text; no logo, set design, Whammy character or name styling of the real show is used. Our thief creature is our own.
 
-## Cards (one per place visit; times are estimates)
+## Cards (one per place visit; times as first built on estimates, CUT now in `timing.json`)
 
 ### 1. Studio, the hook (0 to 5.11 s, `cut`)
 - Purpose: the impossible streak, in the first frame.
@@ -171,5 +171,5 @@ Checked 2026-11-26 (copied from `facts.md`). Pages fetched: Wikipedia (Michael L
 - The office again: weeks later, different people, the rulebook and law books instead of the pattern box (a join hides the change).
 
 ### 10. Studio, the last line (60.70 to end, `whip`)
-- Acting: Larson at his podium showing `$110,237`, confetti falling, the audience and host cheering; he shrugs on "pressed his luck", points at his temple on "memorised", nods.
+- Acting: Larson at his podium showing `$110,237`, confetti falling, the audience and host cheering; he shrugs on "pressed his luck", points at us on "memorised", nods.
 - Flight: a slow push in to his face.

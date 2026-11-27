@@ -1,6 +1,6 @@
 # YouTube upload: 024-boat-gatecrashed-navy
 
-Files: `out/final.mp4` (1080x1920, 30 fps, about 58 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920, made in phase 2 once the narration exists), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 54.8 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (36 characters)
 
@@ -28,8 +28,9 @@ the little boat that outran the navy, turbinia, charles parsons, steam turbine, 
 
 ## Thumbnail
 
-- Made in phase 2 (after the narration): `node tools/thumbnail.mjs 024-boat-gatecrashed-navy --frame N --text "LINE ONE|LINE *TWO*"` (in `engine/`); the exact command goes here.
-- Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing; then pick the same frame in the frame selector.
+- Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
+- If it is missing, pick the frame at about 0:03.4 in the frame selector (Turbinia tearing between the dressed battleships). It is the thumbnail's own moment (frame 102).
+- Text: NOTHING COULD / *CATCH* HER. Made with `node tools/thumbnail.mjs 024-boat-gatecrashed-navy --frame 102 --text "NOTHING COULD|*CATCH* HER"` (in `engine/`). Also tried: frame 1140 (the officer shocked at the rail), weaker: the rail crosses him and no boat is in frame.
 
 ## Settings
 
@@ -38,6 +39,11 @@ the little boat that outran the navy, turbinia, charles parsons, steam turbine, 
 - Visibility: not uploaded yet.
 - Pinned comment: source link https://www.asme.org/topics-resources/content/charles-a-parsons (ASME landmark history of Turbinia and Parsons; the Osler booklet is linked from it).
 
-## Known faults (phase 1: checked on stills and a short motion test on estimated times; nobody has watched it in motion at full length or listened to it)
+## Known faults (checked on stills at every beat and a 3 s motion test; nobody has watched it in motion at full length or listened to it)
 
-- Filled in after phase 2.
+- The take runs at about 233 wpm, so the video is 54.8 s, a little under the 55 s floor.
+- At about 0:36.7 the camera swings from the wake to the officer in under half a second.
+- In the last flight the officer and Parsons are on screen for about a second before the fast pan to the x-ray destroyer; the x-ray fade is grainy (dithered).
+- The sea's ripples read as large dark cells close up; many frames are brighter than the house target.
+- The battleships are a generic 1890s type in dark slate grey (the 1897 fleet wore black hulls, white upperworks and buff funnels).
+- The mix has only been measured (voice -21.2 LUFS, the bed about 13 LU under it, before the -14 LUFS normalisation), not listened to.

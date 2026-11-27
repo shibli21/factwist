@@ -207,7 +207,7 @@ export function buildPortal() {
     const shots = [
     // ONE flight: the test train rushes into the west portal; up over the hill and down to the village; BANG; BANG
     { name: 'portal: a test train rushed into one; the air came out the far end with a bang', from: CUT.s3, to: CUT.s4, in: 'whip', dir: 1, mood: SUN, shadow: 30, adjust: shake,
-      T: [CUT.s3, W.testTrain, IN3 + 0.1, IN3 + 0.5, IN3 + 1.0, W.farEnd - 0.1, BANG[0] - 0.6, BANG[0] - 0.15, W.complained, W.higher + 0.4, CUT.s4],
+      T: [CUT.s3, W.testTrain, IN3 + 0.1, IN3 + 0.37, IN3 + 0.71, BANG[0] - 0.84, BANG[0] - 0.43, BANG[0] - 0.12, W.complained, W.higher + 0.4, CUT.s4],
       pos: [[-100, 2.8, 16], [-93, 3.0, 15.5], [-76, 6, 20], [-82, 40, 78], [-34, 105, 84], [50, 38, 44], [79.5, 5.0, 22.5], [81.2, 2.3, 19.4], [80.6, 2.1, 18.9], [80.1, 2.15, 18.8], [79.6, 2.25, 18.9]],
       look: [[-118, 3, 0], [-82, 3, 0], [-PX, 4.5, 0], [-20, 10, 0], [70, 2, 8], [PX + 4, 5, 3], [62, 3.0, 5.0], [61, 2.4, 5.5], [61.5, 2.3, 6], [61, 2.5, 5.5], [60.5, 2.7, 5.0]],
       fov: [34, 34, 36, 38, 40, 38, 37, 36, 35, 36, 37], focus: [20, 14, 12, 80, 120, 40, 22, 9.6, 9.0, 9.0, 9.1], K: [60, 60, 50, 15, 10, 25, 50, 70, 70, 70, 70], band: 0.04, hazeD: 0.004 },

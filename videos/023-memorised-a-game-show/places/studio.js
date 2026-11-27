@@ -45,7 +45,7 @@ const ENTER_C = [PODS[1][0] - F[0] * 1.3 - PERP[0] * 0.3, RISER, PODS[1][1] - F[
 
 // ---- the stops: when a press stops the light, on which tile ----
 // A (hook): eight presses, 4 and 8 in turn
-const A_PRESS = [0.62, 1.2, 1.78, 2.36, 2.94, 3.52, 4.1, 4.68];
+const A_PRESS = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => W.pressed - 0.12 + (i * (W.every + 0.15 - W.pressed + 0.12)) / 7); // from "pressed" to just after "every"
 const A_STOPS = A_PRESS.map((p, i) => ({ at: p + 0.06, n: i % 2 ? 8 : 4, hold: 0.42 }));
 // B (1983): press, stop on cash; press again, stop on a thief
 const B_PRESS = [W.button - 0.05, W.cartoon - 0.32];
@@ -112,11 +112,11 @@ function applauseSign() {
 }
 const counterCache = new Map();
 const counterTex = (mm, ss) => { const k = mm * 100 + ss; if (!counterCache.has(k)) counterCache.set(k, canvasTex(256, 96, (c, w, h) => { c.fillStyle = '#0a0f10'; c.fillRect(0, 0, w, h); c.fillStyle = '#5affb0'; c.font = FONT(60); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(`0:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`, w / 2, h / 2 + 4); })); return counterCache.get(k); };
-function confetti(n = 360, seed = 5) {
+function confetti(n = 360, seed = 5, spot = (u, v) => [u * 9 - 2.5, v * 7 - 5]) {
   const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.07, 0.04), new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.4, metalness: 0.2 }), n);
   const cols = ['#f6c35a', '#e8202a', '#3a8ad0', '#2fb070', '#f4efe2', '#c45ad0'];
   const r = rng(seed), P = [];
-  for (let i = 0; i < n; i++) { P.push([r() * 9 - 2.5, r() * 7 - 5, r(), r() * 6, r() * 6, 0.6 + r() * 0.6]); im.setColorAt(i, new THREE.Color(cols[i % cols.length])); }
+  for (let i = 0; i < n; i++) { const [x, z] = spot(r(), r()); P.push([x, z, r(), r() * 6, r() * 6, 0.6 + r() * 0.6]); im.setColorAt(i, new THREE.Color(cols[i % cols.length])); }
   im.castShadow = false;
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3(1, 1, 1), v = new THREE.Vector3();
   return {
@@ -237,7 +237,7 @@ export function buildStudio() {
     at(st, p[0], 0, p[2]);
     g.add(st);
   }
-  const conf = confetti();
+  const conf = confetti(360, 5, (u, v) => { const lp = behind(LARSON_K), d = 0.8 + u * 4.5, k = (v - 0.5) * 7; return [lp[0] - F[0] * d + PERP[0] * k, lp[2] - F[1] * d + PERP[1] * k]; }); // falls behind Larson, over the audience
   g.add(conf.g);
 
   // ---- people ----
@@ -266,9 +266,9 @@ export function buildStudio() {
   larson.at(-10).lookAt(BOARD_EYE);
   larson.at(A_PRESS[0] - 0.3).tap(button(LARSON_K), A_PRESS, { hand: 'R', after: 0.3 });
   larson.at(A_PRESS[0] - 0.4).lookAt(tileAt(4), { dur: 1.2 }).face('think');
-  larson.at(2.0).lookAt(tileAt(8), { dur: 1.0 });
+  larson.at(W.twentyNine - 0.1).lookAt(tileAt(8), { dur: 1.0 });
   larson.at(W.money - 0.6).lookAt(() => CAM_LOOK, { dur: 1.2 }).face('smug');
-  for (const a of crowd) a.at(2.4).cheer(1.3);
+  for (const a of crowd) a.at(W.twentyNine + 0.2).cheer(1.3);
   others84.forEach((o, i) => { o.at(-10).lookAt(BOARD_EYE); o.at(1.4 + i * 0.3).gasp(1.0); });
 
   // ---- B: 1983 ----
@@ -313,7 +313,7 @@ export function buildStudio() {
   larson.at(CUT.s10 - 0.01).stand({ at: behind(LARSON_K), yaw: PY, blend: 0 });
   larson.at(CUT.s10).lookAt(() => CAM_LOOK, { dur: 99 }).face('smug');
   larson.at(W.pressedLuck - 0.2).shrug(0.9);
-  larson.at(W.memorised - 0.25).point(() => { const p = behind(LARSON_K); return [p[0] + F[0] * 0.25 + PERP[0] * 0.1, p[1] + 1.52, p[2] + F[1] * 0.25 + PERP[1] * 0.1]; }, { hand: 'R', hold: 1.0 }).face('smug');
+  larson.at(W.memorised - 0.25).point(() => [CAM_LOOK[0], 1.45, CAM_LOOK[2]], { hand: 'R', hold: 1.0 }).face('smug'); // points at us: he memorised it
   larson.at(W.memorised + 0.6).nod(1);
   host.at(CUT.s10).cheer(2.4);
   for (const a of crowd) a.at(CUT.s10 + (a.seed % 5) * 0.05).cheer(2.6);
@@ -363,7 +363,7 @@ export function buildStudio() {
   const shots = [
     // A: on the board's right column as the light stops, then across and down to Larson pressing
     { name: 'studio: 29 in a row (hook)', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN, shadow: 16,
-      T: [0, 1.2, 2.5, CUT.s2],
+      T: [0, W.pressed + 0.2, W.twentyNine + 0.35, CUT.s2],
       pos: [bp(3.6, 5.0, 7.4), [3.6, 3.9, 4.4], around(FACE, PY + 0.5, 6.4, 2.3), around(FACE, PY + 0.3, 5.0, 2.1)],
       look: [bp(1.25, 4.9, 0), [PODS[1][0], 1.4, PODS[1][1]], low(FACE, 1.3), low(FACE, 1.32)],
       fov: [34, 32, 30, 30], focus: [8.0, 6.0, 6.4, 5.0], K: [60, 65, 70, 70], band: 0.05 },

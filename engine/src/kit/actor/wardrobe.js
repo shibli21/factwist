@@ -433,6 +433,26 @@ export const HATS = {
     g.userData.hinge = hinge;
     return g;
   },
+  // old leather fire helmet (added for 032): a tall glossy dome with a comb along the top, a brim that runs long at the
+  // back, and a brass shield on the front. o: { color, shield }
+  fireman(R, o, lw) {
+    const g = new THREE.Group(), col = o.color || '#1f1d24';
+    g.add(part(lathe([[1.06, 0.3], [1.08, 0.5], [1.0, 0.92], [0.72, 1.24], [0.32, 1.36], [0, 1.38]], R), paint(col, { roughness: 0.3 }), lw));
+    const brim = part(new THREE.CylinderGeometry(R * 1.42, R * 1.42, R * 0.06, 40), paint(col, { roughness: 0.32 }), lw);
+    brim.scale.set(1, 1, 1.28);
+    brim.position.set(0, R * 0.3, -R * 0.5);
+    brim.rotation.x = -0.14;
+    g.add(brim);
+    const comb = part(new THREE.BoxGeometry(R * 0.12, R * 0.16, R * 1.5), paint(col, { roughness: 0.3 }), lw * 0.6);
+    comb.position.set(0, R * 1.36, -R * 0.08);
+    g.add(comb);
+    const shield = part(new THREE.BoxGeometry(R * 0.56, R * 0.64, R * 0.05), metal(o.shield || BRASS, 0.22), lw * 0.7);
+    shield.position.set(0, R * 0.86, R * 1.1);
+    shield.rotation.x = -0.28;
+    g.add(shield);
+    g.rotation.x = -0.06;
+    return g;
+  },
   // top hat
   topper(R, o, lw) {
     const g = new THREE.Group();
@@ -441,6 +461,22 @@ export const HATS = {
     band.position.y = R * 0.6;
     g.add(band);
     g.rotation.x = -0.1;
+    return g;
+  },
+  // wide-brimmed straw hat (a 19th-century captain's or planter's hat): woven straw, a low round crown, a dark band
+  // (added for 041). o: { color (straw), band }
+  straw(R, o, lw) {
+    const g = new THREE.Group(), base = new THREE.Color(o.color || '#e2c27a');
+    const tex = canvasTex(256, 64, (c, w, h) => {
+      c.fillStyle = '#' + base.getHexString(); c.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 4) { c.fillStyle = `rgba(120,80,30,${y % 8 ? 0.16 : 0.28})`; c.fillRect(0, y, w, 1.5); }
+      for (let x = 0; x < w; x += 6) { c.fillStyle = 'rgba(255,240,200,0.16)'; c.fillRect(x, 0, 2, h); }
+    }, { repeat: [6, 3] });
+    g.add(part(lathe([[2.0, 0.34], [2.02, 0.4], [1.4, 0.43], [0.98, 0.48], [0.96, 0.86], [0.82, 1.04], [0.4, 1.1], [0, 1.1]], R), new THREE.MeshStandardMaterial({ color: '#ffffff', map: tex, roughness: 0.82 }), lw));
+    const band = part(new THREE.CylinderGeometry(R * 0.965, R * 0.98, R * 0.17, 40, 1, true), matte(o.band || '#2a2420', 0.6), 0);
+    band.position.y = R * 0.57;
+    g.add(band);
+    g.rotation.x = -0.14;
     return g;
   },
 };

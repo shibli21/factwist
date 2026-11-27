@@ -1,0 +1,1158 @@
+{
+ "estimated": true,
+ "wpm": 218,
+ "words": [
+  {
+   "i": 0,
+   "word": "He",
+   "t": 0.0
+  },
+  {
+   "i": 1,
+   "word": "filled",
+   "t": 0.28
+  },
+  {
+   "i": 2,
+   "word": "a",
+   "t": 0.55
+  },
+  {
+   "i": 3,
+   "word": "ship",
+   "t": 0.83
+  },
+  {
+   "i": 4,
+   "word": "with",
+   "t": 1.1
+  },
+  {
+   "i": 5,
+   "word": "frozen",
+   "t": 1.38
+  },
+  {
+   "i": 6,
+   "word": "pond",
+   "t": 1.65
+  },
+  {
+   "i": 7,
+   "word": "water",
+   "t": 1.93
+  },
+  {
+   "i": 8,
+   "word": "and",
+   "t": 2.2
+  },
+  {
+   "i": 9,
+   "word": "sailed",
+   "t": 2.48
+  },
+  {
+   "i": 10,
+   "word": "it",
+   "t": 2.75
+  },
+  {
+   "i": 11,
+   "word": "to",
+   "t": 3.03
+  },
+  {
+   "i": 12,
+   "word": "the",
+   "t": 3.3
+  },
+  {
+   "i": 13,
+   "word": "Caribbean.",
+   "t": 3.58
+  },
+  {
+   "i": 14,
+   "word": "You",
+   "t": 3.85
+  },
+  {
+   "i": 15,
+   "word": "see,",
+   "t": 4.13
+  },
+  {
+   "i": 16,
+   "word": "in",
+   "t": 4.4
+  },
+  {
+   "i": 17,
+   "word": "1806,",
+   "t": 4.68
+  },
+  {
+   "i": 18,
+   "word": "Frederic",
+   "t": 4.95
+  },
+  {
+   "i": 19,
+   "word": "Tudor",
+   "t": 5.23
+  },
+  {
+   "i": 20,
+   "word": "was",
+   "t": 5.5
+  },
+  {
+   "i": 21,
+   "word": "a",
+   "t": 5.78
+  },
+  {
+   "i": 22,
+   "word": "young",
+   "t": 6.06
+  },
+  {
+   "i": 23,
+   "word": "Boston",
+   "t": 6.33
+  },
+  {
+   "i": 24,
+   "word": "merchant",
+   "t": 6.61
+  },
+  {
+   "i": 25,
+   "word": "with",
+   "t": 6.88
+  },
+  {
+   "i": 26,
+   "word": "an",
+   "t": 7.16
+  },
+  {
+   "i": 27,
+   "word": "idea.",
+   "t": 7.43
+  },
+  {
+   "i": 28,
+   "word": "New",
+   "t": 7.71
+  },
+  {
+   "i": 29,
+   "word": "England's",
+   "t": 7.98
+  },
+  {
+   "i": 30,
+   "word": "ponds",
+   "t": 8.26
+  },
+  {
+   "i": 31,
+   "word": "froze",
+   "t": 8.53
+  },
+  {
+   "i": 32,
+   "word": "in",
+   "t": 8.81
+  },
+  {
+   "i": 33,
+   "word": "winter.",
+   "t": 9.08
+  },
+  {
+   "i": 34,
+   "word": "In",
+   "t": 9.36
+  },
+  {
+   "i": 35,
+   "word": "Martinique,",
+   "t": 9.63
+  },
+  {
+   "i": 36,
+   "word": "people",
+   "t": 9.91
+  },
+  {
+   "i": 37,
+   "word": "could",
+   "t": 10.18
+  },
+  {
+   "i": 38,
+   "word": "buy",
+   "t": 10.46
+  },
+  {
+   "i": 39,
+   "word": "a",
+   "t": 10.73
+  },
+  {
+   "i": 40,
+   "word": "drink,",
+   "t": 11.01
+  },
+  {
+   "i": 41,
+   "word": "but",
+   "t": 11.28
+  },
+  {
+   "i": 42,
+   "word": "they",
+   "t": 11.56
+  },
+  {
+   "i": 43,
+   "word": "could",
+   "t": 11.83
+  },
+  {
+   "i": 44,
+   "word": "hardly",
+   "t": 12.11
+  },
+  {
+   "i": 45,
+   "word": "buy",
+   "t": 12.39
+  },
+  {
+   "i": 46,
+   "word": "ice",
+   "t": 12.66
+  },
+  {
+   "i": 47,
+   "word": "to",
+   "t": 12.94
+  },
+  {
+   "i": 48,
+   "word": "cool",
+   "t": 13.21
+  },
+  {
+   "i": 49,
+   "word": "it.",
+   "t": 13.49
+  },
+  {
+   "i": 50,
+   "word": "Tudor",
+   "t": 13.76
+  },
+  {
+   "i": 51,
+   "word": "sent",
+   "t": 14.04
+  },
+  {
+   "i": 52,
+   "word": "a",
+   "t": 14.31
+  },
+  {
+   "i": 53,
+   "word": "shipload",
+   "t": 14.59
+  },
+  {
+   "i": 54,
+   "word": "south.",
+   "t": 14.86
+  },
+  {
+   "i": 55,
+   "word": "A",
+   "t": 15.14
+  },
+  {
+   "i": 56,
+   "word": "Boston",
+   "t": 15.41
+  },
+  {
+   "i": 57,
+   "word": "newspaper",
+   "t": 15.69
+  },
+  {
+   "i": 58,
+   "word": "joked",
+   "t": 15.96
+  },
+  {
+   "i": 59,
+   "word": "it",
+   "t": 16.24
+  },
+  {
+   "i": 60,
+   "word": "might",
+   "t": 16.51
+  },
+  {
+   "i": 61,
+   "word": "prove",
+   "t": 16.79
+  },
+  {
+   "i": 62,
+   "word": "a",
+   "t": 17.06
+  },
+  {
+   "i": 63,
+   "word": "slippery",
+   "t": 17.34
+  },
+  {
+   "i": 64,
+   "word": "speculation.",
+   "t": 17.61
+  },
+  {
+   "i": 65,
+   "word": "In",
+   "t": 17.89
+  },
+  {
+   "i": 66,
+   "word": "Martinique,",
+   "t": 18.17
+  },
+  {
+   "i": 67,
+   "word": "there",
+   "t": 18.44
+  },
+  {
+   "i": 68,
+   "word": "was",
+   "t": 18.72
+  },
+  {
+   "i": 69,
+   "word": "nowhere",
+   "t": 18.99
+  },
+  {
+   "i": 70,
+   "word": "cold",
+   "t": 19.27
+  },
+  {
+   "i": 71,
+   "word": "to",
+   "t": 19.54
+  },
+  {
+   "i": 72,
+   "word": "store",
+   "t": 19.82
+  },
+  {
+   "i": 73,
+   "word": "what",
+   "t": 20.09
+  },
+  {
+   "i": 74,
+   "word": "was",
+   "t": 20.37
+  },
+  {
+   "i": 75,
+   "word": "left.",
+   "t": 20.64
+  },
+  {
+   "i": 76,
+   "word": "Tudor",
+   "t": 20.92
+  },
+  {
+   "i": 77,
+   "word": "lost",
+   "t": 21.19
+  },
+  {
+   "i": 78,
+   "word": "money,",
+   "t": 21.47
+  },
+  {
+   "i": 79,
+   "word": "and",
+   "t": 21.74
+  },
+  {
+   "i": 80,
+   "word": "a",
+   "t": 22.02
+  },
+  {
+   "i": 81,
+   "word": "few",
+   "t": 22.29
+  },
+  {
+   "i": 82,
+   "word": "years",
+   "t": 22.57
+  },
+  {
+   "i": 83,
+   "word": "later",
+   "t": 22.84
+  },
+  {
+   "i": 84,
+   "word": "he",
+   "t": 23.12
+  },
+  {
+   "i": 85,
+   "word": "landed",
+   "t": 23.39
+  },
+  {
+   "i": 86,
+   "word": "in",
+   "t": 23.67
+  },
+  {
+   "i": 87,
+   "word": "debtors'",
+   "t": 23.94
+  },
+  {
+   "i": 88,
+   "word": "prison.",
+   "t": 24.22
+  },
+  {
+   "i": 89,
+   "word": "But",
+   "t": 24.5
+  },
+  {
+   "i": 90,
+   "word": "Tudor",
+   "t": 24.77
+  },
+  {
+   "i": 91,
+   "word": "kept",
+   "t": 25.05
+  },
+  {
+   "i": 92,
+   "word": "at",
+   "t": 25.32
+  },
+  {
+   "i": 93,
+   "word": "it.",
+   "t": 25.6
+  },
+  {
+   "i": 94,
+   "word": "His",
+   "t": 25.87
+  },
+  {
+   "i": 95,
+   "word": "suppliers",
+   "t": 26.15
+  },
+  {
+   "i": 96,
+   "word": "learned",
+   "t": 26.42
+  },
+  {
+   "i": 97,
+   "word": "to",
+   "t": 26.7
+  },
+  {
+   "i": 98,
+   "word": "cut",
+   "t": 26.97
+  },
+  {
+   "i": 99,
+   "word": "blocks",
+   "t": 27.25
+  },
+  {
+   "i": 100,
+   "word": "that",
+   "t": 27.52
+  },
+  {
+   "i": 101,
+   "word": "stacked",
+   "t": 27.8
+  },
+  {
+   "i": 102,
+   "word": "like",
+   "t": 28.07
+  },
+  {
+   "i": 103,
+   "word": "bricks.",
+   "t": 28.35
+  },
+  {
+   "i": 104,
+   "word": "In",
+   "t": 28.62
+  },
+  {
+   "i": 105,
+   "word": "1833,",
+   "t": 28.9
+  },
+  {
+   "i": 106,
+   "word": "he",
+   "t": 29.17
+  },
+  {
+   "i": 107,
+   "word": "sent",
+   "t": 29.45
+  },
+  {
+   "i": 108,
+   "word": "a",
+   "t": 29.72
+  },
+  {
+   "i": 109,
+   "word": "new",
+   "t": 30.0
+  },
+  {
+   "i": 110,
+   "word": "cargo",
+   "t": 30.28
+  },
+  {
+   "i": 111,
+   "word": "from",
+   "t": 30.55
+  },
+  {
+   "i": 112,
+   "word": "Boston",
+   "t": 30.83
+  },
+  {
+   "i": 113,
+   "word": "to",
+   "t": 31.1
+  },
+  {
+   "i": 114,
+   "word": "Calcutta.",
+   "t": 31.38
+  },
+  {
+   "i": 115,
+   "word": "This",
+   "t": 31.65
+  },
+  {
+   "i": 116,
+   "word": "time",
+   "t": 31.93
+  },
+  {
+   "i": 117,
+   "word": "the",
+   "t": 32.2
+  },
+  {
+   "i": 118,
+   "word": "ship",
+   "t": 32.48
+  },
+  {
+   "i": 119,
+   "word": "crossed",
+   "t": 32.75
+  },
+  {
+   "i": 120,
+   "word": "the",
+   "t": 33.03
+  },
+  {
+   "i": 121,
+   "word": "equator",
+   "t": 33.3
+  },
+  {
+   "i": 122,
+   "word": "twice.",
+   "t": 33.58
+  },
+  {
+   "i": 123,
+   "word": "In",
+   "t": 33.85
+  },
+  {
+   "i": 124,
+   "word": "the",
+   "t": 34.13
+  },
+  {
+   "i": 125,
+   "word": "Indian",
+   "t": 34.4
+  },
+  {
+   "i": 126,
+   "word": "heat,",
+   "t": 34.68
+  },
+  {
+   "i": 127,
+   "word": "a",
+   "t": 34.95
+  },
+  {
+   "i": 128,
+   "word": "dockworker",
+   "t": 35.23
+  },
+  {
+   "i": 129,
+   "word": "looked",
+   "t": 35.5
+  },
+  {
+   "i": 130,
+   "word": "up",
+   "t": 35.78
+  },
+  {
+   "i": 131,
+   "word": "at",
+   "t": 36.06
+  },
+  {
+   "i": 132,
+   "word": "the",
+   "t": 36.33
+  },
+  {
+   "i": 133,
+   "word": "ship.",
+   "t": 36.61
+  },
+  {
+   "i": 134,
+   "word": "Four",
+   "t": 36.88
+  },
+  {
+   "i": 135,
+   "word": "months",
+   "t": 37.16
+  },
+  {
+   "i": 136,
+   "word": "at",
+   "t": 37.43
+  },
+  {
+   "i": 137,
+   "word": "sea?",
+   "t": 37.71
+  },
+  {
+   "i": 138,
+   "word": "It'll",
+   "t": 37.98
+  },
+  {
+   "i": 139,
+   "word": "be",
+   "t": 38.26
+  },
+  {
+   "i": 140,
+   "word": "water",
+   "t": 38.53
+  },
+  {
+   "i": 141,
+   "word": "by",
+   "t": 38.81
+  },
+  {
+   "i": 142,
+   "word": "now.",
+   "t": 39.08
+  },
+  {
+   "i": 143,
+   "word": "Then",
+   "t": 39.36
+  },
+  {
+   "i": 144,
+   "word": "they",
+   "t": 39.63
+  },
+  {
+   "i": 145,
+   "word": "opened",
+   "t": 39.91
+  },
+  {
+   "i": 146,
+   "word": "the",
+   "t": 40.18
+  },
+  {
+   "i": 147,
+   "word": "hold.",
+   "t": 40.46
+  },
+  {
+   "i": 148,
+   "word": "Out",
+   "t": 40.73
+  },
+  {
+   "i": 149,
+   "word": "came",
+   "t": 41.01
+  },
+  {
+   "i": 150,
+   "word": "slabs",
+   "t": 41.28
+  },
+  {
+   "i": 151,
+   "word": "of",
+   "t": 41.56
+  },
+  {
+   "i": 152,
+   "word": "ice",
+   "t": 41.83
+  },
+  {
+   "i": 153,
+   "word": "so",
+   "t": 42.11
+  },
+  {
+   "i": 154,
+   "word": "clear",
+   "t": 42.39
+  },
+  {
+   "i": 155,
+   "word": "a",
+   "t": 42.66
+  },
+  {
+   "i": 156,
+   "word": "local",
+   "t": 42.94
+  },
+  {
+   "i": 157,
+   "word": "writer",
+   "t": 43.21
+  },
+  {
+   "i": 158,
+   "word": "marvelled",
+   "t": 43.49
+  },
+  {
+   "i": 159,
+   "word": "at",
+   "t": 43.76
+  },
+  {
+   "i": 160,
+   "word": "them.",
+   "t": 44.04
+  },
+  {
+   "i": 161,
+   "word": "Here",
+   "t": 44.31
+  },
+  {
+   "i": 162,
+   "word": "is",
+   "t": 44.59
+  },
+  {
+   "i": 163,
+   "word": "the",
+   "t": 44.86
+  },
+  {
+   "i": 164,
+   "word": "trick.",
+   "t": 45.14
+  },
+  {
+   "i": 165,
+   "word": "The",
+   "t": 45.41
+  },
+  {
+   "i": 166,
+   "word": "blocks",
+   "t": 45.69
+  },
+  {
+   "i": 167,
+   "word": "were",
+   "t": 45.96
+  },
+  {
+   "i": 168,
+   "word": "packed",
+   "t": 46.24
+  },
+  {
+   "i": 169,
+   "word": "tightly",
+   "t": 46.51
+  },
+  {
+   "i": 170,
+   "word": "together.",
+   "t": 46.79
+  },
+  {
+   "i": 171,
+   "word": "Around",
+   "t": 47.06
+  },
+  {
+   "i": 172,
+   "word": "them",
+   "t": 47.34
+  },
+  {
+   "i": 173,
+   "word": "was",
+   "t": 47.61
+  },
+  {
+   "i": 174,
+   "word": "insulation",
+   "t": 47.89
+  },
+  {
+   "i": 175,
+   "word": "made",
+   "t": 48.17
+  },
+  {
+   "i": 176,
+   "word": "with",
+   "t": 48.44
+  },
+  {
+   "i": 177,
+   "word": "dried",
+   "t": 48.72
+  },
+  {
+   "i": 178,
+   "word": "bark",
+   "t": 48.99
+  },
+  {
+   "i": 179,
+   "word": "from",
+   "t": 49.27
+  },
+  {
+   "i": 180,
+   "word": "tanneries.",
+   "t": 49.54
+  },
+  {
+   "i": 181,
+   "word": "That",
+   "t": 49.82
+  },
+  {
+   "i": 182,
+   "word": "padding",
+   "t": 50.09
+  },
+  {
+   "i": 183,
+   "word": "slowed",
+   "t": 50.37
+  },
+  {
+   "i": 184,
+   "word": "the",
+   "t": 50.64
+  },
+  {
+   "i": 185,
+   "word": "heat",
+   "t": 50.92
+  },
+  {
+   "i": 186,
+   "word": "getting",
+   "t": 51.19
+  },
+  {
+   "i": 187,
+   "word": "into",
+   "t": 51.47
+  },
+  {
+   "i": 188,
+   "word": "the",
+   "t": 51.74
+  },
+  {
+   "i": 189,
+   "word": "stack.",
+   "t": 52.02
+  },
+  {
+   "i": 190,
+   "word": "Some",
+   "t": 52.29
+  },
+  {
+   "i": 191,
+   "word": "ice",
+   "t": 52.57
+  },
+  {
+   "i": 192,
+   "word": "melted,",
+   "t": 52.84
+  },
+  {
+   "i": 193,
+   "word": "but",
+   "t": 53.12
+  },
+  {
+   "i": 194,
+   "word": "a",
+   "t": 53.39
+  },
+  {
+   "i": 195,
+   "word": "remarkable",
+   "t": 53.67
+  },
+  {
+   "i": 196,
+   "word": "amount",
+   "t": 53.94
+  },
+  {
+   "i": 197,
+   "word": "was",
+   "t": 54.22
+  },
+  {
+   "i": 198,
+   "word": "still",
+   "t": 54.5
+  },
+  {
+   "i": 199,
+   "word": "solid.",
+   "t": 54.77
+  },
+  {
+   "i": 200,
+   "word": "Boston",
+   "t": 55.05
+  },
+  {
+   "i": 201,
+   "word": "had",
+   "t": 55.32
+  },
+  {
+   "i": 202,
+   "word": "just",
+   "t": 55.6
+  },
+  {
+   "i": 203,
+   "word": "sold",
+   "t": 55.87
+  },
+  {
+   "i": 204,
+   "word": "Calcutta",
+   "t": 56.15
+  },
+  {
+   "i": 205,
+   "word": "a",
+   "t": 56.42
+  },
+  {
+   "i": 206,
+   "word": "winter.",
+   "t": 56.7
+  }
+ ],
+ "sentences": [
+  {
+   "text": "He filled a ship with frozen pond water and sailed it to the Caribbean.",
+   "start": 0.0,
+   "end": 3.85
+  },
+  {
+   "text": "You see, in 1806, Frederic Tudor was a young Boston merchant with an idea.",
+   "start": 3.85,
+   "end": 7.71
+  },
+  {
+   "text": "New England's ponds froze in winter.",
+   "start": 7.71,
+   "end": 9.36
+  },
+  {
+   "text": "In Martinique, people could buy a drink, but they could hardly buy ice to cool it.",
+   "start": 9.36,
+   "end": 13.76
+  },
+  {
+   "text": "Tudor sent a shipload south.",
+   "start": 13.76,
+   "end": 15.14
+  },
+  {
+   "text": "A Boston newspaper joked it might prove a slippery speculation.",
+   "start": 15.14,
+   "end": 17.89
+  },
+  {
+   "text": "In Martinique, there was nowhere cold to store what was left.",
+   "start": 17.89,
+   "end": 20.92
+  },
+  {
+   "text": "Tudor lost money, and a few years later he landed in debtors' prison.",
+   "start": 20.92,
+   "end": 24.5
+  },
+  {
+   "text": "But Tudor kept at it.",
+   "start": 24.5,
+   "end": 25.87
+  },
+  {
+   "text": "His suppliers learned to cut blocks that stacked like bricks.",
+   "start": 25.87,
+   "end": 28.62
+  },
+  {
+   "text": "In 1833, he sent a new cargo from Boston to Calcutta.",
+   "start": 28.62,
+   "end": 31.65
+  },
+  {
+   "text": "This time the ship crossed the equator twice.",
+   "start": 31.65,
+   "end": 33.85
+  },
+  {
+   "text": "In the Indian heat, a dockworker looked up at the ship.",
+   "start": 33.85,
+   "end": 36.88
+  },
+  {
+   "text": "Four months at sea?",
+   "start": 36.88,
+   "end": 37.98
+  },
+  {
+   "text": "It'll be water by now.",
+   "start": 37.98,
+   "end": 39.36
+  },
+  {
+   "text": "Then they opened the hold.",
+   "start": 39.36,
+   "end": 40.73
+  },
+  {
+   "text": "Out came slabs of ice so clear a local writer marvelled at them.",
+   "start": 40.73,
+   "end": 44.31
+  },
+  {
+   "text": "Here is the trick.",
+   "start": 44.31,
+   "end": 45.41
+  },
+  {
+   "text": "The blocks were packed tightly together.",
+   "start": 45.41,
+   "end": 47.06
+  },
+  {
+   "text": "Around them was insulation made with dried bark from tanneries.",
+   "start": 47.06,
+   "end": 49.82
+  },
+  {
+   "text": "That padding slowed the heat getting into the stack.",
+   "start": 49.82,
+   "end": 52.29
+  },
+  {
+   "text": "Some ice melted, but a remarkable amount was still solid.",
+   "start": 52.29,
+   "end": 55.05
+  },
+  {
+   "text": "Boston had just sold Calcutta a winter.",
+   "start": 55.05,
+   "end": 56.97
+  }
+ ]
+}

@@ -1,31 +1,31 @@
 # The Polka That Protected a Finnish City
 
-Factwist video 025. Format: the mocked maker (an odd fix, a doubter, then the mechanism). Hook formula: the baffling act ("To stop more blasts, the Finnish army put an accordion polka on the radio."). 206 words (`voiceover.txt`, locked, corrected after the fact check of 2026-11-26). Narration: the locked Fenrir style (preset `fenrir`), not made yet. Title is 39 characters.
+Factwist video 025. Format: the mocked maker (an odd fix, a doubter, then the mechanism). Hook formula: the baffling act ("To stop more blasts, the Finnish army put an accordion polka on the radio."). 206 words (`voiceover.txt`, locked, corrected after the fact check of 2026-11-26). Narration: the locked Fenrir style (preset `fenrir`), one request; 52.12 s from first word to last (237 wpm, faster than the 215 to 220 house pace; kept, the narration is locked). Video length 52.9 s (1587 frames at 30 fps). Title is 39 characters.
 
-Status: script locked. **All times in this file and in `timing.json` are phase 1 estimates** at 218 words a minute (first word at 0.0 s; `frames` = round((206 / 218 * 60 + 0.5) * 30) = 1716, 57.2 s). Phase 2 puts the real word times from `sentence_times.json` into `W` and `CUT`; the `W` keys are named after their words so they can be retimed.
+Status: locked. Times below and in `timing.json` are the real word times from `sentence_times.json` (phase 2, 2026-11-27). The transcriber writes "the Puti" for Viipuri, "Had a radio van" for "At a radio van", "around" for "round" and "Sakyarvi" for Säkkijärvi (spelling and hearing only; the take was checked against the script before phase 2).
 
-## Beats (estimated times)
+## Beats (real times from `sentence_times.json`)
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 3.85 | To stop more blasts, the Finnish army put an accordion polka on the radio. | 1 van: the needle goes down; smoke beyond the roofs |
-| Setup | 3.85 to 7.43 | You see, in 1941, Finnish troops took back Viipuri from the Soviet Union. | 2 city: troops march in past the VIIPURI sign |
-| Stakes | 7.43 to 15.41 | But the explosions kept coming. The men had the streets. They had the bridges. And still, something could go off after the soldiers who left it behind had gone. | 3 city: smoke far off, a patrol, the bridge sentries, a blast at the bridge end |
-| The clue | 15.41 to 22.29 | The Finns had found a mine that hadn't exploded. There was a radio inside. The danger could reach them from somewhere they couldn't even see. | 4 river: the opened case, the receiver; up to a far mast sending red rings |
-| Mockery | 22.29 to 29.45 | At a radio van, an officer heard the plan. An accordion? That's what we're putting on the air? The radio crew put the record on anyway. | 5 van: the officer, the record goes on |
-| Escalation | 29.45 to 33.58 | It was the Säkkijärvi Polka. The tune came round again. Then it came round again. | 5 van: the label; the arm set back twice |
-| Doubter returns | 33.58 to 38.53 | The officer came back. You're still playing that? The broadcasts went on for weeks. The record kept turning. | 6 van at dusk: the tally of days races up |
-| Payoff | 38.53 to 44.04 | What had sounded like music to anyone with a radio was part of keeping the city from taking more damage. | 7 city: a cafe radio, puzzled listeners; the unbroken street; a sapper carries a found receiver off the bridge |
-| Mechanism reveal | 44.04 to 54.50 | Here is why. The mines depended on hearing a radio command. When the broadcast drowned that command out, the signal couldn't get through clearly. The radio men had found a way to drown the order inside the mine. | 8 reveal: x-ray receiver, red command wave, gold polka waves |
-| Last line | 54.50 to 56.70 | The order got lost in an accordion tune. | 9 van: the record turning, out over the square |
+| Hook | 0.00 to 3.72 | To stop more blasts, the Finnish army put an accordion polka on the radio. | 1 van: the needle goes down; smoke beyond the roofs |
+| Setup | 4.08 to 7.84 | You see, in 1941, Finnish troops took back Viipuri from the Soviet Union. | 2 city: troops march in past the VIIPURI sign |
+| Stakes | 8.00 to 14.74 | But the explosions kept coming. The men had the streets. They had the bridges. And still, something could go off after the soldiers who left it behind had gone. | 3 city: smoke far off, a patrol, the bridge sentries, a blast at the bridge end |
+| The clue | 15.04 to 20.64 | The Finns had found a mine that hadn't exploded. There was a radio inside. The danger could reach them from somewhere they couldn't even see. | 4 river: the opened case, the receiver; up to a far mast sending red rings |
+| Mockery | 21.00 to 26.54 | At a radio van, an officer heard the plan. An accordion? That's what we're putting on the air? The radio crew put the record on anyway. | 5 van: the officer, the record goes on |
+| Escalation | 26.54 to 30.64 | It was the Säkkijärvi Polka. The tune came round again. Then it came round again. | 5 van: the label; the arm set back twice |
+| Doubter returns | 30.94 to 35.68 | The officer came back. You're still playing that? The broadcasts went on for weeks. The record kept turning. | 6 van at dusk: the tally of days races up |
+| Payoff | 36.04 to 40.04 | What had sounded like music to anyone with a radio was part of keeping the city from taking more damage. | 7 city: a cafe radio, puzzled listeners; the unbroken street; a sapper carries a found receiver off the bridge |
+| Mechanism reveal | 40.44 to 49.70 | Here is why. The mines depended on hearing a radio command. When the broadcast drowned that command out, the signal couldn't get through clearly. The radio men had found a way to drown the order inside the mine. | 8 reveal: x-ray receiver, red command wave, gold polka waves |
+| Last line | 50.00 to 52.12 | The order got lost in an accordion tune. | 9 van: the record turning, out over the square |
 
 ## Rulebook check
 
-- Hook: 14 words, a concrete odd act, first word at 0.0 s. "You see," opens the setup at 3.85 s.
-- Stakes by 15 s (blasts in a city the army holds); the clue (a radio inside) by 19 s; the doubter at 25 s and again at 34.7 s.
-- Mechanism reveal in the last quarter (from 44 s of 57.2 s), a built in-world x-ray cutaway with moving parts.
-- Last line: 8 words, ends about 0.5 s before the video does. No outro, no call to action.
-- 206 words (target 210 to 230: four short; locked), about 56.7 s of speech estimated (target 55 to 70).
+- Hook: 14 words, a concrete odd act, first word at 0.0 s. "You see," opens the setup at 4.08 s.
+- Stakes by 12 s (blasts in a city the army holds); the clue (a radio inside) at 17.5 s; the doubter at 23 s and again at 32 s.
+- Mechanism reveal in the last quarter (from 40.4 s of 52.9 s), a built in-world x-ray cutaway with moving parts.
+- Last line: 8 words, ends 0.78 s before the video does. No outro, no call to action.
+- 206 words (target 210 to 230: four short; locked), 52.9 s (target 55 to 70: short, because the take ran at 237 wpm).
 - 9 place visits (target 6 to 10), 8 joins (target 8 to 12): cut at the start, whip, cut (time jump in the city), whip, whip, flash (weeks later), whip, flash, whip.
 - Two pairs of back-to-back visits to one place, both across a time jump: city flights 2 and 3 (the day the troops arrive, then the days after: the first blasts came on 31 August and 1 September), van flights 5 and 6 (the first day, then weeks later at dusk).
 - Title "The Polka That Protected a Finnish City", 39 characters, pattern "The [Thing] That [Did Something]".
@@ -70,19 +70,19 @@ Checked 2026-11-26 against the script (pages fetched and read, not only searched
 - **"Hearing a radio command"** simplifies a three-tone signal on a radio carrier. The reveal shows a three-note wave (a 4:5:6 chord) and three reeds, not a voice.
 - **The record label** on screen reads "SÄKKIJÄRVEN POLKKA / HARMONIKKA" (the Finnish title); the pill says "SÄKKIJÄRVI POLKA" as the narration does.
 
-## Shot list (nine flights, one per place visit; estimated times)
+## Shot list (nine flights, one per place visit; `CUT` in `timing.json`)
 
 | # | Place | From (s) | Join in | What the camera does |
 |---|---|---|---|---|
 | 1 | van | 0.00 | cut | on the operator and the record as the needle goes down on "polka"; back and up to the van, the mast and smoke beyond the roofs |
-| 2 | city (west road) | 3.75 | whip | in front of the column marching in past the VIIPURI sign; swings round to look down the street |
-| 3 | city (street, bridge) | 7.33 | cut (days later) | down the street to smoke on the far shore; the patrol coming toward us; along to the bridge sentries; the blast at the far end; up with the smoke |
-| 4 | river | 15.30 | whip | low on the two sappers; the lid comes up; down into the receiver; up as they look round; over the bridge to the far mast's red rings |
-| 5 | van | 22.18 | whip | wide as the officer walks up; in on his lines; down to the needle and the label; back out as the arm is set back twice |
-| 6 | van at dusk | 33.47 | flash (weeks later) | the officer comes back; through the hatch to the tally board; down to the record |
-| 7 | city (cafe, street) | 38.42 | whip | on the cafe radio and two puzzled soldiers; up and along the unbroken street to the bridge |
-| 8 | reveal | 43.93 | flash | round the x-ray case; left to the red mast with the command; right to the accordion and the polka; in to the reeds |
-| 9 | van | 54.40 | whip | on the operator nodding and the turning record; out and up over the van and the square |
+| 2 | city (west road) | 3.90 | whip | in front of the column marching in past the VIIPURI sign; swings round to look down the street |
+| 3 | city (street, bridge) | 7.92 | cut (days later) | down the street to smoke rising by the castle; the patrol coming toward us; along to the bridge sentries; the blast at the far end; up with the smoke |
+| 4 | river | 14.89 | whip | low on the two sappers; the lid comes up; down into the receiver; up as they look round; over the bridge to the far mast's red rings |
+| 5 | van | 20.82 | whip | wide as the officer walks up; in on his lines; down to the needle and the label; back out as the arm is set back twice |
+| 6 | van at dusk | 30.79 | flash (weeks later) | the officer comes back; through the hatch to the tally board; down to the record |
+| 7 | city (cafe, street) | 35.86 | whip | on the cafe radio and two puzzled soldiers; up and along the unbroken street to the bridge |
+| 8 | reveal | 40.24 | flash | round the x-ray case; left to the red mast with the command; right to the accordion and the polka; in to the reeds |
+| 9 | van | 49.85 | whip | on the operator nodding and the turning record; out and up over the van and the square |
 
 ## Place cards
 

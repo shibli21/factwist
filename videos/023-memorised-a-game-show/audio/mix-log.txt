@@ -1,0 +1,124 @@
+  0.00 s   -30.0 dB  applause-clapping-church-crowd-immersive.wav  studio audience bed
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.80 s   -10.0 dB  click_003.ogg  podium button
+  0.86 s   -13.0 dB  confirmation_002.ogg  light stops on a money square
+  1.35 s   -10.0 dB  click_003.ogg  podium button
+  1.41 s   -13.0 dB  confirmation_001.ogg  light stops on a money square
+  1.91 s   -10.0 dB  click_003.ogg  podium button
+  1.97 s   -13.0 dB  confirmation_002.ogg  light stops on a money square
+  2.08 s   -14.0 dB  drop_002.ogg  29 IN A ROW label
+  2.18 s   -16.0 dB  applause-clapping-church-crowd-immersive.wav  audience applause
+  2.46 s   -10.0 dB  click_003.ogg  podium button
+  2.52 s   -13.0 dB  confirmation_001.ogg  light stops on a money square
+  3.01 s   -10.0 dB  click_003.ogg  podium button
+  3.07 s   -13.0 dB  confirmation_002.ogg  light stops on a money square
+  3.56 s   -10.0 dB  click_003.ogg  podium button
+  3.62 s   -13.0 dB  confirmation_001.ogg  light stops on a money square
+  4.12 s   -10.0 dB  click_003.ogg  podium button
+  4.18 s   -13.0 dB  confirmation_002.ogg  light stops on a money square
+  4.67 s   -10.0 dB  click_003.ogg  podium button
+  4.73 s   -13.0 dB  confirmation_001.ogg  light stops on a money square
+  5.46 s   -30.0 dB  applause-clapping-church-crowd-immersive.wav  studio audience bed
+  8.44 s   -21.0 dB  tick_001.ogg  the light hopping round the board
+  8.60 s   -21.0 dB  tick_001.ogg  the light hopping round the board
+  8.76 s   -21.0 dB  tick_001.ogg  the light hopping round the board
+  8.92 s   -21.0 dB  tick_001.ogg  the light hopping round the board
+  9.08 s   -21.0 dB  tick_001.ogg  the light hopping round the board
+  9.24 s   -21.0 dB  tick_001.ogg  the light hopping round the board
+  9.40 s   -21.0 dB  tick_001.ogg  the light hopping round the board
+  9.56 s   -21.0 dB  tick_001.ogg  the light hopping round the board
+  9.72 s   -21.0 dB  tick_001.ogg  the light hopping round the board
+  9.88 s   -21.0 dB  tick_001.ogg  the light hopping round the board
+ 10.04 s   -21.0 dB  tick_001.ogg  the light hopping round the board
+ 10.25 s   -10.0 dB  click_003.ogg  podium button
+ 10.80 s   -14.0 dB  jingles_NES03.ogg  win ding
+ 11.56 s   -18.0 dB  applause-clapping-church-crowd-immersive.wav  applause for the win
+ 12.46 s   -10.0 dB  click_003.ogg  podium button
+ 13.00 s    -9.0 dB  boing.flac  thief springs out of the tile
+ 13.21 s   -24.0 dB  crowd_shouting_0.ogg  audience groans
+ 13.62 s   -13.0 dB  error_004.ogg  score drops to $0
+ 14.52 s   -15.0 dB  swish-9.wav  whip pan
+ 14.61 s   -32.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  office room tone
+ 15.01 s   -18.0 dB  bookFlip3.ogg  chart paper
+ 17.11 s   -16.0 dB  sfx100v2_wood_hit_01.ogg  tap on the pattern box
+ 17.11 s   -15.0 dB  tick_002.ogg  five lamps light
+ 17.18 s   -15.0 dB  tick_002.ogg  five lamps light
+ 17.25 s   -15.0 dB  tick_002.ogg  five lamps light
+ 17.26 s   -14.0 dB  drop_003.ogg  ONLY 5 PATTERNS label
+ 17.32 s   -15.0 dB  tick_002.ogg  five lamps light
+ 17.39 s   -15.0 dB  tick_002.ogg  five lamps light
+ 22.94 s   -15.0 dB  swish-4.wav  whip pan
+ 23.03 s   -24.0 dB  amb_outdoor1_loop.ogg  winter street outside
+ 23.08 s   -17.0 dB  footstep_snow_000.ogg  footsteps in snow
+ 23.44 s   -17.0 dB  footstep_snow_001.ogg  footsteps in snow
+ 23.80 s   -17.0 dB  footstep_snow_002.ogg  footsteps in snow
+ 24.16 s   -17.0 dB  footstep_snow_003.ogg  footsteps in snow
+ 24.52 s   -17.0 dB  footstep_snow_004.ogg  footsteps in snow
+ 24.88 s   -17.0 dB  footstep_snow_000.ogg  footsteps in snow
+ 25.17 s   -15.0 dB  impactMetal_light_002.ogg  pats the truck
+ 25.42 s   -15.0 dB  impactMetal_light_002.ogg  pats the truck
+ 26.50 s   -16.0 dB  error_002.ogg  OUT OF WORK label
+ 27.00 s   -30.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  den room tone (TV hum)
+ 27.76 s   -15.0 dB  drop_001.ogg  VCR label
+ 28.31 s   -13.0 dB  Plastic_04.wav  VCR record button
+ 28.97 s   -13.0 dB  Plastic_07.wav  VCR play button
+ 29.44 s    -9.0 dB  switch_002.ogg  remote: pause / play
+ 29.56 s   -16.0 dB  Stationery_12.wav  pencil on the notebook
+ 30.10 s    -9.0 dB  switch_002.ogg  remote: pause / play
+ 30.36 s    -9.0 dB  switch_002.ogg  remote: pause / play
+ 30.46 s   -16.0 dB  Stationery_12.wav  pencil on the notebook
+ 30.79 s   -30.0 dB  applause-clapping-church-crowd-immersive.wav  studio audience bed
+ 30.79 s   -17.0 dB  applause-clapping-church-crowd-immersive.wav  applause as he walks on
+ 30.94 s   -19.0 dB  footstep_wood_000.ogg  footsteps on the riser
+ 31.34 s   -19.0 dB  footstep_wood_001.ogg  footsteps on the riser
+ 31.74 s   -19.0 dB  footstep_wood_002.ogg  footsteps on the riser
+ 32.14 s   -19.0 dB  footstep_wood_003.ogg  footsteps on the riser
+ 33.42 s   -10.0 dB  click_003.ogg  podium button
+ 33.96 s    -9.0 dB  boing.flac  thief springs out on his first spin
+ 34.15 s   -24.0 dB  crowd_shouting_0.ogg  audience groans
+ 35.94 s   -10.0 dB  click_003.ogg  podium button
+ 36.02 s   -13.0 dB  confirmation_002.ogg  light stops on 4 or 8
+ 36.22 s   -15.0 dB  drop_002.ogg  SQUARE 4 label
+ 36.96 s   -10.0 dB  click_003.ogg  podium button
+ 37.04 s   -13.0 dB  confirmation_001.ogg  light stops on 4 or 8
+ 37.30 s   -15.0 dB  drop_003.ogg  SQUARE 8 label
+ 37.94 s   -10.0 dB  click_003.ogg  podium button
+ 38.02 s   -13.0 dB  confirmation_002.ogg  light stops on 4 or 8
+ 38.41 s   -10.0 dB  click_003.ogg  podium button
+ 38.49 s   -13.0 dB  confirmation_001.ogg  light stops on 4 or 8
+ 38.88 s   -10.0 dB  click_003.ogg  podium button
+ 38.94 s   -14.0 dB  applause-clapping-church-crowd-immersive.wav  applause swells: 29 in a row
+ 38.96 s   -13.0 dB  confirmation_002.ogg  light stops on 4 or 8
+ 39.35 s   -10.0 dB  click_003.ogg  podium button
+ 39.43 s   -13.0 dB  confirmation_001.ogg  light stops on 4 or 8
+ 39.82 s   -10.0 dB  click_003.ogg  podium button
+ 39.90 s   -13.0 dB  confirmation_002.ogg  light stops on 4 or 8
+ 40.29 s   -10.0 dB  click_003.ogg  podium button
+ 40.37 s   -13.0 dB  confirmation_001.ogg  light stops on 4 or 8
+ 40.76 s   -10.0 dB  click_003.ogg  podium button
+ 40.84 s   -13.0 dB  confirmation_002.ogg  light stops on 4 or 8
+ 41.85 s   -15.0 dB  swish-6.wav  whip pan
+ 41.94 s   -29.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  control room equipment hum
+ 43.27 s   -14.0 dB  Plastic_12.wav  headset pulled off
+ 47.16 s   -17.0 dB  twoTone1.ogg  monitor shows the total
+ 47.58 s   -11.0 dB  Money_05.wav  cash: $110,237
+ 47.63 s   -15.0 dB  drop_004.ogg  $110,237 label
+ 50.62 s   -17.0 dB  lowDown.ogg  NOT RANDOM label
+ 51.72 s   -19.0 dB  phaseJump1.ogg  a light path draws in
+ 51.94 s   -19.0 dB  phaseJump2.ogg  a light path draws in
+ 52.16 s   -19.0 dB  phaseJump3.ogg  a light path draws in
+ 52.38 s   -19.0 dB  phaseJump4.ogg  a light path draws in
+ 52.60 s   -19.0 dB  phaseJump5.ogg  a light path draws in
+ 53.24 s   -16.0 dB  powerUp2.ogg  square 4 / 8 pushes out
+ 53.44 s   -16.0 dB  powerUp2.ogg  square 4 / 8 pushes out
+ 54.42 s   -12.0 dB  handleCoins.ogg  coins: cash plus a spin
+ 56.51 s    -9.0 dB  click_003.ogg  he presses
+ 56.55 s   -14.0 dB  jingles_NES03.ogg  square 4 lights
+ 56.84 s   -15.0 dB  swish-9.wav  whip pan
+ 57.66 s   -11.0 dB  bookFlip1.ogg  rulebook page
+ 58.21 s   -11.0 dB  bookFlip2.ogg  rulebook page
+ 58.46 s   -11.0 dB  bookFlip1.ogg  rulebook page
+ 58.98 s   -15.0 dB  drop_001.ogg  NO RULE BROKEN label
+ 59.36 s   -15.0 dB  swish-4.wav  whip pan
+ 59.40 s   -15.0 dB  applause-clapping-church-crowd-immersive.wav  applause and confetti
+ 59.45 s   -30.0 dB  applause-clapping-church-crowd-immersive.wav  studio audience bed

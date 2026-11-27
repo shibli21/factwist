@@ -1,0 +1,87 @@
+  0.00 s   -27.0 dB  amb_outdoor1_loop.ogg  camp: open air
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -33.0 dB  crowd_shouting_0.ogg  camp: soldiers far off
+  1.20 s   -22.0 dB  creak2.ogg  far engine swings (camp.js, fire at 1.2)
+  2.00 s   -14.0 dB  drop_002.ogg  40 FAT PIGS label
+  3.07 s   -15.0 dB  swish-9.wav  whip pan
+  3.16 s   -29.0 dB  birds-isaiah658_0.ogg  castle: birds
+  3.78 s   -15.0 dB  drop_001.ogg  ROCHESTER, 1215 label
+  4.62 s   -16.0 dB  drop_003.ogg  REBELS label
+  6.84 s   -21.0 dB  creak1.ogg  an engine in the camp swings (castle.js)
+  7.86 s   -15.0 dB  swish-4.wav  whip pan
+  7.95 s   -27.0 dB  amb_outdoor1_loop.ogg  camp: open air
+  7.95 s   -33.0 dB  crowd_shouting_0.ogg  camp: soldiers far off
+  7.97 s   -11.0 dB  metalLatch.ogg  trigger pulled
+  8.12 s    -9.0 dB  creak2.ogg  the arm swings over
+  8.62 s    -9.0 dB  swish-9.wav  the sling whips the stone away
+  8.94 s    -7.0 dB  impactWood_heavy_002.ogg  the arm knocks against its stop
+  9.60 s   -15.0 dB  swish-7.wav  whip pan
+  9.69 s   -29.0 dB  birds-isaiah658_0.ogg  castle: birds
+ 10.19 s    -6.0 dB  impactMining_000.ogg  stone strikes the keep
+ 10.24 s   -13.0 dB  sfx100v2_stones_01.ogg  chips fall
+ 11.19 s   -16.0 dB  impactPunch_medium_001.ogg  the stone thuds down at the foot of the wall
+ 11.66 s   -15.0 dB  drop_002.ogg  GREAT TOWER label
+ 11.71 s    -6.0 dB  impactMining_001.ogg  stone strikes the keep
+ 11.76 s   -13.0 dB  sfx100v2_stones_02.ogg  chips fall
+ 12.71 s   -16.0 dB  impactPunch_medium_001.ogg  the stone thuds down at the foot of the wall
+ 12.79 s    -6.0 dB  impactMining_002.ogg  stone strikes the keep
+ 12.84 s   -13.0 dB  sfx100v2_stones_03.ogg  chips fall
+ 13.79 s   -16.0 dB  impactPunch_medium_001.ogg  the stone thuds down at the foot of the wall
+ 16.47 s   -15.0 dB  impactSoft_medium_001.ogg  hand slaps the merlon
+ 16.84 s   -15.0 dB  impactSoft_medium_001.ogg  hand slaps the merlon
+ 17.70 s   -15.0 dB  swish-3.wav  whip pan
+ 17.79 s   -27.0 dB  fire-1.wav  hall: torches and brazier
+ 17.84 s   -19.0 dB  sfx100v2_footstep_wood_01.ogg  running on the boards
+ 18.01 s   -19.0 dB  sfx100v2_footstep_wood_02.ogg  running on the boards
+ 18.18 s   -19.0 dB  sfx100v2_footstep_wood_03.ogg  running on the boards
+ 18.35 s   -19.0 dB  sfx100v2_footstep_wood_04.ogg  running on the boards
+ 18.52 s   -19.0 dB  sfx100v2_footstep_wood_01.ogg  running on the boards
+ 18.69 s   -19.0 dB  sfx100v2_footstep_wood_02.ogg  running on the boards
+ 18.84 s    -8.0 dB  doorClose_4.ogg  the door slams
+ 18.86 s   -19.0 dB  sfx100v2_footstep_wood_03.ogg  running on the boards
+ 19.40 s    -5.0 dB  impactWood_heavy_000.ogg  the bar drops into its brackets
+ 19.48 s   -14.0 dB  metalLatch.ogg  iron bracket
+ 20.21 s   -27.0 dB  amb_outdoor1_loop.ogg  camp: open air
+ 20.21 s   -33.0 dB  crowd_shouting_0.ogg  camp: soldiers far off
+ 20.51 s   -17.0 dB  bookFlip3.ogg  parchment
+ 21.08 s   -15.0 dB  drop_001.ogg  25 NOVEMBER 1215 label
+ 22.41 s   -10.0 dB  impactSoft_heavy_000.ogg  the seal pressed into the wax
+ 23.30 s   -15.0 dB  drop_002.ogg  THE FATTEST PIGS label
+ 24.48 s   -15.0 dB  drop_003.ogg  LEAST FIT TO EAT label
+ 25.39 s   -24.0 dB  Trot.ogg  trotters on the road (a horse's trot, quiet)
+ 26.99 s   -29.0 dB  birds-isaiah658_0.ogg  castle: birds
+ 31.35 s    -7.0 dB  impactMining_003.ogg  crack as the corner lets go
+ 31.45 s    -9.0 dB  collapse-rumble.wav  built from CC0 impacts: the corner comes down
+ 31.80 s   -10.0 dB  impactPunch_heavy_000.ogg  masonry hits the ground
+ 32.05 s   -11.0 dB  impactPunch_heavy_001.ogg  masonry hits the ground
+ 32.30 s   -12.0 dB  impactPunch_heavy_002.ogg  masonry hits the ground
+ 32.55 s   -13.0 dB  impactPunch_heavy_003.ogg  masonry hits the ground
+ 32.65 s   -10.0 dB  sfx100v2_stones_02.ogg  rubble settles
+ 32.80 s   -28.0 dB  amb_outdoor1_loop.ogg  hall: wind through the breach
+ 32.80 s   -27.0 dB  fire-1.wav  hall: torches and brazier
+ 33.10 s   -16.0 dB  sfx100v2_stones_01.ogg  grit trickles down
+ 34.00 s   -16.0 dB  sfx100v2_stones_02.ogg  grit trickles down
+ 34.36 s   -15.0 dB  drop_001.ogg  INNER WALL label
+ 35.10 s   -16.0 dB  sfx100v2_stones_03.ogg  grit trickles down
+ 37.80 s   -15.0 dB  drop_002.ogg  PIG FAT label
+ 37.80 s   -11.0 dB  impactWood_medium_001.ogg  the tub set down
+ 39.85 s   -12.0 dB  swish-7.wav  the fat catches
+ 39.90 s   -14.0 dB  fire-1.wav  the props burn
+ 40.00 s   -16.0 dB  drop_003.ogg  TIMBER PROPS label
+ 42.22 s   -15.0 dB  drop_001.ogg  TUNNEL label
+ 43.18 s    -5.0 dB  impactWood_heavy_003.ogg  the burnt props give
+ 43.23 s   -13.0 dB  collapse-rumble.wav  the earth drops into the tunnel
+ 45.02 s    -6.0 dB  impactMining_001.ogg  a stone bounces off the turret
+ 45.12 s   -15.0 dB  drop_002.ogg  STONE: FINE label
+ 45.95 s    -6.0 dB  impactMining_004.ogg  crack: the corner lets go
+ 46.10 s   -10.0 dB  collapse-rumble.wav  the corner falls
+ 46.40 s   -14.0 dB  drop_003.ogg  NO SUPPORT label
+ 47.22 s   -27.0 dB  birds-isaiah658_0.ogg  the round tower: birds
+ 47.55 s   -15.0 dB  impactMining_002.ogg  mallet and chisel on the new stone
+ 47.62 s   -20.0 dB  creak3.ogg  the hoist rope
+ 47.95 s   -15.0 dB  impactMining_003.ogg  mallet and chisel on the new stone
+ 48.34 s   -15.0 dB  drop_001.ogg  REBUILT ROUND label
+ 48.35 s   -15.0 dB  impactMining_004.ogg  mallet and chisel on the new stone
+ 48.75 s   -15.0 dB  impactMining_000.ogg  mallet and chisel on the new stone
+ 49.88 s   -14.0 dB  drop_002.ogg  THE ROUND CORNER label
+ 50.16 s   -17.0 dB  click_002.ogg  the selfie

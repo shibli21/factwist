@@ -1,0 +1,110 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -29.0 dB  sfx100v2_loop_highway.ogg  street: distant traffic
+  0.05 s   -13.0 dB  scratch_001.ogg  pen on the ticket
+  0.41 s   -13.0 dB  scratch_002.ogg  pen on the ticket
+  0.77 s   -13.0 dB  scratch_003.ogg  pen on the ticket
+  1.13 s   -13.0 dB  scratch_004.ogg  pen on the ticket
+  1.55 s   -12.0 dB  Stationery_12.wav  slip torn off the book
+  2.45 s   -12.0 dB  impactGlass_light_001.ogg  slip pressed on the window
+  3.02 s   -14.0 dB  drop_002.ogg  50+ IDENTITIES
+  4.10 s   -29.0 dB  amb_outdoor1_loop.ogg  map: open air
+  4.64 s   -15.0 dB  drop_001.ogg  IRELAND, 2007
+  6.13 s   -13.0 dB  question_002.ogg  question mark rises
+  6.99 s   -15.0 dB  swish-9.wav  whip pan
+  7.08 s   -29.0 dB  sfx100v2_loop_highway.ogg  street: distant traffic
+  7.46 s   -15.0 dB  scratch_002.ogg  pen on the ticket
+  7.86 s   -15.0 dB  scratch_003.ogg  pen on the ticket
+  7.92 s   -11.0 dB  car1.wav  car speeds past
+  8.26 s   -15.0 dB  scratch_004.ogg  pen on the ticket
+  9.12 s    -9.0 dB  Camera_02.wav  speed camera flash
+  9.17 s   -15.0 dB  error_004.ogg  SPEEDING
+  9.90 s   -15.0 dB  error_002.ogg  BAD PARKING
+ 10.46 s   -31.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  station: room hum
+ 10.58 s   -18.0 dB  click_002.ogg  key
+ 10.79 s   -19.0 dB  click_003.ogg  key
+ 10.88 s   -24.0 dB  sfx100v2_loop_machine_01.ogg  printer feeding
+ 11.00 s   -17.0 dB  click_004.ogg  key
+ 11.06 s   -15.0 dB  drop_003.ogg  SAME NAME
+ 11.21 s   -18.0 dB  click_005.ogg  key
+ 11.42 s   -19.0 dB  click_001.ogg  key
+ 11.63 s   -17.0 dB  click_002.ogg  key
+ 11.84 s   -18.0 dB  click_003.ogg  key
+ 12.05 s   -19.0 dB  click_004.ogg  key
+ 12.21 s   -17.0 dB  error_004.ogg  the row lights yellow
+ 12.26 s   -17.0 dB  click_005.ogg  key
+ 12.47 s   -18.0 dB  click_001.ogg  key
+ 12.68 s   -19.0 dB  click_002.ogg  key
+ 12.89 s   -17.0 dB  click_003.ogg  key
+ 13.07 s   -15.0 dB  swish-4.wav  whip pan
+ 13.16 s   -29.0 dB  amb_outdoor1_loop.ogg  map: open air
+ 13.17 s   -14.0 dB  pluck_001.ogg  pin pops
+ 13.17 s   -19.0 dB  tick_002.ogg  car hops
+ 13.47 s   -15.0 dB  pluck_002.ogg  pin pops
+ 13.47 s   -19.0 dB  tick_002.ogg  car hops
+ 13.74 s   -16.0 dB  drop_001.ogg  NEW ADDRESS
+ 13.77 s   -14.0 dB  pluck_001.ogg  pin pops
+ 13.78 s   -19.0 dB  tick_002.ogg  car hops
+ 14.08 s   -15.0 dB  pluck_002.ogg  pin pops
+ 14.08 s   -19.0 dB  tick_002.ogg  car hops
+ 14.38 s   -14.0 dB  pluck_001.ogg  pin pops
+ 14.38 s   -19.0 dB  tick_002.ogg  car hops
+ 14.68 s   -15.0 dB  pluck_002.ogg  pin pops
+ 14.68 s   -19.0 dB  tick_002.ogg  car hops
+ 14.98 s   -14.0 dB  pluck_001.ogg  pin pops
+ 14.99 s   -19.0 dB  tick_002.ogg  car hops
+ 15.29 s   -15.0 dB  pluck_002.ogg  pin pops
+ 15.29 s   -19.0 dB  tick_002.ogg  car hops
+ 15.44 s   -15.0 dB  error_002.ogg  MOVED AGAIN?
+ 15.59 s   -14.0 dB  pluck_001.ogg  pin pops
+ 16.36 s   -31.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  station: room hum
+ 16.67 s   -13.0 dB  bookFlip1.ogg  record turned over
+ 16.83 s   -13.0 dB  bookFlip2.ogg  record turned over
+ 16.99 s   -13.0 dB  bookFlip3.ogg  record turned over
+ 17.15 s   -13.0 dB  bookFlip1.ogg  record turned over
+ 17.31 s   -13.0 dB  bookFlip2.ogg  record turned over
+ 17.47 s   -13.0 dB  bookFlip3.ogg  record turned over
+ 17.80 s   -14.0 dB  Stationery_05.wav  tap on the record
+ 18.97 s   -14.0 dB  Stationery_07.wav  tap on the record
+ 21.30 s   -20.0 dB  creak1.ogg  the door
+ 21.55 s   -21.0 dB  footstep00.ogg  her steps on the lino
+ 21.91 s   -21.0 dB  footstep01.ogg  her steps on the lino
+ 22.27 s   -21.0 dB  footstep02.ogg  her steps on the lino
+ 22.63 s   -21.0 dB  footstep03.ogg  her steps on the lino
+ 22.99 s   -21.0 dB  footstep04.ogg  her steps on the lino
+ 23.35 s   -21.0 dB  footstep05.ogg  her steps on the lino
+ 23.36 s   -13.0 dB  Stationery_20.wav  she lifts the slip
+ 29.47 s   -17.0 dB  cloth2.ogg  his shrug
+ 30.86 s   -31.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  station: room hum
+ 31.01 s   -16.0 dB  Stationery_03.wav  June: paper settles
+ 32.86 s   -14.0 dB  Stationery_09.wav  tap on the note
+ 32.91 s   -15.0 dB  drop_002.ogg  50+ IDENTITIES
+ 33.21 s   -14.0 dB  Stationery_09.wav  tap on the note
+ 35.44 s   -13.0 dB  confirmation_001.ogg  PRAWO JAZDY
+ 37.02 s   -12.0 dB  confirmation_003.ogg  = DRIVING LICENCE
+ 38.67 s   -11.0 dB  Stationery_15.wav  slip laid beside the card
+ 39.65 s   -17.0 dB  glass_002.ogg  the two words match
+ 40.00 s   -30.0 dB  sfx100v2_loop_machine_02.ogg  reveal: low hum
+ 42.02 s   -16.0 dB  lowRandom.ogg  heading frame lights
+ 43.38 s   -14.0 dB  drop_001.ogg  TITLE
+ 44.87 s   -17.0 dB  twoTone1.ogg  name frame lights
+ 45.12 s   -14.0 dB  drop_003.ogg  NAME
+ 46.56 s   -12.0 dB  sfx100v2_air_01.ogg  heading lifts off and flies
+ 47.13 s   -12.0 dB  confirmation_002.ogg  lands in the NAME box
+ 47.76 s   -20.0 dB  phaserUp1.ogg  a heading lifts off
+ 48.11 s   -20.0 dB  phaserUp2.ogg  a heading lifts off
+ 48.21 s   -15.0 dB  select_002.ogg  it lands in the same box
+ 48.47 s   -20.0 dB  phaserUp3.ogg  a heading lifts off
+ 48.56 s   -15.0 dB  select_002.ogg  it lands in the same box
+ 48.82 s   -20.0 dB  phaserUp1.ogg  a heading lifts off
+ 48.92 s   -15.0 dB  select_002.ogg  it lands in the same box
+ 49.18 s   -20.0 dB  phaserUp2.ogg  a heading lifts off
+ 49.27 s   -15.0 dB  select_002.ogg  it lands in the same box
+ 49.53 s   -20.0 dB  phaserUp3.ogg  a heading lifts off
+ 49.63 s   -15.0 dB  select_002.ogg  it lands in the same box
+ 49.83 s   -12.0 dB  error_006.ogg  SAME DRIVER
+ 49.98 s   -15.0 dB  select_002.ogg  it lands in the same box
+ 51.16 s   -17.0 dB  ogalaughter_2.ogg  the audience laughs
+ 51.58 s   -15.0 dB  glass_003.ogg  glint on the trophy
+ 52.22 s   -21.0 dB  applause-clapping-church-crowd-immersive.wav  applause
+ 52.32 s   -13.0 dB  confirmation_004.ogg  IG NOBEL PRIZE, 2009
+ 54.60 s   -17.0 dB  glass_001.ogg  glint on the card

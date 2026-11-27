@@ -100,7 +100,7 @@ export function buildCastle() {
   for (let i = 0; i < 18; i++) { const [a, b] = cols[i % 4]; camp.add(at(tent({ r: 2.2 + cr() * 1.2, h: 1.9, roof: 2.0 + cr(), a, b, seed: i }), -40 + (i % 6) * 15 + cr() * 5, 0, 68 + Math.floor(i / 6) * 18 + cr() * 6, cr() * 6)); }
   const lions = [[-12, 62], [10, 64], [30, 70]].map(([x, z], i) => { const f = flag({ w: 2.6, h: 1.8, tex: lionsTex(), pole: 7, seed: 5 + i }); at(f.g, x, 0, z, 0.4); camp.add(f.g); return f; });
   timed.push((t) => lions.forEach((f) => f.update(t)));
-  const engines = [[-20, 54, [3.0, 13.9]], [5, 58, [7.4]], [28, 52, [11.1]]].map(([x, z, fires], i) => { const tb = trebuchet({ fires, seed: i + 1 }); at(tb.g, x, 0, z, Math.PI - 0.1 * (i - 1)); camp.add(tb.g); return tb; });
+  const engines = [[-20, 54, [2.7, 12.5]], [5, 58, [W.takeBack - 0.6]], [28, 52, [10.0]]].map(([x, z, fires], i) => { const tb = trebuchet({ fires, seed: i + 1 }); at(tb.g, x, 0, z, Math.PI - 0.1 * (i - 1)); camp.add(tb.g); return tb; });
   timed.push((t) => engines.forEach((e) => e.update(t)));
   for (const [x, z] of [[-14, 47], [0, 49], [16, 47], [30, 45]]) camp.add(at(mantlet(), x, 0, z, Math.PI + (x / 100)));
   for (const [x, z] of [[-16, 58], [9, 61], [24, 56]]) camp.add(at(stonePile(16, x), x, 0, z));
@@ -123,8 +123,8 @@ export function buildCastle() {
     return r;
   });
   // s4: looks down at the stones, waves at the camp, slaps the merlon
-  knight.at(CUT.s4).lookAt([-2, 6, 30], { dur: 5.2 });
-  knight.at(W.knight - 0.1).lookAt([-2.1, 2, 13], { dur: 1.4 }).face('smug');
+  knight.at(CUT.s4).lookAt([-2, 19, 40], { dur: 4.0 });
+  knight.at(W.knight - 0.1).lookAt([-2.1, 21.8, 19], { dur: 1.4 }).face('smug');
   knight.at(W.throw - 0.12).point([4, 10, 60], { hand: 'R', hold: 0.95 }).says(1.0);
   knight.at(W.thisTower - 0.3).tap([-1.48, 25.95, 7.7], [W.thisTower + 0.05, W.thisTower + 0.42], { hand: 'L' }).says(1.15);
   knight.at(W.anywhere - 0.1).nod(1).face('smug');
@@ -171,19 +171,19 @@ export function buildCastle() {
   // ---- flights ----
   const shots = [
     { name: 'castle: from the Medway to the keep, then round to the king\'s camp', from: CUT.s2, to: CUT.s3, in: 'whip', dir: 1, mood: SUN2, shadow: 60,
-      T: [CUT.s2, 4.6, 5.8, 7.0, 8.0, CUT.s3],
+      T: [CUT.s2, 4.48, 5.58, 6.68, 7.6, CUT.s3],
       pos: [[-80, 5, 10], [-70, 6, 12], [-60, 8.5, 16], [-52, 15, 23], [-42, 14, 36], [-36, 12.5, 41]],
       look: [[-28, 11, 2], [-22, 12, 1], [-15, 12, 3], [-12, 8, 24], [-10, 5, 52], [-9, 4.5, 60]],
       fov: [34, 34, 34, 36, 36, 36], focus: [52, 48, 46, 42, 26, 24], K: 60, band: 0.03, hazeD: 0.006 },
     { name: 'castle: stones bounce off; up the face to the knight', from: CUT.s4, to: CUT.s5, in: 'whip', dir: -1, mood: SUN4, shadow: 30,
-      T: [CUT.s4, 11.6, 13.0, 14.4, 15.5, 16.4, 18.0, CUT.s5],
+      T: [CUT.s4, 10.4, 11.4, 12.4, 13.3, 14.1, 15.6, CUT.s5],
       pos: [[-13, 5, 32], [-11, 6.5, 28], [-8, 10, 24], [-6, 15.5, 20], [-3.8, 22.5, 14.5], [-2.4, 25.6, 11.8], [-1.9, 25.4, 11.2], [-1.3, 25.1, 10.9]],
       look: [[-2.6, 8.5, 8], [-2.4, 10, 8], [-2.0, 13.5, 8], [-2.1, 17, 8], [-2.1, 22.5, 7.5], [-2.1, 25.35, 7], [-2.1, 25.3, 7], [-2.1, 25.25, 7]],
       fov: [32, 32, 32, 31, 30, 30, 30, 30], focus: [25, 21, 17, 13.5, 8, 4.8, 4.2, 3.95], K: 70, band: 0.04 },
     { name: 'castle: the knight jokes; pull back; the corner falls', from: CUT.s7, to: CUT.s8, in: 'flash', mood: SUN7, shadow: 36,
-      T: [CUT.s7, 31.3, 32.4, 34.2, 34.95, 35.7, 36.4, CUT.s8],
-      pos: [[-1.2, 25.9, 11.4], [-1.7, 25.5, 10.9], [-2.1, 25.3, 10.7], [-2.0, 25.3, 10.5], [0.5, 25.6, 14.5], [14, 23.5, 28], [32, 22, 38], [40, 21, 42]],
-      look: [[-2.1, 25.0, 7], [-2.1, 25.1, 7], [-2.1, 25.2, 7], [-2.1, 25.2, 7], [-1.5, 24.5, 7], [1, 18, 5], [5, 13, 5], [6, 12, 5.5]],
+      T: [CUT.s7, 27.6, 28.4, 29.9, 30.6, 31.1, 31.6, CUT.s8],
+      pos: [[-1.2, 25.9, 11.4], [-1.7, 25.5, 10.9], [-2.1, 25.3, 10.7], [-2.0, 25.3, 10.5], [-1.4, 25.9, 13.2], [14, 23.5, 28], [32, 22, 38], [40, 21, 42]],
+      look: [[-2.1, 25.0, 7], [-2.1, 25.1, 7], [-2.1, 25.2, 7], [-2.1, 25.2, 7], [-2.0, 25.0, 7], [1, 18, 5], [5, 13, 5], [6, 12, 5.5]],
       fov: [31, 30, 30, 30, 31, 34, 36, 36], focus: [4.6, 4.1, 3.75, 3.55, 7.6, 30, 46, 52], K: 70, band: 0.04 },
   ];
   const labels = [

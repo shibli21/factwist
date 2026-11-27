@@ -1,6 +1,6 @@
 # YouTube upload: 028-forty-fat-pigs
 
-Files: `out/final.mp4` (1080x1920, 30 fps, about 58 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`. Phase 1: the narration is not made yet, so the length is an estimate.
+Files: `out/final.mp4` (1080x1920, 30 fps, 52.1 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (34 characters)
 
@@ -28,8 +28,9 @@ the forty pigs that broke a castle, rochester castle, king john, siege of roches
 
 ## Thumbnail
 
-- Made in phase 2 (after the narration and the final timing), with `node tools/thumbnail.mjs 028-forty-fat-pigs --frame N --text "..."` (in `engine/`). The exact command goes here.
-- If YouTube offers no custom Shorts thumbnail, pick the frame from the hook (the pig in the pen with the king pointing).
+- Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
+- If it is missing, pick the frame at about 0:32.4 in the frame selector (the keep's corner falling apart).
+- Text: 40 FAT PIGS / DID *THIS*. Made with `node tools/thumbnail.mjs 028-forty-fat-pigs --frame 972 --text "40 FAT PIGS|DID *THIS*"` (in `engine/`). Also tried frame 951 (too early: the corner still whole) and frame 66 with "A SIEGE|NEEDS *PIGS?*" (the king cut by the edge, a pill clipped).
 
 ## Settings
 
@@ -37,3 +38,11 @@ the forty pigs that broke a castle, rochester castle, king john, siege of roches
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
 - Visibility: not uploaded yet.
 - Pinned comment: source link https://magnacarta.cmp.uea.ac.uk/read/itinerary/John_and_the_siege_of_Rochester__week_seven (the king's letter of 25 November 1215).
+
+## Known faults (checked on stills at every beat and one 3 s motion test of flight 5; nobody has watched it in motion at full length or listened to it)
+
+- The narration runs at 245 wpm, well above the house pace, so the video is 52.1 s (target 55 to 70).
+- No pig sounds: the library has none, so the pigs are silent.
+- The thumbnail has no character in it (the falling corner only).
+- The masons' hammering in flight 10 keeps one mason's face down for most of the shot.
+- Flight 8's breach shows mostly rubble, sky and hills; the broken wall ends barely read.

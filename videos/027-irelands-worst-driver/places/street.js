@@ -124,7 +124,7 @@ export function buildStreet() {
   cop.at(T_STEP).walkTo([-0.22, PAV, -4.86], { speed: 1.4, yaw: 0.05 });
   const HSLIP = [-0.3, 1.2, -4.405];
   cop.at(T_REACH).reach(HSLIP, { hand: 'R', hold: T_ON - T_REACH + 0.1 }).lookAt(HSLIP, { dur: 0.8 });
-  cop.at(T_ON + 0.3).walkTo([1.9, PAV, -5.65], { speed: 1.3, yaw: -1.25 });
+  cop.at(T_ON + 0.05).walkTo([1.6, PAV, -5.3], { speed: 1.7, yaw: -1.25 });
   cop.at(T_ON + 1.2).face('smug');
   // the slip: torn off the book into his hand, then flat on the glass
   const hslip = slip(slipTex({ addr: '41 Green Rd, Dublin', offence: 'PARKING', date: '11/07', seed: 4 }), 0.16);
@@ -198,20 +198,20 @@ export function buildStreet() {
   const shots = [
     // ONE flight: up the pavement onto the officer writing; he turns and sticks the slip on the window; in onto the slip
     { name: 'street: he writes the ticket; NAME: PRAWO JAZDY', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN, shadow: 16,
-      T: [CUT.s1, 1.5, T_ON - 0.05, 3.3, CUT.s2],
-      pos: [[-4.4, 1.55, -5.7], [-3.6, 1.52, -5.75], [-1.9, 1.45, -6.2], [-0.32, 1.25, -5.3], [-0.3, 1.24, -5.18]],
-      look: [[1.0, 1.08, -5.3], [0.9, 1.1, -5.2], [-0.15, 1.18, -4.6], [-0.3, 1.19, -4.4], [-0.3, 1.19, -4.4]],
-      fov: [34, 33, 31, 29, 29], focusOn: [-0.3, 1.2, -4.405], K: [55, 55, 60, 60, 60], band: 0.08 },
+      T: [CUT.s1, 1.5, T_ON - 0.05, 3.5, CUT.s2],
+      pos: [[-4.4, 1.55, -5.7], [-3.6, 1.52, -5.75], [-3.1, 1.55, -5.1], [-0.32, 1.25, -5.3], [-0.3, 1.24, -5.18]],
+      look: [[1.0, 1.08, -5.3], [0.9, 1.1, -5.2], [-0.2, 1.25, -4.75], [-0.3, 1.19, -4.4], [-0.3, 1.19, -4.4]],
+      fov: [34, 36, 42, 29, 29], focusOn: [-0.3, 1.2, -4.405], K: [55, 55, 60, 60, 60], band: 0.08 },
     // ONE flight: from the officer writing up a driver, along the street as a car is flashed, to the car on the lines
     { name: 'street: speeding and bad parking', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: SUN, shadow: 22,
-      T: [CUT.s3, 7.75, 8.45, FLASH + 0.08, CUT.s4],
-      pos: [[45.6, 1.32, 0.9], [44.9, 1.36, 1.6], [43.6, 1.85, 2.9], [42.2, 1.9, 3.3], [35.4, 1.75, 1.6]],
-      look: [[44.75, 1.15, -5.1], [44.6, 1.15, -5.0], [39.0, 1.5, -3.6], [37.4, 1.8, -2.9], [30.8, 1.0, -4.2]],
-      fov: [36, 36, 40, 42, 34], focus: [6.0, 6.6, 8.0, 7.5, 7.2], K: 80, band: 0.04 },
+      T: [CUT.s3, W.written + 0.5, FLASH - 0.45, FLASH + 0.08, W.parking, CUT.s4],
+      pos: [[45.6, 1.32, 0.9], [44.9, 1.36, 1.6], [43.6, 1.85, 2.9], [42.2, 1.9, 3.3], [36.0, 1.78, 1.8], [35.3, 1.75, 1.6]],
+      look: [[44.75, 1.15, -5.1], [44.6, 1.15, -5.0], [39.0, 1.5, -3.6], [37.4, 1.8, -2.9], [30.9, 1.0, -4.2], [30.8, 1.0, -4.2]],
+      fov: [36, 36, 40, 42, 35, 34], focus: [6.0, 6.6, 8.0, 7.5, 7.3, 7.2], K: 80, band: 0.04 },
   ];
   const labels = [
     ['50+ IDENTITIES', { at: [-0.3, 1.36, -4.42], from: W.fifty, to: CUT.s2 - 0.02, size: 0.058, rim: '#f6c35a' }],
-    ['SPEEDING', { at: [SX + 0.8, 3.0, KN + 0.6], from: FLASH + 0.04, to: CUT.s4 - 0.6, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
+    ['SPEEDING', { at: [SX - 0.9, 2.9, KN + 0.6], from: FLASH + 0.04, to: CUT.s4 - 0.6, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
     ['BAD PARKING', { at: [BAD[0] + 0.3, 2.2, BAD[1]], from: W.parking - 0.1, to: CUT.s4 - 0.02, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
   ];
 

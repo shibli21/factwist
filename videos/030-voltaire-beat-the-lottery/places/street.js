@@ -141,15 +141,15 @@ export function buildStreet() {
   g.add(books);
   cast.attach(books, -10, volt.actor.sockets.handR, { pos: [0.12, 0.05, 0.12], rot: [-1.5, 0, 0] });
   volt.at(-10).carry({ hand: 'R', carry: [0.15, -0.1, 0.62] });
-  volt.at(W.voltaire2 - 0.6).walkTo([3.3, 0, -0.5], { speed: 1.6, yaw: -0.35 });
+  volt.at(W.voltaire2 - 1.2).walkTo([3.3, 0, -0.5], { speed: 1.6, yaw: -0.35 });
   volt.at(W.books).lookAt([3.0, 1.6, 6], { dur: 1 }).face('smug');
 
   // ---- effects ----
   const dust = puffs();
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], e.pos[1] + 0.03, e.pos[2]], { count: 3, size: 0.2, color: '#b9ae9e', life: 0.55, spread: 0.2, opacity: 0.3, seed: Math.round(e.t * 100) });
-  dust.burst(28.95, [LOAD_TO[0], LOAD_TO[1], LOAD_TO[2]], { count: 6, size: 0.22, color: '#efe4cc', life: 0.6, spread: 0.3, opacity: 0.35, seed: 4 });
-  const stars = glint([{ at: [-5.6, 3.7, -2.6], size: 0.4, t0: 5.0 }, { at: [STALL.x + 0.85, 1.2, STALL.z + 0.2], size: 0.3, t0: 28.6 }]);
+  dust.burst(CUT.s5 + 1.4, [LOAD_TO[0], LOAD_TO[1], LOAD_TO[2]], { count: 6, size: 0.22, color: '#efe4cc', life: 0.6, spread: 0.3, opacity: 0.35, seed: 4 });
+  const stars = glint([{ at: [-5.6, 3.7, -2.6], size: 0.4, t0: 5.0 }, { at: [STALL.x + 0.85, 1.2, STALL.z + 0.2], size: 0.3, t0: CUT.s5 + 0.9 }]);
   g.add(stars.g);
   timed.push((t) => { dust.update(t); stars.update(t); ch.forEach((c) => c.update(t)); });
 

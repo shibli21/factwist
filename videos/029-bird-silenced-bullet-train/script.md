@@ -1,30 +1,30 @@
 # The Bird That Quieted Japan's Bullet Train
 
-Factwist video 029. Format: mocked maker (the doubted engineer). Hook formula: the baffling act ("A Japanese engineer looked at a kingfisher and saw the nose of a train."), then "You see," in sentence two. 205 words (`voiceover.txt`, locked). Narration: the locked Fenrir style (preset `fenrir`), not made yet. Title: 42 characters.
+Factwist video 029. Format: mocked maker (the doubted engineer). Hook formula: the baffling act ("A Japanese engineer looked at a kingfisher and saw the nose of a train."), then "You see," in sentence two. 205 words (`voiceover.txt`, locked). Narration: the locked Fenrir style (preset `fenrir`), one request; 51.1 s from first word to last, about 241 wpm (above the 215 to 220 house pace; kept, the narration is locked). Video length 51.77 s (1553 frames at 30 fps). Title: 42 characters.
 
-**Status: phase 1 (before narration).** Every time below is an ESTIMATE at 218 words a minute from `voiceover.txt` (first word at 0.0 s, word i at i x 60 / 218 s). Video length 56.93 s (1708 frames at 30 fps) = 205 / 218 x 60 + 0.5 s. `W` and `CUT` in `timing.json` hold these estimates under names tied to words, so phase 2 only has to put the real word times in (see "Phase 2" at the end).
+**Status: phase 2.** Times below are real, from `sentence_times.json`. The transcriber wrote "1990s" for "nineteen nineties", "J .R." for "JR", "Agent Akatsu" for "Eiji Nakatsu", split "long-nosed", joined "three hundred" into "300", heard "and a tunnel" for "In a tunnel", "shoved" for "shove" and "gently" for "gentler"; the orchestrator checked the take against the script. `W` keys whose word the transcriber split or joined take the nearest word's time ("nineties" the middle of "1990s"; "Eiji" and "Nakatsu" both 18.88).
 
-## Beats (estimated times)
+## Beats (real times)
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 3.85 | A Japanese engineer looked at a kingfisher and saw the nose of a train. | 1 pond |
-| Setup | 3.85 to 10.46 | You see, in the nineteen nineties, JR West wanted a faster bullet train. But on its line through western Japan, there were tunnels everywhere. | 2 mountains |
-| Stakes and disaster | 10.46 to 19.27 | And when a test train rushed into one, the air came out the far end with a bang. People living nearby complained. At higher speeds, the noise became an even bigger problem. | 3 tunnel and village |
-| The outsider, mockery | 19.27 to 27.52 | One of the engineers, Eiji Nakatsu, watched birds. A kingfisher could dive from air into water and hardly splash. A colleague shook his head. A bird? We're building a train. | 4 pond |
-| Escalation | 27.52 to 34.95 | So his team tested different shapes. They fired models down a pipe and measured the pressure waves. A shape like the kingfisher's beak came out on top. | 5 test hall |
-| Payoff | 34.95 to 42.94 | In 1997, the long-nosed train went into service. It ran at three hundred kilometres an hour and met the strict noise standard. The colleague stared at that beak again. | 6 tunnel, village, lookout |
-| Mechanism reveal | 42.94 to 54.50 | Here is the trick. A blunt nose shoves the air all at once. In a tunnel, that shove travels to the far opening as a pressure wave. A long, tapered nose pushes the air aside more gradually. The wave comes out gentler. | 7 reveal stage |
-| Last line | 54.50 to 56.42 | The bang was beaten by a beak. | 8 pond |
+| Hook | 0.00 to 3.22 | A Japanese engineer looked at a kingfisher and saw the nose of a train. | 1 pond |
+| Setup | 3.84 to 9.60 | You see, in the nineteen nineties, JR West wanted a faster bullet train. But on its line through western Japan, there were tunnels everywhere. | 2 mountains |
+| Stakes and disaster | 10.00 to 17.66 | And when a test train rushed into one, the air came out the far end with a bang. People living nearby complained. At higher speeds, the noise became an even bigger problem. | 3 tunnel and village |
+| The outsider, mockery | 18.02 to 25.74 | One of the engineers, Eiji Nakatsu, watched birds. A kingfisher could dive from air into water and hardly splash. A colleague shook his head. A bird? We're building a train. | 4 pond |
+| Escalation | 26.10 to 32.60 | So his team tested different shapes. They fired models down a pipe and measured the pressure waves. A shape like the kingfisher's beak came out on top. | 5 test hall |
+| Payoff | 32.80 to 40.10 | In 1997, the long-nosed train went into service. It ran at three hundred kilometres an hour and met the strict noise standard. The colleague stared at that beak again. | 6 tunnel, village, lookout |
+| Mechanism reveal | 40.26 to 49.34 | Here is the trick. A blunt nose shoves the air all at once. In a tunnel, that shove travels to the far opening as a pressure wave. A long, tapered nose pushes the air aside more gradually. The wave comes out gentler. | 7 reveal stage |
+| Last line | 49.56 to 51.10 | The bang was beaten by a beak. | 8 pond |
 
 ## Rulebook check
 
-- Hook: 14 words, a concrete odd act, first word at 0.0 s, no intro. "You see," opens sentence two (3.85 s). Stakes (the boom, the complaints) by 16.5 s.
-- Doubter: the invented colleague shakes his head and says "A bird? We're building a train." (about 25 to 27.5 s).
-- Escalation: the pipe tests (27.5 to 35 s). Payoff: 1997, 300 km/h, the noise standard (35 to 41 s); the doubter stares (41.6 s).
-- Mechanism reveal in the last quarter (from 42.9 of 56.9 s), as an in-world x-ray cutaway with moving parts and pills on their words.
+- Hook: 14 words, a concrete odd act, first word at 0.0 s, no intro. "You see," opens sentence two (3.84 s). Stakes (the boom, the complaints) by 14.7 s.
+- Doubter: the invented colleague shakes his head and says "A bird? We're building a train." (23.5 to 25.7 s).
+- Escalation: the pipe tests (26.1 to 32.6 s). Payoff: 1997, 300 km/h, the noise standard (32.8 to 38.3 s); the doubter stares (38.8 s).
+- Mechanism reveal in the last quarter (from 40.3 of 51.8 s), as an in-world x-ray cutaway with moving parts and pills on their words.
 - Last line: 7 words, ends about 0.5 s before the video does. No outro, no call to action.
-- 205 words: below the 210 to 230 target (the locked script is 205). Estimated length 56.9 s (target 55 to 70).
+- 205 words: below the 210 to 230 target (the locked script is 205). Length 51.8 s, under the 55 to 70 target, because the take runs at about 241 wpm.
 - 8 place visits (target 6 to 10), 7 joins (the house range is 8 to 12 for 60 s; each visit is one long flight with a new beat every 1.5 to 4 s inside it).
 - Title "The Bird That Quieted Japan's Bullet Train", 42 characters.
 
@@ -69,18 +69,18 @@ Copied from `facts.md` (checked 2026-11-26; pages fetched and read). Verdict: OK
 - Nakatsu at the pond with binoculars, in the test hall and at the lookout are pictures of the story, not documented scenes. The tunnel name `KAMIYAMA TUNNEL`, the lookout sign `NOISE TEST / MEASURING POINT 3`, the blackboard sketch, `NOSE SHAPE TESTS`, the model names and the emblem are set dressing.
 - Pills: `KINGFISHER`, `1990s`, `JR WEST`, `TUNNEL BOOM`, `FASTER = LOUDER`, `EIJI NAKATSU`, `HARDLY A SPLASH`, `PRESSURE WAVE`, `BEST`, `1997`, `300 KM/H`, `NOISE STANDARD`, `BLUNT NOSE`, `TAPERED NOSE`, `GENTLER`. "FASTER = LOUDER" stands for "at higher speeds the noise became a bigger problem".
 
-## Shot list (eight flights, one per place visit; estimated times)
+## Shot list (eight flights, one per place visit; real times)
 
 | # | Place | From to (s) | Join in | What happens |
 |---|---|---|---|---|
-| 1 | Pond | 0.00 to 3.73 | (start) | Close on the kingfisher on its branch (pill `KINGFISHER`); it hops and dives on "saw" (beak in at 2.25); the camera drops low across the water to Nakatsu on the far bank lowering his binoculars with a smile while the long-nosed train slides along the viaduct behind him on "nose of a train". |
-| 2 | Mountains | 3.73 to 10.34 | whip | Low beside the line as the blunt test train rushes past ("You see", pill `1990s`), alongside it (`JR WEST`), then up and round until the line is seen diving into ridge after ridge, each with a portal at both ends; the train enters the first on "tunnels". |
-| 3 | Tunnel and village | 10.34 to 19.15 | whip | The test train races at the camera and into the west portal ("rushed into one", 12.26); up over the forested hill and down into the village by the east portal; the BANG on "bang" (15.14): shock rings, a blast of dust and torn leaves, rattling window panes, laundry flapping, a camera shake; the resident flinches and covers her ears, the old man gasps; the train bursts out after the boom; pill `TUNNEL BOOM`; she complains, he shakes his fist; `FASTER = LOUDER`; a second, bigger boom on "bigger" (18.72). |
-| 4 | Pond | 19.15 to 27.40 | flash | Close on Nakatsu with binoculars (`EIJI NAKATSU`); across to the branch: the dive on "dive", beak in on "water", rings and a few drops (`HARDLY A SPLASH`); the colleague has walked up the path meanwhile; two-shot: he shakes his head on "shook", shrugs "A bird?", thumbs at the blunt test train crossing the viaduct on "building a train"; Nakatsu shrugs back. |
-| 5 | Test hall | 27.40 to 34.83 | whip | Nakatsu points along the four model noses ("tested different shapes"); left to the launcher: the technician pulls the lever, the red blunt model shoots down the clear pipe with a bright wave ahead of it (29.85); back right to the oscilloscope: a tall sharp red spike (`PRESSURE WAVE`); the blue beak model fires (32.63); a low soft cyan hump; Nakatsu holds the beak model up beside the screen (`BEST` on "top"). |
-| 6 | Tunnel, village, lookout | 34.83 to 42.82 | flash | 1997: the long-nosed train slides out of the east portal with only a small soft puff (`1997`); the resident looks up and smiles, the old man nods; the camera runs beside the nose (`300 KM/H`), then ahead of it to the lookout: the noise meter's needle stays in the green (`NOISE STANDARD`), Nakatsu points at it; the nose passes behind them and the colleague stares, mouth open, on "stared". |
-| 7 | Reveal stage | 42.82 to 54.38 | flash | Two x-ray tunnels on glossy plinths; the blunt train runs into tunnel A (`BLUNT NOSE`), the air beads pile into one thin bright wall in front of it, the wall races down the bore and bursts out of the far end with a flash, a ring and the dial into the red (`PRESSURE WAVE`); across to tunnel B: the long nose runs in (`TAPERED NOSE`), the beads bunch up gently over a long stretch, a soft glow slides out as a small puff, the dial stays green (`GENTLER`). |
-| 8 | Pond | 54.38 to 56.93 | flash | Low over the water close on the bird on its branch; the long nose passes on the viaduct behind; the bird dives, beak in on "beak". |
+| 1 | Pond | 0.00 to 3.53 | (start) | Close on the kingfisher on its branch (pill `KINGFISHER`); it hops and dives on "saw" (beak in at 1.99); the camera drops low across the water to Nakatsu on the far bank lowering his binoculars with a smile while the long-nosed train slides along the viaduct behind him on "nose of a train". |
+| 2 | Mountains | 3.53 to 9.80 | whip | Low beside the line as the blunt test train rushes past ("You see", pill `1990s`), alongside it (`JR WEST`), then up and round until the line is seen diving into ridge after ridge, each with a portal at both ends; the train enters the first on "tunnels". |
+| 3 | Tunnel and village | 9.80 to 17.84 | whip | The test train races at the camera and into the west portal ("rushed into one", 11.15); up over the forested hill and down into the village by the east portal; the BANG on "bang" (13.16): shock rings, a blast of dust and torn leaves, rattling window panes, laundry flapping, a camera shake; the resident flinches and covers her ears, the old man gasps; the train bursts out after the boom; pill `TUNNEL BOOM`; she complains, he shakes his fist; `FASTER = LOUDER`; a second, bigger boom on "bigger" (17.02). |
+| 4 | Pond | 17.84 to 25.92 | flash | Close on Nakatsu with binoculars (`EIJI NAKATSU`); across to the branch: the dive on "dive", beak in on "water", rings and a few drops (`HARDLY A SPLASH`); the colleague has walked up the path meanwhile; two-shot: he shakes his head on "shook", shrugs "A bird?", thumbs at the blunt test train crossing the viaduct on "building a train"; Nakatsu shrugs back. |
+| 5 | Test hall | 25.92 to 32.70 | whip | Nakatsu points along the four model noses ("tested different shapes"); left to the launcher: the technician pulls the lever, the red blunt model shoots down the clear pipe with a bright wave ahead of it (28.46); back right to the oscilloscope: a tall sharp red spike (`PRESSURE WAVE`); the blue beak model fires (30.73); a low soft cyan hump; Nakatsu holds the beak model up beside the screen (`BEST` on "top"). |
+| 6 | Tunnel, village, lookout | 32.70 to 40.18 | flash | 1997: the long-nosed train slides out of the east portal with only a small soft puff (`1997`); the resident looks up and smiles, the old man nods; the camera runs beside the nose (`300 KM/H`), then ahead of it to the lookout: the noise meter's needle stays in the green (`NOISE STANDARD`), Nakatsu points at it; the nose passes behind them and the colleague stares, mouth open, on "stared". |
+| 7 | Reveal stage | 40.18 to 49.45 | flash | Two x-ray tunnels on glossy plinths; the blunt train runs into tunnel A (`BLUNT NOSE`), the air beads pile into one thin bright wall in front of it, the wall races down the bore and bursts out of the far end with a flash, a ring and the dial into the red (`PRESSURE WAVE`); across to tunnel B: the long nose runs in (`TAPERED NOSE`), the beads bunch up gently over a long stretch, a soft glow slides out as a small puff, the dial stays green (`GENTLER`). |
+| 8 | Pond | 49.45 to 51.77 | flash | Low over the water close on the bird on its branch; the long nose passes on the viaduct behind; the bird dives, beak in on "beak". |
 
 ## Place cards
 
@@ -133,9 +133,9 @@ Copied from `facts.md` (checked 2026-11-26; pages fetched and read). Verdict: OK
 - **Light:** a dark showroom (`STAGE`), strong bloom on the glow.
 - **Labels:** `BLUNT NOSE`, `PRESSURE WAVE`, `TAPERED NOSE`, `GENTLER`.
 
-## Phase 2 (when `audio/voiceover.wav` and `sentence_times.json` exist)
+## Phase 2 (done)
 
-- Put the real word times into `W` (same names: each key is the word in its comment table below) and the real sentence gaps into `CUT` (s2 before "You", s3 before "And", s4 before "One", s5 before "So", s6 before "In 1997", s7 before "Here", s8 before "The bang"; `end` = frames / fps). Keep `frames` from `narrate.py`.
-- Word keys: kingfisher, saw, noseOf (nose), train1, youSee (You), nineties (nineteen), jrWest (JR), faster, bullet, line, western, tunnels, everywhere, testTrain (test), rushed, into, air, farEnd (far), bang, people, complained, higher, speeds, noise, bigger, problem, engineers, eiji, nakatsu, watched, birds, kingfisher2, dive, air2, water, hardly, splash, colleague, shook, aBird (bird?), building, train2, team, tested, shapes, fired, models, pipe, measured, pressure, shape, kingfishers, beak, top, y1997, longNosed, service, ran, three, kilometres, met, strict, standard, colleague2, stared, beak2, trick, blunt, shoves, allAtOnce (all), tunnel, shove, travels, opening, pressureWave (pressure), wave (in "pressure wave"), tapered, pushes, aside, gradually, wave2 (in "The wave comes out"), gentler, theBang (The), bang2, beaten, beak3.
-- Every event is written relative to these keys; the only literals are short offsets (fractions of a second) and the camera path points, which are tied to `W`/`CUT` times. Re-check stills at every beat after retiming, above all the hook (the dive and the train on "nose"), the boom on "bang", the stare on "stared" and the reveal's waves (they run between `W.tunnel`/`W.pressureWave` and `W.pushes`/`W.wave`).
-- Sounds to cue (exported times): `BANG` in `places/portal.js` (two deep booms), `FIRE` in `places/lab.js` (two pneumatic shots), `BURST` and `PUFF` in `places/reveal.js`, `ENTRY` in `places/pond.js` (three small plops), swishes on the whips at CUT.s2, s3, s5.
+- `W` and `CUT` hold the real times (CUT in the middle of each sentence gap; `end` = frames / fps). `wave2` is the second "wave" ("The wave comes out").
+- Retimed: the fly-over in flight 3 (now 1.8 s between the train entering and the boom, so its path points were respaced); flight 4 has an extra aim point on the bird's hop; the reveal's second tunnel aims where its soft wave is at "gradually"; `GENTLER` pops on "wave" instead of after the puff; the `BEST` pill moved above Nakatsu's head; the last flight is wider so the dive shows.
+- Stills checked at every beat and between beats of all eight flights (about 80 frames, half size).
+- Sound: `sounds.py` (library only), with the exported event times written out at the top (ENTRY, PASS, IN3, BANG, OUT3, FIRE, RUN, OUT6, STARE, EA, BURST, EB, PUFF); `audio/CREDITS.md`.

@@ -268,7 +268,7 @@ export function buildLab() {
   ];
   const labels = [
     ['PRESSURE WAVE', { at: () => scr.localToWorld(new THREE.Vector3(0, 0.38, 0)).sub(g.position).toArray(), from: W.pressure, to: W.shape - 0.1, size: 0.05, rim: '#ff6b5a' }],
-    ['BEST', { at: () => models.beak.getWorldPosition(new THREE.Vector3()).sub(g.position).add(new THREE.Vector3(0, 0.3, 0)).toArray(), from: W.top - 0.05, to: CUT.s6 - 0.05, size: 0.065, icon: 'tick', rim: '#49d67c' }],
+    ['BEST', { at: () => models.beak.getWorldPosition(new THREE.Vector3()).sub(g.position).add(new THREE.Vector3(0.15, 0.62, 0)).toArray(), from: W.top - 0.05, to: CUT.s6 - 0.05, size: 0.065, icon: 'tick', rim: '#49d67c' }],
   ];
   return {
     g, cast, shots, labels,

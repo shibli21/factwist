@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-27T08:08:31.806Z",
+  "request_id": "ca0837fd-e5c3-46c2-b07e-29a2c820f4fe",
+  "text_sha256": "0a72c04c94d1af7febb975224d0f52cf6fa606e551c101e548ea79ff177ebd89",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY",
+      "fp": "cd19a480b2cb",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 315,
+    "candidatesTokenCount": 1868,
+    "totalTokenCount": 2183,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 315
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1868
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "C:\\Workstation\\shibli\\factwist\\videos\\029-bird-silenced-bullet-train\\audio\\voiceover.raw.native.wav",
+  "output": "C:\\Workstation\\shibli\\factwist\\videos\\029-bird-silenced-bullet-train\\audio\\voiceover.raw.wav",
+  "sha256": "9257478c6343be1dfa4dc68daa4d747613c693ee32316253953d6473f16a3fc6"
+}

@@ -1,0 +1,1198 @@
+{
+ "estimated": true,
+ "wpm": 218,
+ "words": [
+  {
+   "i": 0,
+   "word": "An",
+   "t": 0.0
+  },
+  {
+   "i": 1,
+   "word": "Egyptian",
+   "t": 0.28
+  },
+  {
+   "i": 2,
+   "word": "engineer",
+   "t": 0.55
+  },
+  {
+   "i": 3,
+   "word": "pitched",
+   "t": 0.83
+  },
+  {
+   "i": 4,
+   "word": "water",
+   "t": 1.1
+  },
+  {
+   "i": 5,
+   "word": "as",
+   "t": 1.38
+  },
+  {
+   "i": 6,
+   "word": "the",
+   "t": 1.65
+  },
+  {
+   "i": 7,
+   "word": "answer",
+   "t": 1.93
+  },
+  {
+   "i": 8,
+   "word": "to",
+   "t": 2.2
+  },
+  {
+   "i": 9,
+   "word": "a",
+   "t": 2.48
+  },
+  {
+   "i": 10,
+   "word": "fortress",
+   "t": 2.75
+  },
+  {
+   "i": 11,
+   "word": "wall.",
+   "t": 3.03
+  },
+  {
+   "i": 12,
+   "word": "You",
+   "t": 3.3
+  },
+  {
+   "i": 13,
+   "word": "see,",
+   "t": 3.58
+  },
+  {
+   "i": 14,
+   "word": "after",
+   "t": 3.85
+  },
+  {
+   "i": 15,
+   "word": "the",
+   "t": 4.13
+  },
+  {
+   "i": 16,
+   "word": "1967",
+   "t": 4.4
+  },
+  {
+   "i": 17,
+   "word": "war,",
+   "t": 4.68
+  },
+  {
+   "i": 18,
+   "word": "Israel",
+   "t": 4.95
+  },
+  {
+   "i": 19,
+   "word": "held",
+   "t": 5.23
+  },
+  {
+   "i": 20,
+   "word": "the",
+   "t": 5.5
+  },
+  {
+   "i": 21,
+   "word": "eastern",
+   "t": 5.78
+  },
+  {
+   "i": 22,
+   "word": "bank",
+   "t": 6.06
+  },
+  {
+   "i": 23,
+   "word": "of",
+   "t": 6.33
+  },
+  {
+   "i": 24,
+   "word": "the",
+   "t": 6.61
+  },
+  {
+   "i": 25,
+   "word": "Suez",
+   "t": 6.88
+  },
+  {
+   "i": 26,
+   "word": "Canal.",
+   "t": 7.16
+  },
+  {
+   "i": 27,
+   "word": "Above",
+   "t": 7.43
+  },
+  {
+   "i": 28,
+   "word": "the",
+   "t": 7.71
+  },
+  {
+   "i": 29,
+   "word": "water",
+   "t": 7.98
+  },
+  {
+   "i": 30,
+   "word": "stood",
+   "t": 8.26
+  },
+  {
+   "i": 31,
+   "word": "a",
+   "t": 8.53
+  },
+  {
+   "i": 32,
+   "word": "steep",
+   "t": 8.81
+  },
+  {
+   "i": 33,
+   "word": "sand",
+   "t": 9.08
+  },
+  {
+   "i": 34,
+   "word": "embankment.",
+   "t": 9.36
+  },
+  {
+   "i": 35,
+   "word": "From",
+   "t": 9.63
+  },
+  {
+   "i": 36,
+   "word": "the",
+   "t": 9.91
+  },
+  {
+   "i": 37,
+   "word": "other",
+   "t": 10.18
+  },
+  {
+   "i": 38,
+   "word": "side,",
+   "t": 10.46
+  },
+  {
+   "i": 39,
+   "word": "it",
+   "t": 10.73
+  },
+  {
+   "i": 40,
+   "word": "looked",
+   "t": 11.01
+  },
+  {
+   "i": 41,
+   "word": "like",
+   "t": 11.28
+  },
+  {
+   "i": 42,
+   "word": "a",
+   "t": 11.56
+  },
+  {
+   "i": 43,
+   "word": "great",
+   "t": 11.83
+  },
+  {
+   "i": 44,
+   "word": "solid",
+   "t": 12.11
+  },
+  {
+   "i": 45,
+   "word": "wall.",
+   "t": 12.39
+  },
+  {
+   "i": 46,
+   "word": "Egypt",
+   "t": 12.66
+  },
+  {
+   "i": 47,
+   "word": "would",
+   "t": 12.94
+  },
+  {
+   "i": 48,
+   "word": "have",
+   "t": 13.21
+  },
+  {
+   "i": 49,
+   "word": "to",
+   "t": 13.49
+  },
+  {
+   "i": 50,
+   "word": "get",
+   "t": 13.76
+  },
+  {
+   "i": 51,
+   "word": "past",
+   "t": 14.04
+  },
+  {
+   "i": 52,
+   "word": "it.",
+   "t": 14.31
+  },
+  {
+   "i": 53,
+   "word": "An",
+   "t": 14.59
+  },
+  {
+   "i": 54,
+   "word": "engineer",
+   "t": 14.86
+  },
+  {
+   "i": 55,
+   "word": "named",
+   "t": 15.14
+  },
+  {
+   "i": 56,
+   "word": "Baki",
+   "t": 15.41
+  },
+  {
+   "i": 57,
+   "word": "Zaki",
+   "t": 15.69
+  },
+  {
+   "i": 58,
+   "word": "Youssef",
+   "t": 15.96
+  },
+  {
+   "i": 59,
+   "word": "had",
+   "t": 16.24
+  },
+  {
+   "i": 60,
+   "word": "worked",
+   "t": 16.51
+  },
+  {
+   "i": 61,
+   "word": "on",
+   "t": 16.79
+  },
+  {
+   "i": 62,
+   "word": "the",
+   "t": 17.06
+  },
+  {
+   "i": 63,
+   "word": "Aswan",
+   "t": 17.34
+  },
+  {
+   "i": 64,
+   "word": "High",
+   "t": 17.61
+  },
+  {
+   "i": 65,
+   "word": "Dam.",
+   "t": 17.89
+  },
+  {
+   "i": 66,
+   "word": "He'd",
+   "t": 18.17
+  },
+  {
+   "i": 67,
+   "word": "seen",
+   "t": 18.44
+  },
+  {
+   "i": 68,
+   "word": "water",
+   "t": 18.72
+  },
+  {
+   "i": 69,
+   "word": "move",
+   "t": 18.99
+  },
+  {
+   "i": 70,
+   "word": "earth",
+   "t": 19.27
+  },
+  {
+   "i": 71,
+   "word": "there.",
+   "t": 19.54
+  },
+  {
+   "i": 72,
+   "word": "He",
+   "t": 19.82
+  },
+  {
+   "i": 73,
+   "word": "brought",
+   "t": 20.09
+  },
+  {
+   "i": 74,
+   "word": "that",
+   "t": 20.37
+  },
+  {
+   "i": 75,
+   "word": "idea",
+   "t": 20.64
+  },
+  {
+   "i": 76,
+   "word": "to",
+   "t": 20.92
+  },
+  {
+   "i": 77,
+   "word": "a",
+   "t": 21.19
+  },
+  {
+   "i": 78,
+   "word": "meeting",
+   "t": 21.47
+  },
+  {
+   "i": 79,
+   "word": "about",
+   "t": 21.74
+  },
+  {
+   "i": 80,
+   "word": "the",
+   "t": 22.02
+  },
+  {
+   "i": 81,
+   "word": "canal.",
+   "t": 22.29
+  },
+  {
+   "i": 82,
+   "word": "An",
+   "t": 22.57
+  },
+  {
+   "i": 83,
+   "word": "officer",
+   "t": 22.84
+  },
+  {
+   "i": 84,
+   "word": "looked",
+   "t": 23.12
+  },
+  {
+   "i": 85,
+   "word": "at",
+   "t": 23.39
+  },
+  {
+   "i": 86,
+   "word": "the",
+   "t": 23.67
+  },
+  {
+   "i": 87,
+   "word": "model.",
+   "t": 23.94
+  },
+  {
+   "i": 88,
+   "word": "That's",
+   "t": 24.22
+  },
+  {
+   "i": 89,
+   "word": "a",
+   "t": 24.5
+  },
+  {
+   "i": 90,
+   "word": "wall,",
+   "t": 24.77
+  },
+  {
+   "i": 91,
+   "word": "he",
+   "t": 25.05
+  },
+  {
+   "i": 92,
+   "word": "said.",
+   "t": 25.32
+  },
+  {
+   "i": 93,
+   "word": "You",
+   "t": 25.6
+  },
+  {
+   "i": 94,
+   "word": "want",
+   "t": 25.87
+  },
+  {
+   "i": 95,
+   "word": "to",
+   "t": 26.15
+  },
+  {
+   "i": 96,
+   "word": "use",
+   "t": 26.42
+  },
+  {
+   "i": 97,
+   "word": "water?",
+   "t": 26.7
+  },
+  {
+   "i": 98,
+   "word": "Youssef's",
+   "t": 26.97
+  },
+  {
+   "i": 99,
+   "word": "idea",
+   "t": 27.25
+  },
+  {
+   "i": 100,
+   "word": "went",
+   "t": 27.52
+  },
+  {
+   "i": 101,
+   "word": "on",
+   "t": 27.8
+  },
+  {
+   "i": 102,
+   "word": "to",
+   "t": 28.07
+  },
+  {
+   "i": 103,
+   "word": "Egypt's",
+   "t": 28.35
+  },
+  {
+   "i": 104,
+   "word": "senior",
+   "t": 28.62
+  },
+  {
+   "i": 105,
+   "word": "commanders.",
+   "t": 28.9
+  },
+  {
+   "i": 106,
+   "word": "They",
+   "t": 29.17
+  },
+  {
+   "i": 107,
+   "word": "decided",
+   "t": 29.45
+  },
+  {
+   "i": 108,
+   "word": "to",
+   "t": 29.72
+  },
+  {
+   "i": 109,
+   "word": "try",
+   "t": 30.0
+  },
+  {
+   "i": 110,
+   "word": "it.",
+   "t": 30.28
+  },
+  {
+   "i": 111,
+   "word": "Then",
+   "t": 30.55
+  },
+  {
+   "i": 112,
+   "word": "came",
+   "t": 30.83
+  },
+  {
+   "i": 113,
+   "word": "October",
+   "t": 31.1
+  },
+  {
+   "i": 114,
+   "word": "1973.",
+   "t": 31.38
+  },
+  {
+   "i": 115,
+   "word": "The",
+   "t": 31.65
+  },
+  {
+   "i": 116,
+   "word": "Egyptians",
+   "t": 31.93
+  },
+  {
+   "i": 117,
+   "word": "reached",
+   "t": 32.2
+  },
+  {
+   "i": 118,
+   "word": "the",
+   "t": 32.48
+  },
+  {
+   "i": 119,
+   "word": "wall",
+   "t": 32.75
+  },
+  {
+   "i": 120,
+   "word": "during",
+   "t": 33.03
+  },
+  {
+   "i": 121,
+   "word": "the",
+   "t": 33.3
+  },
+  {
+   "i": 122,
+   "word": "canal",
+   "t": 33.58
+  },
+  {
+   "i": 123,
+   "word": "crossing.",
+   "t": 33.85
+  },
+  {
+   "i": 124,
+   "word": "The",
+   "t": 34.13
+  },
+  {
+   "i": 125,
+   "word": "officer",
+   "t": 34.4
+  },
+  {
+   "i": 126,
+   "word": "had",
+   "t": 34.68
+  },
+  {
+   "i": 127,
+   "word": "seen",
+   "t": 34.95
+  },
+  {
+   "i": 128,
+   "word": "it",
+   "t": 35.23
+  },
+  {
+   "i": 129,
+   "word": "standing",
+   "t": 35.5
+  },
+  {
+   "i": 130,
+   "word": "tall",
+   "t": 35.78
+  },
+  {
+   "i": 131,
+   "word": "on",
+   "t": 36.06
+  },
+  {
+   "i": 132,
+   "word": "the",
+   "t": 36.33
+  },
+  {
+   "i": 133,
+   "word": "model.",
+   "t": 36.61
+  },
+  {
+   "i": 134,
+   "word": "Now",
+   "t": 36.88
+  },
+  {
+   "i": 135,
+   "word": "he",
+   "t": 37.16
+  },
+  {
+   "i": 136,
+   "word": "could",
+   "t": 37.43
+  },
+  {
+   "i": 137,
+   "word": "see",
+   "t": 37.71
+  },
+  {
+   "i": 138,
+   "word": "it",
+   "t": 37.98
+  },
+  {
+   "i": 139,
+   "word": "from",
+   "t": 38.26
+  },
+  {
+   "i": 140,
+   "word": "the",
+   "t": 38.53
+  },
+  {
+   "i": 141,
+   "word": "canal.",
+   "t": 38.81
+  },
+  {
+   "i": 142,
+   "word": "Water",
+   "t": 39.08
+  },
+  {
+   "i": 143,
+   "word": "washed",
+   "t": 39.36
+  },
+  {
+   "i": 144,
+   "word": "the",
+   "t": 39.63
+  },
+  {
+   "i": 145,
+   "word": "sand",
+   "t": 39.91
+  },
+  {
+   "i": 146,
+   "word": "away.",
+   "t": 40.18
+  },
+  {
+   "i": 147,
+   "word": "A",
+   "t": 40.46
+  },
+  {
+   "i": 148,
+   "word": "face",
+   "t": 40.73
+  },
+  {
+   "i": 149,
+   "word": "that",
+   "t": 41.01
+  },
+  {
+   "i": 150,
+   "word": "had",
+   "t": 41.28
+  },
+  {
+   "i": 151,
+   "word": "stood",
+   "t": 41.56
+  },
+  {
+   "i": 152,
+   "word": "high",
+   "t": 41.83
+  },
+  {
+   "i": 153,
+   "word": "above",
+   "t": 42.11
+  },
+  {
+   "i": 154,
+   "word": "the",
+   "t": 42.39
+  },
+  {
+   "i": 155,
+   "word": "bank",
+   "t": 42.66
+  },
+  {
+   "i": 156,
+   "word": "broke",
+   "t": 42.94
+  },
+  {
+   "i": 157,
+   "word": "apart",
+   "t": 43.21
+  },
+  {
+   "i": 158,
+   "word": "and",
+   "t": 43.49
+  },
+  {
+   "i": 159,
+   "word": "slid",
+   "t": 43.76
+  },
+  {
+   "i": 160,
+   "word": "down.",
+   "t": 44.04
+  },
+  {
+   "i": 161,
+   "word": "Here",
+   "t": 44.31
+  },
+  {
+   "i": 162,
+   "word": "is",
+   "t": 44.59
+  },
+  {
+   "i": 163,
+   "word": "why.",
+   "t": 44.86
+  },
+  {
+   "i": 164,
+   "word": "At",
+   "t": 45.14
+  },
+  {
+   "i": 165,
+   "word": "a",
+   "t": 45.41
+  },
+  {
+   "i": 166,
+   "word": "river",
+   "t": 45.69
+  },
+  {
+   "i": 167,
+   "word": "bend,",
+   "t": 45.96
+  },
+  {
+   "i": 168,
+   "word": "sand",
+   "t": 46.24
+  },
+  {
+   "i": 169,
+   "word": "moves",
+   "t": 46.51
+  },
+  {
+   "i": 170,
+   "word": "the",
+   "t": 46.79
+  },
+  {
+   "i": 171,
+   "word": "same",
+   "t": 47.06
+  },
+  {
+   "i": 172,
+   "word": "way.",
+   "t": 47.34
+  },
+  {
+   "i": 173,
+   "word": "A",
+   "t": 47.61
+  },
+  {
+   "i": 174,
+   "word": "bank",
+   "t": 47.89
+  },
+  {
+   "i": 175,
+   "word": "looks",
+   "t": 48.17
+  },
+  {
+   "i": 176,
+   "word": "solid",
+   "t": 48.44
+  },
+  {
+   "i": 177,
+   "word": "until",
+   "t": 48.72
+  },
+  {
+   "i": 178,
+   "word": "flowing",
+   "t": 48.99
+  },
+  {
+   "i": 179,
+   "word": "water",
+   "t": 49.27
+  },
+  {
+   "i": 180,
+   "word": "starts",
+   "t": 49.54
+  },
+  {
+   "i": 181,
+   "word": "carrying",
+   "t": 49.82
+  },
+  {
+   "i": 182,
+   "word": "grains",
+   "t": 50.09
+  },
+  {
+   "i": 183,
+   "word": "away.",
+   "t": 50.37
+  },
+  {
+   "i": 184,
+   "word": "The",
+   "t": 50.64
+  },
+  {
+   "i": 185,
+   "word": "grains",
+   "t": 50.92
+  },
+  {
+   "i": 186,
+   "word": "above",
+   "t": 51.19
+  },
+  {
+   "i": 187,
+   "word": "them",
+   "t": 51.47
+  },
+  {
+   "i": 188,
+   "word": "lose",
+   "t": 51.74
+  },
+  {
+   "i": 189,
+   "word": "support",
+   "t": 52.02
+  },
+  {
+   "i": 190,
+   "word": "and",
+   "t": 52.29
+  },
+  {
+   "i": 191,
+   "word": "slide",
+   "t": 52.57
+  },
+  {
+   "i": 192,
+   "word": "too.",
+   "t": 52.84
+  },
+  {
+   "i": 193,
+   "word": "Water",
+   "t": 53.12
+  },
+  {
+   "i": 194,
+   "word": "can",
+   "t": 53.39
+  },
+  {
+   "i": 195,
+   "word": "move",
+   "t": 53.67
+  },
+  {
+   "i": 196,
+   "word": "a",
+   "t": 53.94
+  },
+  {
+   "i": 197,
+   "word": "lot",
+   "t": 54.22
+  },
+  {
+   "i": 198,
+   "word": "of",
+   "t": 54.5
+  },
+  {
+   "i": 199,
+   "word": "sand",
+   "t": 54.77
+  },
+  {
+   "i": 200,
+   "word": "by",
+   "t": 55.05
+  },
+  {
+   "i": 201,
+   "word": "carrying",
+   "t": 55.32
+  },
+  {
+   "i": 202,
+   "word": "a",
+   "t": 55.6
+  },
+  {
+   "i": 203,
+   "word": "little",
+   "t": 55.87
+  },
+  {
+   "i": 204,
+   "word": "at",
+   "t": 56.15
+  },
+  {
+   "i": 205,
+   "word": "a",
+   "t": 56.42
+  },
+  {
+   "i": 206,
+   "word": "time.",
+   "t": 56.7
+  },
+  {
+   "i": 207,
+   "word": "The",
+   "t": 56.97
+  },
+  {
+   "i": 208,
+   "word": "wall",
+   "t": 57.25
+  },
+  {
+   "i": 209,
+   "word": "was",
+   "t": 57.52
+  },
+  {
+   "i": 210,
+   "word": "still",
+   "t": 57.8
+  },
+  {
+   "i": 211,
+   "word": "just",
+   "t": 58.07
+  },
+  {
+   "i": 212,
+   "word": "sand.",
+   "t": 58.35
+  }
+ ],
+ "sentences": [
+  {
+   "text": "An Egyptian engineer pitched water as the answer to a fortress wall.",
+   "start": 0.0,
+   "end": 3.3
+  },
+  {
+   "text": "You see, after the 1967 war, Israel held the eastern bank of the Suez Canal.",
+   "start": 3.3,
+   "end": 7.43
+  },
+  {
+   "text": "Above the water stood a steep sand embankment.",
+   "start": 7.43,
+   "end": 9.63
+  },
+  {
+   "text": "From the other side, it looked like a great solid wall.",
+   "start": 9.63,
+   "end": 12.66
+  },
+  {
+   "text": "Egypt would have to get past it.",
+   "start": 12.66,
+   "end": 14.59
+  },
+  {
+   "text": "An engineer named Baki Zaki Youssef had worked on the Aswan High Dam.",
+   "start": 14.59,
+   "end": 18.17
+  },
+  {
+   "text": "He'd seen water move earth there.",
+   "start": 18.17,
+   "end": 19.82
+  },
+  {
+   "text": "He brought that idea to a meeting about the canal.",
+   "start": 19.82,
+   "end": 22.57
+  },
+  {
+   "text": "An officer looked at the model.",
+   "start": 22.57,
+   "end": 24.22
+  },
+  {
+   "text": "That's a wall, he said.",
+   "start": 24.22,
+   "end": 25.6
+  },
+  {
+   "text": "You want to use water?",
+   "start": 25.6,
+   "end": 26.97
+  },
+  {
+   "text": "Youssef's idea went on to Egypt's senior commanders.",
+   "start": 26.97,
+   "end": 29.17
+  },
+  {
+   "text": "They decided to try it.",
+   "start": 29.17,
+   "end": 30.55
+  },
+  {
+   "text": "Then came October 1973.",
+   "start": 30.55,
+   "end": 31.65
+  },
+  {
+   "text": "The Egyptians reached the wall during the canal crossing.",
+   "start": 31.65,
+   "end": 34.13
+  },
+  {
+   "text": "The officer had seen it standing tall on the model.",
+   "start": 34.13,
+   "end": 36.88
+  },
+  {
+   "text": "Now he could see it from the canal.",
+   "start": 36.88,
+   "end": 39.08
+  },
+  {
+   "text": "Water washed the sand away.",
+   "start": 39.08,
+   "end": 40.46
+  },
+  {
+   "text": "A face that had stood high above the bank broke apart and slid down.",
+   "start": 40.46,
+   "end": 44.31
+  },
+  {
+   "text": "Here is why.",
+   "start": 44.31,
+   "end": 45.14
+  },
+  {
+   "text": "At a river bend, sand moves the same way.",
+   "start": 45.14,
+   "end": 47.61
+  },
+  {
+   "text": "A bank looks solid until flowing water starts carrying grains away.",
+   "start": 47.61,
+   "end": 50.64
+  },
+  {
+   "text": "The grains above them lose support and slide too.",
+   "start": 50.64,
+   "end": 53.12
+  },
+  {
+   "text": "Water can move a lot of sand by carrying a little at a time.",
+   "start": 53.12,
+   "end": 56.97
+  },
+  {
+   "text": "The wall was still just sand.",
+   "start": 56.97,
+   "end": 58.62
+  }
+ ]
+}

@@ -213,11 +213,11 @@ export function buildReveal() {
   const shots = [
     { name: 'reveal: four main cables, 5,000+ wires each, about six times as strong', from: CUT.s6, to: CUT.s7, in: 'flash', mood: STAGE, shadow: 12, hazeD: 0.01,
       T: [CUT.s6, W.four, W.bundle - 0.3, W.bundle + 0.35, W.fiveThousand + 0.3, W.designer - 0.4, W.six + 0.05, W.needed, CUT.s7],
-      pos: [[3.6, 3.2, 3.4], [3.0, 2.9, 2.9], [2.6, 2.75, 2.6], [10.6, 4.2, 3.8], [12.6, 2.0, 0.6], [13.2, 2.0, 1.3], [13.8, 2.1, 4.6], [14.1, 2.1, 4.7], [14.3, 2.15, 4.8]],
+      pos: [[3.6, 3.2, 3.4], [3.0, 2.9, 2.9], [2.6, 2.75, 2.6], [12.0, 4.4, 4.2], [12.6, 2.0, 0.6], [13.2, 2.0, 1.3], [13.8, 2.1, 4.6], [14.1, 2.1, 4.7], [14.3, 2.15, 4.8]],
       look: [[0.2, 1.55, -0.3], [0.2, 1.6, -0.25], [0.1, 1.65, -0.2], [FACE[0], 1.7, 0.1], [FACE[0], FACE[1], 0.05], [FACE[0], 1.5, 0.6], [BLOCKS[0], 1.1, BLOCKS[2] - 0.3], [BLOCKS[0], 1.15, BLOCKS[2] - 0.4], [BLOCKS[0], 1.15, BLOCKS[2] - 0.45]],
       fov: [36, 35, 34, 36, 34, 36, 38, 37, 36], focus: [4.9, 4.2, 3.7, 4.4, 3.65, 4.4, 4.9, 5.1, 5.3], K: 55, band: 0.06 },
     { name: 'reveal: 1878, a supplier is caught slipping in bad wire; 150 wires added to every cable', from: CUT.s7, to: CUT.s8, in: 'whip', dir: -1, mood: STAGE, shadow: 12, hazeD: 0.01,
-      T: [CUT.s7, W.caught + 0.3, W.bad - 0.1, W.builders, W.hundredFifty + 0.6, CUT.s8],
+      T: [CUT.s7, W.caught + 0.3, W.bad + 0.15, W.builders, W.hundredFifty + 0.6, CUT.s8],
       pos: [[TAB[0] + 1.9, 1.6, TAB[2] + 6.8], [TAB[0] + 1.5, 1.6, TAB[2] + 6.3], [12.9, 1.75, 0.5], [13.6, 2.0, 0.4], [13.0, 1.9, 0.6], [12.6, 1.85, 0.55]],
       look: [[TAB[0] - 0.5, 1.0, TAB[2] + 0.4], [TAB[0] - 0.6, 1.0, TAB[2] + 0.5], [FACE[0], FACE[1] - 0.15, 0], [FACE[0], FACE[1], 0], [FACE[0], FACE[1], 0], [FACE[0], FACE[1], 0]],
       fov: [36, 36, 36, 36, 35, 34], focus: [6.9, 6.2, 3.9, 4.6, 4.0, 3.6], K: 60, band: 0.06 },

@@ -1,36 +1,36 @@
 # The Writer Who Beat the King's Lottery
 
-Factwist video 030. Format: the hidden system (a loophole). Hook formula: the baffling act ("A writer bought stacks of unwanted paper and kept winning the king's lottery."), then "You see," in sentence two. 206 words (`voiceover.txt`, locked). Narration: the locked Fenrir style (preset `fenrir`), not made yet (planned after 08:00 UTC on 2026-11-27). Title is 38 characters.
+Factwist video 030. Format: the hidden system (a loophole). Hook formula: the baffling act ("A writer bought stacks of unwanted paper and kept winning the king's lottery."), then "You see," in sentence two. 206 words (`voiceover.txt`, locked). Narration: the locked Fenrir style (preset `fenrir`), one request; 52.5 s from first word to last, about 235 wpm. Video length: 53.3 s (1599 frames at 30 fps). Title is 38 characters.
 
-**Times are estimates.** Phase 1 was built before the narration existed: every word time in `timing.json` is word index x 60/218 s (218 wpm, first word at 0.0 s), and `frames` = round((206 / 218 x 60 + 0.5) x 30) = 1716 (57.2 s). The `W` keys are named after their words so phase 2 can put the real times from `sentence_times.json` into them; `frames` will then come from `narrate.py`.
+Timing: phase 1 was built on estimated times (218 wpm); phase 2 put the real word times from `sentence_times.json` into every `W` key and moved each `CUT` into the gap between two sentences. The transcriber heard "Desforts" as "to four" / "Defor", "La Condamine" as "La Conda Means" and "thirteen" as "13"; those keys take the start of the misheard word. It also joined "...books of tickets" with "At the draws"; the cut to the hall sits at 29.6 s, between "tickets" (29.26) and "draws" (30.16).
 
-Status: phase 1 done (picture built on estimated times, stills checked). Sound (`sounds.py`), the thumbnail and the real timing are phase 2.
+Status: picture and cue sheet done on real times; stills checked at every beat; the mix was built with `--wav-only` and checked (`audio/mix-log.txt`; the wav was removed with the other leftovers). Thumbnail made (frame 1092). The full render is queued centrally.
 
-## Beats (estimated times at 218 wpm)
+## Beats (real times from `sentence_times.json`)
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 3.58 | A writer bought stacks of unwanted paper and kept winning the king's lottery. | 1 hall: Voltaire drops a bundle of bonds on his pile; a slip is drawn; he cheers |
-| Setup | 3.58 to 7.16 | You see, in 1729, some Paris bonds had lost much of their value. | 2 street: PARIS, 1729; the seller's arrow swings down |
-| Setup | 7.16 to 11.28 | They were promises to pay back money, and people had lost faith in those promises. | 2 street: the bond up close; a passer-by waves it away |
-| Stakes | 11.28 to 17.89 | The finance chief, Desforts, set up a lottery so bondholders could get their money back. And the state put extra money into the pot. | 3 office: Desforts and his plan; the clerk pours the state's money into the pot |
-| Doubter (smug) | 17.89 to 22.57 | The finance chief looked at his plan. That should give people a reason to buy a ticket. | 3 office: he leans over the plan, then says it to us |
-| The outsider | 22.57 to 27.80 | A mathematician called La Condamine saw a rather bigger reason. He and his friend Voltaire got a group together. | 4 salon: sums on the slate; Voltaire and two friends come in |
-| Escalation | 27.80 to 31.65 | They bought cheap chances in bulk. Voltaire got hold of whole books of tickets. | 5 street: bonds onto a handcart; Voltaire out of the notary's with ticket books |
-| Escalation | 31.65 to 36.88 | At the draws, the same names came up again. And again. La Condamine alone was down for thirteen wins. | 6 hall: the winners board opens panel by panel, the same name on each; 13 WINS |
-| Disaster | 36.88 to 40.18 | Now Desforts did object. They must have broken the rules, he said. | 6 hall: Desforts storms in and points |
-| Mechanism reveal | 40.18 to 52.84 | Here is the trick. A small bond got you a cheap ticket. A big bond got you a dear one. But either ticket was just one slip in the draw. Cheap tickets let the group buy more chances at a pot the state kept topping up. | 7 reveal: the bonds and their tickets, both slips into the x-ray drum, the flood of cheap slips, the pot topped up |
-| Verdict | 52.84 to 54.77 | The royal council found no rules broken. | 8 council: the ruling is stamped |
-| Last line | 54.77 to 56.70 | The writer had read the small print. | 9 salon: Voltaire, a ticket and a magnifying glass |
+| Hook | 0.00 to 3.52 | A writer bought stacks of unwanted paper and kept winning the king's lottery. | 1 hall: Voltaire drops a bundle of bonds on his pile; a slip is drawn; he cheers |
+| Setup | 4.04 to 7.38 | You see, in 1729, some Paris bonds had lost much of their value. | 2 street: PARIS, 1729; the seller's arrow swings down |
+| Setup | 7.70 to 10.90 | They were promises to pay back money, and people had lost faith in those promises. | 2 street: the bond up close; a passer-by waves it away |
+| Stakes | 11.46 to 17.26 | The finance chief, Desforts, set up a lottery so bondholders could get their money back. And the state put extra money into the pot. | 3 office: Desforts and his plan; the clerk pours the state's money into the pot |
+| Doubter (smug) | 17.46 to 20.54 | The finance chief looked at his plan. That should give people a reason to buy a ticket. | 3 office: he leans over the plan, then says it to us |
+| The outsider | 20.78 to 25.94 | A mathematician called La Condamine saw a rather bigger reason. He and his friend Voltaire got a group together. | 4 salon: sums on the slate; Voltaire and two friends come in |
+| Escalation | 26.16 to 29.44 | They bought cheap chances in bulk. Voltaire got hold of whole books of tickets. | 5 street: bonds onto a handcart; Voltaire out of the notary's with ticket books |
+| Escalation | 29.9 to 34.80 | At the draws, the same names came up again. And again. La Condamine alone was down for thirteen wins. | 6 hall: the winners board opens panel by panel, the same name on each; 13 WINS |
+| Disaster | 35.68 to 38.74 | Now Desforts did object. They must have broken the rules, he said. | 6 hall: Desforts storms in and points |
+| Mechanism reveal | 38.98 to 49.28 | Here is the trick. A small bond got you a cheap ticket. A big bond got you a dear one. But either ticket was just one slip in the draw. Cheap tickets let the group buy more chances at a pot the state kept topping up. | 7 reveal: the bonds and their tickets, both slips into the x-ray drum, the flood of cheap slips, the pot topped up |
+| Verdict | 49.56 to 50.98 | The royal council found no rules broken. | 8 council: the ruling is stamped |
+| Last line | 51.32 to 52.50 | The writer had read the small print. | 9 salon: Voltaire, a ticket and a magnifying glass |
 
 ## Rulebook check
 
-- Hook: 13 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," opens the setup at 3.6 s.
-- Stakes by 17.9 s (the bonds are nearly worthless; the state tops up the pot).
-- Doubter: Desforts's smug line (19.8 s); disaster: his objection (37 s).
-- Mechanism reveal in the last quarter (from 40.2 s of 57.2), built in the world as a toy drum.
-- Last line: 7 words, ends about 0.5 s before the video. No outro, no call to action.
-- 206 words, slightly under the 210 to 230 target; about 57 s at the house pace (target 55 to 70).
+- Hook: 13 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," opens the setup at 4.0 s.
+- Stakes by 17.3 s (the bonds are nearly worthless; the state tops up the pot).
+- Doubter: Desforts's smug line (18.9 s); disaster: his objection (35.7 s).
+- Mechanism reveal in the last quarter (from 39.0 s of 53.3), built in the world as a toy drum.
+- Last line: 7 words, ends 0.8 s before the video. No outro, no call to action.
+- 206 words, slightly under the 210 to 230 target; the take runs at about 235 wpm (above the 215 to 220 house pace), so the video is 53.3 s, under the 55 to 70 target. Kept, since the narration is locked.
 - 9 place visits (target 6 to 10), 8 joins: cut, whip, whip, flash, whip, whip, flash, flash, whip.
 - Title: "The Writer Who Beat the King's Lottery", 38 characters.
 
@@ -82,7 +82,7 @@ On screen: the slate in the salon reads "bond 1000 livres / ticket = 1/1000 / = 
 
 - **Purpose:** the hook (he keeps winning) and the escalation and disaster (same names, 13 wins, Desforts objects).
 - **Hero prop:** the lottery drum on its dais (`props.js` `drawDrum`): eight wooden staves, octagonal glass, three brass hoops with rivets, fleur-de-lis end discs with gilt rims, hub caps, a hinged hatch with a latch, a crank with a knob, gilt A-frame stands with feet, bearing blocks and finials, 80 slips tumbling inside. Its turn is a pure function of t (`drumAngle`): it slows and stops with the hatch low at the front for each draw.
-- **People:** Voltaire (plum coat, brown full wig) puts a bundle of bonds on his pile on "stacks" (0.6 s), looks at us, cheers on "winning". The drawer (grey wig, glasses) takes a slip from the hatch at 1.75 s and holds it up on "winning"; four onlookers gasp. Flight 6: the drawer draws on "draws"; the scribe writes; the winners board's three shutters open on "names", "again", "again"; La Condamine (green coat, white wig) looks at us on "La Condamine", points at the board on "thirteen"; Desforts (claret coat, black wig) walks in from the right from 35.6 s, points at La Condamine on "object", says his line to us on "must".
+- **People:** Voltaire (plum coat, brown full wig) puts a bundle of bonds on his pile on "stacks" (0.74 s), looks at us, cheers on "winning". The drawer (grey wig, glasses) takes a slip from the hatch at 1.75 s and holds it up on "winning"; four onlookers gasp. Flight 6: the drawer draws on "draws"; the scribe writes; the winners board's three shutters open on "names", "again", "again"; La Condamine (green coat, white wig) looks at us on "La Condamine", points at the board on "thirteen"; Desforts (claret coat, black wig) walks in from the right from 33.85 s, points at La Condamine on "object", says his line to us on "must".
 - **Flight 1:** close on Voltaire and his pile, drifting left and back to take in the drawer with the slip and the drum. **Flight 6:** from the front left on the drawer and the drum, across to the winners board, down to La Condamine and Voltaire, out to the right as Desforts arrives.
 - **Dressing:** foreground: velvet rope on gilt posts, benches, the side table and bond piles (flight 1); midground: the dais, carpet and steps, prize chest of coins, the scribe's table (cloth with gold fringe, ledger, inkwell, quill, slip tray, candelabrum), winners board; background: panelled walls, two tall windows, two fleur-de-lis banners, the royal crest, LOTERIE ROYALE sign, pilasters, candelabra on stands, portraits, three chandeliers. Chequered stone floor.
 - **Light:** warm afternoon from the open side, a little from the right (`HALL_MOOD`), candle flames, three lamps.

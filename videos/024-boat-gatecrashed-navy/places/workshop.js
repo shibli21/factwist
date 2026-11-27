@@ -13,6 +13,7 @@ import { turbineStand, casingTop, turbineUnit, pistonEngine, boiler, crane, spin
 import { makeTurbinia } from '../ships.js';
 import { PARSONS, MECH, MECH2, spanner, SPANNER_GRIP } from '../crew.js';
 import timing from '../timing.json';
+import { rt } from '../retime.js';
 
 const { W, CUT } = timing;
 const WORKS = { ...MOOD.ROOM, top: '#a69482', hor: '#efdcbc', gnd: '#5a4a3e', sunI: 2.4, envI: 1.0, hazeD: 0.006, haze: '#cdb79a', bloom: 0.6, exposure: 0.9 };
@@ -21,7 +22,7 @@ const BACK = -7, LEN = [-16, 44];
 const TURB = [2.2, 0, -1.6]; // the turbine stand
 const ENG = [-5.6, 0, -2.2]; // the piston engine
 const HULL = [28, 2.35, 0]; // Turbinia on her cradle
-const DROP = [26.6, 29.0]; // the turbine is lowered into her
+const DROP = [rt(26.6), rt(29.0)]; // the turbine is lowered into her
 
 // brick wall texture
 function brickTex(seed, repeat) {
@@ -192,7 +193,7 @@ export function buildWorkshop() {
   // ================= people =================
   const parsons = add('parsons', PARSONS, { at: [0.4, 0, 0.7], yaw: 0.15, face: 'calm' });
   const turbAim = [TURB[0] - 0.4, 1.4, TURB[2] + 0.4];
-  parsons.at(8.0).lookAt([1.6, 1.6, 9], { dur: 2.0 });
+  parsons.at(CUT.s2 - 0.25).lookAt([1.6, 1.6, 9], { dur: 2.0 });
   parsons.at(W.show - 0.1).face('happy');
   parsons.at(W.engine - 0.45).turnTo(0.8, { dur: 0.35 });
   parsons.at(W.engine - 0.25).point(turbAim, { hand: 'L', hold: 1.4 }).lookAt([3, 1.6, 8], { dur: 1.2 });
@@ -205,24 +206,24 @@ export function buildWorkshop() {
   mech.at(W.steam - 0.35).reach(() => [TURB[0] + inlet[0], TURB[1] + inlet[1], TURB[2] + inlet[2] + 0.05], { hand: 'L', hold: 1.1 }).lookAt([TURB[0], 1.2, TURB[2]], { dur: 2.2 });
   mech.at(W.blades + 0.5).face('happy');
   // bay B
-  const p2 = add('parsons2', PARSONS, { at: [12.6, 0, 1.7], yaw: 0.35, face: 'stern' });
+  const p2 = add('parsons2', PARSONS, { at: [14.4, 0, 2.3], yaw: 0.3, face: 'stern' });
   const sp = spanner();
   g.add(sp);
   cast.attach(sp, -10, p2.actor.sockets.handR, SPANNER_GRIP);
   const prop = [HULL[0] - 13.2, HULL[1] - 1.14, -0.62];
-  p2.at(CUT.s4 - 0.3).lookAt(prop, { dur: 0.7 }).after(0.75).lookAt([11.2, 1.8, 7.6], { dur: 0.9 }).handsOnHips({ dur: 1.4 });
+  p2.at(CUT.s4 - 0.3).lookAt(prop, { dur: 0.7 }).after(0.75).lookAt([11.6, 1.9, 7.6], { dur: 0.9 }).handsOnHips({ dur: 1.4 });
   p2.at(W.engines - 0.3).lookAt([HULL[0] + HX, 4.6, 0.5], { dur: 1.6 }).face('calm');
   p2.at(W.trials - 0.1).nod(2);
   const m2 = add('mech2', MECH2, { at: [HULL[0] - 9.2, HULL[1] + dy(-9.2), 0.45], yaw: 0.75, face: 'calm' });
-  m2.at(26.2).lookAt(lifted, { dur: 3 }).wave({ hand: 'L', dur: 1.4, high: 0.9 });
-  m2.at(28.4).point(lifted, { hand: 'R', hold: 0.7 });
+  m2.at(CUT.s4 + 0.05).lookAt(lifted, { dur: 3 }).wave({ hand: 'L', dur: 1.4, high: 0.9 });
+  m2.at(rt(28.4)).point(lifted, { hand: 'R', hold: 0.7 });
 
   // ================= effects =================
-  const steam = smoke({ at: [TURB[0] + inlet[0] - 0.1, TURB[1] + inlet[1] + 0.2, TURB[2] + inlet[2] + 0.3], rate: 14, life: 1.4, rise: 1.2, drift: [0.4, 0.5], size: [0.15, 1.1], color: '#f4f4f6', opacity: 0.35, soft: true, from: W.steam - 0.1, to: 16.6, seed: 3 });
+  const steam = smoke({ at: [TURB[0] + inlet[0] - 0.1, TURB[1] + inlet[1] + 0.2, TURB[2] + inlet[2] + 0.3], rate: 14, life: 1.4, rise: 1.2, drift: [0.4, 0.5], size: [0.15, 1.1], color: '#f4f4f6', opacity: 0.35, soft: true, from: W.steam - 0.1, to: CUT.s3 + 0.2, seed: 3 });
   const stack = smoke({ at: [TURB[0] - 3.4, 8.9, BACK + 1.6], rate: 3, life: 3, rise: 1.0, drift: [0.3, 0.1], size: [0.3, 1.6], color: '#d8d2d6', opacity: 0.2, seed: 5 });
   const dust = puffs(), sp2 = sparks();
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], 0.04, e.pos[2]], { count: 3, size: 0.22, color: '#b9ae9e', life: 0.5, spread: 0.18, opacity: 0.28, seed: Math.round(e.t * 100) });
-  for (const tt of [27.0, 27.4, 27.8, 28.2]) sp2.burst(tt, prop, { count: 9, speed: 2.6, life: 0.3, streak: 0.05, dir: [0, 0.4, 1], cone: 0.6, seed: Math.round(tt * 10) });
+  for (const tt of [27.0, 27.4, 27.8, 28.2].map(rt)) sp2.burst(tt, prop, { count: 9, speed: 2.6, life: 0.3, streak: 0.05, dir: [0, 0.4, 1], cone: 0.6, seed: Math.round(tt * 10) });
   const stars = glint([{ at: [TURB[0] + 1.0, 1.5, TURB[2] + 0.5], size: 0.5, t0: W.blades + 0.3 }, { at: [HULL[0] + HX + 1, 5.0, 0.9], size: 0.6, t0: W.engines + 0.2 }]);
   for (const f of [steam, stack, dust, sp2, stars]) { g.add(f.g); timed.push((t) => f.update(t)); }
   timed.push((t) => {
@@ -241,7 +242,7 @@ export function buildWorkshop() {
     { name: 'works: he tried again; rebuilt the engines (three turbines go in); more trials', from: CUT.s4, to: CUT.s5, in: 'flash', mood: SUN, shadow: 11, hazeD: 0.004,
       T: [CUT.s4, W.rebuilt, W.engines + 0.2, CUT.s5],
       pos: [[10.8, 2.2, 7.6], [14.6, 4.6, 11.0], [17.2, 6.0, 12.0], [19.6, 6.6, 12.6]],
-      look: [[13.4, 1.5, 0.8], [19.5, 3.9, 0.3], [21.8, 4.4, 0.3], [23.6, 4.0, 0]],
+      look: [[14.0, 1.3, 1.4], [19.5, 3.9, 0.3], [21.8, 4.4, 0.3], [23.6, 4.0, 0]],
       fov: [32, 34, 34, 34], focus: [6.9, 12.0, 12.6, 13.0], K: [80, 80, 70, 70], band: 0.04 },
   ];
   const labels = [

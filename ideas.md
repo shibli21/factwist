@@ -117,7 +117,27 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 | 029-bird-silenced-bullet-train | 35 | The bird that silenced the bullet train |
 | 030-voltaire-beat-the-lottery | 36 | The writer who beat the king's lottery |
 
-Backlog scripts not used yet (over 230 words, need trimming first): 02, 06, 10, 14, 18, 22, 33, 37, 41, 45, 49, 50; unused at length: 24, 38, 39, 40, 42, 43, 44, 46, 47, 48.
+- 031 to 045 were built on 2026-11-27 from backlog 33 and 37 to 50 (user's choice). Each has a fresh `facts.md` (the check corrected 11 of 15 scripts); the corrected scripts were approved by the user the same day. They are at **phase 1** of `docs/builder-brief.md`: picture built and checked on stills and one motion test, on word times estimated at 218 wpm (`words.estimated.json`, `"estimated": true` in `timing.json`). No narration yet (user's choice: none was requested for them); phase 2 (narrate, retime `W`/`CUT` and the time literals each `script.md` lists, `sounds.py`, thumbnail, render) is still to do.
+
+| Video | Backlog | Title idea |
+|---|---|---|
+| 031-shipped-ice-to-tropics | 33 | The ship that carried winter to India |
+| 032-hood-into-poison-gas | 37 | The hood that went into the gas tunnel |
+| 033-water-cannon-sand-wall | 38 | The water that broke a wall of sand |
+| 034-drank-bacteria-to-prove-it | 39 | The doctor who drank the evidence |
+| 035-free-flights-sank-hoover | 40 | The free flights that swamped Hoover (never "sank") |
+| 036-bridge-too-flat | 41 | The bridge too flat to stand |
+| 037-balloon-over-border | 42 | The balloon that carried two families |
+| 038-cracked-one-hand | 43 | He cracked one hand for fifty years |
+| 039-pudding-bought-miles | 44 | The pudding that bought a million miles |
+| 040-screwed-lighthouses-into-sea | 45 | The lighthouse screwed into the sea |
+| 041-stole-a-warship | 46 | The steamer that carried sixteen to freedom |
+| 042-falling-cat-broke-physics | 47 | The falling cat that baffled physicists |
+| 043-fining-late-parents | 48 | Why fining late parents made them later |
+| 044-flame-into-explosive-gas | 49 | The lamp that faced explosive gas |
+| 045-tunnel-copied-from-worm | 50 | The tunnel copied from a shipworm |
+
+Backlog scripts not used yet (20, each with `voiceover.txt` of 205 to 229 words and a `breakdown.md`): 01, 02, 03, 05, 06, 07, 09, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25. Re-check their facts on the web before narrating (the checks of 016 to 030 and 031 to 045 corrected 20 of 30 scripts).
 
 ## Order to make them
 All ten rows are made, so the next video needs five new ideas written with the formula in `CLAUDE.md`. Take the first row marked "To make", top to bottom. Idea 2 exists only as a 34-second clip; it can be remade at full length later. Ideas 1 and 3 are the purest "mocked maker" stories, the format behind the studied channel's two biggest Shorts. Ideas 4 and 5 test the "hidden system" format.

@@ -1,6 +1,6 @@
 # YouTube upload: 023-memorised-a-game-show
 
-Files: `out/final.mp4` (1080x1920, 30 fps, about 63.5 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`. Not made yet: the narration is made after 08:00 UTC on 2026-11-27 (phase 2).
+Files: `out/final.mp4` (1080x1920, 30 fps, 61.9 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (33 characters)
 
@@ -28,7 +28,8 @@ the man who memorised a game show, michael larson, press your luck, press your l
 
 ## Thumbnail
 
-- Made in phase 2 with `node tools/thumbnail.mjs 023-memorised-a-game-show --frame N --text "LINE ONE|LINE *TWO*"` (in `engine/`); the exact command goes here.
+- Made with `node tools/thumbnail.mjs 023-memorised-a-game-show --frame 120 --text "29 WINS|IN A *ROW*"` (in `engine/`): Larson at his podium, smug, mid-streak, the audience behind (the frame's own `29 IN A ROW` pill shows too). A second try, the reveal's paths at frame 1640 with "NOT|*LUCK*", was weaker (no face).
+- If custom thumbnails are missing, pick the frame at about 0:04.0 in the frame selector.
 - Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing; then pick the thumbnail's own frame in the frame selector.
 
 ## Settings
@@ -38,6 +39,11 @@ the man who memorised a game show, michael larson, press your luck, press your l
 - Visibility: not uploaded yet.
 - Pinned comment: source link https://www.museumofplay.org/blog/luckiest-man-in-game-shows/ (Nedeff: the twelve-pattern request, the warning, the reply, "He's done it").
 
-## Known faults
+## Known faults (checked on stills at every beat and a 3 s motion test of the hook; nobody has watched it in motion at full length or listened to the mix)
 
-- Phase 1: the picture is built on estimated word times; nobody has heard the narration or watched it in motion.
+- A few passing frames inside flights show mostly set (about 0:00.9 in the studio, 0:19 in the office, 0:29.5 beside the TV in the den).
+- The 1983 wide shot keeps the people small; Larson's face is 3/4 to near profile while he watches the board.
+- The control room's monitor-wall shots are dark; the reveal's five paths are busy until they dim.
+- The last gesture (a point at us) sits low and reads weakly behind the podium.
+- The narration transcribes as "Here's the trick" and "The CBS boss" (script: "Here is", "A CBS boss"); the orchestrator checked the take.
+- The `--wav-only` mix measures -19.4 LUFS before the final -14 LUFS normalisation.

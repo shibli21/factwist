@@ -1,0 +1,1153 @@
+{
+ "estimated": true,
+ "wpm": 218,
+ "words": [
+  {
+   "i": 0,
+   "word": "Donald",
+   "t": 0.0
+  },
+  {
+   "i": 1,
+   "word": "Unger",
+   "t": 0.28
+  },
+  {
+   "i": 2,
+   "word": "deliberately",
+   "t": 0.55
+  },
+  {
+   "i": 3,
+   "word": "cracked",
+   "t": 0.83
+  },
+  {
+   "i": 4,
+   "word": "just",
+   "t": 1.1
+  },
+  {
+   "i": 5,
+   "word": "his",
+   "t": 1.38
+  },
+  {
+   "i": 6,
+   "word": "left",
+   "t": 1.65
+  },
+  {
+   "i": 7,
+   "word": "knuckles",
+   "t": 1.93
+  },
+  {
+   "i": 8,
+   "word": "for",
+   "t": 2.2
+  },
+  {
+   "i": 9,
+   "word": "fifty",
+   "t": 2.48
+  },
+  {
+   "i": 10,
+   "word": "years.",
+   "t": 2.75
+  },
+  {
+   "i": 11,
+   "word": "You",
+   "t": 3.03
+  },
+  {
+   "i": 12,
+   "word": "see,",
+   "t": 3.3
+  },
+  {
+   "i": 13,
+   "word": "in",
+   "t": 3.58
+  },
+  {
+   "i": 14,
+   "word": "1998,",
+   "t": 3.85
+  },
+  {
+   "i": 15,
+   "word": "Unger",
+   "t": 4.13
+  },
+  {
+   "i": 16,
+   "word": "reported",
+   "t": 4.4
+  },
+  {
+   "i": 17,
+   "word": "a",
+   "t": 4.68
+  },
+  {
+   "i": 18,
+   "word": "test",
+   "t": 4.95
+  },
+  {
+   "i": 19,
+   "word": "he'd",
+   "t": 5.23
+  },
+  {
+   "i": 20,
+   "word": "started",
+   "t": 5.5
+  },
+  {
+   "i": 21,
+   "word": "because",
+   "t": 5.78
+  },
+  {
+   "i": 22,
+   "word": "of",
+   "t": 6.06
+  },
+  {
+   "i": 23,
+   "word": "a",
+   "t": 6.33
+  },
+  {
+   "i": 24,
+   "word": "warning",
+   "t": 6.61
+  },
+  {
+   "i": 25,
+   "word": "he'd",
+   "t": 6.88
+  },
+  {
+   "i": 26,
+   "word": "heard",
+   "t": 7.16
+  },
+  {
+   "i": 27,
+   "word": "growing",
+   "t": 7.43
+  },
+  {
+   "i": 28,
+   "word": "up.",
+   "t": 7.71
+  },
+  {
+   "i": 29,
+   "word": "His",
+   "t": 7.98
+  },
+  {
+   "i": 30,
+   "word": "mother",
+   "t": 8.26
+  },
+  {
+   "i": 31,
+   "word": "had",
+   "t": 8.53
+  },
+  {
+   "i": 32,
+   "word": "told",
+   "t": 8.81
+  },
+  {
+   "i": 33,
+   "word": "him",
+   "t": 9.08
+  },
+  {
+   "i": 34,
+   "word": "what",
+   "t": 9.36
+  },
+  {
+   "i": 35,
+   "word": "would",
+   "t": 9.63
+  },
+  {
+   "i": 36,
+   "word": "happen",
+   "t": 9.91
+  },
+  {
+   "i": 37,
+   "word": "if",
+   "t": 10.18
+  },
+  {
+   "i": 38,
+   "word": "he",
+   "t": 10.46
+  },
+  {
+   "i": 39,
+   "word": "kept",
+   "t": 10.73
+  },
+  {
+   "i": 40,
+   "word": "cracking",
+   "t": 11.01
+  },
+  {
+   "i": 41,
+   "word": "his",
+   "t": 11.28
+  },
+  {
+   "i": 42,
+   "word": "fingers.",
+   "t": 11.56
+  },
+  {
+   "i": 43,
+   "word": "Keep",
+   "t": 11.83
+  },
+  {
+   "i": 44,
+   "word": "that",
+   "t": 12.11
+  },
+  {
+   "i": 45,
+   "word": "up,",
+   "t": 12.39
+  },
+  {
+   "i": 46,
+   "word": "Donald,",
+   "t": 12.66
+  },
+  {
+   "i": 47,
+   "word": "and",
+   "t": 12.94
+  },
+  {
+   "i": 48,
+   "word": "you'll",
+   "t": 13.21
+  },
+  {
+   "i": 49,
+   "word": "give",
+   "t": 13.49
+  },
+  {
+   "i": 50,
+   "word": "yourself",
+   "t": 13.76
+  },
+  {
+   "i": 51,
+   "word": "arthritis.",
+   "t": 14.04
+  },
+  {
+   "i": 52,
+   "word": "So",
+   "t": 14.31
+  },
+  {
+   "i": 53,
+   "word": "he",
+   "t": 14.59
+  },
+  {
+   "i": 54,
+   "word": "made",
+   "t": 14.86
+  },
+  {
+   "i": 55,
+   "word": "a",
+   "t": 15.14
+  },
+  {
+   "i": 56,
+   "word": "rule.",
+   "t": 15.41
+  },
+  {
+   "i": 57,
+   "word": "He'd",
+   "t": 15.69
+  },
+  {
+   "i": 58,
+   "word": "crack",
+   "t": 15.96
+  },
+  {
+   "i": 59,
+   "word": "the",
+   "t": 16.24
+  },
+  {
+   "i": 60,
+   "word": "left",
+   "t": 16.51
+  },
+  {
+   "i": 61,
+   "word": "knuckles",
+   "t": 16.79
+  },
+  {
+   "i": 62,
+   "word": "at",
+   "t": 17.06
+  },
+  {
+   "i": 63,
+   "word": "least",
+   "t": 17.34
+  },
+  {
+   "i": 64,
+   "word": "twice",
+   "t": 17.61
+  },
+  {
+   "i": 65,
+   "word": "a",
+   "t": 17.89
+  },
+  {
+   "i": 66,
+   "word": "day.",
+   "t": 18.17
+  },
+  {
+   "i": 67,
+   "word": "He'd",
+   "t": 18.44
+  },
+  {
+   "i": 68,
+   "word": "leave",
+   "t": 18.72
+  },
+  {
+   "i": 69,
+   "word": "the",
+   "t": 18.99
+  },
+  {
+   "i": 70,
+   "word": "right",
+   "t": 19.27
+  },
+  {
+   "i": 71,
+   "word": "ones",
+   "t": 19.54
+  },
+  {
+   "i": 72,
+   "word": "alone,",
+   "t": 19.82
+  },
+  {
+   "i": 73,
+   "word": "except",
+   "t": 20.09
+  },
+  {
+   "i": 74,
+   "word": "for",
+   "t": 20.37
+  },
+  {
+   "i": 75,
+   "word": "the",
+   "t": 20.64
+  },
+  {
+   "i": 76,
+   "word": "rare",
+   "t": 20.92
+  },
+  {
+   "i": 77,
+   "word": "times",
+   "t": 21.19
+  },
+  {
+   "i": 78,
+   "word": "they",
+   "t": 21.47
+  },
+  {
+   "i": 79,
+   "word": "cracked",
+   "t": 21.74
+  },
+  {
+   "i": 80,
+   "word": "by",
+   "t": 22.02
+  },
+  {
+   "i": 81,
+   "word": "themselves.",
+   "t": 22.29
+  },
+  {
+   "i": 82,
+   "word": "One",
+   "t": 22.57
+  },
+  {
+   "i": 83,
+   "word": "person,",
+   "t": 22.84
+  },
+  {
+   "i": 84,
+   "word": "the",
+   "t": 23.12
+  },
+  {
+   "i": 85,
+   "word": "same",
+   "t": 23.39
+  },
+  {
+   "i": 86,
+   "word": "age",
+   "t": 23.67
+  },
+  {
+   "i": 87,
+   "word": "and",
+   "t": 23.94
+  },
+  {
+   "i": 88,
+   "word": "the",
+   "t": 24.22
+  },
+  {
+   "i": 89,
+   "word": "same",
+   "t": 24.5
+  },
+  {
+   "i": 90,
+   "word": "life",
+   "t": 24.77
+  },
+  {
+   "i": 91,
+   "word": "on",
+   "t": 25.05
+  },
+  {
+   "i": 92,
+   "word": "both",
+   "t": 25.32
+  },
+  {
+   "i": 93,
+   "word": "sides.",
+   "t": 25.6
+  },
+  {
+   "i": 94,
+   "word": "The",
+   "t": 25.87
+  },
+  {
+   "i": 95,
+   "word": "warning",
+   "t": 26.15
+  },
+  {
+   "i": 96,
+   "word": "followed",
+   "t": 26.42
+  },
+  {
+   "i": 97,
+   "word": "him",
+   "t": 26.7
+  },
+  {
+   "i": 98,
+   "word": "into",
+   "t": 26.97
+  },
+  {
+   "i": 99,
+   "word": "adulthood.",
+   "t": 27.25
+  },
+  {
+   "i": 100,
+   "word": "He",
+   "t": 27.52
+  },
+  {
+   "i": 101,
+   "word": "said",
+   "t": 27.8
+  },
+  {
+   "i": 102,
+   "word": "his",
+   "t": 28.07
+  },
+  {
+   "i": 103,
+   "word": "aunts",
+   "t": 28.35
+  },
+  {
+   "i": 104,
+   "word": "and",
+   "t": 28.62
+  },
+  {
+   "i": 105,
+   "word": "his",
+   "t": 28.9
+  },
+  {
+   "i": 106,
+   "word": "mother-in-law",
+   "t": 29.17
+  },
+  {
+   "i": 107,
+   "word": "had",
+   "t": 29.45
+  },
+  {
+   "i": 108,
+   "word": "warned",
+   "t": 29.72
+  },
+  {
+   "i": 109,
+   "word": "him",
+   "t": 30.0
+  },
+  {
+   "i": 110,
+   "word": "too.",
+   "t": 30.28
+  },
+  {
+   "i": 111,
+   "word": "He",
+   "t": 30.55
+  },
+  {
+   "i": 112,
+   "word": "kept",
+   "t": 30.83
+  },
+  {
+   "i": 113,
+   "word": "going",
+   "t": 31.1
+  },
+  {
+   "i": 114,
+   "word": "until",
+   "t": 31.38
+  },
+  {
+   "i": 115,
+   "word": "he",
+   "t": 31.65
+  },
+  {
+   "i": 116,
+   "word": "had",
+   "t": 31.93
+  },
+  {
+   "i": 117,
+   "word": "fifty",
+   "t": 32.2
+  },
+  {
+   "i": 118,
+   "word": "years",
+   "t": 32.48
+  },
+  {
+   "i": 119,
+   "word": "of",
+   "t": 32.75
+  },
+  {
+   "i": 120,
+   "word": "pops",
+   "t": 33.03
+  },
+  {
+   "i": 121,
+   "word": "to",
+   "t": 33.3
+  },
+  {
+   "i": 122,
+   "word": "compare.",
+   "t": 33.58
+  },
+  {
+   "i": 123,
+   "word": "Then",
+   "t": 33.85
+  },
+  {
+   "i": 124,
+   "word": "he",
+   "t": 34.13
+  },
+  {
+   "i": 125,
+   "word": "checked.",
+   "t": 34.4
+  },
+  {
+   "i": 126,
+   "word": "No",
+   "t": 34.68
+  },
+  {
+   "i": 127,
+   "word": "arthritis",
+   "t": 34.95
+  },
+  {
+   "i": 128,
+   "word": "in",
+   "t": 35.23
+  },
+  {
+   "i": 129,
+   "word": "the",
+   "t": 35.5
+  },
+  {
+   "i": 130,
+   "word": "left",
+   "t": 35.78
+  },
+  {
+   "i": 131,
+   "word": "hand.",
+   "t": 36.06
+  },
+  {
+   "i": 132,
+   "word": "None",
+   "t": 36.33
+  },
+  {
+   "i": 133,
+   "word": "in",
+   "t": 36.61
+  },
+  {
+   "i": 134,
+   "word": "the",
+   "t": 36.88
+  },
+  {
+   "i": 135,
+   "word": "right,",
+   "t": 37.16
+  },
+  {
+   "i": 136,
+   "word": "either.",
+   "t": 37.43
+  },
+  {
+   "i": 137,
+   "word": "He",
+   "t": 37.71
+  },
+  {
+   "i": 138,
+   "word": "wrote",
+   "t": 37.98
+  },
+  {
+   "i": 139,
+   "word": "it",
+   "t": 38.26
+  },
+  {
+   "i": 140,
+   "word": "up,",
+   "t": 38.53
+  },
+  {
+   "i": 141,
+   "word": "and",
+   "t": 38.81
+  },
+  {
+   "i": 142,
+   "word": "in",
+   "t": 39.08
+  },
+  {
+   "i": 143,
+   "word": "2009",
+   "t": 39.36
+  },
+  {
+   "i": 144,
+   "word": "he",
+   "t": 39.63
+  },
+  {
+   "i": 145,
+   "word": "won",
+   "t": 39.91
+  },
+  {
+   "i": 146,
+   "word": "an",
+   "t": 40.18
+  },
+  {
+   "i": 147,
+   "word": "Ig",
+   "t": 40.46
+  },
+  {
+   "i": 148,
+   "word": "Nobel",
+   "t": 40.73
+  },
+  {
+   "i": 149,
+   "word": "Prize.",
+   "t": 41.01
+  },
+  {
+   "i": 150,
+   "word": "In",
+   "t": 41.28
+  },
+  {
+   "i": 151,
+   "word": "his",
+   "t": 41.56
+  },
+  {
+   "i": 152,
+   "word": "report",
+   "t": 41.83
+  },
+  {
+   "i": 153,
+   "word": "he",
+   "t": 42.11
+  },
+  {
+   "i": 154,
+   "word": "put",
+   "t": 42.39
+  },
+  {
+   "i": 155,
+   "word": "the",
+   "t": 42.66
+  },
+  {
+   "i": 156,
+   "word": "two",
+   "t": 42.94
+  },
+  {
+   "i": 157,
+   "word": "hands",
+   "t": 43.21
+  },
+  {
+   "i": 158,
+   "word": "side",
+   "t": 43.49
+  },
+  {
+   "i": 159,
+   "word": "by",
+   "t": 43.76
+  },
+  {
+   "i": 160,
+   "word": "side",
+   "t": 44.04
+  },
+  {
+   "i": 161,
+   "word": "in",
+   "t": 44.31
+  },
+  {
+   "i": 162,
+   "word": "the",
+   "t": 44.59
+  },
+  {
+   "i": 163,
+   "word": "results.",
+   "t": 44.86
+  },
+  {
+   "i": 164,
+   "word": "Both",
+   "t": 45.14
+  },
+  {
+   "i": 165,
+   "word": "had",
+   "t": 45.41
+  },
+  {
+   "i": 166,
+   "word": "come",
+   "t": 45.69
+  },
+  {
+   "i": 167,
+   "word": "out",
+   "t": 45.96
+  },
+  {
+   "i": 168,
+   "word": "the",
+   "t": 46.24
+  },
+  {
+   "i": 169,
+   "word": "same.",
+   "t": 46.51
+  },
+  {
+   "i": 170,
+   "word": "Here",
+   "t": 46.79
+  },
+  {
+   "i": 171,
+   "word": "is",
+   "t": 47.06
+  },
+  {
+   "i": 172,
+   "word": "what",
+   "t": 47.34
+  },
+  {
+   "i": 173,
+   "word": "later",
+   "t": 47.61
+  },
+  {
+   "i": 174,
+   "word": "researchers",
+   "t": 47.89
+  },
+  {
+   "i": 175,
+   "word": "saw.",
+   "t": 48.17
+  },
+  {
+   "i": 176,
+   "word": "As",
+   "t": 48.44
+  },
+  {
+   "i": 177,
+   "word": "the",
+   "t": 48.72
+  },
+  {
+   "i": 178,
+   "word": "bones",
+   "t": 48.99
+  },
+  {
+   "i": 179,
+   "word": "separated,",
+   "t": 49.27
+  },
+  {
+   "i": 180,
+   "word": "a",
+   "t": 49.54
+  },
+  {
+   "i": 181,
+   "word": "tiny",
+   "t": 49.82
+  },
+  {
+   "i": 182,
+   "word": "space",
+   "t": 50.09
+  },
+  {
+   "i": 183,
+   "word": "opened",
+   "t": 50.37
+  },
+  {
+   "i": 184,
+   "word": "in",
+   "t": 50.64
+  },
+  {
+   "i": 185,
+   "word": "the",
+   "t": 50.92
+  },
+  {
+   "i": 186,
+   "word": "fluid",
+   "t": 51.19
+  },
+  {
+   "i": 187,
+   "word": "inside",
+   "t": 51.47
+  },
+  {
+   "i": 188,
+   "word": "the",
+   "t": 51.74
+  },
+  {
+   "i": 189,
+   "word": "joint.",
+   "t": 52.02
+  },
+  {
+   "i": 190,
+   "word": "Their",
+   "t": 52.29
+  },
+  {
+   "i": 191,
+   "word": "MRI",
+   "t": 52.57
+  },
+  {
+   "i": 192,
+   "word": "showed",
+   "t": 52.84
+  },
+  {
+   "i": 193,
+   "word": "that",
+   "t": 53.12
+  },
+  {
+   "i": 194,
+   "word": "space",
+   "t": 53.39
+  },
+  {
+   "i": 195,
+   "word": "forming",
+   "t": 53.67
+  },
+  {
+   "i": 196,
+   "word": "right",
+   "t": 53.94
+  },
+  {
+   "i": 197,
+   "word": "when",
+   "t": 54.22
+  },
+  {
+   "i": 198,
+   "word": "the",
+   "t": 54.5
+  },
+  {
+   "i": 199,
+   "word": "joint",
+   "t": 54.77
+  },
+  {
+   "i": 200,
+   "word": "cracked.",
+   "t": 55.05
+  },
+  {
+   "i": 201,
+   "word": "His",
+   "t": 55.32
+  },
+  {
+   "i": 202,
+   "word": "left",
+   "t": 55.6
+  },
+  {
+   "i": 203,
+   "word": "hand",
+   "t": 55.87
+  },
+  {
+   "i": 204,
+   "word": "had",
+   "t": 56.15
+  },
+  {
+   "i": 205,
+   "word": "the",
+   "t": 56.42
+  },
+  {
+   "i": 206,
+   "word": "last",
+   "t": 56.7
+  },
+  {
+   "i": 207,
+   "word": "word.",
+   "t": 56.97
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Donald Unger deliberately cracked just his left knuckles for fifty years.",
+   "start": 0.0,
+   "end": 3.03
+  },
+  {
+   "text": "You see, in 1998, Unger reported a test he'd started because of a warning he'd heard growing up.",
+   "start": 3.03,
+   "end": 7.98
+  },
+  {
+   "text": "His mother had told him what would happen if he kept cracking his fingers.",
+   "start": 7.98,
+   "end": 11.83
+  },
+  {
+   "text": "Keep that up, Donald, and you'll give yourself arthritis.",
+   "start": 11.83,
+   "end": 14.31
+  },
+  {
+   "text": "So he made a rule.",
+   "start": 14.31,
+   "end": 15.69
+  },
+  {
+   "text": "He'd crack the left knuckles at least twice a day.",
+   "start": 15.69,
+   "end": 18.44
+  },
+  {
+   "text": "He'd leave the right ones alone, except for the rare times they cracked by themselves.",
+   "start": 18.44,
+   "end": 22.57
+  },
+  {
+   "text": "One person, the same age and the same life on both sides.",
+   "start": 22.57,
+   "end": 25.87
+  },
+  {
+   "text": "The warning followed him into adulthood.",
+   "start": 25.87,
+   "end": 27.52
+  },
+  {
+   "text": "He said his aunts and his mother-in-law had warned him too.",
+   "start": 27.52,
+   "end": 30.55
+  },
+  {
+   "text": "He kept going until he had fifty years of pops to compare.",
+   "start": 30.55,
+   "end": 33.85
+  },
+  {
+   "text": "Then he checked.",
+   "start": 33.85,
+   "end": 34.68
+  },
+  {
+   "text": "No arthritis in the left hand.",
+   "start": 34.68,
+   "end": 36.33
+  },
+  {
+   "text": "None in the right, either.",
+   "start": 36.33,
+   "end": 37.71
+  },
+  {
+   "text": "He wrote it up, and in 2009 he won an Ig Nobel Prize.",
+   "start": 37.71,
+   "end": 41.28
+  },
+  {
+   "text": "In his report he put the two hands side by side in the results.",
+   "start": 41.28,
+   "end": 45.14
+  },
+  {
+   "text": "Both had come out the same.",
+   "start": 45.14,
+   "end": 46.79
+  },
+  {
+   "text": "Here is what later researchers saw.",
+   "start": 46.79,
+   "end": 48.44
+  },
+  {
+   "text": "As the bones separated, a tiny space opened in the fluid inside the joint.",
+   "start": 48.44,
+   "end": 52.29
+  },
+  {
+   "text": "Their MRI showed that space forming right when the joint cracked.",
+   "start": 52.29,
+   "end": 55.32
+  },
+  {
+   "text": "His left hand had the last word.",
+   "start": 55.32,
+   "end": 57.25
+  }
+ ]
+}
