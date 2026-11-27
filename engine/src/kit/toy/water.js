@@ -11,6 +11,8 @@
 import * as THREE from 'three';
 import { canvasTex } from './mat.js';
 import { rng } from './parts.js';
+import { MeshBasicNodeMaterial } from 'three/webgpu';
+import { uniform, texture, attribute, vec4, float, clamp } from 'three/tsl';
 
 // A tileable height field as a normal map: a sum of waves with whole-number frequencies, so it wraps at the edges.
 function waveNormals(seed, { size = 256, waves = 16, fmin = 1, fmax = 7, strength = 1, stretch = 1 } = {}) {
@@ -108,36 +110,12 @@ const PROFILE = {
   churn: [0, 0.3, 0.72, 0.95, 1, 0.95, 0.72, 0.3, 0], // white water behind a propeller
 };
 // Foam is unlit white (it is brighter than the water round it in any light), fogged like everything else.
-const foamVert = /* glsl */ `
-#include <common>
-#include <fog_pars_vertex>
-attribute float foam;
-varying float vA; varying vec2 vUv;
-void main() {
-  vA = foam; vUv = uv;
-  vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-  gl_Position = projectionMatrix * mvPosition;
-  #include <fog_vertex>
-}`;
-const foamFrag = /* glsl */ `
-uniform vec3 uColor; uniform sampler2D uMap;
-varying float vA; varying vec2 vUv;
-#include <common>
-#include <fog_pars_fragment>
-void main() {
-  float n = texture2D(uMap, vUv).g;
-  float a = clamp(vA * (0.25 + 1.1 * n), 0.0, 1.0);
-  gl_FragColor = vec4(uColor, a);
-  #include <fog_fragment>
-}`;
 function foamMat(color) {
-  const uniforms = THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { uColor: { value: new THREE.Color(color) } }]);
-  uniforms.uMap = { value: foamTex() };
-  return new THREE.ShaderMaterial({
-    uniforms,
-    vertexShader: foamVert, fragmentShader: foamFrag, transparent: true, depthWrite: false, fog: true,
-    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-  });
+  const u = { uColor: uniform(new THREE.Color(color)), uMap: texture(foamTex()) };
+  const m = new MeshBasicNodeMaterial({ transparent: true, depthWrite: false, fog: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  m.uniforms = u;
+  m.colorNode = vec4(u.uColor, clamp(attribute('foam', 'float').mul(float(0.25).add(u.uMap.g.mul(1.1))), 0, 1));
+  return m;
 }
 const smooth = (x) => { const u = Math.min(1, Math.max(0, x)); return u * u * (3 - 2 * u); };
 

@@ -386,8 +386,7 @@ function hairSkin(R, a0, a1, top, bottom, mat, lineW, o = {}) {
     hg.setAttribute('position', new THREE.Float32BufferAttribute(hp, 3));
     hg.setIndex(idx);
     hg.computeVertexNormals();
-    let hm = hullMat(0.0001, o.bias ? o.bias + R * 0.04 : 0);
-    if (o.twist) { hm = hm.clone(); hm.defines = { ...hm.defines, USE_TWIST: 1 }; hm.uniforms.uTwist = o.twist; } // (o.twist: the fill's own twist, shared, so the line turns with it)
+    const hm = hullMat(0.0001, o.bias ? o.bias + R * 0.04 : 0, null, o.twist || null); // (o.twist: the fill's own twist, shared, so the line turns with it)
     const h = new THREE.Mesh(hg, hm);
     h.userData.hull = true;
     m.add(h);
@@ -562,9 +561,7 @@ export function makeBeard(R, style = 'full', color = '#5b3a26', lineW = 0.02) {
     const twist = [-0.95 * R, yTip * R];
     const m = new THREE.Mesh(geo, charMat({ map: tx, tone: 1, twist })); // (one flat tone, like the strands drawn on it)
     m.castShadow = true;
-    const hm = hullMat(lineW, 0).clone(); // its outline, turning with it (see twist)
-    hm.defines = { ...hm.defines, USE_TWIST: 1 };
-    hm.uniforms.uTwist = m.material.uniforms.uTwist;
+    const hm = hullMat(lineW, 0, null, m.material.uniforms.uTwist); // its outline, turning with it (see twist)
     const hull = new THREE.Mesh(hullGeo(geo), hm);
     hull.userData.hull = true;
     m.add(hull);

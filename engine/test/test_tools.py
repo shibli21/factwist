@@ -87,14 +87,16 @@ class CaptionsTest(unittest.TestCase):
         gs = captions.groups(words, max_words=2, max_chars=13)
         self.assertEqual([[w for w, _, _ in g] for g in gs], [["One", "two"], ["three."], ["Four", "five"]])
 
-    def test_ass_style_follows_the_look(self):
+    def test_caption_style_follows_the_look(self):
         gs = [[("Hello,", 0.0, 0.4)], [("world.", 0.5, 0.9)]]
-        toy = captions.ass_text(gs, "toy", 1080, 1920)
-        self.assertIn("Poppins ExtraBold", toy)
-        self.assertIn("Hello,", toy)                 # toy keeps punctuation
+        toy = captions.cap_json(gs, "toy", 1080, 1920, 30)
+        self.assertIn("Poppins", toy["style"]["font"])
+        self.assertEqual(toy["caps"][0]["text"], "Hello,")  # toy keeps punctuation
+        self.assertEqual((toy["caps"][0]["s"], toy["caps"][0]["e"]), (0.0, 0.5))  # until the next group starts
+        self.assertAlmostEqual(toy["style"]["baseline"], 1334, delta=1)  # where the old libass burn put the baseline
         self.assertEqual(captions.look_of(1080), "toy")
         with self.assertRaises(ValueError):
-            captions.ass_text(gs, "painted", 720, 1280)  # the Painted Cel look is gone
+            captions.cap_json(gs, "painted", 720, 1280, 30)  # the Painted Cel look is gone
 
     def test_srt_has_one_cue_per_sentence(self):
         words = [("One.", 0.0, 0.5), ("Two", 1.0, 1.2), ("three!", 1.2, 1.6)]

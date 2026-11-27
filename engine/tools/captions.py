@@ -1,27 +1,26 @@
-"""Captions for one video: burned-in word captions plus the .srt to upload.
+"""Captions for one video: the word captions drawn into the picture, plus the .srt to upload.
 
     python engine/tools/captions.py 005-missing-bullet-holes            (from the workspace root; render.mjs runs it)
     python engine/tools/captions.py 005-missing-bullet-holes --srt-only
 
 Reads   voiceover.txt (the approved words, exact spelling) and sentence_times.json (word times from narrate.py).
 Writes  out/captions.en.srt          one cue per sentence, for YouTube's caption upload
-        out/.build/captions.ass      the burned-in captions
-        out/.build/captioned.mp4     out/.build/silent.mp4 (the bare render) with the captions burned in
-Never touches out/silent or out/final in place, so running it twice cannot burn the captions twice.
+        out/.build/captions.json     the caption groups (text, start, end) and their style, in pixels of the frame
+Nothing is burned here: the WebGPU renderer (src/gpu/page.js) draws each frame's caption on the card as it encodes the
+frame (2026-11-28), so the video is encoded once, on the graphics card; there is no processor re-encode.
 
 The style is the Glossy Toy house style: Poppins ExtraBold, sentence case with punctuation kept, 1 to 2 words,
-white with a black outline, centred 69% down, no pop (research/SegmentZero/style-study.md, F).
+white with a black outline, centred 69% down, no pop (research/SegmentZero/style-study.md, F). The numbers are the
+ones the earlier libass burn drew, measured on 027 (a 63.5 px Poppins em, 6 px outline, 4 px shadow at 53% black).
 """
 import argparse
 import difflib
 import json
-import os
 import re
-import subprocess
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+NL = chr(10)  # files are written with plain newlines
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 
 STYLES = {
@@ -105,39 +104,27 @@ def ts_srt(t):
     return f"{ms // 3600000:02d}:{ms % 3600000 // 60000:02d}:{ms % 60000 // 1000:02d},{ms % 1000:03d}"
 
 
-def ass_style(look, w, h):
-    """The [V4+ Styles] line and how each caption's text is written, for a look and a picture size."""
+def cap_style(look, w, h):
+    """The caption style for a look and a frame size, in pixels: what the renderer draws with."""
     if look not in STYLES:
         raise ValueError(f"unknown look {look!r}")
-    size = round(h * 0.0584)  # libass sizes by line height (1.4 em for Poppins): ascender comes out about 3.1% of the frame height
-    margin = round(h * 0.31 - size * 0.45)  # the middle of the glyph band sits 69% down
-    line = f"Style: Cap,Poppins ExtraBold,{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,0,0,1,{h * 6 / 1920:.1f},{h * 4 / 1920:.1f},2,40,40,{margin},1"
-    return line, lambda g: " ".join(x for x, _, _ in g)
+    # measured against the earlier libass burn of 027 (2026-11-28): a 63.5 px em with its baseline 69.5% down puts the
+    # words at the same size and place (the glyph band centred about 69% down)
+    em = h * 0.0331
+    baseline = h * 0.695
+    return {"font": f"800 {em:.2f}px Poppins", "x": w / 2, "baseline": baseline, "maxWidth": w - 80,
+            "outline": h * 6 / 1920, "shadow": h * 4 / 1920, "shadowColor": "rgba(0,0,0,0.53)", "fill": "#ffffff", "stroke": "#000000"}
 
 
-def ass_text(gs, look, w, h):
-    style, text = ass_style(look, w, h)
-    head = f"""[Script Info]
-ScriptType: v4.00+
-PlayResX: {w}
-PlayResY: {h}
-WrapStyle: 2
-ScaledBorderAndShadow: yes
-
-[V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-{style}
-
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-"""
-    lines = []
+def cap_json(gs, look, w, h, fps):
+    """The caption groups with their times (start, end in seconds, rounded to 1/100 s as the old burn was) and style."""
+    caps = []
     for i, g in enumerate(gs):
         start = g[0][1]
         nxt = gs[i + 1][0][1] if i + 1 < len(gs) else g[-1][2] + 0.6
         end = min(nxt, g[-1][2] + 0.6)
-        lines.append(f"Dialogue: 0,{ts_ass(start)},{ts_ass(end)},Cap,,0,0,0,,{text(g)}")
-    return head + "\n".join(lines) + "\n"
+        caps.append({"text": " ".join(x for x, _, _ in g), "s": round(max(0.0, start), 2), "e": round(max(0.0, end), 2)})
+    return {"w": w, "h": h, "fps": fps, "style": cap_style(look, w, h), "caps": caps}
 
 
 def srt_text(words):
@@ -152,12 +139,6 @@ def srt_text(words):
     return "\n".join(f"{i}\n{ts_srt(c[0][1])} --> {ts_srt(c[-1][2] + 0.25)}\n{' '.join(x[0] for x in c)}\n" for i, c in enumerate(cues, 1))
 
 
-def size_of(video):
-    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(video)],
-                         capture_output=True, text=True, check=True, stdin=subprocess.DEVNULL).stdout
-    return tuple(int(x) for x in out.strip().strip(",").split(",")[:2])
-
-
 def look_of(w):
     return "toy"  # the one look
 
@@ -170,26 +151,18 @@ def main():
     vdir = ROOT / "videos" / a.video
     out, build = vdir / "out", vdir / "out/.build"
     build.mkdir(parents=True, exist_ok=True)
-    src = build / "silent.mp4"
-    if not a.srt_only and not src.exists():
-        sys.exit("No out/.build/silent.mp4 to burn into: render first (engine/tools/render.mjs). "
-                 "An existing out/final.mp4 already has its captions; --srt-only rewrites just the .srt.")
     words = aligned_words(vdir)
-    (out / "captions.en.srt").write_text(srt_text(words), encoding="utf-8", newline="\n")
+    (out / "captions.en.srt").write_text(srt_text(words), encoding="utf-8", newline=NL)
     print(f"{len(words)} words; wrote out/captions.en.srt")
     if a.srt_only:
         return
-    w, h = size_of(src)
+    timing = json.loads((vdir / "timing.json").read_text(encoding="utf-8"))
+    w, h = 1080, 1920  # (the one frame size: engine/src/kit/stage/toy.js)
     look = look_of(w)
     st = STYLES[look]
     gs = groups(words, max_words=st["max_words"], max_chars=st["max_chars"])
-    (build / "captions.ass").write_text(ass_text(gs, look, w, h), encoding="utf-8", newline="\n")
-    fonts = os.path.relpath(st["fonts_dir"], build).replace("\\", "/")
-    tmp = build / "captioned.tmp.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src.name, "-vf", f"subtitles=captions.ass:fontsdir={fonts}",
-                    "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy", tmp.name], cwd=build, check=True, stdin=subprocess.DEVNULL)
-    tmp.replace(build / "captioned.mp4")
-    print(f"{len(gs)} caption groups ({look} style); burned into out/.build/captioned.mp4")
+    (build / "captions.json").write_text(json.dumps(cap_json(gs, look, w, h, timing["fps"]), indent=1), encoding="utf-8", newline=NL)
+    print(f"{len(gs)} caption groups ({look} style); wrote out/.build/captions.json (the renderer draws them)")
 
 
 if __name__ == "__main__":

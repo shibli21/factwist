@@ -12,6 +12,7 @@
 import * as THREE from 'three';
 import { makeFlight } from './flight.js';
 import { makeLabels } from '../toy/labels.js';
+import { separateCoplanar } from './coplanar.js';
 
 export const SPACING = 1500;
 
@@ -27,6 +28,7 @@ export function makeWorld({ look = 'toy', places, joins = [] }) {
     g.add(p.g);
     for (const s of p.shots) shots.push({ ...s, origin, place: i });
     p.origin = origin;
+    separateCoplanar(p.g); // flat surfaces built in one plane would z-fight (flicker): one is moved 1.5 mm off
   });
   const flight = makeFlight(shots, { look, joins });
 

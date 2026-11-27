@@ -20,16 +20,17 @@ export const toy = {
     root.add(sky.mesh);
     const key = new THREE.DirectionalLight('#ffffff', 2);
     key.castShadow = true;
+    key.userData.sun = true; // (the stick people's two tones take this light's shadow: mat.js CharLighting)
     key.shadow.mapSize.set(4096, 4096);
     key.shadow.bias = -0.0004;
     key.shadow.normalBias = 0.03;
-    // filtered shadows (stage.jsx: shadows="percentage") over about 3 texels: a sunlit gap one texel wide becomes a steady
+    // filtered shadows (frame.js: PCFShadowMap) over about 3 texels: a sunlit gap one texel wide becomes a steady
     // soft strip instead of switching on and off between frames
     key.shadow.radius = 3;
     root.add(key, key.target);
     const fog = new THREE.FogExp2('#b9b1bf', 0.007);
     return {
-      fog,
+      fog, key,
       apply(c, fx, scene, gl) {
         const m = c.mood || c.path?.light || MOOD.GOLDEN;
         sky.set(m);
@@ -50,10 +51,13 @@ export const toy = {
         _p.set(c.look.x, 0, c.look.z);
         const a = Math.round(_p.dot(_r) / texel) * texel, b = Math.round(_p.dot(_u) / texel) * texel, f = _p.dot(_d);
         _p.copy(_r).multiplyScalar(a).addScaledVector(_u, b).addScaledVector(_d, f);
-        key.target.position.copy(_p);
-        key.position.copy(_p).addScaledVector(_d, 80);
-        key.target.updateMatrixWorld();
-        key.updateMatrixWorld();
+        // (under motion blur only the frame's first moment moves the sun: the later ones reuse its shadow map, frame.js)
+        if (!c.keepShadow) {
+          key.target.position.copy(_p);
+          key.position.copy(_p).addScaledVector(_d, 80);
+          key.target.updateMatrixWorld();
+          key.updateMatrixWorld();
+        }
         key.color.set(m.sun);
         key.intensity = m.sunI;
         const sc = key.shadow.camera;

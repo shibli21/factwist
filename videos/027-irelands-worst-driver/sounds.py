@@ -33,11 +33,15 @@ for i, cut in enumerate(("s3", "s5")):
 # The crash push into the card on the June desk that lands on the giant card (the only other sounded join)
 m.place(SWISH / "swish-6.wav", CUT["s8"] - 0.14, -16, note="crash push into the card")
 
-# Flight 1: the officer writes (street.js write 0 .. T_TEAR = 1.65), tears the slip off, presses it on the window (T_ON = 2.61)
-for k in range(4):
-    m.place(SCRATCH[k], 0.05 + k * 0.38, -13, note="pen on the ticket")
-m.place(STAT / "Stationery_12.wav", 1.65, -12, note="slip torn off the book")
-m.place(IMPACT / "impactGlass_light_001.ogg", 2.61, -12, note="slip pressed on the window")
+# Flight 1 (re-staged 2026-11-28): three officers down a row of cars slap a ticket on each windscreen in turn (street.js ROW:
+# slaps at 0.32, W.tickets + 0.06, W.driver + 0.02; tears at 0.62 and 1.55), nearer ones louder as the camera arrives
+SLAPS = [(0.32, -16), (W["tickets"] + 0.06, -13), (W["driver"] + 0.02, -9)]
+for t, db in SLAPS:
+    m.place(IMPACT / "impactGlass_light_001.ogg", t, db, note="slip slapped on a windscreen")
+for t, db in [(0.62, -17), (1.55, -13)]:
+    m.place(STAT / "Stationery_12.wav", t, db, note="slip torn off the book")
+for k in range(3):
+    m.place(SCRATCH[k], 0.05 + k * 0.45, -19 + k * 2, note="pens on tickets down the row")
 m.place(UI / "drop_002.ogg", W["fifty"], -14, note="50+ IDENTITIES")
 
 # Flight 2: the pill, the question mark rising (map.js Q_T = W.records + 0.1)

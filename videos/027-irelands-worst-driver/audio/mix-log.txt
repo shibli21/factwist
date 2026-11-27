@@ -1,11 +1,13 @@
   0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
   0.00 s   -29.0 dB  sfx100v2_loop_highway.ogg  street: distant traffic
-  0.05 s   -13.0 dB  scratch_001.ogg  pen on the ticket
-  0.43 s   -13.0 dB  scratch_002.ogg  pen on the ticket
-  0.81 s   -13.0 dB  scratch_003.ogg  pen on the ticket
-  1.19 s   -13.0 dB  scratch_004.ogg  pen on the ticket
-  1.65 s   -12.0 dB  Stationery_12.wav  slip torn off the book
-  2.61 s   -12.0 dB  impactGlass_light_001.ogg  slip pressed on the window
+  0.05 s   -19.0 dB  scratch_001.ogg  pens on tickets down the row
+  0.32 s   -16.0 dB  impactGlass_light_001.ogg  slip slapped on a windscreen
+  0.50 s   -17.0 dB  scratch_002.ogg  pens on tickets down the row
+  0.62 s   -17.0 dB  Stationery_12.wav  slip torn off the book
+  0.95 s   -15.0 dB  scratch_003.ogg  pens on tickets down the row
+  1.30 s   -13.0 dB  impactGlass_light_001.ogg  slip slapped on a windscreen
+  1.55 s   -13.0 dB  Stationery_12.wav  slip torn off the book
+  2.37 s    -9.0 dB  impactGlass_light_001.ogg  slip slapped on a windscreen
   3.22 s   -14.0 dB  drop_002.ogg  50+ IDENTITIES
   4.37 s   -29.0 dB  amb_outdoor1_loop.ogg  map: open air
   4.95 s   -15.0 dB  drop_001.ogg  IRELAND, 2007

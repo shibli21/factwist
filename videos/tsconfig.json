@@ -1,0 +1,1 @@
+{"compilerOptions":{"baseUrl":".","paths":{"@kit/actor":["../engine/src/kit/actor/index.js"],"@kit/physics":["../engine/src/kit/physics/index.js"],"@kit/*":["../engine/src/kit/*"]}}}

@@ -25,7 +25,7 @@ const TAU = Math.PI * 2;
 
 // ---------------------------------------------------------------------------------------------------------------
 // The licence card (invented layout: a heading across the top, a photo at the left, numbered lines at the right)
-export const LIC = { W: 1024, H: 646, heading: [0.04, 0.05, 0.66, 0.2], name: [0.37, 0.27, 0.96, 0.44] }; // [u0, v0, u1, v1], v down
+export const LIC = { W: 1024, H: 646, heading: [0.035, 0.06, 0.745, 0.21], name: [0.37, 0.27, 0.96, 0.44] }; // [u0, v0, u1, v1], v down (heading: the whole of PRAWO JAZDY, 52..~730 px at 96 px Poppins ExtraBold; it stopped before the Y, 2026-11-28)
 export const FACES = [
   { hair: '#4a3020', skin: '#f3d3b8', style: 'side', shirt: '#3f6fb0' },
   { hair: '#c9a060', skin: '#f6dcc4', style: 'bun', shirt: '#c44140' },
@@ -113,7 +113,12 @@ export const slipTex = ({ addr = '14 Main St, Cork', offence = 'SPEEDING', date 
   const box = (label, y, hgt, val, size, colour) => {
     c.fillStyle = '#2a2430'; c.font = FONT(24); c.fillText(label, 32, y);
     c.strokeStyle = '#8a8478'; c.lineWidth = 3; c.strokeRect(28, y + 18, w - 56, hgt);
-    if (val) { c.fillStyle = colour || '#1d2f8a'; c.font = HAND(size); c.fillText(val, 46, y + 18 + hgt / 2 + 4); }
+    if (val) { // handwriting shrunk to fit its box (PRAWO JAZDY ran off the card at 60 px, 2026-11-28)
+      let s = size;
+      c.font = HAND(s);
+      while (s > 14 && c.measureText(val).width > w - 56 - 36) c.font = HAND((s -= 2));
+      c.fillStyle = colour || '#1d2f8a'; c.fillText(val, 46, y + 18 + hgt / 2 + 4);
+    }
   };
   box('NAME', 180, 92, name, 60);
   box('ADDRESS', 318, 70, addr, 34);

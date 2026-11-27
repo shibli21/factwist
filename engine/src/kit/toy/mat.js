@@ -2,6 +2,8 @@
 // and the flat two-tone + ink materials for stick people. Measured targets: research/SegmentZero/style-study.md.
 import * as THREE from 'three';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { NodeMaterial, MeshBasicNodeMaterial, LightingModel } from 'three/webgpu';
+import { uniform, texture, vec3, vec4, float, dot, mix, clamp, smoothstep, cos, sin, diffuseColor, positionLocal, positionGeometry, positionView, positionWorld, normalLocal, normalWorldGeometry, cameraProjectionMatrix } from 'three/tsl';
 
 export const INK = '#130c10'; // character line, near-black with a warm tint
 export const BRASS = '#f2b24a';
@@ -50,96 +52,59 @@ export function canvasTex(w, h, draw, { repeat = null, srgb = true, aniso = 8 } 
 }
 
 // ---- stick people: two flat tones that take the colour of the scene light, plus ink ----
-// One set of uniforms shared by every character material; the stage updates it per shot.
+// One set of uniforms shared by every character material; the stage updates it per shot. (TSL uniform nodes: `.value`
+// works as it did on the old ShaderMaterial uniforms.)
 export const CHAR = {
-  uLightDir: { value: new THREE.Vector3(0.5, 0.5, 0.7).normalize() },
-  uTint: { value: new THREE.Color(1, 1, 1) },
-  uShadowMul: { value: new THREE.Color(0.6, 0.6, 0.74) },
+  uLightDir: uniform(new THREE.Vector3(0.5, 0.5, 0.7).normalize()),
+  uTint: uniform(new THREE.Color(1, 1, 1)),
+  uShadowMul: uniform(new THREE.Color(0.6, 0.6, 0.74)),
 };
 
-const charVert = /* glsl */ `
-#include <common>
-#include <fog_pars_vertex>
-#include <shadowmap_pars_vertex>
-uniform vec3 uLightDir;
-uniform float uPush, uBias;
-#ifdef USE_TWIST
-uniform vec3 uTwist; // angle, the height it starts at, the height it is whole at
-#endif
-varying vec3 vWN;
-varying vec2 vUv;
-void main() {
-  vUv = uv;
-  #include <beginnormal_vertex>
-  #include <defaultnormal_vertex>
-  #include <begin_vertex>
-  #ifdef USE_TWIST
-    { // turned about the upright axis, more with depth below uTwist.y: a long beard that stays hanging in front of the chest while the head turns
-      float k = clamp((uTwist.y - transformed.y) / (uTwist.y - uTwist.z), 0.0, 1.0); k = k * k * (3.0 - 2.0 * k);
-      float ta = uTwist.x * k, tc = cos(ta), ts = sin(ta);
-      transformed.xz = vec2(tc * transformed.x + ts * transformed.z, -ts * transformed.x + tc * transformed.z);
-    }
-  #endif
-  #include <project_vertex>
-  #ifdef USE_BIAS
-    mvPosition.xyz += normalize(-mvPosition.xyz) * uBias; // drawn nearer the camera, like a hull's bias
-    gl_Position = projectionMatrix * mvPosition;
-  #endif
-  vec4 worldPosition = modelMatrix * vec4(transformed, 1.0);
-  vWN = normalize(mat3(modelMatrix) * objectNormal);
-  // sample the shadow map from a point pushed out of the body toward the light, so a character never shadows itself
-  #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
-    vDirectionalShadowCoord[0] = directionalShadowMatrix[0] * (worldPosition + vec4(uLightDir * uPush, 0.0));
-  #endif
-  #include <fog_vertex>
-}`;
-const charFrag = /* glsl */ `
-uniform vec3 uColor, uLightDir, uTint, uShadowMul;
-uniform float uTone, uEdge;
-#ifdef USE_MAP2
-uniform sampler2D uMap;
-#endif
-varying vec3 vWN;
-varying vec2 vUv;
-#include <common>
-#include <packing>
-#include <fog_pars_fragment>
-#include <bsdfs>
-#include <lights_pars_begin>
-#include <shadowmap_pars_fragment>
-#include <shadowmask_pars_fragment>
-void main() {
-  vec3 base = uColor;
-  #ifdef USE_MAP2
-    vec4 tx = texture2D(uMap, vUv);
-    #ifdef USE_CUT
-      if (tx.a < 0.5) discard; // a painted shape (a moustache) on a clear patch
-    #endif
-    base *= tx.rgb;
-  #endif
-  float ndl = dot(normalize(vWN), uLightDir);
-  float lit = smoothstep(uEdge - 0.012, uEdge + 0.012, ndl);
-  vec3 col = base * uTint * mix(vec3(uTone * 0.985, uTone * 0.99, uTone * 1.01), vec3(1.0), lit);
-  float sh = getShadowMask();
-  col *= mix(uShadowMul, vec3(1.0), sh);
-  gl_FragColor = vec4(col, 1.0);
-  #include <fog_fragment>
-}`;
+// turned about the upright axis, more with depth below tw.y: a long beard that stays hanging in front of the chest
+// while the head turns. tw = (angle, the height it starts at, the height it is whole at).
+const twisted = (p, tw) => {
+  const k = smoothstep(0, 1, clamp(tw.y.sub(p.y).div(tw.y.sub(tw.z)), 0, 1));
+  const ta = tw.x.mul(k), tc = cos(ta), ts = sin(ta);
+  return vec3(tc.mul(p.x).add(ts.mul(p.z)), p.y, ts.negate().mul(p.x).add(tc.mul(p.z)));
+};
+// a vertex drawn `bias` metres nearer the camera along its view ray (a hull's line over the body behind it)
+const biased = (bias) => cameraProjectionMatrix.mul(vec4(positionView.add(positionView.negate().normalize().mul(bias)), 1));
+
+// The two tones, lit only by the sun (the light the stage marks userData.sun): base x tint, the dark band below the
+// edge, and the sun's shadow taken from a point pushed out of the body toward the light (material
+// receivedShadowPositionNode), so a character never shadows itself. Other lights and the sky leave it alone.
+class CharLighting extends LightingModel {
+  constructor(m) { super(); this.m = m; }
+  direct({ lightNode, reflectedLight }) {
+    if (!lightNode.light?.userData?.sun) return;
+    const u = this.m.uniforms;
+    const ndl = dot(normalWorldGeometry.normalize(), CHAR.uLightDir);
+    const lit = smoothstep(u.uEdge.sub(0.012), u.uEdge.add(0.012), ndl);
+    const tone = vec3(u.uTone.mul(0.985), u.uTone.mul(0.99), u.uTone.mul(1.01));
+    let col = diffuseColor.rgb.mul(CHAR.uTint).mul(mix(tone, vec3(1), lit));
+    if (lightNode.shadowNode) col = col.mul(mix(CHAR.uShadowMul, vec3(1), float(lightNode.shadowNode.x ?? lightNode.shadowNode)));
+    reflectedLight.directDiffuse.addAssign(col);
+  }
+}
+class CharMaterial extends NodeMaterial {
+  static get type() { return 'CharMaterial'; }
+  constructor(o) { super(); this.lights = true; this.fog = true; this.setValues(o); }
+  setupLightingModel() { return new CharLighting(this); }
+}
 
 // Flat two-tone character surface. `tone` is the dark band as a share of the lit one (0.92 measured).
 export function charMat({ color = '#ffffff', map = null, tone = 0.92, edge = -0.25, push = 0.7, side = THREE.FrontSide, bias = 0, cutout = false, twist = null } = {}) {
-  const m = new THREE.ShaderMaterial({
-    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.lights, THREE.UniformsLib.fog, {
-      uColor: { value: new THREE.Color(color) }, uTone: { value: tone }, uEdge: { value: edge }, uPush: { value: push }, uBias: { value: bias }, uMap: { value: null },
-    }]),
-    vertexShader: charVert, fragmentShader: charFrag, lights: true, fog: true, side,
-    defines: { ...(map ? { USE_MAP2: 1 } : {}), ...(bias ? { USE_BIAS: 1 } : {}), ...(cutout ? { USE_CUT: 1 } : {}), ...(twist ? { USE_TWIST: 1 } : {}) },
-  });
-  if (twist) m.uniforms.uTwist = { value: new THREE.Vector3(0, twist[0], twist[1]) }; // twist: [the height it starts at, the height it is whole at]
-  m.uniforms.uMap.value = map; // UniformsUtils.merge clones values, so textures and the shared uniforms go in afterwards
-  m.uniforms.uLightDir = CHAR.uLightDir;
-  m.uniforms.uTint = CHAR.uTint;
-  m.uniforms.uShadowMul = CHAR.uShadowMul;
+  const u = { uColor: uniform(new THREE.Color(color)), uTone: uniform(tone), uEdge: uniform(edge), uPush: uniform(push), uBias: uniform(bias) };
+  if (map) u.uMap = texture(map);
+  if (twist) u.uTwist = uniform(new THREE.Vector3(0, twist[0], twist[1])); // twist: [the height it starts at, the height it is whole at]
+  u.uLightDir = CHAR.uLightDir; u.uTint = CHAR.uTint; u.uShadowMul = CHAR.uShadowMul;
+  const m = new CharMaterial({ side });
+  m.uniforms = u;
+  m.colorNode = map ? vec4(u.uColor.mul(u.uMap.rgb), u.uMap.a) : vec4(u.uColor, 1);
+  if (map && cutout) m.alphaTest = 0.5; // a painted shape (a moustache) on a clear patch
+  if (twist) m.positionNode = twisted(positionLocal, u.uTwist);
+  if (bias) m.vertexNode = biased(u.uBias); // drawn nearer the camera, like a hull's bias
+  m.receivedShadowPositionNode = positionWorld.add(CHAR.uLightDir.mul(u.uPush));
   return m;
 }
 
@@ -148,48 +113,23 @@ export const inkMat = new THREE.MeshBasicMaterial({ color: INK });
 
 // Inverted-hull ink line of even world thickness. `bias` pulls the line toward the camera so a head's
 // outline stays visible where it overlaps the body behind it.
-const hullVert = /* glsl */ `
-#include <common>
-#include <fog_pars_vertex>
-uniform float uThick, uBias;
-#ifdef USE_TWIST
-uniform vec3 uTwist;
-#endif
-#ifdef USE_FADE
-uniform vec2 uFade;
-#endif
-void main() {
-  vec3 transformed = position + normalize(normal) * uThick;
-  #ifdef USE_TWIST
-    { // turned about the upright axis, more with depth below uTwist.y: a long beard that stays hanging in front of the chest while the head turns
-      float k = clamp((uTwist.y - transformed.y) / (uTwist.y - uTwist.z), 0.0, 1.0); k = k * k * (3.0 - 2.0 * k);
-      float ta = uTwist.x * k, tc = cos(ta), ts = sin(ta);
-      transformed.xz = vec2(tc * transformed.x + ts * transformed.z, -ts * transformed.x + tc * transformed.z);
-    }
-  #endif
-  vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0);
-  float bias = uBias;
-  #ifdef USE_FADE
-    bias *= 1.0 - smoothstep(uFade.x, uFade.y, position.y); // a head's line comes forward over its collar, not over its hat
-  #endif
-  mvPosition.xyz += normalize(-mvPosition.xyz) * bias;
-  gl_Position = projectionMatrix * mvPosition;
-  #include <fog_vertex>
-}`;
-const hullFrag = /* glsl */ `
-uniform vec3 uColor;
-#include <common>
-#include <fog_pars_fragment>
-void main() {
-  gl_FragColor = vec4(uColor, 1.0);
-  #include <fog_fragment>
-}`;
-// fade = [y0, y1] (the mesh's own y): the bias is whole below y0 and gone above y1.
-export function hullMat(thick, bias = 0, fade = null) {
-  return memo('hull' + thick.toFixed(4) + '_' + bias.toFixed(4) + (fade ? '_' + fade.map((v) => v.toFixed(4)).join('_') : ''), () => new THREE.ShaderMaterial({
-    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { uColor: { value: new THREE.Color(INK) }, uThick: { value: thick }, uBias: { value: bias }, uFade: { value: new THREE.Vector2(...(fade || [0, 1])) } }]),
-    vertexShader: hullVert, fragmentShader: hullFrag, side: THREE.BackSide, fog: true, defines: fade ? { USE_FADE: 1 } : {},
-  }));
+// fade = [y0, y1] (the mesh's own y): the bias is whole below y0 and gone above y1 (a head's line comes forward over its
+// collar, not over its hat). twist: a charMat's uTwist uniform, so the line turns with its fill (a beard).
+function makeHull(thick, bias, fade, twist) {
+  const u = { uColor: uniform(new THREE.Color(INK)), uThick: uniform(thick), uBias: uniform(bias), uFade: uniform(new THREE.Vector2(...(fade || [0, 1]))) };
+  if (twist) u.uTwist = twist;
+  const m = new MeshBasicNodeMaterial({ side: THREE.BackSide, fog: true });
+  m.uniforms = u;
+  m.colorNode = u.uColor;
+  const p = positionLocal.add(normalLocal.normalize().mul(u.uThick));
+  m.positionNode = twist ? twisted(p, twist) : p;
+  m.vertexNode = biased(fade ? u.uBias.mul(float(1).sub(smoothstep(u.uFade.x, u.uFade.y, positionGeometry.y))) : u.uBias);
+  m.userData.hull = { thick, bias, fade };
+  return m;
+}
+export function hullMat(thick, bias = 0, fade = null, twist = null) {
+  if (twist) return makeHull(thick, bias, fade, twist);
+  return memo('hull' + thick.toFixed(4) + '_' + bias.toFixed(4) + (fade ? '_' + fade.map((v) => v.toFixed(4)).join('_') : ''), () => makeHull(thick, bias, fade, null));
 }
 // Geometry for a hull: same shape with normals averaged across hard edges, so the line never splits at a corner.
 export function hullGeo(geo) {

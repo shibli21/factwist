@@ -9,6 +9,8 @@
 // Everything in update(t) is a pure function of t.
 import * as THREE from 'three';
 import { canvasTex } from '@kit/toy/mat.js';
+import { MeshStandardNodeMaterial } from 'three/webgpu';
+import { uniform, attribute, vec4, float, mix, dot, smoothstep, positionWorld, positionView, normalWorldGeometry, modelWorldMatrix, cameraViewMatrix } from 'three/tsl';
 import { rng, scatter } from '@kit/toy/parts.js';
 import { dir } from '@kit/toy/env.js';
 import { smoke, puffs, tracers, fire, sparks, glint, propDisc } from '@kit/toy/fx.js';
@@ -49,28 +51,24 @@ const frame = (deg) => {
 // Heaps of small flattened matte spheres (no cards). A puff is lit as part of its heap: its normals lean away from
 // the heap's centre, so a heap shades as one soft mass with a lumpy outline instead of a pile of balls. Undersides are
 // darker, the outline has a pale rim, the haze takes the far heaps and the depth blur softens the rest.
-const RIM = { color: { value: new THREE.Color('#e9edf8') }, amt: { value: 0.3 } };
-function cloudMat(rim = true) {
-  const mat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
-  mat.onBeforeCompile = (sh) => {
-    sh.uniforms.uRim = RIM.color;
-    sh.uniforms.uRimAmt = rim ? RIM.amt : { value: 0 };
-    sh.vertexShader = sh.vertexShader
-      .replace('void main() {', 'attribute vec3 iHeap;\nvoid main() {')
-      .replace('#include <defaultnormal_vertex>', `#include <defaultnormal_vertex>
-        vec3 heapN = normalize((instanceMatrix * vec4(position, 1.0)).xyz - iHeap);
-        transformedNormal = normalize(mix(transformedNormal, normalMatrix * heapN, 0.78));`);
-    sh.fragmentShader = sh.fragmentShader
-      .replace('void main() {', 'uniform vec3 uRim; uniform float uRimAmt;\nvoid main() {')
-      .replace('#include <opaque_fragment>', `
-        vec3 wN = inverseTransformDirection(normal, viewMatrix);
-        outgoingLight *= mix(0.5, 1.0, smoothstep(-0.7, 0.5, wN.y));      // shaded underside
-        float rimK = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.4);
-        outgoingLight = mix(outgoingLight, uRim, rimK * uRimAmt);          // soft pale edge
-        #include <opaque_fragment>`);
-  };
-  return mat;
+const RIM = { color: uniform(new THREE.Color('#e9edf8')), amt: uniform(0.3) };
+class CloudMaterial extends MeshStandardNodeMaterial {
+  constructor(rim) {
+    super({ roughness: 1, metalness: 0 });
+    // iHeap: the heap's centre in the mesh's own space; the normal leans 78% toward "away from the centre"
+    const heapN = positionWorld.sub(modelWorldMatrix.mul(vec4(attribute('iHeap', 'vec3'), 1)).xyz).normalize();
+    this.nW = mix(normalWorldGeometry, heapN, 0.78).normalize();
+    this.normalNode = cameraViewMatrix.mul(vec4(this.nW, 0)).xyz.normalize();
+    this.rimAmt = rim ? RIM.amt : uniform(0);
+  }
+  setupLighting(builder) {
+    let o = super.setupLighting(builder);
+    o = o.mul(mix(0.5, 1, smoothstep(-0.7, 0.5, this.nW.y))); // shaded underside
+    const rimK = float(1).sub(dot(this.normalNode, positionView.negate().normalize()).abs()).pow(2.4);
+    return mix(o, RIM.color, rimK.mul(this.rimAmt)); // soft pale edge
+  }
 }
+const cloudMat = (rim = true) => new CloudMaterial(rim);
 // spots: [x, y, z, sx, sy, sz, heapX, heapY, heapZ]
 function heap(r, cx, cz, y0, R, out) {
   const n = Math.round(10 + R * 0.4), H = R * (0.32 + r() * 0.3);

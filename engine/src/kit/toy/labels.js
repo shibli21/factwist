@@ -2,6 +2,8 @@
 // cyan x-ray version of a prop for the mechanism reveal. Both are pure functions of time.
 import * as THREE from 'three';
 import { canvasTex } from './mat.js';
+import { MeshBasicNodeMaterial } from 'three/webgpu';
+import { uniform, float, vec4, dot, normalView, positionView } from 'three/tsl';
 
 export const PILL_FONT = '800 {s}px Poppins, "Arial Black", sans-serif';
 const back = (x) => {
@@ -102,29 +104,17 @@ export function makeLabels() {
   };
 }
 
-// X-ray: a see-through glowing copy of a prop (rim light on every surface, bright enough for the bloom).
-const xrayVert = /* glsl */ `
-varying vec3 vN; varying vec3 vV;
-void main() {
-  vec4 mv = modelViewMatrix * vec4(position, 1.0);
-  vN = normalize(normalMatrix * normal);
-  vV = normalize(-mv.xyz);
-  gl_Position = projectionMatrix * mv;
-}`;
-const xrayFrag = /* glsl */ `
-uniform vec3 uColor; uniform float uGain, uFill, uOpacity;
-varying vec3 vN; varying vec3 vV;
-void main() {
-  float f = 1.0 - abs(dot(normalize(vN), normalize(vV)));
-  float a = (uFill + pow(f, 3.0) * 1.5) * uOpacity;
-  gl_FragColor = vec4(uColor * uGain * a, a);
-}`;
+// X-ray: a see-through glowing copy of a prop (rim light on every surface, bright enough for the bloom). Premultiplied:
+// the colour is added over what is behind, which shows through at 1 - a.
 export function xrayMat(color = '#59d8ff', { gain = 1.5, fill = 0.07 } = {}) {
-  return new THREE.ShaderMaterial({
-    uniforms: { uColor: { value: new THREE.Color(color) }, uGain: { value: gain }, uFill: { value: fill }, uOpacity: { value: 1 } },
-    vertexShader: xrayVert, fragmentShader: xrayFrag, transparent: true, depthWrite: false, side: THREE.DoubleSide,
-    blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
-  });
+  const u = { uColor: uniform(new THREE.Color(color)), uGain: uniform(gain), uFill: uniform(fill), uOpacity: uniform(1) };
+  const m = new MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false,
+    blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor });
+  m.uniforms = u;
+  const f = float(1).sub(dot(normalView.normalize(), positionView.negate().normalize()).abs());
+  const a = u.uFill.add(f.pow(3).mul(1.5)).mul(u.uOpacity);
+  m.colorNode = vec4(u.uColor.mul(u.uGain).mul(a), a);
+  return m;
 }
 // Turn every mesh under `root` into its x-ray. Returns the material, so its uOpacity or uColor can be driven by time.
 export function xray(root, color, opt) {

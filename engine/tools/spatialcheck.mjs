@@ -9,6 +9,10 @@
 //   BLOCK    set or prop geometry sits between the camera and what it looks at, short of the subject's own space (a shot
 //            that frames on purpose through something near, a trophy before a crowd, says foreground: true)
 //   INSIDE   the camera is inside solid geometry (a wall, a prop): black or cut-open frames
+//   ZFIGHT   two visible flat surfaces (planes, shapes, discs) lie in one plane, within 0.5 mm, and overlap: the depth test
+//            cannot tell which is in front, so they flicker from frame to frame (027's corkboard slips, 2026-11-28).
+//            makeWorld separates every such pair it is built with (kit/stage/coplanar.js), so a finding here is one the
+//            animation makes (a prop set down on another): move it 1 to 3 mm in front
 // Only what is visible is tested; labels, effects and see-through materials are ignored. Each finding is printed once per
 // object with the first time it happens and where. Exit code 1 if anything is found. It uses the same scene code as the
 // render (the places' own update(t)), so what it reports is what the camera will see.
@@ -17,6 +21,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { findCoplanar } from '../src/kit/stage/coplanar.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const VIDEOS = path.resolve(HERE, '../../videos');
@@ -53,7 +58,8 @@ try {
   const w = v.buildWorld();
   if (!w.places) throw new Error('makeWorld() must return places (engine/src/kit/stage/world.js)');
   const camera = new THREE.PerspectiveCamera(34, 1080 / 1920, 0.05, 900);
-  const ray = new THREE.Raycaster(), box = new THREE.Box3(), c3 = new THREE.Vector3(), down = new THREE.Vector3(0, -1, 0);
+  const ray = new THREE.Raycaster(); ray.camera = camera; // (three needs a camera on the raycaster for sprites and lines)
+  const box = new THREE.Box3(), c3 = new THREE.Vector3(), down = new THREE.Vector3(0, -1, 0);
   const TOL = 0.03;
 
   // what counts as solid: visible, opaque meshes that are not labels, effects or ink hulls
@@ -156,6 +162,10 @@ try {
       const blk = firstHit(place.g, c.pos.clone().addScaledVector(dir, 0.15), dir, Math.max(0.05, total * 0.85 - 0.35), isActor);
       if (blk && !s.foreground && Math.abs(blk.distance + 0.15 - (c.focus ?? 1e9)) > 0.45) report(`block:${si}:${blk.object.uuid}`, `BLOCK   shot ${si} t=${tt}  something ${(blk.distance + 0.15).toFixed(2)} m from the camera hides the aim point (${total.toFixed(2)} m away) at ${fmt([blk.point.x - o.x, blk.point.y - o.y, blk.point.z - o.z])}`);
       // INSIDE: a ray straight up from the camera that hits a back face means the camera is inside a closed mesh
+      // ZFIGHT: flat surfaces sharing a plane and overlapping (makeWorld has already separated what was built that way:
+      // what is left is something the animation moves into another surface's plane)
+      for (const z of findCoplanar(place.g)) report(`zfight:${z.a.uuid}:${z.b.uuid}`, `ZFIGHT  shot ${si} t=${tt}  two flat surfaces in one plane overlap (${(z.size[0] * 100).toFixed(0)} x ${(z.size[1] * 100).toFixed(0)} cm) at ${fmt(z.at.clone().sub(o).toArray())}: they will flicker; move one 1-3 mm in front`);
+
       ray.set(c.pos, new THREE.Vector3(0.01, 1, 0.013).normalize()); ray.near = 0; ray.far = 0.6;
       const inside = ray.intersectObject(place.g, true).find((h) => solid(h.object) && h.face && h.face.normal.clone().transformDirection(h.object.matrixWorld).y > 0.2 && h.object.material.side !== THREE.DoubleSide);
       if (inside) report(`inside:${si}:${inside.object.uuid}`, `INSIDE  shot ${si} t=${tt}  the camera is inside geometry at ${fmt([c.pos.x - o.x, c.pos.y - o.y, c.pos.z - o.z])}`);

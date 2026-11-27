@@ -32,13 +32,13 @@ for (const name of names) {
       return f;
     });
     contactSheet(files, path.join(dir, 'out', 'final-sheet.jpg'), { cols: 6, w: 270, h: 480 });
-    // a lost WebGL context renders white (or black) frames with only the captions on them: catch that here
+    // a lost WebGPU device renders white (or black) frames with only the captions on them: catch that here
     const flat = files.filter((f) => {
       const s = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', f, '-vf', 'signalstats,metadata=print:file=-', '-f', 'null', '-'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
       const v = (k) => Number((new RegExp(`${k}=([\\d.]+)`).exec(s) || [])[1]);
       return v('YHIGH') - v('YLOW') < 6; // a failed frame is one flat colour; soft skies and flash joins have more spread
     });
-    if (flat.length > 2) throw new Error(`${flat.length} of 12 sampled frames are blank (WebGL failure?): render again`);
+    if (flat.length > 2) throw new Error(`${flat.length} of 12 sampled frames are blank (WebGPU failure?): render again`);
     results.push(`ok      ${name}: ${w}x${h} ${fps} fps, ${dur.toFixed(2)} s, audio ${audio}, ${((Date.now() - started) / 60000).toFixed(1)} min`);
   } catch (e) {
     results.push(`FAILED  ${name}: ${e.message.split('\n')[0]}`);

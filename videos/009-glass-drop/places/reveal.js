@@ -11,6 +11,8 @@ import { paint, matte, brass, glass, glow, canvasTex } from '@kit/toy/mat.js';
 import { M, G, at, rbox, cyl, lathe, rng, scatter } from '@kit/toy/parts.js';
 import { dir } from '@kit/toy/env.js';
 import { xrayMat } from '@kit/toy/labels.js';
+import { MeshBasicNodeMaterial } from 'three/webgpu';
+import { uniform, vec3, vec4, mix, smoothstep, positionLocal } from 'three/tsl';
 import { sparks, puffs, glint, shatter } from '@kit/toy/fx.js';
 import { makeStickman, makeCast, ease, back } from '@kit/actor';
 import { dropR, dropGeo, wig } from '../props.js';
@@ -124,12 +126,13 @@ export function buildReveal() {
   const ring = M(new THREE.TorusGeometry(dropR(XS, RB, LB) + 0.03, 0.018, 8, 32), glow('#ff5a4a', 3), { at: [XS, 0, 0], rot: [0, Math.PI / 2, 0], cast: false });
   drop.add(ring);
   // the crack front: frost behind it, a hot band at it, and a web of crack lines
-  const frost = new THREE.ShaderMaterial({
-    uniforms: { uFront: { value: -99 } },
-    vertexShader: 'varying float vx; void main() { vx = position.x; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: 'uniform float uFront; varying float vx; void main() { if (vx > uFront) discard; float e = smoothstep(uFront - 0.35, uFront, vx); gl_FragColor = vec4(mix(vec3(0.86, 0.92, 1.0), vec3(3.2, 3.4, 3.8), e), 0.5 + 0.45 * e); }',
-    transparent: true, depthWrite: false, side: THREE.DoubleSide,
-  });
+  const frost = new MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false });
+  frost.uniforms = { uFront: uniform(-99) };
+  {
+    const vx = positionLocal.x, front = frost.uniforms.uFront, e = smoothstep(front.sub(0.35), front, vx);
+    frost.maskNode = vx.lessThanEqual(front); // (nothing ahead of the front)
+    frost.colorNode = vec4(mix(vec3(0.86, 0.92, 1.0), vec3(3.2, 3.4, 3.8), e), e.mul(0.45).add(0.5));
+  }
   const frostM = M(new THREE.ShapeGeometry(new THREE.Shape(contour(1)), 1), frost, { at: [0, 0, 0.062], cast: false, receive: false });
   frostM.renderOrder = 7;
   drop.add(frostM);

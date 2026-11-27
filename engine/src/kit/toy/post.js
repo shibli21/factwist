@@ -1,150 +1,131 @@
 // "Glossy toy" look, part 3: the finishing pass. Depth of field, bloom on glints and lamps, whip-pan smear,
 // white flash, a gentle filmic shoulder, grade and vignette. The scene is rendered in linear light first.
+// WebGPU (2026-11-28): each pass is a TSL node material drawn on a QuadMesh into a RenderTarget; one renderer.render per
+// pass, so the uniforms set between passes apply to that pass only.
 import * as THREE from 'three';
+import { RenderTarget, QuadMesh, MeshBasicNodeMaterial } from 'three/webgpu';
+import {
+  Fn, If, Loop, uniform, texture, uv, vec2, vec3, vec4, float, int, abs, max, min, clamp, mix, select, smoothstep, sqrt, cos, sin, dot, length,
+  perspectiveDepthToViewZ,
+} from 'three/tsl';
 
-const VERT = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
-
-const dofFrag = /* glsl */ `
-uniform sampler2D tColor; uniform sampler2D tDepth;
-uniform float uNear, uFar, uFocus, uK, uMaxR, uBand;
-uniform vec2 uRes;
-varying vec2 vUv;
-float lin(vec2 uv){
-  float z = texture2D(tDepth, clamp(uv, 0.001, 0.999)).x * 2.0 - 1.0;
-  return 2.0 * uNear * uFar / (uFar + uNear - z * (uFar - uNear));
-}
-float coc(float d){
-  float fg = d < uFocus ? 1.3 : 1.0;
-  // uBand: a zone round the focus distance (in 1/m) that stays fully sharp, so a whole group of people can be in focus
-  return clamp(uK * fg * max(0.0, abs(1.0 / uFocus - 1.0 / d) - uBand), 0.0, uMaxR);
-}
-void main(){
-  float d0 = lin(vUv), c0 = coc(d0);
-  vec3 acc = texture2D(tColor, vUv).rgb; float ws = 1.0;
-  for (int i = 1; i <= 64; i++) {
-    float fi = float(i), r = sqrt(fi / 64.0) * uMaxR, a = fi * 2.39996;
-    vec2 uv = vUv + vec2(cos(a), sin(a)) * r / uRes;
-    float d = lin(uv), c = coc(d);
-    float w = smoothstep(r - 0.8, r + 0.8, c);
-    if (d > d0) w = min(w, smoothstep(r - 0.8, r + 0.8, c0));
-    // bright out-of-focus points keep their punch (bokeh discs on brass and lamps)
-    vec3 s = texture2D(tColor, uv).rgb;
-    w *= 1.0 + 0.35 * max(0.0, max(s.r, max(s.g, s.b)) - 1.0);
-    acc += s * w; ws += w;
-  }
-  gl_FragColor = vec4(acc / ws, 1.0);
-}`;
-
-const blurFrag = /* glsl */ `
-uniform sampler2D tSrc; uniform vec2 uStep; uniform float uThresh;
-varying vec2 vUv;
-vec3 pick(vec2 uv){
-  vec3 c = texture2D(tSrc, uv).rgb;
-  if (uThresh > 0.0) {
-    float p = max(c.r, max(c.g, c.b));
-    c *= smoothstep(uThresh, uThresh + 0.6, p);
-    c = min(c, vec3(12.0));
-  }
-  return c;
-}
-void main(){
-  vec3 c = pick(vUv) * 0.2270;
-  c += (pick(vUv + uStep * 1.3846) + pick(vUv - uStep * 1.3846)) * 0.3162;
-  c += (pick(vUv + uStep * 3.2308) + pick(vUv - uStep * 3.2308)) * 0.0703;
-  gl_FragColor = vec4(c, 1.0);
-}`;
-
-const finalFrag = /* glsl */ `
-uniform sampler2D tColor, tB1, tB2, tB3, tB4;
-uniform float uBloom, uWhip, uZoom, uFlash, uVig, uExposure, uSat, uWhipDir;
-varying vec2 vUv;
-vec3 shoulder(vec3 c){
-  // true colours below 0.9, a soft roll-off above it (after the Khronos neutral curve, without its black offset)
-  float p = max(c.r, max(c.g, c.b));
-  const float s = 0.9;
-  if (p < s) return c;
-  float d = 1.0 - s;
-  float np = 1.0 - d * d / (p + d - s);
-  c *= np / p;
-  float g = 1.0 - 1.0 / (0.15 * (p - np) + 1.0);
-  return mix(c, vec3(np), g);
-}
-vec3 scene(vec2 uv){ return texture2D(tColor, clamp(uv, 0.001, 0.999)).rgb; }
-void main(){
-  vec3 col = scene(vUv);
-  float mb = max(uZoom, uWhip);
-  if (mb > 0.01) {
-    vec3 b = vec3(0.0);
-    vec2 rad = vUv - 0.5;
-    for (int i = 0; i < 24; i++) {
-      float f = float(i) / 23.0;
-      vec2 off = -rad * f * 0.24 * uZoom + vec2((f - 0.5) * 0.42 * uWhip * uWhipDir, 0.0);
-      b += scene(vUv + off);
-    }
-    col = mix(col, b / 24.0, clamp(mb * 1.4, 0.0, 1.0));
-  }
-  vec3 bl = texture2D(tB1, vUv).rgb * 0.34 + texture2D(tB2, vUv).rgb * 0.28 + texture2D(tB3, vUv).rgb * 0.22 + texture2D(tB4, vUv).rgb * 0.16;
-  col += bl * uBloom;
-  col *= uExposure;
-  col += vec3(1.0, 0.98, 0.94) * uFlash * 3.0;       // white bloom flash between places
-  col = shoulder(col);
-  float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
-  col = mix(vec3(luma), col, uSat);
-  col = mix(col, col * col * (3.0 - 2.0 * col), 0.46); // gentle S-curve: deeper shade, brighter light
-  col = col * 0.985 + 0.012;                          // lifted blacks: almost nothing below 6%
-  vec2 q = (vUv - 0.5) * vec2(0.9, 1.0);
-  col *= mix(1.0 - uVig, 1.0, smoothstep(0.85, 0.35, length(q)));
-  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
-  #include <colorspace_fragment>
-}`;
+const passMat = (node, o = {}) => {
+  const m = new MeshBasicNodeMaterial({ depthTest: false, depthWrite: false, fog: false, ...o });
+  m.colorNode = node;
+  return m;
+};
 
 export function makeToyPost(gl) {
   const size = gl.getDrawingBufferSize(new THREE.Vector2());
   const hf = { type: THREE.HalfFloatType, depthBuffer: false };
-  const rt = new THREE.WebGLRenderTarget(size.x, size.y, { samples: 4, type: THREE.HalfFloatType });
+  const rt = new RenderTarget(size.x, size.y, { samples: 4, type: THREE.HalfFloatType });
   rt.depthTexture = new THREE.DepthTexture(size.x, size.y);
-  const rtDof = new THREE.WebGLRenderTarget(size.x, size.y, hf);
-  const levels = [2, 4, 8, 16].map((d) => ({ d, h: new THREE.WebGLRenderTarget(4, 4, hf), v: new THREE.WebGLRenderTarget(4, 4, hf) }));
-
-  const dof = new THREE.ShaderMaterial({
-    uniforms: { tColor: { value: rt.texture }, tDepth: { value: rt.depthTexture }, uNear: { value: 0.1 }, uFar: { value: 900 }, uFocus: { value: 5 }, uK: { value: 8 }, uMaxR: { value: 15 }, uBand: { value: 0 }, uRes: { value: new THREE.Vector2() } },
-    vertexShader: VERT, fragmentShader: dofFrag, depthTest: false, depthWrite: false,
-  });
-  const blur = new THREE.ShaderMaterial({
-    uniforms: { tSrc: { value: null }, uStep: { value: new THREE.Vector2() }, uThresh: { value: 0 } },
-    vertexShader: VERT, fragmentShader: blurFrag, depthTest: false, depthWrite: false,
-  });
-  const fin = new THREE.ShaderMaterial({
-    uniforms: {
-      tColor: { value: rtDof.texture }, tB1: { value: levels[0].v.texture }, tB2: { value: levels[1].v.texture }, tB3: { value: levels[2].v.texture }, tB4: { value: levels[3].v.texture },
-      uBloom: { value: 0.5 }, uWhip: { value: 0 }, uWhipDir: { value: 1 }, uZoom: { value: 0 }, uFlash: { value: 0 }, uVig: { value: 0.08 }, uExposure: { value: 1 }, uSat: { value: 1.05 },
-    },
-    vertexShader: VERT, fragmentShader: finalFrag, depthTest: false, depthWrite: false,
-  });
-  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), dof);
-  quad.frustumCulled = false;
-  const pscene = new THREE.Scene();
-  pscene.add(quad);
-  const pcam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const rtDof = new RenderTarget(size.x, size.y, hf);
+  const levels = [2, 4, 8, 16].map((d) => ({ d, h: new RenderTarget(4, 4, hf), v: new RenderTarget(4, 4, hf) }));
   // motion blur: the depth-of-field image of several moments inside one frame's shutter, averaged (added at 1/N each)
   // into rtAcc; bloom and the grade then run once on the average. (Thin ink lines and text moving more than their own
   // width a frame strobed as flicker at 30 fps; 027 QA, 2026-11-27.)
-  const rtAcc = new THREE.WebGLRenderTarget(size.x, size.y, hf);
-  const acc = new THREE.ShaderMaterial({
-    uniforms: { tSrc: { value: null }, uW: { value: 1 } },
-    vertexShader: VERT, fragmentShader: 'uniform sampler2D tSrc; uniform float uW; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(tSrc, vUv).rgb * uW, 1.0); }',
-    depthTest: false, depthWrite: false, transparent: true, blending: THREE.AdditiveBlending,
-  });
+  const rtAcc = new RenderTarget(size.x, size.y, hf);
+
+  // ---- depth of field: a 64-tap golden-angle disc, each tap weighted by its own circle of confusion ----
+  const D = { near: uniform(0.1), far: uniform(900), focus: uniform(5), K: uniform(8), maxR: uniform(15), band: uniform(0), res: uniform(new THREE.Vector2(1, 1)) };
+  const dColor = texture(rt.texture), dDepth = texture(rt.depthTexture);
+  const lin = (p) => perspectiveDepthToViewZ(dDepth.sample(clamp(p, 0.001, 0.999)).x, D.near, D.far).negate();
+  // D.band: a zone round the focus distance (in 1/m) that stays fully sharp, so a whole group of people can be in focus
+  const coc = (d) => clamp(D.K.mul(select(d.lessThan(D.focus), float(1.3), float(1))).mul(max(0, abs(float(1).div(D.focus).sub(float(1).div(d))).sub(D.band))), 0, D.maxR);
+  const dof = passMat(Fn(() => {
+    const vUv = uv();
+    const d0 = lin(vUv).toVar(), c0 = coc(d0).toVar();
+    const acc = dColor.sample(vUv).rgb.toVar(), ws = float(1).toVar();
+    Loop({ start: int(1), end: int(65), type: 'int', condition: '<' }, ({ i }) => {
+      const fi = float(i), r = sqrt(fi.div(64)).mul(D.maxR).toVar(), a = fi.mul(2.39996);
+      const p = vUv.add(vec2(cos(a), sin(a)).mul(r).div(D.res)).toVar();
+      const d = lin(p).toVar(), c = coc(d);
+      const w = smoothstep(r.sub(0.8), r.add(0.8), c).toVar();
+      If(d.greaterThan(d0), () => { w.assign(min(w, smoothstep(r.sub(0.8), r.add(0.8), c0))); });
+      // bright out-of-focus points keep their punch (bokeh discs on brass and lamps)
+      const s = dColor.sample(p).rgb.toVar();
+      w.mulAssign(float(1).add(max(0, max(s.r, max(s.g, s.b)).sub(1)).mul(0.35)));
+      acc.addAssign(s.mul(w));
+      ws.addAssign(w);
+    });
+    return vec4(acc.div(ws), 1);
+  })());
+
+  // ---- separable 9-tap blur, the first level also keeping only what is brighter than white (bloom) ----
+  const B = { step: uniform(new THREE.Vector2()), thresh: uniform(0) };
+  const bSrc = texture(rtDof.texture);
+  const pick = (p) => {
+    const c = bSrc.sample(p).rgb.toVar();
+    const pk = max(c.r, max(c.g, c.b));
+    return select(B.thresh.greaterThan(0), min(c.mul(smoothstep(B.thresh, B.thresh.add(0.6), pk)), vec3(12)), c);
+  };
+  const blur = passMat(Fn(() => {
+    const vUv = uv();
+    const o1 = B.step.mul(1.3846), o2 = B.step.mul(3.2308);
+    const c = pick(vUv).mul(0.227)
+      .add(pick(vUv.add(o1)).add(pick(vUv.sub(o1))).mul(0.3162))
+      .add(pick(vUv.add(o2)).add(pick(vUv.sub(o2))).mul(0.0703));
+    return vec4(c, 1);
+  })());
+
+  // ---- one moment added into the motion-blur average ----
+  const A = { w: uniform(1) };
+  const aSrc = texture(rtDof.texture);
+  const acc = passMat(vec4(aSrc.rgb.mul(A.w), 1), { transparent: true, blending: THREE.AdditiveBlending });
+
+  // ---- the finish: whip and zoom smear, bloom, exposure, flash, shoulder, saturation, S-curve, lifted blacks, vignette ----
+  const F = { bloom: uniform(0.5), whip: uniform(0), whipDir: uniform(1), zoom: uniform(0), flash: uniform(0), vig: uniform(0.08), exposure: uniform(1), sat: uniform(1.05) };
+  const fColor = texture(rtDof.texture);
+  const fB = levels.map((l) => texture(l.v.texture));
+  const scene = (p) => fColor.sample(clamp(p, 0.001, 0.999)).rgb;
+  // true colours below 0.9, a soft roll-off above it (after the Khronos neutral curve, without its black offset)
+  const shoulder = (c) => {
+    const p = max(c.r, max(c.g, c.b)).toVar();
+    const np = float(1).sub(float(0.01).div(p.add(0.1).sub(0.9))).toVar();
+    const g = float(1).sub(float(1).div(p.sub(np).mul(0.15).add(1)));
+    return select(p.lessThan(0.9), c, mix(c.mul(np.div(p)), vec3(np), g));
+  };
+  const fin = passMat(Fn(() => {
+    const vUv = uv();
+    const col = scene(vUv).toVar();
+    const mb = max(F.zoom, F.whip);
+    If(mb.greaterThan(0.01), () => {
+      const b = vec3(0).toVar();
+      const rad = vUv.sub(0.5);
+      Loop({ start: int(0), end: int(24), type: 'int', condition: '<' }, ({ i }) => {
+        const f = float(i).div(23);
+        const off = rad.negate().mul(f).mul(0.24).mul(F.zoom).add(vec2(f.sub(0.5).mul(0.42).mul(F.whip).mul(F.whipDir), 0));
+        b.addAssign(scene(vUv.add(off)));
+      });
+      col.assign(mix(col, b.div(24), clamp(mb.mul(1.4), 0, 1)));
+    });
+    const bl = fB[0].sample(vUv).rgb.mul(0.34).add(fB[1].sample(vUv).rgb.mul(0.28)).add(fB[2].sample(vUv).rgb.mul(0.22)).add(fB[3].sample(vUv).rgb.mul(0.16));
+    col.addAssign(bl.mul(F.bloom));
+    col.mulAssign(F.exposure);
+    col.addAssign(vec3(1.0, 0.98, 0.94).mul(F.flash).mul(3)); // white bloom flash between places
+    col.assign(shoulder(col));
+    const luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+    col.assign(mix(vec3(luma), col, F.sat));
+    col.assign(mix(col, col.mul(col).mul(float(3).sub(col.mul(2))), 0.46)); // gentle S-curve: deeper shade, brighter light
+    col.assign(col.mul(0.985).add(0.012)); // lifted blacks: almost nothing below 6%
+    const q = vUv.sub(0.5).mul(vec2(0.9, 1.0));
+    col.mulAssign(mix(float(1).sub(F.vig), 1, smoothstep(0.85, 0.35, length(q))));
+    return vec4(clamp(col, 0, 1), 1); // (linear: the renderer writes it to the sRGB canvas)
+  })());
+
+  const quad = new QuadMesh(dof);
   const pass = (mat, target) => {
     quad.material = mat;
     gl.setRenderTarget(target);
-    gl.render(pscene, pcam);
+    quad.render(gl);
   };
 
   return {
+    target: rt, // (the scene is drawn here: frame.js precompile builds its pipelines for this target)
     // fx: { focus, K, band, bloom, whip, whipDir, zoomBlur, flash, exposure, sat }
     // sub / of: this is moment `sub` of `of` inside the frame's shutter (motion blur); the image is finished after the last
-    render(scene, camera, fx, { sub = 0, of = 1 } = {}) {
+    render(scene3d, camera, fx, { sub = 0, of = 1 } = {}) {
       gl.getDrawingBufferSize(size);
       if (rt.width !== size.x || rt.height !== size.y) {
         rt.setSize(size.x, size.y);
@@ -157,45 +138,41 @@ export function makeToyPost(gl) {
       }
       const k = size.x / 720;
       gl.setRenderTarget(rt);
-      gl.clear();
-      gl.render(scene, camera);
+      gl.render(scene3d, camera);
 
-      const u = dof.uniforms;
-      u.uRes.value.set(size.x, size.y);
-      u.uNear.value = camera.near; u.uFar.value = camera.far;
-      u.uFocus.value = fx.focus; u.uK.value = fx.K * k; u.uMaxR.value = 16 * k; u.uBand.value = fx.band || 0;
+      D.res.value.set(size.x, size.y);
+      D.near.value = camera.near; D.far.value = camera.far;
+      D.focus.value = fx.focus; D.K.value = fx.K * k; D.maxR.value = 16 * k; D.band.value = fx.band || 0;
       pass(dof, rtDof);
       let src = rtDof.texture;
       if (of > 1) {
-        if (sub === 0) { const cc = gl.getClearColor(new THREE.Color()), ca = gl.getClearAlpha(); gl.setRenderTarget(rtAcc); gl.setClearColor(0x000000, 1); gl.clear(); gl.setClearColor(cc, ca); }
-        acc.uniforms.tSrc.value = rtDof.texture;
-        acc.uniforms.uW.value = 1 / of;
         const ac = gl.autoClear;
+        if (sub === 0) { gl.setRenderTarget(rtAcc); gl.setClearColor(0x000000, 1); gl.clear(); }
+        A.w.value = 1 / of;
         gl.autoClear = false; // (each moment adds to the others)
         pass(acc, rtAcc);
         gl.autoClear = ac;
         if (sub < of - 1) return;
         src = rtAcc.texture;
       }
-      fin.uniforms.tColor.value = src;
+      fColor.value = src;
 
       let first = true;
       for (const l of levels) {
-        blur.uniforms.tSrc.value = src;
-        blur.uniforms.uThresh.value = first ? 1.0 : 0;
-        blur.uniforms.uStep.value.set(1 / l.h.width, 0);
+        bSrc.value = src;
+        B.thresh.value = first ? 1.0 : 0;
+        B.step.value.set(1 / l.h.width, 0);
         pass(blur, l.h);
-        blur.uniforms.tSrc.value = l.h.texture;
-        blur.uniforms.uThresh.value = 0;
-        blur.uniforms.uStep.value.set(0, 1 / l.h.height);
+        bSrc.value = l.h.texture;
+        B.thresh.value = 0;
+        B.step.value.set(0, 1 / l.h.height);
         pass(blur, l.v);
         src = l.v.texture;
         first = false;
       }
-      const f = fin.uniforms;
-      f.uBloom.value = fx.bloom ?? 0.5;
-      f.uWhip.value = fx.whip || 0; f.uWhipDir.value = fx.whipDir || 1; f.uZoom.value = fx.zoomBlur || 0; f.uFlash.value = fx.flash || 0;
-      f.uExposure.value = fx.exposure ?? 1; f.uSat.value = fx.sat ?? 1.05;
+      F.bloom.value = fx.bloom ?? 0.5;
+      F.whip.value = fx.whip || 0; F.whipDir.value = fx.whipDir || 1; F.zoom.value = fx.zoomBlur || 0; F.flash.value = fx.flash || 0;
+      F.exposure.value = fx.exposure ?? 1; F.sat.value = fx.sat ?? 1.05;
       pass(fin, null);
     },
   };

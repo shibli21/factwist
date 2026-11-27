@@ -10,6 +10,8 @@
 import * as THREE from 'three';
 import { glow, canvasTex } from './mat.js';
 import { rng } from './parts.js';
+import { MeshBasicNodeMaterial } from 'three/webgpu';
+import { uniform, texture, attribute, vec2, vec4, float, cos, sin, mix, clamp, positionGeometry, modelViewMatrix, cameraProjectionMatrix } from 'three/tsl';
 
 // ---- helpers -------------------------------------------------------------------
 // A repeatable 0..1 number for particle i, channel k.
@@ -65,45 +67,23 @@ const starTex = () => (_star ||= canvasTex(256, 256, (c, w) => {
 }, { srgb: false, aniso: 1 }));
 
 // A batch of camera-facing quads. Each frame: begin(), put(...) per live particle, end().
-const spriteVert = /* glsl */ `
-attribute vec3 iPos;
-attribute vec4 iPar;   // size (m), turn (rad), width / height, unused
-attribute vec4 iCol;   // linear rgb (may exceed 1 so the bloom picks it up) and alpha
-uniform float uPull;
-varying vec2 vUv;
-varying vec4 vCol;
-varying float vUp;
-#include <common>
-#include <fog_pars_vertex>
-void main() {
-  vUv = uv;
-  vCol = iCol;
-  float c = cos(iPar.y), s = sin(iPar.y);
-  vec2 q = position.xy * vec2(iPar.x * iPar.z, iPar.x);
-  vec2 p = vec2(c * q.x - s * q.y, s * q.x + c * q.y);
-  vUp = p.y / max(iPar.x, 1e-5) + 0.5;
-  vec4 mvPosition = modelViewMatrix * vec4(iPos, 1.0);
-  mvPosition.xy += p;
-  mvPosition.z += uPull;   // toward the camera, so a glint is not cut by the surface it sits on
-  gl_Position = projectionMatrix * mvPosition;
-  #include <fog_vertex>
-}`;
-const spriteFrag = /* glsl */ `
-uniform sampler2D uMap;
-uniform float uShade;
-varying vec2 vUv;
-varying vec4 vCol;
-varying float vUp;
-#include <common>
-#include <fog_pars_fragment>
-void main() {
-  float a = texture2D(uMap, vUv).r * vCol.a;
-  if (a < 0.004) discard;
-  // lit from above: the top of a puff is brighter than its underside
-  vec3 col = vCol.rgb * mix(1.0 - uShade, 1.0 + uShade * 0.35, clamp(vUp, 0.0, 1.0));
-  gl_FragColor = vec4(col, a);
-  #include <fog_fragment>
-}`;
+// Each instance: iPos (centre), iPar (size m, turn rad, width / height, unused), iCol (linear rgb, may exceed 1 so the
+// bloom picks it up, and alpha). Lit from above: the top of a puff is brighter than its underside.
+function spriteMat(map, shade, additive, pull) {
+  const u = { uMap: texture(map), uShade: uniform(shade), uPull: uniform(pull) };
+  const m = new MeshBasicNodeMaterial({ transparent: true, depthWrite: false, fog: !additive, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, alphaTest: 0.004 });
+  m.uniforms = u;
+  const par = attribute('iPar', 'vec4'), col = attribute('iCol', 'vec4'), P = positionGeometry;
+  const c = cos(par.y), s = sin(par.y);
+  const q = P.xy.mul(vec2(par.x.mul(par.z), par.x));
+  const p = vec2(c.mul(q.x).sub(s.mul(q.y)), s.mul(q.x).add(c.mul(q.y)));
+  const mv = modelViewMatrix.mul(vec4(attribute('iPos', 'vec3'), 1));
+  m.vertexNode = cameraProjectionMatrix.mul(vec4(mv.xy.add(p), mv.z.add(u.uPull), 1)); // (pulled toward the camera, so a glint is not cut by the surface it sits on)
+  const up = s.mul(P.x).mul(par.z).add(c.mul(P.y)).add(0.5); // (the quad's height in its own turn, 0..1: linear, so it is the same per pixel)
+  const a = u.uMap.r.mul(col.a);
+  m.colorNode = vec4(col.rgb.mul(mix(float(1).sub(u.uShade), u.uShade.mul(0.35).add(1), clamp(up, 0, 1))), a);
+  return m;
+}
 function sprites(max, { map = puffTex(), shade = 0.3, additive = false, order = 6, pull = 0 } = {}) {
   const base = new THREE.PlaneGeometry(1, 1);
   const geo = new THREE.InstancedBufferGeometry();
@@ -115,12 +95,7 @@ function sprites(max, { map = puffTex(), shade = 0.3, additive = false, order = 
   const C = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4);
   for (const a of [P, Q, C]) a.setUsage(THREE.DynamicDrawUsage);
   geo.setAttribute('iPos', P); geo.setAttribute('iPar', Q); geo.setAttribute('iCol', C);
-  const mat = new THREE.ShaderMaterial({
-    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { uMap: { value: null }, uShade: { value: shade }, uPull: { value: pull } }]),
-    vertexShader: spriteVert, fragmentShader: spriteFrag, transparent: true, depthWrite: false, fog: !additive,
-    blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
-  });
-  mat.uniforms.uMap.value = map;
+  const mat = spriteMat(map, shade, additive, pull);
   const mesh = new THREE.Mesh(geo, mat);
   mesh.frustumCulled = false;
   mesh.castShadow = mesh.receiveShadow = false;

@@ -1,6 +1,8 @@
 // "Glossy toy" look, part 2: moods. A mood is the sun, the sky the metal reflects, the haze and the
 // colour stick people take. Values for GOLDEN come from the measured frames (style-study.md, sections C and D).
 import * as THREE from 'three';
+import { MeshBasicNodeMaterial, PMREMGenerator } from 'three/webgpu';
+import { uniform, mix, clamp, smoothstep, max, dot, positionLocal } from 'three/tsl';
 
 export const dir = (azDeg, elDeg) => {
   const a = (azDeg * Math.PI) / 180, e = (elDeg * Math.PI) / 180;
@@ -53,35 +55,22 @@ export const MOOD = {
   },
 };
 
-const skyVert = /* glsl */ `
-varying vec3 vDir;
-void main() {
-  vDir = position;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-}`;
-const skyFrag = /* glsl */ `
-uniform vec3 uTop, uHor, uGnd, uSun, uSunDir;
-uniform float uGlow, uDisc, uGain;
-varying vec3 vDir;
-void main() {
-  vec3 d = normalize(vDir);
-  float h = d.y;
-  vec3 c = mix(uHor, uTop, pow(clamp(h, 0.0, 1.0), 0.5));
-  c = mix(c, uGnd, smoothstep(0.03, -0.14, h));
-  float s = max(dot(d, normalize(uSunDir)), 0.0);
-  c += uSun * (uGlow * pow(s, 9.0) * 0.35 + uGlow * pow(s, 60.0) + uDisc * pow(s, 900.0));
-  gl_FragColor = vec4(c * uGain, 1.0);
-}`;
-
+// The sky: a gradient from the horizon up, the ground colour below it, and a glow and disc round the sun.
 function skyMat(m, forEnv) {
-  return new THREE.ShaderMaterial({
-    uniforms: {
-      uTop: { value: new THREE.Color(m.top) }, uHor: { value: new THREE.Color(m.hor) }, uGnd: { value: new THREE.Color(m.gnd) },
-      uSun: { value: new THREE.Color(m.sun) }, uSunDir: { value: m.sunDir.clone() },
-      uGlow: { value: forEnv ? m.glow : m.glow * 0.3 }, uDisc: { value: forEnv ? m.disc : m.disc * 0.2 }, uGain: { value: forEnv ? 1 : 0.72 }, // the dome you see is a little darker than what the metal reflects
-    },
-    vertexShader: skyVert, fragmentShader: skyFrag, side: THREE.BackSide, depthWrite: false, fog: false,
-  });
+  const u = {
+    uTop: uniform(new THREE.Color(m.top)), uHor: uniform(new THREE.Color(m.hor)), uGnd: uniform(new THREE.Color(m.gnd)),
+    uSun: uniform(new THREE.Color(m.sun)), uSunDir: uniform(m.sunDir.clone()),
+    uGlow: uniform(forEnv ? m.glow : m.glow * 0.3), uDisc: uniform(forEnv ? m.disc : m.disc * 0.2), uGain: uniform(forEnv ? 1 : 0.72), // the dome you see is a little darker than what the metal reflects
+  };
+  const mat = new MeshBasicNodeMaterial({ side: THREE.BackSide, depthWrite: false, fog: false });
+  mat.uniforms = u;
+  const d = positionLocal.normalize(), h = d.y;
+  let c = mix(u.uHor, u.uTop, clamp(h, 0, 1).pow(0.5));
+  c = mix(c, u.uGnd, smoothstep(0.03, -0.14, h));
+  const s = max(dot(d, u.uSunDir.normalize()), 0);
+  c = c.add(u.uSun.mul(u.uGlow.mul(s.pow(9)).mul(0.35).add(u.uGlow.mul(s.pow(60))).add(u.uDisc.mul(s.pow(900)))));
+  mat.colorNode = c.mul(u.uGain);
+  return mat;
 }
 
 // The same mood with the sun somewhere else (each shot can turn the sun to suit its camera). The same mood and angles
@@ -126,7 +115,7 @@ export function envFor(gl, m) {
     fill.position.copy(m.sunDir).multiplyScalar(-40).setY(16);
     fill.lookAt(0, 0, 0);
     s.add(fill);
-    const pm = new THREE.PMREMGenerator(gl);
+    const pm = new PMREMGenerator(gl);
     const rt = pm.fromScene(s, 0.015);
     pm.dispose();
     per.set(m, rt.texture);

@@ -175,10 +175,10 @@ export function buildStation() {
     const sh = F.sheet(typedTex({ head: 'RECORD', sub: 'NAME: PRAWO JAZDY  /  ' + ADDRS[i % ADDRS.length].toUpperCase(), lines: 12, seed: 40 + i }), 0.22, 0.3);
     sh.position.set(0, 0, 0.15);
     hinge.add(sh);
-    flips.push({ hinge, t0: FLIP_T[i] ?? 1e9 });
+    flips.push({ hinge, t0: FLIP_T[i] ?? 1e9, i });
   }
   timed.push((t) => {
-    for (const f of flips) { const k = ease(clamp01((t - f.t0) / 0.2)); f.hinge.rotation.x = -Math.PI * 0.97 * k; f.hinge.position.y = STACK[1] + 0.004 + (k > 0.5 ? 0.03 : 0) + (k > 0 && k < 1 ? 0.03 * Math.sin(k * Math.PI) : 0); }
+    for (const f of flips) { const k = ease(clamp01((t - f.t0) / 0.2)); f.hinge.rotation.x = -Math.PI * 0.97 * k; f.hinge.position.y = STACK[1] + 0.004 + (k > 0.5 ? 0.03 + f.i * 0.0025 : (8 - f.i) * 0.0025) + (k > 0 && k < 1 ? 0.03 * Math.sin(k * Math.PI) : 0); } // (each sheet keeps its own height in either pile: one shared height laid all nine in one plane, and they flickered)
   });
   // phone, mug, ticket books, a tray, a lamp
   const onA = (o, x, z, ry = 0, y = TOP) => { o.position.set(x, y, z); o.rotation.y = ry; g.add(o); return o; };
