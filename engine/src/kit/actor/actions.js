@@ -2,7 +2,7 @@
 // measurements (leg length, arm length, shoulder height), so it works on every skin.
 //
 // Movement   stand  walkTo  runTo  turnTo  sit  kneel  climbTo  fall
-// Hands      point  wave  pickUp  carry  putDown  pour  pullLever  hammer  write   (+ hold, tap, handsOnHips, reach)
+// Hands      point  wave  pickUp  carry  putDown  pour  pullLever  hammer  write   (+ hold, tap, handsOnHips, reach, strokeChin)
 // Reactions  laugh  shrug  flinch  facepalm  cheer  nod  shakeHead  gasp
 // Head/face  lookAt  face(name)  says(dur)       (face and says live on the cursor itself, in timeline.js)
 //
@@ -612,6 +612,15 @@ react('facepalm', 1.4, ['armR', 'head'], (P, w, lt, ctx, o) => {
   P.head[1] += 0.28 * w;
   if (w > 0.5) P._face = 'deadpan';
   if (w > 0.5) P.blink = 1;
+});
+// strokeChin(dur): a hand to the chin (or to the front of a beard: the skin says where, in spec.chin), stroking down it
+react('strokeChin', 1.8, ['armR', 'head'], (P, w, lt, ctx, o) => {
+  const sp = ctx.spec, m = M(sp), c = sp.chin || [0, -0.37 * (sp.headR || m.arm * 0.5) * 2, 0.45 * (sp.headR || m.arm * 0.5) * 2];
+  const stroke = 0.5 - 0.5 * Math.cos(lt * 5.5); // down and up
+  hand(P, sp, 'R', [-m.sx * 0.12, m.headY + P.hip + c[1] - 0.12 * (sp.headR || 0.1) * stroke, sp.head[2] + c[2]], w);
+  P.poleR = [-0.7, -0.7, 0.8]; // the elbow down and forward, so the forearm comes to the chin from in front
+  P.head[0] -= 0.12 * w;
+  if (w > 0.5) P._face = 'think';
 });
 react('cheer', 1.4, ['armL', 'armR', 'body'], (P, w, lt, ctx, o) => {
   const m = M(ctx.spec), b = Math.abs(Math.sin(lt * 9));

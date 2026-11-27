@@ -4,7 +4,7 @@
 // steamer itself; the Union side as navy blue.
 import * as THREE from 'three';
 import { makeStickman } from '@kit/actor';
-import { makeHat } from '@kit/actor/wardrobe.js';
+import { makeHat } from '@kit/actor/outfit.js';
 import { ink, matte, brass, steel, paint, glow, iron } from '@kit/toy/mat.js';
 import { M, G, cyl, rbox, band, lathe } from '@kit/toy/parts.js';
 

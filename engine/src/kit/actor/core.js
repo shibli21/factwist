@@ -77,7 +77,7 @@ export function hangTarget(spec, p, side, out = []) {
   const sx = side === 'L' ? 1 : -1;
   bodyMatrix(spec, p, _m);
   _a.set(sx * spec.shoulder[0], spec.shoulder[1], spec.shoulder[2]).applyMatrix4(_m);
-  out[0] = _a.x + sx * 0.05 * (spec.armUp + spec.armLo);
+  out[0] = _a.x + sx * (spec.hangOut ?? 0.05) * (spec.armUp + spec.armLo); // a skin may hold its arms further out (spec.hangOut)
   out[1] = _a.y - (spec.armUp + spec.armLo) * 0.985;
   out[2] = _a.z + 0.03 * (spec.armUp + spec.armLo) + (p['swing' + side] || 0);
   return out;
@@ -142,7 +142,7 @@ export function makeActor(skin) {
       if (h) tgt.set(h[0], h[1], h[2]);
       else {
         const L = spec.armUp + spec.armLo;
-        tgt.set(J.S[s].x + sx * 0.05 * L, J.S[s].y - L * 0.985, J.S[s].z + 0.03 * L + (p['swing' + s] || 0));
+        tgt.set(J.S[s].x + sx * (spec.hangOut ?? 0.05) * L, J.S[s].y - L * 0.985, J.S[s].z + 0.03 * L + (p['swing' + s] || 0));
       }
       const pl = p['pole' + s];
       pole.set(pl[0], pl[1], pl[2]);

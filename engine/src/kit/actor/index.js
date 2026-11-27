@@ -7,7 +7,8 @@
 //   ...in update(t):  cast.update(t)
 //
 // Every action in actions.js is loaded here, so it is always available on a cue. Add a missing action there, once.
-// Inside: core.js (rig, two-bone IK, pose blending), timeline.js (cues -> pose at any t), face.js, wardrobe.js, skins/.
+// Inside: core.js (rig, two-bone IK, pose blending), timeline.js (cues -> pose at any t), face.js, outfit.js (hats, hair,
+// beards, costumes, sleeves) over wardrobe.js (costume drawings, older hats, glasses), skins/.
 import './actions.js';
 
 export { makeCast, ease, back, antic } from './timeline.js';

@@ -29,7 +29,7 @@ engine/                  ONE Remotion + three.js project for every video
   src/kit/toy/           the Glossy Toy look: mat.js (paint, metal, ink), env.js (moods, sky), post.js,
                          parts.js (props, scatter), fx.js (smoke, dust, sparks), labels.js (pills, x-ray), furniture.js
   src/kit/actor/         the animation framework, one import: `import { makeCast, makeStickman } from '@kit/actor'`
-                         (index.js; inside: core.js, timeline.js, actions.js, face.js, wardrobe.js, skins/)
+                         (index.js; inside: core.js, timeline.js, actions.js, face.js, outfit.js, wardrobe.js, skins/)
   src/gym/               test scenes: stickman sheets, the action reel, the brand pictures
   src/index.jsx          registers every videos/*/video.js and every gym scene automatically
   test/                  `bun test` (actor, camera, world, tools) and `python -m unittest discover -s test` (mix, captions, narrate)

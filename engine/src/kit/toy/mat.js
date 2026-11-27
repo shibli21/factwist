@@ -62,7 +62,10 @@ const charVert = /* glsl */ `
 #include <fog_pars_vertex>
 #include <shadowmap_pars_vertex>
 uniform vec3 uLightDir;
-uniform float uPush;
+uniform float uPush, uBias;
+#ifdef USE_TWIST
+uniform vec3 uTwist; // angle, the height it starts at, the height it is whole at
+#endif
 varying vec3 vWN;
 varying vec2 vUv;
 void main() {
@@ -70,7 +73,18 @@ void main() {
   #include <beginnormal_vertex>
   #include <defaultnormal_vertex>
   #include <begin_vertex>
+  #ifdef USE_TWIST
+    { // turned about the upright axis, more with depth below uTwist.y: a long beard that stays hanging in front of the chest while the head turns
+      float k = clamp((uTwist.y - transformed.y) / (uTwist.y - uTwist.z), 0.0, 1.0); k = k * k * (3.0 - 2.0 * k);
+      float ta = uTwist.x * k, tc = cos(ta), ts = sin(ta);
+      transformed.xz = vec2(tc * transformed.x + ts * transformed.z, -ts * transformed.x + tc * transformed.z);
+    }
+  #endif
   #include <project_vertex>
+  #ifdef USE_BIAS
+    mvPosition.xyz += normalize(-mvPosition.xyz) * uBias; // drawn nearer the camera, like a hull's bias
+    gl_Position = projectionMatrix * mvPosition;
+  #endif
   vec4 worldPosition = modelMatrix * vec4(transformed, 1.0);
   vWN = normalize(mat3(modelMatrix) * objectNormal);
   // sample the shadow map from a point pushed out of the body toward the light, so a character never shadows itself
@@ -98,6 +112,9 @@ void main() {
   vec3 base = uColor;
   #ifdef USE_MAP2
     vec4 tx = texture2D(uMap, vUv);
+    #ifdef USE_CUT
+      if (tx.a < 0.5) discard; // a painted shape (a moustache) on a clear patch
+    #endif
     base *= tx.rgb;
   #endif
   float ndl = dot(normalize(vWN), uLightDir);
@@ -110,14 +127,15 @@ void main() {
 }`;
 
 // Flat two-tone character surface. `tone` is the dark band as a share of the lit one (0.92 measured).
-export function charMat({ color = '#ffffff', map = null, tone = 0.92, edge = -0.25, push = 0.7, side = THREE.FrontSide } = {}) {
+export function charMat({ color = '#ffffff', map = null, tone = 0.92, edge = -0.25, push = 0.7, side = THREE.FrontSide, bias = 0, cutout = false, twist = null } = {}) {
   const m = new THREE.ShaderMaterial({
     uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.lights, THREE.UniformsLib.fog, {
-      uColor: { value: new THREE.Color(color) }, uTone: { value: tone }, uEdge: { value: edge }, uPush: { value: push }, uMap: { value: null },
+      uColor: { value: new THREE.Color(color) }, uTone: { value: tone }, uEdge: { value: edge }, uPush: { value: push }, uBias: { value: bias }, uMap: { value: null },
     }]),
     vertexShader: charVert, fragmentShader: charFrag, lights: true, fog: true, side,
-    defines: map ? { USE_MAP2: 1 } : {},
+    defines: { ...(map ? { USE_MAP2: 1 } : {}), ...(bias ? { USE_BIAS: 1 } : {}), ...(cutout ? { USE_CUT: 1 } : {}), ...(twist ? { USE_TWIST: 1 } : {}) },
   });
+  if (twist) m.uniforms.uTwist = { value: new THREE.Vector3(0, twist[0], twist[1]) }; // twist: [the height it starts at, the height it is whole at]
   m.uniforms.uMap.value = map; // UniformsUtils.merge clones values, so textures and the shared uniforms go in afterwards
   m.uniforms.uLightDir = CHAR.uLightDir;
   m.uniforms.uTint = CHAR.uTint;
@@ -134,10 +152,27 @@ const hullVert = /* glsl */ `
 #include <common>
 #include <fog_pars_vertex>
 uniform float uThick, uBias;
+#ifdef USE_TWIST
+uniform vec3 uTwist;
+#endif
+#ifdef USE_FADE
+uniform vec2 uFade;
+#endif
 void main() {
   vec3 transformed = position + normalize(normal) * uThick;
+  #ifdef USE_TWIST
+    { // turned about the upright axis, more with depth below uTwist.y: a long beard that stays hanging in front of the chest while the head turns
+      float k = clamp((uTwist.y - transformed.y) / (uTwist.y - uTwist.z), 0.0, 1.0); k = k * k * (3.0 - 2.0 * k);
+      float ta = uTwist.x * k, tc = cos(ta), ts = sin(ta);
+      transformed.xz = vec2(tc * transformed.x + ts * transformed.z, -ts * transformed.x + tc * transformed.z);
+    }
+  #endif
   vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0);
-  mvPosition.xyz += normalize(-mvPosition.xyz) * uBias;
+  float bias = uBias;
+  #ifdef USE_FADE
+    bias *= 1.0 - smoothstep(uFade.x, uFade.y, position.y); // a head's line comes forward over its collar, not over its hat
+  #endif
+  mvPosition.xyz += normalize(-mvPosition.xyz) * bias;
   gl_Position = projectionMatrix * mvPosition;
   #include <fog_vertex>
 }`;
@@ -149,10 +184,11 @@ void main() {
   gl_FragColor = vec4(uColor, 1.0);
   #include <fog_fragment>
 }`;
-export function hullMat(thick, bias = 0) {
-  return memo('hull' + thick.toFixed(4) + '_' + bias.toFixed(4), () => new THREE.ShaderMaterial({
-    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { uColor: { value: new THREE.Color(INK) }, uThick: { value: thick }, uBias: { value: bias } }]),
-    vertexShader: hullVert, fragmentShader: hullFrag, side: THREE.BackSide, fog: true,
+// fade = [y0, y1] (the mesh's own y): the bias is whole below y0 and gone above y1.
+export function hullMat(thick, bias = 0, fade = null) {
+  return memo('hull' + thick.toFixed(4) + '_' + bias.toFixed(4) + (fade ? '_' + fade.map((v) => v.toFixed(4)).join('_') : ''), () => new THREE.ShaderMaterial({
+    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { uColor: { value: new THREE.Color(INK) }, uThick: { value: thick }, uBias: { value: bias }, uFade: { value: new THREE.Vector2(...(fade || [0, 1])) } }]),
+    vertexShader: hullVert, fragmentShader: hullFrag, side: THREE.BackSide, fog: true, defines: fade ? { USE_FADE: 1 } : {},
   }));
 }
 // Geometry for a hull: same shape with normals averaged across hard edges, so the line never splits at a corner.

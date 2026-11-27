@@ -18,10 +18,10 @@ The look is matched to one video, Segment Zero's train Short, measured in `resea
 
 ## The people
 
-- **Build** (measured, in head diameters D): head 1.0, torso 0.8 tall by 0.77 wide, legs 1.0, arms 1.0, no neck. Limbs are ink lines 0.03 D thick: one sharp elbow, knee-less legs that are straight when standing and bow into one arc to sit, kneel, climb or run. Ball hands, dash feet.
+- **Build** (measured, in head diameters D): head 1.0, torso 0.8 tall by 0.77 wide, legs 1.0, arms 1.0, no neck. Limbs are ink lines 0.03 D thick: one sharp elbow, knee-less legs that are straight when standing and bow into one arc to sit, kneel, climb or run. Ball hands. Arms wear inked sleeves in the costume's cloth (short sleeves on a plain shirt or a work shirt), and feet wear shoes or boots.
 - **Shading:** two flat tones (the dark one about 0.92 of the lit one) that take the colour of the scene light. Ink line `#130c10`, about 3% of D, on head, torso, hats and held props.
-- **Face:** ink features on the head that slide as it turns. 13 named expressions in `face.js`; the default is half-lidded. Expressions swap in one frame.
-- **Costume** is drawn onto the torso (`wardrobe.js`: plain, suit, uniform, overalls, flight, labcoat, robe, dress: a printed dress under a cardigan). `wrinkles: true` gives an old face (crow's feet, smile lines). Hats, goggles and glasses are modelled, shaded objects with the ink line.
+- **Face:** bold ink features on the head that slide as it turns (`face.js`, approved 2026-11-27): thick curved lids with the pupil tucked under them, brows always drawn (they carry the attitude), open mouths with a dark inside, teeth and tongue, round eyes with an iris and a highlight, a blue sweat drop on worry or shock. 14 named expressions; the default (`calm`) is half-lidded with a small smile. Expressions swap in one frame. Pick the expression for the words it lands on: a laugh on a line about worry reads as a mistake.
+- **Costume** is drawn onto the torso with collars, plackets, pockets, stitching and a back (`outfit.js` over the drawings in `wardrobe.js`: plain, suit, uniform, overalls, worker, waistcoat, flight, labcoat, robe, dress). `wrinkles: true` gives an old face (crow's feet, smile lines). Hats, hair, beards, goggles and glasses are modelled, shaded objects with the ink line, with real depth: a hand in front of a beard is in front of it.
 - **Motion:** a scissor walk on straight legs, a lean of the whole body for emphasis, no squash and stretch. Added on top: blinks, a little anticipation and overshoot on gestures, trailing scarf tails, mouth flaps on a spoken line (`.says()`).
 - **Size in frame:** 35 to 50% of frame height when they act; 24% in a wide.
 

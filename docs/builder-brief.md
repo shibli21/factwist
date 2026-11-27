@@ -48,7 +48,7 @@ The narration is limited to 10 Gemini requests a day, so a builder may start bef
    `places/office.js` (an interior with seated people), `places/sky.js`, `places/reveal.js` (the mechanism cutaway:
    `xray`, labels), `bomber.js` (a hero prop with 8+ kinds of small part), `sounds.py`, `script.md`, `youtube.md`.
 3. The kit: `engine/src/kit/toy/` (`mat.js`, `parts.js`, `env.js`, `fx.js`, `labels.js`, `furniture.js`),
-   `engine/src/kit/actor/` (`index.js`, `timeline.js`, `actions.js`, `face.js`, `wardrobe.js`, `skins/stick.js`),
+   `engine/src/kit/actor/` (`index.js`, `timeline.js`, `actions.js`, `face.js`, `outfit.js`, `wardrobe.js`, `skins/stick.js`),
    `engine/src/kit/stage/` (`world.js`, `flight.js`).
 4. Your video: `breakdown.md` if it has one (it is the plan), `voiceover.txt`, `sentence_times.json`.
 
@@ -70,8 +70,12 @@ The narration is limited to 10 Gemini requests a day, so a builder may start bef
    - World: hero prop with 8+ kinds of small part and trim; three depth layers; 12+ dressing props; textured ground
      with scatter; a `MOOD` from `env.js` with `sunAt`; depth of field (`focus`/`focusOn`, `K`, `band`); effects from
      `fx.js`; `signTex` signs for places, dates and names; pill labels on their words.
-   - People: `makeStickman` with `costume` (plain, suit, uniform, overalls, flight, labcoat, with colours), `hat`
-     (peaked, cap, flight, fedora, helmet, topper), `hair`, `hairColor`, `glasses`, `moustache`, `scarf`. One line per
+   - People: `makeStickman` with `costume` (plain, suit, uniform, overalls, worker, waistcoat, flight, labcoat, robe,
+     dress, with colours), `hat` (cap, flat, peaked, fedora, topper, bowler, turban, helmet, flight, shako, welder,
+     fireman, straw), `hair` (side, short, bun, tuft, curly, long, balding, bald), `hairColor`, `sideburns`, `glasses`,
+     `moustache` (true, a colour, or `{ style: handlebar | walrus | chevron | pencil, color }`), `beard` (full, long,
+     goatee), `wrinkles`, `scarf`. Sleeves and shoes come with every figure (`boots: colour`, `shoes: colour`, or
+     `sleeves: false` / `shoes: false` to leave them off). The options are listed at the top of `skins/stick.js`. One line per
      action, timed to `W`. 35 to 50% of frame height when they act. The face visible at its line, `.says(dur)` on a
      spoken line. Walk people in and out; nothing pops inside a flight.
    - Everything is a pure function of `t`: no `Math.random`, clocks or per-frame accumulation.

@@ -1,25 +1,26 @@
-// Wardrobe: costume textures drawn onto the bean torso, hair, and hats and glasses built as real shaded 3D
-// objects with the ink line added. Every size is given in head radii (R) or head diameters (D).
+// Wardrobe basics: the costume drawings (PAINT, finished into textures by outfit.js), the drawing and modelling helpers
+// outfit.js builds with, the hats not yet remodelled there (HATS), and glasses. A stickman's hats, hair, beards,
+// costume textures and sleeves come from outfit.js. Every size is given in head radii (R) or head diameters (D).
 import * as THREE from 'three';
-import { INK, BRASS, canvasTex, charMat, matte, paint, metal, glass, ink } from '../toy/mat.js';
+import { INK, BRASS, canvasTex, matte, paint, metal, glass, ink } from '../toy/mat.js';
 
 // ---- costumes ---------------------------------------------------------------
 // Canvas is 1536 x 512 wrapped once round the torso. x = 768 is the middle of the chest, x = 0 / 1536 the back seam.
 // y = 0 is the top of the torso (under the chin), y = 512 the bottom. About 640 px per head diameter at the belly.
-const CW = 1536, CH = 512, MID = 768;
+export const CW = 1536, CH = 512, MID = 768;
 const LINE = '#1a1216';
-const line = (c, w = 6) => { c.strokeStyle = LINE; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; };
-const dot = (c, x, y, r, fill, stroke = true) => {
+export const line = (c, w = 6) => { c.strokeStyle = LINE; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; };
+export const dot = (c, x, y, r, fill, stroke = true) => {
   c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fillStyle = fill; c.fill();
   if (stroke) { line(c, 4); c.stroke(); }
 };
-const poly = (c, pts, fill, stroke = 6) => {
+export const poly = (c, pts, fill, stroke = 6) => {
   c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath();
   if (fill) { c.fillStyle = fill; c.fill(); }
   if (stroke) { line(c, stroke); c.stroke(); }
 };
 
-const PAINT = {
+export const PAINT = {
   plain(c, o) {
     c.fillStyle = o.color || '#00ab98'; c.fillRect(0, 0, CW, CH);
     for (const y of [150, 250, 350]) dot(c, MID, y, 13, o.button || '#fbf7ee');
@@ -191,67 +192,77 @@ const PAINT = {
     for (const s of [-1, 1]) poly(c, [[MID, 6], [MID + s * 20, 4], [MID + s * 120, 8], [MID + s * 132, 62], [MID + s * 96, 104], [MID + s * 30, 96]], o.collar || '#fbf7ee', 5);
     dot(c, MID, 132, 16, o.brooch || BRASS);
   },
+  // a working man's collared shirt with braces, a belt, a chest pocket with a pencil, rolled seams and stitching
+  // (proposal, 2026-11-26). o: { shirt, braces, belt, check (a second colour for a check pattern, or false) }
+  worker(c, o) {
+    const shirt = o.shirt || '#7c9a3c', braces = o.braces || '#5a3a24', check = o.check === undefined ? shadeHex(shirt, -0.06) : o.check;
+    c.fillStyle = shirt; c.fillRect(0, 0, CW, CH);
+    if (check) { c.fillStyle = check; c.globalAlpha = 0.5; for (let x = 0; x < CW; x += 64) c.fillRect(x, 0, 22, CH); for (let y = 0; y < CH; y += 64) c.fillRect(0, y, CW, 22); c.globalAlpha = 1; }
+    // collar points and the button placket
+    for (const s of [-1, 1]) poly(c, [[MID, 0], [MID + s * 130, 0], [MID + s * 120, 70], [MID + s * 30, 96]], shadeHex(shirt, 0.06), 5);
+    line(c, 5); c.beginPath(); c.moveTo(MID, 90); c.lineTo(MID, CH); c.stroke();
+    for (const y of [140, 220, 300]) dot(c, MID + 18, y, 9, '#efe6cf');
+    // chest pocket with a pencil standing in it
+    poly(c, [[MID + 150, 130], [MID + 172, 150], [MID + 168, 64], [MID + 156, 52], [MID + 144, 64]], '#e6b93c', 3);
+    poly(c, [[MID + 110, 140], [MID + 240, 134], [MID + 236, 236], [MID + 116, 242]], shadeHex(shirt, 0.04), 5);
+    c.setLineDash([10, 9]); line(c, 3); c.beginPath(); c.moveTo(MID + 124, 154); c.lineTo(MID + 228, 148); c.stroke(); c.setLineDash([]);
+    // braces over the shoulders, with brass clips
+    for (const s of [-1, 1]) {
+      poly(c, [[MID + s * 64, 0], [MID + s * 120, 0], [MID + s * 150, 380], [MID + s * 96, 380]], braces, 5);
+      c.fillStyle = BRASS; c.fillRect(MID + s * 123 - 22, 344, 44, 30); line(c, 4); c.strokeRect(MID + s * 123 - 22, 344, 44, 30);
+      poly(c, [[MID + s * 560, 0], [MID + s * 616, 0], [MID + s * 640, 380], [MID + s * 584, 380]], braces, 5); // the back straps
+    }
+    // belt with a buckle and stitched trouser top below it
+    c.fillStyle = o.belt || '#3a2a20'; c.fillRect(0, 380, CW, 44);
+    line(c, 5); c.beginPath(); c.moveTo(0, 380); c.lineTo(CW, 380); c.moveTo(0, 424); c.lineTo(CW, 424); c.stroke();
+    c.fillStyle = BRASS; c.fillRect(MID - 30, 372, 60, 60); line(c, 5); c.strokeRect(MID - 30, 372, 60, 60);
+    c.fillStyle = o.trousers || '#5a5560'; c.fillRect(0, 424, CW, 88);
+    line(c, 5); c.beginPath(); c.moveTo(0, 424); c.lineTo(CW, 424); c.stroke();
+  },
+  // a gentleman's shirt, waistcoat with a watch chain, bow tie and welt pockets (proposal, 2026-11-26)
+  // o: { vest, shirt, tie, chain }
+  waistcoat(c, o) {
+    const vest = o.vest || '#7a2e3a', shirt = o.shirt || '#f4efe2';
+    c.fillStyle = shirt; c.fillRect(0, 0, CW, CH);
+    c.strokeStyle = shadeHex(shirt, -0.08); c.lineWidth = 3;
+    for (let x = 0; x < CW; x += 26) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, CH); c.stroke(); } // fine shirt stripes
+    // the waistcoat: two fronts meeting in a V, pointed tips at the bottom
+    for (const s of [-1, 1]) poly(c, [[MID + s * 120, 0], [MID + s * 780, 0], [MID + s * 780, CH], [MID + s * 4, CH], [MID + s * 4, 190]], vest, 6);
+    c.fillStyle = shadeHex(vest, -0.05);
+    for (const x of [MID - 330, MID + 330]) c.fillRect(x - 12, 0, 24, CH); // side seams
+    for (const y of [230, 300, 370, 440]) dot(c, MID, y, 13, BRASS);
+    // the back: a lighter satin panel between the side seams, and a cinch strap with a buckle
+    for (const [x0, w] of [[0, MID - 342], [MID + 342, CW - MID - 342]]) { c.fillStyle = shadeHex(vest, 0.07); c.fillRect(x0, 0, w, CH); }
+    line(c, 5); for (const x of [MID - 342, MID + 342]) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, CH); c.stroke(); }
+    for (const [x0, w] of [[0, 240], [CW - 240, 240]]) { c.fillStyle = shadeHex(vest, -0.06); c.fillRect(x0, 318, w, 34); line(c, 4); c.strokeRect(x0 - 6, 318, w + 12, 34); }
+    c.fillStyle = BRASS; for (const x0 of [0, CW - 26]) c.fillRect(x0, 310, 26, 50);
+    for (const s of [-1, 1]) { line(c, 6); c.beginPath(); c.moveTo(MID + s * 120, 330); c.lineTo(MID + s * 240, 324); c.stroke(); } // welt pockets
+    // the watch chain from a button to the right pocket
+    c.strokeStyle = o.chain || '#e6b93c'; c.lineWidth = 7; c.setLineDash([10, 6]);
+    c.beginPath(); c.moveTo(MID, 300); c.quadraticCurveTo(MID + 110, 380, MID + 200, 326); c.stroke(); c.setLineDash([]);
+    // collar and bow tie
+    for (const s of [-1, 1]) poly(c, [[MID, 6], [MID + s * 120, 0], [MID + s * 104, 92], [MID + s * 24, 100]], '#ffffff', 5);
+    const tie = o.tie || '#1e1c22';
+    // (low enough to sit on the chest: higher, on the bean's narrow top, it squeezes into a scribble off-front)
+    poly(c, [[MID, 112], [MID - 84, 72], [MID - 84, 158], [MID, 118], [MID + 84, 158], [MID + 84, 72]], tie, 5);
+    dot(c, MID, 115, 17, tie);
+  },
 };
-function shadeHex(hex, amt) {
+export function shadeHex(hex, amt) {
   const c = new THREE.Color(hex);
   c.offsetHSL(0, 0, amt);
   return '#' + c.getHexString();
 }
-const costumeCache = new Map();
-export function costumeTex(kind = 'plain', o = {}) {
-  const k = kind + JSON.stringify(o);
-  if (!costumeCache.has(k)) costumeCache.set(k, canvasTex(CW, CH, (c) => (PAINT[kind] || PAINT.plain)(c, o)));
-  return costumeCache.get(k);
-}
-
-// ---- hair -------------------------------------------------------------------
-// A cap of hair slightly proud of the head, so its edge reads as an ink line.
-// accent: a second colour for the swept fringe of the 'side' style
-export function makeHair(R, style = 'side', color = '#5b3a26', lineW = 0.02, accent = null) {
-  const g = new THREE.Group();
-  if (style === 'bald' || style === 'none') return g;
-  const mat = charMat({ color, tone: 0.86 });
-  const cap = (theta, rx, rz, ry = 0, k = 1.035, m2 = mat) => {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(R * k, 36, 18, 0, 6.2832, 0, theta), m2);
-    m.rotation.set(rx, ry, rz);
-    m.castShadow = true;
-    ink(m, lineW, R * 0.4);
-    g.add(m);
-    return m;
-  };
-  if (style === 'side') {
-    cap(1.18, -0.62, 0.3);
-    cap(0.5, 0.25, -0.75, 0, 1.06, accent ? charMat({ color: accent, tone: 0.86 }) : mat); // the swept fringe
-  } else if (style === 'short') cap(1.12, -0.55, 0);
-  else if (style === 'bun') {
-    cap(1.2, -0.6, 0);
-    const b = new THREE.Mesh(new THREE.SphereGeometry(R * 0.34, 20, 14), mat);
-    b.position.set(0, R * 0.8, -R * 0.7);
-    ink(b, lineW, 0);
-    g.add(b);
-  } else if (style === 'tuft') {
-    cap(0.85, -0.5, 0.15);
-    for (let i = 0; i < 3; i++) {
-      const s = new THREE.Mesh(new THREE.ConeGeometry(R * 0.11, R * 0.5, 8), mat);
-      s.position.set((i - 1) * R * 0.2, R * 1.14, R * 0.05);
-      s.rotation.z = -(i - 1) * 0.4 - 0.2;
-      ink(s, lineW, 0);
-      g.add(s);
-    }
-  }
-  return g;
-}
-
-// ---- hats and glasses: modelled, physically shaded, inked ---------------------
-const lathe = (pts, R, seg = 40) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(Math.max(r, 0.0001) * R, y * R)), seg);
-function part(geo, mat, lineW, bias = 0) {
+// ---- modelling helpers, the older hats and glasses: modelled, physically shaded, inked ---------------------
+export const lathe = (pts, R, seg = 40) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(Math.max(r, 0.0001) * R, y * R)), seg);
+export function part(geo, mat, lineW, bias = 0) {
   const m = new THREE.Mesh(geo, mat);
   m.castShadow = true;
   m.receiveShadow = true;
   if (lineW) ink(m, lineW, bias);
   return m;
 }
-function visor(R, r0, r1, half, thick) {
+export function visor(R, r0, r1, half, thick) {
   const s = new THREE.Shape();
   s.absarc(0, 0, r1 * R, -half, half, false);
   s.absarc(0, 0, r0 * R, half, -half, true);
@@ -260,7 +271,7 @@ function visor(R, r0, r1, half, thick) {
   g.rotateY(-Math.PI / 2); // forward = +z
   return g;
 }
-function goggles(R, lineW) {
+export function goggles(R, lineW) {
   const g = new THREE.Group();
   for (const s of [-1, 1]) {
     const rim = part(new THREE.TorusGeometry(R * 0.2, R * 0.055, 12, 28), metal(BRASS, 0.22), lineW);
@@ -278,53 +289,8 @@ function goggles(R, lineW) {
   return g;
 }
 
+// The hats outfit.js has not remodelled (it lifts them clear of the brows). Make one with outfit.js's makeHat.
 export const HATS = {
-  // officer's peaked cap: flared crown, coloured band, glossy visor, brass badge
-  peaked(R, o, lw) {
-    const g = new THREE.Group(), cloth = o.color || '#646b3e';
-    g.add(part(lathe([[0.95, 0.3], [0.95, 0.62], [1.3, 0.92], [1.27, 1.0], [0.9, 1.1], [0, 1.13]], R), matte(cloth, 0.82), lw));
-    const band = part(new THREE.CylinderGeometry(R * 0.975, R * 0.975, R * 0.24, 40, 1, true), matte(o.band || '#3d3f24', 0.7), 0);
-    band.position.y = R * 0.46;
-    g.add(band);
-    const v = part(visor(R, 0.9, 1.36, 0.8, 0.035), matte('#17161c', 0.42), lw);
-    v.position.set(0, R * 0.36, R * 0.02);
-    v.rotation.x = 0.16;
-    g.add(v);
-    const badge = part(new THREE.SphereGeometry(R * 0.13, 16, 12), metal(BRASS, 0.2), lw * 0.7);
-    badge.scale.set(1, 1.25, 0.5);
-    badge.position.set(0, R * 0.76, R * 1.08);
-    g.add(badge);
-    const strap = part(new THREE.TorusGeometry(R * 0.95, R * 0.022, 6, 24, 2.1), metal(BRASS, 0.25), 0);
-    strap.rotation.set(Math.PI / 2, 0, Math.PI / 2 - 1.05);
-    strap.position.y = R * 0.38;
-    g.add(strap);
-    g.rotation.x = -0.05;
-    g.position.y = R * 0.06;
-    return g;
-  },
-  // soft work cap with a short bill
-  cap(R, o, lw) {
-    const g = new THREE.Group(), cloth = o.color || '#3a4c7c';
-    g.add(part(lathe([[1.0, 0.3], [1.06, 0.5], [1.02, 0.82], [0.72, 1.06], [0.3, 1.14], [0, 1.15]], R), matte(cloth, 0.85), lw));
-    const band = part(new THREE.CylinderGeometry(R * 1.035, R * 1.01, R * 0.14, 40, 1, true), matte(o.band || '#8a5a2a', 0.6), 0);
-    band.position.y = R * 0.38;
-    g.add(band);
-    const v = part(visor(R, 0.7, 1.4, 0.72, 0.04), matte(shadeHex(cloth, -0.05), 0.7), lw);
-    v.position.set(0, R * 0.36, R * 0.22);
-    v.rotation.x = 0.3;
-    g.add(v);
-    const btn = part(new THREE.SphereGeometry(R * 0.07, 10, 8), matte(shadeHex(cloth, -0.06), 0.8), lw * 0.6);
-    btn.position.y = R * 1.16;
-    g.add(btn);
-    if (o.goggles) {
-      const gg = goggles(R, lw * 0.7);
-      gg.position.set(0, R * 0.66, R * 1.13);
-      gg.rotation.x = -0.2;
-      g.add(gg);
-    }
-    g.rotation.x = -0.2;
-    return g;
-  },
   // leather flying helmet with goggles pushed up
   flight(R, o, lw) {
     const g = new THREE.Group(), leather = o.color || '#5e3a22';
@@ -341,23 +307,6 @@ export const HATS = {
     gg.position.set(0, R * 0.64, R * 0.86);
     gg.rotation.x = -0.6;
     g.add(gg);
-    return g;
-  },
-  // 1940s fedora
-  fedora(R, o, lw) {
-    const g = new THREE.Group(), felt = o.color || '#6a5a4a';
-    g.add(part(lathe([[1.7, 0.36], [1.72, 0.4], [0.98, 0.46], [0.94, 0.9], [0.8, 1.14], [0.4, 1.2], [0, 1.16]], R), matte(felt, 0.85), lw));
-    const band = part(new THREE.CylinderGeometry(R * 0.955, R * 0.99, R * 0.16, 40, 1, true), matte(o.band || '#2a2420', 0.6), 0);
-    band.position.y = R * 0.55;
-    g.add(band);
-    g.rotation.x = -0.16;
-    return g;
-  },
-  // steel helmet
-  helmet(R, o, lw) {
-    const g = new THREE.Group();
-    g.add(part(lathe([[1.34, 0.26], [1.36, 0.3], [1.1, 0.42], [1.04, 0.8], [0.74, 1.1], [0.3, 1.2], [0, 1.21]], R), paint(o.color || '#5c6540', { roughness: 0.5, clearcoat: 0.3 }), lw));
-    g.rotation.x = -0.1;
     return g;
   },
   // 1830s bell-topped shako: tall felt crown wider at the top, glossy visor, brass plate, chin chain, ball tuft
@@ -386,24 +335,6 @@ export const HATS = {
     g.add(tuft);
     g.rotation.x = -0.06;
     g.position.y = R * 0.04;
-    return g;
-  },
-  // wrapped cloth turban: a soft crown with three tilted wraps and a knot at the front (added for 011, old Persia)
-  // o: { color, wrap (the wraps' colour), knot }
-  turban(R, o, lw) {
-    const g = new THREE.Group(), cloth = o.color || '#efe4cc', wrap = o.wrap || cloth;
-    g.add(part(lathe([[1.0, 0.2], [1.1, 0.45], [1.15, 0.8], [1.06, 1.15], [0.78, 1.42], [0.32, 1.56], [0, 1.57]], R), matte(cloth, 0.9), lw));
-    [[0.4, 1.1, 0.1], [0.74, 1.13, -0.13], [1.06, 1.0, 0.15]].forEach(([y, r, tilt]) => {
-      const w = part(new THREE.TorusGeometry(R * r, R * 0.1, 10, 36), matte(wrap, 0.9), lw * 0.8);
-      w.rotation.set(Math.PI / 2 + tilt, 0, tilt * 0.5);
-      w.position.y = R * y;
-      g.add(w);
-    });
-    const knot = part(new THREE.SphereGeometry(R * 0.17, 14, 10), matte(o.knot || wrap, 0.85), lw * 0.7);
-    knot.scale.set(1.1, 0.8, 0.6);
-    knot.position.set(0, R * 0.76, R * 1.17);
-    g.add(knot);
-    g.rotation.x = -0.08;
     return g;
   },
   // welder's helmet (added for 015): a headband and a dark shield with a smoked window, hinged at the temples.
@@ -453,16 +384,6 @@ export const HATS = {
     g.rotation.x = -0.06;
     return g;
   },
-  // top hat
-  topper(R, o, lw) {
-    const g = new THREE.Group();
-    g.add(part(lathe([[1.5, 0.42], [1.52, 0.46], [0.9, 0.5], [0.86, 1.5], [0.94, 1.9], [0, 1.9]], R), paint(o.color || '#1d1c24', { roughness: 0.35 }), lw));
-    const band = part(new THREE.CylinderGeometry(R * 0.89, R * 0.91, R * 0.18, 40, 1, true), matte(o.band || '#7c2530', 0.5), 0);
-    band.position.y = R * 0.6;
-    g.add(band);
-    g.rotation.x = -0.1;
-    return g;
-  },
   // wide-brimmed straw hat (a 19th-century captain's or planter's hat): woven straw, a low round crown, a dark band
   // (added for 041). o: { color (straw), band }
   straw(R, o, lw) {
@@ -480,29 +401,26 @@ export const HATS = {
     return g;
   },
 };
-export function makeHat(R, kind, o = {}, lineW = 0.02) {
-  if (!kind || kind === 'none' || !HATS[kind]) return null;
-  return HATS[kind](R, o, lineW);
-}
 
-// Round wire glasses sitting on the face at the eyes.
+const FLAT_LENS = new THREE.MeshBasicMaterial({ color: '#e9f1ee', transparent: true, opacity: 0.3, depthWrite: false });
+// Round wire glasses sitting on the face at the eyes, their arms going back to the ears. o: { color, yaw, pitch }
 export function makeGlasses(R, o = {}, lineW = 0.012) {
   const g = new THREE.Group();
   const mat = o.color ? metal(o.color, 0.3) : new THREE.MeshBasicMaterial({ color: INK });
-  const yaw = 0.29, pitch = -0.09, r = R * 1.02;
+  const yaw = o.yaw ?? 0.285, pitch = o.pitch ?? -0.08, r = R * 1.02;
   for (const s of [-1, 1]) {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(R * 0.215, lineW * 0.9, 8, 30), mat);
     const d = new THREE.Vector3(Math.sin(s * yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(s * yaw) * Math.cos(pitch));
     ring.position.copy(d).multiplyScalar(r);
     ring.lookAt(d.clone().multiplyScalar(r * 2));
-    const lens = new THREE.Mesh(new THREE.CircleGeometry(R * 0.21, 24), glass('#d8eef6', 0.22));
-    ring.add(lens);
+    // (a faint flat tint: glass picks up the sky, and the two lenses come out different colours)
+    ring.add(new THREE.Mesh(new THREE.CircleGeometry(R * 0.21, 24), FLAT_LENS));
     g.add(ring);
-    const arm = new THREE.Mesh(new THREE.CylinderGeometry(lineW * 0.8, lineW * 0.8, R * 0.75, 6), mat);
-    arm.rotation.x = Math.PI / 2;
-    arm.position.set(s * R * 0.9, R * Math.sin(pitch) + R * 0.02, R * 0.42);
-    arm.rotation.y = 0;
-    g.add(arm);
+    // the arm follows the head round from the lens's outer edge back to the ear
+    const pts = [];
+    const ap = pitch + 0.08; // (a little above the middle of the rims, clear of a half-closed lid's line)
+    for (let i = 0; i <= 10; i++) { const a = s * (yaw + 0.2 + (1.52 - yaw - 0.2) * (i / 10)); pts.push(new THREE.Vector3(Math.sin(a) * Math.cos(ap), Math.sin(ap), Math.cos(a) * Math.cos(ap)).multiplyScalar(R * 0.997)); } // (its top just under the hair's surface: the arm tucks under the hair, and shows on bare skin)
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, lineW * 0.5, 5), mat)); // slimmer than the rims
   }
   const bridge = new THREE.Mesh(new THREE.TorusGeometry(R * 0.085, lineW * 0.8, 6, 12, Math.PI), mat);
   bridge.position.set(0, R * Math.sin(pitch) + R * 0.03, r * 0.985);
