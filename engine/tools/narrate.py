@@ -91,12 +91,15 @@ def story_start(words, script, direction="", n=5):
     return max(0.0, words[at]["s"] - 0.05)
 
 
-def pace_factor(n_words, spoken, wpm=185, slack=0.05):
-    """How much to speed the take up: 1.0 unless it is more than `slack` slower than `wpm` (then at most x1.3)."""
+def pace_factor(n_words, spoken, wpm=185, slack=0.05, max_wpm=0):
+    """How much to change the take's tempo: 1.0 unless it is more than `slack` slower than `wpm` (then sped up, at most
+    x1.3), or faster than `max_wpm` (then slowed to it, at most to x0.8). max_wpm 0 never slows down."""
     natural = n_words / spoken
     target = wpm / 60
     if wpm and natural < target * (1 - slack):
         return min(1.3, target / natural)
+    if max_wpm and natural > max_wpm / 60:
+        return max(0.8, max_wpm / 60 / natural)
     return 1.0
 
 
@@ -169,6 +172,8 @@ def main():
     ap.add_argument("--speed", type=float, help="ElevenLabs voice_settings.speed (0.7-1.2); overrides the preset")
     ap.add_argument("--wpm", type=float, default=185, help="speed up only a take slower than this; 0 never speeds up")
     ap.add_argument("--slack", type=float, default=0.05, help="speed up only if the take is this much slower than --wpm")
+    ap.add_argument("--max-wpm", type=float, help="slow a take faster than this down to it (tempo only, pitch kept); "
+                    "default: the preset's max_wpm, else never")
     ap.add_argument("--start", type=float, help="cut the raw take here (seconds) instead of finding the script's first words")
     a = ap.parse_args()
     name, p = load_preset(a.preset)
@@ -216,21 +221,29 @@ def main():
     t = transcribe(final)
     spoken = t["words"][-1]["e"] - t["words"][0]["s"]
     natural = n_words / spoken
-    factor = pace_factor(n_words, spoken, a.wpm, a.slack)
+    max_wpm = a.max_wpm if a.max_wpm is not None else p.get("max_wpm", 0)
+    factor = pace_factor(n_words, spoken, a.wpm, a.slack, max_wpm)
     if factor != 1.0:
-        # fallback: the take was too slow; speed it up keeping the pitch, then time it again
-        slow = audio / "_slow.wav"
-        final.replace(slow)
-        ffmpeg("-i", slow, "-af", f"atempo={factor:.4f}", "-ar", "48000", "-ac", "1", final)
-        slow.unlink()
+        # the take is too slow (sped up) or faster than max_wpm (slowed down): change the tempo, keep the pitch, time it again
+        src = audio / "_tempo.wav"
+        final.replace(src)
+        filt = f"atempo={factor:.4f}" if factor > 1 else f"rubberband=tempo={factor:.4f}:formant=preserved"
+        ffmpeg("-i", src, "-af", filt, "-ar", "48000", "-ac", "1", final)
+        src.unlink()
         t = transcribe(final)
+    if max_wpm and preset_file.exists():  # remember it, so a rebuild from the raw take gives the same narration
+        saved = json.loads(preset_file.read_text(encoding="utf-8"))
+        if saved["preset"].get("max_wpm") != max_wpm:
+            saved["preset"]["max_wpm"] = max_wpm
+            preset_file.write_text(json.dumps(saved, indent=2) + "\n", encoding="utf-8", newline="\n")
     (vdir / f"sentence_times{sfx}.json").write_text(json.dumps(t, indent=1), encoding="utf-8", newline="\n")
 
     s = t["sentences"]
     end = duration(final)
     cuts = [0.0] + [round(float(s[i]["end"] + s[i + 1]["start"]) / 2, 2) for i in range(len(s) - 1)] + [round(end + 0.5, 2)]
     print(f"\nPreset {name}. {n_words} words. Take pace {natural * 60:.0f} wpm; " +
-          ("kept as generated." if factor == 1.0 else f"too slow, sped up x{factor:.3f} to {natural * factor * 60:.0f} wpm."))
+          ("kept as generated." if factor == 1.0 else
+           f"{'too slow, sped up' if factor > 1 else 'over max_wpm, slowed'} x{factor:.3f} to {natural * factor * 60:.0f} wpm."))
     if a.version:
         print(f"Narration length {end:.2f} s (timing.json not changed for a --version run).\n")
     else:

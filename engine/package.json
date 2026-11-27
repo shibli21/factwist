@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
     "@react-three/fiber": "8",
     "@remotion/cli": "^4.0.546",
     "@remotion/three": "^4.0.546",

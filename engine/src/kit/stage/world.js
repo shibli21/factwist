@@ -43,15 +43,16 @@ export function makeWorld({ look = 'toy', places, joins = [] }) {
 
   return {
     g,
+    places, // (for checks such as tools/spatialcheck.mjs: each place's g, cast and shots)
     shots: flight.shots,
     cameraAt: flight.cameraAt,
-    update(t, camPos, camera, c) {
+    update(t, camPos, camera, c, ref) { // (ref: the frame's own { t, camera } under motion blur, for the labels)
       const on = flight.shots[flight.shotIndex(t)].place;
       places.forEach((p, i) => {
         p.g.visible = i === on;
         if (p.g.visible) p.update(t, camPos, camera, c);
       });
-      if (labels) labels.update(t, camera, c ? c.focus : 8);
+      if (labels) labels.update(t, camera, c ? c.focus : 8, ref);
     },
   };
 }

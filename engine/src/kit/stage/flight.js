@@ -11,6 +11,10 @@
 //   mood, shadow, hazeD              the light (env.js MOOD), the shadow box size and the haze
 //   in: 'cut' | 'whip' | 'flash',   how the picture arrives at this shot; dir = +1 / -1 whip direction
 //   adjust(t, pos, look)            optional nudge after the flight is evaluated (e.g. ride along with a walker)
+//   pace: 'push'                    optional, the Ricks Clips camera (measured 2026-11-27, research/RicksClips3000/camera.md):
+//                                   each leg from one point to the next starts with speed and decelerates into its beat,
+//                                   like a push-in that lands; default: one steady glide through every point
+//   drift: 0..1                     with pace 'push': the share of plain gliding mixed in, so no beat fully stops (0.15)
 // }
 // join: { at, type: 'whip' | 'flash' | 'push' | 'dip', dir?, w?, amp? }   extra joins that are not a shot's `in`
 //   whip: the aim swings round the vertical (amp radians at the join), leaving one way and arriving from the other
@@ -40,6 +44,20 @@ export function warp(T, t, ease = 'glide') {
   while (t > T[i + 1]) i++;
   const h = T[i + 1] - T[i], x = (t - T[i]) / h, x2 = x * x, x3 = x2 * x;
   return (2 * x3 - 3 * x2 + 1) * y(i) + (x3 - 2 * x2 + x) * h * m[i] + (-2 * x3 + 3 * x2) * y(i + 1) + (x3 - x2) * h * m[i + 1];
+}
+
+// The push pace: on every leg the speed rises over its first 12%, then falls steadily to a crawl (8%) at the next point,
+// so the camera arrives on each beat already slowing, and leaves it with a new push. Never backwards; the same curve
+// points as warp(). (Ricks Clips: moving at a cut, settling at the end of a shot, peaks about 2 to 3 times the median.)
+const PA = 0.12, PE = 0.08, PAREA = PA / 2 + ((1 - PA) * (1 + PE)) / 2;
+const pushLeg = (x) => (x < PA ? (x * x) / (2 * PA) : PA / 2 + (x - PA) - ((1 - PE) * (x - PA) ** 2) / (2 * (1 - PA))) / PAREA;
+export function warpPush(T, t) {
+  const n = T.length;
+  if (t <= T[0]) return 0;
+  if (t >= T[n - 1]) return 1;
+  let i = 0;
+  while (t > T[i + 1]) i++;
+  return (i + pushLeg((t - T[i]) / (T[i + 1] - T[i]))) / (n - 1);
 }
 
 export const keyed = (a, u) => {
@@ -78,7 +96,9 @@ export function makeFlight(shots, { look = 'toy', joins = [] } = {}) {
 
   function cameraAt(t) {
     const i = shotIndex(t), s = shots[i];
-    const u = warp(s.T, P.clamp ? Math.min(Math.max(t, s.from), s.to) : t, P.ease);
+    const tc = P.clamp ? Math.min(Math.max(t, s.from), s.to) : t;
+    const dr = s.drift ?? 0.15;
+    const u = s.pace === 'push' ? (1 - dr) * warpPush(s.T, tc) + dr * warp(s.T, tc, P.ease) : warp(s.T, tc, P.ease);
     const pos = s.posC.getPoint(u), look = s.lookC.getPoint(u);
     if (s.adjust) s.adjust(t, pos, look);
     let focus = s.focusV ? pos.distanceTo(s.focusV) : keyed(s.focus ?? P.focus, u);

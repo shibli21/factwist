@@ -12,6 +12,7 @@ import { MOOD, sunAt } from '@kit/toy/env.js';
 import { glint, puffs } from '@kit/toy/fx.js';
 import { makeCar } from '@kit/toy/vehicles.js';
 import { back, ease } from '@kit/actor';
+import { groundFromMeshes } from '@kit/actor/ground.js';
 import { islandShape, geo, TOWNS, once } from '../props.js';
 import timing from '../timing.json';
 
@@ -50,9 +51,10 @@ export function buildMap() {
   const inIsland = (() => { const pts = shape.getPoints(); return (x, z) => { let inside = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const xi = pts[i].x, yi = -pts[i].y, xj = pts[j].x, yj = -pts[j].y; if ((yi > z) !== (yj > z) && x < ((xj - xi) * (z - yi)) / (yj - yi) + xi) inside = !inside; } return inside; }; })();
   const HILLS = [[-9.6, 51.95, 1.2], [-9.9, 52.15, 1.0], [-9.6, 53.55, 1.1], [-9.7, 53.75, 0.9], [-8.1, 54.8, 1.0], [-7.9, 54.95, 0.8], [-6.35, 53.1, 0.9], [-7.9, 52.3, 0.8], [-6.0, 54.2, 0.7], [-8.6, 52.25, 0.7]];
   const hillMat = paint('#5f8f42', { roughness: 0.38, clearcoat: 0.6 }), peakMat = paint('#8f9a78', { roughness: 0.4, clearcoat: 0.4 });
+  const hillMeshes = [];
   for (const [lo, la, s] of HILLS) {
     const [x, y] = geo(lo, la);
-    g.add(M(new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), hillMat, { at: [x * S, TOP - 0.02, -y * S], scale: [s * 1.3, s * 0.55, s * 1.0] }));
+    g.add(hillMeshes[hillMeshes.push(M(new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), hillMat, { at: [x * S, TOP - 0.02, -y * S], scale: [s * 1.3, s * 0.55, s * 1.0] })) - 1]);
     g.add(M(new THREE.SphereGeometry(1, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), peakMat, { at: [x * S, TOP + s * 0.38, -y * S], scale: [s * 0.45, s * 0.25, s * 0.38] }));
   }
   // forest clumps: instanced cones
@@ -90,17 +92,30 @@ export function buildMap() {
   }
   // roads between towns: grey ribbons a little above the land
   const ROADS = [['Dublin', 'Navan', 'Athlone', 'Galway'], ['Dublin', 'Kilkenny', 'Cork'], ['Dublin', 'Waterford'], ['Dublin', 'Dundalk'], ['Athlone', 'Sligo'], ['Cork', 'Limerick', 'Ennis', 'Galway'], ['Limerick', 'Tralee'], ['Cork', 'Waterford']];
-  const roadMat = matte('#8a8690', 0.6);
+  // (they follow the land over the hills: through them they were hidden, spatialcheck 2026-11-27)
+  const roadPts = [];
+  const roadMat = matte('#8a8690', 0.6), landAt = groundFromMeshes(hillMeshes, { defaultY: TOP });
   for (const rd of ROADS) for (let i = 0; i < rd.length - 1; i++) {
-    const a = P(rd[i]), b = P(rd[i + 1]), mid = [(a[0] + b[0]) / 2 + (r() - 0.5) * 0.4, TOP + 0.02, (a[2] + b[2]) / 2 + (r() - 0.5) * 0.4];
-    g.add(M(pipe([[a[0], TOP + 0.02, a[2]], mid, [b[0], TOP + 0.02, b[2]]], 0.03, 6, 24), roadMat, { cast: false }));
+    const a = P(rd[i]), b = P(rd[i + 1]), mx = (a[0] + b[0]) / 2 + (r() - 0.5) * 0.4, mz = (a[2] + b[2]) / 2 + (r() - 0.5) * 0.4;
+    const pts = [];
+    for (let k = 0; k <= 12; k++) { const u = k / 12, x = (1 - u) ** 2 * a[0] + 2 * u * (1 - u) * mx + u * u * b[0], z = (1 - u) ** 2 * a[2] + 2 * u * (1 - u) * mz + u * u * b[2]; pts.push([x, Math.max(TOP, landAt(x, z)) + 0.02, z]); }
+    g.add(M(pipe(pts, 0.03, 6, 48), roadMat, { cast: false }));
+    roadPts.push(...pts);
+  }
+  // no tree stands on a road (spatialcheck found one): drop the trees within 12 cm of any road point
+  {
+    const keep = [], m4 = new THREE.Matrix4(), p3 = new THREE.Vector3();
+    for (let i = 0; i < trees.count; i++) { trees.getMatrixAt(i, m4); p3.setFromMatrixPosition(m4); if (!roadPts.some((q) => Math.hypot(q[0] - p3.x, q[2] - p3.z) < 0.12)) keep.push(m4.clone()); }
+    keep.forEach((k, i) => trees.setMatrixAt(i, k));
+    trees.count = keep.length;
+    trees.instanceMatrix.needsUpdate = true;
   }
   // lighthouses on the coast, ferries and buoys in the sea
   const lighthouse = () => G(M(lathe([[0, 0], [0.12, 0], [0.09, 0.6], [0.1, 0.62], [0, 0.62]], 16), paint('#f4efe2')), M(cyl(0.095, 0.08, 16), paint('#d2322a'), { at: [0, 0.3, 0] }), M(cyl(0.08, 0.1, 12), glow('#fff2c2', 2.4), { at: [0, 0.67, 0] }), M(new THREE.ConeGeometry(0.1, 0.1, 12), paint('#d2322a'), { at: [0, 0.77, 0] }));
   for (const [lo, la] of [[-10.45, 52.1], [-6.0, 53.35], [-9.55, 51.4], [-7.35, 55.42], [-6.3, 52.15]]) { const [x, y] = geo(lo, la); g.add(at(lighthouse(), x * S, 0.2, -y * S)); }
   const ferry = (c) => G(M(rbox(1.2, 0.22, 0.36, 0.06), paint(c), { at: [0, 0.11, 0] }), M(rbox(0.6, 0.2, 0.3, 0.04), paint('#f4efe2'), { at: [-0.1, 0.32, 0] }), M(cyl(0.05, 0.22, 10), paint('#1c1a20'), { at: [0.1, 0.5, 0] }));
   const ferries = [ferry('#1f3a6e'), ferry('#c44140'), ferry('#2f8a5c')];
-  ferries.forEach((f, i) => g.add(f));
+  ferries.forEach((f, i) => { f.userData.floats = true; g.add(f); }); // (afloat: they bob on the sea)
   const buoy = () => G(M(new THREE.SphereGeometry(0.1, 12, 8), paint('#f2c12e'), { at: [0, 0.06, 0] }), M(cyl(0.012, 0.2, 6), steel(0.3), { at: [0, 0.2, 0] }));
   for (const [x, z] of [[5.5, 2.0], [-6.5, 4.0], [6.2, -6.0], [-3.5, 9.0], [3.2, 8.0]]) g.add(at(buoy(), x, 0, z));
   // cotton clouds on brass rods over the model (the far layer)
@@ -129,6 +144,7 @@ export function buildMap() {
   const qMat = paint('#e2382c', { roughness: 0.15 });
   qm.add(M(new THREE.TubeGeometry(curve, 48, 0.07, 12), qMat), M(new THREE.SphereGeometry(0.085, 16, 12), qMat, { at: [0, 0.03, 0] }));
   qm.position.set(REC[0], REC[1] + 0.6, REC[2]);
+  qm.userData.floats = true; // it rises out of the records
   g.add(qm);
   timed.push((t) => {
     const k = (t - Q_T) / 0.45;
@@ -159,12 +175,14 @@ export function buildMap() {
     const a = pins[i].at, b = pins[i + 1].at, n = Math.max(3, Math.round(Math.hypot(b[0] - a[0], b[2] - a[2]) / 0.5));
     for (let k = 1; k < n; k++) {
       const u = k / n, m = M(new THREE.SphereGeometry(0.05, 8, 6), glow('#ffd23a', 2.2), { at: [a[0] + (b[0] - a[0]) * u, TOP + 0.08 + Math.sin(u * Math.PI) * 0.5, a[2] + (b[2] - a[2]) * u], cast: false });
+      m.userData.floats = true; // the route arcs through the air, like the car's hop
       g.add(m);
       dashes.push({ m, i, u });
     }
   }
   const car = makeCar({ color: '#3f7fbf', detail: false });
   car.scale.setScalar(0.17);
+  car.userData.floats = true; // it hops from pin to pin
   g.add(car);
   const dust = puffs();
   g.add(dust.g);
@@ -199,22 +217,22 @@ export function buildMap() {
   // ---- flights ----
   const shots = [
     // ONE flight: in from the south over the sea, past the plaque, down to the records in Dublin and the question mark
-    { name: 'map: Ireland, 2007, the records held a puzzle', from: CUT.s2, to: CUT.s3, in: 'flash', mood: SUN, shadow: 22, hazeD: 0.006,
+    { name: 'map: Ireland, 2007, the records held a puzzle', from: CUT.s2, to: CUT.s3, in: 'cut', mood: SUN, shadow: 22, hazeD: 0.006,
       T: [CUT.s2, W.y2007 + 0.2, W.records, CUT.s3],
-      pos: [[-1.0, 9.5, 16.0], [2.5, 7.0, 10.0], [REC[0] + 1.6, 3.2, REC[2] + 4.2], [REC[0] + 1.1, 2.55, REC[2] + 3.2]],
-      look: [[0, 0, 1.0], [2.5, 0.4, -1.0], [REC[0], 0.9, REC[2]], [REC[0], 1.3, REC[2]]],
-      fov: [40, 38, 34, 32], focus: [17, 12, 4.8, 3.4], K: [30, 40, 70, 80], band: 0.05 },
+      pos: [[REC[0] + 3.1, 7.4, REC[2] + 11.0], [REC[0] + 2.5, 6.0, REC[2] + 8.8], [REC[0] + 1.6, 3.6, REC[2] + 5.0], [REC[0] + 1.2, 2.7, REC[2] + 3.5]],
+      look: [[REC[0], 0.6, REC[2]], [REC[0], 0.7, REC[2]], [REC[0], 1.0, REC[2]], [REC[0], 1.25, REC[2]]],
+      fov: [40, 38, 34, 32], focus: [17, 12, 4.8, 3.4], K: [30, 40, 70, 80], pace: 'push', band: 0.05 },
     // ONE flight: high over the island, turning slowly, as the pins pop up from Cork round to Athlone
     { name: 'map: every new address, the same name', from: CUT.s5, to: CUT.s6, in: 'whip', dir: 1, mood: SUN, shadow: 26, hazeD: 0.006,
       T: [CUT.s5, W.samePerson, CUT.s6],
       pos: [[-9.0, 15.5, 13.0], [-4.0, 16.5, 15.5], [1.0, 15.0, 16.5]],
       look: [[0.2, 0, -0.2], [0.4, 0, -0.6], [0.6, 0, -1.0]],
-      fov: [44, 43, 42], focus: [20, 21, 21], K: 25, band: 0.06 },
+      fov: [44, 43, 42], focus: [20, 21, 21], K: 25, pace: 'push', band: 0.06 },
   ];
   const labels = [
     ['IRELAND, 2007', { at: [2.6, 2.6, -1.5], from: W.y2007, to: CUT.s3 - 0.02, size: 0.06, rim: '#f6c35a' }],
     ['SAME NAME', { at: [0.4, 2.6, -8.0], from: W.every + 0.1, to: CUT.s6 - 0.02, size: 0.055, rim: '#f6c35a' }],
-    ['NEW ADDRESS', { at: (t) => { const c = carAt(Math.max(t, W.address)); return [pins[c.i].at[0], 2.0, pins[c.i].at[2]]; }, from: W.address, to: W.moved - 0.15, size: 0.045 }],
+    ['NEW ADDRESS', { at: (t) => { const c = carAt(Math.max(t, W.address)); return [c.x, c.y + 1.6, c.z]; }, from: W.address, to: W.moved - 0.15, size: 0.045 }], // rides on the car (it jumped from pin to pin: 027 QA)
     ['MOVED AGAIN?', { at: [pins[pins.length - 1].at[0], 2.0, pins[pins.length - 1].at[2]], from: W.moved - 0.1, to: CUT.s6 - 0.02, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
   ];
   return { g, shots, labels, update(t) { for (const f of timed) f(t); } };

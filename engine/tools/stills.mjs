@@ -37,7 +37,7 @@ if (!comp) throw new Error(`No composition "${v.id}" (is video.js there?)`);
 const files = [];
 for (const f of frames) {
   const file = path.join(out, `f${String(f).padStart(4, '0')}.png`);
-  await renderStill({ composition: comp, serveUrl, output: file, frame: Math.min(f, comp.durationInFrames - 1), puppeteerInstance: browser, chromiumOptions, imageFormat: 'png', overwrite: true, scale, timeoutInMilliseconds: 120000 });
+  await renderStill({ composition: comp, serveUrl, output: file, frame: Math.min(f, comp.durationInFrames - 1), puppeteerInstance: browser, chromiumOptions, imageFormat: 'png', overwrite: true, scale, timeoutInMilliseconds: 120000, inputProps: { motionBlur: Number(process.env.FACTWIST_MB || 1) } }); // (FACTWIST_MB=4: motion blur as in a render)
   files.push(file);
   console.log('still', file);
 }

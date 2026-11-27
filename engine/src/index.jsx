@@ -11,7 +11,8 @@ export const slugOf = (key) => key.split('/')[1].replace(/^\d{3}-/, '');
 // a gym file may export more than one scene (default plus named exports that have an id)
 const videos = [
   ...ctx.keys().map((k) => ({ id: slugOf(k), ...ctx(k).default })),
-  ...gym.keys().flatMap((k) => Object.values(gym(k)).filter((v) => v && v.id && v.buildWorld)),
+  // (a scene exported both as default and by name is registered once: the same object twice broke every render)
+  ...gym.keys().flatMap((k) => [...new Set(Object.values(gym(k)))].filter((v) => v && v.id && v.buildWorld)),
 ];
 
 const Root = () => (

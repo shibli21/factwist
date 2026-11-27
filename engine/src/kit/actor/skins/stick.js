@@ -8,6 +8,7 @@ import { makeActor } from '../core.js';
 import { makeFace } from '../face.js';
 import { makeGlasses } from '../wardrobe.js';
 import { costumeTex, makeHair, makeHat, makeBeard, sleevesFor } from '../outfit.js';
+import { validateStickmanOpt } from '../validate.js';
 
 const PROP = {
   LEG: 1.0, TORSO_H: 0.8, ARM_UP: 0.5, ARM_LO: 0.5,
@@ -74,6 +75,7 @@ function setSeg(m, a, b, r) {
 //        shoes: (default dark brown) colour | false, boots: colour (instead of shoes),
 //        scarf: colour (two tails at the back of the neck that trail behind the actor's motion and flutter) }
 export function stickSkin(opt = {}) {
+  validateStickmanOpt(opt);
   const d = opt.D || 0.6;
   const R = (0.5 - PROP.OUT / 2) * d, lw = PROP.OUT * d, lr = PROP.LINE * d;
   const spec = {
@@ -84,6 +86,7 @@ export function stickSkin(opt = {}) {
     chin: opt.beard === 'full' || opt.beard === 'long' ? [0, -1.0 * R, 1.22 * R] : // (far enough out that the forearm clears the beard on its way to it)
        opt.beard === 'goatee' ? [0, -0.9 * R, 0.92 * R] : [0, -0.74 * R, 0.9 * R],
     hangOut: 0.3, // a hanging arm clears the belly, so it is seen to start at the shoulder
+    torso: { r: 0.39 * d, h: 0.8 * d }, // belly bounds in body space, so arm IK keeps the elbow outside the torso
   };
   const NLEG = 7;
   const arms = {}, legs = {};
@@ -203,7 +206,9 @@ export function stickSkin(opt = {}) {
     const name = p.talk > 0.5 && (p.face === 'calm' || p.face === 'deadpan' || p.face === 'smug') ? 'talk' : p.face;
     if (name !== lastFace) { face.set(name); lastFace = name; }
     face.blink(p.blink > 0.5);
-    face.mesh.rotation.set(p.look ? p.look[1] : 0, p.look ? p.look[0] : 0, 0);
+    // (the slide is limited: looking far down slid the eyes, and the glasses with them, onto the cheek; 027 QA)
+    const lk = p.look || [0, 0], cl = (x, m) => Math.max(-m, Math.min(m, x));
+    face.mesh.rotation.set(cl(lk[1], 0.2), cl(lk[0], 0.35), 0);
     // a beard's tail turns back against the head's turn, so it keeps hanging in front of the chest
     if (beard && beard.userData.twist) beard.userData.twist.uniform.value.x = -(p.head ? p.head[0] : 0) * beard.userData.twist.k;
     if (glasses) glasses.rotation.copy(face.mesh.rotation); // the glasses stay on the eyes when they look aside

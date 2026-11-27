@@ -112,6 +112,11 @@ class NarrateTest(unittest.TestCase):
         self.assertAlmostEqual(narrate.pace_factor(160, 60), 185 / 160)
         self.assertEqual(narrate.pace_factor(100, 60), 1.3)
         self.assertEqual(narrate.pace_factor(100, 60, wpm=0), 1.0)
+        # a take faster than max_wpm is slowed to it, never below x0.8; max_wpm 0 leaves it
+        self.assertAlmostEqual(narrate.pace_factor(237, 60, max_wpm=222), 222 / 237)
+        self.assertEqual(narrate.pace_factor(400, 60, max_wpm=222), 0.8)
+        self.assertEqual(narrate.pace_factor(237, 60), 1.0)
+        self.assertEqual(narrate.pace_factor(215, 60, max_wpm=222), 1.0)
 
     def test_story_start_skips_the_spoken_direction(self):
         heard = "read this aloud as a fast storyteller say only the story the city paid a cent for".split()

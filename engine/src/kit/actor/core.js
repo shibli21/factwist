@@ -11,7 +11,8 @@
 import * as THREE from 'three';
 
 const Y = new THREE.Vector3(0, 1, 0);
-const _a = new THREE.Vector3(), _b = new THREE.Vector3();
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3();
+const _inv = new THREE.Matrix4();
 
 // Two-bone reach with a pole: the middle joint (elbow, knee) goes to the side the pole points.
 export function solveTwoBone(S, T, la, lb, pole, outMid, outEnd) {
@@ -134,6 +135,8 @@ export function makeActor(skin) {
     body.rotation.set(p.pitch, p.twist, -p.roll);
     head.rotation.set(p.head[1], p.head[0], p.head[2]);
     body.updateMatrix();
+    const hasTorso = !!spec.torso;
+    if (hasTorso) _inv.copy(body.matrix).invert();
     for (const s of ['L', 'R']) {
       const sx = s === 'L' ? 1 : -1;
       // arm
@@ -147,6 +150,15 @@ export function makeActor(skin) {
       const pl = p['pole' + s];
       pole.set(pl[0], pl[1], pl[2]);
       solveTwoBone(J.S[s], tgt, spec.armUp, spec.armLo, pole, J.E[s], J.H[s]);
+      // torso clearance: if the solved elbow penetrates the torso shell, swing the pole outward on the arm's own side
+      if (hasTorso) {
+        _c.copy(J.E[s]).applyMatrix4(_inv);
+        const minR = spec.torso.r + 0.02;
+        if (_c.y > -0.02 && _c.y < spec.torso.h + 0.02 && Math.hypot(_c.x, _c.z) < minR) {
+          pole.set(sx * 1.0, Math.min(0, pl[1] * 0.3), pl[2] * 0.35);
+          solveTwoBone(J.S[s], tgt, spec.armUp, spec.armLo, pole, J.E[s], J.H[s]);
+        }
+      }
       const sock = sockets['hand' + s];
       sock.position.copy(J.H[s]);
       _a.subVectors(J.H[s], J.E[s]).normalize();

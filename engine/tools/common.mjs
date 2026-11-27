@@ -4,6 +4,7 @@
 //   contactSheet(files, out, { cols, w, h })                          tiles frames into one jpg with ffmpeg
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -49,9 +50,18 @@ export function folderOf(id) {
 
 // A single video's still or render bundles only that video's folder (see webpack-override.mjs), so another
 // video that is half built cannot break it.
-export function remotion(kind, id, out, opts) {
+// A video render gets motion blur: up to FACTWIST_MB moments a frame (default 8, fewer on slow shots; 1 turns it off), passed to the stage as the
+// input prop motionBlur through a small JSON file (stage.jsx). Stills stay sharp unless FACTWIST_MB is set.
+export function remotion(kind, id, out, opts = {}) {
   const only = process.env.FACTWIST_ONLY || folderOf(id) || '';
-  execFileSync('bunx', remotionArgs(kind, id, out, opts), { cwd: ENGINE, stdio: 'inherit', shell: true, env: { ...process.env, FACTWIST_ONLY: only } });
+  const mb = Number(process.env.FACTWIST_MB || (kind === 'render' ? 8 : 1));
+  const extra = [...(opts.extra || [])];
+  if (mb > 1) {
+    const props = path.join(os.tmpdir(), `factwist-props-mb${mb}.json`);
+    fs.writeFileSync(props, JSON.stringify({ motionBlur: mb }));
+    extra.push(`--props=${props}`);
+  }
+  execFileSync('bunx', remotionArgs(kind, id, out, { ...opts, extra }), { cwd: ENGINE, stdio: 'inherit', shell: true, env: { ...process.env, FACTWIST_ONLY: only } });
 }
 
 // ffmpeg filter that scales n inputs to w x h and tiles them in rows of `cols` (pure, so it can be tested).

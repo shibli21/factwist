@@ -131,11 +131,34 @@ def write_wav(path, mix, sr=SR):
         w.writeframes((np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes())
 
 
+def _loudness(wav, af=None):
+    """Integrated loudness (LUFS) of `wav`, after the filter `af` if given."""
+    import re
+    chain = (af + ",") if af else ""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav), "-af", chain + "ebur128=peak=true", "-f", "null", "-"],
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)[-1])
+
+
+def loudnorm_filter(wav, target_lufs=-14, tp=-2.0):
+    """A filter that brings `wav` to target_lufs: one measured gain, then a peak limiter at `tp` dBFS, the gain corrected
+    once for what the limiter took. The limiter catches sample peaks; at -2 the true peak stays under -1. (ffmpeg's loudnorm, one pass or two, landed 1 to 2 LU low on our mixes: its linear
+    mode refuses when the gain would cross the peak limit and falls back to its dynamic mode. 027: -15.7, then -15.1.)"""
+    lim = f"alimiter=limit={10 ** (tp / 20):.4f}:attack=2:release=60:level=false"
+    gain = target_lufs - _loudness(wav)
+    for _ in range(2):
+        got = _loudness(wav, f"volume={gain:.2f}dB,{lim}")
+        if abs(got - target_lufs) < 0.15:
+            break
+        gain += target_lufs - got
+    return f"volume={gain:.2f}dB,{lim}"
+
+
 def attach(picture, wav, out, target_lufs=-14):
     """Copy the picture's video stream and put the mix under it, normalised to target_lufs."""
     tmp = out.with_suffix(".tmp.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(picture), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-af", f"loudnorm=I={target_lufs}:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(tmp)], check=True, stdin=subprocess.DEVNULL)
+                    "-af", loudnorm_filter(wav, target_lufs), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(tmp)], check=True, stdin=subprocess.DEVNULL)
     tmp.replace(out)
 
 

@@ -27,15 +27,17 @@ for a, b in (("s4", "s5"), ("s6", "s7"), ("s7", "s8")):
     m.place(LIB / "the-shop/TheShopCollection_convenience_store_drinks_fridge_drone.wav", CUT[a], -31, fade_in=0.2, fade_out=0.3, length=CUT[b] - CUT[a], loop=True, note="station: room hum")
 m.place(GEN / "sfx100v2_loop_machine_02.ogg", CUT["s8"], -30, fade_in=0.3, fade_out=0.3, length=CUT["s9"] - CUT["s8"], loop=True, note="reveal: low hum")
 
-# Whip pans where the place changes (the white flashes are left silent)
+# Whip pans where the place changes (the hard cuts and the one white flash are left silent)
 for i, cut in enumerate(("s3", "s5")):
     m.place(SWISH / f"swish-{(9, 4)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
+# The crash push into the card on the June desk that lands on the giant card (the only other sounded join)
+m.place(SWISH / "swish-6.wav", CUT["s8"] - 0.14, -16, note="crash push into the card")
 
-# Flight 1: the officer writes (street.js write 0 .. T_TEAR = 1.55), tears the slip off, presses it on the window (T_ON = 2.45)
+# Flight 1: the officer writes (street.js write 0 .. T_TEAR = 1.65), tears the slip off, presses it on the window (T_ON = 2.61)
 for k in range(4):
-    m.place(SCRATCH[k], 0.05 + k * 0.36, -13, note="pen on the ticket")
-m.place(STAT / "Stationery_12.wav", 1.55, -12, note="slip torn off the book")
-m.place(IMPACT / "impactGlass_light_001.ogg", 2.45, -12, note="slip pressed on the window")
+    m.place(SCRATCH[k], 0.05 + k * 0.38, -13, note="pen on the ticket")
+m.place(STAT / "Stationery_12.wav", 1.65, -12, note="slip torn off the book")
+m.place(IMPACT / "impactGlass_light_001.ogg", 2.61, -12, note="slip pressed on the window")
 m.place(UI / "drop_002.ogg", W["fifty"], -14, note="50+ IDENTITIES")
 
 # Flight 2: the pill, the question mark rising (map.js Q_T = W.records + 0.1)
@@ -44,7 +46,7 @@ m.place(UI / "question_002.ogg", W["records"] + 0.15, -13, note="question mark r
 
 # Flight 3: the officer writes the driver up, the car speeds past and the camera flashes (street.js FLASH = W.speeding)
 for k in range(3):
-    m.place(SCRATCH[k + 1], W["written"] - 0.3 + k * 0.4, -15, note="pen on the ticket")
+    m.place(SCRATCH[k + 1], W["written"] - 0.3 + k * 0.4, -21, note="pen on the ticket, far down the street")
 m.place(LIB / "yaroslav-car-pass/car1.wav", W["speeding"] - 1.2, -11, fade_in=0.2, fade_out=0.5, length=2.4, note="car speeds past")
 m.place(LIB / "owlish-home-202/Camera/Camera_02.wav", W["speeding"], -9, note="speed camera flash")
 m.place(UI / "error_004.ogg", W["speeding"] + 0.05, -15, note="SPEEDING")

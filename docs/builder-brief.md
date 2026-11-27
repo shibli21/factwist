@@ -32,8 +32,8 @@ history, never set `look: 'painted'`. Everything is built with `engine/src/kit/t
 
 The narration is limited to 10 Gemini requests a day, so a builder may start before its take exists.
 
-- **Phase 1, before narration.** Estimate word times at 218 words a minute from `voiceover.txt` (count words with a
-  script, first word at 0.0 s), and set `frames` to round((words / 218 * 60 + 0.5) * 30). Fill `W` and `CUT` from these
+- **Phase 1, before narration.** Estimate word times at 222 words a minute from `voiceover.txt` (count words with a
+  script, first word at 0.0 s), and set `frames` to round((words / 222 * 60 + 0.5) * 30). Fill `W` and `CUT` from these
   estimates, and keep the names of the `W` keys tied to words, so they can be retimed later. Do everything except the
   sound: facts, `script.md`, the places, the acting, the flights, stills against the quality bar, a motion test,
   `youtube.md`. Write in `script.md` that the times are estimates. Report, and say "phase 1 done".
@@ -107,6 +107,9 @@ The narration is limited to 10 Gemini requests a day, so a builder may start bef
 Before reporting, look at a sheet of one frame per second over the whole video and hold every frame to 005:
 - **Faces, not backs of heads.** Anyone on screen shows the face (front or three-quarter), above all while they act or
   speak. A back of a head reads as a black blob. Turn the actor or put the camera on the face side.
+- **Physics and space.** Props placed with `placeOn`/`stackOn`, the cast given its `ground`, anything that falls or
+  collides baked with `@kit/physics`; `bun tools/spatialcheck.mjs NNN-slug` must say "no findings" (house style,
+  "Physics and space").
 - **No murky frames.** People and hero prop lit by the sun (`sunAt` turned for the camera); no back-lit silhouettes,
   no near-black frames. Mean luma about 0.33 to 0.42.
 - **Rich rooms.** Every interior has three depth layers and 12+ dressing props, like 005's office; no bare walls.

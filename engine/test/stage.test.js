@@ -1,7 +1,7 @@
 // Tests for the camera (flight.js), the World (world.js) and the tools' manifest (tools/common.mjs). Run: bun test
 import { test, expect, describe } from 'bun:test';
 import * as THREE from 'three';
-import { warp, keyed, makeFlight, PROFILE } from '../src/kit/stage/flight.js';
+import { warp, warpPush, keyed, makeFlight, PROFILE } from '../src/kit/stage/flight.js';
 import { makeWorld, SPACING } from '../src/kit/stage/world.js';
 import { xstackFilter, remotionArgs, idOf, lookOf } from '../tools/common.mjs';
 
@@ -25,6 +25,20 @@ describe('warp', () => {
   test('glide keeps moving at the ends, settle eases in', () => {
     const T = [0, 1, 2];
     expect(warp(T, 0.01, 'glide')).toBeGreaterThan(warp(T, 0.01, 'settle') * 5);
+  });
+  test('warpPush lands on every point, slowing into it, never backwards', () => {
+    const T = [0, 2, 4];
+    expect(warpPush(T, 2)).toBeCloseTo(0.5, 9);
+    expect(warpPush(T, 0)).toBe(0);
+    expect(warpPush(T, 4)).toBe(1);
+    let last = 0;
+    for (let t = 0; t <= 4; t += 0.01) { const u = warpPush(T, t); expect(u).toBeGreaterThanOrEqual(last - 1e-12); last = u; }
+    const v = (t) => (warpPush(T, t + 0.01) - warpPush(T, t)) / 0.01;
+    expect(v(0.4)).toBeGreaterThan(v(1.9) * 5); // fast after the start of a leg, a crawl just before its point
+  });
+  test('a shot with pace push uses it; one without keeps gliding', () => {
+    const glide = makeFlight([shot(0, 4, { T: [0, 4] })]), push = makeFlight([shot(0, 4, { T: [0, 4], pace: 'push', drift: 0 })]);
+    expect(push.cameraAt(1).pos.x).not.toBeCloseTo(glide.cameraAt(1).pos.x, 3);
   });
   test('keyed reads numbers and lists', () => {
     expect(keyed(7, 0.3)).toBe(7);

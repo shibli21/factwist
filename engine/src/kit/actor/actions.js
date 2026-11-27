@@ -108,9 +108,12 @@ function travel(cur, target, o, style) {
       this.endYaw = o.yaw ?? this.heading;
       // footfalls, for dust and sound
       const n = Math.floor((this.dur / this.cycle) * 2);
+      const ground = role.groundAt;
       for (let i = 1; i <= n; i++) {
         const k = Math.min(1, ((i * this.cycle) / 2) / this.dur);
-        role.stepEvents.push({ t: this.t0 + (i * this.cycle) / 2, kind: style.kind, pos: [lerp(s0.x, this.to.x, k), lerp(s0.y, this.to.y, k), lerp(s0.z, this.to.z, k)] });
+        const sx = lerp(s0.x, this.to.x, k), sz = lerp(s0.z, this.to.z, k);
+        const sy = ground ? ground(sx, sz) : lerp(s0.y, this.to.y, k);
+        role.stepEvents.push({ t: this.t0 + (i * this.cycle) / 2, kind: style.kind, pos: [sx, sy, sz] });
       }
     },
     // distance covered: eases away and eases in, so feet never slide at either end
@@ -196,6 +199,7 @@ defineAction('sit', (cur, o = {}) => {
       P.bowL = [0.15, 1, 0.6]; P.bowR = [-0.15, 1, 0.6];
       P.toeL = 0.1; P.toeR = -0.1;
       P.pitch = o.lean ?? 0.04;
+      P.seated = true; // (reactions read it: a seated person cannot hop)
     },
   });
 });
@@ -229,6 +233,7 @@ defineAction('kneel', (cur, o = {}) => {
 defineAction('ride', (cur, o = {}) => {
   cur.base({
     blendIn: o.blend ?? 0.3,
+    ignoreGround: true,
     init(s0) { this.s = { ...s0 }; this.dur = 0; },
     root() { return this.s; },
     pose(lt, P, role) {
@@ -252,6 +257,7 @@ defineAction('ride', (cur, o = {}) => {
 defineAction('climbTo', (cur, target, o = {}) => {
   cur.base({
     blendIn: 0.2,
+    ignoreGround: true,
     init(s0, role) {
       const w = role.stagePos(target, this.t0, _a);
       this.s0 = { ...s0 };
@@ -495,7 +501,9 @@ defineAction('write', (cur, where, o = {}) => {
     fn(P, w, lt, ctx) {
       const local = ctx.role.toLocal(where, ctx.t, _a), m = M(ctx.spec);
       leanTo(P, ctx.spec, local, Math.min(1, Math.max(0, w)) * 0.6);
-      hand(P, ctx.spec, s, [local.x + m.arm * 0.07 * Math.sin(lt * 13) + m.arm * 0.1 * Math.sin(lt * 1.9), local.y + m.arm * 0.012 * Math.abs(Math.sin(lt * 26)), local.z + m.arm * 0.035 * Math.sin(lt * 21)], w);
+      // strokes at about 3 Hz: faster ones (8 to 13 Hz) alias at 30 fps and shook the head and hat brim frame to frame,
+      // which read as a flickering face in close-ups (027 QA, 2026-11-27)
+      hand(P, ctx.spec, s, [local.x + m.arm * 0.06 * Math.sin(lt * 6.5) + m.arm * 0.1 * Math.sin(lt * 1.9), local.y + m.arm * 0.01 * Math.abs(Math.sin(lt * 9.5)), local.z + m.arm * 0.03 * Math.sin(lt * 5.3)], w);
       P['grip' + s] = Math.min(1, Math.max(0, w));
       P.head[1] += 0.3 * w;
       P.pitch += 0.06 * w;
@@ -525,10 +533,12 @@ defineAction('swing', (cur, target, o = {}) => {
       else if (lt < ts) { const k = ((lt - t1) / fall) ** 2; pos = [lerp(top[0], local.x, k), lerp(top[1], local.y, k), lerp(top[2], local.z, k)]; lean = lerp(-0.16, 0.2, k); }
       else { const b = Math.sin(Math.PI * Math.min(1, (lt - ts) / (after * 0.7))) * Math.exp(-(lt - ts) * 2); pos = [local.x, local.y + m.arm * reb * b, local.z - m.arm * reb * 0.3 * b]; lean = 0.2 * (1 - ease((lt - ts) / after)); }
       hand(P, ctx.spec, s, pos, wk);
+      P['pole' + s] = [sgn(s) * 0.9, -0.25, -0.45];
       P['grip' + s] = Math.min(1, Math.max(0, w));
       if (o.both) {
         const s2 = s === 'L' ? 'R' : 'L';
         hand(P, ctx.spec, s2, [pos[0] - sgn(s) * m.sx * 0.15, pos[1] - m.arm * 0.12, pos[2] - m.arm * 0.06], wk);
+        P['pole' + s2] = [sgn(s2) * 0.9, -0.25, -0.45];
         P['grip' + s2] = Math.min(1, Math.max(0, w));
       }
       P.pitch += lean * w;
@@ -628,8 +638,10 @@ react('cheer', 1.4, ['armL', 'armR', 'body'], (P, w, lt, ctx, o) => {
     hand(P, ctx.spec, s, [sgn(s) * (m.sx + m.arm * 0.45), m.shY + P.hip + m.arm * (0.72 + 0.1 * b), m.arm * 0.08], w);
     P['pole' + s] = [sgn(s), -0.2, -0.2];
   }
-  P.hip += 0.03 * w * b;
-  P.footL[1] += 0.03 * w * b; P.footR[1] += 0.03 * w * b;
+  // a little hop on the spot; seated, the seat and the feet stay put and only the body bounces (027's audience lifted
+  // off the floor, spatialcheck 2026-11-27)
+  if (P.seated) P.pitch -= 0.05 * w * b;
+  else { P.hip += 0.03 * w * b; P.footL[1] += 0.03 * w * b; P.footR[1] += 0.03 * w * b; }
   if (w > 0.4) P._face = 'laugh';
 });
 react('gasp', 0.9, ['body', 'armL', 'armR'], (P, w, lt, ctx, o) => {

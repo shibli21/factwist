@@ -50,7 +50,7 @@ function pillTex(text, { rim, bg, fg, icon }) {
 //   labels.update(t, camera, focus)
 export function makeLabels() {
   const g = new THREE.Group(), items = [];
-  const v = new THREE.Vector3(), d = new THREE.Vector3();
+  const v = new THREE.Vector3(), d = new THREE.Vector3(), p = new THREE.Vector3();
   return {
     g,
     add(text, o = {}) {
@@ -64,7 +64,10 @@ export function makeLabels() {
       items.push(it);
       return it;
     },
-    update(t, camera, focus = 8) {
+    // ref: { t, camera } of the frame itself. Under motion blur the scene is drawn at several moments in a frame; each pill
+    // is put at the screen place it has at the frame's own time in every one of them, so labels stay sharp (stage.jsx).
+    update(t1, camera, focus = 8, ref = null) {
+      const t = ref?.t ?? t1, cam0 = ref?.camera ?? camera;
       const k = 2 * Math.tan((camera.fov * Math.PI) / 360);
       for (const it of items) {
         const lt = t - it.from, on = lt >= 0 && t < it.to;
@@ -74,8 +77,21 @@ export function makeLabels() {
         if (typeof a === 'function') a = a(t);
         if (a.isObject3D) { a.updateWorldMatrix(true, false); a.getWorldPosition(v); } else v.set(a[0], a[1], a[2]);
         d.subVectors(v, camera.position);
-        const dist = Math.max(0.5, Math.min(d.length(), focus));
-        d.normalize();
+        // always at the focus distance (drawn on top, at a fixed size on screen): an anchor nearer than the focus put the
+        // pill in front of the sharp band, and depth of field blurred it (027 QA, 2026-11-27)
+        const dist = Math.max(0.5, focus);
+        // keep the whole pill on screen (a 4% margin) and off the caption band (69% down): slide it, never cut it
+        // (labels half outside the frame in the 027 QA, 2026-11-27)
+        p.copy(v).project(cam0);
+        if (p.z > 1) p.set(-p.x, -p.y, 0.5); // behind the camera: mirror it in front, then clamp to the nearer edge
+        const hy = it.size, hx = (it.size * it.m.geometry.parameters.width) / camera.aspect, mx = 0.08, my = 0.08 * camera.aspect;
+        p.x = Math.max(-1 + mx + hx, Math.min(1 - mx - hx, p.x));
+        p.y = Math.max(-1 + my + hy, Math.min(1 - my - hy, p.y));
+        const capY = 1 - 2 * 0.69, capH = 0.07;
+        if (Math.abs(p.y - capY) < capH + hy) p.y = p.y > capY ? capY + capH + hy : capY - capH - hy;
+        p.z = 0.5;
+        p.unproject(camera);
+        d.subVectors(p, camera.position).normalize();
         it.m.position.copy(camera.position).addScaledVector(d, dist);
         it.m.quaternion.copy(camera.quaternion);
         it.m.rotateZ(it.o.lean ?? -0.04);

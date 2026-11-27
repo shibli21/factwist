@@ -5,6 +5,8 @@ import { CHAR } from '../toy/mat.js';
 import { MOOD, makeSky, envFor } from '../toy/env.js';
 import { makeToyPost } from '../toy/post.js';
 
+const _up = new THREE.Vector3(0, 1, 0), _d = new THREE.Vector3(), _r = new THREE.Vector3(), _u = new THREE.Vector3(), _p = new THREE.Vector3();
+
 export const toy = {
   name: 'toy',
   size: [1080, 1920],
@@ -21,6 +23,9 @@ export const toy = {
     key.shadow.mapSize.set(4096, 4096);
     key.shadow.bias = -0.0004;
     key.shadow.normalBias = 0.03;
+    // filtered shadows (stage.jsx: shadows="percentage") over about 3 texels: a sunlit gap one texel wide becomes a steady
+    // soft strip instead of switching on and off between frames
+    key.shadow.radius = 3;
     root.add(key, key.target);
     const fog = new THREE.FogExp2('#b9b1bf', 0.007);
     return {
@@ -34,13 +39,21 @@ export const toy = {
         fog.color.set(m.haze);
         fog.density = c.hazeD ?? c.path?.hazeD ?? m.hazeD;
 
-        // the sun: shadow box centred on what the camera looks at, snapped so shadows do not crawl
+        // the sun: a shadow box centred on what the camera looks at. It moves only in whole shadow-map texels, measured
+        // in the sun's own view (its right and up axes), so the texel grid stays fixed on the world and shadow edges do
+        // not redraw from frame to frame as the camera drifts (snapping along the ground made them shimmer, 2026-11-27).
         const e = c.shadow ?? c.path?.shadow ?? 16;
-        const snap = e / 64;
-        const cx = Math.round(c.look.x / snap) * snap, cz = Math.round(c.look.z / snap) * snap;
-        key.target.position.set(cx, 0, cz);
-        key.position.set(cx, 0, cz).addScaledVector(m.sunDir, 80);
+        const texel = (2 * e) / key.shadow.mapSize.x;
+        _d.copy(m.sunDir).normalize();
+        _r.crossVectors(_up, _d).normalize();
+        _u.crossVectors(_d, _r);
+        _p.set(c.look.x, 0, c.look.z);
+        const a = Math.round(_p.dot(_r) / texel) * texel, b = Math.round(_p.dot(_u) / texel) * texel, f = _p.dot(_d);
+        _p.copy(_r).multiplyScalar(a).addScaledVector(_u, b).addScaledVector(_d, f);
+        key.target.position.copy(_p);
+        key.position.copy(_p).addScaledVector(_d, 80);
         key.target.updateMatrixWorld();
+        key.updateMatrixWorld();
         key.color.set(m.sun);
         key.intensity = m.sunI;
         const sc = key.shadow.camera;

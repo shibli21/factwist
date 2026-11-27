@@ -209,12 +209,12 @@ export function buildStation() {
   g.add(lampB);
   g.add(at(F.cup('#1981a0'), DB.x - 0.55, DB.h, DB.z + 0.22, 0.3), at(F.paperStack({ w: 0.22, d: 0.3, h: 0.05, seed: 21 }), DB.x + 0.05, DB.h, DB.z - 0.2, -0.1));
   const chairB = F.swivelChair({ seat: 0.5 });
-  chairB.position.set(DB.x + 0.55, 0, DB.z - 0.85);
-  chairB.rotation.y = -0.5;
+  chairB.position.set(DB.x + 1.15, 0, DB.z - 0.45); // pushed back to the end of the desk: she stands where it was (spatialcheck)
+  chairB.rotation.y = -1.2;
   g.add(chairB);
   // the calendar: 2007 until the June flight, then JUNE 2007 (it changes behind the flash)
   // a standing desk calendar on the window desk
-  const CAL = [2.98, DB.h, -1.92];
+  const CAL = [2.9, DB.h, -1.38]; // on the front edge of the desk: no hand can cover it (027 QA)
   const calA = F.card(calendarTex('2007'), 0.24, 0.33, { rough: 0.8 }), calB = F.card(calendarTex('JUNE 2007'), 0.24, 0.33, { rough: 0.8 });
   for (const c of [calA, calB]) { c.position.set(CAL[0], CAL[1] + 0.175, CAL[2] + 0.012); c.rotation.x = -0.25; g.add(c); }
   g.add(M(rbox(0.26, 0.35, 0.02, 0.006), paint('#1f6f4a', { roughness: 0.4 }), { at: [CAL[0], CAL[1] + 0.175, CAL[2]], rot: [-0.25, 0, 0] }), M(rbox(0.26, 0.02, 0.14, 0.006), paint('#1f6f4a', { roughness: 0.4 }), { at: [CAL[0], CAL[1] + 0.01, CAL[2] - 0.03] }));
@@ -257,7 +257,7 @@ export function buildStation() {
   const desk = cast.add('desk', makeStickman(DESKCOP), { at: SEAT, yaw: 0, face: 'calm' });
   const traffic = cast.add('traffic', makeStickman(TRAFFIC), { at: [X0 - 0.75, 0, 1.05], yaw: Math.PI / 2, face: 'think' });
   const screenPt = () => { const a = MON.yaw; return [MON.at[0] + Math.sin(a) * 0.05, TOP + 0.4, MON.at[2] + Math.cos(a) * 0.05]; };
-  const CAM = [0.2, 1.5, 2.2];
+  const CAM = [-1.0, 1.5, 2.4]; // where the camera is while they speak to us
   // flight 4: seated, typing, eyes on the screen
   desk.at(-5).sit({ seat: 0.5, lean: 0.1 });
   const keyL = [KB.at[0] + 0.02, TOP + 0.04, KB.at[2] - 0.08], keyR = [KB.at[0] - 0.12, TOP + 0.04, KB.at[2] - 0.02];
@@ -282,14 +282,14 @@ export function buildStation() {
   const tslip = slip(slipTex({ addr: '27 Bridge St, Sligo', offence: 'SPEEDING', date: '05/07', seed: 50 }), 0.15);
   g.add(tslip);
   traffic.at(-10).hold(tslip, { hand: 'L', grip: { pos: [0, 0.02, 0.06], rot: [0, 0, 0] }, carry: [0.32, -0.36, 0.5] });
-  const T_AT = traffic.at(T_IN).walkTo([X0 + 0.6, 0, 1.0], { speed: 1.6 }).then.walkTo([-2.0, 0, -0.42], { speed: 1.5, yaw: 0.55 }).then.t;
+  const T_AT = traffic.at(T_IN).walkTo([X0 + 0.6, 0, 1.0], { speed: 1.6 }).then.walkTo([-2.15, 0, -1.5], { speed: 1.5, yaw: 0.25 }) /* to the end of his desk: turning to him shows her profile */.then.t;
   traffic.at(W.noticed - 0.1).carry({ hand: 'L', carry: [0.25, 0.08, 0.62] });
   const slipName = () => { tslip.updateWorldMatrix(true, false); const v = new THREE.Vector3(-0.02, 0.07, 0.01).applyMatrix4(tslip.matrixWorld); g.updateWorldMatrix(true, false); return g.worldToLocal(v).toArray(); };
   traffic.at(W.thisThing - 0.1).point(slipName, { hand: 'R', hold: 1.8 });
   traffic.at(W.noticed).lookAt(CAM, { dur: 1.4 }).face('think');
-  traffic.at(W.thisThing + 1.3).lookAt(desk, { dur: 2.6 }).face('wide');
+  traffic.at(W.thisThing + 1.3).lookAt([-0.9, 1.45, 0.4], { dur: 2.6 }).face('wide'); // half to him, half to us: her face stays on screen
   traffic.at(W.thisThing - 0.05).says(W.notName - W.thisThing + 0.35);
-  traffic.at(W.who).lookAt(desk, { dur: 1.5 }).face('worried');
+  traffic.at(W.who).lookAt([-0.9, 1.45, 0.4], { dur: 1.5 }).face('worried');
 
   // flight 7 (June): both stand at the window desk; she shows the note, he puts the slip beside the card
   const hslip = slip(slipTex({ addr: '14 Main St, Cork', offence: 'SPEEDING', date: '06/07', seed: 51 }), 0.15);
@@ -325,24 +325,28 @@ export function buildStation() {
 
   // ---- flights ----
   const shots = [
-    // ONE flight: on him typing, round to the screen as the same name fills it
-    { name: 'station: the same name in the police computer', from: CUT.s4, to: CUT.s5, in: 'flash', mood: ROOM, shadow: 9, hazeD: 0.006,
+    // ONE flight, a straight push along the line the screen faces, onto the list with the same name on every row
+    { name: 'station: the same name in the police computer', from: CUT.s4, to: CUT.s5, in: 'cut', mood: ROOM, shadow: 9, hazeD: 0.006,
       T: [CUT.s4, W.name + 0.3, CUT.s5],
-      pos: [[0.35, 1.75, 1.8], [-0.35, 1.55, 0.75], [-0.98, 1.32, -0.62]],
-      look: [[-0.9, 1.0, -1.45], [-0.6, 1.08, -1.4], [-0.38, 1.18, -1.3]],
-      fov: [36, 34, 30], focus: [3.2, 2.0, 0.9], K: [40, 46, 60], band: 0.04 },
-    // ONE flight: on him flicking; up past the board; round to the door as she comes in; the two; the pile; his question
-    { name: 'station: here he is again; this might not be a name; who have we been booking?', from: CUT.s6, to: CUT.s7, in: 'flash', mood: ROOM, shadow: 9, hazeD: 0.006,
-      T: [CUT.s6, W.here1, W.addresses, W.oneMan, W.someone + 0.3, W.noticed + 0.3, W.notName, W.looked + 0.3, W.who, CUT.s7],
-      pos: [[1.15, 1.25, 1.7], [0.65, 1.25, 1.25], [0.6, 1.8, 1.4], [0.1, 1.8, 1.55], [-1.3, 1.6, 2.8], [-1.35, 1.65, 3.4], [-1.4, 1.62, 3.1], [-1.2, 1.5, 1.4], [-0.8, 1.42, 0.75], [-0.85, 1.38, 0.45]],
-      look: [[-1.05, 0.95, -1.35], [-1.05, 1.0, -1.4], [-0.6, 1.45, -2.5], [-0.75, 1.55, -2.6], [-3.2, 1.2, 0.55], [-1.7, 1.15, -1.0], [-1.68, 1.12, -1.0], [-1.45, 0.98, -1.0], [-1.15, 1.08, -1.6], [-1.12, 1.1, -1.7]],
-      fov: [36, 34, 38, 38, 40, 38, 36, 34, 32, 30], focus: [4.1, 3.4, 4.3, 4.6, 3.0, 3.0, 2.8, 2.1, 2.6, 2.3], K: 44, band: 0.04 },
-    // ONE flight (June): the calendar, down to the note, back to the two of them, the card, the slip beside it
+      pos: [[-1.67, 1.45, 0.17], [-1.17, 1.35, -0.4], [-0.9, 1.29, -0.71]],
+      look: [[-0.36, 1.18, -1.32], [-0.36, 1.18, -1.32], [-0.36, 1.18, -1.32]],
+      fov: [36, 33, 31], focus: [2.0, 1.25, 0.75], K: [40, 50, 60], pace: 'push', band: 0.04 },
+    // ONE flight in front of the records desk, no swing: him flicking, closer for "Here he is again", up a little to the
+    // strings on the board behind him; back and left as she walks in from the left to the end of his desk (her profile,
+    // not her back, when she turns to him); a little toward her for her line; a straight push onto his worried face
+    { name: 'station: here he is again; this might not be a name; who have we been booking?', from: CUT.s6, to: CUT.s7, in: 'cut', mood: ROOM, shadow: 9, hazeD: 0.006,
+      T: [CUT.s6, W.here1, W.addresses + 0.2, W.oneMan + 0.4, W.noticed, W.thisThing + 0.2, W.notName, W.looked + 0.3, W.who, CUT.s7],
+      pos: [[-0.55, 1.5, 1.75], [-0.68, 1.45, 1.15], [-0.85, 1.5, 1.4], [-0.85, 1.52, 1.55], [-1.35, 1.55, 2.6], [-1.45, 1.5, 2.3], [-1.46, 1.5, 2.2], [-1.27, 1.45, 1.6], [-1.15, 1.37, -0.08], [-1.14, 1.36, -0.18]],
+      look: [[-0.8, 1.3, -1.8], [-0.97, 1.25, -1.8], [-0.98, 1.6, -2.6], [-0.96, 1.68, -2.8], [-1.55, 1.2, -1.6], [-1.6, 1.25, -1.55], [-1.58, 1.25, -1.55], [-1.2, 1.2, -1.7], [-1.05, 1.25, -1.78], [-1.05, 1.25, -1.78]],
+      fov: [36, 36, 38, 38, 47, 46, 46, 40, 33, 33], focus: [3.55, 2.95, 3.4, 3.6, 4.2, 3.8, 3.7, 3.3, 1.7, 1.6], K: 44, pace: 'push', band: 0.04 },
+    // ONE flight at the window desk, only pushes and pulls: the calendar (now on the desk's front edge, clear of hands);
+    // down to the memo as she taps its number; back to a two-shot with both faces whole for the name; down to the card
+    // for "driving licence"; the slip laid beside it; in on the card, into the push join
     { name: 'station, June: the note; Prawo Jazdy means driving licence; the slip beside the card', from: CUT.s7, to: CUT.s8, in: 'flash', mood: JUNE, shadow: 9, hazeD: 0.006,
-      T: [CUT.s7, W.note, W.fifty2, W.prawo, W.driving, W.put + 0.4, W.card, CUT.s8],
-      pos: [[3.06, 1.25, -0.95], [2.75, 1.75, -0.45], [2.68, 1.5, -1.0], [2.28, 1.62, 2.4], [2.0, 1.55, 1.6], [1.9, 1.45, 0.9], [1.87, 1.72, -1.33], [1.87, 1.7, -1.36]],
-      look: [[3.03, 0.97, -1.92], [2.65, 0.95, -1.8], [2.64, 0.8, -1.8], [2.25, 1.22, -2.1], [1.95, 1.05, -1.95], [1.85, 0.92, -1.9], [1.87, 0.79, -1.8], [1.87, 0.79, -1.8]],
-      fov: [32, 34, 32, 36, 34, 33, 30, 30], focus: [0.92, 1.6, 0.95, 4.6, 3.6, 2.8, 1.04, 1.02], K: [40, 46, 60, 40, 44, 50, 70, 70], band: 0.05 },
+      T: [CUT.s7, W.note + 0.3, W.fifty2 - 0.15, W.prawo + 0.3, W.polish2 - 0.2, W.licence + 0.3, W.put + 0.5, W.card, CUT.s8],
+      pos: [[2.9, 1.42, -0.3], [2.63, 1.3, -0.05], [2.62, 1.29, -0.15], [2.4, 1.98, 2.15], [2.38, 1.96, 2.0], [2.05, 1.45, 0.2], [1.93, 1.27, -0.82], [1.93, 1.2, -1.12], [1.93, 1.18, -1.2]],
+      look: [[2.8, 0.98, -1.75], [2.63, 0.8, -1.78], [2.62, 0.82, -1.78], [2.42, 1.0, -2.0], [2.4, 1.02, -2.0], [1.95, 0.86, -1.8], [1.93, 0.8, -1.8], [1.94, 0.79, -1.8], [1.94, 0.79, -1.8]],
+      fov: [34, 23, 23, 48, 47, 40, 35, 32, 32], focus: [1.17, 1.8, 1.7, 4.35, 4.2, 2.15, 1.3, 0.75, 0.7], K: [40, 46, 50, 40, 40, 46, 55, 70, 70], pace: 'push', band: 0.05 },
   ];
   const labels = [
     ['SAME NAME', { at: [-0.4, 1.42, -1.3], from: W.name, to: CUT.s5 - 0.02, size: 0.05, rim: '#f6c35a' }],

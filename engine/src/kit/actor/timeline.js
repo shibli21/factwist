@@ -89,8 +89,12 @@ export class Role {
     this.name = name;
     this.actor = actor;
     this.spec = actor.spec;
+    this.ground = o.ground || null;
+    this.ignoreGround = !!o.ignoreGround;
     const at = o.at || [0, 0, 0];
-    this.root0 = { x: at[0], y: at[1], z: at[2], yaw: o.yaw || 0 };
+    const g0 = !this.ignoreGround && (this.ground || cast.ground);
+    const y0 = g0 ? g0(at[0], at[2]) : (at[1] ?? 0);
+    this.root0 = { x: at[0], y: y0, z: at[2], yaw: o.yaw || 0 };
     this.baseCues = [];
     this.overCues = [];
     this.faces = [{ t0: -1e9, name: o.face || 'calm', dur: Infinity }];
@@ -135,11 +139,17 @@ export class Role {
     }
     return [cur, prev];
   }
+  get groundAt() {
+    return this.ignoreGround ? null : (this.ground || this.cast.ground || null);
+  }
   // where the actor stands at time t: { x, y, z, yaw }
   rootAt(t) {
     if (this.dirty) this.compile();
     const [cur] = this.baseAt(t);
-    return cur ? cur.root(t - cur.t0) : this.root0;
+    const r = cur ? cur.root(t - cur.t0) : this.root0;
+    const ground = this.groundAt;
+    if (ground && !(cur && cur.ignoreGround)) return { x: r.x, y: ground(r.x, r.z), z: r.z, yaw: r.yaw };
+    return r;
   }
   get stage() {
     return this.actor.g.parent;
@@ -177,7 +187,7 @@ export class Role {
     const spec = this.spec, g = this.actor.g;
     let P = restPose(spec);
     const [cur, prev] = this.baseAt(t);
-    const r = cur ? cur.root(t - cur.t0) : this.root0;
+    const r = this.rootAt(t);
     g.position.set(r.x, r.y, r.z);
     g.rotation.set(0, r.yaw, 0);
     if (cur) {
@@ -199,6 +209,27 @@ export class Role {
       const wIn = c.snap ? 1 : (c.easeIn || antic)(lt / c.in);
       const wOut = Number.isFinite(c.dur) ? ease((c.dur + c.out - lt) / c.out) : 1;
       c.fn(P, wIn * wOut, lt, ctx, c);
+    }
+    // ground contact: plant each foot on groundAt(x, z) and lower hips so the lower leg never stretches
+    const ground = this.groundAt;
+    if (ground && !(cur && cur.ignoreGround)) {
+      const cy = Math.cos(r.yaw), sy = Math.sin(r.yaw), maxDrop = spec.legLen * 0.85;
+      let maxHip = Infinity, anyPlanted = false;
+      for (const s of ['L', 'R']) {
+        const f = P['foot' + s], lift = f[1];
+        const wx = r.x + f[0] * cy + f[2] * sy;
+        const wz = r.z - f[0] * sy + f[2] * cy;
+        const dy = Math.max(-maxDrop, Math.min(maxDrop, ground(wx, wz) - r.y));
+        P['foot' + s] = [f[0], lift + dy, f[2]];
+        if (lift <= 0.02) {
+          anyPlanted = true;
+          const sx = s === 'L' ? 1 : -1;
+          const d2 = (f[2] - P.shift[1]) ** 2 + (f[0] - P.shift[0] - sx * spec.hip[0]) ** 2;
+          const cap = lift + dy + spec.ankle + Math.sqrt(Math.max(0.01, spec.legLen ** 2 - d2)) - spec.hip[1] - spec.hipY;
+          if (cap < maxHip) maxHip = cap;
+        }
+      }
+      if (anyPlanted && P.hip > maxHip) P.hip = maxHip;
     }
     // expression: the last face cue still in force; a reaction may have set its own above
     if (!P._face) {
@@ -229,12 +260,26 @@ export class Role {
   }
 }
 
+// Named grip presets for cast.attach(prop, t, socket, 'hammer' | { grip: 'tool', ... }).
+// +y of a hand socket runs along the forearm, out of the hand.
+export const GRIP = {
+  tool:      { pos: [0, 0.01, 0.02], rot: [1.3, 0, 0] },          // hammer, axe, wrench, broom
+  hammer:    { pos: [0, 0.01, 0.02], rot: [1.3, 0, 0] },          // alias for tool
+  cup:       { pos: [0, 0.02, 0.03], rot: [0.3, 0, 0] },          // mug, glass, bottle
+  clipboard: { pos: [0.02, 0.14, 0.05], rot: [-0.5, 0.2, 0.15] }, // clipboard, notebook, map
+  pen:       { pos: [0, 0.03, 0.02], rot: [0.4, 0, 0] },          // pencil, pen, chalk
+  point:     { pos: [0, 0.04, 0], rot: [0, 0, 0] },               // sword, pointer, torch along forearm
+  carry:     { pos: [0, 0.12, 0.04], rot: [0, 0, 0] },            // sack, lantern hanging from hand
+};
+
 // stage: the place's group. Given, an actor added to the cast is put on it (unless it already has a parent).
-export function makeCast(stage = null) {
+// o.ground: optional (x, z) => y height function in stage space for foot contact on slopes, stairs and decks.
+export function makeCast(stage = null, o = {}) {
   const roles = [], byName = {};
   const props = new Map(); // prop -> { home, events: [{ t, socket, pos, quat } | { t, world: [x,y,z], rot }] }
   const cast = {
     roles,
+    ground: o.ground || null,
     add(name, actor, o) {
       if (stage && !actor.g.parent) stage.add(actor.g);
       const r = new Role(cast, name, actor, o);
@@ -245,6 +290,13 @@ export function makeCast(stage = null) {
     get: (name) => byName[name],
     // a prop changes hands: socket = an actor's sockets.handL / handR (or any Object3D), or null to set it down
     attach(prop, t, socket, grip = {}) {
+      if (typeof grip === 'string') {
+        if (!GRIP[grip]) throw new Error(`timeline: unknown grip preset "${grip}"`);
+        grip = GRIP[grip];
+      } else if (grip && typeof grip.grip === 'string') {
+        if (!GRIP[grip.grip]) throw new Error(`timeline: unknown grip preset "${grip.grip}"`);
+        grip = { ...GRIP[grip.grip], ...grip };
+      }
       if (!props.has(prop)) props.set(prop, { home: { parent: prop.parent, pos: prop.position.clone(), quat: prop.quaternion.clone() }, events: [] });
       // grip: { pos, rot } in the hand's space; or, when set down, { place: [x, y, z] in `stage` space, rot }
       const e = { t, socket, pos: new THREE.Vector3(...(grip.pos || [0, 0, 0])), quat: new THREE.Quaternion().setFromEuler(new THREE.Euler(...(grip.rot || [0, 0, 0]))), place: grip.place || null, stage: grip.stage || null, spin: grip.spin || null };

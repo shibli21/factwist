@@ -50,7 +50,10 @@ export function buildStreet() {
   const pav = (z0, z1) => { const m = M(new THREE.PlaneGeometry(240, z1 - z0), mapped(slabs.clone(), 0.86), { rot: [-Math.PI / 2, 0, 0], at: [20, PAV, (z0 + z1) / 2], cast: false }); m.material.map.repeat.set(240 / 1.2, (z1 - z0) / 1.2); m.material.map.needsUpdate = true; return m; };
   g.add(pav(FRONT, KN), pav(KS, 9));
   const kerbM = matte('#b4ada4', 0.7);
-  g.add(M(new THREE.BoxGeometry(240, PAV, 0.22), kerbM, { at: [20, PAV / 2, KN - 0.11] }), M(new THREE.BoxGeometry(240, PAV, 0.22), kerbM, { at: [20, PAV / 2, KS + 0.11] }));
+  // the kerb stones stand 12 mm proud of the pavement: a top face level with the pavement plane z-fought (the flicker
+  // along the kerb in the first QA, 2026-11-27)
+  const KH = PAV + 0.012;
+  g.add(M(new THREE.BoxGeometry(240, KH, 0.22), kerbM, { at: [20, KH / 2, KN - 0.11] }), M(new THREE.BoxGeometry(240, KH, 0.22), kerbM, { at: [20, KH / 2, KS + 0.11] }));
   g.add(M(new THREE.PlaneGeometry(400, 300), matte('#5f7a48', 0.95), { rot: [-Math.PI / 2, 0, 0], at: [20, -0.02, 150], cast: false }));
   // grit in the gutters, weeds at the house line
   g.add(pebbles([-30, KN + 0.05, 70, KN + 0.5], 2600, 3), pebbles([-30, KS - 0.5, 70, KS - 0.05], 2000, 5));
@@ -101,7 +104,7 @@ export function buildStreet() {
   g.add(at(bin(), 33.6, PAV, -5.0), at(bollard(), 35.2, PAV, KN - 0.35), at(bollard(), 41.0, PAV, KN - 0.35), at(tub(8), 47.5, PAV, -6.9), at(postBox(), 28.2, PAV, -6.9), at(bench(), 44.0, PAV, -7.0), at(limitSign(), 36.2, PAV, KN - 0.5, 0.15), at(basket(7), 33.0, 3.3, FRONT), at(basket(9), 42.5, 3.3, FRONT));
   g.add(at(bench(), 36, PAV, 8.3, Math.PI), at(tub(11), 30, PAV, 8.3), at(bin(), 42, PAV, 8.2));
   // parked cars along the north kerb, two in the south
-  const PARKED = [[-12, '#c9c4b8'], [-6.5, '#c44140'], [7.0, '#2f6f73'], [13.5, '#e9e4d8'], [24.0, '#7a3b6c'], [54.0, '#3f5488'], [60.5, '#f2c12e']];
+  const PARKED = [[-12, '#c9c4b8'], [-6.5, '#c44140'], [7.0, '#2f6f73'], [13.5, '#e9e4d8'], [20.0, '#7a3b6c'], [54.0, '#3f5488'], [60.5, '#f2c12e']];
   for (const [x, c] of PARKED) g.add(at(makeCar({ color: c }), x, 0, PARK, 0));
   g.add(at(makeCar({ color: '#5a6f8a' }), 18, 0, KS - 0.9, Math.PI), at(makeCar({ color: '#e2862c', kind: 'sedan' }), 49, 0, KS - 0.9, Math.PI));
 
@@ -111,20 +114,19 @@ export function buildStreet() {
   at(hcar, HCAR[0], 0, HCAR[1], 0);
   g.add(hcar);
   // the officer writes facing up the pavement (toward the camera), turns, and sticks the slip on the side window
-  const cop = add('cop', COP, { at: [1.0, PAV, -5.15], yaw: -1.6, face: 'stern' });
+  const cop = add('cop', COP, { at: [-1.1, PAV, -5.0], yaw: Math.PI, face: 'stern' }); // beside the window (screen right: +x is screen left here), facing us
   const book = ticketBook(), penH = pen();
   g.add(book, penH);
   cop.at(-10).hold(book, { hand: 'L', grip: { pos: [0, 0.05, 0.03], rot: [-1.0, 0, 0] }, carry: [0.3, -0.28, 0.55] });
   cast.attach(penH, -10, cop.actor.sockets.handR, { pos: [0, 0, 0.02], rot: [-0.5, 0, 0] });
   const writeAt = (t) => { const rr = cop.rootAt(t), s = Math.sin(rr.yaw), c = Math.cos(rr.yaw); return [rr.x + s * 0.4 + c * 0.04, PAV + 0.98, rr.z + c * 0.4 - s * 0.04]; };
-  const T_TEAR = 1.55, T_STEP = 1.6, T_REACH = 2.05, T_ON = 2.45;
-  cop.at(0).write(writeAt, { hand: 'R', dur: T_TEAR });
-  cop.at(-1).lookAt(() => writeAt(0).map((v, i) => (i === 1 ? v - 0.05 : v)), { dur: 1.0 });
-  cop.at(0.95).lookAt([-4.2, 1.6, -6.3], { dur: 0.55 });
-  cop.at(T_STEP).walkTo([-0.22, PAV, -4.86], { speed: 1.4, yaw: 0.05 });
-  const HSLIP = [-0.3, 1.2, -4.405];
-  cop.at(T_REACH).reach(HSLIP, { hand: 'R', hold: T_ON - T_REACH + 0.1 }).lookAt(HSLIP, { dur: 0.8 });
-  cop.at(T_ON + 0.05).walkTo([1.6, PAV, -5.3], { speed: 1.7, yaw: -1.25 });
+  const T_TEAR = 1.65, T_STEP = 1.71, T_REACH = 2.19, T_ON = 2.61; // x1.066: the narration was slowed to 222 wpm
+  cop.at(-0.6).write(writeAt, { hand: 'R', dur: T_TEAR + 0.6 }); // already writing on the first frame (a start at 0 eased in with a one-frame jerk)
+  cop.at(-1).lookAt([-0.75, 1.6, -7.1], { dur: 1.55, eyes: 1 }); // a stern glance at us while he writes: the face reads from frame 0
+  cop.at(T_STEP).walkTo([-1.0, PAV, -4.85], { speed: 1.2, yaw: 2.75 }); // a half step, three-quarters to us (face still showing), reaching for the glass
+  const HSLIP = [-0.55, 1.2, -4.405];
+  cop.at(T_REACH).reach(HSLIP, { hand: 'R', hold: T_ON - T_REACH + 0.1 }).lookAt([-0.9, 1.6, -7.0], { dur: 1.0 }); // slaps it on without looking, still glaring at us
+  cop.at(T_ON + 0.05).walkTo([-2.6, PAV, -5.3], { speed: 1.9, yaw: -Math.PI / 2 }); // off screen right: the slip is left alone
   cop.at(T_ON + 1.2).face('smug');
   // the slip: torn off the book into his hand, then flat on the glass
   const hslip = slip(slipTex({ addr: '41 Green Rd, Dublin', offence: 'PARKING', date: '11/07', seed: 4 }), 0.16);
@@ -140,18 +142,20 @@ export function buildStreet() {
   at(scam, SX, PAV, KN - 0.4, -1.15);
   g.add(scam);
   const stopped = makeCar({ color: '#c9a23a' });
-  at(stopped, 47.9, 0, PARK, 0);
+  at(stopped, 34.0, 0, PARK, Math.PI); // (facing us, so the driver in it faces us too) pulled over: a roadside stop, the officer and the driver in the road beside it
   g.add(stopped);
-  const cop2 = add('cop2', COP2, { at: [45.3, PAV, -5.05], yaw: 0.05, face: 'stern' });
-  const driver = add('driver', { costume: { kind: 'plain', color: '#e2622c', button: '#f4efe2' }, hair: 'short', hairColor: '#2b2420' }, { at: [44.15, PAV, -5.0], yaw: 0.75, face: 'worried' });
+  const cop2 = add('cop2', COP2, { at: [33.85, 0, -2.3], yaw: Math.PI, face: 'stern' } /* at the driver's door, side-on to us */);
+  const driver = add('driver', { costume: { kind: 'plain', color: '#e2622c', button: '#f4efe2' }, hair: 'short', hairColor: '#2b2420' }, { at: [33.75, 0, -3.25], yaw: -Math.PI / 2, face: 'worried' } /* in the driver's seat, facing us */);
   const book2 = ticketBook(), pen2 = pen();
   g.add(book2, pen2);
   cop2.at(-10).hold(book2, { hand: 'L', grip: { pos: [0, 0.05, 0.03], rot: [-1.0, 0, 0] }, carry: [0.3, -0.28, 0.55] });
   cast.attach(pen2, -10, cop2.actor.sockets.handR, { pos: [0, 0, 0.02], rot: [-0.5, 0, 0] });
-  const write2 = (t) => { const rr = cop2.rootAt(t), s = Math.sin(rr.yaw), c = Math.cos(rr.yaw); return [rr.x + s * 0.4 + c * 0.04, PAV + 0.98, rr.z + c * 0.4 - s * 0.04]; };
+  const write2 = (t) => { const rr = cop2.rootAt(t), s = Math.sin(rr.yaw), c = Math.cos(rr.yaw); return [rr.x + s * 0.4 + c * 0.04, 0.98, // (in the road)
+    rr.z + c * 0.4 - s * 0.04]; };
   cop2.at(CUT.s3 - 0.5).write(write2, { hand: 'R', dur: FLASH - CUT.s3 + 0.1 });
   cop2.at(CUT.s3 - 0.5).lookAt(driver, { dur: FLASH - CUT.s3 + 0.2 });
   cop2.at(FLASH - 0.1).lookAt(() => [speederX(FLASH + 0.6), 1.0, LANE_N], { dur: 1.2 });
+  driver.at(-10).sit({ seat: 0.5, lean: -0.05 });
   driver.at(CUT.s3 - 0.5).lookAt(cop2, { dur: 1.8 });
   driver.at(W.written - 0.1).shrug(1.0, { face: 'worried' }).says(0.9);
   driver.at(FLASH).lookAt(() => [speederX(FLASH + 0.5), 1.0, LANE_N], { dur: 1.2 }).face('shock');
@@ -159,7 +163,7 @@ export function buildStreet() {
   const speeder = makeCar({ color: '#d2322a' });
   g.add(speeder);
   // the badly parked car: two wheels up on the kerb, across the lines, a ticket on the glass
-  const BAD = [30.6, KN + 0.25];
+  const BAD = [46.0, KN + 0.25]; // far down the street: the push ends on it
   const bad = makeCar({ color: '#2f8a4c' });
   at(bad, BAD[0], 0.07, BAD[1], 0.12);
   bad.rotation.x = -0.035;
@@ -196,21 +200,24 @@ export function buildStreet() {
 
   // ---- flights (positions in this place's own space) ----
   const shots = [
-    // ONE flight: up the pavement onto the officer writing; he turns and sticks the slip on the window; in onto the slip
+    // ONE flight, a straight push: he writes right in front of the car window, glaring at us; he turns, presses the slip
+    // on the glass and steps away to the right, and the push lands on the slip (no turn: the Ricks Clips camera)
     { name: 'street: he writes the ticket; NAME: PRAWO JAZDY', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN, shadow: 16,
-      T: [CUT.s1, 1.5, T_ON - 0.05, 3.5, CUT.s2],
-      pos: [[-4.4, 1.55, -5.7], [-3.6, 1.52, -5.75], [-3.1, 1.55, -5.1], [-0.32, 1.25, -5.3], [-0.3, 1.24, -5.18]],
-      look: [[1.0, 1.08, -5.3], [0.9, 1.1, -5.2], [-0.2, 1.25, -4.75], [-0.3, 1.19, -4.4], [-0.3, 1.19, -4.4]],
-      fov: [34, 36, 42, 29, 29], focusOn: [-0.3, 1.2, -4.405], K: [55, 55, 60, 60, 60], band: 0.08 },
-    // ONE flight: from the officer writing up a driver, along the street as a car is flashed, to the car on the lines
-    { name: 'street: speeding and bad parking', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: SUN, shadow: 22,
-      T: [CUT.s3, W.written + 0.5, FLASH - 0.45, FLASH + 0.08, W.parking, CUT.s4],
-      pos: [[45.6, 1.32, 0.9], [44.9, 1.36, 1.6], [43.6, 1.85, 2.9], [42.2, 1.9, 3.3], [36.0, 1.78, 1.8], [35.3, 1.75, 1.6]],
-      look: [[44.75, 1.15, -5.1], [44.6, 1.15, -5.0], [39.0, 1.5, -3.6], [37.4, 1.8, -2.9], [30.9, 1.0, -4.2], [30.8, 1.0, -4.2]],
-      fov: [36, 36, 40, 42, 35, 34], focus: [6.0, 6.6, 8.0, 7.5, 7.3, 7.2], K: 80, band: 0.04 },
+      T: [CUT.s1, T_STEP - 0.3, T_STEP + 0.35, W.fifty + 0.4, CUT.s2],
+      pos: [[-0.95, 1.62, -7.15], [-0.9, 1.6, -7.0], [-0.66, 1.5, -6.5], [-0.56, 1.33, -5.62], [-0.55, 1.3, -5.48]],
+      look: [[-0.98, 1.42, -5.0], [-0.92, 1.4, -5.0], [-0.62, 1.27, -4.6], [-0.55, 1.2, -4.42], [-0.55, 1.19, -4.405]],
+      fov: [46, 45, 38, 31, 30], focus: [2.1, 1.95, 1.9, 1.2, 1.08], K: [55, 55, 60, 60, 60], pace: 'push', band: 0.08 },
+    // ONE flight down the street, staged in depth: a roadside stop near (the officer writing up a driver beside the car
+    // they pulled over), the speed camera on the left, a car parked on the lines far off; the speeder whooshes past the
+    // officer through the middle of the picture; on "bad parking" the camera pushes down the street (no pan)
+    { name: 'street: speeding and bad parking', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: SUN, shadow: 24,
+      T: [CUT.s3, W.written + 0.3, FLASH + 0.2, W.parking + 0.1, CUT.s4],
+      pos: [[25.6, 1.75, -2.45], [26.0, 1.75, -2.45], [27.4, 1.95, -1.0], [29.4, 3.0, 0.6], [29.7, 3.05, 0.65]],
+      look: [[40.0, 1.3, -2.95], [40.0, 1.3, -2.95], [40.0, 1.4, -3.0], [46.0, 1.0, -4.2], [46.2, 1.0, -4.25]],
+      fov: [40, 40, 40, 34, 33], focus: [8.6, 8.2, 7.0, 14.6, 14.0], K: 55, pace: 'push', band: 0.05 },
   ];
   const labels = [
-    ['50+ IDENTITIES', { at: [-0.3, 1.36, -4.42], from: W.fifty, to: CUT.s2 - 0.02, size: 0.058, rim: '#f6c35a' }],
+    ['50+ IDENTITIES', { at: [-0.55, 1.36, -4.42], from: W.fifty, to: CUT.s2 - 0.02, size: 0.058, rim: '#f6c35a' }],
     ['SPEEDING', { at: [SX - 0.9, 2.9, KN + 0.6], from: FLASH + 0.04, to: CUT.s4 - 0.6, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
     ['BAD PARKING', { at: [BAD[0] + 0.3, 2.2, BAD[1]], from: W.parking - 0.1, to: CUT.s4 - 0.02, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
   ];

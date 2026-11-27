@@ -11,9 +11,12 @@
 // beards, costumes, sleeves) over wardrobe.js (costume drawings, older hats, glasses), skins/.
 import './actions.js';
 
-export { makeCast, ease, back, antic } from './timeline.js';
+export { makeCast, GRIP, ease, back, antic } from './timeline.js';
 export { ACTION_NAMES } from './actions.js';
 export { makeStickman } from './skins/stick.js';
 export { makeTinRobot } from './skins/tin.js';
 export { blendPose, restPose } from './core.js';
 export { EXPR } from './face.js';
+export { groundMax, boxGround, rampGround, stairsGround, groundFromMeshes } from './ground.js';
+export { VALID_STICKMAN, validateStickmanOpt } from './validate.js';
+export { makeCrowd } from './crowd.js';

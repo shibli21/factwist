@@ -126,6 +126,15 @@ export function makeToyPost(gl) {
   const pscene = new THREE.Scene();
   pscene.add(quad);
   const pcam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  // motion blur: the depth-of-field image of several moments inside one frame's shutter, averaged (added at 1/N each)
+  // into rtAcc; bloom and the grade then run once on the average. (Thin ink lines and text moving more than their own
+  // width a frame strobed as flicker at 30 fps; 027 QA, 2026-11-27.)
+  const rtAcc = new THREE.WebGLRenderTarget(size.x, size.y, hf);
+  const acc = new THREE.ShaderMaterial({
+    uniforms: { tSrc: { value: null }, uW: { value: 1 } },
+    vertexShader: VERT, fragmentShader: 'uniform sampler2D tSrc; uniform float uW; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(tSrc, vUv).rgb * uW, 1.0); }',
+    depthTest: false, depthWrite: false, transparent: true, blending: THREE.AdditiveBlending,
+  });
   const pass = (mat, target) => {
     quad.material = mat;
     gl.setRenderTarget(target);
@@ -134,11 +143,13 @@ export function makeToyPost(gl) {
 
   return {
     // fx: { focus, K, band, bloom, whip, whipDir, zoomBlur, flash, exposure, sat }
-    render(scene, camera, fx) {
+    // sub / of: this is moment `sub` of `of` inside the frame's shutter (motion blur); the image is finished after the last
+    render(scene, camera, fx, { sub = 0, of = 1 } = {}) {
       gl.getDrawingBufferSize(size);
       if (rt.width !== size.x || rt.height !== size.y) {
         rt.setSize(size.x, size.y);
         rtDof.setSize(size.x, size.y);
+        rtAcc.setSize(size.x, size.y);
       }
       for (const l of levels) {
         const w = Math.max(4, Math.round(size.x / l.d)), h = Math.max(4, Math.round(size.y / l.d));
@@ -154,8 +165,21 @@ export function makeToyPost(gl) {
       u.uNear.value = camera.near; u.uFar.value = camera.far;
       u.uFocus.value = fx.focus; u.uK.value = fx.K * k; u.uMaxR.value = 16 * k; u.uBand.value = fx.band || 0;
       pass(dof, rtDof);
+      let src = rtDof.texture;
+      if (of > 1) {
+        if (sub === 0) { const cc = gl.getClearColor(new THREE.Color()), ca = gl.getClearAlpha(); gl.setRenderTarget(rtAcc); gl.setClearColor(0x000000, 1); gl.clear(); gl.setClearColor(cc, ca); }
+        acc.uniforms.tSrc.value = rtDof.texture;
+        acc.uniforms.uW.value = 1 / of;
+        const ac = gl.autoClear;
+        gl.autoClear = false; // (each moment adds to the others)
+        pass(acc, rtAcc);
+        gl.autoClear = ac;
+        if (sub < of - 1) return;
+        src = rtAcc.texture;
+      }
+      fin.uniforms.tColor.value = src;
 
-      let src = rtDof.texture, first = true;
+      let first = true;
       for (const l of levels) {
         blur.uniforms.tSrc.value = src;
         blur.uniforms.uThresh.value = first ? 1.0 : 0;

@@ -3,7 +3,9 @@
 // Nine flights, one per visit (CUT.s1 to s9 in timing.json):
 //   1 street (hook), 2 map, 3 street (speeding, parking), 4 station (the computer), 5 map (addresses),
 //   6 station (the records, the traffic division), 7 station in June (the note, the card), 8 reveal, 9 prize
-// Flights 6 and 7 are the same room back to back: the time jumps to June, so a flash joins them.
+// Flights 6 and 7 are the same room back to back: the time jumps to June, so a flash joins them (the only flash).
+// The other joins follow Ricks Clips (research/RicksClips3000/video-review.md): hard cuts on a moving camera, two whips
+// (map <-> street), and a crash push into the card on the June desk that lands on the giant card of the reveal.
 import { makeWorld } from '@kit/stage/world.js';
 import { buildStreet } from './places/street.js';
 import { buildMap } from './places/map.js';
