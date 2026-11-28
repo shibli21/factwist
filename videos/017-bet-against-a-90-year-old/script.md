@@ -137,3 +137,7 @@ Checked 2026-11-26 against `voiceover.txt` (copied from `facts.md`, which checke
 - **Dressing:** balloons, presents, a `JOYEUX ANNIVERSAIRE` banner, bunting, flowers and cards on a sideboard, a photograph, pictures, wall clock, calendar (February 1997), a standard lamp, rug, radiator, planter, side chair; the window with Arles beyond.
 - **Light:** bright day.
 - **Labels:** `122`, `OLDEST PERSON EVER RECORDED`.
+
+## Contact fixes (2026-11-29)
+
+The user saw limbs passing through the set (her legs through the side chair, her hand in the desk drawer). The engine's new contact solver (`@kit/actor/contact.js`) fixed the seated legs and arms everywhere; `spatialcheck.mjs` then reported props out of reach, which were re-staged: the contract, pad, key, envelope and the 1990 pile moved within reach (the desk is 1 m deep and a seated stickman's arm 0.6 m); she signs with her left hand (the desk is on her left); he sets the envelope down within his reach and slides it across to her end; the calculator moved clear; the flat's side table moved to her right hand and raised to the armrest's height, and she picks the nearest photograph with her right hand; the postman and the widow stand closer to the slots. Five ElevenLabs voice samples were made of this script (presets `el_*` in `engine/tools/voices.json`); the user kept the Fenrir take, and the samples were deleted.

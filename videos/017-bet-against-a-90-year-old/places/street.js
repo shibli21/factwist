@@ -148,7 +148,7 @@ export function buildStreet() {
   const env4 = envelope();
   g.add(env4);
   cast.attach(env4, -10, post.actor.sockets.handR, ENV_GRIP);
-  post.at(CUT.s4 - 0.1).walkTo([LETTER[0] + 0.55, PV, 0.6], { speed: 1.6, yaw: -Math.PI / 2 - 0.25 });
+  post.at(CUT.s4 - 0.1).walkTo([LETTER[0] + 0.06, PV, 0.55], { speed: 1.6, yaw: -Math.PI / 2 - 0.25 }); // (close enough that his hand gets to the slot)
   post.at(W.envelopes - 0.3).reach([LETTER[0], LETTER[1] + 0.02, LETTER[2] + 0.02], { hand: 'R', hold: 0.55 });
   cast.attach(env4, W.wentOut + 0.05, null, { place: [LETTER[0], LETTER[1], -0.3], stage: g });
   post.at(W.turned100 - 0.1).lookAt(() => [bikeX(W.turned100 + 0.6), 1.5, BIKE_Z], { dur: 2.6 });
@@ -168,7 +168,7 @@ export function buildStreet() {
   cast.attach(env7, -10, widow.actor.sockets.handR, ENV_GRIP);
   widow.at(-10).carry({ hand: 'R', carry: [0.36, -0.36, 0.5] });
   const T_WALK = CUT.s7 + 0.9;
-  const arrive = widow.at(T_WALK).walkTo([SLOT[0] - 0.5, PV, POST.z + 0.05], { speed: 0.8, yaw: Math.PI / 2 - 0.45 }).then.t;
+  const arrive = widow.at(T_WALK).walkTo([SLOT[0] - 0.36, PV, POST.z + 0.05], { speed: 0.8, yaw: Math.PI / 2 - 0.45 }).then.t;
   widow.at(W.sheWas - 0.2).lookAt([BALC[0], BALC[1] + 1.2, 0.6], { dur: 1.6 });
   widow.at(W.keepPaying - 0.45).reach([SLOT[0] + 0.03, SLOT[1] + 0.02, SLOT[2]], { hand: 'R', hold: 0.6 }).lookAt(SLOT, { dur: 1.0 });
   cast.attach(env7, W.keepPaying + 0.1, null, { place: [POST.x, PV + 1.0, POST.z], stage: g });

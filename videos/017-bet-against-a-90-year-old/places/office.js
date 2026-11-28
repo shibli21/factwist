@@ -127,20 +127,20 @@ export function buildOffice() {
   on(F.telephone(), -0.62, -1.3, 0.4);
   on(F.tray('IN', 5), 0.82, -0.75, -0.1);
   on(F.inkwell(), -0.1, -1.32, 0);
-  on(F.calculator({ color: '#5a4a3a' }), 0.42, -1.33, -0.2);
+  on(F.calculator({ color: '#5a4a3a' }), 0.68, -1.28, -0.2); // (clear of the key and the 1990 pile, which are within his reach)
   on(F.rubberStamp({ w: 0.2, d: 0.08 }), -0.38, -1.35, 0.3);
   on(F.paperStack({ w: 0.28, d: 0.36, h: 0.09, seed: 9 }), -0.75, -0.85, 0.15);
   const nameBlock = G(M(rbox(0.52, 0.14, 0.06, 0.02), F.wood('#4a2e1c', 405), { at: [0, 0.07, 0] }), M(new THREE.PlaneGeometry(0.48, 0.12), mapped(plateTex(), 0.35), { at: [0, 0.075, 0.031], cast: false }));
   on(nameBlock, 0.05, -0.53, 0);
   // the contract, with a red wax seal and a ribbon, turned toward her
-  const CONTRACT = { x: -0.5, z: -0.72, ry: 0.65 };
+  const CONTRACT = { x: -0.55, z: -0.72, ry: 0.65 }; // (within her left hand's reach from the side chair)
   const contract = F.sheet(contractTex(), 0.32, 0.42);
   on(contract, CONTRACT.x, CONTRACT.z, CONTRACT.ry, TOP + 0.004);
   const seal = G(M(cyl(0.032, 0.008, 16), paint('#b3262a', { roughness: 0.35 })), M(rbox(0.024, 0.002, 0.09, 0.001), paint('#b3262a'), { at: [0.02, -0.002, 0.05], rot: [0, 0.4, 0] }));
   seal.position.set(CONTRACT.x + 0.08, TOP + 0.01, CONTRACT.z + 0.14);
   g.add(seal);
   // the pad (written sheet under a blank one that slides off as he writes)
-  const PAD = { x: 0.28, z: -1.08 };
+  const PAD = { x: -0.05, z: -1.2 }; // (in front of him: his arms are 0.6 m long, the desk 1 m deep)
   g.add(M(rbox(0.24, 0.012, 0.32, 0.004), matte('#7a5a3a', 0.7), { at: [PAD.x, TOP + 0.006, PAD.z] }));
   const sums = M(new THREE.PlaneGeometry(0.22, 0.3), mapped(sumsTex, 0.8), { at: [PAD.x, TOP + 0.014, PAD.z], rot: [-Math.PI / 2, 0, Math.PI], cast: false });
   g.add(sums);
@@ -148,15 +148,15 @@ export function buildOffice() {
   g.add(blank);
   // the key and the envelope
   const key = flatKey();
-  key.position.set(0.3, TOP + 0.012, -0.72);
+  key.position.set(0.4, TOP + 0.012, -1.15);
   key.rotation.set(-Math.PI / 2, 0, 0.6);
   g.add(key);
   const env = envelope();
-  env.position.set(-0.05, TOP + 0.006, -1.0);
+  env.position.set(-0.33, TOP + 0.006, -1.12);
   env.rotation.y = 0.2;
   g.add(env);
   const pen = F.fountainPen();
-  pen.position.set(0.05, TOP + 0.012, -1.15);
+  pen.position.set(0.17, TOP + 0.012, -1.3);
   pen.rotation.set(Math.PI / 2, 0, 0.9);
   g.add(pen);
   const pen2 = F.fountainPen({ color: '#7a2f2b' });
@@ -201,7 +201,7 @@ export function buildOffice() {
   towers.add(pile);
   const _o = new THREE.Object3D(), pr2 = rng(31);
   let n = 0;
-  for (const [x, y, z, cnt] of [[0.82, TOP, -1.02, 40], [-0.75, TOP, -1.25, 50], [1.35, 0, -1.45, 110], [1.75, 0, -1.0, 90], [-1.6, 0, -1.9, 120], [1.2, 0, -2.2, 100]]) {
+  for (const [x, y, z, cnt] of [[0.36, TOP, -1.12, 30], [-0.75, TOP, -1.25, 50], [1.35, 0, -1.45, 110], [1.75, 0, -1.0, 90], [-1.6, 0, -1.9, 120], [1.2, 0, -2.2, 100]]) {
     for (let k = 0; k < cnt && n < 600; k++, n++) {
       _o.position.set(x + (pr2() - 0.5) * 0.03, y + 0.004 + k * 0.009, z + (pr2() - 0.5) * 0.03);
       _o.rotation.set(0, (pr2() - 0.5) * 0.4, 0);
@@ -211,7 +211,7 @@ export function buildOffice() {
   }
   pile.count = n;
   pile.instanceMatrix.needsUpdate = true;
-  const TOWER_TOP = [0.82, TOP + 40 * 0.009 + 0.01, -1.02];
+  const TOWER_TOP = [0.36, TOP + 30 * 0.009 + 0.01, -1.12]; // (the pile within his left hand's reach)
   const env90 = envelope();
   g.add(env90);
 
@@ -227,24 +227,26 @@ export function buildOffice() {
   cal.at(-10).sit({ seat: 0.54, lean: 0.1, blend: 0 });
   // she signs the contract
   const SIGN = [CONTRACT.x + 0.02, TOP + 0.01, CONTRACT.z + 0.08];
-  cast.attach(pen2, -10, cal.actor.sockets.handR, { pos: [0, 0.02, 0.02], rot: [-0.5, 0, 0] });
-  cal.at(CUT.s3 - 0.3).write(SIGN, { hand: 'R', dur: W.lawyer2 - CUT.s3 }).lookAt(SIGN, { dur: W.lawyer2 - CUT.s3 + 0.2 });
-  cal.at(W.lawyer2 + 0.1).putDown(pen2, [CONTRACT.x - 0.12, TOP + 0.012, CONTRACT.z + 0.18], { hand: 'R', dur: 0.35, rot: [Math.PI / 2, 0, 1.2] });
+  cast.attach(pen2, -10, cal.actor.sockets.handL, { pos: [0, 0.02, 0.02], rot: [-0.5, 0, 0] }); // (the desk is on her left)
+  cal.at(CUT.s3 - 0.3).write(SIGN, { hand: 'L', dur: W.lawyer2 - CUT.s3 }).lookAt(SIGN, { dur: W.lawyer2 - CUT.s3 + 0.2 });
+  cal.at(W.lawyer2 + 0.1).putDown(pen2, [CONTRACT.x - 0.14, TOP + 0.012, CONTRACT.z + 0.14], { hand: 'L', dur: 0.35, rot: [Math.PI / 2, 0, 1.2] });
   cal.at(W.lawyer2 + 0.4).lookAt([-0.2, 1.25, 1.6], { dur: 2.0 }); // between him and us: her face stays three-quarters
   raf.at(CUT.s3).lookAt(SIGN, { dur: W.lawyer2 - CUT.s3 });
   raf.at(W.raffray - 0.2).lookAt([0.3, 1.3, 4], { dur: 1.0 }).nod(1).face('smug');
   raf.at(W.frenchWay - 0.25).point([CONTRACT.x, TOP + 0.05, CONTRACT.z], { hand: 'L', hold: 0.9 }).lookAt(cal, { dur: 1.2 });
   raf.at(W.frenchWay).says(0.5);
-  // he takes the envelope and puts it down at her end of the desk
-  const ENV_DOWN = [-0.68, TOP + 0.008, -0.48];
+  // he takes the envelope, sets it down as far as he reaches and slides it across the desk to her end
+  const ENV_DOWN = [-0.72, TOP + 0.008, -0.6], ENV_DROP = [-0.3, TOP + 0.008, -1.08];
   raf.at(W.pay2 - 0.55).pickUp(env, { hand: 'R', grip: { pos: [0.02, 0, 0.05], rot: [0.2, 0.3, 1.35] }, dur: 0.32 });
-  raf.at(W.francs - 0.45).putDown(env, ENV_DOWN, { hand: 'R', dur: 0.45, rot: [0, 0.9, 0] }).lookAt(cal, { dur: 2.6 });
+  raf.at(W.francs - 0.45).putDown(env, ENV_DROP, { hand: 'R', dur: 0.45, rot: [0, 0.9, 0] }).lookAt(cal, { dur: 2.6 });
   raf.at(W.pay2).says(1.6);
   // she takes it, smiling
   const envHome = env.position.clone();
   env.position.set(...ENV_DOWN); // pickUp reaches for where the prop is now: where he put it down
   cal.at(W.long - 0.3).pickUp(env, { hand: 'L', grip: { pos: [0.02, 0, 0.05], rot: [0.2, 0.3, 1.35] }, dur: 0.38, carry: [0.32, -0.26, 0.55] });
   env.position.copy(envHome);
+  const SLIDE0 = W.francs + 0.05, SLIDE1 = W.francs + 0.5, TAKE = W.long - 0.3 + 0.38;
+  timed.push((t) => { if (t >= SLIDE0 && t < TAKE) { const k = ease((t - SLIDE0) / (SLIDE1 - SLIDE0)); env.position.set(ENV_DROP[0] + (ENV_DOWN[0] - ENV_DROP[0]) * k, ENV_DROP[1], ENV_DROP[2] + (ENV_DOWN[2] - ENV_DROP[2]) * k); } });
   cal.at(W.long + 0.2).lookAt([0.2, 1.25, 4.2], { dur: 1.2 }).face('smug');
   // the key: he lifts it on "flat", looks at it
   const KEY_GRIP = { pos: [0, 0.02, 0.03], rot: [0.3, 0, 0] };
@@ -263,9 +265,9 @@ export function buildOffice() {
   // about 1990: Raffray, grey, tops up the tower with one more envelope
   const raf90 = cast.add('raf90', makeStickman(RAFFRAY[72]), { at: SEAT_R, yaw: 0, face: 'deadpan' });
   raf90.at(-10).sit({ seat: 0.57, lean: 0.16, blend: 0 });
-  cast.attach(env90, -10, raf90.actor.sockets.handR, { pos: [0.02, 0, 0.05], rot: [0.2, 0.3, 1.35] });
-  raf90.at(-10).carry({ hand: 'R', carry: [0.35, -0.2, 0.55] });
-  raf90.at(W.envelopes2 - 0.4).putDown(env90, TOWER_TOP, { hand: 'R', dur: 0.45, rot: [0, 0.2, 0] }).lookAt(TOWER_TOP, { dur: 0.9 });
+  cast.attach(env90, -10, raf90.actor.sockets.handL, { pos: [0.02, 0, 0.05], rot: [0.2, 0.3, 1.35] });
+  raf90.at(-10).carry({ hand: 'L', carry: [0.35, -0.2, 0.55] });
+  raf90.at(W.envelopes2 - 0.4).putDown(env90, TOWER_TOP, { hand: 'L', dur: 0.45, rot: [0, 0.2, 0] }).lookAt(TOWER_TOP, { dur: 0.9 });
   raf90.at(W.kept).lookAt([0.6, 1.3, 4], { dur: 1.2 }).face('worried');
 
   // ---- effects: glints on the key and the brass ----

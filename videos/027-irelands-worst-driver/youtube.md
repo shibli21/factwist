@@ -36,8 +36,13 @@ prawo jazdy, the name that fooled irish police, ireland's worst driver, garda, i
 
 - Audience: not made for kids. Altered content: no (stylised animation of real events).
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
-- Visibility: not uploaded yet.
-- Pinned comment: source link https://www.irishtimes.com/news/dictionary-helps-crack-case-of-notorious-polish-serial-offender-1.702863 (The Irish Times, 2009: the letter, the "more than 50 separate entries", and where the words sit on the card).
+- Visibility: **public**, published 2026-11-29, https://youtube.com/shorts/iGC9-YTuMyE (copyright and guideline checks: no issues).
+- AI use question: No. Paid promotion: No.
+- Pinned comment (posted and pinned 2026-11-29): source link https://www.irishtimes.com/news/dictionary-helps-crack-case-of-notorious-polish-serial-offender-1.702863 (The Irish Times, 2009: the letter, the "more than 50 separate entries", and where the words sit on the card).
+
+## As published (2026-11-29)
+
+The title above. The description starts "Prawo Jazdy: the driver Irish police kept ticketing, who never existed. A true story in one minute.", then the story, the disclaimer, shortened sources, the music credit and `#shorts #truestory #history #ireland`. Tags: prawo jazdy, prawo jazdy ireland, irish police, garda, polish driving licence, ig nobel prize, ig nobel 2009, true story, true story animated, funny history, police mistake, stickman history, animated history, history shorts, history facts, weird history, factwist.
 
 ## Known faults (checked on stills only; nobody has watched it in motion at full length or listened to the mix)
 

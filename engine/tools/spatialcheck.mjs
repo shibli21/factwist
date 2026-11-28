@@ -9,6 +9,12 @@
 //   BLOCK    set or prop geometry sits between the camera and what it looks at, short of the subject's own space (a shot
 //            that frames on purpose through something near, a trophy before a crowd, says foreground: true)
 //   INSIDE   the camera is inside solid geometry (a wall, a prop): black or cut-open frames
+//   LIMB     an arm or a drawn leg still passes through the set after the contact solver (kit/actor/contact.js) has
+//            done what it can: re-stage the actor or move the furniture
+//   REACH    a hand sent to touch something (reach, pickUp, putDown, write, tap...) stops more than 6 cm short of it:
+//            out of reach, or stopped on a surface on the way. Move the actor (or the chair) closer
+//   INSIDE   an actor's legs or body are inside a solid (walked through a truck, stands in a desk)
+//   SEAT     a seated actor's seat of the trousers is more than 3 cm above or into what is under it
 //   ZFIGHT   two visible flat surfaces (planes, shapes, discs) lie in one plane, within 0.5 mm, and overlap: the depth test
 //            cannot tell which is in front, so they flicker from frame to frame (027's corkboard slips, 2026-11-28).
 //            makeWorld separates every such pair it is built with (kit/stage/coplanar.js), so a finding here is one the
@@ -27,6 +33,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const VIDEOS = path.resolve(HERE, '../../videos');
 const id = process.argv[2];
 const every = Number(process.argv[process.argv.indexOf('--every') + 1]) || 0.25;
+if (process.argv.includes('--no-contact')) globalThis.FACTWIST_NO_CONTACT = true;
+if (process.argv.includes('--debug-contact')) globalThis.FACTWIST_CONTACT_DEBUG = process.argv[process.argv.indexOf('--debug-contact') + 1]?.startsWith('-') === false ? process.argv[process.argv.indexOf('--debug-contact') + 1] : true; // (to see what the contact solver fixes)
 if (!id || !fs.existsSync(path.join(VIDEOS, id, 'video.js'))) {
   console.error('usage: bun tools/spatialcheck.mjs NNN-slug [--every 0.25]');
   process.exit(2);
@@ -53,6 +61,7 @@ globalThis.ImageData ??= class { constructor(a, w, h) { if (typeof a === 'number
 let found = 0;
 try {
   const THREE = await import('three');
+  const { makeContact } = await import('../src/kit/actor/contact.js');
   const v = (await import(pathToFileURL(path.join(VIDEOS, id, 'video.js')).href)).default;
   if (v.prepare) await v.prepare();
   const w = v.buildWorld();
@@ -101,7 +110,7 @@ try {
 
   w.shots.forEach((s, si) => {
     const place = w.places[s.place], o = s.o || new THREE.Vector3();
-    const actors = (place.cast?.roles || []).map((r) => ({ name: r.name, g: r.actor.g }));
+    const actors = (place.cast?.roles || []).map((r) => ({ name: r.name, g: r.actor.g, role: r }));
     const isActor = (obj) => actors.some((a) => under(obj, a.g));
     const end = w.shots[si + 1]?.from ?? v.frames / v.fps;
     for (let t = s.from + 0.02; t < end - 0.02; t += every) {
@@ -114,7 +123,7 @@ try {
 
       // FEET: the actor's lowest point against the surface straight under it
       for (const a of actors) {
-        if (!visibleUp(a.g)) continue;
+        if (!visibleUp(a.g) || a.role.actor.pose?.seated) continue; // (seated: SEAT below)
         drawnBox(a.g, box);
         if (box.isEmpty()) continue;
         box.getCenter(c3);
@@ -124,6 +133,30 @@ try {
         const gap = foot - hit.point.y;
         if (gap > TOL) report(`feet:${a.name}:up`, `FEET    shot ${si} t=${tt}  ${a.name}: feet ${(gap * 100).toFixed(0)} cm above the surface (at ${fmt([c3.x - o.x, foot - o.y, c3.z - o.z])})`);
         if (gap < -TOL) report(`feet:${a.name}:down`, `FEET    shot ${si} t=${tt}  ${a.name}: feet ${(-gap * 100).toFixed(0)} cm into the surface (at ${fmt([c3.x - o.x, foot - o.y, c3.z - o.z])})`);
+      }
+
+      // LIMB / REACH / SEAT: people against the set (a limb crossing where the camera cannot see it, behind a tablecloth
+      // or a podium, is not reported)
+      const seenFromCamera = (p) => { const d = p.clone().sub(c.pos), len = d.length(); return !firstHit(place.g, c.pos, d.normalize(), Math.max(0.01, len - 0.04), isActor); };
+      const where = (p) => fmt([p.x - o.x, p.y - o.y, p.z - o.z]);
+      const what = (obj) => { let n = obj; while (n.parent && n.parent !== place.g && !n.name) n = n.parent; return n.name || `a ${obj.geometry?.type?.replace('Geometry', '').toLowerCase() || 'mesh'}`; };
+      for (const a of actors) {
+        const r = a.role;
+        if (!visibleUp(a.g)) continue;
+        const probe = place.cast.contact || (place._probe ??= makeContact(place.g));
+        if (r.contact) for (const f of probe.probe(r, t)) {
+          const side = f.limb.endsWith('L') ? 'left' : 'right';
+          if (f.limb === 'inside') report(`inside:${a.name}`, `INSIDE  shot ${si} t=${tt}  ${a.name}: the ${f.part} are inside ${what(f.object)} at ${where(f.point)}: walk round it, or move it`);
+          else if (f.limb.startsWith('reach')) report(`reach:${a.name}:${f.limb}`, `REACH   shot ${si} t=${tt}  ${a.name}: the ${side} hand stops ${(f.miss * 100).toFixed(0)} cm short of what it was sent to touch (at ${where(f.point)}): move the actor closer`);
+          else if (seenFromCamera(f.point) || (f.exit && seenFromCamera(f.exit))) report(`limb:${a.name}:${f.limb}`, `LIMB    shot ${si} t=${tt}  ${a.name}: the ${side} ${f.limb.startsWith('arm') ? 'arm' : 'leg'} passes through ${what(f.object)} at ${where(f.point)}`);
+        }
+        const P = r.actor.pose;
+        if (P?.seated) {
+          const pel = new THREE.Vector3(0, r.spec.hipY + P.hip, 0).applyMatrix4(a.g.matrixWorld);
+          const hit = firstHit(place.g, pel.clone().add(new THREE.Vector3(0, 0.25, 0)), down, 1.2, isActor);
+          const gap = hit ? pel.y - hit.point.y : Infinity;
+          if (Math.abs(gap) > TOL) report(`seat:${a.name}`, `SEAT    shot ${si} t=${tt}  ${a.name}: ${gap === Infinity ? 'nothing to sit on' : gap > 0 ? `sits ${(gap * 100).toFixed(0)} cm above the seat` : `sinks ${(-gap * 100).toFixed(0)} cm into the seat`} (at ${where(pel)})`);
+        }
       }
 
       // FLOAT / SUNK: props standing in the place (direct children under 3 m across)

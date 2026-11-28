@@ -4,7 +4,7 @@
 // head 1.0, torso 0.8 tall by 0.77 wide, legs 1.0, arms 1.0, no neck, line 0.03.
 import * as THREE from 'three';
 import { INK, charMat, inkMat, ink, hullMat, hullGeo } from '../../toy/mat.js';
-import { makeActor } from '../core.js';
+import { makeActor, legArc } from '../core.js';
 import { makeFace } from '../face.js';
 import { makeGlasses } from '../wardrobe.js';
 import { costumeTex, makeHair, makeHat, makeBeard, sleevesFor } from '../outfit.js';
@@ -25,6 +25,7 @@ const BEAN = [[0, 0], [0.17, 0.004], [0.285, 0.05], [0.355, 0.14], [0.385, 0.27]
 // drawn through as one smooth curve (the eleven points alone show as corners)
 const BEAN_SMOOTH = [[0, 0], ...new THREE.SplineCurve(BEAN.slice(1, -1).map(([r, y]) => new THREE.Vector2(r, y))).getPoints(44).map((p) => [Math.max(p.x, 0), Math.min(0.8, Math.max(0, p.y))]), [0, 0.8]];
 
+const NLEG_ = 7;
 const SHOES = '#2a2018'; // dark brown, unless a figure is given its own
 const Y = new THREE.Vector3(0, 1, 0);
 const CYL = new THREE.CylinderGeometry(1, 1, 1, 8, 1, true);
@@ -87,8 +88,10 @@ export function stickSkin(opt = {}) {
        opt.beard === 'goatee' ? [0, -0.9 * R, 0.92 * R] : [0, -0.74 * R, 0.9 * R],
     hangOut: 0.3, // a hanging arm clears the belly, so it is seen to start at the shoulder
     torso: { r: 0.39 * d, h: 0.8 * d }, // belly bounds in body space, so arm IK keeps the elbow outside the torso
+    kneeless: true, legN: NLEG_, // the leg is drawn as core.legArc with this many segments (contact.js tests the same line)
+    handR: PROP.HAND * d,
   };
-  const NLEG = 7;
+  const NLEG = NLEG_;
   const arms = {}, legs = {};
   let face = null, lastFace = null, hat = null, torso = null, glasses = null, sleeve = null, shoe = null, beard = null;
   const tails = [];
@@ -250,21 +253,8 @@ export function stickSkin(opt = {}) {
       }
 
       // leg: no knee. Straight when it reaches, one smooth arc of the leg's length when it does not.
-      const Lg = legs[s], hp = J.hip[s], ank = J.ank[s], N = NLEG, L = spec.legLen;
-      const c = hp.distanceTo(ank);
-      if (c >= L * 0.998) for (let i = 0; i <= N; i++) Lg.pts[i].lerpVectors(hp, ank, i / N);
-      else {
-        const hgt = Math.sqrt((3 * c * (L - c)) / 8);
-        _a.subVectors(ank, hp).multiplyScalar(1 / (c || 1e-6));
-        _c.copy(J.bow[s]).addScaledVector(_a, -J.bow[s].dot(_a));
-        if (_c.lengthSq() < 1e-8) _c.set(0, 0, 1);
-        _c.normalize();
-        _b.addVectors(hp, ank).multiplyScalar(0.5).addScaledVector(_c, hgt * 2);
-        for (let i = 0; i <= N; i++) {
-          const t = i / N, u = 1 - t;
-          Lg.pts[i].set(0, 0, 0).addScaledVector(hp, u * u).addScaledVector(_b, 2 * u * t).addScaledVector(ank, t * t);
-        }
-      }
+      const Lg = legs[s], ank = J.ank[s], N = NLEG;
+      legArc(J.hip[s], ank, J.bow[s], spec.legLen, Lg.pts);
       for (let i = 0; i < N; i++) {
         setSeg(Lg.segs[i], Lg.pts[i], Lg.pts[i + 1], lr);
         if (i) Lg.joints[i - 1].position.copy(Lg.pts[i]);

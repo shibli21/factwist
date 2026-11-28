@@ -173,3 +173,7 @@ Checked 2026-11-26 (copied from `facts.md`). Pages fetched: Wikipedia (Michael L
 ### 10. Studio, the last line (60.70 to end, `whip`)
 - Acting: Larson at his podium showing `$110,237`, confetti falling, the audience and host cheering; he shrugs on "pressed his luck", points at us on "memorised", nods.
 - Flight: a slow push in to his face.
+
+## Contact fixes (2026-11-29)
+
+The user saw Larson's legs behind the truck's wheel: his walk went in a straight line through the truck body, and he stepped out of its side. He now walks down the drive, round the back of the truck and along its side, stops 0.26 m nearer the truck and pats its mint band within reach. The executive taps the near side of the pattern box (the far side was out of reach); the creator takes the headset off by its ear cup. Seated legs and hands (office, den, control room, lawyers) are handled by the engine's contact solver (`@kit/actor/contact.js`). Still open: the studio crowd sits 46 cm above the risers with no bench under it (hidden behind the barrier in every shot).

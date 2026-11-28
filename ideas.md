@@ -7,7 +7,7 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 | # | Title | Format | Hook formula | Status |
 |---|---|---|---|---|
 | 1 | The Building That Turned Around | Mocked maker | Baffling act | Made (63 s): `videos/002-building-turned/` |
-| 2 | Why Armies Break Step on Bridges | Mocked maker | Baffling act | Made as a 34 s clip: `videos/001-break-step/`; published 2026-11-24, https://youtube.com/shorts/LtUmwm42eUA |
+| 2 | Why Armies Break Step on Bridges | Mocked maker | Baffling act | Made as a 34 s clip: `videos/001-break-step/`; published 2026-11-24 (https://youtube.com/shorts/LtUmwm42eUA), deleted from the channel 2026-11-29 |
 | 3 | He Armoured the Wrong Part of the Plane | Mocked maker | Baffling act | Made (66.5 s) as "The Bullet Holes That Weren't There": `videos/005-missing-bullet-holes/` (title and hook changed after the fact check: Wald never armoured a plane) |
 | 4 | Why Closing a Road Makes Traffic Faster | Hidden system | Paradox | Made (63.1 s): `videos/006-closed-street/` (story moved to New York's 42nd Street, 1990; Seoul's figures disagree between sources) |
 | 5 | Why Japanese Train Drivers Point at Nothing | Hidden system | Paradox | Made (64.8 s): `videos/007-pointing-drivers/` |
@@ -112,7 +112,7 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 | 024-boat-gatecrashed-navy | 29 | The little boat faster than the navy |
 | 025-polka-jammed-mines | 30 | The polka that jammed the mines |
 | 026-pilots-cant-trust-ears | 31 | Why pilots can't trust their ears |
-| 027-irelands-worst-driver | 32 | Ireland's worst driver was a heading |
+| 027-irelands-worst-driver | 32 | Ireland's worst driver was a heading (published 2026-11-29, https://youtube.com/shorts/iGC9-YTuMyE) |
 | 028-forty-fat-pigs | 34 | The castle beaten by forty fat pigs |
 | 029-bird-silenced-bullet-train | 35 | The bird that silenced the bullet train |
 | 030-voltaire-beat-the-lottery | 36 | The writer who beat the king's lottery |

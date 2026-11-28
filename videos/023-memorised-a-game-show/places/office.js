@@ -233,7 +233,7 @@ export function buildOffice() {
   creator.at(W.scoffed).lookAt(exec, { dur: 9 }).face('stern');
   creator.at(W.care - 0.1).shakeHead(2);
   exec.at(CUT.s3 - 1).lookAt(creator);
-  exec.at(W.gave - 0.2).tap(BOXP, [W.five - 0.15], { hand: 'L', after: 0.4 }).lookAt(BOXP, { dur: 0.9 });
+  exec.at(W.gave - 0.2).tap([BOX[0], BOX[1] + 0.2, BOX[2] - 0.12], [W.five - 0.15], { hand: 'L', after: 0.4 }) // (the near side of the box: the far side was beyond his reach).lookAt(BOXP, { dur: 0.9 });
   exec.at(W.five + 0.5).lookAt(creator, { dur: 2.0 });
   exec.at(W.scoffed - 0.15).laugh(1.0);
   exec.at(W.weShould - 0.05).lookAt([0.9, 1.4, 4.2], { dur: 3.2 }).says(3.0).face('smug');

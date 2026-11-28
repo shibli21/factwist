@@ -3,7 +3,7 @@
 import { test, expect, describe } from 'bun:test';
 import * as THREE from 'three';
 import { makeActor, restPose, blendPose, solveTwoBone, hangTarget } from '../src/kit/actor/core.js';
-import { makeCast, ACTION_NAMES } from '../src/kit/actor/index.js';
+import { makeCast, ACTION_NAMES, makeContact } from '../src/kit/actor/index.js';
 
 // two different bodies: the stickman's measurements, and a long-armed short-legged one
 const SPECS = {
@@ -155,5 +155,67 @@ describe('timeline', () => {
         for (const s of ['L', 'R']) for (const j of ['S', 'E', 'H', 'hip', 'knee', 'ank']) expect(Number.isFinite(a.J[j][s].x + a.J[j][s].y + a.J[j][s].z)).toBe(true);
       }
     }
+  });
+});
+
+// ---- contact with the set (kit/actor/contact.js, 2026-11-28) ----
+describe('contact: limbs meet the set', () => {
+  const spec = { ...SPECS.stick, kneeless: true, legN: 7, handR: 0.037, torso: { r: 0.234, h: 0.48 }, height: 1.4 };
+  const box = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial()); m.position.set(x, y, z); return m; };
+  const stageWith = (...meshes) => { const g = new THREE.Group(); for (const m of meshes) g.add(m); g.updateMatrixWorld(true); return g; };
+  const inside = (m, p) => { m.geometry.computeBoundingBox(); return m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld).expandByScalar(-0.005).containsPoint(p); };
+
+  test('a hand sent into a desk stops on its top', () => {
+    const desk = box(1, 0.06, 0.8, 0, 0.82, 0.7); // top 0.85
+    const g = stageWith(desk);
+    const cast = makeCast(g), r = cast.add('a', makeActor(nullSkin(spec)), { at: [0, 0, 0] });
+    r.at(0).reach([0.15, 0.8, 0.45], { hand: 'L' }); // inside the top slab
+    cast.update(2);
+    const H = r.actor.J.H.L.clone().applyMatrix4(r.actor.g.matrixWorld);
+    expect(inside(desk, H)).toBe(false);
+    expect(H.y).toBeGreaterThan(0.85);
+    expect(cast.contact.probe(r, 2).filter((f) => f.limb.startsWith('arm')).length).toBe(0);
+  });
+
+  test('a seated actor\'s drawn legs clear the seat, and the seat snaps to the cushion', () => {
+    const seat = box(0.46, 0.44, 0.44, 0, 0.22, 0.02); // top at 0.44, front edge 0.24 ahead of the hips
+    const g = stageWith(seat);
+    const cast = makeCast(g), r = cast.add('a', makeActor(nullSkin(spec)), { at: [0, 0, 0] });
+    r.at(0).sit({ seat: 0.42, blend: 0 });
+    const P = r.update(1);
+    expect(spec.hipY + P.hip).toBeCloseTo(0.44, 2);
+    expect(cast.contact.probe(r, 1).filter((f) => f.limb.startsWith('leg')).length).toBe(0);
+    // without the solver, the same legs went through the seat
+    const cast2 = makeCast(stageWith(box(0.46, 0.44, 0.44, 0, 0.22, 0.02)), { contact: false }), r2 = cast2.add('a', makeActor(nullSkin(spec)), { at: [0, 0, 0] });
+    r2.at(0).sit({ seat: 0.44, blend: 0 });
+    r2.update(1);
+    expect(makeContact(r2.actor.g.parent).probe(r2, 1).some((f) => f.limb.startsWith('leg'))).toBe(true);
+  });
+
+  test('a standing actor grazing a crate is nudged out, a big overlap is left alone', () => {
+    const crate = box(0.6, 1, 0.6, 0.38, 0.5, 0);
+    const cast = makeCast(stageWith(crate)), r = cast.add('a', makeActor(nullSkin(spec)), { at: [0, 0, 0] });
+    cast.update(0);
+    expect(r.actor.g.position.x).toBeLessThan(-0.01);
+    expect(r.actor.g.position.x).toBeGreaterThan(-0.31);
+    const cast2 = makeCast(stageWith(box(2, 1, 2, 0, 0.5, 0))), r2 = cast2.add('a', makeActor(nullSkin(spec)), { at: [0, 0, 0] });
+    cast2.update(0);
+    expect(r2.actor.g.position.x).toBe(0);
+    expect(cast2.contact.probe(r2, 0).some((f) => f.limb === 'inside')).toBe(true);
+  });
+
+  test('the result is a pure function of t (any order gives the same pose)', () => {
+    const mk = () => {
+      const cast = makeCast(stageWith(box(1, 0.06, 0.8, 0, 0.82, 0.7), box(0.46, 0.44, 0.44, 0, 0.22, -0.02)));
+      const r = cast.add('a', makeActor(nullSkin(spec)), { at: [0, 0, 0] });
+      r.at(0).sit({ seat: 0.44, blend: 0 });
+      r.at(1).reach([0.2, 0.8, 0.45], { hand: 'L', hold: 1 });
+      return { cast, r };
+    };
+    const a = mk(), b = mk(), snap = (x) => JSON.stringify([x.r.actor.J.H.L, x.r.actor.J.ank.L, x.r.actor.g.position].map((v) => v.toArray().map((n) => n.toFixed(6))));
+    const ts = [0.5, 1.4, 2.2, 1.1];
+    const outA = ts.map((t) => (a.cast.update(t), snap(a)));
+    const outB = [...ts].reverse().map((t) => (b.cast.update(t), snap(b))).reverse();
+    expect(outA).toEqual(outB);
   });
 });

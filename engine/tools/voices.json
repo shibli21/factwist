@@ -10,7 +10,11 @@
       "direction": "Read this aloud as a fast, high-energy young American YouTube Shorts storyteller: bright, punchy and playful, with big expressive pitch swings and no pauses between sentences. Use a gruff, amused old-man voice for any old character's line. Say only the story:",
       "pitch": 1.06,
       "max_wpm": 222,
-      "tighten": { "keep": 0.06, "db": -42, "edge": 0.02 },
+      "tighten": {
+        "keep": 0.06,
+        "db": -42,
+        "edge": 0.02
+      },
       "measured": "008 v2: 189 Hz median, 179 Hz spread, 217 wpm, 62.3 s for 224 words",
       "reference": "videos/008-rat-tails/audio/voiceover.v2.raw.wav",
       "reference_direction": "Read this aloud as a fast, high-energy young American YouTube Shorts storyteller: bright, punchy and playful, with big expressive pitch swings and no pauses between sentences. Use a gruff, amused old-man voice for the rat catcher's line. Say only the story:"
@@ -22,7 +26,11 @@
       "voice": "Achird",
       "direction": "Read this aloud as a fast, high-energy young American YouTube Shorts storyteller: bright, punchy and playful, with big expressive pitch swings and no pauses between sentences. Use a gruff, amused old-man voice for any old character's line. Say only the story:",
       "pitch": 1.15,
-      "tighten": { "keep": 0.06, "db": -42, "edge": 0.02 },
+      "tighten": {
+        "keep": 0.06,
+        "db": -42,
+        "edge": 0.02
+      },
       "measured": "008 v2: 183 Hz median, 147 Hz spread, 223 wpm, 60.4 s for 224 words"
     },
     "alex": {
@@ -31,6 +39,71 @@
       "model": "eleven_multilingual_v2",
       "voice": "yl2ZDV1MzN4HbQJbMihG",
       "speed": 1.06
+    },
+    "el_viral_liam": {
+      "role": "not chosen: the user kept the Fenrir style on 2026-11-29 after hearing 017 samples: ElevenLabs library: Liam - Viral Short-Form Storyteller (young American, hyped; the library's most used short-form narrator)",
+      "voice": "VCgLBmBjldJmfphyB8sZ",
+      "provider": "elevenlabs",
+      "model": "eleven_v3",
+      "stability": 0.5,
+      "max_wpm": 222,
+      "tighten": {
+        "keep": 0.06,
+        "db": -42,
+        "edge": 0.02
+      }
+    },
+    "el_snap": {
+      "role": "not chosen: the user kept the Fenrir style on 2026-11-29 after hearing 017 samples: ElevenLabs library: Snap - Fast-paced Viral Narrator (young American, excited)",
+      "voice": "gWaDC0oXAheKoZfljzuI",
+      "provider": "elevenlabs",
+      "model": "eleven_v3",
+      "stability": 0.5,
+      "max_wpm": 222,
+      "tighten": {
+        "keep": 0.06,
+        "db": -42,
+        "edge": 0.02
+      }
+    },
+    "el_clancy": {
+      "role": "not chosen: the user kept the Fenrir style on 2026-11-29 after hearing 017 samples: ElevenLabs library: Clancy - Viral Long-Form Storyteller (young American, hyped)",
+      "voice": "FLpz0UhC9a7CIfUSBo6S",
+      "provider": "elevenlabs",
+      "model": "eleven_v3",
+      "stability": 0.5,
+      "max_wpm": 222,
+      "tighten": {
+        "keep": 0.06,
+        "db": -42,
+        "edge": 0.02
+      }
+    },
+    "el_charles": {
+      "role": "not chosen: the user kept the Fenrir style on 2026-11-29 after hearing 017 samples: ElevenLabs library: Charles - Social Media, TV & Commercial (young American, confident)",
+      "voice": "S9GPGBaMND8XWwwzxQXp",
+      "provider": "elevenlabs",
+      "model": "eleven_v3",
+      "stability": 0.5,
+      "max_wpm": 222,
+      "tighten": {
+        "keep": 0.06,
+        "db": -42,
+        "edge": 0.02
+      }
+    },
+    "el_designed": {
+      "role": "not chosen: the user kept the Fenrir style on 2026-11-29 after hearing 017 samples: ElevenLabs Voice Design, made for Factwist on 2026-11-29 from a description of the Ricks Clips narrator (saved to the account as 'Factwist Storyteller (designed)')",
+      "voice": "fWv4JhKBCQ17gxdCMLPj",
+      "provider": "elevenlabs",
+      "model": "eleven_v3",
+      "stability": 0.5,
+      "max_wpm": 222,
+      "tighten": {
+        "keep": 0.06,
+        "db": -42,
+        "edge": 0.02
+      }
     }
   }
 }

@@ -1,6 +1,6 @@
 # Factwist channel setup
 
-Entered on YouTube 2026-11-24 (profile, keywords, audience: not made for kids, upload defaults: Education, English). The description on YouTube is the longer keyword version in Studio.
+Entered on YouTube 2026-11-24 and updated 2026-11-29: new Glossy Toy banner, picture and watermark, the description and keywords below, and the upload defaults. The two old painted-style Shorts (001 and the Chat Moss railway) were deleted that day. Channel ID `UCJU2izoW-Yaq-H_eDrxnypw`; YouTube Studio opens another channel of the same account by default, so switch to Factwist first.
 
 ## Basics
 
@@ -15,17 +15,25 @@ Entered on YouTube 2026-11-24 (profile, keywords, audience: not made for kids, u
 | Language | English |
 | Category | Education |
 
-## Description (about 60 words)
+## Description
 
-Someone does something that looks ridiculous. Everyone laughs. Then it works.
+Factwist tells true stories in about one minute: weird history, funny mistakes, clever loopholes and how things work, animated with 3D stickmen.
 
-Factwist tells true stories in about a minute: strange inventions, clever loopholes and the tricks your own brain plays on you, each with the real reason shown at the end. New Shorts every week.
+Each Short starts with something that looks ridiculous or impossible, and ends with the real reason why: odd laws, famous blunders, engineering puzzles, scams and the tricks your brain plays on you.
 
-Every story is based on real events. Dialogue is dramatised.
+If you like history facts, animated true stories, weird facts and endings you didn't see coming, subscribe for new Shorts.
+
+Every story is based on real events and checked against sources. Dialogue is dramatised.
 
 ## Channel keywords
 
-true stories, history facts, how it works, engineering stories, science explained, animated stories, shorts, loopholes, inventions, psychology facts
+Factwist, true stories, true story animated, animated history, history facts, history shorts, weird history, funny history, strange true stories, weird facts, stickman history, stickman story, how it works, engineering stories, science explained, loopholes, psychology facts, did you know history, history facts shorts
+
+## Upload defaults and playlist
+
+- Default description: `Based on real events. Dialogue is dramatised.` then `#shorts #truestory #history` (put the video's own text above it).
+- Default tags: true story, true story animated, animated history, history facts, weird history, history shorts, stickman history, factwist.
+- Playlist: "True Stories With a Twist | Animated History Shorts" (public); add every Short.
 
 ## Every Short
 

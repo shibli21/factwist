@@ -43,5 +43,5 @@ Poppins ExtraBold (SIL Open Font License; `engine/public/fonts/`): captions, pil
 
 ## Not done
 
-- Nothing has been uploaded to the channel; the handle `@Factwist` may not be claimed yet.
+- The banner, picture and watermark were rendered again (current characters) and uploaded on 2026-11-29 to `@FactwistStories`.
 - The mascot picture has a scene behind it. A cut-out with a transparent background would need a render pass the engine does not have.

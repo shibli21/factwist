@@ -7,7 +7,7 @@
 //   ...in update(t):  cast.update(t)
 //
 // Every action in actions.js is loaded here, so it is always available on a cue. Add a missing action there, once.
-// Inside: core.js (rig, two-bone IK, pose blending), timeline.js (cues -> pose at any t), face.js, outfit.js (hats, hair,
+// Inside: core.js (rig, two-bone IK, pose blending), timeline.js (cues -> pose at any t), contact.js (limbs meet the set), face.js, outfit.js (hats, hair,
 // beards, costumes, sleeves) over wardrobe.js (costume drawings, older hats, glasses), skins/.
 import './actions.js';
 
@@ -15,7 +15,8 @@ export { makeCast, GRIP, ease, back, antic } from './timeline.js';
 export { ACTION_NAMES } from './actions.js';
 export { makeStickman } from './skins/stick.js';
 export { makeTinRobot } from './skins/tin.js';
-export { blendPose, restPose } from './core.js';
+export { blendPose, restPose, legArc } from './core.js';
+export { makeContact } from './contact.js';
 export { EXPR } from './face.js';
 export { groundMax, boxGround, rampGround, stairsGround, groundFromMeshes } from './ground.js';
 export { VALID_STICKMAN, validateStickmanOpt } from './validate.js';

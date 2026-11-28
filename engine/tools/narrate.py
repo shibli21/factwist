@@ -199,8 +199,10 @@ def main():
             name, p = "as recorded", {"provider": "as-recorded"}
     elif p["provider"] == "elevenlabs":
         raw_mp3 = audio / f"voiceover{sfx}.raw.mp3"
+        speed = a.speed or p.get("speed")  # (eleven_v3 takes no speed: leave it out unless the preset or --speed sets one)
         subprocess.run(["elevenlabs", "text-to-speech", "convert", "--voice-id", p["voice"], "--text", script_text,
-                        "--model-id", p["model"], "--voice-settings.speed", str(a.speed or p.get("speed", 1.06)),
+                        "--model-id", p["model"], *(["--voice-settings.speed", str(speed)] if speed else []),
+                        *(["--voice-settings.stability", str(p["stability"])] if "stability" in p else []),
                         "--output-format", "mp3_44100_128", "--output", str(raw_mp3)], check=True)
         ffmpeg("-i", raw_mp3, "-ar", "48000", "-ac", "1", raw)
         raw_mp3.unlink(missing_ok=True)
@@ -220,6 +222,16 @@ def main():
 
     if p["provider"] == "gemini":
         finish_gemini(raw, final, script_text, p, audio, a.start)
+    elif p.get("tighten"):  # an ElevenLabs take in the channel's pacing: every pause cut, as finish_gemini does
+        import soundfile as sf
+        from tighten import tighten
+        ffmpeg("-i", raw, "-ar", "48000", "-ac", "1", final)
+        x, sr = sf.read(final)
+        tg = p["tighten"]
+        y, before, after = tighten(x, sr, tg.get("keep", 0.06), tg.get("db", -42.0), tg.get("edge", 0.02))
+        y = y * (10 ** (-1 / 20) / max(1e-9, abs(y).max()))
+        sf.write(final, y, sr, subtype="PCM_16")
+        print(f"Pauses over 0.15 s: {sum(g > 0.15 for g in before)} -> {sum(g > 0.15 for g in after)}")
     else:
         ffmpeg("-i", raw, "-ar", "48000", "-ac", "1", final)
 

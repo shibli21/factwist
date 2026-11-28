@@ -18,6 +18,7 @@
 //   face   the expression. Swaps in one frame.
 import * as THREE from 'three';
 import { restPose, blendPose, hangTarget } from './core.js';
+import { makeContact } from './contact.js';
 
 export const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 // arrive with a slight overshoot (secondary motion)
@@ -103,6 +104,7 @@ export class Role {
     this.events = []; // { t, kind: 'hit' | 'grab' | 'drop', pos } added by the actions themselves
     this.seed = o.seed ?? name.length * 7.3 + name.charCodeAt(0);
     this.idle = o.idle ?? 1; // 0 = no breathing or blinking
+    this.contact = o.contact ?? true; // false: this actor may pass through the set (kit/actor/contact.js)
     this.dirty = true;
   }
   at(t) {
@@ -182,12 +184,17 @@ export class Role {
     const g = this.actor.g;
     return out.sub(g.position).applyAxisAngle(_Y, -g.rotation.y);
   }
-  poseAt(t) {
+  // push: [dx, dz] in stage space, from contact.js, when the actor stands where the set is
+  poseAt(t, push = null) {
     if (this.dirty) this.compile();
     const spec = this.spec, g = this.actor.g;
     let P = restPose(spec);
     const [cur, prev] = this.baseAt(t);
-    const r = this.rootAt(t);
+    let r = this.rootAt(t);
+    if (push) {
+      const gr = this.groundAt, x = r.x + push[0], z = r.z + push[1];
+      r = { x, y: gr && !(cur && cur.ignoreGround) ? gr(x, z) : r.y, z, yaw: r.yaw };
+    }
     g.position.set(r.x, r.y, r.z);
     g.rotation.set(0, r.yaw, 0);
     if (cur) {
@@ -254,8 +261,10 @@ export class Role {
     return P;
   }
   update(t) {
-    const P = this.poseAt(t);
+    let P = this.poseAt(t);
     this.actor.setPose(P);
+    // contact with the set: hands stop on surfaces, seated legs clear the seat, a standing body is pushed out of things
+    if (this.contact && this.cast.contact) P = this.cast.contact.resolve(this, P, t);
     return P;
   }
 }
@@ -274,12 +283,14 @@ export const GRIP = {
 
 // stage: the place's group. Given, an actor added to the cast is put on it (unless it already has a parent).
 // o.ground: optional (x, z) => y height function in stage space for foot contact on slopes, stairs and decks.
+// o.contact: false turns off contact with the set (kit/actor/contact.js); on by default whenever there is a stage.
 export function makeCast(stage = null, o = {}) {
   const roles = [], byName = {};
   const props = new Map(); // prop -> { home, events: [{ t, socket, pos, quat } | { t, world: [x,y,z], rot }] }
   const cast = {
     roles,
     ground: o.ground || null,
+    contact: stage && o.contact !== false && !globalThis.FACTWIST_NO_CONTACT ? makeContact(stage) : null, // (kit/actor/contact.js)
     add(name, actor, o) {
       if (stage && !actor.g.parent) stage.add(actor.g);
       const r = new Role(cast, name, actor, o);
@@ -297,6 +308,7 @@ export function makeCast(stage = null, o = {}) {
         if (!GRIP[grip.grip]) throw new Error(`timeline: unknown grip preset "${grip.grip}"`);
         grip = { ...GRIP[grip.grip], ...grip };
       }
+      prop.userData.carried = true; // (contact.js: a carried prop is not part of the set the hands meet)
       if (!props.has(prop)) props.set(prop, { home: { parent: prop.parent, pos: prop.position.clone(), quat: prop.quaternion.clone() }, events: [] });
       // grip: { pos, rot } in the hand's space; or, when set down, { place: [x, y, z] in `stage` space, rot }
       const e = { t, socket, pos: new THREE.Vector3(...(grip.pos || [0, 0, 0])), quat: new THREE.Quaternion().setFromEuler(new THREE.Euler(...(grip.rot || [0, 0, 0]))), place: grip.place || null, stage: grip.stage || null, spin: grip.spin || null };

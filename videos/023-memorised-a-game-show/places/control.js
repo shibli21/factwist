@@ -124,7 +124,7 @@ export function buildControl() {
   g.add(hs);
   cast.attach(hs, -10, creator.actor.sockets.head, { pos: [0, 0, 0] });
   const OFF = W.doneIt - 0.25;
-  creator.at(OFF - 0.35).reach([0.08, 1.55, -0.1], { hand: 'R', hold: 0.4 });
+  creator.at(OFF - 0.35).reach([0.2, 1.33, -0.07], { hand: 'R', hold: 0.4 }); // (the ear cup: the top of the band was out of a seated man's reach)
   cast.attach(hs, OFF, creator.actor.sockets.handR, { pos: [0, 0.3, 0.02], rot: [0, 0, 0] });
   creator.at(OFF).carry({ hand: 'R', carry: [0.45, -0.45, 0.45] });
   creator.at(OFF).face('wide').lookAt([0.3, 1.5, -3.4], { dur: 1.8 });

@@ -74,6 +74,30 @@ export function shoulderAt(spec, p, side, out = new THREE.Vector3()) {
   bodyMatrix(spec, p, _m);
   return out.set((side === 'L' ? 1 : -1) * spec.shoulder[0], spec.shoulder[1], spec.shoulder[2]).applyMatrix4(_m);
 }
+// Where a hip socket is for a given pose, in the actor's space.
+export function hipAt(spec, p, side, out = new THREE.Vector3()) {
+  bodyMatrix(spec, p, _m);
+  return out.set((side === 'L' ? 1 : -1) * spec.hip[0], spec.hip[1], spec.hip[2]).applyMatrix4(_m);
+}
+// The drawn line of a knee-less leg (the stickman's): straight when it reaches, else one smooth arc of the leg's length,
+// bowed toward `bow`. pts: N + 1 Vector3s, filled in place. The skin draws it and kit/actor/contact.js tests it, so what
+// is tested is what is drawn.
+const _la = new THREE.Vector3(), _lb = new THREE.Vector3(), _lc = new THREE.Vector3();
+export function legArc(hp, ank, bow, L, pts) {
+  const N = pts.length - 1, c = hp.distanceTo(ank);
+  if (c >= L * 0.998) { for (let i = 0; i <= N; i++) pts[i].lerpVectors(hp, ank, i / N); return pts; }
+  const hgt = Math.sqrt((3 * c * (L - c)) / 8);
+  _la.subVectors(ank, hp).multiplyScalar(1 / (c || 1e-6));
+  _lc.copy(bow).addScaledVector(_la, -bow.dot(_la));
+  if (_lc.lengthSq() < 1e-8) _lc.set(0, 0, 1);
+  _lc.normalize();
+  _lb.addVectors(hp, ank).multiplyScalar(0.5).addScaledVector(_lc, hgt * 2);
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, u = 1 - t;
+    pts[i].set(0, 0, 0).addScaledVector(hp, u * u).addScaledVector(_lb, 2 * u * t).addScaledVector(ank, t * t);
+  }
+  return pts;
+}
 export function hangTarget(spec, p, side, out = []) {
   const sx = side === 'L' ? 1 : -1;
   bodyMatrix(spec, p, _m);
@@ -115,6 +139,7 @@ export function makeActor(skin) {
   body.rotation.order = 'YXZ';
   head.rotation.order = 'YXZ';
   head.position.set(spec.head[0], spec.head[1], spec.head[2]);
+  g.userData.actor = true; // (kit/actor/contact.js: a person is never part of the set another person touches)
   g.add(body);
   body.add(head);
   const sockets = { head, body };

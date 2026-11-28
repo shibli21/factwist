@@ -76,6 +76,7 @@ const still = (s) => ({ dur: 0, init() {}, root: () => s, pose() {} });
 defineAction('stand', (cur, o = {}) => {
   cur.base({
     blendIn: o.blend ?? 0.3,
+    solid: true, // (contact.js: a standing body is kept out of the set)
     init(s0, role) {
       this.s = { ...s0 };
       if (o.at) { this.s.x = o.at[0]; this.s.y = o.at[1] ?? 0; this.s.z = o.at[2]; }
@@ -91,6 +92,7 @@ defineAction('stand', (cur, o = {}) => {
 function travel(cur, target, o, style) {
   cur.base({
     blendIn: 0.2,
+    solid: true,
     init(s0, role) {
       const m = M(role.spec), w = role.stagePos(target, this.t0, _a);
       this.s0 = { ...s0 };
@@ -162,6 +164,7 @@ defineAction('runTo', (cur, target, o = {}) => travel(cur, target, o, { kind: 'r
 defineAction('turnTo', (cur, to, o = {}) => {
   cur.base({
     blendIn: 0.1,
+    solid: true,
     init(s0, role) {
       this.s0 = { ...s0 };
       let yaw = typeof to === 'number' ? to : (() => { const w = role.stagePos(to, this.t0, _a); return Math.atan2(w.x - s0.x, w.z - s0.z); })();
@@ -180,7 +183,8 @@ defineAction('turnTo', (cur, to, o = {}) => {
   });
 });
 
-// sit({ seat: height of the seat, at, yaw, lean })   lower onto a seat; legs go forward
+// sit({ seat: height of the seat, at, yaw, lean, hands: 'lap' | 'side' })   lower onto a seat; legs go forward, hands in the lap
+// (contact.js snaps the seat to the cushion under the actor and moves the feet until the drawn legs clear the seat)
 defineAction('sit', (cur, o = {}) => {
   cur.base({
     blendIn: o.blend ?? 0.4,
@@ -200,6 +204,13 @@ defineAction('sit', (cur, o = {}) => {
       P.toeL = 0.1; P.toeR = -0.1;
       P.pitch = o.lean ?? 0.04;
       P.seated = true; // (reactions read it: a seated person cannot hop)
+      // hands rest in the lap (hanging at the sides, they went down through the seat and the armrests); hands: 'side' keeps them hanging
+      if (o.hands !== 'side') {
+        const lapY = P.hip + spec.hipY + L * 0.13, lapZ = L * 0.4;
+        P.handL = [spec.hip[0] + L * 0.05, lapY, lapZ];
+        P.handR = [-spec.hip[0] - L * 0.05, lapY, lapZ];
+        P.poleL = [0.8, -0.3, -0.6]; P.poleR = [-0.8, -0.3, -0.6];
+      }
     },
   });
 });
@@ -234,6 +245,7 @@ defineAction('ride', (cur, o = {}) => {
   cur.base({
     blendIn: o.blend ?? 0.3,
     ignoreGround: true,
+    contact: false, // (on the bicycle: contact.js leaves the rider alone)
     init(s0) { this.s = { ...s0 }; this.dur = 0; },
     root() { return this.s; },
     pose(lt, P, role) {
@@ -258,6 +270,7 @@ defineAction('climbTo', (cur, target, o = {}) => {
   cur.base({
     blendIn: 0.2,
     ignoreGround: true,
+    contact: false,
     init(s0, role) {
       const w = role.stagePos(target, this.t0, _a);
       this.s0 = { ...s0 };
@@ -291,6 +304,7 @@ defineAction('climbTo', (cur, target, o = {}) => {
 defineAction('fall', (cur, o = {}) => {
   cur.base({
     blendIn: 0.05,
+    contact: false, // (a fall lands on the floor on purpose)
     init(s0) { this.s = { ...s0 }; this.dur = o.dur ?? 0.55; },
     root() { return this.s; },
     pose(lt, P, role) {
@@ -352,6 +366,7 @@ defineAction('reach', (cur, target, o = {}) => {
       leanTo(P, ctx.spec, local, Math.min(1, Math.max(0, w)));
       hand(P, ctx.spec, s, [local.x, local.y, local.z], w);
       P['grip' + s] = o.grip === false ? 0 : w;
+      P['touch' + s] = w; // (contact.js / spatialcheck: how far this hand has arrived where it is meant to touch)
     },
   });
 });
@@ -388,6 +403,7 @@ defineAction('pickUp', (cur, prop, o = {}) => {
       const local = ctx.role.toLocal(w0, ctx.t, _a);
       leanTo(P, ctx.spec, local, Math.min(1, Math.max(0, w)));
       hand(P, ctx.spec, s, [local.x, local.y, local.z], w);
+      P['touch' + s] = w;
     },
   });
   role.cast.attach(prop, cur.t + dur, role.actor.sockets['hand' + s], o.grip);
@@ -410,6 +426,7 @@ defineAction('putDown', (cur, prop, where, o = {}) => {
       leanTo(P, ctx.spec, local, Math.min(1, Math.max(0, w)));
       hand(P, ctx.spec, s, [local.x, local.y, local.z], w);
       P['grip' + s] = lt < dur ? 1 : 0;
+      P['touch' + s] = w;
     },
   });
   role.cast.attach(prop, cur.t + dur, null, { place: to.toArray(), stage: role.stage, rot: o.rot });
@@ -487,6 +504,7 @@ defineAction('hammer', (cur, target, o = {}) => {
       leanTo(P, ctx.spec, local, Math.min(1, Math.max(0, w)) * 0.7);
       hand(P, ctx.spec, s, [local.x, local.y + m.arm * lift * up, local.z - m.arm * 0.12 * up], w);
       P['grip' + s] = o.grip === false ? 0 : Math.min(1, Math.max(0, w));
+      if (up < 0.05) P['touch' + s] = w;
     },
   });
 });
@@ -505,6 +523,7 @@ defineAction('write', (cur, where, o = {}) => {
       // which read as a flickering face in close-ups (027 QA, 2026-11-27)
       hand(P, ctx.spec, s, [local.x + m.arm * 0.06 * Math.sin(lt * 6.5) + m.arm * 0.1 * Math.sin(lt * 1.9), local.y + m.arm * 0.01 * Math.abs(Math.sin(lt * 9.5)), local.z + m.arm * 0.03 * Math.sin(lt * 5.3)], w);
       P['grip' + s] = Math.min(1, Math.max(0, w));
+      P['touch' + s] = w;
       P.head[1] += 0.3 * w;
       P.pitch += 0.06 * w;
     },

@@ -116,19 +116,19 @@ export function buildFlat() {
   // ---- left: the armchair, the side table with the photographs, the sideboard, pictures ----
   const ARM = { x: -0.75, z: -1.1, yaw: 0.3 }; // in front of the balcony doors, so one push takes in calendar, Arles and her
   g.add(at(armchair({ fabric: '#9a5a6a', seat: 0.45 }), ARM.x, 0, ARM.z, ARM.yaw));
-  const st = F.smallTable({ w: 0.6, d: 0.45, h: 0.62, base: F.WALNUT });
-  at(st, -1.75, 0, -0.55, 0.3);
+  const st = F.smallTable({ w: 0.6, d: 0.45, h: 0.72, base: F.WALNUT }); // (level with the armrest, so her hand goes over it)
+  at(st, -1.5, 0, -0.8, 0.3); // (at her right hand, within reach of the armchair: she picks a photograph from it)
   g.add(st);
   const PH = [];
-  [['man', -1.92, -0.5, 0.5], ['woman', -1.72, -0.68, 0.42], ['man', -1.55, -0.46, 0.25]].forEach(([who, x, z, ry], i) => {
+  [['man', -1.67, -0.75, 0.5], ['woman', -1.47, -0.93, 0.42], ['man', -1.3, -0.71, 0.25]].forEach(([who, x, z, ry], i) => {
     const p = photoFrame(who, { seed: i });
-    at(p, x, 0.62, z, ry);
+    at(p, x, 0.72, z, ry);
     g.add(p);
     PH.push(p);
   });
   // a table lamp with a pleated shade
   const tl = G(M(lathe([[0, 0], [0.07, 0], [0.05, 0.04], [0.03, 0.3], [0, 0.3]], 16), paint('#3f7a6a')), M(lathe([[0.17, 0.28], [0.1, 0.5], [0.0, 0.5]], 18), new THREE.MeshStandardMaterial({ color: '#f2e4c4', roughness: 0.9, emissive: new THREE.Color('#f2c88a'), emissiveIntensity: 0.35, side: THREE.DoubleSide })));
-  at(tl, -1.9, 0.62, -0.72);
+  at(tl, -1.65, 0.72, -0.97);
   g.add(tl);
   const sb = sideboard({ w: 1.6, h: 0.95, d: 0.48 });
   at(sb, -2.25, 0, ZB + 0.26);
@@ -195,7 +195,7 @@ export function buildFlat() {
   const fl = new THREE.PointLight('#ffe8c8', 1.8, 9, 2);
   fl.position.set(-0.8, 2.4, 2.4);
   const ll = new THREE.PointLight('#ffd9a0', 1.2, 3, 2);
-  ll.position.set(-1.9, 1.05, -0.72);
+  ll.position.set(-1.65, 1.15, -0.97);
   g.add(pl, fl, ll);
 
   // ---- the people ----
@@ -205,9 +205,9 @@ export function buildFlat() {
   c65.at(-10).sit({ seat: 0.47, lean: 0.06, blend: 0 });
   c65.at(CUT.s2).lookAt([0.4, 1.6, -3.5], { dur: W.jeanne - CUT.s2 - 0.1 });
   c65.at(W.jeanne - 0.15).lookAt([0.6, 1.3, 4.0], { dur: 0.8 });
-  const PHOTO = PH[1];
+  const PHOTO = PH[2]; // (the nearest frame: on her right, so the right hand)
   const PH_GRIP = { pos: [0, -0.02, 0.04], rot: [0.2, 0.5, 0] };
-  c65.at(W.noFamily - 0.55).pickUp(PHOTO, { hand: 'L', grip: PH_GRIP, dur: 0.4, carry: [0.25, -0.18, 0.62] });
+  c65.at(W.noFamily - 0.55).pickUp(PHOTO, { hand: 'R', grip: PH_GRIP, dur: 0.4, carry: [0.25, -0.18, 0.62] });
   c65.at(W.noFamily - 0.1).lookAt(PHOTO, { dur: 2 }).face('sad');
   // flight 5: Calment (109) at the table: blows out the candles, then after the meal lights up
   const c84 = cast.add('c84', makeStickman(CALMENT[109]), { at: [TB.x, 0, TB.z - 0.66], yaw: 0, face: 'happy' });

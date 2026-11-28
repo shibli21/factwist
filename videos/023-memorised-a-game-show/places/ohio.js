@@ -143,10 +143,11 @@ export function buildOhio() {
   // ---- Larson ----
   const cast = makeCast(g);
   const larson = cast.add('larson', makeStickman(LARSON), { at: [-2.9, 0, 1.0], yaw: 0.6, face: 'calm' });
-  const STOP = [-1.25, 0, 3.98];
-  larson.at(CUT.s4 - 0.2).walkTo(STOP, { speed: 1.8, yaw: 0.3 });
+  const STOP = [-1.25, 0, 3.72]; // (close enough to the truck that his hand gets to it)
+  // down the drive, round the back of the truck, along its side to the rear wheel (a straight line went through the truck)
+  larson.at(CUT.s4 - 0.6).walkTo([-2.75, 0, 3.85], { speed: 1.9 }).then.walkTo(STOP, { speed: 1.6, yaw: 0.3 });
   larson.at(CUT.s4).lookAt([0.5, 1.6, 10], { dur: 1.6 });
-  larson.at(W.truck - 0.4).tap([-1.35, 1.45, 3.37], [W.truck + 0.05, W.truck + 0.3], { hand: 'L', after: 0.3 }).lookAt([-0.6, 1.9, 3.3], { dur: 1.0 });
+  larson.at(W.truck - 0.4).tap([-1.35, 1.2, 3.41], [W.truck + 0.05, W.truck + 0.3], { hand: 'L', after: 0.3 }).lookAt([-0.6, 1.9, 3.3], { dur: 1.0 });
   larson.at(W.winter - 0.1).lookAt([1.2, 6, 8], { dur: 0.8 }).face('sad');
   larson.at(W.outOfWork - 0.2).lookAt([0.8, 1.7, 10], { dur: 1.5 }).shrug(1.1, { face: 'sad' });
   const dust = puffs();
@@ -163,7 +164,7 @@ export function buildOhio() {
   }];
   const labels = [
     ['OHIO', { at: [-3.4, 7.4, -8.6], from: W.ohio - 0.05, to: W.truck, size: 0.065 }],
-    ['OUT OF WORK', { at: [-1.25, 2.3, 3.98], from: W.outOfWork - 0.05, to: CUT.s5 - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.058 }],
+    ['OUT OF WORK', { at: [-1.25, 2.3, 3.72], from: W.outOfWork - 0.05, to: CUT.s5 - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.058 }],
   ];
   return {
     g, cast, shots, labels,
