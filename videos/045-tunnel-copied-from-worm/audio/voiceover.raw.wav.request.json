@@ -1,0 +1,10 @@
+{
+  "kind": "speech",
+  "via": "openrouter",
+  "model": "google/gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-27T22:49:01.309Z",
+  "text_sha256": "41054b4345ed8a56f4ef8b322bc4bbe2b31b42343592f75fbbe7af5bee0b7b06",
+  "status": "complete",
+  "seconds": 58.21
+}

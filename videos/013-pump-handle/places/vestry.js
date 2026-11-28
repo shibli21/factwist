@@ -2,7 +2,8 @@
 //   Snow, at the end of the board table, holds up his list and asks them to shut the pump; the guardians shake their
 //   heads and laugh ("They didn't believe him"); the chairman points up at the air, smug ("Everyone knew it was the air").
 // Local space: floor y = 0, back wall at z = -2.8, side walls at x = -3.6 and +3.6, cameras at +z. The guardians sit
-// behind the long table (z = -1.75) facing +z; Snow stands at its +x end facing -x.
+// behind the long table (z = -1.75) facing +z; Snow stands in front of it, a step right of the middle, facing -x (profile).
+// The camera pushes in from the door along the line: Snow near, the guardians behind him, the chairman last.
 // The guardians' words and gestures are dramatised (see script.md).
 import * as THREE from 'three';
 import { paint, matte, mapped, brass, glow, glass, canvasTex } from '@kit/toy/mat.js';
@@ -23,7 +24,7 @@ export const VESTRY_LIGHT = {
 const ZB = -2.8, X0 = -3.6, X1 = 3.6, H = 3.6;
 const TBL = { x: 0, z: -1.05, w: 4.2, d: 1.15, h: 0.78 };
 const SEATS = [-1.6, -0.8, 0, 0.8, 1.6];
-const SNOW_AT = [2.72, 0, -0.85];
+const SNOW_AT = [0.95, 0, 0.3]; // in front of the table, side-on to us: the guardians stand behind him in depth
 
 export function buildVestry() {
   const { g } = room({ X0, X1, ZB, H, paper: '#5a3a3a', stripe: '#663f40', dado: '#3a2218', floor: '#6a4428', seed: 21 });
@@ -39,7 +40,7 @@ export function buildVestry() {
   at(fp, 0, 0, ZB + 0.18);
   g.add(fp);
   const clock = F.wallClock(0.16);
-  clock.position.set(0, 1.42, ZB + 0.3);
+  clock.position.set(0, 1.38, ZB + 0.3); // on the mantel
   g.add(clock);
   for (const x of [-0.6, 0.6]) g.add(at(candlestick(true), x, 1.22, ZB + 0.3));
   const boardSign = M(new THREE.PlaneGeometry(2.0, 0.42), mapped(signTex(['PARISH OF ST JAMES', 'BOARD OF GUARDIANS'], { w: 1024, h: 216, bg: '#2a1a16', fg: '#f0c860', border: '#c9a040' }), 0.4), { at: [0, 3.05, ZB + 0.02], cast: false });
@@ -108,7 +109,7 @@ export function buildVestry() {
 
   // ---- people ----
   const cast = makeCast(g);
-  const snow = cast.add('snow', makeStickman(SNOW_IN), { at: SNOW_AT, yaw: -1.5, face: 'calm' });
+  const snow = cast.add('snow', makeStickman(SNOW_IN), { at: SNOW_AT, yaw: -0.4, face: 'calm' });
   const guards = SEATS.map((x, i) => {
     const r = cast.add('g' + i, makeStickman(GUARD[i]), { at: [x, 0, -1.78], yaw: 0, face: i === 2 ? 'stern' : 'deadpan' });
     r.at(-10).sit({ seat: 0.5 });
@@ -120,10 +121,10 @@ export function buildVestry() {
   const list = listSheet();
   g.add(list);
   cast.attach(list, -10, snow.actor.sockets.handL, { pos: [0, 0.1, 0.03], rot: [-0.3, 0, 0] });
-  snow.at(-1).carry({ hand: 'L', carry: [0.5, -0.15, 0.6] }).lookAt([-1.0, 1.3, -0.6]);
+  snow.at(-1).carry({ hand: 'L', carry: [0.5, -0.15, 0.6] }).lookAt([0.8, 1.5, 4.0]); // (toward us: the face reads)
   snow.at(CUT.s4 + 0.1).says(2.0);
-  snow.at(W.told - 0.3).lookAt([-1.5, 1.35, -0.2], { dur: 2 });
-  snow.at(W.shut - 0.45).point([1.0, TBL.h + 0.2, -1.0], { hand: 'R', hold: 1.0 });
+  snow.at(W.told - 0.3).lookAt([0.6, 1.5, 4.0], { dur: 2 });
+  snow.at(W.shut - 0.45).point([0.45, TBL.h + 0.2, -1.0], { hand: 'R', hold: 1.0 });
   snow.at(W.believe).face('worried').lookAt(guards[1], { dur: 1.2 });
   snow.at(W.everyone + 0.2).lookAt(guards[2], { dur: 1.6 });
   const [g0, g1, g2, g3, g4] = guards;
@@ -145,14 +146,14 @@ export function buildVestry() {
   timed.push((t) => { fsm.update(t); stars.update(t); lights.forEach((l, i) => { l.intensity = 1.4 * (0.92 + 0.08 * Math.sin(t * 9 + i * 2)); }); });
 
   const shots = [{
-    name: 'vestry: shut the pump; they do not believe him; it is the air', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: VESTRY_LIGHT, shadow: 8, hazeD: 0.01,
+    name: 'vestry: shut the pump; they do not believe him; it is the air', from: CUT.s4, to: CUT.s5, in: 'cut', mood: VESTRY_LIGHT, shadow: 8, hazeD: 0.01,
     T: [CUT.s4, W.board, W.believe, W.everyone + 0.3, CUT.s5],
-    pos: [[-1.5, 1.55, 0.15], [-2.0, 1.65, 0.9], [-0.45, 1.8, 3.7], [0.15, 1.6, 2.5], [0.25, 1.6, 2.2]],
-    look: [[2.7, 1.28, -0.85], [2.5, 1.2, -0.85], [0.0, 1.05, -1.6], [0.0, 1.15, -1.7], [0.0, 1.18, -1.75]],
-    fov: [31, 32, 32, 31, 31], focus: [4.3, 4.8, 5.4, 4.2, 4.0], K: [56, 52, 52, 56, 56], band: 0.06,
+    pos: [[0.35, 1.65, 6.0], [0.25, 1.62, 5.5], [0.1, 1.55, 5.0], [0.0, 1.55, 4.6], [0.0, 1.55, 4.4]],
+    look: [[0.2, 1.2, -1.0], [0.15, 1.22, -1.4], [0.0, 1.2, -1.7], [0.0, 1.35, -1.75], [0.0, 1.38, -1.75]],
+    fov: [48, 48, 46, 46, 46], focus: [7.2, 6.9, 6.6, 6.3, 6.1], K: [56, 52, 52, 54, 54], pace: 'push', band: 0.06,
   }];
   const labels = [
-    ['7 SEPTEMBER 1854', { at: [2.4, 2.35, -0.9], from: CUT.s4 + 0.1, to: W.shut - 0.25, size: 0.05 }],
+    ['7 SEPTEMBER 1854', { at: [0.4, 2.45, -1.7], from: CUT.s4 + 0.1, to: W.shut - 0.25, size: 0.05 }],
     ['SHUT THE PUMP', { at: (t) => [SNOW_AT[0], 2.15, SNOW_AT[2]], from: W.shut - 0.2, to: W.believe - 0.1, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
     ["IT'S THE AIR", { at: [0, 2.15, -1.75], from: W.everyone + 0.25, to: CUT.s5 - 0.03, size: 0.055 }],
   ];

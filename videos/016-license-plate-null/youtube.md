@@ -1,6 +1,6 @@
 # YouTube upload: 016-license-plate-null
 
-Files: `out/final.mp4` (1080x1920, 30 fps, 52.0 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 59.3 s, burned-in captions), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (36 characters)
 

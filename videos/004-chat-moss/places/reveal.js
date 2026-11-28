@@ -99,8 +99,8 @@ export function buildReveal() {
   at(xMark, -4.6, -DEPTH - 0.3, FACE + 0.05);
   g.add(xMark);
   timed.push((t) => {
-    dashes.forEach((d, i) => { const k = (t - (44.9 + i * 0.055)) / 0.12; d.visible = k > 0 && t < 51.3; d.scale.y = clamp01(k); });
-    const k = (t - W.bottom2) / 0.18; xMark.visible = k > 0 && t < 51.3; xMark.scale.setScalar(back(clamp01(k)));
+    dashes.forEach((d, i) => { const k = (t - (44.82 + i * 0.055)) / 0.12; d.visible = k > 0 && t < 51.24; d.scale.y = clamp01(k); });
+    const k = (t - W.bottom2) / 0.18; xMark.visible = k > 0 && t < 51.24; xMark.scale.setScalar(back(clamp01(k)));
   });
 
   // ---- the line, layer by layer (each grows from the left, or drops into place) ----
@@ -140,7 +140,7 @@ export function buildReveal() {
 
   // the whole line rides on the peat: it settles a hair under the train and bobs once on "floats"
   const lineParts = [matL, gravel, ...rails];
-  const bob = (t) => -0.05 * ease(clamp01((t - 52.3) / 0.8)) + 0.05 * Math.sin((t - W.floats) * 5) * Math.exp(-Math.max(0, t - W.floats) * 1.1) * (t > W.floats ? 1 : 0);
+  const bob = (t) => -0.05 * ease(clamp01((t - 52.23) / 0.8)) + 0.05 * Math.sin((t - W.floats) * 5) * Math.exp(-Math.max(0, t - W.floats) * 1.1) * (t > W.floats ? 1 : 0);
 
   // ---- people: two navvies lay the mat; one stands on pattens beside it ----
   const add = (name, look, o) => cast.add(name, makeStickman(look), o);
@@ -152,16 +152,16 @@ export function buildReveal() {
   n2.at(-10).carry({ hand: 'R', carry: [0.45, -0.45, 0.55] });
   n1.at(W.wove - 0.2).kneel({ yaw: 0.1 });
   // two blows at the mat edge, then he looks up at us as the hurdles go down (hammering low bows his head: only the cap shows)
-  n1.at(W.wove).hammer([-2.3, 0.4, -1.5], { times: [46.85, 47.15], hand: 'R', lift: 0.35 }).lookAt([-2.2, 0.9, 0.6], { dur: 1.2 });
-  n1.at(47.3).lookAt([-1.0, 1.6, 5.0], { dur: 0.5 }).face('smug');
-  n2.at(46.6).putDown(bundle, [1.6, MAT_H * 0.6 + 0.12, 1.3], { hand: 'R' });
-  n2.at(47.4).lookAt([-6, 0.2, 0], { dur: 1.4 }).after(1.6).nod(2);
-  n1.at(49.6).lookAt([0, 1.6, 12], { dur: 1.5 }).face('happy');
-  n2.at(49.6).lookAt([2, 0.4, 0], { dur: 3 });
-  n1.at(52.4).lookAt([TRAIN_STOP, 1.6, 0], { dur: 2 }).face('wide');
-  n2.at(52.4).lookAt([TRAIN_STOP, 1.6, 0], { dur: 2 }).after(1.0).cheer(1.4);
+  n1.at(W.wove).hammer([-2.3, 0.4, -1.5], { times: [46.83, 47.13], hand: 'R', lift: 0.35 }).lookAt([-2.2, 0.9, 0.6], { dur: 1.2 });
+  n1.at(47.28).lookAt([-1.0, 1.6, 5.0], { dur: 0.5 }).face('smug');
+  n2.at(46.58).putDown(bundle, [1.6, MAT_H * 0.6 + 0.12, 1.3], { hand: 'R' });
+  n2.at(47.38).lookAt([-6, 0.2, 0], { dur: 1.4 }).after(1.6).nod(2);
+  n1.at(49.55).lookAt([0, 1.6, 12], { dur: 1.5 }).face('happy');
+  n2.at(49.55).lookAt([2, 0.4, 0], { dur: 3 });
+  n1.at(52.33).lookAt([TRAIN_STOP, 1.6, 0], { dur: 2 }).face('wide');
+  n2.at(52.33).lookAt([TRAIN_STOP, 1.6, 0], { dur: 2 }).after(1.0).cheer(1.4);
   // pattens: a board under each foot, so he stands on the soft moss and does not sink
-  const PX = 5.5, PZ = 2.35;
+  const PX = -3.0, PZ = 2.35;
   const pat = add('pat', NAVVY[3], { at: [PX, 0.05, PZ], yaw: 0.15, face: 'calm' });
   for (const s of [-1, 1]) g.add(at(plank(0.75, 0.3), PX + s * 0.13, 0, PZ + 0.02, Math.PI / 2 + 0.15));
   pat.at(W.snowshoe - 0.2).lookAt([PX, 0, PZ + 0.4], { dur: 0.8 }).after(0.8).point([PX - 0.2, 0.0, PZ + 0.5], { hand: 'R', hold: 1.0 }).face('smug');
@@ -194,27 +194,28 @@ export function buildReveal() {
   timed.push((t) => {
     for (const w of wheelArrows) { const k = clamp01((t - W.spread + 0.05) / 0.2); w.a.visible = k > 0 && t < CUT.s9; w.a.position.set(lx(t) + w.dx, -0.05 + bob(t) + 0.25 * Math.sin(t * 6) * 0, FACE + 0.06); w.a.scale.set(1, back(k), 1); }
     for (const f of fan) { const k = clamp01((t - f.t0) / 0.22); f.a.visible = k > 0 && t < CUT.s9; f.a.position.set(f.x, -0.35 + bob(t), FACE + 0.05); f.a.scale.set(1, back(k) * (1 + 0.06 * Math.sin(t * 4 + f.x)), 1); }
-    for (const f of shoe) { const k = clamp01((t - f.t0) / 0.2); f.a.visible = k > 0 && t < 52.9; f.a.position.set(f.x, -0.1, FACE + 0.05); f.a.scale.set(1, back(k), 1); }
+    for (const f of shoe) { const k = clamp01((t - f.t0) / 0.2); f.a.visible = k > 0 && t < 52.82; f.a.position.set(f.x, -0.1, FACE + 0.05); f.a.scale.set(1, back(k), 1); }
   });
 
   const shots = [
-    { name: 'reveal: not to the bottom; heather, branches, hurdles; gravel and rails; a snowshoe; it floats', from: CUT.s8, to: CUT.s9, in: 'flash', mood: STAGE, shadow: 16, hazeD: 0.008,
-      T: [CUT.s8, 45.0, W.bottom2, W.wove, W.hurdles, W.gravel + 0.3, W.snowshoe, W.spread + 0.2, W.peat2, CUT.s9],
-      pos: [[2.6, 0.8, 20.5], [0.4, -1.8, 19.5], [-1.4, -3.8, 18.6], [-1.6, 2.0, 5.2], [-0.6, 2.2, 5.0], [0.6, 3.1, 8.4], [6.6, 1.6, 7.6], [0.8, 2.1, 12.4], [0.4, 2.0, 13.8], [0.2, 2.8, 17.0]],
-      look: [[0.4, -3.9, 3], [-2.0, -5.0, 3], [-3.0, -6.0, 3], [-2.4, 0.6, -1.4], [-2.1, 0.5, -1.0], [0.0, 0.3, 0.6], [PX - 0.3, 0.75, 2.1], [-1.0, 0.7, 2.2], [-1.0, 0.4, 2.6], [-0.8, -0.2, 3.0]],
-      fov: [36, 36, 35, 32, 32, 32, 29, 33, 34, 36], focus: [18.1, 17.0, 16.0, 7.7, 7.7, 8.2, 5.7, 10.4, 11.3, 14.3], K: [40, 40, 45, 110, 110, 100, 120, 90, 80, 60], band: 0.05 },
+    { name: 'reveal: not to the bottom; heather, branches, hurdles; gravel and rails; a snowshoe; it floats', from: CUT.s8, to: CUT.s9, in: 'cut', mood: STAGE, shadow: 16, hazeD: 0.008,
+      // one push at the cut face, all on one line: down to the bottom, in to the mat, on to the snowshoe man and the loco
+      T: [CUT.s8, 45.9, 47.4, 50.3, W.snowshoe, W.spread + 0.2, W.peat2, CUT.s9],
+      pos: [[-1.2, 1.0, 16.5], [-1.4, -1.6, 12.5], [-1.6, 2.0, 8.0], [-1.6, 2.6, 9.0], [-1.9, 1.9, 9.2], [-1.2, 2.2, 12.5], [-1.2, 2.2, 14.5], [-1.2, 2.8, 17]],
+      look: [[-1.6, -1.5, 3], [-1.9, -3.8, 3], [-1.6, 0.5, -0.5], [-1.6, 0.4, 0], [PX + 0.7, 0.8, 1.6], [-1.4, 0.0, 2.5], [-1.4, -0.3, 3], [-1.4, -0.3, 3]],
+      fov: [44, 46, 32, 34, 38, 38, 36, 36], focus: [13.6, 9.6, 8.3, 9.4, 6.5, 10.5, 12.5, 15], K: [40, 45, 110, 100, 120, 90, 80, 60], pace: 'push', drift: 0.5, band: 0.05 },
   ];
   const labels = [
     ['30 FT OF PEAT', { at: [-3.0, -3.6, FACE + 0.3], from: W.never - 0.1, to: W.wove - 0.05, size: 0.058 }],
-    ['THE BOTTOM', { at: [-2.4, -DEPTH - 0.25, FACE + 0.3], from: W.bottom2, to: W.wove - 0.05, size: 0.058, icon: 'x', rim: '#ff6b5a' }],
+    ['THE BOTTOM', { at: [-2.4, -DEPTH + 2.2, FACE + 0.3], from: W.bottom2, to: W.wove - 0.05, size: 0.058, icon: 'x', rim: '#ff6b5a' }],
     ['HEATHER', { at: [-2.7, 0.8, -0.4], from: W.heather, to: W.gravel - 0.05, size: 0.042 }],
     ['BRANCHES', { at: [-1.5, 0.55, -0.2], from: W.branches, to: W.gravel - 0.05, size: 0.042 }],
     ['HURDLES', { at: [-1.7, 1.9, -0.8], from: W.hurdles, to: W.gravel - 0.05, size: 0.042 }],
     ['GRAVEL', { at: [2.6, 1.1, 1.3], from: W.gravel, to: W.snowshoe - 0.2, size: 0.045 }],
     ['RAILS', { at: [2.4, 1.7, 0.6], from: W.rails, to: W.snowshoe - 0.2, size: 0.045 }],
     ['LIKE A SNOWSHOE', { at: [PX - 0.2, 2.15, PZ], from: W.snowshoe, to: W.spread, size: 0.05, icon: 'tick' }],
-    ['WEIGHT SPREAD WIDE', { at: [TRAIN_STOP + 0.2, 3.8, 0.5], from: W.spread, to: W.floats - 0.1, size: 0.05 }],
-    ['IT FLOATS', { at: [TRAIN_STOP - 0.3, 3.8, 0.5], from: W.floats, to: CUT.s9 - 0.05, size: 0.07, icon: 'tick' }],
+    ['WEIGHT SPREAD WIDE', { at: [TRAIN_STOP + 0.2, 3.45, 0.5], from: W.spread, to: W.floats - 0.1, size: 0.05 }],
+    ['IT FLOATS', { at: [TRAIN_STOP - 0.3, 3.45, 0.5], from: W.floats, to: CUT.s9 - 0.05, size: 0.07, icon: 'tick' }],
   ];
   return {
     g, cast, shots, labels,

@@ -30,7 +30,7 @@ const SUN = sunAt(HALL, 40, 50);
 // ---- the hoist's motion -------------------------------------------------------------
 export const RAISE = 7.9, DROP = 0.11;
 const RISE0 = W.hauled, RISE1 = 29.4; // the engine winds him up
-const PART = 35.02; // the second blow parts the rope
+const PART = W.dropped - 0.01; // the second blow parts the rope
 const FALL0 = W.dropped, FALL1 = FALL0 + 0.14;
 const BLOWS = [W.cut2, PART];
 const CUTY = 1.75; // where the axe meets the rope
@@ -326,7 +326,7 @@ export function buildHall() {
   otis.at(W.stopped).face('happy');
 
   // the hand with the axe, by the rope's run down to the drum
-  const hand = cast.add('hand', makeStickman(HAND), { at: [2.82, 0, -0.55], yaw: 0.78, face: 'stern' });
+  const hand = cast.add('hand', makeStickman(HAND), { at: [2.82, 0.05, -0.55], yaw: 0.78, face: 'stern', ground: (x) => (x < 2.92 ? 0.05 : 0) });
   const ax = axe();
   g.add(ax);
   cast.attach(ax, -10, hand.actor.sockets.handR, { pos: [0, -0.12, 0], rot: [0.35, 0, 0] });
@@ -351,20 +351,20 @@ export function buildHall() {
   timed.push((t) => { eng.lever.rotation.x = t > W.steam && t < 34 ? -0.45 * Math.min(1, (t - W.steam) / 0.35) : 0; });
 
   // the factory owner: front row, at the corner of the barrier
-  const owner = cast.add('owner', makeStickman(OWNER), { at: [-1.35, 0, 3.3], yaw: 2.75, face: 'smug' });
+  const owner = cast.add('owner', makeStickman(OWNER), { at: [1.9, 0, 4.6], yaw: -2.75, face: 'smug' });
   owner.at(-1).lookAt(otis);
   owner.at(CUT.s5).handsOnHips({ dur: 6 }).lookAt(otis, { dur: 8.4 });
   owner.at(29.9).laugh(0.9);
-  owner.at(30.55).turnTo(0.95, { dur: 0.35 });
-  owner.at(30.7).lookAt([1.4, 1.9, 5.6], { dur: 0.9 }).face('angry');
+  owner.at(30.55).turnTo(0.2, { dur: 0.35 });
+  owner.at(30.7).lookAt([2.5, 1.9, 8.4], { dur: 0.9 }).face('angry');
   owner.at(W.shouted - 0.05).says(1.15).point(otis, { hand: 'L', hold: 1.2 });
   owner.at(31.75).lookAt(otis, { dur: 2.3 });
-  owner.at(32.2).turnTo(2.6, { dur: 0.4 });
+  owner.at(32.2).turnTo(-2.75, { dur: 0.4 });
   owner.at(33.0).face('smug');
   owner.at(34.0).lookAt([DOWN_X, CUTY, 0], { dur: 1.0 });
   owner.at(35.0).lookAt(otis, { dur: 6 });
-  owner.at(36.2).turnTo(1.0, { dur: 0.5 });
-  owner.at(W.owner3 - 0.4).lookAt([1.2, 2.3, 5.4], { dur: 2 });
+  owner.at(36.2).turnTo(0.2, { dur: 0.5 });
+  owner.at(W.owner3 - 0.4).lookAt([2.3, 2.1, 7.4], { dur: 2 });
   owner.at(W.owner3 - 0.2).face('shock');
   owner.at(W.mouth - 0.1).gasp(1.2);
 
@@ -415,18 +415,20 @@ export function buildHall() {
 
   // ---- flights ----
   const shots = [
-    // the hook: on Otis up high, down past the height to the crowd, then to the axe going up
+    // the hook: ONE push down a line in depth: Otis high on the tower, the axe-man far below; the camera starts wide
+    // enough for both, then comes down and in to the axe going up on "only rope"
     { name: 'hall: he stands high above the crowd, the axe goes up', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN, shadow: 22,
-      T: [CUT.s1, 1.3, 2.4, 3.3, CUT.s2],
-      pos: [[3.2, 10.6, 6.2], [4.6, 8.4, 9.4], [5.8, 3.4, 10.0], [2.6, 2.4, 6.4], [2.4, 2.2, 5.8]],
-      look: [[0.1, 9.9, 0.1], [0.0, 7.8, 0], [-1.6, 2.4, 2.2], [3.0, 1.9, -0.2], [3.0, 2.0, -0.3]],
-      fov: [32, 34, 38, 36, 35], focus: [7.0, 10.0, 10.3, 6.6, 6.1], K: [90, 110, 120, 90, 90], band: 0.04 },
-    // ONE flight through the whole demonstration
+      T: [CUT.s1, W.crowd, CUT.s2],
+      pos: [[-9.0, 6.4, 16.5], [-6.8, 4.0, 12.0], [-1.4, 2.6, 6.4]],
+      look: [[0.6, 5.5, 0.1], [-1.0, 3.4, 2.5], [3.0, 2.1, -0.3]],
+      fov: [46, 44, 36], focus: [18.0, 13.4, 8.0], K: [90, 100, 90], band: 0.04, pace: 'push' },
+    // ONE flight through the whole demonstration, staged in depth: from the engine side (stoker near, tower far) while he
+    // steps on and is hauled up; then in on the owner shouting, in on the axe, back to a wide on the drop, in on the owner
     { name: 'hall: up he goes, the rope is cut, it holds', from: CUT.s5, to: CUT.s6, in: 'whip', dir: 1, mood: SUN, shadow: 26,
-      T: [CUT.s5, 24.6, W.stepped, 26.9, W.steam + 0.1, 28.6, 29.4, W.stared + 0.4, 31.8, 32.6, W.cut2 + 0.1, W.screamed + 0.15, FALL0 + 0.1, W.stopped + 0.3, 37.6, W.mouth + 0.2, CUT.s6],
-      pos: [[9.5, 11.5, 21], [6.5, 5.5, 13], [5.0, 2.6, 7.6], [2.8, 1.9, 6.2], [7.4, 2.2, 6.0], [4.6, 5.5, 7.6], [3.6, 9.4, 6.8], [2.0, 9.2, 5.8], [1.6, 1.9, 6.3], [0.9, 2.1, 5.0], [0.9, 2.1, 4.6], [2.6, 2.7, 7.6], [3.4, 6.8, 8.4], [3.0, 8.8, 6.4], [2.2, 4.6, 6.8], [1.2, 1.9, 5.4], [1.0, 1.85, 5.1]],
-      look: [[-0.8, 5.5, 0], [-0.3, 3.0, 0], [0.2, 1.4, 0.5], [0.15, 1.3, 0.3], [7.1, 1.3, 0.5], [0.4, 6.0, 0], [0.1, 9.3, 0.1], [-3.6, 1.6, 2.2], [-1.3, 1.5, 3.3], [3.0, 1.7, -0.3], [3.15, 1.75, -0.2], [-2.6, 2.4, 2.2], [0.2, 9.4, 0], [0.2, 9.1, 0.1], [-0.8, 3.0, 2.6], [-1.3, 1.5, 3.3], [-1.3, 1.5, 3.3]],
-      fov: [42, 38, 32, 31, 34, 34, 31, 36, 31, 37, 38, 38, 33, 31, 34, 29, 28], focus: [23, 15, 7.0, 6.2, 7.6, 9.5, 7.0, 8.0, 4.4, 5.4, 5.3, 8.0, 9.5, 7.0, 6.0, 3.3, 3.0], K: [80, 90, 100, 100, 110, 110, 100, 100, 90, 90, 90, 110, 100, 100, 100, 80, 80], band: 0.04 },
+      T: [CUT.s5, 25.0, 29.4, W.shouted + 0.2, W.cut2 + 0.3, 34.7, 37.3, CUT.s6],
+      pos: [[9.5, 11.5, 21], [12.0, 7.0, 6.5], [10.0, 6.8, 6.8], [2.9, 2.2, 9.6], [3.9, 2.1, 6.6], [2.2, 4.4, 13.5], [2.4, 4.3, 12.5], [2.3, 1.9, 7.3]],
+      look: [[-0.8, 5.5, 0], [0.3, 4.4, 0.2], [0.3, 4.4, 0.2], [1.9, 1.8, 4.6], [3.0, 1.75, -0.2], [-0.6, 4.4, 1.0], [-0.3, 4.8, 1.0], [1.9, 1.55, 4.6]],
+      fov: [42, 40, 40, 36, 36, 46, 46, 30], focus: [23, 12.5, 11.0, 5.0, 6.8, 14.0, 13.0, 2.8], K: [80, 90, 90, 90, 90, 80, 80, 80], band: 0.04, pace: 'push' },
   ];
 
   const labels = [

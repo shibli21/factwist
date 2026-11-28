@@ -29,7 +29,7 @@ m.place(WATER / "loop_water_01.ogg", CUT["s2"], -27, fade_in=0.3, fade_out=0.3, 
 m.place(OUT, CUT["s2"], -29, fade_in=0.3, fade_out=0.3, length=CUT["s3"] - CUT["s2"], loop=True, note="outdoor ambience")
 # the stairs (flight 3): a holiday crowd, then a surge of shouting at the scream and the crush
 m.place(CROWD, CUT["s3"], -24, fade_in=0.2, fade_out=0.2, length=W["screamed"] - CUT["s3"], loop=True, note="holiday crowd on the stairs")
-m.place(CROWD, W["screamed"], -16, fade_in=0.15, fade_out=1.2, length=W["died"] - W["screamed"], loop=True, note="the crowd shouts: scream and crush")
+m.place(CROWD, W["screamed"], -13, fade_in=0.1, fade_out=1.2, length=W["died"] - W["screamed"], loop=True, note="the crowd shouts: scream and crush")
 m.place(CROWD, W["died"], -27, fade_in=0.4, fade_out=0.4, length=CUT["s4"] - W["died"], loop=True, note="the crowd afterwards")
 # the office (flight 4): the wall clock
 for i in range(int((CUT["s5"] - CUT["s4"]) / 1.0)):
@@ -37,9 +37,9 @@ for i in range(int((CUT["s5"] - CUT["s4"]) / 1.0)):
 # the reveal (flights 6, 7): a low machine hum
 m.place(GEN / "sfx100v2_loop_machine_01.ogg", CUT["s6"], -29, fade_in=0.3, fade_out=0.3, length=CUT["s8"] - CUT["s6"], loop=True, note="showroom hum")
 
-# ---- joins: a swish on every whip (the white flashes at s6 and s8 are silent) ----
-for i, cut in enumerate(("s2", "s3", "s4", "s5", "s7")):
-    m.place(SWISH / f"swish-{(9, 4, 6, 9, 4)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
+# ---- joins: hard cuts, except one whip (office to the parade, s5, a jump in space) and the one white flash (s6, into the
+# reveal, silent) ----
+m.place(SWISH / "swish-9.wav", CUT["s5"] - 0.09, -15, note="whip pan")
 
 # ---- elephants: heavy soft footfalls under the parade; Jumbo's own, louder, in close-up ----
 def thuds(t0, t1, every, gain, note, files=("impactSoft_heavy_000.ogg", "impactSoft_heavy_002.ogg", "impactPunch_medium_001.ogg")):
@@ -69,6 +69,7 @@ for i, at in enumerate((CUT["s3"] + 0.3, CUT["s3"] + 0.9, CUT["s3"] + 1.4, CUT["
     m.place(STEPS_WOOD[i % 4], at, -20, note="feet on the wooden stairs")
 m.place(RPG / "cloth3.ogg", W["woman"] - 0.1, -14, note="the woman trips")
 m.place(IMPACT / "impactWood_medium_001.ogg", W["fell"], -7, note="she falls on the steps")
+m.place(IMPACT / "impactSoft_heavy_001.ogg", W["fell"] + 0.02, -8, note="the soft thud of the body")
 m.place(UI / "error_004.ogg", W["screamed"] + 0.25, -15, note="IT'S FALLING! label")
 for i in range(10):
     m.place(STEPS_WOOD[i % 4], W["crush"] - 0.3 + i * 0.13, -14, note="the crush: feet on the stairs")

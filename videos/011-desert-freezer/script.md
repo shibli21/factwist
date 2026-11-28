@@ -1,6 +1,6 @@
 # The Freezer Built in a Desert
 
-Factwist video 011. Format: mocked maker. Hook formula: the baffling act. 214 words (`voiceover.txt`, script version 2 of 2026-11-26, the former `voiceover.v2.txt`). Narration: the locked Fenrir style (preset `fenrir`: Gemini Fenrir, raised one semitone, pauses cut to 0.06 s), one request; 54.88 s from first word to last, about 234 wpm. Video length: 55.63 s (1669 frames at 30 fps). Title is 29 characters.
+Factwist video 011. Format: mocked maker. Hook formula: the baffling act. 214 words (`voiceover.txt`, script version 2 of 2026-11-26, the former `voiceover.v2.txt`). Narration: the locked Fenrir style (preset `fenrir`: Gemini Fenrir, raised one semitone, pauses cut to 0.06 s), one request; 54.88 s from first word to last, about 234 wpm. Video length: 58.64 s (1759 frames at 30 fps; the take was slowed to 222 wpm by `narrate.py`, so all times in the table are the re-paced ones, to the nearest 0.1 s; exact times are in `timing.json`). Title is 29 characters.
 
 Status: locked. A changed word means new audio and new timing. Version 1 (68.8 s, Gemini Puck, with Jean Chardin and "Picture the scene") and its Painted Cel picture are in git history; this is a remake from scratch in the Glossy Toy look, built from `breakdown.md`.
 
@@ -8,18 +8,18 @@ Status: locked. A changed word means new audio and new timing. Version 1 (68.8 s
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 2.76 | He dug a pit in the desert, and said it would hold ice all summer. | 1 site: the builder in his pit |
-| Setup and stakes | 3.06 to 6.64 | You see, in central Persia, summer days can top one hundred degrees Fahrenheit. | 2 market: the hot street, `100°F` |
-| Doubter | 7.10 to 10.74 | A merchant laughs at the builder. Ice doesn't grow in sand, he says. | 3 site: the merchant at the rim |
-| The odd build | 11.06 to 18.98 | The builder ignores him. He raises a mud wall, running east to west. Some of these walls stood thirty feet high. In its shadow, on the north side, he digs long shallow ponds. | 3 site: the wall rises, the ponds are dug |
-| Mockery doubled | 19.38 to 21.62 | The merchant laughs louder. Ponds, in a desert? | 3 site: the merchant by the ponds |
-| Escalation | 22.16 to 26.26 | Then winter comes. On the coldest nights, the builder floods the ponds from an underground channel. | 4 site, night: the sluice |
-| Payoff 1 | 26.50 to 30.90 | By dawn, the water is a sheet of ice. Workers break it up and pile it in the pit, night after night. | 5 site, dawn: the ice |
-| Twist | 31.12 to 33.20 | Summer arrives. The merchant is sweating in the market. | 6 market: the merchant sweats |
-| Payoff 2 | 33.58 to 37.30 | The builder opens the door. The pit still holds ice. And the merchant buys some. | 7 site, summer: the south door |
-| Mechanism reveal | 37.50 to 43.82 | Here is the secret. Desert air is dry and clear. So at night, the water's heat escapes straight up into the cold, empty sky. | 8 reveal, night |
-| Mechanism reveal | 44.20 to 50.62 | The wall keeps the sun off all day. And over the pit stands a mud brick dome. One surviving dome has walls thicker than a man is tall. | 9 reveal, day |
-| Last line | 51.02 to 54.88 | Persians called it a yakhchal, an ice pit. In Iran today, it's still the word for a fridge. | 10 kitchen |
+| Hook | 0.00 to 3.00 | He dug a pit in the desert, and said it would hold ice all summer. | 1 site: the builder in his pit |
+| Setup and stakes | 3.34 to 7.0 | You see, in central Persia, summer days can top one hundred degrees Fahrenheit. | 2 market: the hot street, `100°F` |
+| Doubter | 7.3 to 11.38 | A merchant laughs at the builder. Ice doesn't grow in sand, he says. | 3 site: the merchant at the rim |
+| The odd build | 11.72 to 20.08 | The builder ignores him. He raises a mud wall, running east to west. Some of these walls stood thirty feet high. In its shadow, on the north side, he digs long shallow ponds. | 3 site: the wall rises, the ponds are dug |
+| Mockery doubled | 20.46 to 22.80 | The merchant laughs louder. Ponds, in a desert? | 3 site: the merchant by the ponds |
+| Escalation | 23.42 to 27.66 | Then winter comes. On the coldest nights, the builder floods the ponds from an underground channel. | 4 site, night: the sluice |
+| Payoff 1 | 27.66 to 32.58 | By dawn, the water is a sheet of ice. Workers break it up and pile it in the pit, night after night. | 5 site, dawn: the ice |
+| Twist | 32.82 to 35.00 | Summer arrives. The merchant is sweating in the market. | 6 market: the merchant sweats |
+| Payoff 2 | 35.38 to 39.32 | The builder opens the door. The pit still holds ice. And the merchant buys some. | 7 site, summer: the south door |
+| Mechanism reveal | 39.50 to 46.18 | Here is the secret. Desert air is dry and clear. So at night, the water's heat escapes straight up into the cold, empty sky. | 8 reveal, night |
+| Mechanism reveal | 46.58 to 53.34 | The wall keeps the sun off all day. And over the pit stands a mud brick dome. One surviving dome has walls thicker than a man is tall. | 9 reveal, day |
+| Last line | 53.7 to 58.14 | Persians called it a yakhchal, an ice pit. In Iran today, it's still the word for a fridge. | 10 kitchen |
 
 ## Rulebook check
 
@@ -113,3 +113,18 @@ The facts were checked on the web for version 1 (2026-11-25); version 2 adds no 
 - **Dressing:** counter with sink and tap, stove and kettle, a samovar with a teapot and tea glasses, turquoise tiled splashback, upper cupboards, a jar shelf, a wall clock, a framed picture, a calendar, a table with a brass tray of tea, a fruit bowl, two chairs, a Persian rug, curtains, two plants; outside, sand, palms and the town.
 - **Light:** late-afternoon sun (`KITCHEN`); the ceiling (with a cornice and a hanging lamp) casts no shadow, so the sun still falls into the room; a cold light inside the fridge.
 - **Labels:** `YAKHCHAL`, `= ICE PIT`, `FRIDGE`.
+
+
+## Finish pass (2026-11-28): what changed
+
+- **Time literals** moved with `retime.py --map` (builder's dig swings, brick-maker taps, dust and shovel sounds); the builder's last dig swing (old 10.2 s) was dropped so he can leave the pit in time for "east to west".
+- **Joins**: whips only where the place jumps (market in, market back, kitchen); hard cuts into the build, the winter night, the dawn and the summer door (same place, time change); one white flash, into the reveal (flight 8). `sounds.py` has swishes on those three whips only.
+- **Camera** (all `pace: 'push'`, one flight per place visit, no cut inside a place):
+  - Site, pit: a push down on the builder.
+  - Market: the sign and the townsmen's bench (moved to the east side by the arch) in the first frame, one push down the street to the merchant. Deliberate flag left: SLIDE/PAN peak at the sign-to-bench-to-merchant move (about 4.4 s).
+  - Site, build: one flight along the line z = -0.9 looking west from the pit. Staged in depth: merchant (now west of the pit, facing us), builder climbs out and walks west, the brick-maker and mud carrier moved to the wall's north-east end, the wall rises on the left, the ponds beyond with merchant, then two diggers (now on the walkway between the ponds) in a line. Sun turned to the south-east so the wall shades the ponds. The `30 FT` label sits on the wall top at x = -24. The builder walks out of frame to the right at the end. Deliberate flag: SLIDE at the wall-top beat (about 17.1 s).
+  - Night: push along the pond line to the sluice; dawn: push to the striker with the slab crossing the still frame; summer: straight push up the path to the door, widening to a two-shot.
+  - Reveal night: unchanged path, push pace. Reveal day: wide start (wall, pond, dome in one frame) pushing in to the man at the dome wall; flag left: SLIDE/PAN around 49.8 s (the move from dome section to the man).
+  - Kitchen: a pull-back from the window (old dome beyond) so the fridge slides into frame, then a push to the fridge.
+- **Space**: cast ground added to the site (pit floor with a steep lip, a 0.18 m kerb); the west-door carry route goes round the pond. Left on purpose: copper pots hanging in the market (FLOAT, hung from the awning), the sink tap (9 cm, a fixture); w3 8 cm into the sand mid-dig-lunge.
+- **Narration**: `wordcheck.py` 97.7%: hears "100" for "one hundred", "pons" for "ponds", "flicker" for "thicker", "yak chaw" for "yakhchal" (likely mishearings; nobody has listened). No retake made.

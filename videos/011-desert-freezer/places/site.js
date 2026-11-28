@@ -45,11 +45,18 @@ const doorAngle = (t) => 2.0 * ease((t - OPEN_T - 0.25) / 0.7);
 const STRIKES = [W.break - 0.3, W.break, W.break + 0.42, W.pile + 0.3]; // the pole hits the ice
 
 // the state of the site at time t
+// the ground under the cast: the pit floor (a steep lip round its rim), a 0.18 m mud kerb along pond A's south side
+const siteGround = (x, z) => {
+  const r = Math.hypot(x, z);
+  if (r < PIT_R + 0.4) return -PIT_D * Math.min(1, Math.max(0, (PIT_R + 0.4 - r) / 0.5));
+  if (x < POND_X - 0.1 && x > POND_X - POND_LEN && z > PONDS_Z[0] + 1.45 && z < PONDS_Z[0] + 1.75) return 0.18;
+  return 0;
+};
 const stateAt = (t) => (t < CUT.s3 ? 'pit' : t < CUT.s4 ? 'build' : t < CUT.s7 ? 'winter' : 'summer');
 
 export function buildSite() {
   const g = new THREE.Group();
-  const cast = makeCast(g);
+  const cast = makeCast(g, { ground: siteGround });
   const add = (name, look, o) => cast.add(name, makeStickman(look), o);
   const timed = [];
 
@@ -75,7 +82,7 @@ export function buildSite() {
   // spoil heaps round the rim
   const spoil = new THREE.Group();
   const spM = mapped(sandTex(24, '#c49a66', [3, 3]), 0.95);
-  [[-4.6, -1.2, 2.2, 1.0], [-3.6, -4.2, 1.6, 0.8], [4.4, 1.8, 1.8, 0.9], [3.9, -3.6, 1.4, 0.6], [-5.2, -5.6, 1.2, 0.5]].forEach(([x, z, r, h]) => spoil.add(M(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), spM, { scale: [r, h, r * 0.85], at: [x, 0, z] })));
+  [[-5.4, -3.4, 2.0, 0.9], [-3.6, -4.2, 1.6, 0.8], [4.4, 1.8, 1.8, 0.9], [3.9, -3.6, 1.4, 0.6], [-5.2, -5.6, 1.2, 0.5]].forEach(([x, z, r, h]) => spoil.add(M(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), spM, { scale: [r, h, r * 0.85], at: [x, 0, z] })));
   g.add(spoil);
 
   // ---- distance: violet ridges, dunes, a town far off ----
@@ -159,7 +166,7 @@ export function buildSite() {
   for (let i = 0; i < 7; i++) dress.add(at(shaftMound(1.4), 34 + i * 2.5, 0, -20 - i * 11));
   for (const [x, z] of [[-7, -22], [-21, -21], [19, -25]]) dress.add(at(jar(0.75, '#b05a34'), x, 0, z), at(basket(), x + 0.9, 0, z + 0.4));
   // the brick-makers' place by the wall's east end: mud, a mould, drying rows
-  dress.add(at(mudHeap(0.9), -10.4, 0, 9.9), at(brickMold(), -9.55, 0.0, 10.15, 0.2), at(brickRows(6, 3, 8), -13.6, 0, 9.2), at(jar(0.6, '#a0522d'), -11.6, 0, 10.8));
+  dress.add(at(mudHeap(0.9), -6.9, 0, 2.7), at(brickMold(), -5.1, 0.0, 1.4, 0.2), at(brickRows(6, 3, 8), -13.6, 0, 9.2), at(jar(0.6, '#a0522d'), -6.5, 0, 0.1));
   // signs: the compass stones at each end of the wall
   const stoneSign = (txt) => G(M(rbox(0.7, 1.0, 0.3, 0.06), matte('#9a8a78', 0.9), { at: [0, 0.5, 0] }), M(new THREE.PlaneGeometry(0.56, 0.56), mapped(signTex([txt], { w: 256, h: 256, bg: '#e8dcc4', fg: '#3a2418', border: '#6e4127' }), 0.8), { at: [0, 0.6, 0.16], cast: false }));
   dress.add(at(stoneSign('E'), WALL_X + 1.5, 0, WALL_Z + 2.2, 0.3), at(stoneSign('W'), WALL_X - WALL_LEN - 1.5, 0, WALL_Z + 2.2, -0.3), at(stoneSign('N'), -12, 0, -6.4, 0.2));
@@ -172,11 +179,11 @@ export function buildSite() {
 
   // ================= the people =================
   const builder = add('builder', BUILDER, { at: [0.3, -PIT_D, 0.6], yaw: 0, face: 'calm' });
-  const merchant = add('merchant', MERCHANT, { at: [0.3, 0, -3.9], yaw: 0.05, face: 'smug' });
-  const w1 = add('w1', WORKER1, { at: [-17, 0, -3.0], yaw: 0.3, face: 'calm' });
-  const w2 = add('w2', WORKER2, { at: [-6.6, 0, 5.7], yaw: -2.2, face: 'calm' });
-  const w3 = add('w3', WORKER3, { at: [-13.0, 0, 1.6], yaw: Math.PI * 0.95, face: 'calm' });
-  const w4 = add('w4', WORKER4, { at: [-9.6, 0, 9.55], yaw: -0.35, face: 'calm' });
+  const merchant = add('merchant', MERCHANT, { at: [-3.5, 0, 1.2], yaw: 1.6, face: 'smug' });
+  const w1 = add('w1', WORKER1, { at: [-17.0, 0, -1.0], yaw: Math.PI, face: 'calm' });
+  const w2 = add('w2', WORKER2, { at: [-3.0, 0, 3.4], yaw: 1.2, face: 'calm' });
+  const w3 = add('w3', WORKER3, { at: [-14.4, 0, -1.0], yaw: 0.1, face: 'calm' });
+  const w4 = add('w4', WORKER4, { at: [-5.9, 0, 1.4], yaw: 1.57, face: 'calm' });
   const driver = add('driver', DRIVER, { at: [6.6, 0, -12.2], yaw: -0.6, face: 'calm' });
   const sh1 = shovel(), sh2 = shovel(), sh3 = shovel(), pl = pole(), lamp1 = lantern(), lamp2 = lantern(), cn = coin(), mudBasket = basket(0.3, 0.26);
   g.add(sh1, sh2, sh3, pl, lamp1, lamp2, cn, mudBasket);
@@ -186,40 +193,41 @@ export function buildSite() {
   // ---- flight 1 + 3: in the pit, digging; then out and along the wall line to the ponds ----
   builder.at(-10).hold(sh1, { hand: 'R', grip: SHOVEL_GRIP, carry: [0.4, -0.55, 0.35] });
   const digAt = (t) => [0.3, -PIT_D + 0.5, 0.6 + 0.6];
-  builder.at(-0.4).swing(digAt, { at: 0.26, wind: 0.36, both: true, hand: 'R', after: 0.3 });
-  builder.at(0.6).swing(digAt, { at: 0.98, wind: 0.3, both: true, hand: 'R', after: 0.3 });
-  builder.at(1.28).point([0.0, -PIT_D, -0.9], { hand: 'L', hold: 1.4 }).lookAt([2.2, 2.4, 7.2], { dur: 1.6 }).face('smug').says(1.4);
+  builder.at(-0.43).swing(digAt, { at: 0.28, wind: 0.36, both: true, hand: 'R', after: 0.3 });
+  builder.at(0.65).swing(digAt, { at: 1.07, wind: 0.3, both: true, hand: 'R', after: 0.3 });
+  builder.at(1.39).point([0.0, -0.8, -1.9], { hand: 'L', hold: 1.4 }).lookAt([2.2, 2.4, 7.2], { dur: 1.6 }).face('smug').says(1.4);
   // while the merchant laughs he keeps digging, not looking up
   builder.at(CUT.s3 - 0.1).stand({ at: [0.3, -PIT_D, 0.6], yaw: 0.15 });
-  for (const s of [7.75, 8.55, 9.4, 10.2]) builder.at(s - 0.5).swing(digAt, { at: s, wind: 0.34, both: true, hand: 'R', after: 0.25 });
+  for (const s of [8.24, 9.07, 9.96]) builder.at(s - 0.5).swing(digAt, { at: s, wind: 0.34, both: true, hand: 'R', after: 0.25 });
   // he ignores the merchant: out of the pit and away to the wall's foot, where he lays out the line east to west
-  builder.at(W.says + 0.15).walkTo([-1.15, -PIT_D, 2.0], { speed: 2.0 }).then.climbTo([-1.45, 0, 3.2], { dur: 0.6, yaw: 0.3 }).then.walkTo([-7.4, 0, 7.6], { speed: 3.0, yaw: 0.35 });
-  builder.at(W.ignores - 0.1).lookAt([2.4, 1.7, 6.6], { dur: 0.9 }).face('deadpan');
-  builder.at(W.east - 0.1).point([-2, 1.6, 6.8], { hand: 'L', hold: 0.5 }).after(0.45).point([-30, 2.5, 4], { hand: 'R', hold: 0.9 });
-  builder.at(W.walls).point([-9.5, 9, 4], { hand: 'R', hold: 1.3 }).lookAt([-5.5, 1.6, 16], { dur: 1.6 }).face('smug');
-  builder.at(W.high + 0.4).walkTo([-6.6, 0, 2.5], { speed: 1.8 }).then.walkTo([-10.4, 0, 2.6], { speed: 1.8, yaw: Math.PI });
-  builder.at(W.laughs2).handsOnHips().lookAt([-13, 0.5, 1.6], { dur: 2 });
+  builder.at(W.sand + 0.2).walkTo([-2.2, -PIT_D, -0.5], { speed: 2.8 }).then.climbTo([-3.3, 0, -1.0], { dur: 0.5, yaw: -1.57 }).then.walkTo([-7.6, 0, 1.4], { speed: 3.2, yaw: 1.57 });
+  builder.at(W.ignores - 0.1).lookAt([4.0, 1.7, -0.5], { dur: 0.9 }).face('deadpan');
+  builder.at(W.east - 0.1).point([4.0, 1.6, -0.5], { hand: 'L', hold: 0.5 }).after(0.45).point([-30, 2.5, 4], { hand: 'R', hold: 0.9 });
+  builder.at(W.walls).point([-9.5, 9, 4], { hand: 'R', hold: 1.3 }).lookAt([-9.5, 6, 4], { dur: 1.6 }).face('smug');
+  builder.at(W.high + 0.4).walkTo([-9.8, 0, 1.8], { speed: 1.8, yaw: -1.8 });
+  builder.at(W.laughs2).handsOnHips().lookAt([-14, 0.5, -0.9], { dur: 2 });
   // the brick-makers and a mud carrier while the wall goes up; a digger in each pond
-  w4.at(-10).kneel({ at: [-9.6, 0, 9.55], yaw: -0.35 });
-  w4.at(CUT.s3).tap([-9.55, 0.12, 10.15], [12.2, 12.75, 13.3, 13.85, 14.4, 14.95, 15.5], { hand: 'R', lift: 0.35 }).lookAt([-9.55, 0.1, 10.15], { dur: 9 });
+  w4.at(-10).kneel({ at: [-5.9, 0, 1.4], yaw: 1.57 });
+  w4.at(CUT.s3).tap([-5.1, 0.12, 1.4], [12.88, 13.47, 14.05, 14.64, 15.23, 15.8, 16.38], { hand: 'R', lift: 0.35 }).lookAt([-5.1, 0.1, 1.4], { dur: 9 });
   w2.at(-10).hold(mudBasket, { hand: 'R', grip: { pos: [0, 0.1, 0.05] }, carry: [0.35, 0.62, 0.2] });
-  w2.at(W.raises - 0.2).walkTo([-9.9, 0, 9.0], { speed: 1.2, yaw: -0.9 });
-  w2.at(W.raises).lookAt([-6.0, 2.0, 11.0], { dur: 3.2 }).face('happy');
+  w2.at(W.raises - 0.2).walkTo([-6.3, 0, 2.5], { speed: 1.2, yaw: 1.4 });
+  w2.at(W.raises).lookAt([3.0, 1.8, -0.5], { dur: 3.2 }).face('happy');
   w3.at(-10).hold(sh3, { hand: 'R', grip: SHOVEL_GRIP, carry: [0.4, -0.55, 0.35] });
-  for (const s of [W.digs + 0.1, W.digs + 0.75, W.ponds + 0.25, W.louder + 0.2, W.pondsQ + 0.3]) w3.at(s - 0.5).swing([-12.95, 0.55, 1.0], { at: s, wind: 0.34, both: true, hand: 'R', after: 0.25 });
-  w3.at(W.digs + 1.5).lookAt([-11.5, 1.6, -2.2], { dur: 1.0 });
+  for (const s of [W.digs + 0.1, W.digs + 0.75, W.ponds + 0.25, W.louder + 0.2, W.pondsQ + 0.3]) w3.at(s - 0.5).swing([-14.4, 0.45, -0.5], { at: s, wind: 0.34, both: true, hand: 'R', after: 0.25 });
+  w3.at(W.digs + 1.5).lookAt([-11.0, 1.6, -0.9], { dur: 1.0 });
   // the caravan driver tends his camels behind the merchant
   driver.at(CUT.s3 + 0.3).walkTo([5.2, 0, -12.9], { speed: 0.7, yaw: 0.9 }).then.reach([5.6, 1.9, -13.4], { hand: 'R', hold: 2.4 });
   w1.at(-10).hold(sh2, { hand: 'R', grip: SHOVEL_GRIP, carry: [0.4, -0.55, 0.35] });
-  for (const s of [W.digs + 0.35, W.digs + 1.0, W.ponds + 0.5, W.louder + 0.5, W.pondsQ + 0.4]) w1.at(s - 0.5).swing([-16.9, 0.55, -2.4], { at: s, wind: 0.34, both: true, hand: 'R', after: 0.25 });
+  for (const s of [W.digs + 0.35, W.digs + 1.0, W.ponds + 0.5, W.louder + 0.5, W.pondsQ + 0.4]) w1.at(s - 0.5).swing([-17.0, 0.45, -1.5], { at: s, wind: 0.34, both: true, hand: 'R', after: 0.25 });
   // the merchant at the rim: laughs, points, lets sand run through his fingers, then follows to the ponds
   merchant.at(W.laughs - 0.05).laugh(1.0).face('smug');
   merchant.at(W.builder - 0.25).point([0.3, -0.6, 0.6], { hand: 'L', hold: 0.7 });
-  merchant.at(W.iceGrow - 0.1).reach([0.62, 1.05, -3.25], { hand: 'R', hold: 2.0 }).lookAt([2.4, 1.6, 1.0], { dur: 2.3 }).says(1.95);
-  merchant.at(W.ignores + 0.9).walkTo([-14.0, 0, -5.7], { speed: 2.05, yaw: 0.3 });
+  merchant.at(W.iceGrow - 0.1).reach([-2.8, 1.05, 1.55], { hand: 'R', hold: 2.0 }).lookAt([4.0, 1.7, -0.3], { dur: 2.3 }).says(1.95);
+  merchant.at(W.ignores + 0.2).face('worried').lookAt([-9.5, 6, 4], { dur: 2.5 });
+  merchant.at(W.walls).walkTo([-10.0, 0, -1.9], { speed: 2.7, yaw: 1.35 });
   merchant.at(W.laughs2 - 0.15).laugh(1.05).face('smug');
-  merchant.at(W.pondsQ - 0.08).point([-14.0, 0.3, -2.4], { hand: 'R', hold: 0.75 }).says(0.35);
-  merchant.at(W.inDesert - 0.1).shrug(0.9).says(0.45).lookAt([-12.4, 2.0, -1.2], { dur: 1.2 });
+  merchant.at(W.pondsQ - 0.08).point([-14.5, 0.3, -2.4], { hand: 'L', hold: 0.75 }).says(0.35);
+  merchant.at(W.inDesert - 0.1).shrug(0.9).says(0.45).lookAt([-3.0, 1.9, -0.9], { dur: 1.2 });
 
   // ---- flight 4: night, the sluice ----
   builder.at(CUT.s4 - 0.05).stand({ at: [-70.3, 0, -1.9], yaw: -1.0 }).face('calm');
@@ -258,7 +266,7 @@ export function buildSite() {
   const slabSide = (side) => (t) => { const s2 = slabAt(t), r = w2.rootAt(t); return [s2.p.x + POND_X + Math.cos(r.yaw) * 0.42 * side, s2.p.y + 0.06, s2.p.z + PONDS_Z[0] - Math.sin(r.yaw) * 0.42 * side]; };
   w2.at(TAKE_T - 0.35).reach(slabSide(1), { hand: 'L', in: 0.3 });
   w2.at(TAKE_T - 0.35).reach(slabSide(-1), { hand: 'R', in: 0.3 });
-  w2.at(TAKE_T + 0.45).walkTo([-10.3, 0, 0.45], { speed: 1.7, yaw: Math.PI / 2 });
+  w2.at(TAKE_T + 0.45).walkTo([-10.6, 0, 2.7], { speed: 1.7 }).then.walkTo([-10.3, 0, 0.45], { speed: 1.7, yaw: Math.PI / 2 });
   w2.at(TAKE_T + 0.5).lookAt([-11.6, 2.0, -3.6], { dur: 2.2 }).face('happy');
   builder.at(CUT.s5 - 0.05).stand({ at: [-10.5, 0, -2.3], yaw: -0.75 }).face('happy');
   builder.at(W.pile - 0.2).wave({ hand: 'L', dur: 1.3 });
@@ -268,7 +276,7 @@ export function buildSite() {
   const ring = new THREE.Object3D();
   ring.position.set(0.63, 1.1, 0.1);
   south.leaves[0].add(ring);
-  builder.at(CUT.s7 - 0.05).stand({ at: [-1.75, 0, 10.75], yaw: 2.1 }).face('calm');
+  builder.at(CUT.s7 - 0.05).stand({ at: [-0.9, 0, 10.2], yaw: 2.4 }).face('calm');
   builder.at(OPEN_T - 0.3).pullLever(ring, { hand: 'R', dir: [0, 0, 1], dist: 0.001, dur: 0.95, hold: 0.25 });
   builder.at(CUT.s7).lookAt(ring, { dur: 1.3 }).after(1.4).lookAt([1.2, 1.9, 14.9], { dur: 1.4 }).face('smug');
   const BLOCK = sellBlocks[1];
@@ -294,10 +302,10 @@ export function buildSite() {
   }
   // digging throws earth
   const dig = (t, p, s) => dust.burst(t + 0.05, p, { count: 6, size: 0.36, color: ['#b58b5c', '#d2b48a'], life: 0.9, spread: 0.5, rise: 0.5, opacity: 0.6, seed: s });
-  [0.26, 0.98, 7.75, 8.55, 9.4, 10.2].forEach((t, i) => dig(t, [0.3, -PIT_D + 0.1, 1.35], 60 + i));
-  [W.digs + 0.1, W.digs + 0.75, W.ponds + 0.25, W.louder + 0.2, W.pondsQ + 0.3].forEach((t, i) => dig(t, [-12.9, 0.15, 1.15], 70 + i));
-  [12.2, 12.75, 13.3, 13.85, 14.4, 14.95, 15.5].forEach((t, i) => dust.burst(t, [-9.55, 0.15, 10.15], { count: 3, size: 0.2, color: ['#8a5e3c', '#b58b5c'], life: 0.5, spread: 0.2, rise: 0.2, opacity: 0.5, seed: 150 + i }));
-  [W.digs + 0.35, W.digs + 1.0, W.ponds + 0.5, W.louder + 0.5, W.pondsQ + 0.4].forEach((t, i) => dig(t, [-16.9, 0.15, -2.25], 80 + i));
+  [0.28, 1.07, 8.24, 9.07, 9.96].forEach((t, i) => dig(t, [0.3, -PIT_D + 0.1, 1.35], 60 + i));
+  [W.digs + 0.1, W.digs + 0.75, W.ponds + 0.25, W.louder + 0.2, W.pondsQ + 0.3].forEach((t, i) => dig(t, [-14.4, 0.15, -0.45], 70 + i));
+  [12.88, 13.47, 14.05, 14.64, 15.23, 15.8, 16.38].forEach((t, i) => dust.burst(t, [-5.1, 0.15, 1.4], { count: 3, size: 0.2, color: ['#8a5e3c', '#b58b5c'], life: 0.5, spread: 0.2, rise: 0.2, opacity: 0.5, seed: 150 + i }));
+  [W.digs + 0.35, W.digs + 1.0, W.ponds + 0.5, W.louder + 0.5, W.pondsQ + 0.4].forEach((t, i) => dig(t, [-17.0, 0.15, -1.55], 80 + i));
   // the wall going up kicks up dust along its foot
   for (let i = 0; i < 12; i++) dust.burst(RISE[0] + (i / 12) * (RISE[1] - RISE[0]) * 0.75, [WALL_X - (i + 0.5) * (WALL_LEN / 12), 0.4, WALL_Z - 1.2], { count: 5, size: 1.6, color: DUST, life: 1.4, spread: 1.6, rise: 0.6, opacity: 0.4, seed: 100 + i });
   // the water bursts out of the gate; ice breaks under the pole
@@ -318,41 +326,47 @@ export function buildSite() {
   g.add(glints.g);
 
   // ---- the flights (positions in this place's space) ----
-  const SUN1 = sunAt(HOT, 20, 52), SUN3 = sunAt(HOT, 58, 40), SUN7 = sunAt(HOT, 15, 60);
+  const SUN1 = sunAt(HOT, 20, 52), SUN3 = sunAt(HOT, 130, 42), SUN7 = sunAt(HOT, 15, 60);
   const shots = [
+    // 1: a push down on the builder in his pit, from the south: the camera comes in along the line of his spade
     { name: 'site: he digs a pit in the desert, and points into it', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN1, shadow: 14,
-      T: [CUT.s1, 1.0, 2.45, CUT.s2],
-      pos: [[1.9, 1.9, 5.3], [1.95, 1.95, 4.9], [1.7, 1.75, 4.5], [2.2, 2.3, 5.4]],
-      look: [[0.3, -0.45, 0.7], [0.3, -0.42, 0.7], [0.3, -0.4, 0.7], [0.3, -0.35, 0.6]],
-      fov: [34, 34, 34, 36], focusOn: [0.3, -0.5, 0.7], K: 70, band: 0.05 },
+      T: [CUT.s1, W.desert, W.ice, CUT.s2],
+      pos: [[3.2, 2.5, 7.6], [2.4, 2.05, 5.8], [1.75, 1.75, 4.5], [1.6, 1.7, 4.2]],
+      look: [[0.3, -0.35, 0.7], [0.3, -0.42, 0.7], [0.3, -0.4, 0.7], [0.3, -0.4, 0.7]],
+      fov: [36, 34, 34, 34], focusOn: [0.3, -0.5, 0.7], K: 70, pace: 'push', band: 0.05 },
+    // 3: ONE flight along the lens line z = -0.9, looking west from the pit: the merchant laughs across the pit, the builder
+    // climbs out and walks away west, the wall rises on the left, the ponds are dug in line beyond it (merchant, three diggers)
     { name: 'site: the merchant laughs; the wall rises; the ponds in its shade', from: CUT.s3, to: CUT.s4, in: 'cut', mood: SUN3, shadow: 34,
-      T: [CUT.s3, W.laughs + 0.4, W.iceGrow + 0.2, W.says, W.ignores + 0.2, W.raises + 0.3, W.west, W.ft30 + 0.1, W.high + 0.2, W.shadow + 0.3, W.north + 0.2, W.digs + 0.4, W.ponds + 0.2, W.laughs2 + 0.1, W.pondsQ + 0.1, CUT.s4],
-      pos: [[2.5, 2.1, 2.5], [1.9, 1.9, 1.7], [1.4, 1.75, 1.1], [2.2, 1.6, 1.4], [2.0, 1.6, 5.8], [-1.6, 2.2, 12.6], [-6.0, 2.0, 11.0], [-5.5, 1.6, 16.0], [-6.5, 3.5, 17.0], [-1.0, 19.0, 14.0], [-6.6, 8.5, -3.0], [-11.4, 1.7, -2.4], [-11.4, 2.0, -3.0], [-12.2, 2.1, -1.6], [-12.5, 2.0, -1.4], [-12.0, 2.3, -0.8]],
-      look: [[0.3, 1.25, -3.9], [0.3, 1.2, -3.9], [0.45, 1.1, -3.7], [0.5, 1.1, -3.6], [-0.6, -0.3, 1.6], [-5.6, 1.2, 7.6], [-4.6, 1.5, 5.6], [-8.0, 4.6, 4.0], [-8.6, 5.4, 4.0], [-12, 0.5, -1.5], [-13, 0.5, 0.8], [-13.0, 0.9, 1.4], [-13.4, 0.8, 0.4], [-14.0, 1.2, -5.7], [-13.9, 1.15, -5.6], [-14.0, 1.2, -5.7]],
-      fov: [32, 31, 31, 32, 36, 40, 40, 50, 50, 40, 38, 34, 35, 32, 32, 33],
-      focus: [6.6, 5.8, 5.0, 5.2, 4.4, 6.6, 6.0, 8.6, 9.6, 15, 10, 4.2, 5.0, 4.8, 4.6, 5.2], K: [60, 60, 60, 60, 60, 55, 55, 45, 40, 40, 50, 60, 60, 60, 60, 60], band: 0.05 },
-    { name: 'site: a winter night, the sluice, the ponds flood', from: CUT.s4, to: CUT.s5, in: 'flash', mood: sunAt(MOON, 60, 40), shadow: 26,
+      T: [CUT.s3, W.builder + 0.2, W.sand + 0.1, W.ignores + 0.2, W.east, W.walls, W.high + 0.2, W.shadow + 0.3, W.north + 0.2, W.digs + 0.4, W.laughs2 + 0.1, CUT.s4],
+      pos: [[6.4, 2.2, -0.9], [4.2, 2.1, -0.7], [2.6, 2.0, -0.6], [1.0, 2.0, -0.5], [-1.6, 1.85, -0.8], [-3.4, 1.95, -1.0], [-3.8, 2.1, -1.0], [-4.6, 1.9, -0.9], [-5.0, 1.9, -0.9], [-5.5, 1.9, -0.9], [-6.0, 1.9, -0.9], [-6.2, 1.9, -0.9]],
+      look: [[-1.8, 0.2, 0.9], [-1.8, 0.3, 0.9], [-2.4, 0.7, 1.0], [-3.2, 0.3, 0.2], [-6.5, 0.8, 1.2], [-9.0, 1.2, 1.8], [-14.0, 2.6, 2.8], [-12.5, 1.0, -0.8], [-13.0, 0.9, -1.0], [-13.5, 0.9, -1.1], [-12.2, 1.2, -1.3], [-12.2, 1.2, -1.3]],
+      fov: [38, 37, 34, 38, 38, 44, 46, 40, 40, 40, 40, 40],
+      focus: [9.6, 7.5, 6.4, 5.6, 7.4, 8.0, 15, 8.5, 7.8, 7.4, 6.0, 5.8], K: 55, pace: 'push', band: 0.05 },
+    // 4: night: pushed in along the pond line toward the sluice; the water runs back at us
+    { name: 'site: a winter night, the sluice, the ponds flood', from: CUT.s4, to: CUT.s5, in: 'cut', mood: sunAt(MOON, 60, 40), shadow: 26,
       T: [CUT.s4, W.coldest, LIFT_T + 0.3, FLOW_T + 0.6, CUT.s5],
-      pos: [[-64.0, 3.4, 2.0], [-66.9, 2.0, 1.6], [-67.4, 1.9, 1.4], [-67.0, 2.4, 1.6], [-65.6, 3.0, 2.6]],
-      look: [[-72, 3.4, -1.0], [-71.6, 1.0, -0.6], [-71.9, 1.0, -0.3], [-71.0, 0.6, 0.6], [-70.6, 0.5, 0.6]],
-      fov: [40, 34, 32, 34, 38], focus: [9, 6.5, 5.6, 5.0, 12], K: 60, band: 0.05 },
-    { name: 'site: dawn, the ponds are ice; break it, carry it to the pit', from: CUT.s5, to: CUT.s6, in: 'flash', mood: sunAt(DAWN, 92, 9), shadow: 22,
+      pos: [[-60.5, 3.4, 1.8], [-63.6, 2.6, 1.5], [-65.8, 2.0, 1.3], [-66.6, 1.9, 1.2], [-66.9, 1.9, 1.2]],
+      look: [[-72, 2.6, -0.5], [-71.7, 1.4, -0.3], [-71.6, 1.1, -0.3], [-71.6, 1.0, -0.3], [-71.6, 1.0, -0.3]],
+      fov: [40, 36, 33, 34, 36], focus: [11, 8, 6, 5, 5], K: 60, pace: 'push', band: 0.05 },
+    // 5: dawn: pushed toward the striker; the slab is carried across the still frame
+    { name: 'site: dawn, the ponds are ice; break it, carry it to the pit', from: CUT.s5, to: CUT.s6, in: 'cut', mood: sunAt(DAWN, 92, 9), shadow: 22,
       T: [CUT.s5, W.sheet, W.break, W.pile + 0.2, CUT.s6],
-      pos: [[-9.4, 4.2, -6.8], [-11.2, 2.9, -4.9], [-13.3, 2.0, -2.7], [-12.4, 2.0, -3.0], [-11.0, 2.1, -4.3]],
-      look: [[-15.5, 0.4, 1.5], [-14.2, 0.6, 1.8], [-14.3, 0.9, 1.9], [-12.0, 0.9, 1.3], [-10.0, 1.0, 0.3]],
-      fov: [36, 34, 34, 34, 36], focus: [10, 7.5, 4.8, 4.5, 4.7], K: 60, band: 0.05 },
-    { name: 'site: summer, he opens the door on ice; the merchant buys some', from: CUT.s7, to: CUT.s8, in: 'whip', dir: -1, mood: SUN7, shadow: 18,
+      pos: [[-9.4, 4.6, -7.4], [-10.0, 4.0, -6.6], [-10.8, 3.4, -5.8], [-11.2, 3.1, -5.4], [-11.4, 3.0, -5.2]],
+      look: [[-12.6, 0.5, 1.9], [-12.6, 0.5, 1.9], [-12.6, 0.5, 1.9], [-12.6, 0.5, 1.9], [-12.6, 0.5, 1.9]],
+      fov: [46, 46, 44, 44, 44], focus: [11, 10, 9, 8.6, 8.4], K: 60, pace: 'push', band: 0.05 },
+    // 7: summer: a straight push up the path to the south door, ending wide enough for both of them
+    { name: 'site: summer, he opens the door on ice; the merchant buys some', from: CUT.s7, to: CUT.s8, in: 'cut', mood: SUN7, shadow: 18,
       T: [CUT.s7, OPEN_T + 0.2, W.still, W.holdsIce + 0.3, W.buys + 0.2, CUT.s8],
-      pos: [[0.5, 3.6, 20.5], [0.8, 2.0, 16.6], [0.3, 1.7, 14.6], [2.2, 2.0, 17.0], [2.6, 2.0, 17.4], [2.8, 2.0, 17.6]],
-      look: [[0, 3.6, 7.5], [-0.9, 1.3, 10.3], [-0.1, 1.1, 9.0], [-0.4, 1.15, 11.9], [-0.4, 1.1, 11.9], [-0.4, 1.1, 11.9]],
-      fov: [36, 34, 34, 34, 34, 34], focus: [10, 6.4, 5.6, 5.6, 6.2, 6.4], K: 60, band: 0.05 },
+      pos: [[0.9, 3.4, 23.0], [0.7, 2.5, 20.6], [0.5, 2.1, 19.0], [0.3, 1.95, 17.8], [0.2, 1.9, 17.0], [0.2, 1.9, 16.8]],
+      look: [[-0.3, 3.0, 9.0], [-0.5, 1.5, 10.4], [-0.6, 1.3, 11.0], [-0.7, 1.2, 11.9], [-0.7, 1.2, 12.0], [-0.7, 1.2, 12.0]],
+      fov: [36, 36, 38, 42, 44, 44], focus: [14, 10, 8, 6, 5, 4.9], K: 60, pace: 'push', band: 0.05 },
   ];
   const labels = [
     ['EAST TO WEST', { at: [WALL_X - 6, 4.2, WALL_Z], from: W.east - 0.05, to: W.walls - 0.05, size: 0.048 }],
-    ['30 FT', { at: [WALL_X - 1.8, WALL_H + 0.9, WALL_Z], from: W.ft30, to: W.shadow - 0.1, size: 0.062 }],
+    ['30 FT', { at: [-24, WALL_H + 0.9, WALL_Z], from: W.ft30, to: W.shadow - 0.1, size: 0.062 }],
     ['NORTH SIDE', { at: [-13.4, 2.6, 0.2], from: W.north, to: W.laughs2 - 0.3, size: 0.05 }],
     ['FROZEN', { at: [-15.5, 1.2, 1.0], from: W.iceSheet, to: W.workers + 0.9, icon: 'tick', size: 0.052 }],
-    ['ICE IN SUMMER', { at: [0, 4.0, 9.8], from: W.holdsIce, to: CUT.s8 - 0.05, icon: 'tick', size: 0.05 }],
+    ['ICE IN SUMMER', { at: [-0.4, 3.0, 9.8], from: W.holdsIce, to: CUT.s8 - 0.05, icon: 'tick', size: 0.05 }],
   ];
 
   return {

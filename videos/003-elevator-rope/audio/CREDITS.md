@@ -10,7 +10,7 @@ Paste the music line into the video description; the licence requires it.
 - Metal, plank, plate and bell impacts, footsteps on carpet: Kenney Impact Sounds, CC0 (kenney.nl). No credit required.
 - Creaks, chop, latch, door, book pages, knife draw: Kenney RPG Audio, CC0. Drops and confirmation: Kenney Interface Sounds, CC0. No credit required.
 - Street air: Kresiek The Furry, "AMB Outside 1" (`amb_outdoor1_loop.ogg`), CC0. No credit required.
-- Whip-pan swishes: artisticdude, Swishes Sound Pack, CC0 (opengameart.org). No credit required.
+- Whip-pan swish (one, Yonkers to the Crystal Palace; the other joins are hard cuts and the white flash is silent): artisticdude, Swishes Sound Pack, CC0 (opengameart.org). No credit required.
 - Generated with ElevenLabs sound effects (`eleven_text_to_sound_v3`) for the earlier version of this video and reused here, files in `audio/sfx/`: `rope-cut.mp3`, `crowd-gasp.mp3`, `spring-lock.mp3`. No new sound was generated for this version.
 - Narration: Gemini `gemini-3.8-flash-tts`, voice Fenrir, in the channel's locked Fenrir style (preset `fenrir` in `engine/tools/voices.json`: cut where the script begins, raised one semitone, pauses cut to 0.06 s). One request.
 

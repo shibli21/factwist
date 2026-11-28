@@ -63,7 +63,7 @@ Status: locked. The words, the narration and the timing were done before this bu
 
 ## Places and flights
 
-Joins: hall (cut in) | whip | street | whip | warehouse | flash | workshop | whip | hall | flash | reveal | flash | Broadway | whip | today.
+Joins (restaged 2026-11-28 the Ricks Clips way): hall (cut in) | cut | street | cut | warehouse | cut | workshop | whip | hall | cut | reveal | flash (1854 to 1857, the only one) | Broadway | cut | today.
 
 | Visit | Time | Place | Join in |
 |---|---|---|---|
@@ -136,3 +136,13 @@ Joins: hall (cut in) | whip | street | whip | warehouse | flash | workshop | whi
 - **People:** a passenger (teal top, glasses) rides down, flinches when the car slips on "fall", worried, then smiles; people on the balcony and in the lobby watch (lobby gasps).
 - **Motion:** the car rides down slowly, slips 0.75 m from "fall", the wedges close on "grab" with sparks off both rails, and it stops dead.
 - **Flight:** on the passenger (pill `TODAY`), down to the safety gear, close as it grabs (pill `GRABS THE RAILS`).
+
+
+## Finish pass, 2026-11-28 (finish-brief)
+
+- Narration re-paced earlier; W and CUT moved by retime.py (largest shift 0.06 s, so the few time literals in the places, such as 35.02 for the second blow, were left: within two frames).
+- All shots now `pace: 'push'`; each flight is staged in depth with fewer, longer legs. Depth plans: hook, wide on the tower (Otis top) and the axe-man below, then down and in to the axe; hall visit 5, from the engine side (stoker near, tower far) while he steps on and is hauled, in on the owner, in on the axe, a pull back to a wide held on the drop, then in on the owner's open mouth; warehouse, in on the porter, the hands, then a pull back to the whole hoist held still while the platform falls through the frame; reveal, a push down the spring-rope-catches line; Broadway, one push up toward the rising car (aim fixed); today, down with the car to the safety gear.
+- Camera flags left (`flightcheck`): SLIDE/PAN spikes at the start of a leg (p90) in the street rise, the warehouse pull-back, the workshop hands-to-owner slide, the reveal, today; and a TURN of 66 deg/s at 31.8 s (hall, from the engine side to the owner). Each is a move between two subjects that cannot share one line in depth in this set.
+- Joins: one whip (Yonkers to Crystal Palace, with a swish), one white flash (into 1857, silent), the rest hard cuts.
+- Spatial: floating things marked as meant (the lift car and rope, the x-ray model and rope, the held hammer). Porter has the stairs as ground; hand has a footing. `spatialcheck` still lists 3 to 6 cm hops: gasp, flinch and cheer startles of the crowd and owner, and the axe-man's reach stride (6 cm); all are actions, not misplaced props.
+- Narration: the take says "Rope snapped" for the script's "Ropes snapped" (wordcheck, not confirmed by ear), and the transcript has Elijah for Elisha, "break" for brake; report for the user to listen to.

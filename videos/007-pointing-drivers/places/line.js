@@ -34,10 +34,10 @@ export function trainX(t) {
 const at_ = (dist, t) => trainX(t) + DRV + dist; // a signal `dist` metres ahead of the driver at time t
 // the signals, placed from the words so they stay right when the narration is retimed
 const SIG = {
-  A: at_(20, W.rightAt), // flight 2: pointed at on "right at it", passes about "colour"
+  A: at_(26, W.rightAt), // flight 2: pointed at on "right at it", passes the camera (ahead of the cab) on "colour"
   B: at_(14, W.makes + 0.6), // flight 4: the trainee points at it on "do it anyway"
   C: at_(20, W.every1 + 0.15), // flight 4: and at C on "every signal"
-  S: at_(6, W.skip), // flight 5: skipped
+  S: at_(8.5, W.skip), // flight 5: skipped; it passes the camera ahead of the cab on "skip"
   R: at_(15, W.signal4), // flight 5: red
 };
 const HEAD = 4.85; // signal head centre above the ground
@@ -161,7 +161,7 @@ export function buildLine() {
     if (!f) { f = { role, hand, mesh: addFinger(role.actor, hand), on: [] }; fingers.push(f); }
     f.on.push([tt + 0.14, tt + hold + 0.12]);
   };
-  for (const p of [vet, rook]) { p.at(-10).sit({ seat: 0.55 }); p.at(-10).reach(T.lever, { hand: 'L' }); }
+  for (const p of [vet, rook]) { p.at(-10).sit({ seat: 0.58 }); p.at(-10).reach(T.lever, { hand: 'L' }); }
   // flight 2: the veteran
   vet.at(CUT.s2).lookAt(lamp('A'), { dur: 1.2 });
   vet.at(W.glance - 0.1).lookAt(lamp('A'), { dur: 7 });
@@ -196,6 +196,14 @@ export function buildLine() {
   rook.at(W.but + 0.5).face('shock');
   pointCall(rook, W.but + 0.6, lamp('R', 'R'), 0.9);
   rook.at(W.but + 0.45).lookAt(lamp('R', 'R'), { dur: 2 });
+  rook.at(T_EB - 0.2).tap(T.lever, [T_EB], { hand: 'R', after: 0.4 }); // the slam on the brake
+  // the cab floods red on "But": a light inside the cab, and trackside posts that streak past so the dawn push never goes still
+  const cabRed = new THREE.PointLight('#ff3a2a', 0, 8, 1.4);
+  cabRed.position.set(0.5, FLOOR + 2.0, -0.2);
+  train.add(cabRed);
+  timed.push((t) => { cabRed.intensity = t >= W.but + 0.05 && t < CUT.s6 ? 40 * ease((t - W.but - 0.05) / 0.2) : 0; });
+  const postM = matte('#d9d3c4', 0.8), bandM = paint('#d9342c', { roughness: 0.4 });
+  for (let x = X5 - 30; x < X5 + 190; x += 9) for (const z of [-3.5, 3.4]) g.add(at(G(M(rbox(0.16, 0.9, 0.16, 0.03), postM, { at: [0, 0.45, 0] }), M(rbox(0.17, 0.12, 0.17, 0.02), bandM, { at: [0, 0.7, 0], cast: false })), x + (z < 0 ? 0 : 4), 0, z));
   timed.push((t) => { for (const f of fingers) f.mesh.visible = f.on.some(([a, b]) => t >= a && t < b); });
 
   // ---- effects: brake sparks under the leading bogie, glints on the polished metal ----
@@ -217,7 +225,7 @@ export function buildLine() {
   // mist lying over the paddies at dawn
   const mist = smoke({ at: (b) => [X5 + 40 + ((b * 23) % 160), 0.4, -14 - ((b * 7) % 10)], rate: 2, life: 9, rise: 0.05, drift: [0.4, 0], size: [5, 12], color: ['#f2e2e8', '#d8d4e6'], opacity: 0.22, soft: true, seed: 5, from: CUT.s5 - 9 });
   g.add(mist.g);
-  timed.push((t) => { sp.update(t); stars.update(t); if (t >= CUT.s5) mist.update(t); });
+  timed.push((t) => { sp.update(t); stars.update(t); mist.update(t); }); // mist.update always runs: an instanced mesh never updated draws instanceCount = Infinity, which WebGPU rejects
 
   // ---- the flights, in the train's own space ----
   const ride = (t, pos, look) => { const x = trainX(t); pos.x += x; look.x += x; };
@@ -225,27 +233,29 @@ export function buildLine() {
   const HEADY = HEAD - RAIL;
   const face = [DRV, FLOOR + 1.27, -0.72];
   const shots = [
-    // ONE flight: from above the cab down the line to signal A, round to the windscreen; he raises the glove and points
-    // (at us: the signal is behind the camera), A sweeps past on "calls its colour", then out to the side for the
-    // speedometer, and back to his face for "calls the speed"
-    { name: 'line: the veteran points at the signal and the speedometer, and calls them', from: CUT.s2, to: CUT.s3, in: 'whip', mood: LINE_MORNING, shadow: 16, adjust: ride,
-      T: [CUT.s2, (CUT.s2 + W.glance) / 2, W.glance, W.raises + 0.25, W.rightAt + 0.1, W.calls + 0.25, W.colour + 0.45, W.points2 + 0.1, W.speedometer + 0.2, W.calls2 + 0.25, CUT.s3],
-      pos: [[-6, 6.4, -3.6], [2.6, 6.2, -3.4], [3.8, 3.95, -1.0], [3.2, 3.85, -1.1], [2.9, 3.8, -1.15], [2.6, 3.7, -1.0], [1.9, 3.7, -2.55], [0.0, 3.75, -3.0], [-2.2, 3.6, -2.4], [0.4, 3.6, -3.7], [0.8, 3.7, -4.0]],
-      look: [[25, 3.5, -2.2], [-1.0, 2.5, -0.8], [-1.3, 2.45, -0.75], [-1.2, 2.5, -0.8], [-1.2, 2.5, -0.85], [-1.25, 2.45, -0.8], [-1.0, 2.2, -0.8], [-0.8, 2.1, -0.8], [-0.45, 1.94, -0.76], [-1.3, 2.35, -0.75], [-1.3, 2.35, -0.75]],
-      fov: [30, 30, 30, 32, 32, 32, 34, 34, 30, 34, 34], focus: [20, 7.6, 5.4, 4.6, 4.3, 4.0, 3.9, 2.7, 2.85, 3.5, 3.9], K: [50, 60, 60, 60, 60, 60, 56, 50, 44, 50, 50], band: 0.05 },
+    // ONE flight, a push: from high and far ahead of the cab, on the side away from the signals, straight in on the veteran
+    // (the signal he points at is behind the camera, so the glove points at the lens). Near the camera: the cab front;
+    // middle: his face and the speedometer on the dash, which faces us; far: the train behind. A (and the poles) sweep past
+    // the frame edge on "colour"; the camera never turns more than a few degrees a second.
+    { name: 'line: the veteran points at the signal and the speedometer, and calls them', from: CUT.s2, to: CUT.s3, in: 'cut', mood: LINE_MORNING, shadow: 16, adjust: ride, pace: 'push',
+      T: [CUT.s2, W.glance, W.rightAt, W.calls2, CUT.s3],
+      pos: [[10.2, 4.7, 1.9], [7.6, 4.3, 0.9], [5.8, 3.95, 0.2], [4.9, 3.7, -0.1], [4.6, 3.6, -0.2]],
+      look: [[-1.2, 2.5, -0.78], [-1.25, 2.55, -0.78], [-1.2, 2.5, -0.78], [-1.1, 2.45, -0.77], [-1.1, 2.45, -0.77]],
+      fov: [34, 33, 33, 33, 33], focus: [12.0, 9.0, 7.0, 6.1, 5.8], K: 60, band: 0.05 },
     // ONE flight, ahead of the windscreen: the trainer points, the new driver points at B, then at C, the trainer nods
-    { name: 'line: the trainer makes the new driver point and call, at every signal', from: CUT.s4, to: CUT.s5, in: 'whip', dir: -1, mood: LINE_MORNING, shadow: 16, adjust: ride,
+    { name: 'line: the trainer makes the new driver point and call, at every signal', from: CUT.s4, to: CUT.s5, in: 'cut', mood: LINE_MORNING, shadow: 16, adjust: ride,
       T: [CUT.s4, W.trainer, W.makes + 0.1, W.anyway, W.every1 + 0.3, CUT.s5],
       pos: [[5.5, 4.2, -0.3], [3.9, 3.9, -0.45], [3.5, 3.85, -0.7], [3.1, 3.8, -0.95], [2.9, 3.8, -0.85], [2.7, 3.85, -0.6]],
       look: [[-1.7, 2.6, -0.45], [-1.7, 2.6, -0.45], [-1.6, 2.55, -0.5], [-1.5, 2.55, -0.6], [-1.5, 2.55, -0.55], [-1.6, 2.6, -0.45]],
       fov: [26, 30, 31, 32, 32, 32], focus: [7.4, 5.8, 5.3, 4.8, 4.6, 4.5], K: [60, 60, 60, 60, 60, 60], band: 0.05 },
-    // ONE flight at dawn: his tired face through the glass while S sweeps past unpointed; behind him to R far ahead;
-    // up high over the line; down to R as he expects it (green); back along the side to his face as it turns red
-    { name: 'line at dawn: tired, he skips it; the next signal is red', from: CUT.s5, to: CUT.s6, in: 'flash', mood: DAWN, shadow: 16, adjust: ride,
-      T: [CUT.s5, W.skip - 0.1, W.once, W.eyes, W.signal3, W.track, W.thousand + 0.4, W.expects, W.green + 0.1, W.but + 0.2, W.red - 0.1, CUT.s6],
-      pos: [[3.9, 3.8, -0.8], [2.9, 3.7, -1.1], [2.6, 3.7, -1.0], [2.2, 3.6, -0.9], [-3.2, 4.6, -4.2], [-1.0, 9.0, -11.0], [6, 13, -16], [10, 6.5, -9], [14, 5.0, -6.8], [10, 4.2, -5.8], [5.0, 3.7, -3.3], [2.4, 3.5, -1.8]],
-      look: [[-1.3, 2.4, -0.75], [-1.3, 2.4, -0.8], [-1.3, 2.4, -0.8], [-1.35, 2.42, -0.75], [rel('R', W.signal3), HEADY, -2.6], [30, 1.0, 0], [40, 0.5, 0], [rel('R', W.expects), HEADY, -2.6], [rel('R', W.green), HEADY - 0.2, -2.6], [rel('R', W.but + 0.2), HEADY - 0.4, -2.6], [-1.0, 2.6, -0.9], [-1.3, 2.42, -0.78]],
-      fov: [28, 30, 30, 30, 26, 34, 36, 32, 32, 30, 32, 34], focus: [5.9, 4.6, 4.3, 3.8, 6.0, 15, 26, 16, 9, 7.5, 6.6, 4.0], K: [60, 60, 60, 56, 50, 80, 90, 70, 60, 60, 60, 56], band: 0.05 },
+    // ONE flight at dawn, a push: from ahead of the cab, a little left, straight in on his tired face. S (skipped) and the
+    // poles whip past the frame edge, the cab lights red on "red" (the signal itself is behind the camera, so the pills
+    // and the red light carry it), the brake sparks fly under the bogie below the frame.
+    { name: 'line at dawn: tired, he skips it; the next signal is red', from: CUT.s5, to: CUT.s6, in: 'flash', mood: DAWN, shadow: 16, adjust: ride, pace: 'push',
+      T: [CUT.s5, W.skip, W.eyes, W.thousand, W.green, W.red, CUT.s6],
+      pos: [[8.6, 4.4, -2.0], [7.0, 4.2, -1.7], [5.8, 4.0, -1.5], [4.8, 3.8, -1.3], [3.9, 3.65, -1.15], [3.2, 3.5, -1.0], [2.9, 3.4, -0.95]],
+      look: [[-1.3, 2.4, -0.78], [-1.3, 2.4, -0.78], [-1.3, 2.4, -0.78], [-1.3, 2.42, -0.78], [-1.3, 2.4, -0.78], [-1.3, 2.2, -0.78], [-1.3, 2.1, -0.78]],
+      fov: [34, 33, 32, 32, 33, 38, 41], focus: [10.0, 8.5, 7.2, 6.2, 5.2, 4.5, 4.2], K: 60, band: 0.05 },
   ];
 
   // ---- labels (place space; the train-borne ones ride with the train) ----
@@ -255,10 +265,9 @@ export function buildLine() {
     ['45 KM/H', { at: onTrain(-0.3, FLOOR + 1.2, -0.95), from: W.speed - 0.1, to: CUT.s3 - 0.05, size: 0.055 }],
     ['EVERY SIGNAL', { at: onTrain(-0.95, FLOOR + 1.85, -1.05), from: W.every1, to: CUT.s5 - 0.05, icon: 'tick', rim: '#49d67c', size: 0.05 }],
     ['SKIPPED', { at: onTrain(-0.6, FLOOR + 1.75, -1.15), from: W.skip, to: W.eyes - 0.15, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
-    ['1,000 TIMES', { at: onTrain(34, 4.5, 0), from: W.thousand - 0.05, to: W.sees - 0.1, size: 0.06 }],
-    ['GREEN', { at: [SIG.R, HEAD + 1.3, SZ], from: W.green, to: W.but - 0.02, icon: 'tick', rim: '#49d67c', size: 0.06 }],
-    ['RED', { at: [SIG.R, HEAD + 1.3, SZ], from: W.but + 0.02, to: W.red - 0.3, icon: 'x', rim: '#ff6b5a', size: 0.07 }],
-    ['RED', { at: onTrain(-0.2, FLOOR + 2.15, -1.2), from: W.red - 0.2, to: CUT.s6 - 0.03, icon: 'x', rim: '#ff6b5a', size: 0.075 }],
+    ['1,000 TIMES', { at: onTrain(-0.7, FLOOR + 2.3, -1.1), from: W.thousand - 0.05, to: W.sees - 0.1, size: 0.06 }],
+    ['GREEN', { at: onTrain(-0.2, FLOOR + 2.15, -1.2), from: W.green, to: W.but - 0.02, icon: 'tick', rim: '#49d67c', size: 0.06 }],
+    ['RED', { at: onTrain(-0.2, FLOOR + 2.15, -1.2), from: W.but + 0.02, to: CUT.s6 - 0.03, icon: 'x', rim: '#ff6b5a', size: 0.075 }],
   ];
 
   return {

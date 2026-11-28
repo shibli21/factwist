@@ -85,12 +85,12 @@ export function buildPromenade() {
   // ---- the people: Barnum, and the crowd along the railings ----
   const cast = makeCast(g);
   // flight 1: Barnum by the arch platform, waving the elephants on; flight 5: by the railing as Jumbo passes
-  const b1 = cast.add('barnum1', makeStickman(BARNUM), { at: [-82.0, 0, 1.0], yaw: 1.3, face: 'happy' });
+  const b1 = cast.add('barnum1', makeStickman(BARNUM), { at: [-82.0, -0.035, 1.0], yaw: 1.3, face: 'happy' });
   b1.at(0.05).lookAt([-90, 2.4, -3.5], { dur: 1.0 }).wave({ hand: 'L', dur: 1.6 });
   b1.at(1.15).lookAt([-76.8, 1.3, 2.2], { dur: 2.9 }).face('smug');
   b1.at(W.prove - 0.15).point([-70, 14, 4.2], { hand: 'R', hold: 1.2 });
   b1.at(0.4).says(1.4);
-  const b5 = cast.add('barnum5', makeStickman(BARNUM), { at: [-74.6, 0, -2.6], yaw: 0.9, face: 'happy' });
+  const b5 = cast.add('barnum5', makeStickman(BARNUM), { at: [-74.6, -0.035, -2.6], yaw: 0.9, face: 'happy' });
   const jumboHead = (t) => { const p = posOf(JUMBO, t); return [p.pos.x + Math.sin(p.yaw) * 2.2, 3.4, p.pos.z + Math.cos(p.yaw) * 2.2]; };
   b5.at(CUT.s5).lookAt(jumboHead);
   b5.at(W.giant - 0.6).point(jumboHead, { hand: 'R', hold: 1.6 }).face('smug');
@@ -100,9 +100,9 @@ export function buildPromenade() {
 
   // the crowd: three rows on the arch platform (flight 1) and two along the main railings (flight 5)
   const spots = [];
-  for (let x = -103; x <= -86; x += 1.35) for (const s of [-1, 1]) spots.push([x + (s > 0 ? 0.6 : 0), 0, s * (FW - 0.55), s > 0 ? Math.PI - 0.65 : 0.65]);
+  for (let x = -103; x <= -86; x += 1.35) for (const s of [-1, 1]) spots.push([x + (s > 0 ? 0.6 : 0), -0.035, s * (FW - 0.55), s > 0 ? Math.PI - 0.65 : 0.65]);
   const n1 = spots.length;
-  for (let x = -82; x <= -56; x += 1.3) for (const s of [-1, 1]) { if (Math.abs(x - BX) < 0.7 || (s < 0 && Math.abs(x + 74.6) < 1.0) || (s > 0 && x > -71.5 && x < -65.9)) continue; spots.push([x + (s > 0 ? 0.65 : 0), 0, s * (PW - 0.45), s > 0 ? Math.PI - 0.6 : 0.6]); }
+  for (let x = -82; x <= -56; x += 1.3) for (const s of [-1, 1]) { if (Math.abs(x - BX) < 0.7 || (s < 0 && Math.abs(x + 74.6) < 1.0) || (s > 0 && x > -71.5 && x < -65.9)) continue; spots.push([x + (s > 0 ? 0.65 : 0), -0.035, s * (PW - 0.45), s > 0 ? Math.PI - 0.6 : 0.6]); }
   const crowd = castCrowd(cast, 'p', spots, { seed: 3 });
   const hash = (i, k) => { const x = Math.sin(i * 91.7 + k * 13.3) * 43758.5; return x - Math.floor(x); };
   crowd.forEach((r, i) => {
@@ -150,25 +150,26 @@ export function buildPromenade() {
       fov: [38, 37.5, 37, 36.5], focusOn: [-82.0, 1.2, 1.0], K: 60, band: 0.03 },
     // ONE flight: the parade from above, down to the elephants and camels, along to Jumbo, then up to the cable
     { name: 'promenade: 21 elephants, 17 camels, thousands watched, Jumbo, nothing broke', from: CUT.s5, to: CUT.s6, in: 'whip', dir: 1, mood: N5, shadow: 30, hazeD: 0.0035,
-      T: [CUT.s5, W.twentyOne - 0.05, W.manhattan - 0.3, W.watched, W.jumbo + 0.05, W.held + 0.2, W.broke + 0.05, W.advertising + 0.4, W.really + 0.3, CUT.s6],
-      pos: [[12, 21, 32], [-4, 5.6, 0.4], [-38, 4.8, 0.3], [-54, 4.2, 0.2], [-66.6, 2.9, 1.9], [-66.5, 5.6, 3.0], [-66.8, 1.2, 2.0], [-52.5, 3.9, 1.2], [-50, 9.5, 1.2], [-48, 14, 0.6]],
-      look: [[-24, 3, 0], [-24, 2.2, 0], [-62, 1.7, -0.3], [-75, 1.6, -0.5], [-78.5, 2.5, -0.3], [-74.8, 1.1, -2.5], [-74.2, 1.25, -0.2], [-66, 4.0, 0], [-80, 14, 1.5], [-100, 22, 2]],
-      fov: [34, 36, 36, 36, 37, 36, 40, 36, 38, 38], focus: [48, 6, 9, 22, 11.9, 8.0, 7.6, 13.6, 30, 52], K: [40, 35, 40, 60, 70, 75, 75, 70, 50, 40], band: 0.04 },
+      T: [CUT.s5, W.twentyOne - 0.05, W.manhattan - 0.3, W.watched, W.jumbo + 0.05, W.held - 0.3, W.broke + 0.05, W.advertising + 0.4, W.really + 0.3, CUT.s6],
+      pos: [[12, 21, 3.2], [-4, 5.6, 0.4], [-38, 4.8, 0.3], [-54, 4.2, 0.2], [-66.6, 2.9, 1.9], [-62.0, 3.9, 1.8], [-66.8, 1.2, 2.0], [-52.5, 3.9, 1.2], [-50, 9.5, 1.2], [-48, 14, 0.6]],
+      look: [[-24, 3, 0], [-24, 2.2, 0], [-62, 1.7, -0.3], [-75, 1.6, -0.5], [-78.5, 2.5, -0.3], [-75.0, 2.1, -1.7], [-74.2, 1.25, -0.2], [-66, 4.0, 0], [-80, 14, 1.5], [-100, 22, 2]],
+      fov: [34, 36, 36, 36, 37, 45, 40, 36, 38, 38], focus: [48, 6, 9, 22, 11.9, 8.0, 7.6, 13.6, 30, 52], K: [40, 35, 40, 60, 70, 75, 75, 70, 50, 40], band: 0.04 },
     // ONE flight: up and away over the river; the whole lit tower and the line on the deck
-    { name: 'promenade: the bridge was never the danger, the panic was', from: CUT.s8, to: CUT.end, in: 'flash', mood: N8, shadow: 40, hazeD: 0.003,
+    { name: 'promenade: the bridge was never the danger, the panic was', from: CUT.s8, to: CUT.end, in: 'cut', mood: N8, shadow: 40, hazeD: 0.003,
       T: [CUT.s8, (CUT.s8 + CUT.end) / 2, CUT.end],
-      pos: [[-33, 7, 15], [-26, 20, 50], [-18, 32, 86]],
-      look: [[-50, 3, 0], [-62, 10, 0], [-76, 16, 0]],
-      fov: [36, 36, 36], focus: [24, 60, 95], K: 30, band: 0.03 },
+      // a pure pull-back: the aim stays on the tower and the deck, the camera backs away along one line (aim + k * u)
+      pos: [[-88, 24, 33], [-66, 30, 66], [-44, 36, 98]],
+      look: [[-110, 18, 0], [-110, 18, 0], [-110, 18, 0]],
+      fov: [38, 38, 38], focus: [40, 80, 120], K: 30, band: 0.03 },
   ];
 
   const above = (i, y, dz = 0) => (t) => { const p = posOf(i, t).pos; return [p.x, y, p.z + dz]; };
   const labels = [
     ['21 ELEPHANTS', { at: (t) => { const p = lead(t); return [p.x - 1.5, 4.6, p.z]; }, from: W.elephants, to: CUT.s2 - 0.05, size: 0.06 }],
     ['MAY 17, 1884', { at: [-22, 8, 0], from: W.may17 - 0.1, to: W.twentyOne - 0.1, size: 0.065, rim: '#ffd27a' }],
-    ['21 ELEPHANTS', { at: above(20, 4.2, -1.6), from: W.twentyOne, to: W.camels + 0.2, size: 0.06 }],
-    ['17 CAMELS', { at: above(26, 3.2), from: W.seventeen, to: W.manhattan - 0.25, size: 0.06 }],
-    ['FROM MANHATTAN', { at: [-98, 4.5, -1], from: W.manhattan - 0.2, to: W.watched, size: 0.05 }],
+    ['21 ELEPHANTS', { at: above(20, 7.6, -1.6), from: W.twentyOne, to: W.seventeen - 0.15, size: 0.06 }],
+    ['17 CAMELS', { at: above(26, 5.6), from: W.seventeen, to: W.manhattan - 0.25, size: 0.06 }],
+    ['FROM MANHATTAN', { at: [-98, 10.5, -1], from: W.manhattan - 0.2, to: W.watched, size: 0.05 }],
     ['JUMBO', { at: above(JUMBO, 5.0), from: W.jumbo, to: W.held - 0.1, size: 0.075, rim: '#ffd27a' }],
     ['NOTHING BROKE', { at: (t) => { const p = posOf(JUMBO, t).pos; return [p.x + 2.4, 0.5, 0.8]; }, from: W.broke - 0.05, to: W.advertising + 0.6, size: 0.055, icon: 'tick' }],
   ];

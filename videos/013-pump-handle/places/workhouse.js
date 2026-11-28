@@ -31,6 +31,7 @@ export function buildWorkhouse() {
   g.add(M(new THREE.PlaneGeometry(4.2, 0.6), mapped(signTex(["ST JAMES'S WORKHOUSE", 'POLAND STREET'], { w: 1024, h: 148, bg: '#2a2a32', fg: '#f0e6c8', border: '#c9a040' }), 0.45), { at: [0, 3.35, FRONT + 0.12], cast: false }));
   const clk = F.wallClock(0.4);
   clk.position.set(0, 7.2, FRONT + 0.12);
+  clk.userData.floats = true; // on the wall
   g.add(clk);
   g.add(at(roofline({ w: 30, seed: 66, h: 15, church: false }), 0, 0, -16));
   // yard walls with a gate, and a bell on a bracket
@@ -43,6 +44,7 @@ export function buildWorkhouse() {
   g.add(gate);
   const bell = G(M(lathe([[0.001, 0], [0.16, 0.0], [0.13, 0.08], [0.09, 0.26], [0.04, 0.3], [0.001, 0.3]], 20), brass(0.18)), M(rbox(0.5, 0.05, 0.05, 0.01), iron(0.4), { at: [-0.2, 0.33, 0] }));
   at(bell, -4.0, 3.4, FRONT + 0.4);
+  bell.userData.floats = true; // on its bracket
   g.add(bell);
   // ---- the workhouse pump (its own well), grey-blue, with its trough ----
   const pump = makePump({ color: '#3e5a6e', plate: 'WORKHOUSE', scale: PS });
@@ -74,21 +76,21 @@ export function buildWorkhouse() {
   const queue = Q.map(([x, z, yaw], i) => { const r = add('q' + i, INMATE[i + 1], { at: [x, 0, z], yaw, face: ['calm', 'deadpan', 'calm'][i] }); const b = heldBucket(); g.add(b); cast.attach(b, -10, r.actor.sockets.handR, { pos: [0, -0.02, 0.0], rot: [Math.PI, 0, 0] }); r.at(-1).lookAt(P(0, 1.2, 0)); return r; });
   queue[0].at(W.own - 0.2).lookAt([1.0, 1.6, 3.6], { dur: 1.4 }).face('happy');
   queue[1].at(W.n535 + 0.2).nod(2);
-  const matron = add('matron', MATRON, { at: [2.05, 0, -0.05], yaw: 0.25, face: 'stern' });
+  const matron = add('matron', MATRON, { at: [1.5, 0, -0.15], yaw: 0.15, face: 'stern' });
   const ledger = G(M(rbox(0.22, 0.3, 0.03, 0.006), matte('#5a2a2a', 0.6)));
   g.add(ledger);
   cast.attach(ledger, -10, matron.actor.sockets.handL, { pos: [0, 0.1, 0.03], rot: [-0.4, 0, 0] });
   matron.at(-1).carry({ hand: 'L', carry: [0.4, -0.1, 0.55] }).lookAt([1.2, 1.4, 1.6]);
-  const snow = add('snow', SNOW, { at: [2.9, 0, 0.25], yaw: -0.3, face: 'calm' });
+  const snow = add('snow', SNOW, { at: [0.9, 0, 0.5], yaw: -0.3, face: 'calm' });
   const list = listSheet();
   g.add(list);
   cast.attach(list, -10, snow.actor.sockets.handL, { pos: [0, 0.1, 0.03], rot: [-0.3, 0, 0] });
-  snow.at(-1).carry({ hand: 'L', carry: [0.38, -0.2, 0.55] }).lookAt([2.2, 1.4, 1.8]);
-  matron.at(W.n535 - 0.3).lookAt([2.6, 1.5, 2.2], { dur: 2.5 }).says(1.5);
+  snow.at(-1).carry({ hand: 'L', carry: [0.38, -0.2, 0.55] }).lookAt([1.3, 1.4, 1.8]);
+  matron.at(W.n535 - 0.3).lookAt([1.0, 1.5, 2.2], { dur: 2.5 }).says(1.5);
   matron.at(W.onlyFive - 0.2).point(snow, { hand: 'R', hold: 0.6 });
-  snow.at(W.n535 - 0.1).write([2.72, 1.05, 0.68], { hand: 'R', dur: 0.8 }).lookAt([2.75, 1.0, 0.7], { dur: 0.8 });
-  snow.at(W.onlyFive - 0.2).lookAt([2.6, 1.5, 4.5], { dur: 1.2 }).face('think');
-  snow.at(W.died3 + 0.15).lookAt([2.0, 1.6, 4.0], { dur: 1 }).face('smug');
+  snow.at(W.n535 - 0.1).write([0.95, 1.05, 0.95], { hand: 'R', dur: 0.8 }).lookAt([0.9, 1.0, 0.9], { dur: 0.8 });
+  snow.at(W.onlyFive - 0.2).lookAt([1.2, 1.5, 4.5], { dur: 1.2 }).face('think');
+  snow.at(W.died3 + 0.15).lookAt([1.1, 1.6, 4.0], { dur: 1 }).face('smug');
 
   // ---- effects ----
   const splash = puffs();
@@ -101,16 +103,17 @@ export function buildWorkhouse() {
   timed.push((t) => { splash.update(t); chim.forEach((c) => c.update(t)); stars.update(t); });
 
   const shots = [{
-    name: 'workhouse yard: its own well; 535 people; only five died', from: CUT.s7, to: CUT.s8, in: 'whip', dir: 1, mood: YARD, shadow: 16,
+    // one push from the gate: the front of the workhouse and the pump far, the queue left, the matron and Snow near
+    name: 'workhouse yard: its own well; 535 people; only five died', from: CUT.s7, to: CUT.s8, in: 'cut', mood: YARD, shadow: 16,
     T: [CUT.s7, W.own, W.n535 + 0.3, W.onlyFive, CUT.s8],
-    pos: [[1.6, 2.3, 5.4], [1.1, 1.8, 3.6], [0.6, 3.6, 5.4], [2.6, 1.45, 4.9], [2.7, 1.42, 5.2]],
-    look: [[-0.3, 1.25, -1.0], [-0.2, 1.2, -1.3], [0.0, 4.6, -4.0], [2.45, 1.25, 0.1], [2.5, 1.25, 0.1]],
-    fov: [33, 32, 36, 32, 32], focus: [6.6, 5.0, 10.0, 4.5, 4.8], K: [52, 58, 40, 60, 60], band: 0.05,
+    pos: [[0.5, 3.2, 6.8], [0.7, 2.4, 5.8], [0.95, 1.9, 4.8], [1.1, 1.65, 3.8], [1.15, 1.62, 3.4]],
+    look: [[0.2, 2.8, -2.6], [0.5, 2.2, -2.2], [0.85, 1.7, -1.6], [1.15, 1.4, -0.2], [1.2, 1.4, -0.1]],
+    fov: [46, 42, 38, 40, 40], focus: [9.5, 8.0, 6.6, 4.4, 4.2], K: [50, 54, 58, 60, 60], pace: 'push', band: 0.05,
   }];
   const labels = [
     ['OWN WELL', { at: P(0, 3.3, 0), from: W.own, to: W.n535 - 0.05, size: 0.055, icon: 'tick' }],
-    ['535 PEOPLE', { at: [0, 6.2, FRONT + 0.3], from: W.n535 + 0.05, to: W.onlyFive - 0.1, size: 0.06 }],
-    ['ONLY 5 DIED', { at: [2.45, 2.25, 0.1], from: W.onlyFive + 0.1, to: CUT.s8 - 0.03, size: 0.06, icon: 'tick' }],
+    ['535 PEOPLE', { at: [0, 4.9, FRONT + 0.3], from: W.n535 + 0.05, to: W.onlyFive - 0.1, size: 0.06 }],
+    ['ONLY 5 DIED', { at: [1.2, 2.25, 0.0], from: W.onlyFive + 0.1, to: CUT.s8 - 0.03, size: 0.06, icon: 'tick' }],
   ];
   return {
     g, cast, shots, labels,

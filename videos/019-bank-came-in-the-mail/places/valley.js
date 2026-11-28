@@ -100,16 +100,16 @@ export function buildValley() {
 
   const shots = [
     // ONE flight: down over the roofs of Vernal, then tilting up along the road south, empty to the horizon
-    { name: 'valley: Vernal, Utah, 1916, far from any railroad', from: CUT.s2, to: CUT.s3, in: 'flash', mood: SUN, shadow: 160,
+    { name: 'valley: Vernal, Utah, 1916, far from any railroad', from: CUT.s2, to: CUT.s3, in: 'cut', mood: SUN, shadow: 160,
       T: [CUT.s2, W.vernal, W.far, CUT.s3],
-      pos: [[-70, 170, -200], [-55, 150, -150], [-30, 120, -40], [-24, 112, -10]],
-      look: [[0, 0, -10], [2, 0, 0], [0, 0, 120], [0, 0, 260]],
-      fov: [36, 36, 38, 38], focus: [260, 210, 250, 280], K: 25, band: 0.02, hazeD: 0.0016 },
+      pos: [[-6, 66, -125], [-5, 56, -92], [-3, 44, -58], [-2, 38, -36]],
+      look: [[0, 0, 120], [0, 0, 150], [0, 2, 190], [0, 4, 220]],
+      fov: [38, 37, 36, 35], focus: [250, 220, 235, 260], K: 25, pace: 'push', band: 0.02, hazeD: 0.0016 },
   ];
   const labels = [
     ['1916', { at: [-4, 26, -10], from: W.y1916, to: W.vernal - 0.05, size: 0.07, rim: '#f6c35a' }],
     ['VERNAL, UTAH', { at: [-14, 26, -10], from: W.vernal, to: W.far - 0.2, size: 0.06 }],
-    ['NO RAILROAD', { at: [0, 14, 170], from: W.railroad - 0.05, to: CUT.s3 - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.06 }],
+    ['NO RAILROAD', { at: [0, 2.5, 4], from: W.railroad - 0.05, to: CUT.s3 - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.085 }],
   ];
   return {
     g, shots, labels,

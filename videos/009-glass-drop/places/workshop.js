@@ -21,7 +21,7 @@ export const FORGE = {
 };
 const JAR = { x: 0.45, z: -0.35, y0: 0.5, r: 0.2, h: 0.55 }; // the jar of water on its stool
 const WATER = JAR.y0 + JAR.h - 0.07;
-const T_DRIP = 35.9, T_HIT = 36.12, T_FREEZE = W.freezes; // the drip lets go; it hits the water; its skin sets
+const T_DRIP = 36.94, T_HIT = 37.17, T_FREEZE = W.freezes; // the drip lets go; it hits the water; its skin sets
 const R = 0.032, LEN = 0.22, CURL = 0.03;
 
 // brick texture for the furnace and the floor
@@ -78,7 +78,9 @@ export function buildWorkshop() {
   fill.position.set(1.4, 2.0, 1.2);
   g.add(fill);
   // ---- the marver, tools, barrels, logs, shelves of bottles, sand ----
-  g.add(M(rbox(1.0, 0.08, 0.5, 0.01), steel(0.2), { at: [1.6, 0.82, -1.6] }));
+  const marver = M(rbox(1.0, 0.08, 0.5, 0.01), steel(0.2), { at: [1.6, 0.82, -1.6] });
+  marver.userData.floats = true; // on its four iron legs
+  g.add(marver);
   for (const x of [-1, 1]) for (const z of [-1, 1]) g.add(M(cyl(0.03, 0.8, 8), iron(0.4), { at: [1.6 + x * 0.42, 0.4, -1.6 + z * 0.18] }));
   const rack = new THREE.Group();
   rack.position.set(2.6, 0, -2.4);
@@ -93,6 +95,7 @@ export function buildWorkshop() {
   g.add(logs);
   const shelf = new THREE.Group();
   shelf.position.set(-3.0, 0, -3.9);
+  shelf.userData.floats = true; // wall shelves
   g.add(shelf);
   for (const y of [0.9, 1.5, 2.1]) shelf.add(M(rbox(1.8, 0.04, 0.32, 0.008), F.wood('#5a3a22', 73, 0.6, 0.1), { at: [0, y, 0] }));
   const br = rng(15);
@@ -141,6 +144,7 @@ export function buildWorkshop() {
 
   // ---- the drop: a glowing blob stretches off the gather, falls, and sinks; its skin turns clear at once ----
   const blob = new THREE.Group();
+  blob.userData.floats = true; // falls through the air and sinks in the water
   g.add(blob);
   const geo = dropGeo(R, LEN, CURL, { seg: 28, rings: 60 });
   const hotMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff8a28').multiplyScalar(3.2), transparent: true, opacity: 1, depthWrite: false });
@@ -175,7 +179,7 @@ export function buildWorkshop() {
     core.visible = t > T_HIT - 0.05;
   });
   // splash, droplets, steam, bubbles
-  const sp = sparks({ gain: 2.2 }), pf = puffs(), stars = glint([{ at: () => [TIP.x, yAt(T_FREEZE + 0.1), TIP.z + 0.02], size: 0.12, t0: T_FREEZE + 0.05 }, { at: [JAR.x + 0.16, JAR.y0 + 0.4, JAR.z + 0.12], size: 0.16, t0: 34.6 }]);
+  const sp = sparks({ gain: 2.2 }), pf = puffs(), stars = glint([{ at: () => [TIP.x, yAt(T_FREEZE + 0.1), TIP.z + 0.02], size: 0.12, t0: T_FREEZE + 0.05 }, { at: [JAR.x + 0.16, JAR.y0 + 0.4, JAR.z + 0.12], size: 0.16, t0: 35.6 }]);
   sp.burst(T_HIT, [TIP.x, WATER + 0.01, TIP.z], { count: 22, speed: 1.6, life: 0.55, gravity: 7, streak: 0.04, width: 0.006, dir: [0, 1, 0], cone: 0.55, color: ['#e8f6ff', '#9fd0e8'], seed: 4 });
   pf.burst(T_HIT, [TIP.x, WATER + 0.03, TIP.z], { count: 6, size: 0.12, spread: 0.1, life: 0.6, rise: 0.2, color: '#e6f2f6', opacity: 0.5, seed: 5 });
   g.add(sp.g, pf.g, stars.g);
@@ -192,7 +196,7 @@ export function buildWorkshop() {
       fov: [36, 34, 32, 30, 28, 28], focus: [4.2, 2.6, 1.6, 1.2, 0.86, 0.8], K: 34, band: 0.15 },
   ];
   const labels = [
-    ['COLD WATER', { at: [JAR.x + 0.02, JAR.y0 + 0.16, JAR.z + 0.2], from: W.cold, to: W.freezes - 0.1, size: 0.05, rim: '#7fc4f0' }],
+    ['COLD WATER', { at: [JAR.x + 0.08, JAR.y0 + 0.34, JAR.z + 0.2], from: W.cold, to: W.freezes - 0.6, size: 0.05, rim: '#7fc4f0' }],
     ['SKIN SETS', { at: () => [TIP.x + 0.1, yAt(W.freezes) + 0.08, TIP.z + 0.1], from: W.freezes + 0.05, to: CUT.s6 - 0.05, size: 0.05, icon: 'tick' }],
   ];
   return {

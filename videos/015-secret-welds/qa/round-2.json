@@ -1,0 +1,258 @@
+{
+  "video": "015-secret-welds",
+  "round": 2,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 109,
+  "attempt": 1,
+  "audio_notes": "Narration is crisp, well-paced, and accurately pronounced including LeMessurier and Citicorp. Suspense music stays audible beneath the voice and builds nicely; welding, calculator, fan, and whip swish effects land cleanly.",
+  "flights": [
+    {
+      "enhancements": [
+        "Add a subtle sweat-drop pop on the two closest bankers at 3.2 s when they gasp.",
+        "Add a faint paper-rustle sound as the bankers lean back."
+      ],
+      "flight": "s1",
+      "note": "Good opening close-up and model rock, but foreground bankers are clipped at 3.0-3.5 s.",
+      "scene_prompt": "Continuous push-back flight in the glossy 3D Citicorp boardroom (0.00-3.85 s). Start close on grey-haired LeMessurier in round glasses and a blue suit at the head of the mahogany table, pointing at the 1:294 Citicorp tower desk model as it rocks on 'blow over'. From 2.0 to 3.85 s, push smoothly back and slightly up along the table (end fov 55) so all four seated bankers along both sides gasp on 'storm' with their full faces inside the frame. Depth: blurred foreground shoulders at 0.0 s, LeMessurier and the model in middle, CITICORP brass letters and Manhattan window skyline behind. Cool daylight key, subtle table creak and murmured gasp.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Place a visible gold cross and tall stained-glass slit directly above the church bronze doors so it reads as a church at 12.0 s.",
+        "Add subtle city traffic hum and a distant payphone coin-clink at 14.2 s."
+      ],
+      "flight": "s2",
+      "note": "Strong street push past the stilts and student; church facade at 12.0-13.0 s could read faster.",
+      "scene_prompt": "Continuous north push along the Lexington Avenue kerb lane (3.85-15.72 s). Open looking up at the gleaming Citicorp Center tower and its four nine-storey stilts ('NEW YORK 1978' pill at 4.5 s, '9 STOREYS' at 8.0 s). Glide past the east stilt and hanging north-east corner ('NOT THE CORNERS' pill at 10.5 s inside top-left margin), keeping the camera path clear of streetlamp banners. Reveal St. Peter's Church at 12.0-13.2 s with its bronze doors, ST. PETER'S CHURCH sign, and a clear cross/stained-glass slit above the entrance. Finish pushing toward the corner of E 54th St where the student in an orange sweater steps out from the phone booth, turns to face the lens, and points up at the tower on 'questioned' before a whip-pan smear at 15.5 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add rapid calculator key-click SFX at 18.8-19.5 s and a rising desk-fan whir at 24.2 s.",
+        "Make the desk lamp flicker briefly as the model's foot sparks at 26.2 s."
+      ],
+      "flight": "s3",
+      "note": "Good calculator, easel, fan, and tipping model, but LeMessurier's face is clipped at 20.5-22.0 s and DRAWN: WELDED covers his mouth.",
+      "scene_prompt": "Continuous push-and-shift flight in LeMessurier's warm afternoon office (15.72-27.73 s). Start on LeMessurier at his desk on the phone, patting the tower model on 'sure'. At 18.5 s he hangs up and taps his calculator ('sums'). From 20.0 to 23.5 s, widen fov to 50 and aim between the corkboard easel and LeMessurier so both the BOLTED and WELDED sheets on the left and his full face on the right stay inside the frame; place 'X BOLTED' over the left sheet and 'DRAWN: WELDED' over the right sheet, clear of his face. At 24.0 s push back slightly toward the model and brass desk fan ('BY HIS NUMBERS' at top-right); the model shakes, its stilt sparks and pops at 26.2 s, and tips into his hand on 'down'.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a crisp leather-folder thud SFX when he sets the folder down at 29.6 s."
+      ],
+      "flight": "s4",
+      "note": "Walk to the table and folder drop are cut off by the white flash at 30.0 s.",
+      "scene_prompt": "Continuous slow push-in from the door side of the boardroom (27.73-30.27 s). Start with LeMessurier standing near the end of the table holding his blue folder, chin only slightly lowered so his glasses and eyes remain visible on 'quiet'. At 28.4 s he looks determinedly toward the camera and walks briskly to the head of the table on 'Instead', setting the blue folder firmly onto the table on 'bank' at 29.6 s. Trigger the single 0.3 s white flash at 29.95 s into s5.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add subtle rising welding-smoke wisps drifting above the open top of the plywood enclosure."
+      ],
+      "flight": "s5",
+      "note": "Night welding enclosure and sparks look great; second welder's grin clashes with the mood.",
+      "scene_prompt": "Continuous push-in on the night office floor (30.27-34.52 s). Emerge from the white flash onto a glowing plywood enclosure around a diagonal steel brace, '8 PM TO 4 AM' pill at top-left, a helmeted welder showering orange sparks inside. At 32.3 s a second welder in overalls carrying a red toolbox walks across the right foreground with a serious, focused expression (flat mouth, furrowed brow), nodding once on 'climbed'. Ensure all welding spark emitters stop cleanly at 34.52 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a background office typewriter clatter and a subtle mug-clink sound."
+      ],
+      "flight": "s6",
+      "note": "Clear tenant reaction and pill placement, but a welding spark bleeds through the NOTICE sign.",
+      "scene_prompt": "Continuous short push-in on the morning office floor (34.52-37.06 s). Cut from night to bright daytime lighting with the plywood enclosure now sealed shut and all night sparks turned off. A tenant in a red sweater holding a coffee mug reads the 'NOTICE: WIND BRACING BEING STRENGTHENED' sign ('TOLD: \"STRENGTHENING\"' pill above the sign), then turns and shrugs with a puzzled look on 'strengthened', keeping her full face in frame before a whip-pan smear at 36.9 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a subtle teletype chatter sound under the storm watch beat at 38.0-42.0 s."
+      ],
+      "flight": "s7",
+      "note": "Storm map, evacuation ring, and relief nod work well; official on the left is clipped from 37.5 to 41.0 s.",
+      "scene_prompt": "Continuous push-in inside the cool storm room (37.06-45.51 s). Land from the whip pan framed wide enough (aim shifted 0.35 m left) so both the official on the left and LeMessurier on the right stand behind the table with full faces inside the frame in front of the East Coast wall map. Track the red hurricane ring up the coast ('HURRICANE ELLA', 'REPAIRS UNFINISHED'), tilt slightly down to the table model as the widening red evacuation ring expands ('EVACUATION PLAN'), then rise back to the map as Ella curves offshore ('OUT TO SEA' clearing by 45.3 s) and both men react with relief.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s8",
+      "note": "Clear, high-impact X-ray tower reveal, wind arrows, glowing bolts, 2-inch steel plate weld, and 200+ joints payoff.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s9",
+      "note": "Clean newsstand strike beat and golden pull-back revealing the Citicorp Center stilts and tower.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Add a subtle low-angle wind gust sound as the camera looks up at the overhanging north-east corner at 10.5 s."
+    },
+    {
+      "flight": "s8",
+      "idea": "Add a faint metallic groan SFX when the bolts glow red at 51.0 s right before the steel plate drops into place."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r2-1",
+      "category": "acting",
+      "end_s": 3.5,
+      "fix": "Widen s1 end fov from 50 to 55 or pull the camera back 0.4 m further by 3.5 s so all four seated bankers' faces stay completely inside the frame.",
+      "flight": "s1",
+      "previous_id": "r1-1",
+      "problem": "Foreground bankers' faces are clipped by the left and right frame edges during the pull-back at 3.0-3.5 s.",
+      "severity": "medium",
+      "time_s": 3
+    },
+    {
+      "id": "r2-2",
+      "category": "picture",
+      "end_s": 22,
+      "fix": "Shift the s3 camera aim 0.25 m to the right (x = -0.40) or widen fov from 46 to 50 between 20.0 and 22.5 s so both easel sheets and LeMessurier's full face fit in frame.",
+      "flight": "s3",
+      "previous_id": "r1-6",
+      "problem": "LeMessurier's face is sliced in half by the right frame edge at 20.0 s and 22.5 s during the pan to the easel.",
+      "severity": "medium",
+      "time_s": 20.5
+    },
+    {
+      "id": "r2-3",
+      "category": "labels",
+      "end_s": 23.5,
+      "fix": "Move the DRAWN: WELDED pill anchor 0.35 m left onto the WELDED sheet on the easel (around x = -1.15, y = 1.45) so it never overlaps his head.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "The DRAWN: WELDED pill label sits directly across LeMessurier's face and mouth from 22.5 to 23.5 s.",
+      "severity": "medium",
+      "time_s": 22.5
+    },
+    {
+      "id": "r2-4",
+      "category": "story",
+      "end_s": 30.2,
+      "fix": "Start his walk 0.5 s earlier at 28.4 s so he reaches the table edge and sets the blue folder down cleanly by 29.6 s, before the white flash begins at 29.95 s.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "On 'Instead, he told the bank himself', LeMessurier's walk is wiped out by heavy motion blur and the white flash at 30.0 s before he reaches the table or sets the folder down.",
+      "severity": "medium",
+      "time_s": 29
+    },
+    {
+      "id": "r2-5",
+      "category": "acting",
+      "end_s": 34,
+      "fix": "Set the second welder's expression to serious/focused (flat mouth, open eyes, furrowed brow) from 32.0 to 34.5 s.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "The second welder walking across the foreground at 32.5-34.0 s has a big cheerful grin and happy closed eyes, clashing with the tense secret night repair.",
+      "severity": "low",
+      "time_s": 32.5
+    },
+    {
+      "id": "r2-6",
+      "category": "picture",
+      "end_s": 36.5,
+      "fix": "Turn off the night welder's spark emitter and arc flare at the s5-to-s6 cut (34.52 s) so no spark renders in the daytime s6 shot.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "A bright white welding spark star bleeds through the closed plywood enclosure and flashes over the NOTICE sign throughout the morning shot at 34.5-36.5 s.",
+      "severity": "medium",
+      "time_s": 34.5
+    },
+    {
+      "id": "r2-7",
+      "category": "picture",
+      "end_s": 41,
+      "fix": "Shift the s7 camera start aim 0.35 m left (or widen fov by 4 degrees) from 37.06 to 41.5 s so both the official and LeMessurier have their full faces in frame.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "The official standing on the left is clipped in half by the left frame edge from 37.5 to 41.0 s.",
+      "severity": "medium",
+      "time_s": 37.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r1-1",
+      "note": "Foreground bankers on both left and right edges still have half their faces clipped at 3.0-3.5 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-2",
+      "note": "NOT THE CORNERS pill is now inside the top-left frame margin at 11.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-3",
+      "note": "Bronze church doors and ST. PETER'S CHURCH sign are now visible at 12.5-13.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-4",
+      "note": "Student turns to face the camera clearly at 14.5-15.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-5",
+      "note": "Both BOLTED and WELDED sheets are now visible on the corkboard easel at 21.0-23.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-6",
+      "note": "LeMessurier's face is still sliced in half by the right frame edge from 20.5 to 22.0 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-7",
+      "note": "Camera now faces LeMessurier from the front/side without a banker blocking him.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-8",
+      "note": "TOLD: \"STRENGTHENING\" pill is lowered and unclipped at 35.5-36.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-9",
+      "note": "Tenant's full face remains inside the frame at 36.0-36.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-10",
+      "note": "Both characters now face forward toward the map/table and LeMessurier is unclipped at 45.0 s (though the official is now clipped on the left at 37.5-41.0 s, logged separately).",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-11",
+      "note": "OUT TO SEA pill clears before the s8 cut.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-12",
+      "note": "+160% ON THE BOLTS and 200+ JOINTS pills are unclipped inside the frame.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-13",
+      "note": "No red car blocks the newsstand or STRIKE sign at 56.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-14",
+      "note": "Foreground wall no longer blocks the Citicorp Center tower at 58.0-59.5 s.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "He told a bank that its brand-new skyscraper could blow over in a storm.",
+    "last_sentence_heard": "The full story stayed hidden for seventeen years.",
+    "sheet1_top_left_tile": "00:00:00.000 s1: Close-up of grey-haired stickman LeMessurier in glasses and a blue suit looking concerned over a grey Citicorp tower desk model on the right, blurry foreground shoulder at bottom-right, Manhattan window behind, caption 'He told'."
+  },
+  "summary": "Strong pacing, narration, and X-ray reveal, with most round-1 fixes landed. Remaining issues: clipped faces in s1, s3, and s7, a label over LeMessurier's face in s3, premature flash in s4, and spark bleed in s6.",
+  "verdict": "fix"
+}

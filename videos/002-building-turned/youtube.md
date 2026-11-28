@@ -1,6 +1,6 @@
 # YouTube upload: 002-building-turned
 
-Files: `out/final.mp4` (1080x1920, 30 fps, 58.9 s, burned-in captions; made by the central render), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 59.0 s, burned-in captions; made by the central render), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (31 characters)
 

@@ -1,7 +1,7 @@
 // 008 place: the FRENCH QUARTER of Hanoi, 1902, built as a diorama. A boulevard of villas; the near edge of the
 // world is cut away to show the new brick sewer running under the street; one villa's bathroom is open like a
 // dollhouse room, with its flush toilet.
-//   flight 2 (4.00-17.38)   the boulevard and its rickshaw (1902, ruled by France), the flush toilet, down the cut
+//   flights 2 and 5 (street part; the sewer part is the place the rats breed in)   the boulevard and its rickshaw (1902, ruled by France), the flush toilet, down the cut
 //                           face to the sewer, rats along the ledge, the nest at the pipe, up to the bathroom as a
 //                           rat climbs out of the toilet, PLAGUE
 // Local space: street along x, villa fronts at z = -4, the cut face at z = +4, the sewer's axis at y = -3, z = +4.
@@ -27,9 +27,19 @@ const BATH = { x0: XT - 1.7, x1: XT + 1.7, z0: -4, z1: -6.9 };
 const TOILET = [XT + 0.15, RF, -6.45];
 const MOUTH = [XT + 0.15, -2.72, 2.86]; // the house drain where it opens into the sewer
 
-export function buildQuarter() {
+// part 'street': the boulevard, the hero villa with its open bathroom (flights 2 and 5); part 'main': the new sewer under the
+// street, cut open along its length (flight 3, the place the rats breed in). Same coordinates, two places.
+export function buildQuarter(part = 'street') {
+  const main = part === 'main';
   const g = new THREE.Group();
   const timed = [];
+  // feet: the bathroom floor (RF) inside the open room, the pavements 12 cm up, the road at 0
+  const groundAt = (x, z) => (Math.abs(x - XT) <= 1.7 && z <= -4 && z >= -6.9 ? RF : Math.abs(z) >= 2.6 ? 0.12 : 0);
+  const cast = makeCast(g, { ground: groundAt });
+  const rats = [];
+  const mk = (o) => { const r = makeRat(o); r.g.userData.floats = true; g.add(r.g); rats.push(r); return r; };
+  const L = (x) => [x, LEDGE.y, LEDGE.z];
+  const runs = [];
 
   // ---- the ground: street, pavements, and the cut face ----
   const road = mapped(canvasTex(512, 512, (c, w, h) => { c.fillStyle = '#b3a088'; c.fillRect(0, 0, w, h); const r = rng(4); for (let i = 0; i < 1800; i++) { const v = 130 + r() * 60; c.fillStyle = `rgba(${v},${v - 14},${v - 30},0.35)`; c.fillRect(r() * w, r() * h, 2 + r() * 4, 2 + r() * 3); } for (let i = 0; i < 4; i++) { c.fillStyle = 'rgba(90,70,50,0.12)'; c.fillRect(0, 60 + i * 120 + r() * 20, w, 10); } }, { repeat: [16, 2] }), 0.9);
@@ -45,18 +55,21 @@ export function buildQuarter() {
   const et = earthTex(5);
   et.wrapS = et.wrapT = THREE.RepeatWrapping; et.repeat.set(30, 1.3);
   const earth = mapped(et, 0.95);
-  g.add(M(new THREE.PlaneGeometry(90, -SY - R - 0.25 - 0.2), earth, { at: [0, (-0.2 + SY + R + 0.25) / 2, SZ], cast: false }));
-  g.add(M(new THREE.PlaneGeometry(90, 6.4 + SY - R - 0.25), earth, { at: [0, (-6.4 + SY - R - 0.25) / 2, SZ], cast: false }));
+  // street part: the road runs on toward the camera (no cut face, so the high shots do not show a slab of earth)
+  if (!main) g.add(M(new THREE.BoxGeometry(90, 0.12, 60), matte('#a89c8c', 0.9), { at: [0, 0.06, 34], cast: false }));
+  if (main) g.add(M(new THREE.PlaneGeometry(90, -SY - R - 0.25 - 0.2), earth, { at: [0, (-0.2 + SY + R + 0.25) / 2, SZ], cast: false }));
+  if (main) g.add(M(new THREE.PlaneGeometry(90, 6.4 + SY - R - 0.25), earth, { at: [0, (-6.4 + SY - R - 0.25) / 2, SZ], cast: false }));
   g.add(M(new THREE.BoxGeometry(90, 0.2, 0.04), matte('#6a6058', 0.9), { at: [0, -0.1, SZ], cast: false }));
   // the tube's cut wall: a brick band above and below the opening
   const bt = brickTex('#a0583c', 2, 4);
   bt.wrapS = bt.wrapT = THREE.RepeatWrapping; bt.repeat.set(60, 1);
-  for (const y of [SY + R + 0.125, SY - R - 0.125]) g.add(M(new THREE.PlaneGeometry(90, 0.25), mapped(bt, 0.85), { at: [0, y, SZ + 0.005], cast: false }));
+  if (main) for (const y of [SY + R + 0.125, SY - R - 0.125]) g.add(M(new THREE.PlaneGeometry(90, 0.25), mapped(bt, 0.85), { at: [0, y, SZ + 0.005], cast: false }));
   // under the diorama: a dark table
   g.add(M(new THREE.PlaneGeometry(200, 60), matte('#3a3036', 0.9), { rot: [-Math.PI / 2, 0, 0], at: [0, -6.4, 30], cast: false }));
   g.add(M(new THREE.BoxGeometry(90, 0.3, 0.6), F_wood(), { at: [0, -6.25, SZ + 0.3] }));
 
   // ---- the sewer: the back half of a brick tube, a ledge, foul water, the house drain ----
+  if (main) {
   const tubeT = brickTex('#9a5a40', 6, 8);
   tubeT.wrapS = tubeT.wrapT = THREE.RepeatWrapping; tubeT.repeat.set(4, 40);
   const tube = new THREE.CylinderGeometry(R, R, 90, 40, 1, true, Math.PI / 2, Math.PI);
@@ -83,6 +96,9 @@ export function buildQuarter() {
   at(nest, MOUTH[0] - 0.9, LEDGE.y, LEDGE.z - 0.05);
   g.add(nest);
 
+  }
+
+  if (!main) {
   // ---- the villas ----
   const hero = villa({ w: 10, d: 8, h: 7, seed: 2, hole: [BATH.x0, BATH.x1], win: 4 });
   at(hero, XT, 0.12, -4);
@@ -180,7 +196,7 @@ export function buildQuarter() {
   for (const x of [-15, -5, 5, 15]) g.add(at(streetLamp(3.6, false), x, 0.12, -3.0));
   for (const x of [-10, 10]) g.add(at(streetLamp(3.6, false), x, 0.12, 3.3));
   const fl = flag({ h: 5.5, w: 1.6 });
-  at(fl, XT + 6.0, 0.12, -3.3, -0.3);
+  at(fl, XT + 3.6, 0.12, -3.3, -0.3);
   g.add(fl);
   const morris = G(M(cyl(0.55, 2.6, 24), mapped(canvasTex(512, 256, (c, w, h) => { c.fillStyle = '#e6d6b0'; c.fillRect(0, 0, w, h); const cols = ['#a3322e', '#2f4a5a', '#d9a640', '#4a6a3a']; for (let i = 0; i < 6; i++) { c.fillStyle = cols[i % 4]; c.fillRect(i * 86 + 6, 20 + (i % 2) * 20, 74, 180); c.fillStyle = '#f6efdc'; c.fillRect(i * 86 + 14, 40 + (i % 2) * 20, 58, 20); } }), 0.8), { at: [0, 1.3 + 0.2, 0] }), M(cyl(0.62, 0.2, 24), paint('#2f4a3a', { roughness: 0.3 }), { at: [0, 0.1, 0] }), M(lathe([[0.66, 0], [0.6, 0.25], [0.3, 0.5], [0, 0.62]], 24), paint('#2f4a3a', { roughness: 0.3 }), { at: [0, 2.8, 0] }), M(new THREE.SphereGeometry(0.08, 10, 8), brass(0.2), { at: [0, 3.45, 0] }));
   g.add(at(morris, XT - 8.5, 0.12, -3.1));
@@ -193,7 +209,6 @@ export function buildQuarter() {
   g.add(pebbles([-30, -2.5, 30, 2.5], 1500, 5, ['#8a7a68', '#9a8a76', '#7a6a5a', '#a89880']), tufts([-40, -12, 40, -5], 2500, 6));
 
   // ---- the people: a rickshaw goes by with a French passenger; the man in the bathroom ----
-  const cast = makeCast(g);
   const puller = cast.add('puller', makeStickman(HUNTER[2]), { at: [-5, 0, -1.6], yaw: Math.PI / 2 });
   conicalHat(puller.actor);
   puller.at(CUT.s2 - 0.5).runTo([36, 0, -1.6], { speed: 3.2 });
@@ -235,22 +250,37 @@ export function buildQuarter() {
   g.add(spray.g);
   for (let i = 0; i < 4; i++) spray.burst(W.flush + 0.15 + i * 0.12, [TOILET[0], RF + 0.42, TOILET[2]], { count: 5, size: 0.14, color: '#e6f2f6', life: 0.6, spread: 0.18, rise: 0.3, opacity: 0.6, seed: 30 + i });
 
-  // ---- rats ----
-  // the sewer: a stream along the ledge toward the drain; the nest's young; two climb into the drain
-  const rats = [];
-  const mk = (o) => { const r = makeRat(o); g.add(r.g); rats.push(r); return r; };
-  const L = (x) => [x, LEDGE.y, LEDGE.z];
-  const runs = [];
+  // ---- rats in the bathroom: a rat climbs out of the bowl, then another ----
+  for (let i = 0; i < 2; i++) {
+    const r = mk({ size: 0.32, seed: 80 + i });
+    const tx = TOILET[0], tz = TOILET[2];
+    runs.push({ r, path: [[tx, RF + 0.18, tz - 0.02], [tx, RF + 0.33, tz + 0.08], [tx + 0.02, RF + 0.47, tz + 0.24], [tx + 0.05, RF + 0.47, tz + 0.33], [tx + 0.2, RF, tz + 0.75], [tx - 0.3 + i * 0.7, RF, tz + 1.5 + i * 0.3]], t0: W.toilets2 - 0.25 + i * (W.homes - W.toilets2 + 0.2), speed: 1.1, before: 'hide' });
+  }
+
+  // ---- effects: smoke from a chimney, a glint on the brass, dust from the puller's feet ----
+  const dust = puffs();
+  g.add(dust.g);
+  for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], 0.05, e.pos[2]], { count: 2, size: 0.22, color: '#c9b898', life: 0.5, spread: 0.2, opacity: 0.3, seed: Math.round(e.t * 100) });
+  const chim = smoke({ at: [XT + 14, 9.8, -9], rate: 4, life: 5, rise: 1.1, drift: [0.5, 0.1], size: [0.5, 2.6], color: ['#e2dcdc', '#c4bec6'], opacity: 0.3, seed: 6 });
+  g.add(chim.g);
+  const stars = glint([{ at: [TOILET[0] - 0.12, 1.6, TOILET[2] - 0.3], size: 0.3, t0: W.flush - 0.5 }, { at: [XT + 1.0, RF + 0.95, BATH.z1 + 0.15], size: 0.25, t0: W.homes + 0.4 }]);
+  g.add(stars.g);
+  timed.push((t) => { dust.update(t); spray.update(t); chim.update(t); stars.update(t); fl.userData.update(t); });
+
+  }
+
+  if (main) {
+  // ---- the sewer's rats: a stream along the ledge toward the drain; two climb into the drain; the nest's young ----
   const fr2 = rng(33);
   for (let i = 0; i < 9; i++) {
     const r = mk({ size: 0.36, seed: 40 + i, fur: ['#7f7477', '#6e6468', '#8a7c76'][i % 3] });
-    const x0 = -7 - i * 0.9 - fr2() * 0.5, x1 = MOUTH[0] - 1.7 - i * 0.38;
-    runs.push({ r, path: [L(x0), [x1, LEDGE.y, LEDGE.z - (i % 2) * 0.22]], t0: 9.9 + i * 0.15, speed: 2.0 + fr2() * 0.5 });
+    const x0 = -4.5 - i * 0.35 - fr2() * 0.2, x1 = MOUTH[0] - 2.4 + i * 0.28;
+    runs.push({ r, path: [L(x0), [x1, LEDGE.y, LEDGE.z - (i % 2) * 0.22]], t0: CUT.q2 + 0.1 + i * 0.1, speed: 2.0 + fr2() * 0.5 });
   }
   // two of them go up into the drain
   for (let i = 0; i < 2; i++) {
     const r = mk({ size: 0.36, seed: 60 + i });
-    runs.push({ r, path: [L(MOUTH[0] + 3 + i * 0.8), L(MOUTH[0] + 0.15), [MOUTH[0], MOUTH[1] - 0.2, MOUTH[2] + 0.12], [MOUTH[0], MOUTH[1] - 0.15, MOUTH[2] - 0.5]], t0: W.climbed - 1.0 + i * 0.35, speed: 1.8, after: 'hide' });
+    runs.push({ r, path: [L(MOUTH[0] + 1.7 + i * 0.8), L(MOUTH[0] + 0.15), [MOUTH[0], MOUTH[1] - 0.2, MOUTH[2] + 0.12], [MOUTH[0], MOUTH[1] - 0.15, MOUTH[2] - 0.5]], t0: W.climbed - 1.0 + i * 0.35, speed: 1.8, after: 'hide' });
   }
   // the young: they crawl out of the nest on "bred"
   for (let i = 0; i < 5; i++) {
@@ -258,11 +288,6 @@ export function buildQuarter() {
     const a = -0.6 + i * 0.3;
     runs.push({ r, path: [[MOUTH[0] - 0.9 + Math.cos(a) * 0.05, LEDGE.y + 0.05, LEDGE.z - 0.1], [MOUTH[0] - 0.9 + Math.sin(a) * 0.55 + 0.1, LEDGE.y, LEDGE.z + Math.cos(a) * 0.05]], t0: W.bred + i * 0.12, speed: 0.6, before: 'hide' });
   }
-  // the bathroom: a rat climbs out of the bowl, then another
-  for (let i = 0; i < 2; i++) {
-    const r = mk({ size: 0.32, seed: 80 + i });
-    const tx = TOILET[0], tz = TOILET[2];
-    runs.push({ r, path: [[tx, RF + 0.18, tz - 0.02], [tx, RF + 0.33, tz + 0.08], [tx + 0.02, RF + 0.47, tz + 0.24], [tx + 0.05, RF + 0.47, tz + 0.33], [tx + 0.2, RF, tz + 0.75], [tx - 0.3 + i * 0.7, RF, tz + 1.5 + i * 0.3]], t0: W.toilets2 - 0.25 + i * (W.homes - W.toilets2 + 0.2), speed: 1.1, before: 'hide' });
   }
   timed.push((t) => {
     for (const o of runs) {
@@ -271,31 +296,35 @@ export function buildQuarter() {
     }
   });
 
-  // ---- effects: smoke from a chimney, a glint on the brass, dust from the puller's feet ----
-  const dust = puffs();
-  g.add(dust.g);
-  for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], 0.05, e.pos[2]], { count: 2, size: 0.22, color: '#c9b898', life: 0.5, spread: 0.2, opacity: 0.3, seed: Math.round(e.t * 100) });
-  const chim = smoke({ at: [XT + 14, 9.8, -9], rate: 4, life: 5, rise: 1.1, drift: [0.5, 0.1], size: [0.5, 2.6], color: ['#e2dcdc', '#c4bec6'], opacity: 0.3, seed: 6 });
-  g.add(chim.g);
-  const stars = glint([{ at: [TOILET[0] - 0.12, 1.6, TOILET[2] - 0.3], size: 0.3, t0: 8.2 }, { at: [XT + 1.0, RF + 0.95, BATH.z1 + 0.15], size: 0.25, t0: 15.9 }]);
-  g.add(stars.g);
-  timed.push((t) => { dust.update(t); spray.update(t); chim.update(t); stars.update(t); fl.userData.update(t); });
-
-  // ---- the flight ----
-  const shots = [
-    { name: 'quarter: the boulevard, the flush toilet, the sewer, the rats, out of the toilet', from: CUT.s2, to: CUT.s3, in: 'whip', dir: -1, mood: SUN, shadow: 22,
-      T: [CUT.s2, 5.6, 6.9, 8.3, 9.3, 10.3, 11.4, 12.6, 13.5, 14.3, 15.2, 16.4, CUT.s3],
-      pos: [[11, 9.5, 20], [7, 7.5, 16], [5.5, 4.6, 10.5], [XT + 2.2, 2.2, 3.0], [XT + 3.6, 1.0, 8.5], [XT + 6.5, -2.4, 9.5], [XT + 5.0, -2.85, 4.6], [XT + 3.6, -2.95, 4.2], [XT + 2.6, -2.9, 4.2], [XT + 1.6, 0.4, 7.4], [XT + 1.2, 1.6, 1.4], [XT + 1.0, 1.55, 0.8], [XT + 0.9, 1.5, 0.5]],
-      look: [[-2, 2.2, -3], [-1.5, 2.0, -4], [XT + 0.5, 1.6, -5], [XT + 0.3, 1.2, -6.2], [XT + 0.5, -1.2, 2], [XT + 3.5, -3.2, 3.0], [XT + 0.5, -3.3, 3.0], [XT - 0.8, -3.3, 2.95], [XT - 0.2, -3.0, 2.9], [XT + 0.3, -0.6, -1], [XT + 0.55, 1.0, -5.8], [XT + 0.8, 0.95, -5.5], [XT + 0.85, 0.95, -5.4]],
-      fov: [40, 38, 34, 32, 36, 34, 32, 30, 30, 34, 32, 32, 32],
-      focus: [25, 21, 16.5, 9.6, 9, 7, 4.8, 4.6, 3.1, 9, 7.3, 6.4, 6.0], K: [60, 60, 60, 56, 60, 56, 56, 56, 56, 60, 52, 52, 52], band: 0.04 },
+  // ---- the flights ----
+  // street: A1 (CUT.s2-q2) one push down the line x = 0.3: the boulevard and the rickshaw crossing (1902, ruled by France),
+  // then in over the street to the open bathroom (the flush); A2 (CUT.q3-s3) one push toward the same bathroom for the rat
+  // that climbs out of the bowl. main: the sewer cut open, one push toward the cut face (the rats cross it along the ledge).
+  const shots = main ? [
+    { name: 'quarter sewer: rats along the ledge, the nest, the drain', from: CUT.q2, to: CUT.q3, in: 'cut', mood: SUN, shadow: 22,
+      T: [CUT.q2, W.loved, W.bred, W.climbed, CUT.q3],
+      pos: [[-1.4, -2.6, 11.8], [-1.25, -2.7, 11.0], [-1.0, -2.9, 10.2], [-0.8, -3.0, 9.5], [-0.7, -3.0, 9.1]],
+      look: [[-1.3, -3.3, 3.0], [-1.2, -3.3, 3.0], [-0.95, -3.3, 3.0], [-0.65, -3.3, 3.0], [-0.55, -3.3, 3.0]],
+      fov: [30, 29, 28, 27, 27], focus: [8.9, 8.1, 7.3, 6.6, 6.2], K: 55, pace: 'push', band: 0.05 },
+  ] : [
+    { name: 'quarter: the boulevard, a rickshaw, in to the flush toilet', from: CUT.s2, to: CUT.q2, in: 'cut', mood: SUN, shadow: 22,
+      T: [CUT.s2, W.y1902, W.france, W.modern, W.flush, W.miles, CUT.q2],
+      pos: [[0.6, 5.8, 24.5], [0.6, 5.2, 22.8], [0.5, 3.8, 18.0], [0.4, 2.5, 12.0], [0.3, 1.8, 6.4], [0.3, 1.75, 5.0], [0.3, 1.7, 4.4]],
+      look: [[0, 2.8, -4], [0, 2.6, -4], [1.4, 2.4, -4.5], [0.3, 1.7, -5.2], [0.3, 1.3, -5.8], [0.4, 1.25, -5.8], [0.4, 1.25, -5.8]],
+      fov: [40, 40, 38, 37, 37, 37, 37], focus: [29, 27, 22, 17.5, 12.3, 10.8, 10.2], K: 55, pace: 'push', band: 0.04 },
+    { name: 'quarter: back in the bathroom, a rat out of the bowl, the plague', from: CUT.q3, to: CUT.s3, in: 'cut', mood: SUN, shadow: 22,
+      T: [CUT.q3, W.toilets2, W.homes, W.plague, CUT.s3],
+      pos: [[0.3, 1.9, 6.8], [0.3, 1.8, 5.5], [0.3, 1.75, 4.7], [0.3, 1.7, 4.1], [0.3, 1.7, 3.9]],
+      look: [[0.4, 1.3, -5.9], [0.3, 1.2, -5.8], [0.5, 1.25, -5.7], [0.5, 1.3, -5.6], [0.5, 1.3, -5.6]],
+      fov: [38, 37, 36, 36, 36], focus: [12.7, 11.4, 10.5, 9.9, 9.7], K: 55, pace: 'push', band: 0.05 },
   ];
-  const labels = [
-    ['HANOI 1902', { at: [XT - 1, 7.6, -3], from: W.y1902, to: 7.3, size: 0.06 }],
-    ['RULED BY FRANCE', { at: [XT + 6.4, 6.6, -3.3], from: W.france - 0.1, to: 7.6, size: 0.05, rim: '#7fa6f0' }],
-    ['FLUSH TOILETS', { at: [TOILET[0] - 0.6, 2.9, TOILET[2] + 0.4], from: W.toilets, to: 9.6, size: 0.055, icon: 'tick' }],
-    ['NEW SEWERS', { at: [XT + 3.2, -1.25, 3.4], from: W.sewers - 0.1, to: 12.2, size: 0.055 }],
-    ['PLAGUE', { at: [TOILET[0] + 0.3, 1.6, TOILET[2] + 1.0], from: W.plague, to: CUT.s3 - 0.05, size: 0.07, icon: 'x', rim: '#ff6b5a' }],
+  const labels = main ? [
+    ['NEW SEWERS', { at: [-1.0, -1.3, 3.4], from: CUT.q2 + 0.1, to: W.bred - 0.3, size: 0.055 }],
+  ] : [
+    ['HANOI 1902', { at: [XT - 1, 7.0, -3], from: W.y1902, to: W.modern - 0.4, size: 0.06 }],
+    ['RULED BY FRANCE', { at: [XT + 3.6, 6.6, -3.3], from: W.france - 0.1, to: W.modern - 0.1, size: 0.05, rim: '#7fa6f0' }],
+    ['FLUSH TOILETS', { at: [TOILET[0] - 0.6, 2.9, TOILET[2] + 0.4], from: W.toilets, to: CUT.q2 - 0.05, size: 0.055, icon: 'tick' }],
+    ['PLAGUE', { at: [TOILET[0] + 0.3, 1.6, TOILET[2] + 1.0], from: W.plague - 0.55, to: CUT.s3 - 0.05, size: 0.07, icon: 'x', rim: '#ff6b5a' }],
   ];
 
   return {

@@ -151,11 +151,13 @@ export function buildModern() {
 
   const shots = [
     // ONE flight: low under the deck, up to the burst patch as it lets go, down with the chunk to the worker
-    { name: 'modern: concrete crumbles after a few decades', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: SUN, shadow: 16,
-      T: [CUT.s3, 13.62, 14.48, CUT.s4],
-      pos: [[9.5, 1.5, 10.0], [7.2, 1.4, 8.0], [6.6, 1.6, 7.6], [6.0, 1.8, 7.4]],
-      look: [[3.0, 2.6, 0.8], [2.4, 3.6, 0.8], [2.6, 1.3, 1.3], [2.8, 1.2, 1.5]],
-      fov: [36, 36, 36, 35], focus: [10, 7.6, 7.1, 6.6], K: 80, band: 0.04 },
+    // depth plan: the burst patch is high and far, the worker low and near, both on the lens line (x about 3); a straight
+    // push in from low, so the chunk falls down the frame to his feet
+    { name: 'modern: concrete crumbles after a few decades', from: CUT.s3, to: CUT.s4, in: 'cut', mood: SUN, shadow: 16,
+      T: [CUT.s3, W.modern, FALL + 0.1, thud, CUT.s4],
+      pos: [[3.4, 1.5, 13.6], [3.3, 1.5, 12.0], [3.2, 1.5, 10.6], [3.2, 1.5, 9.0], [3.2, 1.5, 8.5]],
+      look: [[2.7, 2.9, 1.2], [2.7, 3.0, 1.2], [2.7, 2.8, 1.3], [2.9, 2.2, 1.8], [3.0, 2.0, 1.9]],
+      fov: [42, 42, 40, 36, 35], focus: [13, 11.5, 10, 7.6, 7.0], K: 80, pace: 'push', band: 0.05 },
   ];
   const labels = [['A FEW DECADES', { at: [3.0, 2.45, 2.0], from: W.decades, to: CUT.s4 - 0.05, rim: '#ff6b5a', icon: 'x', size: 0.05 }]];
   return {

@@ -1,6 +1,6 @@
 # YouTube upload: 001-break-step (the Glossy Toy remake)
 
-Files (after the central render): `out/final.mp4` (1080x1920, 30 fps, 55.5 s, burned-in captions), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
+Files (after the central render): `out/final.mp4` (1080x1920, 30 fps, 59.3 s, burned-in captions), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 An earlier 34-second version (Painted Cel look, a shorter script, voice Puck) was published on 2026-11-24:
 https://youtube.com/shorts/LtUmwm42eUA. This remake is a new upload with a new script and narration; decide whether to
@@ -33,8 +33,8 @@ why armies break step on bridges, break step, soldiers marching on bridge, broug
 ## Thumbnail
 
 - Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
-- If it is missing, pick the frame at about 0:31.5 in the frame selector (the nervous soldier at the rail, worried). It is the thumbnail's own moment (frame 945).
-- Text: DON'T MARCH / IN *STEP*. Made with `node tools/thumbnail.mjs 001-break-step --frame 945 --text "DON'T MARCH|IN *STEP*"` (in `engine/`).
+- If it is missing, pick the frame at about 0:33 in the frame selector (the nervous soldier at the rail, worried). It is the thumbnail's own moment (frame 990).
+- Text: DON'T MARCH / IN *STEP*. Made with `node tools/thumbnail.mjs 001-break-step --frame 990 --text "DON'T MARCH|IN *STEP*"` (in `engine/`).
 
 ## Settings
 
@@ -43,8 +43,10 @@ why armies break step on bridges, break step, soldiers marching on bridge, broug
 - Visibility: not uploaded yet (the 34 s version is public, see above).
 - Pinned comment: source link https://en.wikipedia.org/wiki/Broughton_Suspension_Bridge
 
-## Known faults (checked on stills and a 3 s test render only; nobody has watched it in motion or listened)
+## Known faults (checked on stills, QA reviews by agy and a contact sheet only; nobody has watched it in motion or listened)
 
-- The hanger rods and handrail cross the frame in front of the soldiers in most of the deck flight (the camera is outside the bridge).
+- The road shot (4.5 to 16.5 s) shows the column from behind (QA flagged it three times; kept on purpose).
+- The shallows shot (52.7 to 55.3 s) still shows a green bank face behind the men; the lieutenant is small.
+- The x-ray model's deck crosses the swing for a few seconds in the reveal (it is in front by design).
 - The squad is 32 men; the pill says about 70.
-- The narration runs at about 237 words a minute, faster than the house target.
+- Narration: retaken 2026-11-28 (the "With them" ad-lib is gone); "soldier steps" for "soldiers' steps" may remain.

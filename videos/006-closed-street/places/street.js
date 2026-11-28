@@ -8,8 +8,8 @@
 //   s8  55.72-end   lunch in the closed street: the driver on a bench with a hot dog, people strolling
 // Everything is a pure function of t.
 import * as THREE from 'three';
-import { paint, matte, steel } from '@kit/toy/mat.js';
-import { M, at } from '@kit/toy/parts.js';
+import { paint, matte, steel, mapped } from '@kit/toy/mat.js';
+import { M, at, cyl, signTex } from '@kit/toy/parts.js';
 import { MOOD, sunAt } from '@kit/toy/env.js';
 import { smoke, puffs, glint } from '@kit/toy/fx.js';
 import { makeCar, route } from '@kit/toy/vehicles.js';
@@ -41,7 +41,7 @@ const WALKERS = [
 ];
 
 // ---- avenue traffic: three lanes toward -z, every car a pure function of t; lane x = 6 is left clear ----------
-function avenueTraffic(g, { lanes = [[LANES[0], 8.2, 15], [LANES[1], 9.0, 17], [LANES[2], 8.6, 14]], span = 200, x0 = 0, detail = true, seed = 0 } = {}) {
+function avenueTraffic(g, { lanes = [[LANES[0], 8.2, 9], [LANES[1], 9.0, 10], [LANES[2], 8.6, 9]], span = 200, x0 = 0, detail = true, seed = 0 } = {}) {
   const cars = [];
   lanes.forEach(([lx, v, gap], li) => {
     const n = Math.floor((2 * span) / gap);
@@ -94,6 +94,17 @@ export function buildStreet() {
   const lunchBench = at(bench(), -18.4, 0, -4.4, 0);
   g.add(lunchBench, at(bench(), -30, 0, -1.5, 0), at(bench(), -44, 0, -1.5, 0));
   for (const x of [-41, -47, -55]) g.add(at(planterTree(Math.abs(x), 3.6), x, 0, 1.6));
+  // the Earth Day banner hung across the closed street (on the flight's axis, so the push passes under it)
+  {
+    const bw = 3.4, bh = 1.8, bx = -17;
+    const bmat = mapped(signTex(['EARTH DAY', '1990'], { w: 768, h: 408, bg: '#2f8a4c', fg: '#f4efe2', border: '#f6c35a', font: 'Poppins, Arial Black, sans-serif' }), 0.7);
+    const pole = paint('#3c4a3f', { roughness: 0.45 });
+    for (const z of [-8.6, 8.6]) g.add(M(cyl(0.12, 7.4, 10), pole, { at: [bx, CY + 3.7, z] }));
+    g.add(M(cyl(0.02, 17.2, 6), steel(0.3), { at: [bx, 6.6, 0], rot: [Math.PI / 2, 0, 0] }));
+    for (const z of [-bw / 2 + 0.2, bw / 2 - 0.2]) g.add(M(cyl(0.015, 0.4, 5), steel(0.3), { at: [bx, 6.4, z] }));
+    g.add(M(new THREE.PlaneGeometry(bw, bh), bmat, { at: [bx - 0.01, 5.2, 0], rot: [0, -Math.PI / 2, 0], cast: false }));
+    g.add(M(new THREE.PlaneGeometry(bw, bh), bmat, { at: [bx + 0.01, 5.2, 0], rot: [0, Math.PI / 2, 0], cast: false }));
+  }
   // sidewalk dressing
   g.add(at(hydrant(), -13.2, CY, 8.0), at(hydrant('#e2b23a'), 13.5, CY, -8.0), at(mailbox(), 12.6, CY, 8.4, Math.PI), at(newsBox('#d23b32', 'NEWS'), 18.4, CY, 8.6, Math.PI), at(newsBox('#2f6fb0', 'DAILY'), 19.1, CY, 8.6, Math.PI));
   g.add(at(trashCan(), -12.6, CY, -8.2), at(trashCan(), 14.2, CY, 8.9), at(trashCan(), -26, CY, 8.9), at(newsBox('#f0b83a', 'POST'), -15.3, CY, 9.0));
@@ -140,10 +151,10 @@ export function buildStreet() {
   kid.at(-1).walkTo([-14.5, 0, -4.6], { speed: 0.9 });
   // lunch (s8): new walkers, and the driver on the bench with a hot dog
   const lunch = [
-    [3, [-34, 0, -0.2], [-12.5, 0, 0.2], 50, 1.0],
-    [2, [-40, 0, 2.6], [-12, 0, 2.6], 46, 1.05],
-    [6, [-40, 0, 3.4], [-15, 0, 3.6], 49.5, 0.95],
-    [0, [-13, 0, 1.8], [-40, 0, 1.4], 53.5, 1.1],
+    [3, [-34, 0, -0.2], [-12.5, 0, 0.2], 50.1, 1.0],
+    [2, [-40, 0, 2.6], [-12, 0, 2.6], 46.1, 1.05],
+    [6, [-40, 0, 3.4], [-15, 0, 3.6], 49.6, 0.95],
+    [0, [-13, 0, 1.8], [-40, 0, 1.4], 53.61, 1.1],
   ];
   const s8People = lunch.map(([li, from, to, t0, v], i) => {
     const p = add('l' + i, WALKERS[li], { at: from, yaw: Math.atan2(to[0] - from[0], to[2] - from[2]), face: 'happy' });
@@ -156,13 +167,13 @@ export function buildStreet() {
   g.add(dog);
   cast.attach(dog, -10, eater.actor.sockets.handR, { pos: [0, 0.02, 0.03], rot: [0, 0.3, 0] });
   eater.at(CUT.s8 - 0.3).carry({ hand: 'R', carry: [0.15, 0.15, 0.55] });
-  eater.at(CUT.s8).lookAt([-30, 1.4, 0], { dur: 1.2 });
+  eater.at(CUT.s8).lookAt([-13, 1.7, 1.0], { dur: 1.2 });
   eater.at(W.road2 - 0.35).shrug(1.1).face('happy');
-  eater.at(57.4).lookAt([-14, 1.6, 2], { dur: 1.2 });
+  eater.at(57.52).lookAt([-14, 1.6, 2], { dur: 1.2 });
 
   // ================= the cab rank (s3) =================
   const driver = add('driver', CABBIE, { at: [24.2, CY, 6.8], yaw: 2.7, face: 'smug' });
-  const pal = add('pal', PALS, { at: [23.1, CY, 7.9], yaw: 2.3, face: 'calm' });
+  const pal = add('pal', PALS, { at: [23.2, CY, 6.3], yaw: 2.3, face: 'calm' });
   const paper = newspaper('42ND ST CLOSED!');
   g.add(paper);
   cast.attach(paper, -10, pal.actor.sockets.handR, { pos: [0.02, 0.1, 0.06], rot: [-0.2, 1.0, 0] });
@@ -190,10 +201,10 @@ export function buildStreet() {
   me.at(W.ready - 0.1).lookAt([4, 1.3, -2.5], { dur: 0.7 }).face('smug');
   me.at(W.wasnt - 0.12).face('shock');
   me.at(W.wasnt - 0.2).lookAt([3, 1.25, -1.6], { dur: 1.0 });
-  me.at(23.2).face('worried');
-  me.at(23.2).lookAt([6, 1.1, 0], { dur: 2 });
+  me.at(23.25).face('worried');
+  me.at(23.25).lookAt([6, 1.1, 0], { dur: 2 });
   const path = route([[18.2, -3.4], [13.6, -3.4], [9.6, -3.4], [7.4, -4.4], [6.2, -6.6], [6.0, -9.5], [6.0, -200]]);
-  const STOP = 18.2 - 13.6, T0 = CUT.s4, T1 = 21.35, GO = 22.25;
+  const STOP = 18.2 - 13.6, T0 = CUT.s4, T1 = 21.39, GO = 22.3;
   const dist = (t) => {
     if (t < T0) return 0;
     if (t < T1) return STOP * (1 - Math.pow(1 - (t - T0) / (T1 - T0), 1.6));
@@ -219,45 +230,50 @@ export function buildStreet() {
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], e.pos[1] + 0.04, e.pos[2]], { count: 2, size: 0.2, color: '#b9b0b4', life: 0.5, spread: 0.15, opacity: 0.22, seed: Math.round(e.t * 100) });
   const stars = glint([
-    { at: (t) => { const [x, , z] = cabAt(t); return [x, 0.75, z - 1.0]; }, size: 0.5, t0: 19.4 },
-    { at: [22.5 - 1.8, 0.42, 4.3 + 0.9], size: 0.5, t0: 16.1 },
+    { at: (t) => { const [x, , z] = cabAt(t); return [x, 0.75, z - 1.0]; }, size: 0.5, t0: 19.44 },
+    { at: [22.5 - 1.8, 0.42, 4.3 + 0.9], size: 0.5, t0: 16.13 },
     { at: [-10.2, 1.12, 1.3], size: 0.6, t0: 1.6 },
   ]);
   g.add(stars.g);
   timed.push((t) => { dust.update(t); stars.update(t); });
 
   // ---- flights ----------------------------------------------------------------------
+  // depth of field follows the look point: focus = distance from the camera to what it looks at
+  const fd = (P, L, add = 0) => P.map((p, i) => Math.hypot(p[0] - L[i][0], p[1] - L[i][1], p[2] - L[i][2]) + add);
+  const P1 = [[-38, 1.5, 0.8], [-34, 2.2, 0.5], [-30, 3.4, 0.3], [-16, 3.0, 0.5], [-14.5, 15.0, 1.0], [-14, 19.0, 1.2]];
+  const L1 = [[-12, 1.5, 0], [-9, 2.3, 0], [-10.2, 2.7, 0], [-10.2, 2.5, 0], [14, 0.5, -1.5], [20, 0, -1.5]];
+  const P4 = [[13.4, 1.7, 3.2], [13.4, 1.7, 3.0], [13.4, 1.65, 2.5], [13.0, 4.6, 0.6]];
+  const L4 = [[14.6, 1.3, -3.4], [14.2, 1.3, -3.4], [13.6, 1.3, -3.2], [10.0, 1.8, -8.0]];
   const shots = [
-    // ONE flight: low in the closed street, over the barriers to the flowing avenue, the banner, the sign, then up
+    // ONE flight down the closed street, a push along its axis: people walk toward us, the Earth Day banner hangs across
+    // the street ahead, the camera passes under it to the ROAD CLOSED barrier, then climbs over the grid
     { name: 'street: 42nd Street closed, the traffic got better; Earth Day 1990, across Manhattan', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN, shadow: 30,
-      T: [CUT.s1, 1.5, 3.8, 5.0, 6.4, 7.6, CUT.s2],
-      pos: [[-26, 1.5, -0.4], [-21.5, 2.9, -1.3], [-15.2, 3.0, 1.2], [-11.5, 3.4, 5.0], [-10.2, 3.5, 4.4], [-26, 24, 1.0], [-72, 96, -2]],
-      look: [[-12, 1.3, 0.4], [-9, 1.4, -0.5], [1, 0.8, -7], [-30, 4.4, 8.2], [-11.2, 3.75, 9.4], [-4, 0, -2], [22, 0, -6]],
-      fov: [30, 30, 32, 34, 32, 40, 44], focus: [8, 10, 15, 8, 5.0, 33, 115], K: [70, 70, 60, 60, 60, 30, 10], band: 0.03, hazeD: 0.0045 },
+      T: [CUT.s1, W.better, W.y1990 + 0.1, W.st42, W.manhattan, CUT.s2],
+      pos: P1, look: L1,
+      fov: [28, 28, 30, 32, 44, 46], focus: fd(P1, L1), K: [70, 70, 60, 60, 30, 20], pace: 'push', band: 0.03, hazeD: 0.0045 },
     // ONE flight: the cab rank. Slow push in on the two men; the clock behind them
     { name: 'street: the cab driver laughs; gridlock by lunch', from: CUT.s3, to: CUT.s4, in: 'whip', dir: 1, mood: SUN, shadow: 16,
-      T: [CUT.s3, 16.6, CUT.s4],
-      pos: [[27.2, 1.7, 2.0], [26.7, 1.65, 2.6], [26.2, 1.75, 3.1]], look: [[23.65, 1.25, 7.2], [23.65, 1.3, 7.2], [23.5, 1.6, 7.5]],
-      fov: [36, 35, 36], focusOn: [23.9, 1.3, 7.4], K: 70, band: 0.04, hazeD: 0.006 },
-    // ONE flight: that morning. Beside his window while he crawls, over his shoulder at the barriers, his face on
-    // "wasn't", then up and back to the avenue flowing
-    { name: 'street: that morning he crawls to the barriers; the traffic flows', from: CUT.s4, to: CUT.s5, in: 'flash', mood: MORNING, shadow: 22,
-      T: [CUT.s4, 19.6, 20.6, W.wasnt, 22.4, 23.9, CUT.s5],
-      pos: [[13.75, 1.5, 0.1], [13.7, 1.5, 0.15], [13.2, 1.9, 1.0], [12.4, 1.4, -1.3], [10.5, 3.0, 1.2], [15.5, 9.5, 12], [18.5, 15, 20]],
-      look: [[13.85, 1.33, -3.0], [13.85, 1.33, -3.0], [13.6, 1.1, -3.3], [13.85, 1.33, -3.0], [11.0, 0.9, -3.8], [1, 0, -14], [-2, 0, -32]],
-      adjust: (t, pos, look) => { const o = Math.max(0, cabAt(t)[0] - 13.6); pos.x += o; look.x += o; },
-      fov: [32, 32, 40, 32, 32, 38, 40], focus: [3.1, 3.15, 4.4, 2.2, 4, 22, 40], K: [90, 90, 70, 90, 70, 40, 30], band: 0.04, hazeD: 0.005 },
+      T: [CUT.s3, W.gridlock, CUT.s4],
+      pos: [[27.2, 1.7, 2.0], [26.7, 1.65, 2.6], [26.2, 1.75, 3.1]], look: [[23.7, 1.25, 6.6], [23.7, 1.3, 6.6], [23.7, 1.4, 6.6]],
+      fov: [38, 38, 40], focusOn: [23.7, 1.3, 6.6], K: 70, pace: 'push', band: 0.04, hazeD: 0.006 },
+    // ONE flight: that morning. The camera stands on the pavement side and does not chase: the cab crawls in from the
+    // right and stops in the middle of the picture (his face in profile through the window), pulls away across the frame
+    // and turns into the avenue; the camera climbs a little and settles on the avenue flowing
+    { name: 'street: that morning he crawls to the barriers; the traffic flows', from: CUT.s4, to: CUT.s5, in: 'cut', mood: MORNING, shadow: 22,
+      T: [CUT.s4, W.ready, W.wasnt + 0.2, CUT.s5],
+      pos: P4, look: L4,
+      fov: [34, 34, 32, 38], focus: fd(P4, L4), K: [90, 90, 90, 30], pace: 'push', band: 0.04, hazeD: 0.005 },
     // ONE flight: lunch in the closed street, pull back and up from the driver on his bench
     { name: 'street: sometimes the road is the traffic jam', from: CUT.s8, to: CUT.end, in: 'flash', mood: NOON, shadow: 24,
-      T: [CUT.s8, 57.0, CUT.end],
+      T: [CUT.s8, 57.12, CUT.end],
       pos: [[-15.6, 1.35, -1.2], [-14.2, 2.4, 1.2], [-12.5, 4.6, 3.6]], look: [[-18.4, 1.0, -4.0], [-18.7, 1.0, -3.9], [-19.0, 0.9, -3.6]],
-      fov: [30, 34, 40], focus: [4.2, 7.0, 18], K: [90, 70, 50], band: 0.04, hazeD: 0.005 },
+      fov: [30, 34, 40], focus: [4.2, 7.0, 18], K: [90, 70, 50], pace: 'push', band: 0.04, hazeD: 0.005 },
   ];
   const labels = [
-    ['BETTER', { at: [0, 4.2, -12], from: W.better, to: 4.4, icon: 'tick', size: 0.055 }],
-    ['42ND ST CLOSED', { at: [-11.2, 4.6, 9.4], from: W.shut, to: 7.4, icon: 'x', rim: '#ff6b5a', size: 0.05 }],
-    ['GRIDLOCK BY LUNCH?', { at: [23.4, 4.9, 9.2], from: W.lunch, to: CUT.s4 - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.045 }],
-    ['FLOWING', { at: [2, 3.0, -16], from: W.flowed, to: CUT.s5 - 0.05, icon: 'tick', size: 0.055 }],
+    ['BETTER', { at: [0, 3.7, 0], from: W.better, to: 4.41, icon: 'tick', size: 0.055 }],
+    ['42ND ST CLOSED', { at: [-10.2, 2.6, 0], from: W.shut, to: 6.95, icon: 'x', rim: '#ff6b5a', size: 0.05 }],
+    ['GRIDLOCK BY LUNCH?', { at: [24.1, 2.55, 6.5], from: W.lunch, to: CUT.s4 - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.045 }],
+    ['FLOWING', { at: [3, 3.2, -12], from: W.flowed, to: CUT.s5 - 0.05, icon: 'tick', size: 0.055 }],
   ];
 
   return {

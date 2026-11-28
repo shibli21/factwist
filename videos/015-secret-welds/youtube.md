@@ -1,6 +1,6 @@
 # YouTube upload: 015-secret-welds
 
-Files: `out/final.mp4` (1080x1920, 30 fps, 57.97 s, burned-in captions; the full render of this remake is queued centrally; the file there now is still the old Painted Cel version), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 60.33 s, burned-in captions; rendered 2026-11-28 after the finish pass and three QA reviews), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (39 characters)
 
@@ -29,8 +29,8 @@ why welders fixed a skyscraper at night, citicorp center, citigroup center, citi
 ## Thumbnail
 
 - Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
-- If it is missing, pick the frame at about 0:26.1 in the frame selector (the engineer as the desk model tips into his hand). It is the thumbnail's own moment (frame 784).
-- Text: HIS TOWER / COULD *FALL*. Made with `node tools/thumbnail.mjs 015-secret-welds --frame 784 --text "HIS TOWER|COULD *FALL*"` (in `engine/`). The line is the engineer's 1978 conclusion; later NIST work questions it (said in the description).
+- If it is missing, pick the frame at about 0:27.5 in the frame selector (the engineer as the desk model tips into his hand). It is the thumbnail's own moment (frame 826).
+- Text: HIS TOWER / COULD *FALL*. Made with `node tools/thumbnail.mjs 015-secret-welds --frame 826 --text "HIS TOWER|COULD *FALL*"` (in `engine/`). The line is the engineer's 1978 conclusion; later NIST work questions it (said in the description).
 
 ## Settings
 

@@ -2,16 +2,14 @@
   0.00 s   -27.0 dB  crowd_shouting_0.ogg  exhibition crowd
   0.00 s   -29.0 dB  sfx100v2_loop_machine_01.ogg  steam engine idling
   3.00 s   -14.0 dB  drawKnife2.ogg  axe raised
-  4.11 s   -15.0 dB  swish-9.wav  whip pan
   4.20 s   -27.0 dB  amb_outdoor1_loop.ogg  street air
-  4.76 s   -14.0 dB  drop_002.ogg  1854 label
-  7.14 s   -15.0 dB  drop_003.ogg  5 OR 6 STOREYS label
-  8.11 s   -15.0 dB  swish-7.wav  whip pan
-  8.20 s   -29.0 dB  sfx100v2_loop_ambient_02.ogg  warehouse room tone
+  4.77 s   -14.0 dB  drop_002.ogg  1854 label
+  7.11 s   -15.0 dB  drop_003.ogg  5 OR 6 STOREYS label
+  8.18 s   -29.0 dB  sfx100v2_loop_ambient_02.ogg  warehouse room tone
   8.30 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  porter on the stairs
   8.68 s   -17.0 dB  sfx100v2_footstep_wood_02.ogg  porter on the stairs
   9.06 s   -17.0 dB  sfx100v2_footstep_wood_03.ogg  porter on the stairs
- 10.43 s    -3.0 dB  rope-cut.mp3  old generated: rope snap (reused)
+ 10.40 s    -3.0 dB  rope-cut.mp3  old generated: rope snap (reused)
  10.60 s   -12.0 dB  creak1.ogg  hoist rope creaks
  11.05 s   -11.0 dB  creak3.ogg  hoist rope creaks
  11.70 s   -14.0 dB  sfx100v2_air_02.ogg  the platform drops
@@ -19,7 +17,7 @@
  12.74 s    -2.0 dB  impactPlank_medium_000.ogg  hits the ground floor
  12.76 s    -6.0 dB  impactPlate_heavy_000.ogg  hits the ground floor
  12.90 s    -9.0 dB  sfx100v2_wood_hit_03.ogg  crates break
- 13.52 s   -30.0 dB  sfx100v2_loop_ambient_02.ogg  workshop room tone
+ 13.48 s   -30.0 dB  sfx100v2_loop_ambient_02.ogg  workshop room tone
  14.00 s   -11.0 dB  impactMetal_light_001.ogg  hammer on the model's spring
  14.40 s   -11.0 dB  impactMetal_light_001.ogg  hammer on the model's spring
  15.38 s   -11.0 dB  impactMetal_light_001.ogg  hammer on the model's spring
@@ -27,51 +25,50 @@
  17.50 s   -12.0 dB  bookFlip2.ogg  ledger page
  17.60 s   -15.0 dB  doorOpen_1.ogg  door
  17.75 s   -18.0 dB  sfx100v2_footstep_wood_01.ogg  owner's steps
- 17.96 s   -14.0 dB  drop_001.ogg  FEW BUYERS label
+ 17.91 s   -14.0 dB  drop_001.ogg  FEW BUYERS label
  18.12 s   -18.0 dB  sfx100v2_footstep_wood_02.ogg  owner's steps
  18.50 s   -18.0 dB  sfx100v2_footstep_wood_03.ogg  owner's steps
  18.88 s   -18.0 dB  sfx100v2_footstep_wood_04.ogg  owner's steps
- 19.15 s   -14.0 dB  ogalaughter_2.ogg  owner laughs
- 22.11 s   -15.0 dB  swish-4.wav  whip pan
- 22.20 s   -26.0 dB  crowd_shouting_0.ogg  exhibition crowd
- 22.20 s   -29.0 dB  sfx100v2_loop_machine_01.ogg  steam engine idling
+ 19.10 s   -14.0 dB  ogalaughter_2.ogg  owner laughs
+ 22.06 s   -15.0 dB  swish-4.wav  whip pan
+ 22.15 s   -26.0 dB  crowd_shouting_0.ogg  exhibition crowd
+ 22.15 s   -29.0 dB  sfx100v2_loop_machine_01.ogg  steam engine idling
  25.45 s   -18.0 dB  footstep_carpet_000.ogg  Otis steps onto the platform
  25.80 s   -18.0 dB  footstep_carpet_001.ogg  Otis steps onto the platform
  26.15 s   -18.0 dB  footstep_carpet_003.ogg  Otis steps onto the platform
  26.50 s   -18.0 dB  footstep_carpet_000.ogg  Otis steps onto the platform
- 27.48 s    -9.0 dB  metalLatch.ogg  stoker pulls the lever
- 27.48 s   -17.0 dB  sfx100v2_loop_machine_01.ogg  steam engine hauling
- 27.53 s   -13.0 dB  sfx100v2_air_01.ogg  steam hiss
+ 27.43 s    -9.0 dB  metalLatch.ogg  stoker pulls the lever
+ 27.43 s   -17.0 dB  sfx100v2_loop_machine_01.ogg  steam engine hauling
+ 27.48 s   -13.0 dB  sfx100v2_air_01.ogg  steam hiss
  28.30 s   -12.0 dB  creak2.ogg  rope creaks as it hauls
  29.00 s   -13.0 dB  creak1.ogg  rope creaks as it hauls
  29.60 s   -29.0 dB  sfx100v2_loop_machine_01.ogg  steam engine idling
  29.90 s   -18.0 dB  ogalaughter_2.ogg  the owner laughs up at him
- 33.28 s     0.0 dB  crowd-gasp.mp3  old generated: crowd gasp (reused)
- 33.42 s    -2.0 dB  chop.ogg  axe bites the rope
+ 33.21 s     0.0 dB  crowd-gasp.mp3  old generated: crowd gasp (reused)
+ 33.34 s    -2.0 dB  chop.ogg  axe bites the rope
  34.01 s    -4.0 dB  rope-cut.mp3  old generated: the rope parts (reused)
  35.02 s    -2.0 dB  chop.ogg  second blow
- 35.11 s    -2.0 dB  spring-lock.mp3  old generated: the catches lock (reused)
- 35.26 s    -5.0 dB  impactMetal_heavy_002.ogg  the platform stops dead
- 35.96 s   -14.0 dB  drop_002.ogg  A FEW INCHES label
+ 35.02 s    -2.0 dB  spring-lock.mp3  old generated: the catches lock (reused)
+ 35.17 s    -5.0 dB  impactMetal_heavy_002.ogg  the platform stops dead
+ 35.87 s   -14.0 dB  drop_002.ogg  A FEW INCHES label
  36.60 s   -14.0 dB  applause-clapping-church-crowd-immersive.wav  applause
- 41.62 s   -15.0 dB  drop_003.ogg  reveal label
- 43.22 s   -15.0 dB  drop_003.ogg  reveal label
- 44.54 s   -15.0 dB  drop_003.ogg  reveal label
- 44.54 s   -16.0 dB  sfx100v2_air_02.ogg  the rope goes slack
- 45.11 s    -7.0 dB  spring-lock.mp3  old generated: spring snaps flat (reused)
- 46.44 s    -9.0 dB  impactMetal_light_003.ogg  catches shoved out
- 47.38 s   -15.0 dB  drop_003.ogg  reveal label
- 48.10 s    -3.0 dB  impactMetal_heavy_004.ogg  catches bite the teeth
- 48.76 s   -15.0 dB  drop_003.ogg  reveal label
- 50.04 s   -15.0 dB  drop_003.ogg  reveal label
- 50.98 s   -28.0 dB  amb_outdoor1_loop.ogg  street air
- 51.14 s   -14.0 dB  drop_002.ogg  1857 label
- 51.18 s   -24.0 dB  sfx100v2_loop_machine_01.ogg  lift machinery
- 52.32 s   -16.0 dB  impactBell_heavy_001.ogg  lift bell
- 53.78 s   -15.0 dB  swish-11.wav  whip pan
- 53.87 s   -29.0 dB  sfx100v2_loop_ambient_02.ogg  atrium room tone
- 54.12 s   -15.0 dB  drop_001.ogg  TODAY label
- 56.26 s   -12.0 dB  sfx100v2_air_02.ogg  the car slips
- 56.59 s    -7.0 dB  spring-lock.mp3  old generated: wedges lock (reused)
- 56.74 s    -3.0 dB  impactMetal_heavy_003.ogg  safety gear grabs the rails
- 56.84 s   -16.0 dB  confirmation_002.ogg  GRABS THE RAILS label
+ 41.52 s   -15.0 dB  drop_003.ogg  reveal label
+ 43.11 s   -15.0 dB  drop_003.ogg  reveal label
+ 44.42 s   -15.0 dB  drop_003.ogg  reveal label
+ 44.42 s   -16.0 dB  sfx100v2_air_02.ogg  the rope goes slack
+ 44.99 s    -7.0 dB  spring-lock.mp3  old generated: spring snaps flat (reused)
+ 46.33 s    -9.0 dB  impactMetal_light_003.ogg  catches shoved out
+ 47.27 s   -15.0 dB  drop_003.ogg  reveal label
+ 47.99 s    -3.0 dB  impactMetal_heavy_004.ogg  catches bite the teeth
+ 48.66 s   -15.0 dB  drop_003.ogg  reveal label
+ 49.93 s   -15.0 dB  drop_003.ogg  reveal label
+ 50.85 s   -28.0 dB  amb_outdoor1_loop.ogg  street air
+ 50.99 s   -14.0 dB  drop_002.ogg  1857 label
+ 51.05 s   -24.0 dB  sfx100v2_loop_machine_01.ogg  lift machinery
+ 52.17 s   -16.0 dB  impactBell_heavy_001.ogg  lift bell
+ 53.72 s   -29.0 dB  sfx100v2_loop_ambient_02.ogg  atrium room tone
+ 53.97 s   -15.0 dB  drop_001.ogg  TODAY label
+ 56.14 s   -12.0 dB  sfx100v2_air_02.ogg  the car slips
+ 56.46 s    -7.0 dB  spring-lock.mp3  old generated: wedges lock (reused)
+ 56.61 s    -3.0 dB  impactMetal_heavy_003.ogg  safety gear grabs the rails
+ 56.71 s   -16.0 dB  confirmation_002.ogg  GRABS THE RAILS label

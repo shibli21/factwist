@@ -4,221 +4,230 @@
   0.81 s   -15.0 dB  sfx100v2_footstep_01.ogg  boots in step (hook)
   1.30 s   -15.0 dB  footstep_concrete_001.ogg  boots in step (hook)
   1.78 s   -15.0 dB  sfx100v2_footstep_01.ogg  boots in step (hook)
-  1.96 s   -14.0 dB  drop_002.ogg  BREAK STEP label
+  2.07 s   -14.0 dB  drop_002.ogg  BREAK STEP label
   2.27 s   -15.0 dB  footstep_concrete_003.ogg  boots in step (hook)
   2.75 s   -15.0 dB  footstep_concrete_003.ogg  boots in step (hook)
   3.24 s   -15.0 dB  footstep_concrete_003.ogg  boots in step (hook)
-  3.41 s   -21.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step on the planks
-  3.42 s   -14.0 dB  drop_001.ogg  ONLY ON BRIDGES label
-  3.42 s   -21.0 dB  footstep_wood_000.ogg  boots out of step on the planks
-  3.58 s   -21.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step on the planks
-  3.59 s   -21.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step on the planks
-  3.75 s   -21.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step on the planks
-  3.79 s   -21.0 dB  footstep_wood_001.ogg  boots out of step on the planks
-  3.87 s   -21.0 dB  footstep_wood_003.ogg  boots out of step on the planks
-  3.95 s   -21.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step on the planks
-  3.96 s   -21.0 dB  footstep_wood_000.ogg  boots out of step on the planks
-  3.98 s   -21.0 dB  footstep_wood_004.ogg  boots out of step on the planks
+  3.64 s   -21.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step on the planks
+  3.65 s   -14.0 dB  drop_001.ogg  ONLY ON BRIDGES label
+  3.65 s   -21.0 dB  footstep_wood_000.ogg  boots out of step on the planks
+  3.81 s   -21.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step on the planks
+  3.82 s   -21.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step on the planks
   3.98 s   -21.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step on the planks
-  4.03 s   -21.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step on the planks
-  4.12 s   -21.0 dB  footstep_wood_001.ogg  boots out of step on the planks
-  4.13 s   -15.0 dB  swish-9.wav  whip pan
-  4.15 s   -21.0 dB  sfx100v2_footstep_wood_03.ogg  boots out of step on the planks
-  4.22 s   -28.0 dB  birds-isaiah658_0.ogg  riverside birds
-  4.36 s   -14.0 dB  sfx100v2_footstep_02.ogg  boots in step
-  4.70 s   -15.0 dB  drop_003.ogg  1831 label
+  4.02 s   -21.0 dB  footstep_wood_001.ogg  boots out of step on the planks
+  4.10 s   -21.0 dB  footstep_wood_003.ogg  boots out of step on the planks
+  4.18 s   -21.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step on the planks
+  4.19 s   -21.0 dB  footstep_wood_000.ogg  boots out of step on the planks
+  4.21 s   -21.0 dB  footstep_wood_004.ogg  boots out of step on the planks
+  4.21 s   -21.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step on the planks
+  4.26 s   -21.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step on the planks
+  4.35 s   -21.0 dB  footstep_wood_001.ogg  boots out of step on the planks
+  4.38 s   -21.0 dB  sfx100v2_footstep_wood_03.ogg  boots out of step on the planks
+  4.42 s   -15.0 dB  swish-9.wav  whip pan
+  4.51 s   -28.0 dB  birds-isaiah658_0.ogg  riverside birds
   4.86 s   -14.0 dB  sfx100v2_footstep_02.ogg  boots in step
-  5.35 s   -14.0 dB  footstep_concrete_003.ogg  boots in step
-  5.60 s   -15.0 dB  drop_001.ogg  ABOUT 70 SOLDIERS label
-  5.85 s   -14.0 dB  footstep_concrete_001.ogg  boots in step
-  6.35 s   -14.0 dB  sfx100v2_footstep_01.ogg  boots in step
-  6.85 s   -14.0 dB  footstep_concrete_003.ogg  boots in step
-  7.35 s   -14.0 dB  sfx100v2_footstep_01.ogg  boots in step
-  7.85 s   -14.0 dB  sfx100v2_footstep_02.ogg  boots in step
-  8.35 s   -14.0 dB  footstep_concrete_001.ogg  boots in step
-  8.84 s   -14.0 dB  sfx100v2_footstep_01.ogg  boots in step
-  9.34 s   -14.0 dB  footstep_concrete_001.ogg  boots in step
-  9.84 s   -14.0 dB  footstep_concrete_003.ogg  boots in step
- 10.34 s   -14.0 dB  sfx100v2_footstep_02.ogg  boots in step
- 10.84 s   -14.0 dB  footstep_concrete_001.ogg  boots in step
+  5.02 s   -15.0 dB  drop_003.ogg  1831 label
+  5.35 s   -14.0 dB  sfx100v2_footstep_02.ogg  boots in step
+  5.85 s   -14.0 dB  footstep_concrete_003.ogg  boots in step
+  5.98 s   -15.0 dB  drop_001.ogg  ABOUT 70 SOLDIERS label
+  6.35 s   -14.0 dB  footstep_concrete_001.ogg  boots in step
+  6.85 s   -14.0 dB  sfx100v2_footstep_01.ogg  boots in step
+  7.35 s   -14.0 dB  footstep_concrete_003.ogg  boots in step
+  7.85 s   -14.0 dB  sfx100v2_footstep_01.ogg  boots in step
+  8.35 s   -14.0 dB  sfx100v2_footstep_02.ogg  boots in step
+  8.84 s   -14.0 dB  footstep_concrete_001.ogg  boots in step
+  9.34 s   -14.0 dB  sfx100v2_footstep_01.ogg  boots in step
+  9.84 s   -14.0 dB  footstep_concrete_001.ogg  boots in step
+ 10.34 s   -14.0 dB  footstep_concrete_003.ogg  boots in step
+ 10.84 s   -14.0 dB  sfx100v2_footstep_02.ogg  boots in step
  11.34 s   -14.0 dB  footstep_concrete_001.ogg  boots in step
- 11.60 s   -27.0 dB  loop_water_02.ogg  river under the bridge
- 11.84 s   -14.0 dB  footstep_concrete_003.ogg  boots in step
+ 11.84 s   -14.0 dB  footstep_concrete_001.ogg  boots in step
  12.33 s   -14.0 dB  footstep_concrete_003.ogg  boots in step
- 12.42 s   -16.0 dB  drop_002.ogg  RIVER IRWELL label
- 12.83 s   -14.0 dB  sfx100v2_footstep_01.ogg  boots in step
- 13.33 s   -14.0 dB  footstep_concrete_003.ogg  boots in step
- 13.83 s   -14.0 dB  sfx100v2_footstep_02.ogg  boots in step
- 14.33 s   -13.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step
- 14.34 s   -17.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step (second rank)
- 14.82 s   -14.0 dB  drop_004.ogg  IN STEP label
- 14.83 s   -13.0 dB  footstep_wood_002.ogg  boots in step
- 14.84 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step (second rank)
- 15.33 s   -13.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
- 15.34 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step (second rank)
- 15.82 s   -13.0 dB  footstep_wood_001.ogg  boots in step
- 15.84 s   -17.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step (second rank)
- 16.32 s   -13.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
+ 12.39 s   -27.0 dB  loop_water_02.ogg  river under the bridge
+ 12.83 s   -14.0 dB  footstep_concrete_003.ogg  boots in step
+ 13.27 s   -16.0 dB  drop_002.ogg  RIVER IRWELL label
+ 13.33 s   -14.0 dB  sfx100v2_footstep_01.ogg  boots in step
+ 13.83 s   -14.0 dB  footstep_concrete_003.ogg  boots in step
+ 14.33 s   -14.0 dB  sfx100v2_footstep_02.ogg  boots in step
+ 14.83 s   -14.0 dB  footstep_concrete_003.ogg  boots in step
+ 15.33 s   -13.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step
+ 15.34 s   -17.0 dB  footstep_wood_002.ogg  boots in step (second rank)
+ 15.82 s   -13.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step
+ 15.84 s   -14.0 dB  drop_004.ogg  IN STEP label
+ 15.84 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
+ 16.32 s   -13.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step
  16.34 s   -17.0 dB  footstep_wood_001.ogg  boots in step (second rank)
- 16.60 s    -2.0 dB  bridge-groan.mp3  reused (old version): bridge groan, quiet source
- 16.82 s   -13.0 dB  footstep_wood_002.ogg  boots in step
+ 16.82 s   -13.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step
  16.83 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
- 17.18 s   -15.0 dB  drop_003.ogg  BOUNCE label
- 17.32 s   -13.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step
- 17.33 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step (second rank)
- 17.82 s   -13.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step
- 17.83 s   -17.0 dB  footstep_wood_000.ogg  boots in step (second rank)
- 18.32 s   -13.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step
- 18.33 s   -17.0 dB  footstep_wood_000.ogg  boots in step (second rank)
- 18.82 s   -13.0 dB  footstep_wood_004.ogg  boots in step
- 18.83 s   -17.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step (second rank)
- 19.32 s   -13.0 dB  footstep_wood_002.ogg  boots in step
- 19.33 s   -17.0 dB  footstep_wood_002.ogg  boots in step (second rank)
- 19.81 s   -13.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
- 19.83 s   -17.0 dB  footstep_wood_003.ogg  boots in step (second rank)
- 20.31 s   -13.0 dB  footstep_wood_000.ogg  boots in step
- 20.32 s   -17.0 dB  footstep_wood_003.ogg  boots in step (second rank)
- 20.81 s   -13.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
- 20.82 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
+ 17.32 s   -13.0 dB  footstep_wood_001.ogg  boots in step
+ 17.33 s   -17.0 dB  footstep_wood_002.ogg  boots in step (second rank)
+ 17.72 s    -2.0 dB  bridge-groan.mp3  reused (old version): bridge groan, quiet source
+ 17.82 s   -13.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
+ 17.83 s   -17.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step (second rank)
+ 18.32 s   -13.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step
+ 18.33 s   -17.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step (second rank)
+ 18.35 s   -15.0 dB  drop_003.ogg  BOUNCE label
+ 18.82 s   -13.0 dB  footstep_wood_000.ogg  boots in step
+ 18.83 s   -17.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step (second rank)
+ 19.32 s   -13.0 dB  footstep_wood_000.ogg  boots in step
+ 19.33 s   -17.0 dB  footstep_wood_004.ogg  boots in step (second rank)
+ 19.81 s   -13.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step
+ 19.83 s   -17.0 dB  footstep_wood_002.ogg  boots in step (second rank)
+ 20.31 s   -13.0 dB  footstep_wood_002.ogg  boots in step
+ 20.32 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
+ 20.81 s   -13.0 dB  footstep_wood_003.ogg  boots in step
+ 20.82 s   -17.0 dB  footstep_wood_000.ogg  boots in step (second rank)
  21.31 s   -13.0 dB  footstep_wood_003.ogg  boots in step
- 21.32 s   -17.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step (second rank)
+ 21.32 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
  21.81 s   -13.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
- 21.82 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step (second rank)
- 21.95 s   -14.0 dB  ogalaughter_2.ogg  the others laugh
- 22.31 s   -13.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step
- 22.32 s   -17.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step (second rank)
- 22.81 s   -13.0 dB  footstep_wood_004.ogg  boots in step
- 22.82 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
- 23.30 s   -13.0 dB  footstep_wood_000.ogg  boots in step
- 23.32 s   -17.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step (second rank)
+ 21.82 s   -17.0 dB  footstep_wood_003.ogg  boots in step (second rank)
+ 22.31 s   -13.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step
+ 22.32 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
+ 22.81 s   -13.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step
+ 22.82 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step (second rank)
+ 23.30 s   -13.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step
+ 23.32 s   -17.0 dB  footstep_wood_004.ogg  boots in step (second rank)
+ 23.44 s   -14.0 dB  ogalaughter_2.ogg  the others laugh
  23.80 s   -13.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
- 23.81 s   -17.0 dB  footstep_wood_002.ogg  boots in step (second rank)
- 24.30 s   -13.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
+ 23.81 s   -17.0 dB  footstep_wood_000.ogg  boots in step (second rank)
+ 24.30 s   -13.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step
  24.31 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
- 24.80 s   -13.0 dB  footstep_wood_003.ogg  boots in step
- 24.81 s   -17.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step (second rank)
- 25.30 s   -13.0 dB  footstep_wood_000.ogg  boots in step
- 25.31 s   -17.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step (second rank)
- 25.75 s   -12.0 dB  whistle.mp3  reused (old version): whistling
- 25.80 s   -13.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step
- 25.81 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
- 26.30 s   -13.0 dB  footstep_wood_003.ogg  boots in step
- 26.31 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
- 26.79 s   -13.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step
- 26.81 s   -17.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step (second rank)
- 27.29 s   -13.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step
+ 24.80 s   -13.0 dB  footstep_wood_002.ogg  boots in step
+ 24.81 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
+ 25.30 s   -13.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
+ 25.31 s   -17.0 dB  footstep_wood_003.ogg  boots in step (second rank)
+ 25.80 s   -13.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step
+ 25.81 s   -17.0 dB  footstep_wood_000.ogg  boots in step (second rank)
+ 26.30 s   -13.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step
+ 26.31 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step (second rank)
+ 26.79 s   -13.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
+ 26.81 s   -17.0 dB  footstep_wood_003.ogg  boots in step (second rank)
+ 27.29 s   -13.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
  27.31 s   -17.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step (second rank)
- 27.70 s     4.0 dB  bridge-groan.mp3  reused: the groan grows
- 27.79 s   -10.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step
- 27.80 s   -14.0 dB  footstep_wood_000.ogg  boots in step (second rank)
- 28.29 s   -10.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
- 28.30 s   -14.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
- 28.79 s   -10.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step
- 28.80 s   -14.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step (second rank)
- 29.29 s   -10.0 dB  footstep_wood_000.ogg  boots in step
- 29.30 s   -14.0 dB  footstep_wood_003.ogg  boots in step (second rank)
- 29.79 s   -10.0 dB  footstep_wood_002.ogg  boots in step
- 29.80 s   -14.0 dB  drop_004.ogg  HIGHER label
- 29.80 s   -14.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
- 30.28 s   -10.0 dB  footstep_wood_002.ogg  boots in step
- 30.30 s   -14.0 dB  footstep_wood_001.ogg  boots in step (second rank)
+ 27.49 s   -12.0 dB  whistle.mp3  reused (old version): whistling
+ 27.79 s   -13.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step
+ 27.80 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step (second rank)
+ 28.29 s   -13.0 dB  sfx100v2_footstep_wood_02.ogg  boots in step
+ 28.30 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step (second rank)
+ 28.79 s   -13.0 dB  footstep_wood_000.ogg  boots in step
+ 28.80 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
+ 29.29 s   -13.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
+ 29.30 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step (second rank)
+ 29.58 s     4.0 dB  bridge-groan.mp3  reused: the groan grows
+ 29.79 s   -10.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step
+ 29.80 s   -14.0 dB  footstep_wood_000.ogg  boots in step (second rank)
+ 30.28 s   -10.0 dB  footstep_wood_003.ogg  boots in step
+ 30.30 s   -14.0 dB  footstep_wood_002.ogg  boots in step (second rank)
  30.78 s   -10.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
- 30.80 s   -14.0 dB  footstep_wood_004.ogg  boots in step (second rank)
- 31.15 s   -14.0 dB  sfx100v2_metal_02.ogg  hand on the hanger rod
- 31.28 s   -10.0 dB  footstep_wood_000.ogg  boots in step
- 31.29 s   -14.0 dB  footstep_wood_001.ogg  boots in step (second rank)
- 31.78 s   -10.0 dB  footstep_wood_001.ogg  boots in step
+ 30.80 s   -14.0 dB  footstep_wood_002.ogg  boots in step (second rank)
+ 31.28 s   -10.0 dB  footstep_wood_001.ogg  boots in step
+ 31.29 s   -14.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step (second rank)
+ 31.78 s   -10.0 dB  footstep_wood_004.ogg  boots in step
  31.79 s   -14.0 dB  footstep_wood_000.ogg  boots in step (second rank)
- 32.28 s   -10.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step
- 32.29 s   -14.0 dB  footstep_wood_000.ogg  boots in step (second rank)
- 32.62 s    -6.0 dB  sfx100v2_metal_hit_01.ogg  the bolt cracks
- 32.78 s   -10.0 dB  footstep_wood_004.ogg  boots in step
- 32.79 s   -14.0 dB  footstep_wood_003.ogg  boots in step (second rank)
- 33.28 s   -10.0 dB  footstep_wood_004.ogg  boots in step
- 33.29 s   -14.0 dB  footstep_wood_001.ogg  boots in step (second rank)
- 33.55 s    -3.0 dB  bolt-snap.mp3  reused (old version): bolt snaps
- 33.78 s   -10.0 dB  footstep_wood_002.ogg  boots in step
- 33.79 s   -14.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step (second rank)
- 34.05 s   -14.0 dB  drop_002.ogg  SNAP label
- 34.30 s    -9.0 dB  impactMetal_heavy_002.ogg  the loose back stay hits the ground
- 34.90 s   -10.0 dB  sfx100v2_wood_hit_02.ogg  deck lets go
- 35.40 s    -8.0 dB  impactPunch_heavy_000.ogg  the column comes down
- 35.50 s    -3.0 dB  deck-splash.mp3  reused (old version): deck and men into the river
- 35.56 s    -9.0 dB  splash_02.ogg  splashes
- 35.68 s    -9.0 dB  splash_03.ogg  splashes
- 35.80 s    -9.0 dB  splash_04.ogg  splashes
- 37.47 s   -19.0 dB  tick_002.ogg  metronome
- 37.78 s   -19.0 dB  tick_002.ogg  metronome
- 38.09 s   -19.0 dB  tick_002.ogg  metronome
- 38.40 s   -19.0 dB  tick_002.ogg  metronome
- 38.71 s   -19.0 dB  tick_002.ogg  metronome
- 38.88 s   -15.0 dB  drop_001.ogg  ITS BEAT label
- 39.02 s   -19.0 dB  tick_002.ogg  metronome
- 39.33 s   -19.0 dB  tick_002.ogg  metronome
- 39.64 s   -19.0 dB  tick_002.ogg  metronome
- 39.95 s   -19.0 dB  tick_002.ogg  metronome
- 40.26 s   -19.0 dB  tick_002.ogg  metronome
- 40.57 s   -19.0 dB  tick_002.ogg  metronome
- 40.88 s   -19.0 dB  tick_002.ogg  metronome
- 41.19 s   -13.0 dB  footstep_wood_004.ogg  boot print lands on the beat
- 41.19 s   -17.0 dB  tick_002.ogg  metronome
- 41.50 s   -17.0 dB  tick_002.ogg  metronome
- 41.52 s   -15.0 dB  drop_003.ogg  STEPS ON THE BEAT label
- 41.80 s   -13.0 dB  footstep_wood_001.ogg  boot print lands on the beat
- 41.81 s   -17.0 dB  tick_002.ogg  metronome
- 42.12 s   -17.0 dB  tick_002.ogg  metronome
- 42.42 s   -13.0 dB  footstep_wood_002.ogg  boot print lands on the beat
- 42.43 s   -17.0 dB  tick_002.ogg  metronome
- 42.74 s   -17.0 dB  tick_002.ogg  metronome
- 43.05 s   -17.0 dB  tick_002.ogg  metronome
- 43.36 s   -17.0 dB  tick_002.ogg  metronome
- 43.90 s   -14.0 dB  bookPlace1.ogg  a small push
- 44.00 s     2.0 dB  swing-creak.mp3  reused (old version): swing creak
- 45.50 s   -14.0 dB  bookPlace1.ogg  a small push
- 45.52 s   -15.0 dB  drop_002.ogg  TINY PUSH label
- 45.60 s     3.0 dB  swing-creak.mp3  reused (old version): swing creak
- 47.10 s   -14.0 dB  bookPlace1.ogg  a small push
- 47.20 s     4.0 dB  swing-creak.mp3  reused (old version): swing creak
- 47.30 s   -15.0 dB  drop_004.ogg  RIGHT MOMENT label
- 48.70 s   -14.0 dB  bookPlace1.ogg  a small push
- 48.80 s     5.0 dB  swing-creak.mp3  reused (old version): swing creak
- 48.82 s   -13.0 dB  confirmation_001.ogg  ALL ADDED UP label
- 49.22 s   -15.0 dB  swish-7.wav  whip pan
- 49.31 s   -24.0 dB  loop_water_01.ogg  men standing in the shallows
- 49.60 s   -16.0 dB  sfx100v2_footstep_wet_01.ogg  wading
- 49.94 s   -14.0 dB  confirmation_002.ogg  NOBODY DIED label
- 50.30 s   -17.0 dB  sfx100v2_footstep_wet_02.ogg  wading
- 50.70 s   -16.0 dB  bookFlip2.ogg  the lieutenant writes the rule
- 51.83 s   -28.0 dB  birds-isaiah658_0.ogg  barracks birds
- 51.86 s   -19.0 dB  footstep_wood_002.ogg  boots out of step
- 51.92 s   -19.0 dB  footstep_wood_001.ogg  boots out of step
- 52.04 s   -19.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step
- 52.08 s   -19.0 dB  footstep_wood_004.ogg  boots out of step
- 52.28 s   -19.0 dB  footstep_wood_004.ogg  boots out of step
- 52.36 s   -19.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step
- 52.45 s   -19.0 dB  sfx100v2_footstep_wood_03.ogg  boots out of step
- 52.60 s   -14.0 dB  drop_002.ogg  NEVER IN STEP label
- 52.64 s   -19.0 dB  footstep_wood_000.ogg  boots out of step
- 52.75 s   -19.0 dB  footstep_wood_002.ogg  boots out of step
- 52.76 s   -19.0 dB  footstep_wood_003.ogg  boots out of step
- 52.95 s   -19.0 dB  footstep_wood_001.ogg  boots out of step
- 53.07 s   -19.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step
- 53.43 s   -19.0 dB  footstep_wood_002.ogg  boots out of step
- 53.45 s   -19.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step
- 53.47 s   -19.0 dB  footstep_wood_004.ogg  boots out of step
- 53.62 s   -19.0 dB  sfx100v2_footstep_wood_01.ogg  boots out of step
- 53.86 s   -19.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step
- 53.96 s   -19.0 dB  footstep_wood_000.ogg  boots out of step
- 54.16 s   -19.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step
- 54.19 s   -19.0 dB  footstep_wood_002.ogg  boots out of step
- 54.21 s   -19.0 dB  sfx100v2_footstep_wood_01.ogg  boots out of step
- 54.26 s   -19.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step
- 54.27 s   -19.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step
- 54.48 s   -13.0 dB  confirmation_001.ogg  STAYS UP label
- 54.51 s   -19.0 dB  footstep_wood_004.ogg  boots out of step
- 54.77 s   -19.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step
- 54.83 s   -19.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step
- 54.98 s   -19.0 dB  footstep_wood_003.ogg  boots out of step
- 55.07 s   -19.0 dB  footstep_wood_004.ogg  boots out of step
- 55.29 s   -19.0 dB  footstep_wood_003.ogg  boots out of step
- 55.35 s   -19.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step
+ 31.84 s   -14.0 dB  drop_004.ogg  HIGHER label
+ 32.28 s   -10.0 dB  footstep_wood_001.ogg  boots in step
+ 32.29 s   -14.0 dB  footstep_wood_001.ogg  boots in step (second rank)
+ 32.78 s   -10.0 dB  footstep_wood_000.ogg  boots in step
+ 32.79 s   -14.0 dB  sfx100v2_footstep_wood_03.ogg  boots in step (second rank)
+ 33.27 s   -14.0 dB  sfx100v2_metal_02.ogg  hand on the hanger rod
+ 33.28 s   -10.0 dB  footstep_wood_000.ogg  boots in step
+ 33.29 s   -14.0 dB  footstep_wood_004.ogg  boots in step (second rank)
+ 33.78 s   -10.0 dB  footstep_wood_003.ogg  boots in step
+ 33.79 s   -14.0 dB  footstep_wood_004.ogg  boots in step (second rank)
+ 34.27 s   -10.0 dB  footstep_wood_001.ogg  boots in step
+ 34.29 s   -14.0 dB  footstep_wood_002.ogg  boots in step (second rank)
+ 34.77 s   -10.0 dB  sfx100v2_footstep_wood_01.ogg  boots in step
+ 34.78 s   -14.0 dB  footstep_wood_004.ogg  boots in step (second rank)
+ 34.85 s    -6.0 dB  sfx100v2_metal_hit_01.ogg  the bolt cracks
+ 35.27 s   -10.0 dB  footstep_wood_001.ogg  boots in step
+ 35.28 s   -14.0 dB  footstep_wood_002.ogg  boots in step (second rank)
+ 35.77 s   -10.0 dB  footstep_wood_002.ogg  boots in step
+ 35.78 s   -14.0 dB  footstep_wood_004.ogg  boots in step (second rank)
+ 35.87 s    -3.0 dB  bolt-snap.mp3  reused (old version): bolt snaps
+ 36.27 s   -10.0 dB  sfx100v2_footstep_wood_04.ogg  boots in step
+ 36.28 s   -14.0 dB  footstep_wood_002.ogg  boots in step (second rank)
+ 36.37 s   -14.0 dB  drop_002.ogg  SNAP label
+ 36.62 s    -9.0 dB  impactMetal_heavy_002.ogg  the loose back stay hits the ground
+ 37.26 s   -10.0 dB  sfx100v2_wood_hit_02.ogg  deck lets go
+ 37.80 s    -8.0 dB  impactPunch_heavy_000.ogg  the column comes down
+ 37.90 s    -3.0 dB  deck-splash.mp3  reused (old version): deck and men into the river
+ 37.97 s    -9.0 dB  splash_02.ogg  splashes
+ 38.10 s    -9.0 dB  splash_03.ogg  splashes
+ 38.23 s    -9.0 dB  splash_04.ogg  splashes
+ 39.98 s   -13.0 dB  tick_002.ogg  metronome
+ 40.29 s   -13.0 dB  tick_002.ogg  metronome
+ 40.60 s   -13.0 dB  tick_002.ogg  metronome
+ 40.91 s   -13.0 dB  tick_002.ogg  metronome
+ 41.22 s   -13.0 dB  tick_002.ogg  metronome
+ 41.53 s   -13.0 dB  tick_002.ogg  metronome
+ 41.54 s   -15.0 dB  drop_001.ogg  ITS BEAT label
+ 41.84 s   -13.0 dB  tick_002.ogg  metronome
+ 42.15 s   -13.0 dB  tick_002.ogg  metronome
+ 42.46 s   -13.0 dB  tick_002.ogg  metronome
+ 42.77 s   -13.0 dB  tick_002.ogg  metronome
+ 43.08 s   -13.0 dB  tick_002.ogg  metronome
+ 43.39 s   -13.0 dB  tick_002.ogg  metronome
+ 43.70 s   -13.0 dB  tick_002.ogg  metronome
+ 44.01 s   -11.0 dB  tick_002.ogg  metronome
+ 44.31 s   -13.0 dB  footstep_wood_004.ogg  boot print lands on the beat
+ 44.32 s   -11.0 dB  tick_002.ogg  metronome
+ 44.36 s   -15.0 dB  drop_003.ogg  STEPS ON THE BEAT label
+ 44.63 s   -11.0 dB  tick_002.ogg  metronome
+ 44.93 s   -13.0 dB  footstep_wood_004.ogg  boot print lands on the beat
+ 44.94 s   -11.0 dB  tick_002.ogg  metronome
+ 45.25 s   -11.0 dB  tick_002.ogg  metronome
+ 45.55 s   -13.0 dB  sfx100v2_footstep_wood_03.ogg  boot print lands on the beat
+ 45.56 s   -11.0 dB  tick_002.ogg  metronome
+ 45.87 s   -11.0 dB  tick_002.ogg  metronome
+ 46.17 s   -13.0 dB  sfx100v2_footstep_wood_01.ogg  boot print lands on the beat
+ 46.18 s   -11.0 dB  tick_002.ogg  metronome
+ 46.87 s   -14.0 dB  bookPlace1.ogg  a small push
+ 46.97 s     2.0 dB  swing-creak.mp3  reused (old version): swing creak
+ 48.57 s   -14.0 dB  bookPlace1.ogg  a small push
+ 48.64 s   -15.0 dB  drop_002.ogg  TINY PUSH label
+ 48.67 s     3.0 dB  swing-creak.mp3  reused (old version): swing creak
+ 50.27 s   -14.0 dB  bookPlace1.ogg  a small push
+ 50.37 s     4.0 dB  swing-creak.mp3  reused (old version): swing creak
+ 50.53 s   -15.0 dB  drop_004.ogg  RIGHT MOMENT label
+ 51.97 s   -14.0 dB  bookPlace1.ogg  a small push
+ 52.07 s     5.0 dB  swing-creak.mp3  reused (old version): swing creak
+ 52.17 s   -13.0 dB  confirmation_001.ogg  ALL ADDED UP label
+ 52.60 s   -15.0 dB  swish-7.wav  whip pan
+ 52.69 s   -24.0 dB  loop_water_01.ogg  men standing in the shallows
+ 52.96 s   -16.0 dB  sfx100v2_footstep_wet_01.ogg  wading
+ 53.36 s   -14.0 dB  confirmation_002.ogg  NOBODY DIED label
+ 53.70 s   -17.0 dB  sfx100v2_footstep_wet_02.ogg  wading
+ 54.17 s   -16.0 dB  bookFlip2.ogg  the lieutenant writes the rule
+ 55.38 s   -28.0 dB  birds-isaiah658_0.ogg  barracks birds
+ 55.41 s   -19.0 dB  footstep_wood_002.ogg  boots out of step
+ 55.51 s   -19.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step
+ 55.59 s   -19.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step
+ 55.63 s   -19.0 dB  footstep_wood_004.ogg  boots out of step
+ 55.83 s   -19.0 dB  footstep_wood_004.ogg  boots out of step
+ 55.91 s   -19.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step
+ 56.00 s   -19.0 dB  sfx100v2_footstep_wood_03.ogg  boots out of step
+ 56.19 s   -19.0 dB  footstep_wood_000.ogg  boots out of step
+ 56.20 s   -14.0 dB  drop_002.ogg  NEVER IN STEP label
+ 56.31 s   -19.0 dB  footstep_wood_003.ogg  boots out of step
+ 56.50 s   -19.0 dB  footstep_wood_000.ogg  boots out of step
+ 56.50 s   -19.0 dB  footstep_wood_001.ogg  boots out of step
+ 56.63 s   -19.0 dB  footstep_wood_003.ogg  boots out of step
+ 56.90 s   -19.0 dB  sfx100v2_footstep_wood_01.ogg  boots out of step
+ 56.98 s   -19.0 dB  footstep_wood_002.ogg  boots out of step
+ 57.00 s   -19.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step
+ 57.09 s   -19.0 dB  sfx100v2_footstep_wood_03.ogg  boots out of step
+ 57.41 s   -19.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step
+ 57.44 s   -19.0 dB  footstep_wood_003.ogg  boots out of step
+ 57.51 s   -19.0 dB  footstep_wood_000.ogg  boots out of step
+ 57.71 s   -19.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step
+ 57.76 s   -19.0 dB  sfx100v2_footstep_wood_01.ogg  boots out of step
+ 57.81 s   -19.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step
+ 57.82 s   -19.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step
+ 58.06 s   -19.0 dB  footstep_wood_004.ogg  boots out of step
+ 58.21 s   -13.0 dB  confirmation_001.ogg  STAYS UP label
+ 58.32 s   -19.0 dB  sfx100v2_footstep_wood_02.ogg  boots out of step
+ 58.38 s   -19.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step
+ 58.53 s   -19.0 dB  footstep_wood_003.ogg  boots out of step
+ 58.62 s   -19.0 dB  footstep_wood_004.ogg  boots out of step
+ 58.84 s   -19.0 dB  footstep_wood_003.ogg  boots out of step
+ 58.90 s   -19.0 dB  sfx100v2_footstep_wood_04.ogg  boots out of step

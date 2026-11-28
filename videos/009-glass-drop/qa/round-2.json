@@ -1,0 +1,212 @@
+{
+  "video": "009-glass-drop",
+  "round": 2,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 179,
+  "attempt": 1,
+  "audio_notes": "Fast, clear Fenrir narration matches the script with no garbled words. Suspense music stays balanced under the voice and rises cleanly at the bursts. Hammer clangs, tail snap, water quench, and whip swishes land on beat.",
+  "flights": [
+    {
+      "enhancements": [
+        "Add subtle dust motes catching the warm court light above the anvil before the strike."
+      ],
+      "flight": "s1",
+      "note": "Strong hook: strong man's face and helmet are fully framed from t=0, hammer strike and spark burst land on beat, and stung-hand reaction reads clearly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Have the king tilt the glass drop slightly as he inspects it so specular highlights glide across the curved bulb.",
+        "Add subtle background chatter reactions from two court guards flanking the throne dais."
+      ],
+      "flight": "s2",
+      "note": "Good carpet push and king inspection framing; glass drop head is now inside the frame, but the HEAD and TAIL pills still stack and overlap at 11.5 s.",
+      "scene_prompt": "Continuous push flight along the court red carpet from 2.52 s to 11.94 s. Camera starts behind Rupert walking up the carpet carrying a velvet cushion with two clear glass drops (1660 pill pops up top-right at 3.2 s). Rupert stops in profile at the dais step so the lens line to King Charles II on the throne remains clear. King takes one drop at 7.36 s and holds it up to his right-hand side (frame-left) at eye level, whole drop clearly inside the frame. Place the HEAD pill to the left of the round bulb at 10.0 s and the TAIL pill well above and to the upper-left pointing at the thin tapered tail at 11.2 s so the two pills never touch or overlap. Warm court lighting with glossy floor reflections and subtle woodwind/strings suspense bed.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a brass quill stand and rolled parchment scrolls on the left side of the green baize table to enrich foreground depth.",
+        "Have the left fellow adjust his monocle or squint closer at 14.5 s as sweat drops appear."
+      ],
+      "flight": "s3",
+      "note": "Casket reveal and Royal Society sign read well at 13.5-15.0 s, but the left fellow's wig is clipped at the top edge at 12.0-12.5 s and a foreground fellow's grey wig sweeps across the left frame at 13.0 s.",
+      "scene_prompt": "Continuous pull-back flight in the Royal Society chamber from 11.94 s to 15.58 s. Start slightly wider and higher (pull-back start around y=1.18, z further back by 0.35 m) on the closed wooden casket on the green baize table so both seated fellows' full white/brown wigs remain completely inside the top frame edge at 12.0-12.5 s. Remove or reposition any foreground fellow from the left camera corridor so no wig passes across the lens at 13.0 s. As the casket lid opens on 'sent some' (13.5 s) revealing the glass drops on velvet, pull straight back along the lens axis to frame both fellows sweating and scratching their heads beneath the full ROYAL SOCIETY wall sign at 14.0-15.5 s. Soft library lamplight, crisp parchment and brass props, and soft wood-creak on lid open.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Keep the strong man's slight chest heave and sweat sheen visible during his embarrassed pause at 24.0 s."
+      ],
+      "flight": "s4",
+      "note": "Dynamic 19-second continuous flight: mockery, three escalating hammer blows, laughing court, red-faced rage, Rupert's pinch and burst, and the strong man's shocked reaction all land cleanly on beat.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add rising steam wisps above the water jar rim at 37.5-39.0 s as the molten drop quenches.",
+        "Add subtle glowing embers pulsing inside the brick furnace mouth in the background."
+      ],
+      "flight": "s5",
+      "note": "Atmospheric glasshouse quench with clear drip, splash, and SKIN SETS pill, but the COLD WATER pill shrinks to an unreadable speck at 39.0 s as the camera pushes past its anchor.",
+      "scene_prompt": "Continuous push-in flight in the brick glasshouse from 34.96 s to 40.63 s. Start framing the glassmaker in overalls on the left holding the iron blowpipe with a glowing molten drop above a clear cylindrical jar of cold water on a wooden stool, brick furnace glowing behind. At 36.94 s the drop detaches and splashes into the water at 37.17 s with steam and bubbles. Keep pushing smoothly toward the submerged drop; anchor the COLD WATER pill in screen-space or give it a constant camera-relative scale/late anchor so it stays full-sized and readable from 38.0 to 39.2 s instead of shrinking past the camera, then fade it out cleanly before SKIN SETS pops up bottom-right at 39.5 s as the outer glass turns clear around the glowing core. Warm furnace glow contrasting with cool water rim light; crisp hiss and plop SFX at 37.17 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add faint concentric stress-wave ripples radiating from the tail snap down the drop at 53.5-54.8 s.",
+        "Add a subtle glass-tinkle shimmer under the rising suspense music as the rainbow stress bands appear at 45.5 s."
+      ],
+      "flight": "s6",
+      "note": "Strong cutaway visual and 4,000 MPH burst, but HARD SHELL overlaps HOT CORE at 44.0-45.5 s, 50 TONS / SQ INCH clips at the top-right at 48.5 s, and the scholar is half-clipped on the right edge at 51.5-53.5 s.",
+      "scene_prompt": "Continuous flight around the giant cutaway glass drop on its blue pedestal from 40.63 s to 56.28 s. Start on the glowing head with HOT CORE anchored near the upper bulb (41.5-43.5 s), then fade or offset HOT CORE to the left side before HARD SHELL pops up on the right shell wall at 44.0 s so the two pills never overlap. Pull out as blue inward-pressing arrows and rainbow stress bands appear; anchor 50 TONS / SQ INCH lower (around 22% from top, centered above the bulb shoulder) or fade it out by 48.2 s so it never clips at the top-right edge at 48.5 s. Push toward the lower-right shell for the blocked crack and CAN'T OPEN pill (50.0 s), then pull far out and up to frame the full drop and tail with WEAK POINT at 52.0 s. Position the scholar further left (around x=1.05) or pull the wide framing slightly further back so his full head, glasses, and pointing hand are completely inside the right frame at 51.5-53.5 s. At 53.5 s the tail snaps and white crack fronts race down to the head, shattering into sparkling fragments and smoke with 4,000 MPH centered cleanly at 55.0 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a tiny glint on the fresh glass drop as Rupert holds it aloft at 58.0 s."
+      ],
+      "flight": "s7",
+      "note": "Clean payoff: pull-back reveals the hammer and powder on the anvil, Rupert holding a fresh drop with full head in frame, laughing courtiers, and the beaten strong man in profile at bottom-left.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s1",
+      "idea": "Add a brief metallic ring tail to the hammer bounce at 1.8 s to accentuate the strong man shaking his stung hand."
+    },
+    {
+      "flight": "s6",
+      "idea": "Pulse the inward blue arrows slightly in sync with the 50 TONS / SQ INCH beat at 46.5-48.0 s."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r2-1",
+      "category": "picture",
+      "end_s": 11.8,
+      "fix": "Move the TAIL pill anchor up and left to point at the upper tapered tail tip (above the bulb) and offset HEAD slightly lower-left so the two pills have at least 40 px vertical separation at 11.2-11.8 s.",
+      "flight": "s2",
+      "previous_id": "r1-2",
+      "problem": "While describing the fat round head and long thin tail, the glass drop's round head is cropped off the left edge of the frame and the HEAD and TAIL pills stack on top of each other at the left border.",
+      "severity": "high",
+      "time_s": 10
+    },
+    {
+      "id": "r2-2",
+      "category": "picture",
+      "end_s": 13.3,
+      "fix": "Raise the s3 camera start height by ~0.15 m and start 0.35 m further back so the left fellow's white wig is unclipped at 12.0-12.5 s, and move the foreground left fellow out of the camera pull-back corridor so his grey wig does not cross the frame at 13.0 s.",
+      "flight": "s3",
+      "previous_id": "r1-3",
+      "problem": "At 12.00-12.50 s the fellow's wig is clipped at the top edge, and at 13.00 s a foreground fellow's grey wig swings across the left side of the frame during the pull-back.",
+      "severity": "medium",
+      "time_s": 12
+    },
+    {
+      "id": "r2-3",
+      "category": "labels",
+      "end_s": 39.2,
+      "fix": "Lock COLD WATER pill scale in screen space (or move its anchor further back / fade it out by 38.7 s) so it stays readable at 38.0-39.0 s instead of shrinking to a speck at 39.0 s.",
+      "flight": "s5",
+      "previous_id": "r1-7",
+      "problem": "The COLD WATER pill sits at the very bottom-left edge at 38.00-38.50 s and shrinks to an unreadable speck at 39.00 s as the camera pushes past its anchor.",
+      "severity": "medium",
+      "time_s": 38
+    },
+    {
+      "id": "r2-4",
+      "category": "labels",
+      "end_s": 45.6,
+      "fix": "Fade out HOT CORE at 43.8 s before HARD SHELL appears at 44.0 s, or shift HOT CORE to the left side of the core and HARD SHELL to the right outer shell so they do not overlap.",
+      "flight": "s6",
+      "problem": "HARD SHELL pill pops up directly on top of HOT CORE at 44.0-45.5 s, covering the word CORE.",
+      "severity": "medium",
+      "time_s": 44
+    },
+    {
+      "id": "r2-5",
+      "category": "labels",
+      "end_s": 48.8,
+      "fix": "Fade out the 50 TONS / SQ INCH pill by 48.2 s or anchor it slightly lower so it does not clip off the top-right edge of the frame at 48.5 s.",
+      "flight": "s6",
+      "problem": "50 TONS / SQ INCH pill clips off the top-right edge of the frame at 48.5 s as the camera pushes down toward the bulb.",
+      "severity": "low",
+      "time_s": 48.5
+    },
+    {
+      "id": "r2-6",
+      "category": "picture",
+      "end_s": 53.6,
+      "fix": "Move the scholar in s6 ~0.35 m left (from x=1.4 to ~1.05) or widen the wide-shot pull-back at 51.5-53.5 s so his full head, both glasses lenses, and arm stay inside the right frame edge.",
+      "flight": "s6",
+      "previous_id": "r1-8",
+      "problem": "The scholar on the right is half-clipped by the right edge of the frame, leaving only a sliver of his glasses and arm visible.",
+      "severity": "medium",
+      "time_s": 51.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r1-1",
+      "note": "Strong man's helmet and face are fully inside the frame from 0.00 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-2",
+      "note": "Glass drop head is now inside the frame, but HEAD and TAIL pills still stack and overlap at 11.5 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-3",
+      "note": "Left fellow's wig is still clipped at 12.0-12.5 s and the foreground grey wig still crosses the left frame at 13.0 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-4",
+      "note": "Duplicate ROYAL SOCIETY pill was removed; only the wall sign remains.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-5",
+      "note": "Strong man's face remains clean and unblocked when glancing at 23.5-25.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-6",
+      "note": "Rupert no longer blocks the strong man's shocked face during the 33-34.5 s reaction.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-7",
+      "note": "COLD WATER is centered mid-jar at 38.0-38.5 s, but still shrinks to an unreadable speck at 39.0 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-8",
+      "note": "Scholar moved to 51.5-53.5 s but is still half-clipped on the right edge of the frame.",
+      "status": "still"
+    },
+    {
+      "id": "r1-9",
+      "note": "HOT CORE, HARD SHELL, and 50 TONS / SQ INCH pills are now above the 69% caption zone.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-10",
+      "note": "Rupert's head is whole at 56.5 s and the strong man's profile face is visible at bottom-left.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "If you hit this glass drop with a hammer, the hammer loses.",
+    "last_sentence_heard": "It can stop a hammer, and dies to a pinch.",
+    "sheet1_top_left_tile": "00:00:00.000 s1: Strong man in red uniform and metal helmet with black mustache stands behind an anvil holding a glass drop, caption 'If you' below his mustache, king on throne in background right."
+  },
+  "summary": "Four round-1 issues remain (s2 HEAD/TAIL overlap, s3 clipped/passing wigs, s5 shrinking COLD WATER pill, s6 clipped scholar), plus s6 HOT CORE/HARD SHELL overlap and 50 TONS clipping. Narration, SFX, music, s1, s4, and s7 are strong.",
+  "verdict": "fix"
+}

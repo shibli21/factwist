@@ -164,17 +164,19 @@ export function buildPantheon() {
   const dust = puffs();
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], 0.04, e.pos[2]], { count: 2, size: 0.2, color: '#b8b0a6', life: 0.5, spread: 0.18, opacity: 0.25, seed: Math.round(e.t * 100) });
-  const stars = glint([{ at: [6, topY - 0.6, RZ + 9.5], size: 1.6, t0: 8.28 }, { at: [0, topY + 0.1, RZ + 2.7], size: 1.4, t0: 9.5 }, { at: [FX, 10.15, FZ], size: 0.8, t0: 6.58 }]);
+  const stars = glint([{ at: [6, topY - 0.6, RZ + 9.5], size: 1.6, t0: 8.54 }, { at: [0, topY + 0.1, RZ + 2.7], size: 1.4, t0: 9.8 }, { at: [FX, 10.15, FZ], size: 0.8, t0: 6.77 }]);
   g.add(stars.g);
   timed.push((t) => { dust.update(t); stars.update(t); jets.forEach((j) => j.update(t)); });
 
   const shots = [
     // ONE flight: from the fountain, up past the pediment, over the dome, round its eye
     { name: 'pantheon: the largest concrete dome, no steel, 1,900 years', from: CUT.s2, to: CUT.s3, in: 'whip', dir: 1, mood: SUN, shadow: 45, hazeD: 0.0035,
+      // depth plan: tourists and fountain near, the portico middle, the dome far; the camera stays on the axis (x about 0),
+      // pushes toward the dome and climbs over it, so the push passes all three
       T: [CUT.s2, W.largest, W.dome + 0.2, W.steel, W.y1900, CUT.s3],
-      pos: [[4.2, 1.7, 41.5], [10, 7, 40], [28, 22, 30], [24, 46, 16], [6, 56, 12], [-8, 58, 8]],
-      look: [[-0.5, 4.5, 25], [0, 12, 4], [0, 17, -12], [0, 22, RZ], [0, 22, RZ], [0, 22, RZ]],
-      fov: [40, 42, 42, 40, 40, 40], focus: [7.5, 36, 45, 40, 42, 43], K: [80, 60, 50, 40, 40, 40], band: 0.02 },
+      pos: [[2.6, 2.0, 49], [2.2, 3.0, 45], [1.2, 8, 38], [0.6, 22, 30], [0.3, 38, 18], [0, 44, 5]],
+      look: [[0.3, 5.0, 22], [0.2, 6.5, 16], [0, 13, 0], [0, 24, -12], [0, 27, -14], [0, 28, -15]],
+      fov: [46, 44, 42, 40, 40, 40], focus: [20, 38, 44, 38, 26, 18], K: [80, 60, 50, 40, 40, 40], pace: 'push', band: 0.02 },
   ];
   const labels = [
     ['NO STEEL', { at: [0, topY + 3.2, RZ], from: W.steel, to: W.stood, rim: '#ff6b5a', icon: 'x', size: 0.052 }],

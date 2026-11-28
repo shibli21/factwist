@@ -2,36 +2,38 @@
 
 Factwist video 013, remade on 2026-11-26 in the Glossy Toy look (the Painted Cel version and its build files were deleted; `out/final.mp4` is still the old version until the central render replaces it). Format: mocked maker (the doubted expert). Hook formula: the baffling act. 201 words (`voiceover.txt`, script version 2, the former `voiceover.v2.txt`, locked). Narration: the locked Fenrir style (preset `fenrir`), one request. Title is 34 characters.
 
-Status: locked. Narration made 2026-11-26 in the Fenrir style: 51.18 s from first word to last (237 wpm, above the 215 to 220 house pace; kept, the narration is locked); video 51.93 s (1558 frames at 30 fps). `W` and `CUT` in `timing.json` are the real word times from `sentence_times.json` (the script's words aligned to the transcript; where the transcriber wrote a number or misheard a word, the time is interpolated between its matched neighbours: cholera x2, Soho, five hundred, ten, Doctor, dead, seventy, five hundred and thirty-five, sat). The transcriber wrote "collar" for "cholera" both times; nobody has listened to check the take says "cholera".
+Status: locked words. Re-paced and finished 2026-11-28 to the current pipeline (`docs/finish-brief.md`): the narration is the house pace (54.34 s from first word to last, video 55.10 s, 1653 frames at 30 fps; the old take was 51.18 s: its times are in `audio/sentence_times.before-repace.json`), every flight re-staged as one push along the lens (`ricks-camera`), cast and props on the ground, joins cut to Ricks Clips' (hard cuts, three whips, one white flash into 1855). `W` and `CUT` in `timing.json` are the word times from `sentence_times.json` moved by `engine/tools/retime.py`. `wordcheck.py` (93.6%): the transcriber writes "collar" for "cholera" (twice), "so ho" for Soho, "debt" for "dead" and "babies" for "baby's"; nobody has listened to check the take says "cholera", "dead" and "baby's" (the last one is the only one that could be a real change of word: the narration may say "babies'").
+
+Decisions made while building (2026-11-28): the door at which Snow asks is **No. 40** (the house behind the pump, the one the reveal's mother lives in), not No. 39, so that the door and the pump share one lens line and the flight needs no swing; the cutaway of the well stands **behind** the model table (x = 0, z = -4.2) instead of beside it, so the reveal is one push over the model onto it; the white flash is kept only for the jump to 1855 (flight 10); whips at 13.18 (map room to street), 29.43 (street to brewery) and 39.2 (workhouse to the cutaway map room); every other join is a hard cut.
 
 ## Beats (real times from `sentence_times.json`)
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 3.70 | He asked the parish to take the handle off a water pump, in the middle of a cholera outbreak. | 1 street, the pump |
-| Setup and stakes | 4.04 to 12.26 | You see, in 1854, cholera struck Soho in London. Around one street corner, more than five hundred people died in ten days. Doctors blamed bad air. | 2 map room, the model of Soho |
-| The odd idea | 12.54 to 18.42 | Doctor John Snow blamed the water. He went house to house with a list of the dead. Nearly all lived near one pump, on Broad Street. | 3 street, door to door |
-| Mockery | 18.60 to 22.36 | So he told the parish board to shut it. They didn't believe him. Everyone knew it was the air. | 4 vestry |
-| Turn | 22.64 to 27.72 | But the next day, the handle came off anyway. Snow admitted the outbreak was already fading. So he kept looking for proof. | 5 street, the handle comes off |
-| Escalation (proof 1) | 27.72 to 32.52 | A brewery near the pump had over seventy workers. They drank beer, not water, and not one died. | 6 brewery |
-| Escalation (proof 2) | 32.78 to 36.76 | The workhouse nearby had its own well. Of five hundred and thirty-five people, only five died. | 7 workhouse yard |
-| Twist and reveal | 37.08 to 45.02 | Months later, the parish dug beside the well. Less than three feet away sat a leaking cesspool. Into it, a mother had poured the water from her sick baby's nappies. | 8 map room: the map, then the cutaway |
-| Denial | 45.40 to 49.24 | The government's health board studied it all, and wrote: we see no reason to adopt this belief. | 9 board of health |
-| Last line | 49.48 to 51.18 | They took his advice, but never his reason. | 10 street, the pump with no handle |
+| Hook | 0.00 to 3.9 | He asked the parish to take the handle off a water pump, in the middle of a cholera outbreak. | 1 street, the pump |
+| Setup and stakes | 4.29 to 13.0 | You see, in 1854, cholera struck Soho in London. Around one street corner, more than five hundred people died in ten days. Doctors blamed bad air. | 2 map room, the model of Soho |
+| The odd idea | 13.28 to 19.54 | Doctor John Snow blamed the water. He went house to house with a list of the dead. Nearly all lived near one pump, on Broad Street. | 3 street, door to door |
+| Mockery | 19.72 to 23.72 | So he told the parish board to shut it. They didn't believe him. Everyone knew it was the air. | 4 vestry |
+| Turn | 24.06 to 29.46 | But the next day, the handle came off anyway. Snow admitted the outbreak was already fading. So he kept looking for proof. | 5 street, the handle comes off |
+| Escalation (proof 1) | 29.46 to 34.54 | A brewery near the pump had over seventy workers. They drank beer, not water, and not one died. | 6 brewery |
+| Escalation (proof 2) | 34.82 to 39.02 | The workhouse nearby had its own well. Of five hundred and thirty-five people, only five died. | 7 workhouse yard |
+| Twist and reveal | 39.36 to 47.82 | Months later, the parish dug beside the well. Less than three feet away sat a leaking cesspool. Into it, a mother had poured the water from her sick baby's nappies. | 8 map room: the cutaway behind the model |
+| Denial | 48.2 to 52.28 | The government's health board studied it all, and wrote: we see no reason to adopt this belief. | 9 board of health |
+| Last line | 52.5 to 54.34 | They took his advice, but never his reason. | 10 street, the pump with no handle |
 
-`W` keys and the word each is tied to (index in `voiceover.txt`, from 0), for retiming in phase 2: asked 1, handle 7, pump 11, cholera 17, youSee 19, y1854 22, soho 25, london 27, corner 31, fiveHundred 34, died 37, tenDays 39, doctors 41, badAir 43 ("bad"), doctor 45, snow 47, water 50, house 53, list 58, dead 61, nearly 62, pump2 67, broad 69, told 73, board 76, shut 78, believe 82, everyone 84, air 89, nextDay 92, handle2 95, off 97, admitted 100, fading 105, kept 108, proof 111, brewery 113, seventy 119, beer 123, water2 125, notOne 127 (the second "not"), died2 129, workhouse 131, own 135, well 136, n535 138 ("five" of five hundred and thirty-five), onlyFive 143 ("only"), died3 145, months 146, dug 150, well2 153, three 156, feet 157, leaking 161, cesspool 162, mother 166, poured 168, nappies 175, government 177, board2 179, studied 180, wrote 184, noReason 187 ("no"), adopt 190, belief 192, took 194, advice 196, never 198, reason 200. Each `CUT.sN` sits in the middle of the gap before the first word of its flight (words 19, 45, 71, 90, 112, 130, 146, 176, 193): 3.87, 12.41, 18.51, 22.50, 27.72 (no gap; the transcriber gives "proof" and "A" the same time), 32.65, 36.92, 45.21, 49.36; end 51.93.
+`W` keys (the word each is tied to, index in `voiceover.txt` from 0): asked 1, handle 7, pump 11, cholera 17, youSee 19, y1854 22, soho 25, london 27, corner 31, fiveHundred 34, died 37, tenDays 39, doctors 41, badAir 43, doctor 45, snow 47, water 50, house 53, list 58, dead 61, nearly 62, pump2 67, broad 69, told 73, board 76, shut 78, believe 82, everyone 84, air 89, nextDay 92, handle2 95, off 97, admitted 100, fading 105, kept 108, proof 111, brewery 113, seventy 119, beer 123, water2 125, notOne 127, died2 129, workhouse 131, own 135, well 136, n535 138, onlyFive 143, died3 145, months 146, dug 150, well2 153, three 156, feet 157, leaking 161, cesspool 162, mother 166, poured 168, nappies 175, government 177, board2 179, studied 180, wrote 184, noReason 187, adopt 190, belief 192, took 194, advice 196, never 198, reason 200. `CUT.sN` sits in the gap before the first word of flight N: 0.00, 4.11, 13.18, 19.65, 23.89, 29.43, 34.67, 39.20, 48.00, 52.41; end 55.10.
 
 ## Rulebook check
 
 - Hook: 19 words, a concrete baffling act ("take the handle off a water pump" in an epidemic), first word at 0.0 s, no intro.
-- "You see," opens the setup at 4.0 s; stakes (500 dead in ten days) by 10.8 s.
-- Doubters: the doctors' bad air (11.3 s), then the parish board's disbelief (22 s); both documented, the words dramatised.
+- "You see," opens the setup at 4.0 s; stakes (500 dead in ten days) by 11.3 s.
+- Doubters: the doctors' bad air (12.7 s), then the parish board's disbelief (22 s); both documented, the words dramatised.
 - Turn at about 25 s (the handle comes off anyway), with the honest catch that the outbreak was already fading.
 - Escalation: two proofs, each a picture (beer drinkers, a private well).
-- Twist and mechanism reveal in the last third (from 37.1 s of 51.9): the cutaway of the pump, its well and the leaking cesspool beside it, with the drain the mother's pail emptied into.
-- Last line: 8 words, ending 0.75 s before the video does. No outro, no call to action.
-- 201 words (target 210 to 230; the script was locked short), 51.9 s: under the 55 to 70 s target because the take ran at 237 wpm.
-- 10 place visits (target 6 to 10), 9 joins (target 8 to 12). Places: street (4 visits), map room (2), vestry, brewery, workhouse, board of health.
+- Twist and mechanism reveal in the last third (from 39.4 s of 55.1): the cutaway of the pump, its well and the leaking cesspool beside it, with the drain the mother's pail emptied into.
+- Last line: 8 words, ending 0.76 s before the video does. No outro, no call to action.
+- 201 words (target 210 to 230; the script was locked short), 55.1 s (54.34 s of speech, about 222 wpm, the house pace): inside the 55 to 70 s target.
+- 10 place visits (target 6 to 10), 9 joins (target 8 to 12): 5 hard cuts, 3 whips, 1 flash. Places: street (4 visits), map room (2), vestry, brewery, workhouse, board of health.
 - Title: "The Doctor Who Blamed a Water Pump", 34 characters.
 
 ## Fact map
@@ -72,22 +74,22 @@ Checked 2026-11-26 on the UCLA John Snow site (which reproduces Part 2 of Snow's
 - **"The government's health board... wrote":** the General Board of Health's Committee for Scientific Inquiries, 1855. The page on screen reads "AFTER CAREFUL INQUIRY, WE SEE NO REASON TO ADOPT THIS BELIEF."; the pill `REJECTED` is our summary.
 - Dramatised: the vestryman shaking his head at the pump, the guardians laughing, the chairman pointing at "the air", the doctors with handkerchiefs, the matron and the brewers' cheer. Signs `BROAD STREET`, `CAMBRIDGE STREET`, `NOTICE CHOLERA`, `BOARD OF HEALTH · AVOID BAD AIR`, `PARISH OF ST JAMES · BOARD OF GUARDIANS`, `LION BREWERY · HUGGINS & CO`, `ST JAMES'S WORKHOUSE · POLAND STREET`, `GENERAL BOARD OF HEALTH`, `SOHO · 1854`, `40 BROAD STREET` and pills `CHOLERA`, `DR JOHN SNOW`, `BROAD STREET PUMP`, `7 SEPTEMBER 1854`, `SHUT THE PUMP`, `IT'S THE AIR`, `8 SEPTEMBER 1854`, `ALREADY FADING`, `70+ WORKERS`, `BEER, NOT WATER`, `0 DIED`, `OWN WELL`, `535 PEOPLE`, `ONLY 5 DIED`, `LONDON 1854`, `BREWERY · 0`, `WORKHOUSE · 5`, `1855`, `UNDER 3 FEET`, `LEAKING CESSPOOL`, `WELL`, `BOARD OF HEALTH · 1855`, `REJECTED` are set dressing. The model's street plan is simplified, not a survey of Soho.
 
-## Shot list (ten flights, one per place visit)
+## Shot list (ten flights, one per place visit, each one push along the lens)
 
-| # | Place | From to (s) | Join in | What happens |
+| # | Place | From to (s) | Join in | Depth plan and what happens |
 |---|---|---|---|---|
-| 1 | Street, the pump | 0.00 to 3.87 | (start) | Close on a woman pumping, water into the trough; pull back to Snow pointing at the handle on "handle"; the vestryman shakes his head; pill `CHOLERA`. |
-| 2 | Map room | 3.87 to 12.41 | flash | Over the lit model of Soho: `LONDON 1854`; from "corner" black bars rise at the houses, nearest the pump first, `500+ DEAD IN 10 DAYS`; up to two doctors behind the table in green fog, one with a handkerchief, one pointing, `BAD AIR?`. |
-| 3 | Street, door to door | 12.41 to 18.51 | flash | Snow holds a glass of the water (`DR JOHN SNOW`), looks up at us, walks the pavement with his list, knocks at No. 39; the door opens, the resident steps out and nods; he ticks his list; the camera cranes up over the bowed doors to the pump, `BROAD STREET PUMP`. |
-| 4 | Vestry | 18.51 to 22.50 | whip | From the end of the table on Snow, list up, `7 SEPTEMBER 1854`, `SHUT THE PUMP`; round to the front: the guardians shake their heads and laugh; the chairman points at the air, `IT'S THE AIR`. |
-| 5 | Street, the handle | 22.50 to 27.72 | flash | A workman unbolts the handle (four turns) and lifts it off on "came off", `8 SEPTEMBER 1854`; the vestryman watches; Snow shrugs, `ALREADY FADING`, and walks on into the road. |
-| 6 | Brewery | 27.72 to 32.65 | whip | Wide over the copper and casks, `70+ WORKERS`; four brewers lift their tankards on "beer", `BEER, NOT WATER`; cheer on "not one died", `0 DIED`; Snow ticks his list. |
-| 7 | Workhouse yard | 32.65 to 36.92 | whip | Inmates queue at the workhouse's own pump, `OWN WELL`; the camera rises up the many windows, `535 PEOPLE`; down to the matron and Snow, `ONLY 5 DIED`. |
-| 8 | Map room, the reveal | 36.92 to 45.21 | flash | Over the model: `BREWERY · 0`, `WORKHOUSE · 5`; swoop to the quarter-scale cutaway of No. 40: the earth front drops away on "dug" (`1855`): the brick well under the pump, the cesspool beside it, a brass caliper across the gap, `UNDER 3 FEET`; glowing seep from the crack into the well, `LEAKING CESSPOOL`, `WELL`; up to the mother at the door pouring her pail into the drain; it runs down into the cesspool. |
-| 9 | Board of Health | 45.21 to 49.36 | flash | Three officials: one leafs through a stack, one shakes his head over Snow's book; the chairman writes; the camera pushes onto the report on its stand as the conclusion appears line by line; `REJECTED`. |
-| 10 | Street, 1855 | 49.36 to 51.93 | flash | Dusk, lamps lit: the pump with no handle, the handle leaning by the wall; Snow looks at the empty bracket, then at us. |
+| 1 | Street, the pump | 0.00 to 4.11 | (start) | Camera in from the south at x about 0.5: Snow near, the pump and the woman pumping, the houses far. Snow points at the handle on "handle"; the vestryman shakes his head on "pump"; pill `CHOLERA`. |
+| 2 | Map room | 4.11 to 13.18 | cut | From above the table's end the push goes down onto the model (`LONDON 1854`; bars rise from "corner", `500+ DEAD IN 10 DAYS`) and on over it; the two doctors stand beyond it and rise into the top of the frame (green fog, `BAD AIR?`). |
+| 3 | Street, door to door | 13.18 to 19.65 | whip | From the pump side, a push toward the door of No. 40 (2 m left of the pump): Snow holds the glass (`DR JOHN SNOW`), walks to the door, knocks, the resident steps out and nods; the camera eases back to take in door and pump (`BROAD STREET PUMP`). |
+| 4 | Vestry | 19.65 to 23.89 | cut | From the door along the line: Snow in profile near, five guardians behind him; the push lands on the chairman (`7 SEPTEMBER 1854`, `SHUT THE PUMP`, they shake heads and laugh, `IT'S THE AIR`). |
+| 5 | Street, the handle | 23.89 to 29.43 | cut | Push onto the pump from the south: Snow near, workman unbolting, vestryman behind; the handle comes off on "off" (`8 SEPTEMBER 1854`), Snow shrugs (`ALREADY FADING`) and walks off across the frame. |
+| 6 | Brewery | 29.43 to 34.67 | whip | From the door past the copper and vats, one push to the trestle: four brewers lift tankards on "beer" (`70+ WORKERS`, `BEER, NOT WATER`), cheer on "not one died" (`0 DIED`); Snow ticks his list at the edge. |
+| 7 | Workhouse yard | 34.67 to 39.20 | cut | From the gate: the long front with its windows (`535 PEOPLE`) behind the pump (`OWN WELL`) and the queue; the push ends on the matron and Snow in front (`ONLY 5 DIED`). |
+| 8 | Map room, the reveal | 39.20 to 48.00 | whip | Start over the model (`BREWERY · 0`, `WORKHOUSE · 5`) with the quarter-scale cutaway of No. 40 standing far behind it; one push over the table onto the cutaway: the earth front drops on "dug" (`1855`), `UNDER 3 FEET`, `LEAKING CESSPOOL`, `WELL`; the mother pours her pail into the drain. |
+| 9 | Board of Health | 48.00 to 52.41 | cut | Push from the door over the officials onto the report on its stand as the conclusion appears line by line; `REJECTED`. |
+| 10 | Street, 1855 | 52.41 to 55.10 | flash (the only one: the jump to 1855) | Dusk, lamps lit: the pump with no handle, the handle leaning by the wall; Snow looks at the empty bracket, then at us. |
 
-Street visits 1, 3, 5 and 10 are never back to back; the time changes at each (7 Sept, a day in between, 8 Sept, 1855). Map room visits 2 and 8 are separated by five other flights.
+Street visits 1, 3, 5 and 10 are never back to back. Map room visits 2 and 8 are separated by five other flights. Whips at 13.18, 29.43 and 39.2 (real jumps in space), one flash at 52.41. `flightcheck.mjs` flags no shot.
 
 ## Place cards
 
@@ -95,8 +97,8 @@ Street visits 1, 3, 5 and 10 are never back to back; the time changes at each (7
 
 - **Purpose:** the hook, the door-to-door search, the handle coming off, the last line.
 - **Hero prop:** the Broad Street pump (`props.js` `makePump`): granite steps, a panelled pedestal with brass bosses and rivets, a fluted column with brass bands, capital, domed cap and brass finial, a name plate, a spout with a brass lip over an iron trough with a brass rim, a chained iron cup, a drain grate, and a handle on a forked bracket that swings, comes off and leans by the wall.
-- **People:** Snow (dark frock coat, pale cravat, topper); a vestryman (brown suit, topper, moustache); a woman pumping (flight 1); a resident at No. 39 (flight 3); a workman with a spanner (flight 5).
-- **Flights:** see the shot list. The camera stays between the north houses (z = -4) and the south row (z = 7.6).
+- **People:** Snow (dark frock coat, pale cravat, topper); a vestryman (brown suit, topper, moustache); a woman pumping (flight 1); a resident at No. 40 (flight 3); a workman with a spanner (flight 5).
+- **Depth plan:** every street flight comes in from the south along the lens with the actors in line (Snow near, pump middle, house fronts far); flight 3 comes from the pump side toward the door of No. 40 so Snow shows a three-quarter face at the door. People and the cast stand on the pavement (`makeCast` ground, 0.15 m); the hall floor of No. 40 has a sill.
 - **Dressing:** foreground: buckets, bollards, the trough, straw in the gutter; midground: terrace houses with sash windows, area railings, fanlit doors with black mourning bows (the only marks of death), shop fronts (`TAILOR`, `BAKER`, `GROCER`, `BOOTMAKER`, `COFFEE ROOM`), gas lamps, a water butt, barrels, crates, a handcart, sacks, window boxes, notices, a broom; background: Cambridge Street, rooftops, chimneys with smoke, a church tower. Setts with puddles, flagged pavements with kerbs, pebbles, weeds.
 - **Light:** golden morning (flights 1, 3, 5, the sun turned to the camera side); dusk with lit lamps (flight 10).
 - **Labels:** `CHOLERA`, `DR JOHN SNOW`, `BROAD STREET PUMP`, `8 SEPTEMBER 1854`, `ALREADY FADING`.
@@ -133,3 +135,7 @@ Street visits 1, 3, 5 and 10 are never back to back; the time changes at each (7
 - **People:** the chairman (seated, writing), an official with a stack of reports, an official with Snow's book.
 - **Dressing:** a tall window with a light shaft, a fireplace, candlesticks, a clock, the board's name, a map of London, two bookcases, a globe, a coat stand, a rug, paper stacks on the floor, a side table with a cup and an ink pad, the partners' desk, inkwell, pen, candle, paper stacks, a minute book, the report on its reading stand.
 - **Light:** cool daylight from the window, a warm fill.
+
+## Physics and space (spatialcheck.mjs), 2026-11-28
+
+Left on purpose: the brewers' feet 3 to 5 cm above the floor at 33.95 to 34.2 s (the cheer hop on "not one died"). Marked `userData.floats` (hung or fixed to something): the rope between the map-room posts, the hoist chain and hook, the cask's tap, the workhouse clock and bell. The workman's one-sample FEET finding is described in the report.

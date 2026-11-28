@@ -31,8 +31,19 @@ const STAGE = {
 };
 const MS = 0.022, MY = 1.42;              // the model's scale and the height of its deck
 const FACE = [9, 1.6, 0], R = 1.2;        // the cable section's cut face
-const BLOCKS = [9.4, 0, 2.9];             // the stack of six
-const TAB = [12.6, 0, -3.4];              // the 1878 tableau
+const BLOCKS = [11.2, 0, 1.6];            // the stack of six, in the cable assembly's own space (below)
+// The cable assembly (cut cable end, cradles, ring of new wires, six blocks) is turned half a round (group `sg`) so its
+// cut face looks back toward -x: the camera pushes along +x over the x-ray model and on to the cable end, which stands
+// in the same line of the lens (flight 6 used to truck 9 m sideways from the model to the cable). sw: a point of the
+// assembly's own space -> the place's space.
+const SA = 22;
+const sw = ([x, y, z]) => [SA - x, y, -z];
+const TAB = [12.6, 0, -3.4];              // the 1878 tableau, in the tableau group's own space (below)
+// The tableau group is turned a quarter so that its +z (where the supplier walks, facing us) is the room's -x (toward the camera): the
+// supplier, the inspector and the reel stand on the same line as the cut cable end, and one push down that line finds
+// them and then the cable (flight 7 used to swing 90 degrees from one to the other).
+const TG = [4.1, -12.1];                  // the group's place so that TAB lands at (7.5, 0, 0.5)
+const tw = ([x, y, z]) => [TG[0] - z, y, TG[1] + x];   // a point of the group's space in the place's space
 const T_BLOCK1 = W.designer + 0.25, T_SIX = W.six - 0.05;
 const T_BAD = W.bad - 0.05, T_RING = [W.added - 0.05, W.every + 0.1];
 
@@ -133,10 +144,14 @@ export function buildReveal() {
 
   // ================= the cable section =================
   const sec = cableSection();
+  const sg = new THREE.Group();
+  sg.position.set(SA, 0, 0);
+  sg.rotation.y = Math.PI;
+  g.add(sg);
   sec.g.position.set(...FACE);
-  g.add(sec.g);
+  sg.add(sec.g);
   // a cradle under it
-  for (const x of [5.4, 7.6]) g.add(M(rbox(0.5, 0.5, 2.0, 0.05), paint('#22346a', { roughness: 0.25 }), { at: [x, 0.25, 0] }), M(new THREE.TorusGeometry(R + 0.06, 0.08, 8, 32, Math.PI), brass(0.2), { at: [x, FACE[1], 0], rot: [0, Math.PI / 2, Math.PI] }));
+  for (const x of [5.4, 7.6]) sg.add(M(rbox(0.5, 0.5, 2.0, 0.05), paint('#22346a', { roughness: 0.25 }), { at: [x, 0.25, 0] }), M(new THREE.TorusGeometry(R + 0.06, 0.08, 8, 32, Math.PI), brass(0.2), { at: [x, FACE[1], 0], rot: [0, Math.PI / 2, Math.PI] }));
   // bad wires: about 140 wires in four strands, which turn red; the ring of 150 new wires round the outside
   const r = rng(77), bad = [];
   sec.wires.forEach((w, i) => { if ([3, 8, 11, 16].includes(w[2]) && r() < 0.13) bad.push(i); });
@@ -145,7 +160,7 @@ export function buildReveal() {
   const ring = new THREE.InstancedMesh(ringGeo, glow('#fff0b8', 3.2), RING);
   ring.frustumCulled = false;
   ring.position.set(...FACE);
-  g.add(ring);
+  sg.add(ring);
   const red = new THREE.Color('#ff3a2a'), _c = new THREE.Color();
   timed.push((t) => {
     const k = smooth((t - T_BAD) / 0.5);
@@ -169,14 +184,18 @@ export function buildReveal() {
   for (let i = 0; i < 6; i++) {
     const b = M(rbox(0.62, 0.3, 0.62, 0.05), i === 0 ? paint('#59d8ff', { roughness: 0.2 }) : paint('#ffd27a', { roughness: 0.2 }), {});
     b.position.set(BLOCKS[0], 0.17 + i * 0.32, BLOCKS[2]);
-    g.add(b);
+    sg.add(b);
     blocks.push(b);
   }
-  g.add(M(cyl(0.5, 0.04, 32), brass(0.2), { at: [BLOCKS[0], 0.02, BLOCKS[2]] }));
+  sg.add(M(cyl(0.5, 0.04, 32), brass(0.2), { at: [BLOCKS[0], 0.02, BLOCKS[2]] }));
   timed.push((t) => blocks.forEach((b, i) => { const t0 = i === 0 ? T_BLOCK1 : T_SIX + (i - 1) * 0.12; const s = back((t - t0) / 0.2); b.visible = s > 0; b.scale.setScalar(Math.max(0.001, s)); b.position.y = 0.17 + i * 0.32 + 0.25 * (1 - Math.min(1, Math.max(0, (t - t0) / 0.2))); }));
 
   // ================= 1878: the supplier and the inspector =================
-  const cast = makeCast(g);
+  const tg = new THREE.Group();
+  tg.position.set(TG[0], 0, TG[1]);
+  tg.rotation.y = -Math.PI / 2;
+  g.add(tg);
+  const cast = makeCast(tg);
   const reel = new THREE.Group();
   const coil = canvasTex(256, 64, (c, w, h) => { c.fillStyle = '#7a4a3a'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(30,16,16,0.5)'; for (let x = 0; x < w; x += 6) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 3, h); c.stroke(); } }, { repeat: [4, 1] });
   reel.add(M(cyl(0.42, 0.62, 28), mapped(coil, 0.5), { rot: [Math.PI / 2, 0, 0] }));
@@ -185,13 +204,14 @@ export function buildReveal() {
   reel.add(tag);
   const reelG = new THREE.Group(), reelRot = new THREE.Group();
   reelRot.rotation.y = Math.PI / 2; // its axle across the way it rolls (+z)
-  g.add(reelG);
+  tg.add(reelG);
   reelG.add(reelRot);
   reelRot.add(reel);
+  reel.scale.setScalar(0.75);
   const sup = cast.add('supplier', makeStickman({ costume: { kind: 'suit', jacket: '#6b4a2e', tie: '#c9a24a' }, hat: 'fedora', hatOpt: { color: '#3a3430' }, moustache: true, hairColor: '#22201e' }), { at: [TAB[0], 0, TAB[2] - 2.0], yaw: 0, face: 'smug' });
-  const ins = cast.add('inspector', makeStickman({ costume: { kind: 'labcoat' }, hat: 'cap', hatOpt: { color: '#3d4a66', band: '#2a2a30' }, glasses: true, hairColor: '#8a5a2e' }), { at: [TAB[0] - 1.2, 0, TAB[2] + 0.8], yaw: 1.0, face: 'calm' });
+  const ins = cast.add('inspector', makeStickman({ costume: { kind: 'labcoat' }, hat: 'cap', hatOpt: { color: '#3d4a66', band: '#2a2a30' }, glasses: true, hairColor: '#8a5a2e' }), { at: [TAB[0] - 2.7, 0, TAB[2] - 1.5], yaw: 0.7, face: 'calm' });
   sup.at(CUT.s7 - 0.3).walkTo([TAB[0], 0, TAB[2]], { speed: 0.9, yaw: -0.25 });
-  sup.at(CUT.s7 - 0.3).reach(() => { const p = reelG.position; return [p.x, 1.0, p.z - 0.4]; }, { hand: 'R', dur: 1.5 });
+  sup.at(CUT.s7 - 0.3).reach(() => { const p = reelG.position; return [p.x, 0.9, p.z]; }, { hand: 'R', dur: 1.5 });
   ins.at(CUT.s7).lookAt(() => reelG.position.toArray(), { dur: 1.0 });
   ins.at(W.caught - 0.3).point(sup, { hand: 'L', hold: 1.6 }).lookAt(sup, { dur: 2 }).face('stern');
   ins.at(W.caught - 0.2).says(1.0);
@@ -201,37 +221,41 @@ export function buildReveal() {
   timed.push((t) => {
     // the reel rolls ahead of the supplier until he stops
     const p = sup.rootAt(t);
-    reelG.position.set(p.x + 0.05, 0.62, p.z + 0.95);
-    reel.rotation.z = (p.z - (TAB[2] - 2.0)) / 0.62;
+    reelG.position.set(p.x + 0.9, 0.46, p.z + 0.55);   // beside him, so he stays in view
+    reel.rotation.z = (p.z - (TAB[2] - 2.0)) / 0.46;
   });
 
-  const stars = glint([{ at: [FACE[0] + 0.05, FACE[1] + R + 0.08, 0.3], size: 0.5, t0: W.every - 0.3 }, { at: [0.0, MY + 0.75, 0.1], size: 0.5, t0: W.four }]);
+  const stars = glint([{ at: sw([FACE[0] + 0.05, FACE[1] + R + 0.08, 0.3]), size: 0.5, t0: W.every - 0.3 }, { at: [0.0, MY + 0.75, 0.1], size: 0.5, t0: W.four }]);
   g.add(stars.g);
   timed.push((t) => stars.update(t));
 
   // ---- cameras ----
+  const FW = sw([FACE[0], FACE[1], 0.05]);   // the cut face in the place's space: (13, 1.6, 0.05), looking back along -x
   const shots = [
+    // flight 6 is one push along +x: over the x-ray model (aim on its deck), on over the end of the model to the cut end of
+    // the cable, then a pull back along the same line to take in the cut face and the six blocks together
     { name: 'reveal: four main cables, 5,000+ wires each, about six times as strong', from: CUT.s6, to: CUT.s7, in: 'flash', mood: STAGE, shadow: 12, hazeD: 0.01,
-      T: [CUT.s6, W.four, W.bundle - 0.3, W.bundle + 0.35, W.fiveThousand + 0.3, W.designer - 0.4, W.six + 0.05, W.needed, CUT.s7],
-      pos: [[3.6, 3.2, 3.4], [3.0, 2.9, 2.9], [2.6, 2.75, 2.6], [12.0, 4.4, 4.2], [12.6, 2.0, 0.6], [13.2, 2.0, 1.3], [13.8, 2.1, 4.6], [14.1, 2.1, 4.7], [14.3, 2.15, 4.8]],
-      look: [[0.2, 1.55, -0.3], [0.2, 1.6, -0.25], [0.1, 1.65, -0.2], [FACE[0], 1.7, 0.1], [FACE[0], FACE[1], 0.05], [FACE[0], 1.5, 0.6], [BLOCKS[0], 1.1, BLOCKS[2] - 0.3], [BLOCKS[0], 1.15, BLOCKS[2] - 0.4], [BLOCKS[0], 1.15, BLOCKS[2] - 0.45]],
-      fov: [36, 35, 34, 36, 34, 36, 38, 37, 36], focus: [4.9, 4.2, 3.7, 4.4, 3.65, 4.4, 4.9, 5.1, 5.3], K: 55, band: 0.06 },
-    { name: 'reveal: 1878, a supplier is caught slipping in bad wire; 150 wires added to every cable', from: CUT.s7, to: CUT.s8, in: 'whip', dir: -1, mood: STAGE, shadow: 12, hazeD: 0.01,
-      T: [CUT.s7, W.caught + 0.3, W.bad + 0.15, W.builders, W.hundredFifty + 0.6, CUT.s8],
-      pos: [[TAB[0] + 1.9, 1.6, TAB[2] + 6.8], [TAB[0] + 1.5, 1.6, TAB[2] + 6.3], [12.9, 1.75, 0.5], [13.6, 2.0, 0.4], [13.0, 1.9, 0.6], [12.6, 1.85, 0.55]],
-      look: [[TAB[0] - 0.5, 1.0, TAB[2] + 0.4], [TAB[0] - 0.6, 1.0, TAB[2] + 0.5], [FACE[0], FACE[1] - 0.15, 0], [FACE[0], FACE[1], 0], [FACE[0], FACE[1], 0], [FACE[0], FACE[1], 0]],
-      fov: [36, 36, 36, 36, 35, 34], focus: [6.9, 6.2, 3.9, 4.6, 4.0, 3.6], K: 60, band: 0.06 },
+      T: [CUT.s6, W.four + 0.3, W.bundle + 0.2, W.fiveThousand + 0.3, W.designer - 0.4, W.six + 0.05, W.needed, CUT.s7],
+      pos: [[-4.0, 3.2, 0.6], [-3.4, 3.0, 0.5], [4.8, 3.2, 0.8], [8.7, 2.4, 0.9], [6.2, 2.3, 0.4], [5.0, 2.2, 0.2], [4.8, 2.2, 0.2], [4.6, 2.2, 0.2]],
+      look: [[0.2, 1.55, -0.1], [0.2, 1.6, -0.1], [10.0, 1.8, 0.0], FW, [12.0, 1.45, -0.6], [11.6, 1.2, -1.1], [11.6, 1.2, -1.1], [11.6, 1.2, -1.1]],
+      fov: [36, 35, 36, 34, 42, 44, 44, 44], focus: [4.6, 3.8, 5.4, 4.4, 6.4, 7.1, 7.3, 7.5], K: 55, band: 0.06 },
+    { name: 'reveal: 1878, a supplier is caught slipping in bad wire; 150 wires added to every cable', from: CUT.s7, to: CUT.s8, in: 'cut', mood: STAGE, shadow: 12, hazeD: 0.01,
+      // one push down the room's +x line: the supplier and inspector (7.5, 0.5) first, the cut cable end (13, 0) behind them
+      T: [CUT.s7, W.caught + 0.2, W.bad + 0.15, W.builders, W.hundredFifty + 0.6, CUT.s8],
+      pos: [[2.4, 1.6, 3.6], [4.0, 1.7, 3.4], [7.8, 1.9, 3.0], [8.6, 2.0, 1.9], [9.0, 1.9, 1.1], [9.3, 1.85, 0.7]],
+      look: [[7.5, 1.2, 0.0], [9.4, 1.4, -0.1], [FW[0], FW[1] - 0.1, 0.1], FW, [FW[0], FW[1], 0], [FW[0], FW[1], 0]],
+      fov: [40, 42, 36, 36, 35, 34], focus: [6.2, 6.0, 5.2, 4.6, 4.2, 3.9], K: 60, band: 0.06 },
   ];
   const labels = [
-    ['4 MAIN CABLES', { at: [-0.6, MY + 1.0, -0.4], from: W.four, to: W.bundle - 0.3, size: 0.06, rim: '#ffd27a' }],
-    ['5,000+ STEEL WIRES', { at: [FACE[0], FACE[1] + R + 0.45, 0], from: W.fiveThousand, to: W.designer - 0.4, size: 0.055 }],
-    ['JOHN ROEBLING', { at: [BLOCKS[0], 2.6, BLOCKS[2] - 0.3], from: W.designer, to: W.six - 0.1, size: 0.05, rim: '#ffd27a' }],
-    ['NEEDED', { at: [BLOCKS[0] + 0.1, 0.17, BLOCKS[2] + 0.75], from: T_BLOCK1 + 0.15, to: CUT.s7 - 0.05, size: 0.04, rim: '#59d8ff' }],
-    ['ABOUT 6x', { at: [BLOCKS[0], 2.45, BLOCKS[2] - 0.2], from: W.six, to: CUT.s7 - 0.05, size: 0.07, rim: '#ffd27a', icon: 'tri' }],
-    ['1878', { at: [TAB[0] + 0.3, 2.5, TAB[2]], from: CUT.s7 + 0.1, to: W.bad - 0.1, size: 0.065, rim: '#ffd27a' }],
-    ['BAD WIRE', { at: [TAB[0] + 0.6, 1.5, TAB[2] + 1.0], from: W.supplier + 0.5, to: W.bad - 0.2, size: 0.05, rim: '#ff6b5a', icon: 'x' }],
-    ['BAD WIRE', { at: [FACE[0], FACE[1] - 0.55, 0.3], from: W.bad, to: W.builders, size: 0.05, rim: '#ff6b5a', icon: 'x' }],
-    ['+150 WIRES', { at: [FACE[0], FACE[1] + R + 0.35, 0], from: W.hundredFifty, to: CUT.s8 - 0.05, size: 0.06, icon: 'tick' }],
+    ['4 MAIN CABLES', { at: [-0.6, MY + 1.5, -0.4], from: W.four, to: W.bundle - 0.6, size: 0.06, rim: '#ffd27a' }],
+    ['5,000+ STEEL WIRES', { at: sw([FACE[0], FACE[1] + R + 0.45, 0]), from: W.fiveThousand, to: W.designer - 0.4, size: 0.055 }],
+    ['JOHN ROEBLING', { at: sw([BLOCKS[0], 2.6, BLOCKS[2] - 0.3]), from: W.designer, to: W.six - 0.1, size: 0.05, rim: '#ffd27a' }],
+    ['NEEDED', { at: sw([BLOCKS[0] + 0.1, 0.17, BLOCKS[2] - 0.75]), from: T_BLOCK1 + 0.15, to: CUT.s7 - 0.05, size: 0.04, rim: '#59d8ff' }],
+    ['ABOUT 6x', { at: sw([BLOCKS[0], 2.45, BLOCKS[2] - 0.2]), from: W.six, to: CUT.s7 - 0.05, size: 0.07, rim: '#ffd27a', icon: 'tri' }],
+    ['1878', { at: tw([TAB[0] + 0.3, 3.3, TAB[2]]), from: CUT.s7 + 0.1, to: W.bad - 0.1, size: 0.065, rim: '#ffd27a' }],
+    ['BAD WIRE', { at: (t) => { const p = sup.rootAt(t); return tw([p.x + 0.9, 1.25, p.z + 0.55]); }, from: W.supplier + 0.5, to: W.bad - 0.2, size: 0.05, rim: '#ff6b5a', icon: 'x' }],
+    ['BAD WIRE', { at: sw([FACE[0], FACE[1] - 0.55, 0.3]), from: W.bad, to: W.builders, size: 0.05, rim: '#ff6b5a', icon: 'x' }],
+    ['+150 WIRES', { at: sw([FACE[0], FACE[1] + R + 0.35, 0]), from: W.hundredFifty, to: CUT.s8 - 0.05, size: 0.06, icon: 'tick' }],
   ];
   return {
     g, cast, shots, labels,

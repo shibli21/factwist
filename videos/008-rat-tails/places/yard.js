@@ -1,9 +1,11 @@
 // 008 place: the REVEAL, a hunter's back yard at night. Lantern light, a trap full of rats, a basket of tails, and
 // a nest under the house shown in x-ray, so we can see the rats breeding inside.
-//   flight 6 (44.68-50.68)  "here is what was happening": the hunter holds a rat, snips the tail off with shears
+//   flight 6 (CUT.s6-s7)  "here is what was happening": the hunter holds a rat, snips the tail off with shears
 //                           (the tail is a simple shape; no blood), drops it in his basket and lets the rat go; it runs
 //                           to the nest; a glowing loop draws itself round the yard; young rats with fresh tails
 //                           crawl out of the nest: MORE TAILS
+// One push along the line from the left of the yard through the hunter to the nest: the hunter near, the rat's run and
+// the loop along the line, the nest far. (The lantern post stands off the line, left of it.)
 // Local space: the hunter kneels at the origin facing +z; the house wall at z = -2.4; the nest at (3.2, 0, -1.5).
 // Everything is a pure function of t.
 import * as THREE from 'three';
@@ -37,6 +39,7 @@ export function buildYard() {
   const roof = canvasTex(128, 128, (c, w, h) => { c.fillStyle = '#7a3a2a'; c.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 12) { c.fillStyle = 'rgba(30,10,8,0.4)'; c.fillRect(x, 0, 3, h); } }, { repeat: [14, 1] });
   g.add(M(rbox(14.4, 0.1, 1.4, 0.02), mapped(roof, 0.6), { at: [1, 3.1, -1.9], rot: [0.4, 0, 0] }));
   const win = shutteredWindow(1.0, 1.1, { color: '#6a4a2a', lit: true });
+  win.userData.floats = true; // hung on the house wall
   g.add(at(win, -1.8, 1.3, -2.38));
   g.add(M(rbox(1.0, 2.1, 0.08, 0.02), paint('#4a3426', { roughness: 0.5 }), { at: [5.2, 1.05, -2.36] }), M(new THREE.PlaneGeometry(0.2, 1.6), glow('#ffb860', 1.0), { at: [5.75, 1.0, -2.38], cast: false }));
   // bamboo fences at the sides
@@ -47,17 +50,17 @@ export function buildYard() {
   for (let i = 0; i < 14; i++) wood.add(M(cyl(0.07, 1.1, 8), matte(['#8a6a44', '#7a5a3a', '#9a7a50'][i % 3], 0.8), { at: [-0.4 + (i % 5) * 0.16, 0.07 + Math.floor(i / 5) * 0.13, 0], rot: [Math.PI / 2, 0, 0] }));
   g.add(at(wood, -3.9, 0, 0.2, 0.3));
   g.add(M(pipe([[-4.9, 2.2, 1.6], [-1, 1.9, 1.9], [3, 2.0, 2.4], [7.4, 2.2, 2.6]], 0.006, 4, 40), matte('#d9d0c0'), { cast: false }));
-  for (const [x, c] of [[-3.2, '#c44140'], [-2.6, '#e9e0c8'], [5.6, '#3e5a86']]) g.add(M(new THREE.PlaneGeometry(0.5, 0.7), matte(c, 0.9, { side: THREE.DoubleSide }), { at: [x, 1.6, x < 0 ? 1.75 : 2.5], rot: [0, 0.1, 0] }));
+  for (const [x, c] of [[-3.2, '#c44140'], [-2.6, '#e9e0c8'], [5.6, '#3e5a86']]) { const cl = M(new THREE.PlaneGeometry(0.5, 0.7), matte(c, 0.9, { side: THREE.DoubleSide }), { at: [x, 1.6, x < 0 ? 1.75 : 2.5], rot: [0, 0.1, 0] }); cl.userData.floats = true; g.add(cl); } // washing on the line
   g.add(at(pottedPalm(2.2, 41), -4.4, 0, -1.8), at(pottedPalm(2.0, 42), 6.8, 0, -1.9));
   g.add(at(sack('#a8946a'), 4.6, 0.38, -2.0), at(crate(0.6, 7), 5.6, 0, -1.9, 0.3));
   const post = G(M(cyl(0.05, 2.0, 8), matte('#5a4030'), { at: [0, 1.0, 0] }), M(pipe([[0, 1.95, 0], [0.35, 2.05, 0]], 0.02, 5, 6), iron(0.4)));
   const lan = lantern('#f0b040', true);
   lan.position.set(0.38, 2.0, 0);
   post.add(lan);
-  at(post, -1.3, 0, 0.9);
+  at(post, -2.6, 0, 0.6);
   g.add(post);
   const lampL = new THREE.PointLight('#ffc070', 7, 8, 2);
-  lampL.position.set(-0.92, 1.5, 0.9);
+  lampL.position.set(-2.22, 1.5, 0.6);
   g.add(lampL);
   const faceL = new THREE.PointLight('#ffc888', 5, 5, 2);
   faceL.position.set(0.3, 1.1, 1.4);
@@ -93,12 +96,13 @@ export function buildYard() {
   g.add(nestLight);
 
   // ---- the hunter ----
-  const cast = makeCast(g);
-  const hunter = cast.add('hunter', makeStickman(HUNTER[0]), { at: [0, 0, 0], yaw: 0.35, face: 'smug' });
+  const cast = makeCast(g, { ground: () => 0 });
+  const hunter = cast.add('hunter', makeStickman(HUNTER[0]), { at: [0, 0, 0], yaw: -0.45, face: 'smug' });
   conicalHat(hunter.actor, '#e2cf98', 0.12);
-  hunter.at(-10).kneel({ at: [0, 0, 0], yaw: 0.35 });
+  hunter.at(-10).kneel({ at: [0, 0, 0], yaw: -0.45 });
   const held = makeRat({ size: 0.34, seed: 710, ink: true });
   g.add(held.g);
+  held.g.userData.floats = true; // in his hand, then running
   const sh = shears();
   g.add(sh);
   cast.attach(held.g, -10, hunter.actor.sockets.handL, { pos: [0.0, 0.08, 0.02], rot: [-Math.PI / 2, 0, Math.PI / 2] });
@@ -120,6 +124,7 @@ export function buildYard() {
   // the loose tail: falls from the shears into the basket
   const loose = ratTail({ len: 0.3, seed: 77, ink: true });
   g.add(loose);
+  loose.userData.floats = true; // falls from the shears into the basket
   const FALL = 0.45;
   timed.push((t) => {
     held.setTail(t < W.tail2);
@@ -133,7 +138,7 @@ export function buildYard() {
   const RUN_PATH = [RELEASE, [0.62, 0, 0.82], [1.6, 0, 0.6], [2.6, 0, -0.4], [NEST[0] - 0.2, 0, NEST[2] + 0.35], [NEST[0], 0, NEST[2] + 0.05]];
   const RUN_T = W.letGo + 0.2;
   // the young: three crawl out of the nest toward the hunter on "more tails"
-  const young = [0, 1, 2].map((i) => { const r = makeRat({ size: 0.22, seed: 760 + i, fur: '#a09490' }); g.add(r.g); return r; });
+  const young = [0, 1, 2].map((i) => { const r = makeRat({ size: 0.22, seed: 760 + i, fur: '#a09490' }); r.g.userData.floats = true; g.add(r.g); return r; });
   const YOUNG = young.map((r, i) => ({ path: [[NEST[0] + 0.02 * i, 0, NEST[2] + 0.05], [NEST[0] - 0.3 - i * 0.2, 0, NEST[2] + 0.6 + i * 0.15], [2.0 - i * 0.3, 0, 0.1 + i * 0.35]], t0: W.breed + 0.3 + i * 0.35 }));
   timed.push((t) => {
     if (t >= RUN_T) ratRun(held, t, { path: RUN_PATH, t0: RUN_T, speed: 2.2 });
@@ -169,15 +174,17 @@ export function buildYard() {
   timed.push((t) => { dust.update(t); stars.update(t); lampL.intensity = 7 * (0.93 + 0.07 * Math.sin(t * 8)); });
 
   const shots = [
-    { name: 'yard: the hunter cuts off the tail, lets the rat go, it breeds', from: CUT.s6, to: CUT.s7, in: 'flash', mood: NIGHT_YARD, shadow: 10, hazeD: 0.02,
-      T: [CUT.s6, 46.0, 47.0, 47.9, 48.9, 49.9, CUT.s7],
-      pos: [[-0.6, 1.05, 3.9], [-0.4, 0.95, 3.3], [-0.5, 1.5, 4.3], [0.4, 1.55, 4.4], [2.4, 2.0, 3.8], [1.7, 3.2, 5.2], [1.5, 3.5, 5.6]],
-      look: [[0.05, 0.65, 0.2], [0.1, 0.62, 0.3], [0.15, 0.55, 0.45], [0.9, 0.35, 0.4], [2.8, 0.4, -1.0], [1.6, 0.3, -0.4], [1.5, 0.3, -0.4]],
-      fov: [34, 32, 30, 32, 32, 38, 40], focus: [3.8, 3.1, 4.0, 4.2, 5.1, 6.4, 6.9], K: [56, 60, 62, 56, 50, 44, 42], band: 0.05 },
+    // ONE push along the line left-front -> hunter -> nest: the hunter snips on "tail", the rat runs away along the line on
+    // "let go" and the nest (x-ray) is the far end of the same line; the camera barely turns
+    { name: 'yard: the hunter cuts off the tail, lets the rat go, it breeds', from: CUT.s6, to: CUT.s7, in: 'cut', mood: NIGHT_YARD, shadow: 10, hazeD: 0.02,
+      T: [CUT.s6, W.cut, W.tail2, W.letGo, W.breed, W.moreTails, CUT.s7],
+      pos: [[-4.7, 1.8, 5.0], [-4.6, 1.6, 4.7], [-4.4, 1.4, 4.4], [-4.3, 1.4, 4.2], [-4.2, 1.6, 4.1], [-4.15, 1.7, 4.0], [-4.1, 1.7, 3.95]],
+      look: [[0.0, 0.7, 0.2], [0.1, 0.62, 0.3], [0.2, 0.55, 0.5], [0.9, 0.4, 0.2], [2.7, 0.5, -1.0], [2.4, 0.4, -0.7], [2.4, 0.4, -0.7]],
+      fov: [36, 35, 34, 34, 34, 36, 36], focus: [7.6, 7.2, 6.7, 6.5, 9.6, 9.3, 9.2], K: [50, 50, 55, 55, 50, 46, 46], pace: 'push', band: 0.05 },
   ];
   const labels = [
-    ['CUT', { at: () => [CUT_P[0] + 0.2, CUT_P[1] + 0.35, CUT_P[2]], from: W.tail2, to: W.letGo + 0.3, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
-    ['LET GO', { at: [RELEASE[0] + 0.3, 0.6, RELEASE[2]], from: W.letGo + 0.1, to: 48.9, size: 0.05, icon: 'tick' }],
+    ['CUT', { at: () => [CUT_P[0] + 0.55, CUT_P[1] + 0.6, CUT_P[2]], from: W.tail2, to: W.letGo + 0.3, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
+    ['LET GO', { at: [RELEASE[0] + 0.3, 0.6, RELEASE[2]], from: W.letGo + 0.1, to: W.breed + 0.1, size: 0.05, icon: 'tick' }],
     ['BREEDS', { at: [NEST[0], 1.35, NEST[2]], from: W.breed, to: CUT.s7 - 0.05, size: 0.05, rim: '#59d8ff' }],
     ['MORE TAILS', { at: [1.8, 0.9, 0.3], from: W.moreTails, to: CUT.s7 - 0.05, size: 0.065, icon: 'tri' }],
   ];

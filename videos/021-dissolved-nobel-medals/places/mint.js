@@ -119,7 +119,7 @@ export function buildMint() {
 
   // the worker at the press bar
   const cast = makeCast(g);
-  const wk = cast.add('worker', makeStickman(WORKER), { at: [1.75, 0, 0.05], yaw: -0.9, face: 'calm' });
+  const wk = cast.add('worker', makeStickman(WORKER), { at: [1.95, 0, -1.75], yaw: -0.1, face: 'calm' });
   wk.at(-1).reach(barEnd, { hand: 'R', hold: 100 }).lookAt([PRESS.x, PRESS.die, PRESS.z], { dur: 100 });
   wk.at(STRIKE - 0.6).face('stern');
   wk.at(STRIKE + 0.1).lookAt([1.2, 1.5, 3.2], { dur: 100 }).face('happy');
@@ -132,7 +132,7 @@ export function buildMint() {
   timed.push((t) => { sp.update(t); st.update(t); heat.update(t); });
 
   const shots = [{
-    name: 'workshop: the gold recovered; the press strikes a new medal', from: CUT.s9, to: CUT.s10, in: 'flash', mood: SHOP, shadow: 6, band: 0.04,
+    name: 'workshop: the gold recovered; the press strikes a new medal', from: CUT.s9, to: CUT.s10, in: 'cut', mood: SHOP, shadow: 6, band: 0.04,
     T: [CUT.s9, W.recovered + 0.2, W.foundation + 0.2, STRIKE - 0.1, CUT.s10],
     pos: [[-1.15, 1.75, 1.7], [-1.0, 1.65, 1.35], [0.95, 1.9, 3.5], [1.45, 1.8, 3.3], [0.95, 1.5, 1.8]],
     look: [[-1.35, 0.95, -1.0], [-1.25, 0.95, -1.0], [1.05, 1.1, -0.9], [1.32, 1.0, -0.9], [0.8, 0.92, -1.15]],

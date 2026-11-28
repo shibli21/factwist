@@ -1,0 +1,242 @@
+{
+  "video": "021-dissolved-nobel-medals",
+  "round": 3,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 194,
+  "attempt": 1,
+  "audio_notes": "Lively narration matches the script cleanly with good pacing. The suspense music bed stays audible under the voice without overpowering it. Whip swishes, splashes, pour, press clang, and final glint are well-timed and balanced at -14.3 LUFS.",
+  "flights": [
+    {
+      "enhancements": [
+        "Add tiny rising bubbles around the two settled medals at 3.4-4.0 s.",
+        "Add a faint golden specular glint on each medal as Hevesy holds them up at 0.5-2.0 s."
+      ],
+      "flight": "s1",
+      "note": "Strong opening hook: Hevesy drops both medals into the flask right on 'two' and 'medals' while soldiers march past the window behind him.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a subtle gentle sway to the street trees or bicycle wheel reflection in the morning sun."
+      ],
+      "flight": "s2",
+      "note": "Clean exterior establishing shot with readable INSTITUT FOR TEORETISK FYSIK and BLEGDAMSVEJ signs, smooth push into the two medal cases, and clear pull-back.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Keep a spade visibly leaning in the garden flowerbed outside the sash window when Hevesy points.",
+        "Add a subtle sweat drop pop on Bohr when he shakes his head."
+      ],
+      "flight": "s3",
+      "note": "The engraved M. VON LAUE close-up is great, but the 15.5 s slide crosses empty desk, Bohr is clipped at the left edge at 17.0 s, and Hevesy shows the back of his head at 17.0-18.0 s.",
+      "scene_prompt": "Start medium on Bohr at his desk in warm office light, lifting Laue's medal from its open leather case on 'Serious offence' (10.54 s, pill SERIOUS OFFENCE). Push smoothly onto the engraved back of the medal reading M. VON LAUE on 'engraved' (13.0-14.5 s). Pull back and slightly right from the desk to reveal Hevesy standing just behind the right side of the desk holding a garden trowel (15.2-16.5 s, pill GEORGE DE HEVESY), angled three-quarters toward the camera as he gestures toward the garden window on 'wanted to bury'. Widen to fov 48 for a balanced two-shot (17.0-18.5 s) with Bohr fully inside the left third shaking his head (pill COULD BE DUG UP) and Hevesy visible three-quarters on the right.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add faint vapor wisps rising from the flask mouth right after the nitric acid pour.",
+        "Add a slight golden shimmer on the submerged medals on 'Gold is stubborn stuff'."
+      ],
+      "flight": "s4",
+      "note": "Pouring the nitric acid and the colleague's scoff/laugh read well, but the 24.5 s return pan slides across empty blackboard wall.",
+      "scene_prompt": "Whip in to Hevesy at the lab bench pouring nitric acid from the HNO3 bottle into the flask (19.05-20.65 s, pour sound, pill AQUA REGIA). Pull back into a diagonal two-shot along the bench toward the colleague with hands on hips (20.7-24.2 s), keeping the bench and glassware in the foreground so there is no bare-wall slide. The colleague faces three-quarters toward the camera, scoffs on 'Gold in acid?' and laughs on 'all day'. Push diagonally back onto Hevesy and the flask (24.3-27.3 s) as the medals remain solid at the bottom (pill STILL SOLID).",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a faint rhythmic boot-marching thud under the music bed during 27.6-29.4 s."
+      ],
+      "flight": "s5",
+      "note": "Effective short bridge shot from inside the medal room past the open cases to the soldiers marching outside.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Keep the ONLY LIQUID pill slightly higher or to the right so it does not touch the rim of the flask."
+      ],
+      "flight": "s6",
+      "note": "The dissolve and colleague leaning in work well, though Hevesy's raised flask ghosts in front of his face at 36.5 s.",
+      "scene_prompt": "Start close on the conical flask as the two gold medals thin and fade into glowing orange liquid (29.8-32.5 s, soft fizzing). Pull back slightly as the colleague leans in on 'leaned closer' (32.6 s) and gasps when only orange liquid remains (33.8 s, pill ONLY LIQUID). Keep the camera steady in a medium shot as Hevesy lifts the flask at chest height—below his chin and clear of his face—walks to the reagent shelf, sets it among the bottles (35.5-37.2 s), and nods.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add subtle dust motes in the cool winter window beam.",
+        "Part the foreground bottles slightly so the orange flask glows clearly through the gap."
+      ],
+      "flight": "s7",
+      "note": "Good winter lighting and shelf payoff, but both soldiers are clipped at the frame edges at 38.0 s and the camera slides across empty wall from 39.5 to 40.5 s.",
+      "scene_prompt": "Open after a single white flash in cool winter light (pill DECEMBER 1943) from a wide-enough distance (fov 46, 0.7 m farther back) that both peaked-cap soldiers fit cleanly inside the frame as they search the desk drawers and papers (37.6-39.4 s). Push diagonally along the bench directly toward the reagent shelf (39.5-42.3 s) so the shelf and bottles stay in view the whole way, landing on the orange flask sitting unnoticed among the labelled bottles (pill IN SOLUTION).",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a subtle crystalline chime as the green chloride ions lock around each lifted gold atom."
+      ],
+      "flight": "s8",
+      "note": "Standout x-ray reveal: clear atom-by-atom dissolution, crisp labels, and strong visual payoff.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a brief warm glow pulse from the brick furnace in the background as the press strikes."
+      ],
+      "flight": "s9",
+      "note": "The recovered gold dish and screw-press strike with sparks look great, but the worker's cap covers his face from 52.5 to 53.7 s.",
+      "scene_prompt": "Start on the workshop bench with the cleared flask, dish of gold powder, and gold ingot (50.7-52.0 s, pill GOLD RECOVERED). Push smoothly across the brick workshop to the red screw press (52.1-54.0 s, pill NOBEL FOUNDATION) where the worker in overalls stands behind the bar facing the camera with his cap tilted back enough to show his eyes and smile. He swings the bar and the ram strikes the blank on 'struck' (53.63 s) with sparks and a metallic clang, then grins at us.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add subtle warm hall dust sparkles catching the spotlight during the final glint."
+      ],
+      "flight": "s10",
+      "note": "Warm ceremony ending with Franck laughing and the bright medal glint, only slightly marred by the presenter's face being sliced at the left edge at 54.5 s.",
+      "scene_prompt": "Open on a clean two-shot on the ceremony stage with the presenter on the left handing the open medal case to Franck on the right (54.15-54.75 s, pills JAMES FRANCK and 1952). Begin the push-in on Franck at 54.8 s once the presenter is clear of the frame edge, landing close on Franck lifting the open case toward the camera, laughing, with a bright golden glint on 'Same gold' (56.3-57.7 s, pill SAME GOLD).",
+      "score": 4
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s1",
+      "idea": "Match the marching soldiers' cadence outside the window to the opening beat of the music bed."
+    },
+    {
+      "flight": "s10",
+      "idea": "Let the final golden glint on the medal linger for 0.2 s as the music resolves on the last frame."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r3-1",
+      "category": "acting",
+      "end_s": 18,
+      "fix": "Stage Hevesy closer behind the right side of Bohr's desk so the pull-back from Bohr's medal reveals Hevesy without sliding across empty desk at 15.5 s; widen the two-shot at 17.0-18.2 s to fov 48 and step Bohr 0.25 m right while angling Hevesy three-quarters toward the camera so neither face is clipped or turned away.",
+      "flight": "s3",
+      "previous_id": "r2-3",
+      "problem": "At 15.5 s the camera slides across empty desk, at 16.5 s Hevesy turns away showing the back of his head, and at 17.0 s Bohr's face is clipped at the left edge.",
+      "severity": "medium",
+      "time_s": 15.5
+    },
+    {
+      "id": "r3-2",
+      "category": "camera",
+      "end_s": 25,
+      "fix": "Move the colleague 0.8 m closer to Hevesy along the bench or widen the return path through a pulled-back mid-shot at 24.4-25.2 s so the bench, flask, and both chemists stay in frame instead of panning across bare blackboard wall.",
+      "flight": "s4",
+      "previous_id": "r2-4",
+      "problem": "The colleague shows only the back of his head from 21.5 to 22.5 s, and the return move at 24.5 s slides across empty background wall.",
+      "severity": "medium",
+      "time_s": 24.5
+    },
+    {
+      "id": "r3-3",
+      "category": "picture",
+      "end_s": 37,
+      "fix": "Lower the flask carry arc by 0.22 m from 35.8 to 36.8 s so Hevesy carries the flask at chest/shoulder height clear of his face.",
+      "flight": "s6",
+      "previous_id": "r2-5",
+      "problem": "At 36.5 s, Hevesy's raised flask passes directly in front of his face with motion-blur ghosting before landing behind the reagent shelf.",
+      "severity": "low",
+      "time_s": 36.5
+    },
+    {
+      "id": "r3-4",
+      "category": "join",
+      "end_s": 54.15,
+      "fix": "Keep the single white flash at 37.58 s for the 1940-to-1943 time jump, replace the 42.46 s join into the x-ray stage with a fast push crash-zoom into the flask on the shelf, and use clean hard cuts at 50.60 s and 54.15 s.",
+      "flight": "all",
+      "previous_id": "",
+      "problem": "Four joins use a white flash (s6 to s7 at 37.58 s, s7 to s8 at 42.46 s, s8 to s9 at 50.60 s, and s9 to s10 at 54.15 s), exceeding the house limit of at most one white flash for a time jump.",
+      "severity": "medium",
+      "time_s": 37.58
+    },
+    {
+      "id": "r3-5",
+      "category": "picture",
+      "end_s": 40.5,
+      "fix": "Pull the s7 start position 0.7 m farther back at 37.6-39.0 s so both soldiers fit cleanly inside the frame with margin, and stage the reagent shelf 0.8 m closer to the desk or push diagonally from the desk toward the shelf at 39.4-40.8 s so the shelf enters view immediately without crossing empty wall.",
+      "flight": "s7",
+      "previous_id": "r2-6",
+      "problem": "At 38.0 s both soldiers are clipped in half at the left and right edges of the frame, and from 39.5 to 40.5 s the camera slides across empty wall before reaching the shelf.",
+      "severity": "medium",
+      "time_s": 38
+    },
+    {
+      "id": "r3-6",
+      "category": "acting",
+      "end_s": 53.7,
+      "fix": "Tilt the worker's head up 15 degrees and raise/shrink the cap brim from 52.4 to 53.8 s so his eyes and smile are visible as he swings the press bar and turns toward the camera at 53.7 s.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "The workshop worker's oversized cap brim completely covers his face from 52.5 to 53.7 s, and he never looks up to show a happy expression.",
+      "severity": "medium",
+      "time_s": 52.5
+    },
+    {
+      "id": "r3-7",
+      "category": "picture",
+      "end_s": 54.7,
+      "fix": "Start the s10 push-in on Franck 0.25 s later (at 54.75 s) or frame both presenter and Franck 10% wider at 54.15-54.75 s so the presenter's face clears the left edge cleanly.",
+      "flight": "s10",
+      "previous_id": "",
+      "problem": "The presenter's face is sliced in half at the left edge of the frame at 54.5 s during the push-in on Franck.",
+      "severity": "low",
+      "time_s": 54.4
+    }
+  ],
+  "previous": [
+    {
+      "id": "r2-1",
+      "note": "The signboard above the front door now clearly reads INSTITUT FOR TEORETISK FYSIK.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-2",
+      "note": "The camera pulls straight back out of the window after showing both medal cases and pills cleanly at 8.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-3",
+      "note": "Hevesy now faces the camera at 16.0-16.5 s, but the 15.5 s slide across the empty desk remains, and at 17.0-18.0 s Bohr's face is clipped at the left edge while Hevesy shows the back of his head.",
+      "status": "still"
+    },
+    {
+      "id": "r2-4",
+      "note": "The colleague now faces three-quarters at 21.5-22.0 s, but the return move at 24.5 s still slides across empty background wall.",
+      "status": "still"
+    },
+    {
+      "id": "r2-5",
+      "note": "At 36.5 s Hevesy's raised flask still passes directly in front of his face with motion-blur ghosting.",
+      "status": "still"
+    },
+    {
+      "id": "r2-6",
+      "note": "At 38.0 s both soldiers are still clipped at the left and right frame edges, and from 39.5 to 40.5 s the camera still slides across empty wall.",
+      "status": "still"
+    },
+    {
+      "id": "r2-7",
+      "note": "The worker now stands behind the bar facing the camera instead of showing the back of his head, though his cap brim hides his face.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-8",
+      "note": "The presenter now exits the frame before 55.0 s, though his face is still briefly sliced at the left edge at 54.5 s.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "As German troops entered Copenhagen, a chemist put two Nobel medals in acid.",
+    "last_sentence_heard": "New medal. Same gold.",
+    "sheet1_top_left_tile": "00:00:00.000 s1: Hevesy in a white lab coat behind the lab bench holds a gold medal in each hand at chest height above a conical flask, with marching soldiers visible through the window behind him and caption 'As German troops' at the bottom."
+  },
+  "summary": "Strong story, clear audio, and a great x-ray reveal. Four round-2 camera and framing faults remain (s3, s4, s6, s7), the workshop worker's cap hides his face in s9, and four white-flash joins exceed the one-flash rule.",
+  "verdict": "fix"
+}

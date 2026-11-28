@@ -11,6 +11,7 @@ import { M, G, at, rbox, cyl, lathe, pipe, crate, drum, pebbles, plankTex, signT
 import { MOOD, sunAt } from '@kit/toy/env.js';
 import { smoke, puffs, sparks } from '@kit/toy/fx.js';
 import { makeStickman, makeCast, ease } from '@kit/actor';
+import { groundMax, boxGround, stairsGround } from '@kit/actor/ground.js';
 import { brickFront, ironFront, cobbleTex, flagTex, handcart, streetLamp, STOREY } from '../city.js';
 import { makeRope, makeSheave } from '../hoist.js';
 import { makeCrowd, period } from '../crowd.js';
@@ -195,18 +196,25 @@ export function buildStreet() {
   wh.add(M(rbox(1.6, 0.5, 0.06, 0.01), mapped(signTex(['HOIST · KEEP CLEAR'], { w: 512, h: 128, bg: '#efe3c4', fg: '#8a2a20' }), 0.6), { at: [3.25, 2.5, SH.z0 - 0.1] }));
   // people: a porter with a sack on the stairs, two hands by the hoist, one upstairs loading it
   const PORTER = { costume: { kind: 'overalls', denim: '#6b5a48', shirt: '#efe6cf', kerchief: '#c44140' }, hat: 'cap', hatOpt: { color: '#5a4a3c' }, hairColor: '#2b2420' };
-  const porter = cast.add('porter', makeStickman(PORTER), { at: [WX - 5.0, 0, -1.15], yaw: 1.57, face: 'worried' });
+  const porter = cast.add('porter', makeStickman(PORTER), { at: [WX - 5.0, 0, -1.15], yaw: 1.57, face: 'worried',
+    // the stairs' own treads (a half step shifted: a tread is centred on its riser) and the landing on floor 1
+    ground: groundMax(() => 0, stairsGround({ x0: WX - 5.0 + 0.5 * 3.05 / 13 - 0.16, z0: -1.15, x1: WX - 1.95 + 0.5 * 3.05 / 13 - 0.16, z1: -1.15, y0: 0, y1: 3.2, steps: 13, halfWidth: 0.65 }), boxGround({ x: WX - 0.2, z: -1.15, w: 3.4, d: 1.3, top: 3.22 })) });
   const sack = M(new THREE.SphereGeometry(0.28, 12, 8), matte('#c9b48a', 0.95), { scale: [1.0, 0.7, 0.8] });
   g.add(sack);
   cast.attach(sack, -10, porter.actor.sockets.handR, { pos: [0, 0.18, 0.05] });
   porter.at(-10).carry({ hand: 'R', carry: [0.15, 0.55, 0.25] });
-  porter.at(7.3).walkTo([WX - 1.6, 3.2, -1.15], { speed: 1.75 });
-  porter.at(W.stairs + 0.15).turnTo(0.6, { dur: 0.5 });
+  // up the stairs in short legs, each ending on a tread (the walk is a straight line, the stairs are not)
+  {
+    let w = porter.at(6.7);
+    for (const n of [2, 4, 6, 8, 10, 12]) w = w.walkTo([WX - 5.0 + (3.05 * n) / 13, 3.2 * (n / 13), -1.15], { speed: 2.0 }).then;
+    w.walkTo([WX - 1.6, 3.22, -1.15], { speed: 2.0 });
+  }
+  porter.at(W.stairs - 0.1).turnTo(0.6, { dur: 0.5 });
   porter.at(W.stairs + 0.1).lookAt([WX - 3.5, 6.4, -5.55], { dur: 1.2 }).face('sad');
   porter.at(W.stairs + 0.3).shrug(0.9, { face: 'sad' });
   porter.at(W.snapped + 0.1).lookAt([WX + 3.2, 5, -3], { dur: 2 }).face('shock');
   const hands = makeCrowd(cast, [[WX + 0.9, -0.9, 0.6, 'worker'], [WX + 0.0, -0.4, 0.9, 'worker']], { seed: 44, prefix: 'h' });
-  const loader = cast.add('loader', makeStickman(period(rng(8), 'worker')), { at: [WX + 1.2, LV[2], -3.1], yaw: 1.4, face: 'calm' });
+  const loader = cast.add('loader', makeStickman(period(rng(8), 'worker')), { at: [WX + 1.2, LV[2], -3.1], yaw: 1.4, face: 'calm', ground: () => LV[2] });
   hands.each((h, j, i) => {
     h.at(-1).lookAt([WX + 3.2, 6.9, FZ]);
     h.at(9.6 + j * 0.2).lookAt([WX + 1.0, 2.6, 5.8], { dur: 1.5 });
@@ -236,22 +244,24 @@ export function buildStreet() {
   timed.push((t) => { dust.update(t); sp.update(t); chim.update(t); });
 
   const shots = [
-    // the street: along the shop fronts, then up the fronts to the rooflines
-    { name: 'street: 1854, five or six storeys', from: CUT.s2, to: CUT.s3, in: 'whip', dir: -1, mood: STREET_SUN, shadow: 30,
-      T: [CUT.s2, W.y1854, W.buildings, W.five, CUT.s3],
-      pos: [[6, 1.7, 3.8], [3.5, 2.4, 4.4], [1.0, 5.0, 4.6], [-2, 13, 4.2], [-3.5, 17.5, 3.8]],
-      look: [[-6, 2.6, -3.6], [-6, 4.5, -4], [-6, 9, -4], [-5, 16.5, -4], [-4.5, 19.5, -4]],
-      fov: [38, 38, 40, 40, 40], focus: [12, 10, 10, 9, 9], K: [70, 70, 60, 60, 60], band: 0.03 },
-    // the warehouse: the porter on the stairs, the hands by the hoist, the snap, the crash
-    { name: 'warehouse: stairs, the hoist, the snap, the crash', from: CUT.s3, to: CUT.s4, in: 'whip', dir: 1, mood: WARE_SUN, shadow: 14,
-      T: [CUT.s3, W.stairs, 10.2, W.hoist, W.snapped + 0.1, W.platforms, W.crashed, W.floors, CUT.s4],
-      pos: [[WX - 0.6, 2.2, 3.7], [WX - 0.6, 4.2, 4.0], [WX + 0.7, 1.9, 4.2], [WX + 2.0, 4.6, 7.4], [WX + 2.3, 6.4, 7.0], [WX + 2.5, 5.0, 7.4], [WX + 2.4, 3.4, 8.0], [WX + 2.0, 2.2, 8.4], [WX + 1.8, 2.0, 8.6]],
-      look: [[WX - 3.3, 1.7, -1.15], [WX - 1.9, 3.9, -1.2], [WX + 0.6, 1.3, -0.8], [WX + 3.0, 5.0, -3.0], [WX + 3.2, 7.8, -3.2], [WX + 3.2, 4.8, -3.2], [WX + 3.2, 2.8, -3.2], [WX + 3.0, 1.0, -3.0], [WX + 3.0, 0.9, -3.0]],
-      fov: [40, 38, 40, 40, 38, 38, 38, 38, 38], focus: [5.1, 5.2, 4.6, 10.6, 10.5, 11, 11.4, 11.6, 11.8], K: [80, 80, 80, 80, 80, 80, 80, 80, 80], band: 0.04 },
+    // the street: a push along the fronts toward the 1854 pill, then up and out to the rooflines (aim near the middle of the fronts)
+    { name: 'street: 1854, five or six storeys', from: CUT.s2, to: CUT.s3, in: 'cut', mood: STREET_SUN, shadow: 30,
+      T: [CUT.s2, W.buildings, 7.6, CUT.s3],
+      pos: [[6, 1.7, 3.8], [1.5, 3.0, 4.6], [-1.0, 12.0, 4.4], [-1.0, 12.0, 4.4]],
+      look: [[-6, 3.0, -3.8], [-6, 5.5, -4], [-5.5, 15.0, -4], [-5.5, 15.0, -4]],
+      fov: [38, 40, 40, 40], focus: [12, 9.5, 9, 9], K: [70, 60, 60, 60], band: 0.03, pace: 'push' },
+    // the warehouse, staged in depth and stacked: the porter on the stairs (near, left), the hands at the shaft, then a pull
+    // back to the whole hoist, held still while the rope snaps and the platform falls through the frame
+    { name: 'warehouse: stairs, the hoist, the snap, the crash', from: CUT.s3, to: CUT.s4, in: 'cut', mood: WARE_SUN, shadow: 14,
+      T: [CUT.s3, W.stairs, 10.2, W.snapped - 0.15, CUT.s4],
+      pos: [[WX - 0.6, 2.2, 3.7], [WX - 0.6, 4.2, 4.0], [WX + 0.7, 1.9, 4.2], [WX + 2.1, 4.4, 9.0], [WX + 2.3, 4.3, 7.8]],
+      look: [[WX - 3.3, 1.7, -1.15], [WX - 1.9, 3.9, -1.2], [WX + 0.6, 1.3, -0.8], [WX + 3.1, 4.8, -3.1], [WX + 3.1, 4.8, -3.1]],
+      fov: [46, 46, 40, 46, 44], focus: [5.1, 5.2, 4.6, 12.1, 10.9], K: 80, band: 0.04, pace: 'push' },
   ];
+
   const labels = [
-    ['1854', { at: [-6, 6.5, -3.6], from: W.y1854, to: CUT.s3 - 0.05, size: 0.08 }],
-    ['5 OR 6 STOREYS', { at: [-4.5, 18.4, -3.6], from: W.five, to: CUT.s3 - 0.05, size: 0.05, rim: '#f6c35a' }],
+    ['1854', { at: [-6, 6.5, -3.6], from: W.y1854, to: 6.3, size: 0.08 }],
+    ['5 OR 6 STOREYS', { at: [-5.4, 17.2, -3.6], from: W.five, to: CUT.s3 - 0.05, size: 0.05, rim: '#f6c35a' }],
   ];
   return {
     g, cast, shots, labels,

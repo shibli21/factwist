@@ -19,6 +19,7 @@ import { BARBOUR, CARRIER } from '../people.js';
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
+const fd = (P, L) => P.map((p, i) => Math.hypot(p[0] - L[i][0], p[1] - L[i][1], p[2] - L[i][2]));
 const between = (t, a, b) => t >= a && t < b;
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const smooth = (x) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
@@ -149,6 +150,8 @@ function ranchHouse({ x0, x1, d = 8, h = 2.9, ridge = 4.2, wall = '#ead9bd', roo
   return g;
 }
 
+const M6_POS = [[3.4, 1.4, 10.4], [2.58, 2.3, 9.0], [1.52, 4.6, 7.2], [-0.72, 4.3, 3.4], [-2.3, 2.3, 0.7], [-2.53, 2.1, 0.3]];
+const M6_LOOK = [[1.99, 1.25, 8.0], [0.81, 1.7, 6.0], [-0.42, 2.0, 3.9], [-2.25, 1.6, 0.8], [-3.5, 1.2, -1.5], [-3.55, 1.2, -1.6]];
 export function buildHouse() {
   const g = new THREE.Group();
   const cast = makeCast(g);
@@ -275,7 +278,7 @@ export function buildHouse() {
   sack.add(M(new THREE.TorusGeometry(0.1, 0.025, 6, 14).rotateX(Math.PI / 2), matte('#6a5438', 0.9), { at: [0, 0.24, 0] }));
   g.add(sack);
   carrier.at(-10).hold(sack, { hand: 'L', grip: { pos: [0, -0.2, 0.02] }, carry: [0.5, -0.5, 0.25] });
-  carrier.at(CUT.s3 + 0.1).walkTo([MB.x - 0.85, 0, MB.z + 0.6], { yaw: Math.PI / 2 - 0.2, speed: Math.min(1.6, (MB.x - 0.85 + 3.2) / (W.dozens - 0.45 - CUT.s3 - 0.22)) });
+  carrier.at(CUT.s3 + 0.1).walkTo([MB.x - 0.85, 0.12, MB.z + 0.6], { yaw: Math.PI / 2 - 0.2, speed: Math.min(1.6, (MB.x - 0.85 + 3.2) / (W.dozens - 0.45 - CUT.s3 - 0.22)) });
   carrier.at(POUR1[0]).pour(sack, MOUTH, { hand: 'L', dur: POUR1[1] - POUR1[0], tilt: 1.3, grip: { pos: [0, -0.2, 0.02] } });
   carrier.at(POUR2[0]).pour(sack, [MOUTH[0] - 0.15, MOUTH[1] - 0.2, MOUTH[2] + 0.15], { dur: POUR2[1] - POUR2[0], tilt: 2.6, grip: { pos: [0, -0.2, 0.02] }, hand: 'L' });
   carrier.at(POUR1[0] - 0.2).lookAt(MOUTH, { dur: 1.2 });
@@ -438,33 +441,34 @@ export function buildHouse() {
   const shots = [
     { name: 'house: close on NO PLATE, out to Barbour, who got it', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN, shadow: 9,
       T: [CUT.s1, 1.35, 2.55, CUT.s2],
-      pos: [[5.38, 0.72, 4.55], [6.0, 1.1, 6.3], [6.6, 1.45, 7.9], [6.6, 1.65, 8.9]],
-      look: [[5.0, 0.48, 3.0], [4.75, 0.7, 3.1], [4.55, 0.92, 3.3], [4.45, 0.98, 3.4]],
-      fov: [30, 32, 35, 36], focusOn: [4.5, 0.8, 3.2], K: [70, 70, 90, 90], band: 0.04 },
+      pos: [[5.38, 0.72, 4.55], [5.7, 1.1, 6.3], [6.0, 1.45, 7.9], [6.2, 1.65, 8.9]],
+      look: [[5.0, 0.48, 3.0], [4.8, 0.65, 3.1], [4.6, 0.85, 3.3], [4.5, 0.98, 3.4]],
+      fov: [30, 32, 35, 36], focusOn: [4.5, 0.8, 3.2], K: [70, 70, 90, 90], pace: 'push', band: 0.04 },
     { name: 'house: one notice from San Francisco, then dozens, then hundreds', from: CUT.s3, to: CUT.s4, in: 'whip', dir: 1, mood: SUN, shadow: 10,
       T: [CUT.s3, W.sanFrancisco + 0.14, W.never - 0.5, W.dozens, W.hundreds + 0.2, CUT.s4],
       pos: [[4.4, 1.55, 11.8], [4.1, 1.55, 11.4], [4.2, 1.6, 11.8], [3.2, 1.8, 13.2], [3.0, 2.1, 13.6], [2.9, 2.3, 13.8]],
       look: [[1.95, 1.15, 7.6], [2.0, 1.2, 7.55], [1.9, 1.1, 7.7], [1.5, 1.0, 7.8], [1.45, 0.85, 7.8], [1.45, 0.8, 7.8]],
-      fov: [34, 32, 33, 36, 37, 37], focus: [4.8, 4.4, 4.8, 5.8, 6.2, 6.4], K: 80, band: 0.04 },
-    { name: 'house: 2,500 notices: up the mountain to the roof, down to the typewriter', from: CUT.s6, to: CUT.s7, in: 'flash', mood: SUN6, shadow: 14,
-      T: [CUT.s6, W.six + 0.3, W.twoThousand, W.landed + 0.2, W.mailbox + 0.3, W.cars + 0.5, W.seen + 0.4, W.answered + 0.3, CUT.s7],
-      pos: [[3.3, 1.35, 10.0], [2.9, 1.6, 10.3], [2.2, 3.4, 10.6], [2.2, 6.0, 11.0], [0.6, 6.4, 8.3], [-0.2, 4.6, 6.6], [-1.7, 4.0, 5.2], [-2.2, 2.05, 1.2], [-2.3, 1.95, 0.85]],
-      look: [[1.3, 1.1, 7.6], [1.0, 1.1, 7.4], [-0.4, 2.0, 5.2], [0.2, 1.2, 6.4], [-0.6, 2.2, 4.8], [-0.7, 2.4, 4.4], [-1.6, 1.5, 2.2], [-3.35, 1.15, -1.55], [-3.35, 1.18, -1.6]],
-      fov: [34, 34, 36, 38, 38, 32, 34, 34, 32], focus: [3.6, 3.8, 6.0, 8.0, 7.2, 3.0, 4.0, 3.2, 2.85], K: [80, 80, 90, 100, 100, 60, 70, 70, 70], band: 0.05 },
+      fov: [34, 32, 33, 36, 37, 37], focus: [4.8, 4.4, 4.8, 5.8, 6.2, 6.4], K: 80, pace: 'push', band: 0.04 },
+    // ONE push along the line mailbox, heap, porch table: low at the jammed mailbox, craning up over the growing heap
+    // (2,500 notices), then down the same line to the porch where he types; the aim keeps the same heading
+    { name: 'house: 2,500 notices: up the mountain to the roof, down to the typewriter', from: CUT.s6, to: CUT.s7, in: 'cut', mood: SUN6, shadow: 14,
+      T: [CUT.s6, W.twoThousand, W.landed + 0.2, W.cars + 0.5, W.answered + 0.3, CUT.s7],
+      pos: M6_POS, look: M6_LOOK,
+      fov: [34, 36, 38, 36, 34, 32], focus: fd(M6_POS, M6_LOOK), K: [80, 90, 100, 80, 70, 70], pace: 'push', band: 0.05 },
     { name: 'house: he kept his plates', from: CUT.s10, to: CUT.end, in: 'whip', dir: -1, mood: SUN10, shadow: 12,
       T: [CUT.s10, CUT.s10 + 1.2, CUT.s10 + 2.2, CUT.end],
       pos: [[6.3, 1.3, 7.3], [6.5, 1.4, 7.7], [7.4, 2.2, 8.8], [8.8, 3.4, 10.9]],
       look: [[4.45, 0.7, 3.3], [4.45, 0.85, 3.2], [4.4, 1.05, 2.8], [3.8, 1.2, 1.6]],
-      fov: [36, 36, 38, 40], focusOn: [4.4, 0.9, 3.4], K: [70, 80, 110, 130], band: 0.04 },
+      fov: [36, 36, 38, 40], focusOn: [4.4, 0.9, 3.4], K: [70, 80, 110, 130], pace: 'push', band: 0.04 },
   ];
   const labels = [
     ['SAN FRANCISCO COURT', { at: [MB.x + 0.3, 2.0, MB.z], from: W.sanFrancisco - 0.1, to: W.unpaid - 0.15, size: 0.046 }],
     ['UNPAID TICKET', { at: [MB.x + 0.2, 2.0, MB.z], from: W.unpaid - 0.05, to: W.dozens - 0.2, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
     ['DOZENS', { at: [MB.x - 0.5, 2.05, MB.z + 0.6], from: W.dozens, to: W.hundreds - 0.1, size: 0.055 }],
     ['HUNDREDS', { at: [MB.x - 0.5, 2.05, MB.z + 0.6], from: W.hundreds, to: CUT.s4 - 0.05, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
-    ['6 OR 7 MONTHS', { at: [MB.x - 0.5, 2.3, MB.z + 0.2], from: W.six, to: W.twoThousand - 0.3, size: 0.06 }],
-    ['2,500 NOTICES', { at: (t) => [HEAP.x, RH(t)[1] + 0.9, HEAP.z], from: W.twoThousand - 0.1, to: W.cars - 0.2, size: 0.07, icon: 'tri', rim: '#f6c35a' }],
-    ['CARS HE NEVER SAW', { at: [-0.6, 3.2, 4.4], from: W.cars, to: W.answered - 0.3, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
+    ['6 OR 7 MONTHS', { at: [MB.x - 0.5, 1.7, MB.z + 0.2], from: W.six, to: W.twoThousand - 0.3, size: 0.06 }],
+    ['2,500 NOTICES', { at: (t) => [HEAP.x, RH(t)[1] + 0.1, HEAP.z], from: W.twoThousand - 0.1, to: W.cars - 0.2, size: 0.07, icon: 'tri', rim: '#f6c35a' }],
+    ['CARS HE NEVER SAW', { at: [-1.8, 2.2, 1.6], from: W.cars, to: W.answered - 0.3, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
   ];
 
   const VIS = { b1: [CUT.s1, CUT.s2], b3: OUT.s3, carrier: OUT.s3, b6: OUT.s6, b10: [CUT.s10, Infinity] };

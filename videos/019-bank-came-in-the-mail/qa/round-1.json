@@ -1,0 +1,193 @@
+{
+  "video": "019-bank-came-in-the-mail",
+  "round": 1,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 143,
+  "attempt": 1,
+  "audio_notes": "Lively, clear narration matching the exact script with no mispronunciations or clipping. Suspense music stays audible under the voice, builds through the crash and map reveal, and fades cleanly. SFX (bill slap, stamp, chain snap, crash, whip swishes) are well-balanced at -14.4 LUFS.",
+  "flights": [
+    {
+      "enhancements": [],
+      "flight": "s1",
+      "note": "Strong opening hook: Coltharp lifts the wrapped brick at street level while the mason sets a pressed brick high on the scaffold.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Scale and anchor the NO RAILROAD pill near the camera so it reads clearly over the empty road.",
+        "Add a small dust devil or rolling sagebrush crossing the dirt road at 5.5 s to keep the push alive.",
+        "Add faint chimney smoke wisps rising from the town roofs in the foreground."
+      ],
+      "flight": "s2",
+      "note": "Clean aerial establishing shot of 1916 Vernal, but the NO RAILROAD pill at 6.5-7.0 s is tiny and unreadable, and the final two seconds drift over bare ground.",
+      "scene_prompt": "Golden-hour aerial push south along the single dirt road out of 1916 Vernal, Utah. Camera starts above the town grid with the red bank on the corner, cottonwoods along irrigation ditches, and irrigated fields; pushes steadily south toward distant flat-topped mesas. Pop pill 1916 at 3.5 s and VERNAL, UTAH at 4.5 s in the lower-middle frame. At 6.3 s, pop a large, screen-readable NO RAILROAD pill directly over the empty dirt road ahead, with a faint dust wisp drifting across the track.",
+      "score": 3
+    },
+    {
+      "enhancements": [],
+      "flight": "s3",
+      "note": "Great desk staging, clear acting beats (admiring brick, glancing at drawing, bill slap shock, smug parcel post card).",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Keep the clerk's full face unobstructed above or beside the scale crate during his dialogue.",
+        "Turn Coltharp into three-quarter profile so we see his expressions instead of the back of his hat.",
+        "Add a puff of ink dust and a crisp thud when the clerk stamps the crate on 'crate'."
+      ],
+      "flight": "s4",
+      "note": "The scale and wrapped brick read well, but the clerk's mouth is hidden behind the crate during his lines and Coltharp shows the back of his head for four seconds.",
+      "scene_prompt": "Warm post-office interior push along the counter. Foreground right: Coltharp angled in three-quarter profile so his face and expression stay visible; middle: brass platform scale with the open parcel-post crate slightly left of the clerk's sightline; background: the clerk behind the counter, face fully clear above/right of the crate, eyeing it and speaking 'That's a package. Where do you plan to put the other ones?' (16.4-19.2 s) before pointing to floor stacks by the door. On 19.6 s, Coltharp turns toward the lens, lifts a paper-wrapped brick as 10 BRICKS = 50 LB pops up, and the clerk stamps the crate label on 'crate'.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Hold the framing on the stacked crates and head-shaking clerk until the cut at 24.23 s instead of drifting onto an empty street.",
+        "Have a second drayman wheel a hand truck of crates in the background porch."
+      ],
+      "flight": "s5",
+      "note": "The drayman stacking crates and clerk shaking his head work well at 22.5-23.5 s, but at 24.0 s the camera drifts far left off the stacks onto an empty street.",
+      "scene_prompt": "Street view outside the U.S. Post Office. Camera starts medium-wide on the growing pyramid of parcel-post crates on the boardwalk and pushes gently in as a drayman carries a crate from the left and drops it onto the stack on 'stacked' (23.2 s) while the clerk behind the stack shakes his head. Hold the framing centered on the stacks and clerk through 24.23 s until the cut.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add bright stylized orange-and-yellow flame tongues to the overturned truck on 'caught fire'.",
+        "Keep the driver visible on the roadside at 30.5-34.5 s so he can shrug on 'The driver was fine'.",
+        "Scatter a few more loose red bricks and splintered crate planks around the wreck."
+      ],
+      "flight": "s6",
+      "note": "The chain snap sparks, brake haul, jump, and rollover read clearly, but 'caught fire' lacks visible flames and the driver runs off-screen before 'The driver was fine'.",
+      "scene_prompt": "Downhill roadside view looking up the dusty canyon road as the chain-drive U.S. Mail truck climbs toward camera. At 27.5 s, bright sparks burst from the rear sprocket on 'snapped' with CHAIN SNAPS pill. Driver hauls the brake lever, jumps clear to the right roadside at 29.3 s, and stays visible in the right third of the frame. Truck rolls backward, flips onto its side at 31.0 s scattering crates and bricks, and erupts in visible orange-yellow flames and dark smoke on 'caught fire' (31.5-34.5 s). Driver shrugs visibly on 'The driver was fine' as DRIVER UNHURT pops at 33.0 s, followed by MOST BRICKS LOST at 33.5 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Have the clerk glance up at the rising wall and adjust his glasses around 37.5 s before his wide-eyed turn to camera at 39.5 s.",
+        "Have the mail truck pull up and park visibly at the left edge on 'still the crates came' instead of vanishing immediately."
+      ],
+      "flight": "s7",
+      "note": "The rising brick courses and clerk's wide-eyed turn at 39.5 s land well, though the truck passes too fast at 34.5 s and the clerk is static from 35 to 39 s.",
+      "scene_prompt": "Street push toward the clerk standing in front of the Bank of Vernal, stacks of crates on the left, masons tapping courses of glossy pressed brick onto the rising facade behind him. At 34.5-35.5 s, the mail truck whooshes in and brakes to a visible stop at the far left edge on 'still the crates came'. MORE THAN 37 TONS pops over the stacks at 36.5 s. The clerk glances up at the rising wall, adjusts his glasses, then turns wide-eyed with a sweat drop to face the camera on 'front go up' (39.5-41.0 s).",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Eliminate the jagged brown sunken/z-fighting terrain patches on the relief map.",
+        "Add the missing SENDER PAID 54¢ pill at 53.18 s to contrast with POST OFFICE PAID 75¢.",
+        "Keep SALT LAKE CITY and MACK, COLO. town signs fully inside the frame margins."
+      ],
+      "flight": "s8",
+      "note": "The crow line, train, and truck tell the story clearly, but ugly jagged brown terrain artifacts mar the map, SENDER PAID 54¢ is missing, and edge town signs are clipped.",
+      "scene_prompt": "Dark room with warm overhead lamp on a glossy 3D relief map of eastern Utah and western Colorado, framed wide enough at 41.0 s that SALT LAKE CITY (left) and MACK, COLO. (right) signs sit cleanly inside the frame. Smooth continuous terrain mesh with no sunken or z-fighting brown patches. Slow eastbound push: PRICED BY DISTANCE at 42.5 s; cyan crow line and flapping toy crow to Vernal with ABOUT 125 MILES at 44.0 s; glowing orange rail route through Colorado with smoking toy train and NEARLY 400 MILES at 45.5 s; red truck route from Watson to Vernal at 48.5 s; POST OFFICE PAID 75¢ at 51.0 s, followed by SENDER PAID 54¢ at 53.18 s on 'fifty-four'.",
+      "score": 2
+    },
+    {
+      "enhancements": [],
+      "flight": "s9",
+      "note": "Crisp payoff: pull-back from Coltharp tipping his hat to the finished Bank of Vernal with bunting out and the clerk facepalming.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s1",
+      "idea": "Add a small paper-shredding or unpacking puff when Coltharp lifts the wrapped brick out of the crate."
+    },
+    {
+      "flight": "s3",
+      "idea": "Give the framed 'NEW FRONT' drawing on the office wall a subtle golden highlight when Coltharp glances at it."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r1-1",
+      "category": "picture",
+      "end_s": 54.29,
+      "fix": "Raise or remove the sunken/coplanar terrain patch meshes (including the SUNK mesh at 46.27 s) so the relief map surface is smooth and continuous from 41.00 to 54.29 s.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "Large jagged, pixelated brown patches appear on the relief map terrain south of Vernal and near the left edge throughout the flight.",
+      "severity": "high",
+      "time_s": 41
+    },
+    {
+      "id": "r1-2",
+      "category": "labels",
+      "end_s": 54.06,
+      "fix": "Add the SENDER PAID 54¢ pill anchored near Vernal/the truck at 53.18 s on 'The sender paid fifty-four.' so the 75¢ vs 54¢ contrast reads clearly.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "The SENDER PAID 54¢ pill never appears on 'The sender paid fifty-four.' (53.18-54.06 s).",
+      "severity": "medium",
+      "time_s": 53.18
+    },
+    {
+      "id": "r1-3",
+      "category": "labels",
+      "end_s": 47.5,
+      "fix": "Widen the initial map framing slightly or shift the SALT LAKE CITY and MACK, COLO. sign boards 0.4 units inward so both remain fully inside the frame.",
+      "flight": "s8",
+      "flight_id": "s8",
+      "previous_id": "",
+      "problem": "The SALT LAKE CITY town sign on the left (41.00-44.00 s) and MACK, COLO. on the right (46.50-47.50 s) are partially clipped by the frame edges.",
+      "severity": "low",
+      "time_s": 41
+    },
+    {
+      "id": "r1-4",
+      "category": "labels",
+      "end_s": 7.3,
+      "fix": "Anchor the NO RAILROAD pill closer to the camera (or scale it in screen space) at 6.30-7.20 s above the dirt road so it matches the size of 1916 and VERNAL, UTAH.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The NO RAILROAD pill at 6.50-7.00 s is anchored too far down the road, making it tiny and unreadable.",
+      "severity": "medium",
+      "time_s": 6.5
+    },
+    {
+      "id": "r1-5",
+      "category": "acting",
+      "end_s": 19.5,
+      "fix": "Shift the scale/crate slightly left of the clerk's sightline and turn Coltharp 30 degrees toward the camera in three-quarter profile from 15.00 to 19.50 s so the clerk's face is unobstructed and Coltharp's expression is visible.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "During the clerk's lines (16.44-19.20 s), the clerk's mouth and lower face are blocked behind the crate on the scale, and Coltharp shows only the back of his head/hat for 4 seconds.",
+      "severity": "medium",
+      "time_s": 16.44
+    },
+    {
+      "id": "r1-6",
+      "category": "camera",
+      "end_s": 24.23,
+      "fix": "Keep s5's camera push centered on the stacked crates and head-shaking clerk through 24.23 s instead of drifting left onto the empty street.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "At 24.00 s, the camera drifts far left away from the post office crate stacks, leaving the stacks out of frame and showing an empty street.",
+      "severity": "medium",
+      "time_s": 24
+    },
+    {
+      "id": "r1-7",
+      "category": "story",
+      "end_s": 34.2,
+      "fix": "Add visible orange-yellow flame tongues to the overturned truck from 31.50 to 34.50 s, and keep the driver standing visibly in the right third of the frame shrugging on 'The driver was fine' at 32.64 s.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "On 'and caught fire' (31.50-32.50 s) there is smoke and an orange glow but no visible flames, and the driver has run off-screen before 'The driver was fine' (32.64-33.26 s).",
+      "severity": "medium",
+      "time_s": 31.5
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "He built the front of his bank out of bricks that came in the mail.",
+    "last_sentence_heard": "The Post Office had paid to deliver a bank.",
+    "sheet1_top_left_tile": "00:00:00.000 s1: street view looking at the red-brick Bank of Vernal behind wooden scaffolding, Coltharp in a green suit and fedora standing in front of open parcel post crates, a mason on the upper scaffold deck."
+  },
+  "summary": "Strong narration, audio mix, and opening/ending flights, but s8 has jagged brown terrain artifacts and a missing 54¢ pill, s2 has an unreadable NO RAILROAD pill, s4 blocks the clerk's face, s5 drifts off-subject, and s6 lacks flames and visible driver.",
+  "verdict": "fix"
+}

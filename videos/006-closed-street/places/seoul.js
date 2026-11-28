@@ -15,7 +15,7 @@ const { W, CUT } = timing;
 const sm = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const SUN = sunAt(MOOD.DAY, 150, 38);
 const DY = 8; // deck height
-const LIFT0 = 51.45, LIFT1 = 53.4;
+const LIFT0 = 51.56, LIFT1 = 53.51;
 
 export function buildSeoul() {
   const g = new THREE.Group(), timed = [], r = rng(23);
@@ -62,7 +62,7 @@ export function buildSeoul() {
   for (let x = -150; x <= 150; x += 18) if (Math.abs(x) > 4) g.add(M(rbox(1.4, 1.0, 9, 0.06), conc, { at: [x, DY - 0.9, 0] }));
   // the crane: tracks, cab, lattice boom, hook block, cable; it lifts the middle section
   const crane = new THREE.Group();
-  at(crane, 2, 0, 18.5, 0);
+  at(crane, 2, 0, -16.5, Math.PI); // behind the deck, boom reaching over it toward the camera side
   g.add(crane);
   const yel = paint('#f2b23a', { roughness: 0.35 });
   crane.add(M(rbox(6, 1.0, 1.2, 0.2), iron(0.6), { at: [0, 0.5, -1.6] }), M(rbox(6, 1.0, 1.2, 0.2), iron(0.6), { at: [0, 0.5, 1.6] }));
@@ -81,7 +81,7 @@ export function buildSeoul() {
     const k = liftK(t);
     mid.position.set(0, DY + 7 * k, 0);
     mid.rotation.y = 0.18 * k;
-    const tip = new THREE.Vector3(2 + boomTip.x, boomTip.y, 18.5 + boomTip.z);
+    const tip = new THREE.Vector3(2 - boomTip.x, boomTip.y, -16.5 - boomTip.z);
     const hk = new THREE.Vector3(0, DY + 3.6 + 7 * k, 0);
     hook.position.copy(hk);
     cable.position.copy(tip).add(hk).multiplyScalar(0.5);
@@ -110,10 +110,12 @@ export function buildSeoul() {
   const hill = forestHill({ w: 420, h: 110, d: 160, trees: 9000, seed: 4, size: 2.2 });
   at(hill, 0, -5, -170);
   g.add(hill);
-  for (let x = -60; x < 60; x += 9) for (const z of [-15.6, 15.6]) { const tr = tree(4.5, Math.abs(x) + (z > 0 ? 1 : 2)); tr.position.set(x + 3, 0.2, z); g.add(tr); }
+  for (let x = -60; x < 60; x += 9) for (const z of [-15.6, 15.6]) {
+    if (Math.abs(x + 3) < 14) continue; // clear of the crane and of the camera's pavement
+    const tr = tree(4.5, Math.abs(x) + (z > 0 ? 1 : 2)); tr.position.set(x + 3, 0.2, z); g.add(tr); }
   const sign = G(M(cyl(0.08, 3.2, 8), iron(0.5), { at: [0, 1.6, 0] }), M(rbox(3.6, 0.8, 0.1, 0.04), paint('#2f6fb0'), { at: [0, 3.3, 0] }));
   sign.add(M(new THREE.PlaneGeometry(3.4, 0.62), mapped(signTex(['CHEONGGYECHEON'], { w: 768, h: 140, bg: '#2f6fb0', fg: '#f4efe2', border: null, font: 'Poppins, Arial Black, sans-serif' }), 0.5), { at: [0, 3.3, 0.06], cast: false }));
-  at(sign, -9, 0.2, 5.2, 0.4);
+  at(sign, -3, 0.2, 5.2, 0.4);
   g.add(sign);
 
   // ---- road traffic both ways, every car a pure function of t ----
@@ -135,23 +137,27 @@ export function buildSeoul() {
     { costume: { kind: 'plain', color: '#7fc4f0' }, hairColor: '#2b2420', hair: 'side' },
     { costume: { kind: 'plain', color: '#f6c35a' }, hat: 'cap', hatOpt: { color: '#2f8a4c' } },
   ];
-  [[-1, [-2, -1.6, 2.6], [30, -1.6, 2.6], 49, 1.05], [0, [14, -1.6, 3.1], [-20, -1.6, 3.1], 50, 1.0], [2, [-8, -1.6, -3.3], [26, -1.6, -3.3], 50.5, 0.95], [3, [16, -1.6, -3.0], [-16, -1.6, -3.0], 51, 1.1]].forEach(([li, from, to, t0, v], i) => {
+  [[-1, [-2, -1.6, 2.6], [30, -1.6, 2.6], 49.1, 1.05], [0, [14, -1.6, 3.1], [-20, -1.6, 3.1], 50.1, 1.0], [2, [-8, -1.6, -3.3], [26, -1.6, -3.3], 50.6, 0.95], [3, [16, -1.6, -3.0], [-16, -1.6, -3.0], 51.11, 1.1]].forEach(([li, from, to, t0, v], i) => {
     const p = cast.add('p' + i, makeStickman(looks[Math.max(0, li)]), { at: from, yaw: Math.atan2(to[0] - from[0], to[2] - from[2]), face: 'happy' });
     p.at(t0).walkTo(to, { speed: v });
   });
   const worker = cast.add('worker', makeStickman({ costume: { kind: 'overalls', denim: '#e2622c' }, hat: 'helmet', hatOpt: { color: '#f6c35a' } }), { at: [-3, 0.2, 14.0], yaw: Math.PI, face: 'calm' });
-  worker.at(51.2).lookAt([0, DY + 4, 0], { dur: 1.5 });
-  worker.at(51.6).wave({ hand: 'R', dur: 1.6, high: true });
+  worker.at(51.31).lookAt([0, DY + 4, 0], { dur: 1.5 });
+  worker.at(51.71).wave({ hand: 'R', dur: 1.6, high: true });
 
+  // depth plan: from the pavement on the near side the camera pushes toward the deck; the deck and the lifted section are
+  // the middle layer, the crane behind them the far one; then it comes down in the same line to the stream and the
+  // roads flowing either side
+  const P = [[-20, 12, 15.8], [-15, 9.5, 15.4], [-8, 3.8, 14.6]];
+  const L = [[-2, 8.0, -1], [0, 7.0, 0], [2, 2.6, 0]];
   const shots = [
     { name: 'seoul: the highway torn down, the chaos never came', from: CUT.s7, to: CUT.s8, in: 'whip', dir: 1, mood: SUN, shadow: 40, hazeD: 0.004,
-      T: [CUT.s7, W.highway, W.chaos, CUT.s8],
-      pos: [[-24, 21, 14.5], [-17, 19, 15], [-10, 5.0, 10.5], [-5, 0.6, 3.8]],
-      look: [[0, 7, 0], [1, 10, 1], [3, 0.5, 0], [6, -0.6, -1.2]],
-      fov: [38, 40, 38, 36], focus: [36, 32, 14, 8], K: [30, 30, 50, 60], band: 0.04 },
+      T: [CUT.s7, W.highway, CUT.s8],
+      pos: P, look: L,
+      fov: [46, 44, 34], focus: P.map((p, i) => Math.hypot(p[0] - L[i][0], p[1] - L[i][1], p[2] - L[i][2])), K: [30, 30, 60], pace: 'push', band: 0.04 },
   ];
   const labels = [
-    ['SEOUL', { at: [-6, DY + 3.5, 0], from: W.seoul, to: W.chaos - 0.1, size: 0.07, rim: '#f6c35a' }],
+    ['SEOUL', { at: [-3, DY + 2.2, 0], from: W.seoul, to: 53.2, size: 0.07, rim: '#f6c35a' }],
     ['NO CHAOS', { at: [5, 2.0, 0], from: W.never2, to: CUT.s8 - 0.05, icon: 'tick', size: 0.065 }],
   ];
   void smoke; void ease; void steel;

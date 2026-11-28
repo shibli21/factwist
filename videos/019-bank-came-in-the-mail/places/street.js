@@ -111,7 +111,8 @@ export function buildStreet() {
   g.add(hookCrate);
   const hookCrate2 = mailCrate({ seed: 4 });
   at(hookCrate2, 3.3, 0.12, 2.0, 0.3);
-  g.add(hookCrate2, at(mailCrate({ seed: 5 }), 3.22, 0.12 + CRATE[1], 2.02, 0.2));
+  const hookCrate3 = at(mailCrate({ seed: 5 }), 3.22, 0.12 + CRATE[1], 2.02, 0.2);
+  g.add(hookCrate2, hookCrate3);
   const stackSpots = [
     ...pileSpots([PO_X - 1.6, 0.25, 1.0], 4, 2, 6, { seed: 1, taper: 0.3 }),
     ...pileSpots([PO_X + 1.9, 0.25, 1.1], 3, 2, 5, { seed: 2, taper: 0.2 }),
@@ -126,7 +127,7 @@ export function buildStreet() {
   // ---- the mail truck that brings more (flight 7) ----
   const truck = makeMailTruck({ seed: 3 });
   g.add(truck);
-  const TR_STOP = W.came + 0.35, TR_X0 = 4, TR_X1 = -14.2, TR_Z = 6.4;
+  const TR_STOP = W.came + 0.35, TR_X0 = 5.5, TR_X1 = -7.8, TR_Z = 6.4;
   const truckX = (t) => {
     const T = TR_STOP - CUT.s7, u = clamp01((t - CUT.s7) / T);
     return TR_X0 + (TR_X1 - TR_X0) * (1 - (1 - u) * (1 - u));
@@ -159,8 +160,8 @@ export function buildStreet() {
   col.at(W.post3 + 0.1).wave({ hand: 'R', dur: 1.3, high: 0.95 });
 
   // two masons on the scaffold: one sets the hook's brick, both tap with trowels while the front goes up
-  const m1 = add('m1', MASON, { at: [-1.45, 2.1, 0.62], yaw: -1.05, face: 'stern' });
-  const m2 = add('m2', MASON2, { at: [1.75, 4.3, 0.62], yaw: 1.05, face: 'calm' });
+  const m1 = add('m1', MASON, { at: [-1.45, 2.13, 0.62], yaw: -1.05, face: 'stern' });
+  const m2 = add('m2', MASON2, { at: [1.75, 4.33, 0.62], yaw: 1.05, face: 'calm' });
   const tr1 = trowel(), tr2 = trowel(), brick = pressedBrick();
   g.add(tr1, tr2, brick);
   cast.attach(tr1, -10, m1.actor.sockets.handR, { pos: [0, 0, 0.02], rot: [1.2, 0, 0] });
@@ -189,11 +190,11 @@ export function buildStreet() {
   const clerk = add('clerk', CLERK, { at: [PO_X + 0.3, 0.25, 2.25], yaw: 0.35, face: 'deadpan' });
   clerk.at(CUT.s5 - 1).handsOnHips().lookAt([PO_X - 0.4, 1.8, 4.6], { dur: 1.5 });
   clerk.at(W.stacked - 0.1).shakeHead(2).lookAt([PO_X + 5, 1.6, 11], { dur: 1.5 }).face('deadpan');
-  clerk.at(CUT.s7).stand({ at: [-5.4, 0, 5.0], yaw: 0.2 }).face('wide');
-  clerk.at(CUT.s7 + 0.05).handsOnHips().lookAt([0.5, 4.5, 0.2], { dur: Infinity });
-  clerk.at(W.watch).face('shock');
-  clerk.at(W.brick2).lookAt([-7.6, 1.9, 9.4], { dur: Infinity }).face('shock'); // and turns to us: look at that
-  clerk.at(CUT.s9).stand({ at: [-5.2, 0.25, 1.75], yaw: 0.7 }).face('deadpan');
+  clerk.at(CUT.s7).stand({ at: [-3.0, 0, 5.0], yaw: 0.15 }).face('wide');
+  clerk.at(CUT.s7 + 0.05).handsOnHips().lookAt([-7.0, 1.7, 6.4], { dur: Infinity }); // follows the truck to the left
+  clerk.at(W.watch).face('shock').lookAt([-3.0, 2.0, 11.8], { dur: Infinity });
+  clerk.at(W.brick2).lookAt([-3.0, 2.0, 11.8], { dur: Infinity }).face('shock'); // and turns to us: look at that
+  clerk.at(CUT.s9).stand({ at: [-2.9, 0.12, 2.3], yaw: 0.5 }).face('deadpan');
   clerk.at(CUT.s9 + 0.05).lookAt(col, { dur: 1.2 });
   clerk.at(W.deliver - 0.6).facepalm(1.6);
 
@@ -241,32 +242,32 @@ export function buildStreet() {
   const shots = [
     // ONE flight: Coltharp lifts a wrapped brick from the crate, then up to the mason setting a pressed brick in the front
     { name: 'street: he built the front of his bank out of bricks that came in the mail', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN, shadow: 22,
-      T: [CUT.s1, 0.7, HOOK_BRICK, CUT.s2],
-      pos: [[5.2, 1.75, 9.0], [4.9, 2.4, 9.2], [3.6, 4.9, 9.6], [3.3, 5.1, 9.8]],
-      look: [[2.0, 1.2, 2.3], [1.9, 1.75, 2.0], [1.7, 4.75, 0.6], [1.6, 4.85, 0.6]],
-      fov: [30, 30, 31, 31], focus: [7.4, 7.6, 9.2, 9.3], K: [90, 90, 110, 110], band: 0.04 },
+      T: [CUT.s1, W.bricks, HOOK_BRICK, CUT.s2],
+      pos: [[4.4, 1.6, 14.6], [4.1, 1.9, 12.4], [3.6, 2.6, 10.4], [3.4, 3.0, 9.4]],
+      look: [[1.9, 2.6, 1.4], [1.9, 2.9, 1.2], [1.8, 3.3, 0.9], [1.8, 3.4, 0.8]],
+      fov: [46, 44, 40, 38], focus: [14.0, 11.8, 9.9, 8.9], K: [60, 70, 80, 80], pace: 'push', band: 0.12 },
     // ONE flight: along the street pile outside the post office as the drayman sets one more on top
     { name: 'street: the crates stacked outside', from: CUT.s5, to: CUT.s6, in: 'whip', dir: 1, mood: SUN, shadow: 26,
       T: [CUT.s5, W.stacked, CUT.s6],
-      pos: [[PO_X + 5.4, 1.4, 12.6], [PO_X + 4.6, 2.2, 12.0], [PO_X + 4.0, 2.8, 11.8]],
+      pos: [[PO_X + 5.0, 1.4, 12.6], [PO_X + 4.9, 2.2, 12.0], [PO_X + 4.8, 2.8, 11.8]],
       look: [[PO_X - 0.4, 1.3, 3.8], [PO_X - 0.3, 1.6, 3.6], [PO_X - 0.4, 2.0, 3.2]],
-      fov: [36, 37, 38], focus: [10.4, 9.8, 9.8], K: 100, band: 0.04 },
+      fov: [36, 37, 38], focus: [10.4, 9.8, 9.8], K: 100, pace: 'push', band: 0.04 },
     // ONE flight: the truck pulls in past the stacks, then round to the clerk with the front rising behind him
     { name: 'street: still the crates came, and the front went up', from: CUT.s7, to: CUT.s8, in: 'whip', dir: -1, mood: SUN_LATE, shadow: 30,
       T: [CUT.s7, W.came + 0.3, W.tons, W.clerk2, W.up, CUT.s8],
-      pos: [[-3.0, 2.3, 17.5], [-5.4, 2.4, 17.0], [-8.0, 3.0, 15.2], [-8.0, 1.9, 9.8], [-7.7, 1.9, 9.5], [-7.6, 1.9, 9.4]],
-      look: [[-5.0, 1.4, 6.4], [-11.0, 1.6, 5.0], [-9.0, 2.2, 3.4], [-3.6, 2.3, 2.6], [-3.2, 2.6, 2.0], [-3.1, 2.7, 1.9]],
-      fov: [34, 34, 38, 44, 46, 46], focus: [11.2, 12.0, 12.4, 5.3, 5.0, 4.9], K: [90, 90, 90, 100, 100, 100], band: 0.04 },
+      pos: [[-3.0, 2.3, 20.0], [-3.0, 2.3, 18.2], [-3.0, 2.2, 16.2], [-3.0, 2.1, 14.0], [-3.0, 2.0, 12.6], [-3.0, 2.0, 11.8]],
+      look: [[-3.0, 2.6, 3.0], [-3.0, 2.7, 2.6], [-3.0, 2.8, 2.2], [-3.0, 2.9, 1.9], [-3.0, 3.0, 1.7], [-3.0, 3.0, 1.6]],
+      fov: [36, 36, 36, 36, 36, 36], focus: [17, 15.6, 14, 12, 10.7, 10.2], K: 90, pace: 'push', band: 0.05 },
     // ONE flight: Coltharp at his finished front tips his hat, then out to the whole bank
     { name: 'street: the Post Office had paid to deliver a bank', from: CUT.s9, to: CUT.end, in: 'whip', dir: 1, mood: SUN_LATE, shadow: 26,
       T: [CUT.s9, W.deliver, CUT.end],
-      pos: [[1.6, 1.75, 7.8], [1.4, 3.0, 12.6], [0.6, 4.1, 17.2]],
-      look: [[-0.7, 1.3, 1.8], [-0.4, 3.0, 0.8], [-0.2, 4.2, 0.2]],
-      fov: [32, 36, 40], focus: [6.4, 11.4, 17.0], K: [100, 120, 130], band: 0.04 },
+      pos: [[0.3, 1.8, 7.2], [0.0, 2.6, 13.5], [-0.3, 3.4, 19.5]],
+      look: [[-1.2, 2.4, 0.8], [-1.2, 2.4, 0.8], [-1.2, 2.4, 0.8]],
+      fov: [34, 38, 42], focus: [6.8, 13.2, 19.4], K: [100, 120, 130], pace: 'push', band: 0.04 },
   ];
   const labels = [
     ['BY PARCEL POST', { at: [2.9, 0.95, 2.4], from: W.bricks + 0.2, to: CUT.s2 - 0.05, icon: 'tick', size: 0.05 }],
-    ['MORE THAN 37 TONS', { at: [PO_X - 0.4, 2.9, 3.8], from: W.thirtySeven, to: W.clerk2 - 0.15, size: 0.055, rim: '#f6c35a' }],
+    ['MORE THAN 37 TONS', { at: [-4.6, 2.6, 3.6], from: W.thirtySeven, to: W.clerk2 - 0.15, size: 0.055, rim: '#f6c35a' }],
   ];
 
   return {
@@ -280,7 +281,7 @@ export function buildStreet() {
       for (const o of finishing) o.visible = !done;
       flagsOut.visible = done;
       scraps.visible = !done;
-      hookCrate.visible = hookCrate2.visible = t < CUT.s2;
+      hookCrate.visible = hookCrate2.visible = hookCrate3.visible = t < CUT.s2;
       held.visible = t < CUT.s2;
       stacks.setCount(t < CUT.s2 ? 0 : t < CUT.s9 ? stackSpots.length : 0);
       one.visible = between(t, CUT.s5, CUT.s7 + 0.0) || between(t, CUT.s7, CUT.s9);

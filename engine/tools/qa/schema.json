@@ -1,0 +1,69 @@
+{
+  "type": "object",
+  "properties": {
+    "proof": {
+      "type": "object",
+      "properties": {
+        "first_sentence_heard": { "type": "string" },
+        "last_sentence_heard": { "type": "string" },
+        "sheet1_top_left_tile": { "type": "string" }
+      },
+      "required": ["first_sentence_heard", "last_sentence_heard", "sheet1_top_left_tile"]
+    },
+    "verdict": { "type": "string", "enum": ["pass", "fix"] },
+    "summary": { "type": "string", "description": "At most 40 words." },
+    "audio_notes": { "type": "string", "description": "At most 40 words on the narration, music, sound effects and mix as a whole." },
+    "previous": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "type": "string", "enum": ["fixed", "still", "worse"] },
+          "note": { "type": "string" }
+        },
+        "required": ["id", "status"]
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "time_s": { "type": "number" },
+          "end_s": { "type": "number" },
+          "flight": { "type": "string", "description": "s1, s2, ... from the sheet stamps, or 'all'." },
+          "category": { "type": "string", "enum": ["picture", "camera", "acting", "sync", "story", "captions", "labels", "narration", "music", "sfx", "mix", "join"] },
+          "severity": { "type": "string", "enum": ["high", "medium", "low"] },
+          "problem": { "type": "string" },
+          "fix": { "type": "string" },
+          "previous_id": { "type": "string", "description": "The last round's id when this repeats it, else empty." }
+        },
+        "required": ["time_s", "flight", "category", "severity", "problem", "fix"]
+      }
+    },
+    "flights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "flight": { "type": "string" },
+          "score": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "note": { "type": "string" },
+          "scene_prompt": { "type": "string", "description": "Build-ready prompt for the enhanced flight; empty when it scores 5." },
+          "enhancements": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["flight", "score", "note", "scene_prompt", "enhancements"]
+      }
+    },
+    "ideas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": { "flight": { "type": "string" }, "idea": { "type": "string" } },
+        "required": ["flight", "idea"]
+      }
+    }
+  },
+  "required": ["proof", "verdict", "summary", "audio_notes", "previous", "issues", "flights", "ideas"]
+}

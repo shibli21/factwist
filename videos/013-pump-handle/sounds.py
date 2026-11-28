@@ -23,7 +23,8 @@ m.place(GEN / "sfx100v2_loop_ambient_02.ogg", CUT["s2"], -29, fade_in=0.3, fade_
 m.place(GEN / "sfx100v2_loop_ambient_02.ogg", CUT["s8"], -29, fade_in=0.3, fade_out=0.3, length=CUT["s9"] - CUT["s8"], loop=True, note="map room tone")
 
 # Whip pans where the place changes (the white flashes are left silent)
-for i, cut in enumerate(("s4", "s6", "s7")):
+# (joins: whips into the street (s3), the brewery (s6) and the cutaway map room (s8); the one white flash, into 1855 (s10), is silent)
+for i, cut in enumerate(("s3", "s6", "s8")):
     m.place(SWISH / f"swish-{(9, 4, 6)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
 
 # Flight 1: she pumps (street.js handleA: the stream starts at (1.5 + 2 pi k) / 5.2 s); creak on each stroke, water into the trough
@@ -48,6 +49,16 @@ m.place(IMPACT / "impactWood_light_003.ogg", W["dead"] + 0.25, -10, note="knock"
 m.place(RPG / "doorOpen_1.ogg", W["dead"] + 0.35, -13, note="door of No. 39 opens")
 m.place(RPG / "bookFlip1.ogg", W["dead"] + 0.8, -15, note="tick on the list")
 m.place(UI / "drop_003.ogg", W["broad"], -13, note="BROAD STREET PUMP label")
+
+# Footsteps (street.js, brewery.js: Snow's walk to the door of No. 40, the resident at the door, Snow walking off, a brewer rolling along)
+STEPS = [RPG / f"footstep0{i}.ogg" for i in range(10)]
+for i in range(2):
+    m.place(STEPS[i % 10], W["water"] + 0.25 + i * 0.36, -21, note="Snow steps along to the door")
+m.place(STEPS[4], W["dead"] + 0.55, -22, note="the resident steps out")
+for i in range(3):
+    m.place(STEPS[(i + 5) % 10], W["kept"] - 0.05 + i * 0.33, -21, note="Snow walks on")
+for i in range(3):
+    m.place(STEPS[(i + 2) % 10], CUT["s6"] + 0.1 + i * 0.4, -24, note="a brewer rolls along behind")
 
 # Flight 4: the vestry: murmur, laughter, the chairman's "it's the air"
 m.place(RPG / "bookFlip3.ogg", CUT["s4"] + 0.3, -16, note="papers on the table")

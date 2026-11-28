@@ -38,9 +38,10 @@ m.place(GEN / "sfx100v2_loop_machine_01.ogg", CUT["s6"], -31, fade_in=0.3, fade_
 # the 1990s test room: a quiet room tone
 m.place(GEN / "sfx100v2_loop_ambient_01.ogg", CUT["s8"], -31, fade_in=0.2, fade_out=0.2, length=CUT["s9"] - CUT["s8"], loop=True, note="room tone")
 
-# ---- whip pans where the place changes (the white flashes into the dawn run and the reveal stay silent) ----
-for i, cut in enumerate(("s2", "s3", "s4", "s7", "s8", "s9")):
-    m.place(SWISH / f"swish-{(3, 9, 4, 7, 11, 2)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
+# ---- the two whips (cab to platform at s3, the platform to the 1913 office at s7); the other joins are hard cuts and the
+# one white flash into the dawn run stays silent ----
+for i, cut in enumerate(("s3", "s7")):
+    m.place(SWISH / f"swish-{(9, 7)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
 
 # ---- flight 1, the platform: a station melody, the clock on "all day" ----
 m.place(LIB / "kenney-jingles/jingles_STEEL03.ogg", 0.15, -25, fade_out=0.4, note="station melody")
@@ -51,7 +52,7 @@ m.place(UI / "drop_001.ogg", W["allDay"], -16, note="ALL DAY label")
 # ---- flight 2, the cab: the glove, signal A passing on "calls", the speedometer ----
 m.place(LIB / "kenney-rpg/cloth1.ogg", W["raises"], -16, note="glove raised")
 m.place(UI / "click_003.ogg", W["rightAt"], -14, note="point")
-m.place(SWISH / "swish-5.wav", W["rightAt"] + 1.5, -19, note="signal A rushes past")
+m.place(SWISH / "swish-5.wav", W["rightAt"] + 1.6, -19, note="signal A rushes past the camera (line.js SIG.A)")
 m.place(UI / "confirmation_001.ogg", W["colour"], -15, note="SIGNAL: GREEN")
 m.place(UI / "click_003.ogg", W["speedometer"], -15, note="point at the speedometer")
 m.place(UI / "drop_002.ogg", W["speed"], -15, note="45 KM/H label")
@@ -78,7 +79,7 @@ m.place(UI / "confirmation_002.ogg", W["every1"] + 0.1, -16, note="EVERY SIGNAL"
 # ---- flight 5, dawn: the skip, the brain on autopilot, green, red, the emergency brake (line.js T_EB) ----
 T_EB = W["red"] - 0.3
 m.place(UI / "error_004.ogg", W["skip"], -15, note="SKIPPED")
-m.place(SWISH / "swish-6.wav", W["skip"] + 0.35, -20, note="signal S rushes past, unpointed")
+m.place(SWISH / "swish-6.wav", W["skip"] - 0.05, -20, note="signal S rushes past the camera, unpointed (line.js SIG.S)")
 t = W["eyes"]
 while t < W["green"] - 0.2:  # a slow heartbeat under the missed signal
     m.place(GEN / "sfx100v2_hit_01.ogg", t, -19, note="heartbeat")

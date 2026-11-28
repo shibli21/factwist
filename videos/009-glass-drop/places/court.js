@@ -12,6 +12,7 @@ import { M, G, at, rbox, cyl, lathe, pebbles, signTex, scatter, rng } from '@kit
 import { MOOD, dir } from '@kit/toy/env.js';
 import { sparks, puffs, glint, smoke, shatter } from '@kit/toy/fx.js';
 import { makeStickman, makeCast, ease } from '@kit/actor';
+import { groundMax, boxGround } from '@kit/actor/ground.js';
 import { makeDrop, dropAxis, wig, crown, morion, sledge, cushion, throne, canopy, dais, anvil, candelabrum, flames, tapestry, column, bench, marbleTex, gold, velvet, F } from '../props.js';
 import timing from '../timing.json';
 
@@ -33,14 +34,16 @@ const COURT_HOOK = { ...COURT, sunDir: dir(-10, 46), sunI: 3.0 };
 const X0 = -7, X1 = 7, ZB = -7.5, ZF = 7, H = 6.4;
 const ANV = V(-0.9, 0, -1.9); // the anvil stump's centre
 const R = 0.05, LEN = 0.36, CURL = 0.06; // the drop
-const STRIKE = [1.5, 19.55, 21.95, 26.45]; // the hammer lands (hook, swing 1, 2, 3); a sound sits on each
-const T_LAY = 18.1; // the drop leaves his hand and lies on the anvil
-const T_PINCH = 29.3, T_SNAP = 31.62; // Rupert's fingers close on the tail; the tail snaps and the drop bursts
-const T_GRAB = 7.15; // the king takes a drop from the cushion
+const STRIKE = [1.54, 20.12, 22.59, 27.22]; // the hammer lands (hook, swing 1, 2, 3); a sound sits on each
+const T_LAY = 18.63; // the drop leaves his hand and lies on the anvil
+const T_PINCH = 30.15, T_SNAP = 32.54; // Rupert's fingers close on the tail; the tail snaps and the drop bursts
+const T_GRAB = 7.36; // the king takes a drop from the cushion
 
 export function buildCourt() {
   const g = new THREE.Group(), timed = [];
-  const cast = makeCast(g);
+  // the floor, the two steps of the dais (tops 0.15 and 0.3; the king rests his feet on the throne footstool, 0.49, which the ground does not model)
+  const ground = groundMax(() => 0, boxGround({ x: 0, z: -5.6, w: 3.6, d: 2.2, top: 0.15 }), boxGround({ x: 0, z: -5.8, w: 3.1, d: 1.75, top: 0.3 }));
+  const cast = makeCast(g, { ground });
 
   // ================= the hall =================
   const ft = marbleTex(8, 3);
@@ -110,6 +113,7 @@ export function buildCourt() {
   // chandelier over the anvil: a gilt hoop of candles on chains
   const ch = new THREE.Group();
   ch.position.set(-0.4, 3.9, -2.4);
+  ch.userData.floats = true; // hangs on its chains
   g.add(ch);
   ch.add(M(new THREE.TorusGeometry(0.75, 0.035, 8, 40), gold(0.22), { rot: [Math.PI / 2, 0, 0] }), M(lathe([[0, -0.3], [0.12, -0.15], [0.08, 0.1], [0.03, 0.3]], 16), gold(0.22)));
   for (let i = 0; i < 4; i++) { const a = (i / 4) * Math.PI * 2 + 0.4; ch.add(M(cyl(0.006, 2.6, 4), matte('#2a2224', 0.5), { at: [Math.cos(a) * 0.37, 1.3, Math.sin(a) * 0.37], rot: [Math.sin(a) * 0.28, 0, -Math.cos(a) * 0.28], cast: false })); }
@@ -138,7 +142,9 @@ export function buildCourt() {
   // a Turkey carpet under the benches, and the royal plaque over the cloth of estate
   g.add(at(F.rug(2.2, 1.4, { seed: 7, field: '#24438f', border: '#7c1424', cream: '#e0c48a' }), -3.4, 0, -0.8, Math.PI / 2));
   const plaque = M(new THREE.PlaneGeometry(1.5, 0.42), mapped(signTex(['CHARLES II'], { w: 768, h: 216, bg: '#1d2248', fg: '#f2c54e', border: '#f2c54e' }), 0.5), { at: [0, 4.35, ZB + 0.16], cast: false });
-  g.add(plaque, M(rbox(1.6, 0.5, 0.04, 0.01), gold(0.25), { at: [0, 4.35, ZB + 0.13] }));
+  const plaqueFrame = M(rbox(1.6, 0.5, 0.04, 0.01), gold(0.25), { at: [0, 4.35, ZB + 0.13] });
+  plaque.userData.floats = plaqueFrame.userData.floats = true; // hung on the wall
+  g.add(plaque, plaqueFrame);
   // a few rose petals on the floor (scatter), so the marble is not bare
   const pr = rng(9);
   g.add(scatter(new THREE.CircleGeometry(0.02, 6).rotateX(-Math.PI / 2), matte('#c22c3c', 0.8), 120, (i, d) => { d.position.set(-2.5 + pr() * 5, 0.003, -4.4 + pr() * 6); d.rotation.y = pr() * 6; d.scale.set(1, 1, 0.5 + pr()); }, { cast: false }));
@@ -159,6 +165,7 @@ export function buildCourt() {
   onAnvil.rotation.set(0, DROP_YAW, DROP_TILT, 'YXZ');
   onAnvil.updateMatrix();
   const drop = makeDrop({ R, len: LEN, curl: CURL });
+  drop.userData.floats = true; // in the strong man's hand before it is laid down
   g.add(drop);
   const localPt = (o, p) => V(...p).applyMatrix4(o.matrix);
   const HEAD = localPt(onAnvil, [0, 0, 0]);
@@ -177,6 +184,7 @@ export function buildCourt() {
   g.add(heap);
   // the drops on the presentation cushion (shot 2): the king takes the first
   const cush = cushion(0.42, 0.3);
+  cush.userData.floats = true; // carried by Rupert
   g.add(cush);
   const cDrops = [[0.06, 0.05, 0.3], [-0.02, -0.07, -0.25], [-0.1, 0.06, 0.1]].map(([x, z, ry]) => {
     const d = makeDrop({ R: R * 0.9, len: LEN * 0.9, curl: CURL });
@@ -187,10 +195,13 @@ export function buildCourt() {
   });
   for (const [x, z, ry] of [[0.08, 0.02, 0.4], [-0.08, -0.05, -0.3]]) { const d = makeDrop({ R: R * 0.9, len: LEN * 0.9, curl: CURL }); d.position.set(x, 0.07 + R * 0.85, z); d.rotation.set(0, ry, 0.1, 'YXZ'); cush2.add(d); }
   const kDrop = makeDrop({ R: R * 0.9, len: LEN * 0.9, curl: CURL }); // the one in the king's hand (takes over from cDrops[0])
+  kDrop.userData.floats = true; // in the king's hand
   g.add(kDrop);
   const rDrop = makeDrop({ R: R * 0.9, len: LEN * 0.9, curl: CURL }); // Rupert's fresh drop in the last shot
+  rDrop.userData.floats = true; // in Rupert's hand
   g.add(rDrop);
   const ham = sledge(0.42);
+  ham.userData.floats = true; // held in the strong man's fists
   g.add(ham);
   const restHam = new THREE.Object3D(); // shot 7: the hammer lies across the anvil beside the powder
   restHam.position.set(ANV.x - 0.12, TOP + 0.04, ANV.z + 0.12);
@@ -202,11 +213,11 @@ export function buildCourt() {
   const RUPERT = { costume: { kind: 'suit', jacket: '#24438f', shirt: '#f4efe2', tie: '#f4efe2', square: '#c4162a' }, hair: 'bald', moustache: true, scarf: '#d9a640' };
   const GUARD = { D: 0.68, costume: { kind: 'uniform', cloth: '#b3262a', shirt: '#e9d9b8', tie: '#e9d9b8', belt: '#2a1d18', ribbons: false }, hair: 'short', hairColor: '#2a1d18', moustache: true };
   const COURTIERS = [
-    ['c1', { costume: { kind: 'suit', jacket: '#2e7d6f', tie: '#f4efe2', square: '#f2c54e' }, hair: 'bald' }, '#c9a25a', [2.3, 0, -2.75], -1.25],
-    ['c2', { costume: { kind: 'suit', jacket: '#6a3a8a', tie: '#f4efe2' }, hair: 'bald', glasses: true }, '#b8b2aa', [2.85, 0, -1.75], -1.45],
-    ['c3', { costume: { kind: 'plain', color: '#e07a8a', button: '#f2c54e' }, hair: 'bun', hairColor: '#7a3a22' }, null, [2.15, 0, -3.75], -0.95],
-    ['c4', { costume: { kind: 'suit', jacket: '#c98a2e', tie: '#f4efe2' }, hair: 'bald' }, '#5a3a24', [-3.15, 0, -0.95], 1.3],
-    ['c5', { costume: { kind: 'suit', jacket: '#3f6a3c', tie: '#c4162a' }, hair: 'bald', moustache: true }, '#2a1d18', [-2.85, 0, -2.45], 1.15],
+    ['c1', { costume: { kind: 'suit', jacket: '#2e7d6f', tie: '#f4efe2', square: '#f2c54e' }, hair: 'bald' }, '#c9a25a', [-0.15, 0, -3.65], -0.3],
+    ['c2', { costume: { kind: 'suit', jacket: '#6a3a8a', tie: '#f4efe2' }, hair: 'bald', glasses: true }, '#b8b2aa', [-0.4, 0, -4.3], -0.25],
+    ['c3', { costume: { kind: 'plain', color: '#e07a8a', button: '#f2c54e' }, hair: 'bun', hairColor: '#7a3a22' }, null, [-1.7, 0, -3.6], 0.3],
+    ['c4', { costume: { kind: 'suit', jacket: '#c98a2e', tie: '#f4efe2' }, hair: 'bald' }, '#5a3a24', [-0.95, 0, -4.3], 0.1],
+    ['c5', { costume: { kind: 'suit', jacket: '#3f6a3c', tie: '#c4162a' }, hair: 'bald', moustache: true }, '#2a1d18', [-1.5, 0, -4.3], 0.25],
   ];
   const king = makeStickman(KING), rupert = makeStickman(RUPERT), guard = makeStickman(GUARD);
   wig(king, '#1c1416', { length: 1.35 });
@@ -228,7 +239,7 @@ export function buildCourt() {
   const kingRest = (t) => kR.at(t).reach([0.4, 1.17, -5.82], { hand: 'L', grip: false, in: 0.4 }).reach([-0.4, 1.17, -5.82], { hand: 'R', grip: false, in: 0.4 });
   kingRest(-10);
   // shot 2
-  const presented = (t) => seg(t, 5.25, 5.85); // Rupert lifts the cushion toward the king
+  const presented = (t) => seg(t, 5.4, 6.02); // Rupert lifts the cushion toward the king
   const cushPose = new THREE.Object3D();
   const cushAt = (t, o = cushPose) => { // the cushion is carried in front of Rupert's chest; driven here, not by a hand socket
     const r = rR.rootAt(t), k = ease(presented(t)) * (t < CUT.s3 ? 1 : 0);
@@ -239,14 +250,14 @@ export function buildCourt() {
     return o;
   };
   rR.at(-10).stand({ at: [0, 0, -0.6], yaw: Math.PI });
-  rR.at(CUT.s2 - 0.25).walkTo([0, 0, -4.25], { speed: 1.5, yaw: Math.PI }).then.walkTo([0, 0.15, -4.7], { speed: 0.8, yaw: Math.PI });
+  rR.at(CUT.s2 - 0.25).walkTo([0.9, 0, -3.6], { speed: 1.5, yaw: 2.85 }).then.walkTo([0.9, 0.15, -4.55], { speed: 0.8, yaw: 4.4 }); // he stops beside the throne, in profile, clear of the lens line to the king
   const edge = (side) => (t) => { const o = cushAt(t, new THREE.Object3D()); return V(side * 0.2, 0.03, 0).applyMatrix4(o.matrix).toArray(); };
   rR.at(CUT.s2 - 0.4).reach(edge(1), { hand: 'L', grip: false, hold: CUT.s3 - CUT.s2 + 0.2 }).reach(edge(-1), { hand: 'R', grip: false, hold: CUT.s3 - CUT.s2 + 0.2 });
   rR.at(W.toy - 0.2).lookAt(kR, { dur: 5.5 }).face('smug');
   rR.at(W.rupert).says(0.8);
-  rR.at(T_GRAB + 0.45).walkTo([1.5, 0, -3.8], { speed: 1.1, yaw: 2.6 });
+  rR.at(T_GRAB + 0.45).walkTo([1.9, 0, -3.8], { speed: 1.1, yaw: 1.6 });
   const grab = (() => { cushAt(T_GRAB); cDrops[0].updateMatrix(); return V(0, 0, 0).applyMatrix4(cDrops[0].matrix).applyMatrix4(cushPose.matrix); })();
-  const HOLD_UP = V(-0.5, 1.45, -5.42); // he holds it up between his face and the candles
+  const HOLD_UP = V(-0.36, 1.42, -5.36); // he holds it up between his face and the candles
   kR.at(W.king - 0.4).lookAt(() => cushAt(W.king, new THREE.Object3D()).position.toArray(), { dur: 1.6 });
   kR.at(T_GRAB - 0.5).reach(grab.toArray(), { hand: 'R', hold: 0.6, in: 0.45 });
   kR.at(T_GRAB + 0.1).reach(HOLD_UP.toArray(), { hand: 'R', hold: 4.6, in: 0.5 });
@@ -271,12 +282,12 @@ export function buildCourt() {
   const CARRY = { hand: 'R', carry: [0.85, -0.55, 0.18] };
   gR.at(-10).stand({ at: SPOT, yaw: 0 });
   gR.at(-10).carry(CARRY);
-  gR.at(0.55).swing(HAND_AT, { at: STRIKE[0], wind: 0.8, lift: 1.0, back: 0.3, rebound: 0.55, after: 0.6, both: true });
+  gR.at(0.57).swing(HAND_AT, { at: STRIKE[0], wind: 0.8, lift: 1.0, back: 0.3, rebound: 0.55, after: 0.6, both: true });
   gR.at(STRIKE[0] + 0.35).flinch(0.7);
   gR.at(STRIKE[0] + 0.5).face('shock', 1.2);
-  gR.at(2.0).wave({ hand: 'L', dur: 0.6, high: 0.2 });
+  gR.at(2.06).wave({ hand: 'L', dur: 0.6, high: 0.2 });
   gR.at(0.0).lookAt(HEAD.toArray(), { dur: 2.2 });
-  gR.at(2.12).carry(CARRY);
+  gR.at(2.18).carry(CARRY);
   // shot 2: standing guard beside the dais, no hammer
   gR.at(CUT.s2 - 0.05).stand({ at: [-2.3, 0, -4.0], yaw: 0.5 });
   gR.at(CUT.s2 - 0.05).handsOnHips().face('stern');
@@ -289,46 +300,46 @@ export function buildCourt() {
   const LAY_HAND = TIP.toArray();
   gR.at(T_LAY - 0.45).reach(LAY_HAND, { hand: 'L', hold: 0.55, in: 0.4 });
   gR.at(T_LAY - 0.6).lookAt(HEAD.toArray(), { dur: 1.2 });
-  gR.at(18.75).swing(HAND_AT, { at: STRIKE[1], wind: 0.65, lift: 0.95, back: 0.3, rebound: 0.5, after: 0.6, both: true });
+  gR.at(19.29).swing(HAND_AT, { at: STRIKE[1], wind: 0.65, lift: 0.95, back: 0.3, rebound: 0.5, after: 0.6, both: true });
   gR.at(STRIKE[1] - 0.6).lookAt(HEAD.toArray(), { dur: 2.0 });
   gR.at(STRIKE[1] + 0.4).face('wide', 1.0);
   gR.at(STRIKE[1] + 0.65).carry(CARRY);
-  gR.at(21.05).swing(HAND_AT, { at: STRIKE[2], wind: 0.75, lift: 1.05, back: 0.35, rebound: 0.55, after: 0.6, both: true }).face('angry');
+  gR.at(21.66).swing(HAND_AT, { at: STRIKE[2], wind: 0.75, lift: 1.05, back: 0.35, rebound: 0.55, after: 0.6, both: true }).face('angry');
   gR.at(STRIKE[2] + 0.5).face('shock', 0.8);
   gR.at(STRIKE[2] + 0.65).carry(CARRY);
-  gR.at(22.6).lookAt(() => court[0].headStage(22.6).toArray(), { dur: 1.9 }).face('worried');
+  gR.at(23.26).lookAt([HEAD.x + 0.3, 1.3, HEAD.z + 1.5], { dur: 1.9 }).face('worried'); // glances toward the camera side, never back at the court behind him (his cap would cross his face)
   gR.at(W.red - 0.1).lookAt([ANV.x + 0.35, 1.4, ANV.z + 1.0], { dur: 0.7 }).face('angry');
-  gR.at(25.25).swing(HAND_AT, { at: STRIKE[3], wind: 1.07, lift: 1.25, back: 0.55, rebound: 0.7, after: 0.75, both: true });
-  gR.at(25.25).lookAt(HEAD.toArray(), { dur: 2.0 });
+  gR.at(25.98).swing(HAND_AT, { at: STRIKE[3], wind: 1.07, lift: 1.25, back: 0.55, rebound: 0.7, after: 0.75, both: true });
+  gR.at(25.98).lookAt(HEAD.toArray(), { dur: 2.0 });
   gR.at(STRIKE[3] + 0.3).flinch(0.6);
   gR.at(STRIKE[3] + 0.4).face('shock', 1.2);
   gR.at(STRIKE[3] + 0.8).carry(CARRY);
-  gR.at(27.9).lookAt(rR, { dur: 1.6 }).face('stern');
+  gR.at(28.71).lookAt(rR, { dur: 1.6 }).face('stern');
   gR.at(T_PINCH).lookAt(PINCH.toArray(), { dur: 2.6 });
   gR.at(T_SNAP + 0.05).flinch(0.7).face('shock', 2.2);
   // shot 7: down on the floor by the stump, beaten
-  gR.at(CUT.s7 - 0.1).stand({ at: [ANV.x - 0.62, 0, ANV.z + 0.22], yaw: 0.6 });
+  gR.at(CUT.s7 - 0.1).stand({ at: [ANV.x - 0.62, 0, ANV.z + 0.22], yaw: 0.15 });
   gR.at(CUT.s7 - 0.08).sit({ seat: 0.12, feet: 0.75, lean: -0.06 });
   gR.at(CUT.s7 - 0.08).face('sad').lookAt(() => [ANV.x, TOP, ANV.z]);
   gR.at(CUT.s7 - 0.08).reach([ANV.x - 0.82, 0.16, ANV.z + 0.12], { hand: 'R', grip: false }).reach([ANV.x - 0.36, 0.2, ANV.z + 0.5], { hand: 'L', grip: false });
 
   // ---- Rupert in shot 4: watching, then he reaches past and pinches the tail ----
   const RSPOT = [0.75, 0, -3.35];
-  const PSPOT = [PINCH.x + 0.48, 0, PINCH.z - 0.5];
+  const PSPOT = [PINCH.x + 0.75, 0, PINCH.z - 0.1]; // reaches in from the right, in front of the strong man, so his face stays clear
   rR.at(CUT.s4 - 0.25).stand({ at: RSPOT, yaw: -1.2 });
   rR.at(CUT.s4 - 0.25).handsOnHips().lookAt(() => gR.headStage(CUT.s4).toArray()).face('smug');
   rR.at(W.laughing).nod(2);
-  rR.at(27.6).walkTo(PSPOT, { speed: 1.15, yaw: Math.atan2(PINCH.x - PSPOT[0], PINCH.z - PSPOT[2]) });
-  rR.at(28.2).lookAt(PINCH.toArray(), { dur: 4.2 }).face('calm');
+  rR.at(28.4).walkTo(PSPOT, { speed: 1.15, yaw: Math.atan2(PINCH.x - PSPOT[0], PINCH.z - PSPOT[2]) });
+  rR.at(29.02).lookAt(PINCH.toArray(), { dur: 4.2 }).face('calm');
   const pinchAt = (t) => { const s = seg(t, T_SNAP - 0.06, T_SNAP + 0.06); return [PINCH.x + 0.01 * s, PINCH.y + 0.035 * s - 0.004, PINCH.z + 0.02 * s]; };
   rR.at(T_PINCH - 0.42).reach(pinchAt, { hand: 'R', hold: T_SNAP + 0.5 - T_PINCH, in: 0.4 });
   rR.at(T_SNAP + 0.25).reach([PSPOT[0] - 0.05, 1.32, PSPOT[2] + 0.35], { hand: 'R', hold: 2.2, in: 0.4 });
   rR.at(T_SNAP + 0.1).face('smug').lookAt([0.6, 1.5, 1.2], { dur: 2 });
   // shot 7: holding up a fresh drop, pleased with himself
-  rR.at(CUT.s7 - 0.1).stand({ at: [ANV.x + 1.25, 0, ANV.z + 0.05], yaw: -0.55 });
-  rR.at(CUT.s7 - 0.1).reach([ANV.x + 1.08, 1.42, ANV.z + 0.32], { hand: 'R', hold: 4, in: 0.01 }).face('smug');
+  rR.at(CUT.s7 - 0.1).stand({ at: [ANV.x + 0.05, 0, ANV.z - 1.1], yaw: 0 }); // behind the anvil, on the lens line
+  rR.at(CUT.s7 - 0.1).reach([ANV.x - 0.2, 1.5, ANV.z - 0.8], { hand: 'R', hold: 4, in: 0.01 }).face('smug');
   rR.at(CUT.s7 - 0.1).lookAt(() => rDrop.position.toArray(), { dur: 1.6 });
-  rR.at(W.dies).lookAt([0.4, 1.5, 1.6], { dur: 1.4 }).says(0.7);
+  rR.at(W.dies).lookAt([ANV.x, 1.5, 3.0], { dur: 1.4 }).says(0.7);
 
   // ---- the courtiers ----
   court.forEach((c, i) => {
@@ -359,7 +370,7 @@ export function buildCourt() {
   // and straight up beside him while he carries it. The face (+z of the head) is kept turned down.
   const hamDir = (t, Hp, fore) => {
     let aim = 0, act = 0;
-    const segs = [[0.55, STRIKE[0]], [18.75, STRIKE[1]], [21.05, STRIKE[2]], [25.25, STRIKE[3]]];
+    const segs = [[0.57, STRIKE[0]], [19.29, STRIKE[1]], [21.66, STRIKE[2]], [25.98, STRIKE[3]]];
     for (const [a, ts] of segs) { act = Math.max(act, seg(t, a, a + 0.25) * (1 - seg(t, ts + 0.35, ts + 0.75))); aim = Math.max(aim, 1 - clamp01(Math.abs(t - ts) / (t < ts ? 0.09 : 0.3))); }
     _w.set(0.1, 1, 0.12).normalize(); // carried upright
     _w.lerp(fore, act).normalize();
@@ -440,7 +451,7 @@ export function buildCourt() {
   sh.burst(T_SNAP + 0.01, [HEAD.x, HEAD.y, HEAD.z], { count: 160, size: 0.009, speed: 2.4, life: Infinity, floor: TOP + 0.003, gravity: 7, dir: [0, 1, 0.2], cone: 1, dust: 8, dustSize: 0.14, seed: 5 });
   const glintHead = () => [HEAD.x + 0.01, HEAD.y + R * 0.7, HEAD.z + R * 0.5];
   const stars = glint([
-    { at: glintHead, size: 0.09, t0: 0.4 },
+    { at: glintHead, size: 0.09, t0: 0.41 },
     { at: glintHead, size: 0.14, t0: STRIKE[0] + 0.3 },
     { at: () => kDrop.position.toArray(), size: 0.09, t0: W.clear - 0.05 },
     { at: () => kDrop.position.toArray(), size: 0.07, t0: W.head + 0.1 },
@@ -448,8 +459,8 @@ export function buildCourt() {
     { at: glintHead, size: 0.09, t0: W.nothing },
     { at: glintHead, size: 0.12, t0: W.still },
     { at: () => rDrop.position.toArray(), size: 0.1, t0: W.pinch - 0.1 },
-    { at: [0.0, 1.07, -6.1], size: 0.35, t0: 3.6 }, // the throne's crest
-    { at: [-2.05, 1.6, -4.25], size: 0.3, t0: 4.9 },
+    { at: [0.0, 1.07, -6.1], size: 0.35, t0: 3.7 }, // the throne's crest
+    { at: [-2.05, 1.6, -4.25], size: 0.3, t0: 5.04 },
   ]);
   g.add(stars.g);
   const candleSmoke = smoke({ at: [-0.4, 4.2, -2.4], rate: 3, life: 4, rise: 0.3, drift: [0.05, 0.02], size: [0.15, 1.2], color: ['#d8c8c0', '#b8a8a8'], opacity: 0.1, seed: 3 });
@@ -466,41 +477,68 @@ export function buildCourt() {
   };
 
   const HX = HEAD.x, HY = HEAD.y, HZ = HEAD.z;
+  // A flight is a list of rows [time, camera position, look point, fov]; the focus is the distance to the look point.
+  // Every flight pushes along the lens line (the z axis, x about -0.9 at the anvil: the drop, the strong man behind it,
+  // the courtiers and the king behind him), in and out, and never turns across the room.
+  const flight = (rows) => ({ T: rows.map((r) => r[0]), pos: rows.map((r) => r[1]), look: rows.map((r) => r[2]), fov: rows.map((r) => r[3]), focus: rows.map((r) => Math.hypot(r[1][0] - r[2][0], r[1][1] - r[2][1], r[1][2] - r[2][2])) });
   const shots = [
-    // the hook: close on the drop as the hammer comes down, then back to see the strong man stung
-    { name: 'court: the hammer loses', from: CUT.s1, to: CUT.s2, in: 'cut', mood: COURT_HOOK, shadow: 4, adjust: shake,
-      T: [CUT.s1, 1.0, STRIKE[0], 2.0, CUT.s2],
-      pos: [[HX + 0.55, HY + 0.22, HZ + 1.05], [HX + 0.68, HY + 0.32, HZ + 1.3], [HX + 0.85, HY + 0.45, HZ + 1.62], [HX + 1.15, HY + 0.62, HZ + 2.2], [HX + 1.3, HY + 0.7, HZ + 2.5]],
-      look: [[HX, HY + 0.05, HZ], [HX, HY + 0.15, HZ - 0.1], [HX, HY + 0.3, HZ - 0.3], [HX - 0.05, HY + 0.5, HZ - 0.6], [HX - 0.05, HY + 0.52, HZ - 0.65]],
-      fov: [32, 34, 37, 40, 41], focus: [1.2, 1.5, 1.9, 2.6, 2.95], K: [34, 34, 34, 40, 40], band: 0.15 },
-    // earlier: from the dais, Rupert comes up the hall with the drops; round to the king holding one up
-    { name: 'court: Rupert brings the drops to the king', from: CUT.s2, to: CUT.s3, in: 'flash', mood: COURT, shadow: 10,
-      T: [CUT.s2, W.y1660 + 0.4, W.rupert + 0.3, W.toy + 0.2, W.king + 0.3, W.tadpole, W.clear + 0.3, W.head, W.tail, CUT.s3],
-      pos: [[-1.1, 2.6, -5.2], [-1.3, 2.3, -5.1], [-2.2, 2.0, -5.6], [-2.3, 1.8, -5.6], [-1.9, 1.7, -4.2], [-1.65, 1.66, -3.75], [-1.55, 1.65, -3.62], [-1.5, 1.65, -3.6], [-1.47, 1.65, -3.6], [-1.45, 1.65, -3.6]],
-      look: [[0, 1.2, -0.8], [0, 1.2, -2.0], [0, 1.25, -3.6], [-0.05, 1.2, -5.0], [-0.1, 1.35, -5.7], [-0.3, 1.45, -5.55], [-0.32, 1.5, -5.5], [-0.34, 1.52, -5.5], [-0.34, 1.52, -5.5], [-0.34, 1.52, -5.5]],
-      fov: [40, 38, 36, 34, 32, 31, 30, 29, 29, 29], focus: [4.6, 3.4, 2.4, 2.0, 2.4, 2.3, 2.3, 2.3, 2.3, 2.3], K: 36, band: 0.08 },
-    // ONE flight: the strong man, the anvil, three blows, the laughing court, the red face, the pinch, the burst
-    { name: 'court: three blows, a pinch, powder', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: COURT, shadow: 6, adjust: shake,
-      T: [CUT.s4, W.laughs, W.glass + 0.2, W.lays + 0.2, STRIKE[1] - 0.2, W.chip - 0.4, W.chip + 0.3, STRIKE[2], W.laughing, W.red + 0.2, W.everything, STRIKE[3] + 0.2, W.reaches + 0.2, W.pinches + 0.3, W.fingers, T_SNAP + 0.1, W.bursts, CUT.s5],
-      pos: [[1.2, 1.7, 0.6], [0.9, 1.65, 0.4], [0.5, 1.6, 0.2], [-0.1, 1.45, -0.3], [1.0, 1.6, 0.6], [-0.55, 1.02, -1.05], [-0.5, 1.0, -1.0], [1.2, 1.6, 0.8],
-        [0.2, 1.7, 0.9], [0.1, 1.6, 0.3], [0.6, 0.85, 0.2], [0.8, 0.95, 0.4], [-0.5, 1.5, 0.5], [-2.2, 1.6, -0.6], [-2.25, 1.58, -0.56], [-2.25, 1.6, -0.55], [-2.45, 1.5, -0.3], [-2.6, 1.6, -0.1]],
-      look: [[-0.8, 1.2, -2.3], [-0.8, 1.22, -2.3], [-0.85, 1.25, -2.3], [-0.9, 1.0, -1.95], [-0.9, 1.15, -2.2], [HX, HY, HZ], [HX, HY + 0.01, HZ], [-0.9, 1.15, -2.2],
-        [2.2, 1.2, -2.7], [-0.95, 1.35, -2.6], [-0.9, 1.35, -2.4], [-0.9, 1.1, -2.2], [-0.6, 1.1, -2.4], [-0.85, 1.2, -2.0], [-0.85, 1.2, -2.0], [-0.85, 1.22, -2.0], [-0.9, 1.0, -1.85], [-0.9, 1.05, -1.9]],
-      fov: [34, 33, 31, 33, 38, 30, 30, 38, 40, 34, 42, 42, 38, 40, 40, 40, 40, 40],
-      focus: [3.6, 3.3, 3.0, 1.9, 3.4, 0.85, 0.8, 3.6, 4.4, 3.2, 3.1, 3.2, 3.0, 2.05, 2.05, 2.05, 2.25, 2.5], K: 34, band: 0.12 },
-    // after: the hammer, the powder, the strong man on the floor, and Rupert with a new drop
-    { name: 'court: stops a hammer, dies to a pinch', from: CUT.s7, to: CUT.end, in: 'flash', mood: COURT, shadow: 6,
-      T: [CUT.s7, W.hammer3, W.dies, W.pinch, CUT.end],
-      pos: [[HX + 0.4, HY + 0.25, HZ + 0.75], [HX + 0.6, HY + 0.4, HZ + 1.1], [HX + 1.5, HY + 0.65, HZ + 2.5], [HX + 2.1, HY + 0.75, HZ + 3.2], [HX + 2.2, HY + 0.77, HZ + 3.38]],
-      look: [[HX, HY, HZ - 0.1], [HX + 0.05, HY + 0.05, HZ - 0.1], [HX + 0.5, HY + 0.3, HZ], [HX + 1.05, HY + 0.4, HZ - 0.15], [HX + 1.08, HY + 0.42, HZ - 0.15]],
-      fov: [32, 33, 34, 34, 34], focus: [0.9, 1.2, 2.7, 3.35, 3.5], K: 34, band: 0.12 },
+    // the hook: close on the drop as the hammer comes down, then back along the line to see the strong man stung
+    { name: 'court: the hammer loses', from: CUT.s1, to: CUT.s2, in: 'cut', mood: COURT_HOOK, shadow: 4, adjust: shake, pace: 'push', K: 34, band: 0.15,
+      ...flight([
+        [CUT.s1, [HX + 0.1, HY + 0.4, HZ + 1.4], [HX, HY + 0.45, HZ - 0.3], 34],
+        [STRIKE[0] - 0.5, [HX + 0.1, HY + 0.42, HZ + 1.5], [HX, HY + 0.4, HZ - 0.3], 36],
+        [STRIKE[0] + 0.1, [HX + 0.1, HY + 0.45, HZ + 1.8], [HX, HY + 0.4, HZ - 0.4], 38],
+        [W.loses, [HX + 0.1, 1.4, HZ + 2.9], [HX, 1.05, HZ - 0.7], 40],
+        [CUT.s2, [HX + 0.1, 1.5, HZ + 3.4], [HX, 1.05, HZ - 0.7], 41]]) },
+    // earlier: down the hall behind Rupert as he carries the drops to the throne, then in on the king holding one up
+    { name: 'court: Rupert brings the drops to the king', from: CUT.s2, to: CUT.s3, in: 'flash', mood: COURT, shadow: 10, pace: 'push', K: 36, band: 0.08,
+      ...flight([
+        [CUT.s2, [0.6, 1.9, 3.2], [0, 0.9, -1.5], 40],
+        [W.y1660 + 0.5, [0.5, 1.75, 2.2], [0.1, 1.05, -2.4], 38],
+        [W.rupert + 0.3, [0.4, 1.65, 0.9], [0.2, 1.1, -3.6], 36],
+        [W.toy + 0.1, [0.35, 1.6, -0.5], [0.4, 1.25, -4.55], 34],
+        [W.king + 0.2, [0.2, 1.6, -1.7], [0.2, 1.35, -5.2], 36],
+        [W.tadpole, [-0.2, 1.6, -2.4], [-0.15, 1.5, -5.45], 40],
+        [W.head, [-0.25, 1.62, -2.85], [-0.15, 1.52, -5.45], 42],
+        [W.tail, [-0.27, 1.62, -3.05], [-0.15, 1.52, -5.45], 42],
+        [CUT.s3, [-0.28, 1.62, -3.15], [-0.15, 1.52, -5.45], 42]]) },
+    // ONE flight on the lens line: the strong man laughs, the drop on the anvil, three blows, the court laughing behind
+    // him, his red face, the pinch and the burst
+    { name: 'court: three blows, a pinch, powder', from: CUT.s4, to: CUT.s5, in: 'cut', mood: COURT, shadow: 6, adjust: shake, pace: 'push', K: 34, band: 0.12,
+      ...flight([
+        [CUT.s4, [-0.75, 1.75, 1.7], [-0.9, 1.25, -2.6], 38],
+        [W.laughs, [-0.8, 1.65, 1.0], [-0.9, 1.45, -2.7], 34],
+        [W.glass + 0.2, [-0.8, 1.6, 0.4], [-0.9, 1.5, -2.7], 32],
+        [T_LAY, [-0.8, 1.4, -0.15], [-0.9, 1.1, -2.3], 30],
+        [STRIKE[1] - 0.2, [-0.8, 1.2, -0.3], [-0.9, 1.05, -2.0], 28],
+        [W.chip - 0.4, [-0.7, 1.0, -0.85], [HX, HY, HZ], 30],
+        [W.chip + 0.6, [-0.7, 1.0, -0.9], [HX, HY, HZ], 30],
+        [STRIKE[2] + 0.2, [-0.7, 1.05, -0.8], [HX, HY + 0.05, HZ], 32],
+        [W.laughing, [-0.7, 1.7, 2.0], [-0.9, 1.3, -3.4], 40],
+        [W.red + 0.2, [-0.8, 1.65, -0.1], [-0.9, 1.6, -2.7], 28],
+        [W.everything, [-0.75, 1.0, -0.6], [-0.9, 1.5, -2.6], 40],
+        [STRIKE[3] + 0.2, [-0.75, 0.85, -0.6], [-0.9, 1.2, -2.3], 44],
+        [W.reaches + 0.2, [-0.7, 1.25, -0.5], [-0.8, 1.1, -2.2], 34],
+        [W.pinches + 0.3, [-0.65, 1.2, -0.7], [-0.9, 1.0, -2.1], 30],
+        [W.fingers, [-0.7, 1.15, -0.95], [-1.0, 0.85, -2.02], 26],
+        [T_SNAP + 0.1, [-0.7, 1.15, -1.0], [-1.0, 0.85, -2.02], 26],
+        [W.bursts, [-0.7, 1.25, -0.5], [-0.9, 1.0, -1.9], 32],
+        [CUT.s5, [-0.7, 1.5, 1.0], [-0.9, 1.2, -2.5], 38]]) },
+    // after: close on the hammer and the powder, back along the line to Rupert holding up a fresh drop
+    { name: 'court: stops a hammer, dies to a pinch', from: CUT.s7, to: CUT.end, in: 'cut', mood: COURT, shadow: 6, pace: 'push', K: 34, band: 0.12,
+      ...flight([
+        [CUT.s7, [HX + 0.15, HY + 0.4, HZ + 1.15], [HX, HY + 0.1, HZ - 0.2], 34],
+        [CUT.s7 + 0.7, [HX + 0.15, HY + 0.55, HZ + 1.7], [HX - 0.05, HY + 0.25, HZ - 0.4], 35],
+        [W.hammer3 + 0.4, [HX + 0.1, 1.45, HZ + 2.8], [HX, 1.3, HZ - 0.6], 40],
+        [W.pinch, [HX + 0.05, 1.7, HZ + 3.4], [HX, 1.5, HZ - 0.9], 40],
+        [CUT.end, [HX + 0.05, 1.75, HZ + 3.7], [HX, 1.5, HZ - 0.9], 40]]) },
   ];
   const ld = (o) => () => { g.updateMatrixWorld(true); const v = o.getWorldPosition(new THREE.Vector3()); return g.worldToLocal(v).toArray(); };
   const tailMid = () => { g.updateMatrixWorld(true); const v = V(-kDrop.userData.len * 0.55, 0, kDrop.userData.curl * 0.3).applyMatrix4(kDrop.matrixWorld); return g.worldToLocal(v).toArray(); };
   const labels = [
     ['1660', { at: [0.55, 1.75, -1.7], from: W.y1660, to: W.rupert + 0.6, size: 0.07, icon: 'tri', rim: '#f2c54e' }],
     ['HEAD', { at: ld(kDrop), from: W.head, to: CUT.s3 - 0.05, size: 0.045, icon: 'dot', lean: 0.03 }],
-    ['TAIL', { at: tailMid, from: W.tail, to: CUT.s3 - 0.05, size: 0.045, icon: 'dot', lean: -0.06 }],
+    ['TAIL', { at: () => { const v = tailMid(); v[1] -= 0.14; return v; }, from: W.tail, to: CUT.s3 - 0.05, size: 0.045, icon: 'dot', lean: -0.06 }],
     ['NOT A CHIP', { at: [HX + 0.02, HY + 0.07, HZ], from: W.chip - 0.1, to: STRIKE[2] - 0.6, size: 0.048, icon: 'tick' }],
   ];
 

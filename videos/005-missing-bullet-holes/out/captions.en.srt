@@ -1,87 +1,87 @@
 1
-00:00:00,000 --> 00:00:04,590
+00:00:00,000 --> 00:00:04,790
 He counted the bullet holes on warplanes, and said the danger was where the holes were missing.
 
 2
-00:00:04,780 --> 00:00:08,110
+00:00:05,060 --> 00:00:08,530
 You see, in 1943, America was losing planes to enemy fire.
 
 3
-00:00:07,860 --> 00:00:10,670
+00:00:08,280 --> 00:00:11,230
 Armour could save them, but it was too heavy to put everywhere.
 
 4
-00:00:11,040 --> 00:00:15,350
+00:00:11,640 --> 00:00:16,150
 So the military studied the planes that came back, and wanted to armour the parts with the most holes.
 
 5
-00:00:15,660 --> 00:00:16,550
+00:00:16,520 --> 00:00:17,430
 It seemed obvious.
 
 6
-00:00:16,560 --> 00:00:18,290
+00:00:17,440 --> 00:00:19,230
 Cover the places where the bullets land.
 
 7
-00:00:18,640 --> 00:00:22,990
+00:00:19,600 --> 00:00:24,170
 The problem reached Abraham Wald, a mathematician in New York who had fled Nazi Austria.
 
 8
-00:00:23,300 --> 00:00:26,050
+00:00:24,520 --> 00:00:27,410
 Officially he was an enemy alien, banned from secret papers.
 
 9
-00:00:26,220 --> 00:00:29,210
+00:00:27,620 --> 00:00:30,710
 Colleagues joked that every page he wrote should be snatched away from him.
 
 10
-00:00:29,120 --> 00:00:31,390
+00:00:30,640 --> 00:00:32,990
 But Wald noticed what the count left out.
 
 11
-00:00:31,480 --> 00:00:33,430
+00:00:33,100 --> 00:00:35,110
 Every plane on it had made it home.
 
 12
-00:00:33,520 --> 00:00:35,070
+00:00:35,240 --> 00:00:36,850
 So where were the ones that didn't?
 
 13
-00:00:35,000 --> 00:00:35,930
+00:00:36,820 --> 00:00:37,750
 Here is the catch.
 
 14
-00:00:36,160 --> 00:00:37,150
+00:00:38,100 --> 00:00:39,050
 Bullets don't aim.
 
 15
-00:00:37,160 --> 00:00:38,970
+00:00:39,080 --> 00:00:40,970
 They hit every part of a plane about equally.
 
 16
-00:00:39,320 --> 00:00:42,310
+00:00:41,360 --> 00:00:44,470
 So for their size, the engines should have had just as many holes.
 
 17
-00:00:42,520 --> 00:00:44,690
+00:00:44,720 --> 00:00:46,990
 The planes hit there were missing from the count.
 
 18
-00:00:44,620 --> 00:00:45,470
+00:00:46,920 --> 00:00:47,810
 They never came back.
 
 19
-00:00:45,600 --> 00:00:49,970
+00:00:48,020 --> 00:00:52,110
 In his worked example, one hit on the body brought a plane down about one time in twenty.
 
 20
-00:00:49,720 --> 00:00:52,830
+00:00:52,380 --> 00:00:55,130
 One hit on an engine, nearly four times in ten.
 
 21
-00:00:52,580 --> 00:00:54,190
+00:00:54,880 --> 00:00:56,990
 The holes didn't show where planes were weak.
 
 22
-00:00:53,940 --> 00:00:56,770
+00:00:57,160 --> 00:00:59,690
 They showed where a plane could be hit, and still come home.

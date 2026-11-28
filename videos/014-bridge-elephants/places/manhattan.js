@@ -66,7 +66,7 @@ export function buildManhattan() {
   g.add(set.g);
 
   // ---- the Fulton ferry (flight 2): a steamer passing under the bridge, three passengers at the bow ----
-  const FERRY = [-42, WATER + 0.6, 52], FSPEED = 0.3;
+  const FERRY = [-42, WATER + 0.6, 30], FSPEED = 0.3;
   const ferry = steamer({ hull: '#f2ede2', band: '#2f4f8a', seed: 4 });
   at(ferry.g, ...FERRY, 0.12);
   g.add(ferry.g);
@@ -83,7 +83,7 @@ export function buildManhattan() {
   const pa = pcast.add('pa', makeStickman({ costume: { kind: 'suit', jacket: '#5a4636', tie: '#2f6a4e' }, hat: 'fedora', hatOpt: { color: '#3a3430' }, moustache: true, hairColor: '#4a3020' }), { at: [8.2, deckY, 0.9], yaw: 0.55, face: 'stern' });
   const pb = pcast.add('pb', makeStickman({ costume: { kind: 'dress', color: '#8a6a9a', cardigan: false }, hair: 'bun', hairColor: '#6a4428' }), { at: [7.0, deckY, 1.35], yaw: 0.25, face: 'worried' });
   const pc = pcast.add('pc', makeStickman({ costume: { kind: 'suit', jacket: '#3d4a66', tie: '#c9a24a' }, hat: 'topper', hatOpt: { color: '#1d1c24' }, hairColor: '#22201e', glasses: true }), { at: [9.3, deckY, 0.2], yaw: 0.9, face: 'calm' });
-  const BRIDGE_UP = [-40, 30, -60]; // in the ferry's space: up and behind them, where the bridge is
+  const BRIDGE_UP = [30, 18, -30]; // in the ferry's space: up and behind them, where the bridge is
   pb.at(CUT.s2).lookAt(BRIDGE_UP, { dur: 4.5 });
   pa.at(W.many - 0.4).point(BRIDGE_UP, { hand: 'L', hold: 1.0 }).after(0.5).shakeHead(3);
   pa.at(W.many - 0.2).says(1.5);
@@ -170,7 +170,7 @@ export function buildManhattan() {
   const far = [];
   for (let i = 0; i < 140; i++) far.push([-243 + hash(i, 20) * 36, 0, (hash(i, 21) - 0.5) * 5.6, -Math.PI / 2 + (hash(i, 22) - 0.5) * 0.8]);
   for (let i = 0; i < 70; i++) far.push([bx - 6 - hash(i, 23) * 18, LAND, (hash(i, 24) - 0.5) * 30, Math.PI / 2 + (hash(i, 25) - 0.5) * 1.2]);
-  const farG = farCrowd(far, { seed: 9 });
+  const farG = farCrowd(far, { seed: 9, mood: 'worried' });   // the day of the crush: nobody on the stairs or the plaza smiles
   g.add(farG);
 
   // three hats knocked off in the crush tumble down the steps
@@ -201,25 +201,29 @@ export function buildManhattan() {
   // a point in the ferry's own space -> place space at time t (the ferry steams along +x, turned 0.12)
   const ferryAt = ([x, y, z], t) => [FERRY[0] + FSPEED * (t - CUT.s2) + x * Math.cos(0.12) + z * Math.sin(0.12), FERRY[1] + y, FERRY[2] - x * Math.sin(0.12) + z * Math.cos(0.12)];
   const W29 = st.steps[WOMAN_STEP];
-  const T2 = [CUT.s2, W.may1883 + 0.3, W.longest, W.world + 0.1, W.many + 0.2, CUT.s3];
+  // flight 2 is one push along a line: the camera starts far out on the water behind the ferry, the Manhattan tower and
+  // the span dead ahead beyond it, and slides in over the water to the bow, where the passengers look back at the bridge
+  const T2 = [CUT.s2, W.opened + 0.2, W.many - 0.5, CUT.s3];
+  const TOWER = [-110, 12, 0];
+  const mix3 = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
   const shots = [
-    { name: 'manhattan: May 1883, the longest suspension bridge, the ferry passengers do not trust it', from: CUT.s2, to: CUT.s3, in: 'whip', dir: 1, mood: S2, shadow: 60, hazeD: 0.0028,
+    { name: 'manhattan: May 1883, the longest suspension bridge, the ferry passengers do not trust it', from: CUT.s2, to: CUT.s3, in: 'cut', mood: S2, shadow: 60, hazeD: 0.0028,
       T: T2,
-      pos: [[-64, -4, 106], [-60, -4.4, 99], [-48, -5.2, 90], ferryAt([17.5, 3.6, 9.5], T2[3]), ferryAt([13.6, 2.7, 6.2], T2[4]), ferryAt([12.9, 2.55, 5.4], CUT.s3)],
-      look: [[-110, 13.5, 0], [-106, 14, 0], [-24, 13, 0], ferryAt([7.0, 3.0, 0.5], T2[3]), ferryAt([8.0, 2.05, 0.8], T2[4]), ferryAt([8.0, 2.0, 0.8], CUT.s3)],
-      fov: [36, 36, 36, 36, 36, 35], focus: [118, 110, 100, 13, 7.7, 6.6], K: [20, 20, 25, 60, 75, 80], band: 0.04 },
-    { name: 'manhattan: the stairs, a woman falls, the scream, the crush; the bridge was fine', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: S3, shadow: 26, hazeD: 0.004,
+      pos: [ferryAt([71, 12, 35.5], CUT.s2), ferryAt([48, 8, 24], T2[1]), ferryAt([19.5, 3.6, 10.2], T2[2]), ferryAt([17, 3.2, 8.4], CUT.s3)],
+      look: [TOWER, mix3(TOWER, ferryAt([7.6, 2.4, 0.7], T2[1]), 0.9), ferryAt([7.6, 2.4, 0.7], T2[2]), ferryAt([7.8, 2.2, 0.8], CUT.s3)],
+      fov: [36, 36, 36, 35], focus: [190, 125, 13.5, 11], K: [20, 25, 70, 80], band: 0.04 },
+    { name: 'manhattan: the stairs, a woman falls, the scream, the crush; the bridge was fine', from: CUT.s3, to: CUT.s4, in: 'cut', mood: S3, shadow: 26, hazeD: 0.004,
       T: [CUT.s3, W.packed, W.fell - 0.15, W.falling - 0.2, W.crush + 0.2, W.died - 0.1, W.itself + 0.1, W.fear + 0.1, CUT.s4],
-      pos: [[-286, -8.6, 9], [-279, -4.2, 6.0], [-270.4, -3.9, 2.6], [-270.2, -3.0, 3.6], [-277, -2.2, 7.6], [-272, 1.0, 7.2], [-263, 5.2, 5.4], [-253.2, 1.85, 1.6], [-252.7, 1.8, 1.4]],
-      look: [[-262, -5.4, 0], [-262, -5.0, 0], [W29.x - 0.3, W29.y + 0.2, 0.1], [-264.6, -5.3, 0.3], [-263.5, -5.6, 0], [-260, -3.5, 0], [-229, 9.3, 3.8], [-245.2, 1.3, 0.25], [-245.2, 1.3, 0.25]],
-      fov: [36, 35, 34, 34, 36, 36, 36, 34, 33], focus: [24, 18, 6.0, 6.7, 15, 15, 60, 8.2, 7.5], K: [60, 70, 80, 80, 70, 60, 30, 75, 80], band: 0.04 },
+      pos: [[-286, -8.6, 9], [-279, -4.2, 6.0], [-271, -4.2, 3.6], [-271.4, -3.6, 4.2], [-277, -2.2, 7.6], [-274, 0.3, 7.4], [-266, 3.0, 5.6], [-253.5, 2.6, 1.9], [-253.0, 2.5, 1.7]],
+      look: [[-262, -5.4, 0], [-262, -5.0, 0], [W29.x - 0.3, W29.y + 0.2, 0.1], [W29.x + 0.5, W29.y + 0.8, 0.2], [-263.5, -5.6, 0], [-258, -3, 0.2], [-246, 2.2, 0.3], [-241, 3.6, 0.1], [-241, 3.6, 0.1]],
+      fov: [36, 35, 34, 34, 36, 36, 36, 34, 33], focus: [24, 18, 7.0, 7.4, 15, 15, 22, 12.5, 12.0], K: [60, 70, 80, 80, 70, 60, 30, 75, 80], band: 0.04 },
   ];
   const labels = [
     ['MAY 1883', { at: [-110, 40, 0], from: W.may1883, to: W.opened + 0.2, size: 0.07, rim: '#ffd27a' }],
-    ['LONGEST IN THE WORLD', { at: [-30, 16, 0], from: W.longest, to: W.world + 0.3, size: 0.05, rim: '#ffd27a', icon: 'tri' }],
+    ['LONGEST IN THE WORLD', { at: [-76, 22, 0], from: W.longest, to: W.world + 0.3, size: 0.05, rim: '#ffd27a', icon: 'tri' }],
     ['MAY 30, 1883', { at: [-258, 1.2, 0], from: W.sixDays, to: W.packed, size: 0.065, rim: '#ffd27a' }],
     ["IT'S FALLING!", { at: [sc.x + 0.2, sc.y + 2.35, 0.2], from: W.screamed + 0.25, to: W.crush - 0.1, size: 0.06, rim: '#ff6b5a', icon: 'x' }],
-    ['12 DIED', { at: [-262, -1.5, 2.2], from: W.twelve, to: W.itself - 0.15, size: 0.065, rim: '#b9c2d6' }],
+    ['12 DIED', { at: [-258, 1.2, 2.0], from: W.twelve, to: W.itself - 0.15, size: 0.065, rim: '#b9c2d6' }],
     ['THE BRIDGE: FINE', { at: [-112, 36, -7], from: W.itself, to: W.fear - 0.1, size: 0.05, icon: 'tick' }],
   ];
 

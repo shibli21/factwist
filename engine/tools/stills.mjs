@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { bundle } from '@remotion/bundler';
 import { getCompositions, renderStill, openBrowser } from '@remotion/renderer';
-import { ENGINE, videoInfo, contactSheet } from './common.mjs';
+import { ENGINE, videoInfo, contactSheet, gpuLock } from './common.mjs';
 import { webpackOverride, narrowTo } from '../webpack-override.mjs';
 
 const args = process.argv.slice(2);
@@ -22,6 +22,7 @@ while (args.length) {
   else frames.push(Number(a));
 }
 const v = videoInfo(name);
+await gpuLock(`stills ${name}`);
 if (every) for (let f = 0; f < v.frames; f += every) frames.push(f);
 if (!frames.length) throw new Error('Give at least one frame number (or --every N)');
 const out = path.join(v.dir, 'out', 'stills');

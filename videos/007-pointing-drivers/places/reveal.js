@@ -92,7 +92,7 @@ export function buildReveal() {
   const face = (obj, p) => { obj.position.copy(p); obj.lookAt(LAMP); }; // +z of the model looks at the lamp
 
   // ================= the EYE =================
-  g.add(at(stand(EYE.y - 0.45), EYE.x, 0, EYE.z));
+  g.add(at(stand(EYE.y - 0.29), EYE.x, 0, EYE.z));
   const eye = new THREE.Group();
   face(eye, EYE);
   g.add(eye);
@@ -116,7 +116,7 @@ export function buildReveal() {
   g.add(bEye);
 
   // ================= the ARM =================
-  g.add(at(stand(ARM.y - 0.2), ARM.x, 0, ARM.z));
+  g.add(at(stand(ARM.y - 0.13), ARM.x, 0, ARM.z));
   const shoulder = new THREE.Group();
   face(shoulder, ARM);
   g.add(shoulder);
@@ -145,7 +145,7 @@ export function buildReveal() {
   hand.add(tip);
 
   // ================= the MOUTH =================
-  g.add(at(stand(MOUTH.y - 0.25), MOUTH.x, 0, MOUTH.z));
+  g.add(at(stand(MOUTH.y - 0.06), MOUTH.x, 0, MOUTH.z));
   const mouth = new THREE.Group();
   face(mouth, MOUTH);
   g.add(mouth);
@@ -162,7 +162,7 @@ export function buildReveal() {
   const rings = [...RINGS_OUT.map((t0) => ({ t0, to: LAMP })), ...RINGS_EAR.map((t0) => ({ t0, to: EAR }))].map((o) => { const m = M(new THREE.TorusGeometry(0.16, 0.02, 6, 32), ringMat(), { cast: false }); g.add(m); return { ...o, m }; });
 
   // ================= the EAR =================
-  g.add(at(stand(EAR.y - 0.45), EAR.x, 0, EAR.z));
+  g.add(at(stand(EAR.y - 0.38), EAR.x, 0, EAR.z));
   const ear = new THREE.Group();
   face(ear, EAR);
   ear.rotateY(-0.5); // turned a little toward the mouth
@@ -224,15 +224,15 @@ export function buildReveal() {
   timed.push((t) => stars.update(t));
 
   const shots = [{
-    name: 'reveal: eyes, then arm, mouth and ears, all on one signal', from: CUT.s6, to: CUT.s7, in: 'flash', mood: STAGE, shadow: 12, hazeD: 0.01,
+    name: 'reveal: eyes, then arm, mouth and ears, all on one signal', from: CUT.s6, to: CUT.s7, in: 'cut', mood: STAGE, shadow: 12, hazeD: 0.01,
     T: [CUT.s6, W.why, W.glance2, W.eyes2, W.autopilot, W.arm, W.mouth, W.ears, W.four, W.agree, CUT.s7],
-    pos: [[0.0, 4.4, 11.5], [0.3, 4.1, 10.2], [-0.5, 3.7, 7.4], [-0.9, 3.5, 5.6], [-0.8, 3.4, 5.2], [-0.3, 2.9, 5.6], [0.5, 2.9, 5.4], [1.1, 3.4, 5.4], [0.6, 3.9, 8.2], [0.0, 4.3, 10.2], [0.0, 4.35, 10.4]],
+    pos: [[0.0, 4.4, 11.5], [0.3, 4.1, 10.2], [-0.5, 3.7, 7.4], [-0.9, 3.5, 5.6], [-0.8, 3.4, 5.2], [-1.5, 3.0, 5.6], [1.2, 2.9, 5.4], [1.1, 3.4, 5.4], [0.6, 3.9, 8.2], [0.0, 4.3, 10.2], [0.0, 4.35, 10.4]],
     look: [[0, 2.9, -1.0], [0, 2.9, -1.0], [-0.9, 3.0, -1.2], [-1.4, 3.0, -1.5], [-1.45, 2.95, -1.6], [-0.6, 2.4, -1.8], [0.55, 2.55, -1.8], [1.3, 2.9, -1.5], [0, 3.0, -1.2], [0, 3.05, -1.0], [0, 3.05, -1.0]],
     fov: [36, 36, 36, 34, 34, 34, 34, 34, 36, 36, 36], focus: [12.5, 11.1, 8.7, 7.4, 7.0, 7.6, 7.3, 7.1, 9.5, 11.3, 11.5], K: 50, band: 0.06,
   }];
   const labels = [
     ['EYES', { at: [EYE.x, EYE.y + 0.75, EYE.z], from: W.eyes2, to: CUT.s7 - 0.05, size: 0.048, rim: '#59d8ff' }],
-    ['AUTOPILOT', { at: [EYE.x, EYE.y - 0.7, EYE.z + 0.2], from: W.autopilot - 0.1, to: T_ALL, icon: 'x', rim: '#ff6b5a', size: 0.05 }],
+    ['AUTOPILOT', { at: [EYE.x, EYE.y - 0.7, EYE.z + 0.2], from: W.autopilot - 0.1, to: W.arm - 0.3, icon: 'x', rim: '#ff6b5a', size: 0.05 }],
     ['ARM', { at: [ARM.x, ARM.y - 0.55, ARM.z + 0.6], from: W.arm, to: CUT.s7 - 0.05, size: 0.048, rim: '#ffd27a' }],
     ['MOUTH', { at: [MOUTH.x, MOUTH.y - 0.6, MOUTH.z + 0.3], from: W.mouth, to: CUT.s7 - 0.05, size: 0.048, rim: '#ff7ab0' }],
     ['EARS', { at: [EAR.x, EAR.y + 0.7, EAR.z], from: W.ears, to: CUT.s7 - 0.05, size: 0.048, rim: '#7dffa0' }],

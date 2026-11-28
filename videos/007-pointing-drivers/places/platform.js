@@ -132,7 +132,9 @@ export function buildPlatform() {
   const db = G(M(rbox(1.9, 0.75, 0.12, 0.03), paint('#2b3038', { roughness: 0.3 })), M(new THREE.PlaneGeometry(1.75, 0.62), new THREE.MeshBasicMaterial({ map: boardTex() }), { at: [0, 0, 0.065], cast: false }), M(new THREE.PlaneGeometry(1.75, 0.62), new THREE.MeshBasicMaterial({ map: boardTex() }), { at: [0, 0, -0.065], rot: [0, Math.PI, 0], cast: false }));
   db.position.set(-1, 2.95, -6.6);
   db.rotation.y = Math.PI / 2;
+  db.userData.floats = true; // the departure board hangs from the canopy on its rods
   g.add(db);
+  for (const dz of [-0.6, 0.6]) g.add(M(cyl(0.015, 0.4, 6), steel(0.3), { at: [-1, 3.5, -6.6 + dz] })); // hung from the canopy roof
   // benches, vending machines, bins, a pillar sign, posters on the back wall, plants, a fire box
   g.add(at(bench(1.9, '#2f6fb3'), -8, 0, -6.4, 0), at(bench(1.9, '#e8743a'), 5.5, 0, -7.2, 0), at(bench(1.9, '#2f6fb3'), -18, 0, -6.4, 0));
   g.add(at(vendingMachine('#c8312c', 3), 9.6, 0, -8.1, 0), at(vendingMachine('#2f6fb3', 5), 8.5, 0, -8.1, 0), at(bins(), -2.4, 0, -8.0, 0));
@@ -141,6 +143,7 @@ export function buildPlatform() {
     const p = F.framed(1.0, 1.4, (c, w, h) => { const img = posterTex(30 + i); c.drawImage(img.image, 0, 0, w, h); }, { frame: '#2b3038' });
     p.position.set(x[1], 1.75, BACK + 0.12);
     g.add(p);
+    for (const dx of [-0.52, 0.52]) g.add(M(cyl(0.025, 2.45, 8), steel(0.3), { at: [x[1] + dx, 1.225, BACK + 0.12] })); // the poster stands on two posts
   }
   for (const x of [-14, 4, 17]) g.add(at(G(M(cyl(0.3, 0.5, 16, 0.24), paint('#3f6a5a', { roughness: 0.35 }), { at: [0, 0.25, 0] }), M(new THREE.IcosahedronGeometry(0.45, 1), matte('#4f7a3c', 0.9), { at: [0, 0.8, 0] }), M(new THREE.IcosahedronGeometry(0.32, 1), matte('#6a8f45', 0.9), { at: [0.2, 1.1, 0.1] })), x, 0, -8.05));
   // back wall: low concrete with a railing above; the houses beyond, lower down
@@ -180,8 +183,8 @@ export function buildPlatform() {
   const SEAT = [NOSE + T.seat[0], RY + FLOOR, T.seat[2]];
   const drv = add('drv', { ...DRIVER, moustache: true, hairColor: '#3a3a3a' }, { at: SEAT, yaw: Math.PI / 2, face: 'calm' });
   const sm = add('sm', MASTER, { at: [13.2, 0, -2.75], yaw: Math.PI / 2 - 0.15, face: 'calm' });
-  const rook = add('rook', { ...DRIVER, hairColor: '#2b2420' }, { at: [10.4, 0, -2.35], yaw: Math.PI / 2, face: 'deadpan' });
-  const tour = TOURISTS.map((o, i) => add('t' + i, o, { at: [[8.6, 0, -3.9], [9.4, 0, -4.9], [7.8, 0, -5.3]][i], yaw: 1.2, face: 'smug' }));
+  const rook = add('rook', { ...DRIVER, hairColor: '#2b2420' }, { at: [10.4, 0, -3.45], yaw: Math.PI / 2, face: 'deadpan' });
+  const tour = TOURISTS.map((o, i) => add('t' + i, o, { at: [[8.6, 0, -4.4], [9.6, 0, -5.2], [7.9, 0, -5.7]][i], yaw: 1.2, face: 'smug' }));
   const signalLamp = [SIGX - 0.1, GY + 4.85 + 0.44, -2.6];
   const fingers = [];
   const pointCall = (role, tt, target, hold, hand = 'R') => {
@@ -211,12 +214,12 @@ export function buildPlatform() {
   sm.at(W.allDay).lookAt([18, 1.7, -4.2], { dur: 0.9 });
   // flight 3: the visitors film him (their phones up), laugh; the new driver tries it, feels silly; they walk off
   for (const [i, r] of tour.entries()) {
-    r.at(CUT.s3 - 0.05).stand({ at: [[8.6, 0, -3.9], [9.4, 0, -4.9], [7.8, 0, -5.3]][i], yaw: [1.33, 1.06, 1.13][i] });
+    r.at(CUT.s3 - 0.05).stand({ at: [[8.6, 0, -4.4], [9.6, 0, -5.2], [7.9, 0, -5.7]][i], yaw: [1.25, 1.1, 1.2][i] });
     r.at(CUT.s3).carry({ hand: i === 1 ? 'L' : 'R', carry: [0.25, 0.08, 0.62] }).lookAt(sm, { dur: 1.4 });
     r.at(W.laugh - 0.15 + i * 0.12).laugh(1.2);
     r.at(W.listening - 0.85 + i * 0.15).walkTo([-6 - i * 1.2, 0, -6.4 + i * 0.4], { speed: 1.5 });
   }
-  sm.at(CUT.s3 - 0.05).stand({ at: [13.2, 0, -2.75], yaw: Math.PI / 2 - 0.15 });
+  sm.at(CUT.s3 - 0.05).stand({ at: [12.4, 0, -2.0], yaw: Math.PI / 2 - 0.15 }); // closer to the visitors, and off the lens line so the push passes beside him
   sm.at(CUT.s3).lookAt(signalLamp, { dur: 2 });
   pointCall(sm, CUT.s3 + 0.05, signalLamp, 1.3);
   sm.at(W.film + 0.2).says(0.8).face('stern', 1);
@@ -225,7 +228,7 @@ export function buildPlatform() {
   pointCall(rook, W.newDriver - 0.25, signalLamp, 0.75);
   rook.at(W.newDriver - 0.1).says(0.45).face('worried', 1.2);
   rook.at(W.ridiculous - 0.3).facepalm(1.1);
-  rook.at(W.nobody).lookAt(tour[1], { dur: 1.4 }).face('sad');
+  rook.at(W.nobody).lookAt(sm, { dur: 1.4 }).face('sad'); // (toward the station master, three-quarter to the lens: not the back of his head)
   // flight 9: the last line. Visitors back, now copying; the two railwaymen point straight at us
   for (const [i, r] of tour.entries()) {
     r.at(CUT.s9 - 0.05).stand({ at: [[9.0, 0, -2.3], [8.3, 0, -3.45], [9.2, 0, -4.6]][i], yaw: [1.5, 1.57, 1.64][i] });
@@ -257,19 +260,20 @@ export function buildPlatform() {
   // ---- flights ----
   const shots = [
     // ONE flight: ahead of the train on the platform edge, both point at us (the signal is far behind the camera)
-    { name: 'platform: drivers point at empty air and talk to themselves', from: CUT.s1, to: CUT.s2, in: 'cut', mood: PLATFORM_SUN, shadow: 14,
+    { name: 'platform: drivers point at empty air and talk to themselves', from: CUT.s1, to: CUT.s2, in: 'cut', mood: PLATFORM_SUN, shadow: 14, pace: 'push',
       T: [CUT.s1, W.talk, W.allDay, CUT.s2],
       pos: [[21.0, 2.1, -1.95], [20.2, 2.0, -2.0], [19.4, 1.95, -2.05], [19.1, 1.95, -2.05]],
       look: [[12.0, 1.3, -1.8], [12.2, 1.35, -1.85], [12.5, 1.4, -1.95], [12.6, 1.4, -2.0]],
       fov: [34, 34, 34, 34], focus: [8.4, 7.4, 6.4, 6.0], K: 60, band: 0.04 },
-    // ONE flight: the visitors filming and laughing, then across to the new driver, who tries it; they walk off
-    { name: 'platform: visitors laugh; the new driver feels ridiculous', from: CUT.s3, to: CUT.s4, in: 'whip', mood: PLATFORM_SUN, shadow: 14,
+    // ONE flight, a straight push down the platform: near, the station master (beside the lens line, calling); middle, the
+    // new driver (on the line); far, the three visitors filming. No slide: the push passes him and ends on the rookie's face.
+    { name: 'platform: visitors laugh; the new driver feels ridiculous', from: CUT.s3, to: CUT.s4, in: 'whip', mood: PLATFORM_SUN, shadow: 14, pace: 'push',
       T: [CUT.s3, W.laugh, W.imagine, W.newDriver, W.ridiculous, CUT.s4],
-      pos: [[19.5, 2.0, -3.4], [18.8, 1.95, -3.6], [16.6, 1.9, -4.3], [14.6, 1.85, -4.6], [14.1, 1.85, -4.35], [13.9, 1.9, -4.2]],
-      look: [[10.5, 1.3, -3.8], [10.6, 1.3, -3.9], [11.4, 1.3, -3.2], [10.5, 1.3, -2.5], [10.4, 1.3, -2.45], [10.3, 1.35, -2.5]],
-      fov: [34, 34, 34, 34, 34, 34], focus: [6.4, 9.6, 5.7, 4.6, 4.1, 3.9], K: 60, band: 0.04 },
+      pos: [[20.4, 2.0, -3.95], [19.2, 1.95, -3.9], [17.6, 1.9, -3.85], [15.8, 1.85, -3.8], [14.6, 1.82, -3.75], [14.2, 1.82, -3.75]],
+      look: [[10.9, 1.35, -3.5], [10.8, 1.35, -3.5], [10.6, 1.38, -3.45], [10.4, 1.4, -3.45], [10.4, 1.42, -3.45], [10.4, 1.42, -3.45]],
+      fov: [34, 34, 34, 34, 34, 34], focus: [9.6, 8.4, 7.0, 5.4, 4.2, 3.8], K: 60, band: 0.04 },
     // ONE flight: the last line, a slow push in as both point at us
-    { name: 'platform: it looks silly; that is the whole point', from: CUT.s9, to: CUT.end, in: 'whip', dir: -1, mood: PLATFORM_SUN, shadow: 14,
+    { name: 'platform: it looks silly; that is the whole point', from: CUT.s9, to: CUT.end, in: 'cut', mood: PLATFORM_SUN, shadow: 14, pace: 'push',
       T: [CUT.s9, W.whole, CUT.end],
       pos: [[19.6, 1.85, -3.45], [18.4, 1.75, -3.45], [18.0, 1.7, -3.45]],
       look: [[12.6, 1.3, -3.45], [12.8, 1.3, -3.45], [12.9, 1.32, -3.45]],
@@ -277,8 +281,8 @@ export function buildPlatform() {
   ];
   const labels = [
     ['ALL DAY', { at: [14.6, 3.5, -3.6], from: W.allDay - 0.05, to: CUT.s2 - 0.05, size: 0.05 }],
-    ['FILMED', { at: [8.8, 2.3, -4.6], from: W.film, to: W.imagine - 0.2, icon: 'dot', rim: '#ff6b5a', size: 0.05 }],
-    ['SILLY?', { at: [10.4, 2.35, -2.4], from: W.ridiculous, to: CUT.s4 - 0.05, size: 0.055 }],
+    ['FILMED', { at: [8.9, 2.3, -5.0], from: W.film, to: W.imagine - 0.2, icon: 'dot', rim: '#ff6b5a', size: 0.05 }],
+    ['SILLY?', { at: [10.4, 2.35, -3.4], from: W.ridiculous, to: CUT.s4 - 0.05, size: 0.055 }],
   ];
   return {
     g, cast, shots, labels,

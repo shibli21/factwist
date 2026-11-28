@@ -1,0 +1,223 @@
+{
+  "video": "010-monte-carlo-wheel",
+  "round": 3,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 65,
+  "attempt": 1,
+  "audio_notes": "Narration is crisp, lively, and well-paced with no mispronunciations. Suspense music bed stays audible under the voice and rises cleanly during the reveal. Casino, chip, glint, and whip-swish SFX sit well in a balanced -14.2 LUFS mix.",
+  "flights": [
+    {
+      "enhancements": [
+        "Pull the camera back from Table 6 after the ball lands so at least three clerks at neighboring tables are visible on 'six clerks'.",
+        "Shift or frame out the half-clipped clerk at the far left edge at 0.00-0.50 s."
+      ],
+      "flight": "s1",
+      "note": "Strong opening on wheel 6 and clerk 1, but the camera never pulls back to show the other clerks on 'six clerks' and clips a second clerk at the left edge.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy casino. Start at 0.00 s close on roulette wheel 6 as the ball drops into pocket 17 on 'number' (1.90 s), with clerk 1 seated writing in his notebook and Joseph Jagger standing behind him pointing at the pad. From 1.90 s to 3.74 s, smoothly pull back and slightly up along the row of green-felt tables so at least three other clerks at neighboring tables are clearly visible writing in unison on 'six clerks', keeping all faces cleanly inside the frame. Place the '6 CLERKS' pill above clerk 1 at 1.00 s. Warm chandelier light, polished brass and mahogany, ball-clatter and pencil-scratch SFX.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Nudge the left background mill worker slightly inward so he is not half-clipped behind the cast-iron column at 4.00-5.50 s.",
+        "Add drifting cotton lint motes in the golden afternoon light beams."
+      ],
+      "flight": "s2",
+      "note": "Great energy and clear storytelling; YORKSHIRE MILL sign clipping at 7-8 s is fixed, though a background worker is slightly clipped on the far left at 4.00-5.50 s.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy Yorkshire textile mill in golden afternoon light. Start at 3.74 s on Joseph Jagger beside a spinning frame with a hand on a spindle; he turns to camera and shakes his head on 'no gambler' ('JOSEPH JAGGER' pill). Keep the background worker on the left framed cleanly inside the left edge. Sweep past the bobbins and roller beams on 'machines', passing beneath the 'YORKSHIRE MILL' board (kept clear of the top edge until the push past it), and land beside the wobbling red-and-brass flywheel as Jagger points at it on 'spinning' ('NEVER PERFECT' pill). Warm mill ambience and rhythmic mechanical clatter.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Strip the stray trailing quotation mark from the 'chance?\"' caption at 19.00 s."
+      ],
+      "flight": "s3",
+      "note": "Smooth sweep along all six tables with clerks writing and a great mocking performance from the manager; only the stray quote in 'chance?\"' remains.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy Monte Carlo casino. Whip-pan in at 10.49 s high over the hall past chandeliers and the six roulette tables ('6 TABLES' pill at 12.00 s), gliding low past the six seated clerks writing in notebooks. Land on the casino manager between tables 5 and 6; he smiles on 'smiled', points at clerk 5's notebook on 'notebook', and waves dismissively with a laugh on 'scribble'. Ensure the caption at 19.00 s reads 'chance?' without a trailing quotation mark.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Raise the '5 FAIR' pill above Jagger's head or place it over the left tally sheets so it never touches his mouth and chin.",
+        "Have Jagger look up directly into the camera on 'too often' (24.50-25.50 s) before the cut to s5."
+      ],
+      "flight": "s4",
+      "note": "Atmospheric lamplit hotel room with clear tally bars on sheet 6, but the '5 FAIR' pill overlaps Jagger's mouth/chin and he stays looking down instead of turning to camera on 'too often'.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy hotel room at night lit by a green banker's lamp and fireplace glow. Start at 20.91 s pushing in toward Joseph Jagger seated at his desk with six tally sheets spread before him; start his head-down pose before t=0 to avoid any frame-1 smear. On 'five' (22.70 s), he taps the first five sheets and the '5 FAIR' pill pops cleanly above his head or over the left sheets without touching his face. On 'sixth' (23.54 s), push in over sheet 6 showing three tall red bars; on 'too often' (24.50-25.50 s), Jagger looks up directly into the lens with raised brows while 'TOO OFTEN' sits cleanly above the caption zone.",
+      "score": 3
+    },
+    {
+      "enhancements": [],
+      "flight": "s5",
+      "note": "Crisp betting, ball landing, chip pushes, and a clear transition from the manager's smile to a stern scowl on 'stopped smiling'.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s6",
+      "note": "Brief, legible moonlit swap of wheels 5 and 6 with clear 'SWAPPED' pill.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Keep Jagger's face inside the left third of the frame during the 'NO SCRATCH' rim check at 39.00-39.50 s instead of pushing him off-screen left."
+      ],
+      "flight": "s7",
+      "note": "Much improved close-up on the rim and great glint/celebration on table 5, though Jagger is pushed off the left edge at 39.00-39.50 s during the 'NO SCRATCH' beat.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy casino next morning. Push in on Jagger seated at table 6 as he bets and loses twice ('LOST' pill at 37.00-38.00 s). At 39.00-40.00 s, frame both the wheel rim and Jagger leaning in from the left so his face stays inside the frame as 'NO SCRATCH' appears. Track him smoothly across the room to table 5 on 'walked', glint on the rim scratch ('HIS WHEEL' pill at 42.00 s), and end on him cheering with both arms raised on 'winning all over again'.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s8",
+      "note": "Clean, dramatic 3x cutaway wheel with tilted spindle, glowing worn pocket, ghost balls, and rising gold bars on 'thousands'.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s9",
+      "note": "Clear rotor lift and rearrangement, ending with Jagger's smug turn to camera and nod at the wheel.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Add subtle drifting cotton lint particles catching the golden afternoon window light around the spinning frames."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r3-1",
+      "category": "camera",
+      "end_s": 3.74,
+      "fix": "Pull the camera back from Table 6 between 1.90 s and 3.74 s so at least three clerks at neighboring tables are visible on 'six clerks'.",
+      "flight": "s1",
+      "previous_id": "r2-1",
+      "problem": "The camera barely pulls back and fails to reveal the other clerks at the neighboring tables on 'six clerks'.",
+      "severity": "medium",
+      "time_s": 1
+    },
+    {
+      "id": "r3-2",
+      "category": "picture",
+      "end_s": 0.5,
+      "fix": "Reframe or shift the second clerk at 0.00-0.50 s so his head is not half-clipped at the left edge of the frame.",
+      "flight": "s1",
+      "previous_id": "r2-2",
+      "problem": "A second clerk's face is half-clipped at the far left edge of the frame from 0.00 to 0.50 s.",
+      "severity": "low",
+      "time_s": 0
+    },
+    {
+      "id": "r3-3",
+      "category": "picture",
+      "end_s": 5.5,
+      "fix": "Shift the left background mill worker slightly right or widen the start of s2 so he is not clipped by the left edge at 4.00-5.50 s.",
+      "flight": "s2",
+      "problem": "A background mill worker is half-clipped at the far left edge of the frame from 4.00 to 5.50 s.",
+      "severity": "low",
+      "time_s": 4
+    },
+    {
+      "id": "r3-4",
+      "category": "captions",
+      "end_s": 19.4,
+      "fix": "Remove the stray trailing quotation mark from the caption transcript at 19.00 s so it reads 'chance?'.",
+      "flight": "s3",
+      "previous_id": "r2-4",
+      "problem": "The caption 'chance?\"' has a stray closing quotation mark.",
+      "severity": "low",
+      "time_s": 19
+    },
+    {
+      "id": "r3-5",
+      "category": "picture",
+      "end_s": 23.2,
+      "fix": "Raise the '5 FAIR' pill anchor by ~0.35 m or place it over the left tally sheets at 22.50-23.00 s so it clears Jagger's mouth and chin.",
+      "flight": "s4",
+      "previous_id": "r2-5",
+      "problem": "At 21.00 s Jagger's face smears from a fast head snap at t=0, and at 22.50-23.00 s the 5 FAIR pill overlaps Jagger's mouth and chin.",
+      "severity": "medium",
+      "time_s": 20.91
+    },
+    {
+      "id": "r3-6",
+      "category": "acting",
+      "end_s": 25.8,
+      "fix": "Have Jagger turn his head and eyes up into the camera at 24.50-25.50 s on 'too often' before the cut to s5.",
+      "flight": "s4",
+      "previous_id": "r2-6",
+      "problem": "Jagger keeps looking down instead of turning to the camera on 'too often', and the TOO OFTEN pill is small and sits low right above the caption.",
+      "severity": "medium",
+      "time_s": 24.5
+    },
+    {
+      "id": "r3-7",
+      "category": "picture",
+      "end_s": 39.8,
+      "fix": "Pull the camera back slightly or pan slightly left at 39.00-39.50 s so Jagger remains in the left third of the frame during the 'NO SCRATCH' beat.",
+      "flight": "s7",
+      "problem": "Jagger is pushed off the left edge of the frame at 39.00-39.50 s during the 'NO SCRATCH' rim check, leaving only the croupier visible.",
+      "severity": "low",
+      "time_s": 39
+    }
+  ],
+  "previous": [
+    {
+      "id": "r2-1",
+      "note": "Camera still stays on Table 6 and never pulls back to show the other clerks.",
+      "status": "still"
+    },
+    {
+      "id": "r2-2",
+      "note": "Second clerk's head is still half-clipped on the far left at 0.00-0.50 s.",
+      "status": "still"
+    },
+    {
+      "id": "r2-3",
+      "note": "YORKSHIRE MILL sign is now fully inside the frame from 7.00 to 8.00 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-4",
+      "note": "Caption at 19.00 s still displays 'chance?\"' with a stray closing quote.",
+      "status": "still"
+    },
+    {
+      "id": "r2-5",
+      "note": "5 FAIR pill still overlaps Jagger's chin and mouth at 22.50-23.00 s.",
+      "status": "still"
+    },
+    {
+      "id": "r2-6",
+      "note": "TOO OFTEN pill is larger, but Jagger still looks down at the sheet on 'too often' before the cut.",
+      "status": "still"
+    },
+    {
+      "id": "r2-7",
+      "note": "Manager now enters smiling at 31.0 s and visibly drops into a scowl by 31.5-32.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-8",
+      "note": "Camera now pushes in on the wheel rim for NO SCRATCH and tracks Jagger clearly to table 5.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-9",
+      "note": "Joins use hard cuts and whip pans; excessive white flashes are gone.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "He paid six clerks to write down every number the roulette wheels landed on.",
+    "last_sentence_heard": "He beat the machine.",
+    "sheet1_top_left_tile": "00:00:00.000 s1: Close-up of roulette wheel 6 on a green felt table with a 'TABLE 6' plaque, a seated clerk in glasses and orange tie, Joseph Jagger standing behind him in a brown suit, and a second clerk's head half-clipped at the far left edge."
+  },
+  "summary": "Four round-2 issues are fixed (mill sign, manager scowl, wheel rim close-up, join flashes), but three medium issues remain: s1 never pulls back to show the six clerks, and s4's pill placement and Jagger's look-up miss their beats.",
+  "verdict": "fix"
+}

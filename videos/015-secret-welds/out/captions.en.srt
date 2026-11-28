@@ -1,83 +1,83 @@
 1
-00:00:00,000 --> 00:00:03,630
+00:00:00,000 --> 00:00:03,790
 He told a bank that its brand-new skyscraper could blow over in a storm.
 
 2
-00:00:03,820 --> 00:00:08,890
+00:00:04,020 --> 00:00:09,270
 You see, in 1978, the Citicorp Center in New York stood on four stilts, nine storeys tall.
 
 3
-00:00:09,100 --> 00:00:13,290
+00:00:09,500 --> 00:00:13,810
 They sat under the middle of each side, not the corners, because a church kept one corner of the block.
 
 4
-00:00:13,260 --> 00:00:15,110
+00:00:13,820 --> 00:00:15,750
 Then a student questioned the design.
 
 5
-00:00:15,220 --> 00:00:17,890
+00:00:15,840 --> 00:00:18,570
 Its engineer, William LeMessurier, was sure it was safe.
 
 6
-00:00:17,940 --> 00:00:19,410
+00:00:18,660 --> 00:00:20,190
 Still, he ran the sums again.
 
 7
-00:00:19,420 --> 00:00:23,050
+00:00:20,200 --> 00:00:23,930
 And he learned that the steel joints had been bolted, not welded as he had drawn.
 
 8
-00:00:23,100 --> 00:00:26,950
+00:00:24,020 --> 00:00:28,070
 By his numbers, a strong storm could tear them apart and bring the tower down.
 
 9
-00:00:26,700 --> 00:00:27,650
+00:00:27,820 --> 00:00:28,850
 He could have kept quiet.
 
 10
-00:00:27,700 --> 00:00:29,390
+00:00:28,600 --> 00:00:30,610
 Instead, he told the bank himself.
 
 11
-00:00:29,140 --> 00:00:33,210
+00:00:30,940 --> 00:00:34,570
 So every night, after the offices emptied, welders climbed inside the tower.
 
 12
-00:00:33,280 --> 00:00:35,470
+00:00:34,680 --> 00:00:36,950
 Tenants were told only that the bracing was being strengthened.
 
 13
-00:00:35,720 --> 00:00:39,490
+00:00:37,160 --> 00:00:41,090
 Then, in September, Hurricane Ella moved up the coast, with the repairs unfinished.
 
 14
-00:00:39,500 --> 00:00:42,150
+00:00:41,220 --> 00:00:43,830
 A plan was ready to empty the tower and the streets around it.
 
 15
-00:00:42,160 --> 00:00:43,790
+00:00:43,820 --> 00:00:45,830
 But the storm turned out to sea.
 
 16
-00:00:43,840 --> 00:00:44,530
+00:00:45,580 --> 00:00:46,310
 Here is the flaw.
 
 17
-00:00:44,800 --> 00:00:46,990
+00:00:46,600 --> 00:00:48,870
 Wind on a corner pushes two walls at once.
 
 18
-00:00:47,260 --> 00:00:50,450
+00:00:49,200 --> 00:00:52,490
 By his sums, that pulled one hundred and sixty percent harder on the bolts.
 
 19
-00:00:50,920 --> 00:00:53,550
+00:00:52,980 --> 00:00:55,670
 So steel plates were welded over more than two hundred joints.
 
 20
-00:00:53,820 --> 00:00:54,910
+00:00:55,740 --> 00:00:57,170
 The newspapers were on strike.
 
 21
-00:00:55,000 --> 00:00:57,410
+00:00:57,220 --> 00:00:59,750
 The full story stayed hidden for seventeen years.

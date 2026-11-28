@@ -26,12 +26,12 @@ m.place(GEN / "sfx100v2_air_01.ogg", 0.0, -19, fade_out=0.4, note="hot wind over
 m.place(GEN / "sfx100v2_air_01.ogg", CUT["s4"], -18, fade_in=0.2, fade_out=0.6, length=CUT["s5"] - CUT["s4"], loop=True, note="cold night wind")
 m.place(FRIDGE, W["fridge"] - 0.7, -22, fade_in=0.3, fade_out=0.6, length=LENGTH - W["fridge"] + 0.7, note="the fridge hums")
 
-# Whip pans where the place changes (the white flashes are left silent)
-for i, cut in enumerate(("s2", "s6", "s7", "s10")):
-    m.place(SWISH / f"swish-{(9, 6, 9, 6)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
+# Whip pans only where the place jumps (market, kitchen); the other joins are hard cuts; the one white flash (s8) is silent
+for i, cut in enumerate(("s2", "s6", "s10")):
+    m.place(SWISH / f"swish-{(9, 6, 6)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
 
 # Flight 1 and 3: the shovel in the pit (site.js: builder swings)
-for at in (0.26, 0.98, 7.75, 8.55, 9.4, 10.2):
+for at in (0.28, 1.07, 8.24, 9.07, 9.96):
     m.place(GEN / f"sfx100v2_stones_0{1 + int(at * 10) % 3}.ogg", at, -13, align="onset", note="shovel bites the sand")
 # the merchant laughs, and laughs louder
 m.place(LAUGH, W["laughs"] - 0.05, -11, fade_in=0.05, fade_out=0.3, length=1.3, note="the merchant laughs")

@@ -15,6 +15,7 @@ import { makeDatsun, FONT, HAND, once } from '../props.js';
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
+const fd = (P, L) => P.map((p, i) => Math.hypot(p[0] - L[i][0], p[1] - L[i][1], p[2] - L[i][2]));
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const smooth = (x) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -26,7 +27,7 @@ const STAGE = {
   haze: '#0d1430', hazeD: 0.012, charTint: '#e6ecff', charShadow: [0.62, 0.64, 0.8],
   bloom: 0.9, exposure: 1.25, sat: 1.1,
 };
-const TKT = { x: -1.7, y: 1.35 }; // the giant ticket's centre (it faces +z)
+const TKT = { x: -1.2, y: 1.35 }; // the giant ticket's centre (it faces +z)
 const STAMP_T = W.unpaid2;
 const FEED = [W.computer - 0.35, W.searched - 0.05]; // it slides into the computer
 const SCAN = [W.searched, W.found]; // the beam sweeps the rows
@@ -64,7 +65,7 @@ export function buildReveal() {
   const g = new THREE.Group(), timed = [];
   // floor of glossy dark panels with a glowing seam grid, a navy back wall
   g.add(M(new THREE.PlaneGeometry(60, 40), new THREE.MeshStandardMaterial({ map: canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#1a2450'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(140,180,240,0.5)'; c.lineWidth = 3; c.strokeRect(0, 0, w, h); }, { repeat: [40, 27] }), roughness: 0.22, metalness: 0.35 }), { rot: [-Math.PI / 2, 0, 0], cast: false }));
-  g.add(M(new THREE.PlaneGeometry(60, 20), matte('#0b1024', 1), { at: [0, 10, -4], cast: false }));
+  g.add(M(new THREE.PlaneGeometry(60, 20), matte('#0b1024', 1), { at: [0, 10, -12], cast: false }));
 
   // ---- the giant ticket on its stand ----
   const tk = new THREE.Group();
@@ -133,11 +134,11 @@ export function buildReveal() {
   for (let k = 0; k < 10; k++) g.add(M(rbox(0.05, 0.02, 0.05, 0.008), paint(k % 4 ? '#e9e4d8' : '#e2622c'), { at: [0.2 + (k % 5) * 0.12, 1.0, 0.0 + Math.floor(k / 5) * 0.07], cast: false }));
 
   // ---- fifteen toy cars on stands, the scan beam ----
-  const COLS = 5, ROWS = 3, X0 = -1.2, DX = 1.15, Z0 = 1.7, DZ = 1.15, S = 0.24;
-  const DAT = 13; // which stand holds his Datsun (row 2, col 3)
+  const COLS = 5, ROWS = 3, X0 = -1.2, DX = 1.15, Z0 = -3.2, DZ = 1.15, S = 0.24;
+  const DAT = 11; // which stand holds his Datsun (row 2, col 1: the far end of the line the camera pushes along)
   const cars = [];
   for (let i = 0; i < COLS * ROWS; i++) {
-    const cx = X0 + (i % COLS) * DX, cz = Z0 + Math.floor(i / COLS) * DZ;
+    const cx = X0 + (i % COLS) * DX, cz = Z0 - Math.floor(i / COLS) * DZ;
     g.add(M(cyl(0.012, 0.3, 8), brass(0.2), { at: [cx, 0.15, cz] }), M(cyl(0.2, 0.03, 20), brass(0.2), { at: [cx, 0.015, cz] }));
     const holder = new THREE.Group();
     at(holder, cx, 0.31, cz, -0.5);
@@ -171,7 +172,7 @@ export function buildReveal() {
     const k = (t - SCAN[0]) / (SCAN[1] - SCAN[0]);
     beam.visible = k > 0 && k < 1.05;
     const bx = lerp(X0 - 0.7, X0 + (COLS - 1) * DX + 0.7, clamp01(k));
-    beam.position.set(bx, 0, Z0 + (ROWS - 1) * DZ / 2);
+    beam.position.set(bx, 0, Z0 - (ROWS - 1) * DZ / 2);
     for (const c of cars) {
       const passed = bx > c.cx;
       if (c.dat) {
@@ -191,12 +192,15 @@ export function buildReveal() {
   });
 
   const DP = [cars[DAT].cx, 0.5, cars[DAT].cz];
+  const RV_POS = [[-0.7, 1.5, 4.6], [-0.65, 1.5, 4.2], [-0.5, 1.6, 3.4], [-0.55, 3.6, 1.8], [-0.6, 2.6, -1.6], [-0.6, 1.7, -3.7], [-0.6, 1.65, -3.8]];
+  const RV_LOOK = [[TKT.x, 1.4, 0.05], [TKT.x + 0.05, 1.35, 0.05], [-0.3, 1.2, -0.1], [-0.2, 0.6, DP[2] + 1.5], [DP[0], 0.5, DP[2]], [DP[0], 0.5, DP[2]], [DP[0], 0.5, DP[2]]];
   const shots = [
+    // ONE push down the line x = 0: the ticket (left) is stamped, slides into the computer, the camera cranes up over the
+    // cabinets while the beam sweeps the rows behind them, and lands on the Datsun at the far end
     { name: 'reveal: NO PLATE in the box, UNPAID, the computer, one match', from: CUT.s8, to: CUT.s9, in: 'flash', mood: STAGE, shadow: 10, hazeD: 0.012,
       T: [CUT.s8, STAMP_T + 0.15, FEED[1] - 0.1, W.noPlate4 + 0.2, FOUND + 0.1, W.oneCar + 0.3, CUT.s9],
-      pos: [[-1.2, 1.5, 3.7], [-1.3, 1.5, 3.1], [0.9, 2.1, 3.6], [1.0, 3.8, 7.4], [DP[0] + 0.3, 1.9, DP[2] + 3.0], [DP[0] + 0.05, 1.3, DP[2] + 2.1], [DP[0] - 0.05, 1.2, DP[2] + 1.9]],
-      look: [[TKT.x, 1.4, 0.05], [TKT.x, 1.15, 0.05], [0.6, 1.3, -0.6], [1.1, 0.2, 2.8], [DP[0], 0.45, DP[2]], [DP[0], 0.5, DP[2]], [DP[0], 0.5, DP[2]]],
-      fov: [34, 34, 36, 38, 32, 30, 30], focus: [3.75, 3.2, 4.2, 6.2, 3.4, 2.2, 2.0], K: 55, band: 0.06 },
+      pos: RV_POS, look: RV_LOOK,
+      fov: [34, 34, 36, 38, 34, 32, 32], focus: fd(RV_POS, RV_LOOK), K: 55, pace: 'push', band: 0.06 },
   ];
   const labels = [
     ['UNPAID', { at: [TKT.x + 0.75, 2.15, 0.1], from: STAMP_T + 0.05, to: FEED[0] + 0.2, size: 0.05, icon: 'x', rim: '#ff6b5a' }],

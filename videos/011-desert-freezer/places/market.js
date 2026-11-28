@@ -31,7 +31,7 @@ function shopFront(w = 2.4, h = 2.6, stripe = ['#c0453a', '#efe4cc']) {
   const aw = canvasTex(256, 64, (c, W2, H2) => { for (let i = 0; i < 8; i++) { c.fillStyle = stripe[i % 2]; c.fillRect((i * W2) / 8, 0, W2 / 8 + 1, H2); } c.fillStyle = stripe[0]; for (let x = 0; x < W2; x += 32) { c.beginPath(); c.arc(x + 16, H2, 16, Math.PI, 0); c.fill(); } });
   const awning = M(new THREE.PlaneGeometry(w + 1.0, 1.4), mapped(aw, 0.85, { side: THREE.DoubleSide }), { at: [0, h + 0.15, 0.62], rot: [-1.05, 0, 0] });
   g.add(awning);
-  for (const sx of [-1, 1]) g.add(M(cyl(0.03, 1.4, 6), matte('#6e4b30', 0.9), { at: [sx * (w / 2 + 0.45), h - 0.5, 1.15], rot: [0.35, 0, 0] }));
+  // (no diagonal awning struts: they crossed the people's faces in the push)
   return g;
 }
 // a block of mud-brick building facing +z, with a parapet, small latticed windows, and optionally a wind tower
@@ -160,20 +160,22 @@ export function buildMarket() {
   // a bench in the shade on the left
   const bench = G(M(rbox(2.0, 0.08, 0.5, 0.02), mapped(plankTex('#8a5a34', 4, 4), 0.8), { at: [0, 0.46, 0] }));
   for (const x of [-0.85, 0.85]) bench.add(M(rbox(0.1, 0.46, 0.45, 0.02), matte('#6e4b30', 0.9), { at: [x, 0.23, 0] }));
-  at(bench, -3.0, 0, -1.6, Math.PI / 2);
+  at(bench, 2.5, 0, 9.0, Math.PI / 2);
   g.add(bench);
   // hanging copper pots and a lantern by the merchant's shop
   for (let i = 0; i < 4; i++) g.add(M(lathe([[0, 0], [0.14, 0.02], [0.2, 0.14], [0.17, 0.26]], 16), copper(0.3), { at: [3.3, 2.7 - (i % 2) * 0.2, -4.0 - i * 0.45], rot: [Math.PI, 0, 0] }));
+  g.add(M(rbox(0.1, 0.1, 2.2, 0.02), matte('#6e4b30', 0.9), { at: [3.3, 3.2, -4.9] }));
+  for (let i = 0; i < 4; i++) g.add(M(cyl(0.012, 0.5 + (i % 2) * 0.2, 6), matte('#3a2a20', 0.6), { at: [3.3, 2.95 - (i % 2) * 0.1, -4.0 - i * 0.45] }));
 
   // ---- people ----
-  const m = cast.add('merchant', makeStickman(MERCHANT), { at: [2.9, 0, -2.6], yaw: -Math.PI / 2 + 0.45, face: 'worried' });
-  const f1 = cast.add('f1', makeStickman(TOWNS[0]), { at: [-3.0, 0, -1.1], yaw: Math.PI / 2 - 0.3, face: 'deadpan' });
-  const f2 = cast.add('f2', makeStickman(TOWNS[1]), { at: [-3.0, 0, -2.2], yaw: Math.PI / 2 - 0.1, face: 'worried' });
+  const m = cast.add('merchant', makeStickman(MERCHANT), { at: [2.9, 0, -2.6], yaw: -0.6, face: 'worried' });
+  const f1 = cast.add('f1', makeStickman(TOWNS[0]), { at: [2.45, 0, 9.55], yaw: -1.1, face: 'deadpan' });
+  const f2 = cast.add('f2', makeStickman(TOWNS[1]), { at: [2.45, 0, 8.45], yaw: -1.0, face: 'worried' });
   const f3 = cast.add('f3', makeStickman(TOWNS[2]), { at: [-1.2, 0, -14], yaw: 0.2, face: 'calm' });
   f1.at(-10).sit({ seat: 0.5, lean: -0.1 });
   f2.at(-10).sit({ seat: 0.5, lean: -0.05 });
   f1.at(W.summerDays - 0.3).facepalm(1.4);
-  f2.at(-1).lookAt([0, 6, 2], { dur: 9 });
+  f2.at(-1).lookAt([0, 6, 12], { dur: 9 });
   const water = jar(0.5, '#b8623a');
   g.add(water);
   f3.at(-10).hold(water, { hand: 'L', grip: { pos: [0, 0.02, 0.06] }, carry: [0.55, 0.62, 0.15] });
@@ -200,20 +202,21 @@ export function buildMarket() {
 
   const SUN = sunAt(HOT, 30, 58);
   const shots = [
+    // ONE push down the street: the sign and the townsmen on the bench in the first frame, then straight on to the merchant
     { name: 'market: central Persia, a hundred degrees, the merchant at his stall', from: CUT.s2, to: CUT.s3, in: 'whip', dir: -1, mood: SUN, shadow: 18,
       T: [CUT.s2, W.persia + 0.2, W.summerDays + 0.2, W.f100 + 0.2, W.fahrenheit + 0.1, CUT.s3],
-      pos: [[0.3, 2.9, 17.0], [0.0, 2.6, 9.6], [-0.3, 2.0, 2.6], [0.4, 1.9, 1.6], [0.6, 1.75, 0.5], [0.9, 1.7, -0.2]],
-      look: [[0, 4.6, -20], [0, 3.6, -20], [-2.8, 0.9, -1.7], [-0.6, 1.6, -4.0], [2.6, 1.3, -2.6], [2.8, 1.3, -2.6]],
-      fov: [38, 36, 34, 36, 33, 32], focus: [9.5, 12, 3.6, 6, 3.6, 3.1], K: 60, band: 0.05 },
+      pos: [[1.6, 2.7, 22.0], [1.4, 2.6, 18.0], [1.0, 2.3, 13.5], [0.9, 2.0, 7.0], [1.2, 1.85, 2.6], [1.5, 1.8, 1.4]],
+      look: [[0.6, 3.2, 7.5], [0.9, 2.9, 7.5], [2.2, 1.4, 6.0], [2.7, 1.5, 0.0], [2.9, 1.4, -2.6], [2.9, 1.4, -2.6]],
+      fov: [44, 42, 38, 34, 33, 32], focus: [14.5, 11, 8, 7.2, 5.4, 4.2], K: 60, pace: 'push', band: 0.05 },
     { name: 'market: summer, the merchant sweats', from: CUT.s6, to: CUT.s7, in: 'whip', dir: 1, mood: SUN, shadow: 14,
       T: [CUT.s6, W.sweating, CUT.s7],
       pos: [[-0.6, 1.9, 1.2], [0.4, 1.75, 0.1], [0.9, 1.7, -0.5]],
       look: [[2.7, 1.3, -2.6], [2.8, 1.35, -2.6], [2.8, 1.35, -2.6]],
-      fov: [32, 30, 29], focus: [5.0, 3.6, 2.9], K: 60, band: 0.05 },
+      fov: [32, 30, 29], focus: [5.0, 3.6, 2.9], K: 60, pace: 'push', band: 0.05 },
   ];
   const labels = [
-    ['100°F', { at: [-0.4, 3.0, -5.5], from: W.f100, to: CUT.s3 - 0.05, rim: '#ff8a4a', size: 0.075 }],
-    ['100°F', { at: [2.2, 2.6, -2.9], from: W.summerArr + 0.05, to: CUT.s7 - 0.05, rim: '#ff8a4a', size: 0.06 }],
+    ['100°F', { at: [1.9, 2.55, -4.4], from: W.f100, to: CUT.s3 - 0.05, rim: '#ff8a4a', size: 0.075 }],
+    ['100°F', { at: [2.2, 2.4, -2.9], from: W.summerArr + 0.05, to: CUT.s7 - 0.05, rim: '#ff8a4a', size: 0.06 }],
   ];
   return {
     g, shots, labels,

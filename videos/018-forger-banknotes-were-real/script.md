@@ -1,26 +1,28 @@
 # The Forger Whose Money Was Real
 
-Factwist video 018. Format: the hidden system (a scam). Hook formula: the baffling act. 228 words (`voiceover.txt`, locked after the fact check of 2026-11-26: "He forged a contract" and "Only the paperwork was fake" replaced "one letter"). Narration: the locked Fenrir style (preset `fenrir`), one Gemini request on 2026-11-26; 58.54 s from first word to last, 234 wpm. Video length: 59.23 s (1777 frames at 30 fps). Title is 31 characters.
+Factwist video 018. Format: the hidden system (a scam). Hook formula: the baffling act. 228 words (`voiceover.txt`, locked after the fact check of 2026-11-26: "He forged a contract" and "Only the paperwork was fake" replaced "one letter"). Narration: the locked Fenrir style (preset `fenrir`), one Gemini request on 2026-11-26; 58.54 s from first word to last, 234 wpm. Video length: 62.33 s (1870 frames at 30 fps) after the 2026-11-28 re-pace (the take is slowed to the house pace; the earlier times are in `audio/sentence_times.before-repace.json`). Title is 31 characters.
 
-Status: picture and cue sheet built in the house style of 005; awaiting the central render. The take was checked against the script only through the transcript (`sentence_times.json`): the transcriber writes "our tour of this rice" for "Artur Alves Reis", "rice" for "Reis", "man and Lisbon", "smelled a rap" and "or numbers" for "were numbers". These look like transcription slips on names and soft consonants; nobody has listened to the take.
+Status: re-staged on 2026-11-28 to the Ricks Clips camera (finish brief): every flight is one push down one line of sight, hard cuts between places, whips only where the city changes (Lisbon, the Ritz), one white flash (into the reveal). The take was checked against the script only through the transcript (`sentence_times.json`): the transcriber writes "our tour of this rice" for "Artur Alves Reis", "rice" for "Reis", "man and Lisbon", "smelled a rap" and "or numbers" for "were numbers". These look like transcription slips on names and soft consonants; nobody has listened to the take.
 
 The times below are the real word times (phase 2). The backlog breakdown (`backlog/12-forger-banknotes-were-real/breakdown.md`) was written for an earlier script; this plan replaces it.
 
-## Beats (real times from `sentence_times.json`)
+## Beats (real times, re-paced 2026-11-28; a flight runs from its CUT to the next)
 
-| Beat | Time (s) | Line | Flight |
+| Beat | Flight (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 3.60 | He forged a contract, and a London printer made him a fortune in real money. | 1 press hall |
-| Setup | 3.90 to 8.14 | You see, in 1924, Artur Alves Reis was a Portuguese con man, just out of jail. | 2 Lisbon, the jail gate |
-| Setup | 8.50 to 11.80 | Portugal's five hundred escudo notes were printed in London, by Waterlow and Sons. | 3 press hall |
-| The act | 12.14 to 16.86 | So Reis forged papers from the Bank of Portugal, ordering a secret new batch. For Angola, he said. | 4 study |
-| Doubter | 17.08 to 22.82 | Waterlow's own man in Lisbon smelled a rat. He wrote to London again and again. This is illegal. London ignored him. | 5 Lisbon, the post box |
-| Escalation | 22.94 to 28.50 | In February 1925, the first suitcases of notes were handed over at the Ritz Hotel. Real paper. Real plates. Real ink. | 6 the Ritz |
-| Escalation | 28.50 to 35.76 | Reis bought a palace, and began buying up the Bank of Portugal itself. People whispered about fake notes. The bank checked, and told the public nothing was wrong. Nothing was. | 7 Lisbon, palace and bank |
-| Disaster | 36.08 to 43.72 | Then, one weekend in December, officials in Porto sat up through the night, sorting piles of new notes by number. They found two notes with the same number. Then another pair. And another. | 8 Porto |
-| Mechanism reveal | 43.96 to 53.00 | Here is the trick. Reis never faked any money. He faked the order. The printer used its real plates. Every note was perfect. But the serial numbers on Reis's notes were numbers already in people's pockets. | 9 reveal stage |
-| Aftermath | 53.32 to 56.32 | Every one of those notes was called in. Over two hundred thousand of his came back. | 10 Lisbon, the bank |
-| Last line | 56.50 to 58.54 | The money was real. Only the paperwork was fake. | 11 press hall |
+| Hook | 0.00 to 3.95 | He forged a contract, and a London printer made him a fortune in real money. | 1 press hall |
+| Setup | 3.95 to 8.76 | You see, in 1924, Artur Alves Reis was a Portuguese con man, just out of jail. | 2 Lisbon, the jail gate |
+| Setup | 8.76 to 12.60 | Portugal's five hundred escudo notes were printed in London, by Waterlow and Sons. | 3 press hall |
+| The act | 12.60 to 17.86 | So Reis forged papers from the Bank of Portugal, ordering a secret new batch. For Angola, he said. | 4 study |
+| Doubter | 17.86 to 24.08 | Waterlow's own man in Lisbon smelled a rat. He wrote to London again and again. This is illegal. London ignored him. | 5 Lisbon, the post box |
+| Escalation | 24.08 to 30.00 | In February 1925, the first suitcases of notes were handed over at the Ritz Hotel. Real paper. Real plates. Real ink. | 6 the Ritz |
+| Escalation | 30.00 to 37.81 | Reis bought a palace, and began buying up the Bank of Portugal itself. People whispered about fake notes. The bank checked, and told the public nothing was wrong. Nothing was. | 7 Lisbon, palace and bank |
+| Disaster | 37.81 to 46.15 | Then, one weekend in December, officials in Porto sat up through the night, sorting piles of new notes by number. They found two notes with the same number. Then another pair. And another. | 8 Porto |
+| Mechanism reveal | 46.15 to 55.96 | Here is the trick. Reis never faked any money. He faked the order. The printer used its real plates. Every note was perfect. But the serial numbers on Reis's notes were numbers already in people's pockets. | 9 reveal stage |
+| Aftermath | 55.96 to 59.38 | Every one of those notes was called in. Over two hundred thousand of his came back. | 10 Lisbon, the bank |
+| Last line | 59.38 to 62.33 | The money was real. Only the paperwork was fake. | 11 press hall |
+
+CUT (`timing.json`): s1 0.0, s2 3.95, s3 8.76, s4 12.6, s5 17.86, s6 24.08, s7 30.0, s8 37.81, s9 46.15, s10 55.96, s11 59.38, end 62.333. Narration 61.8 s, slowed to the 222 wpm house pace.
 
 ## Rulebook check
 
@@ -28,10 +30,10 @@ The times below are the real word times (phase 2). The backlog breakdown (`backl
 - "You see," opens the setup at 3.9 s; the stakes (a forged order for real money) by 16.9 s.
 - Doubter: Romer, Waterlow's own man, objects and is ignored (17 to 23 s); the public's whispers and the bank's "nothing was wrong" (32 to 35 s) are the false all-clear.
 - Disaster at 41.3 s ("They found two notes with the same number"), the matching pairs lighting up on the table.
-- Mechanism reveal in the last quarter (44 to 53 s of 59.2) as a built cutaway: the press in x-ray, the plate turning gold, the forged order burning red, two giant notes whose serial numbers light up character by character.
+- Mechanism reveal in the last quarter (46 to 56 s of 62.3) as a built cutaway: the press in x-ray, the plate turning gold, the forged order burning red, two giant notes whose serial numbers light up character by character.
 - Last line: 9 words, ends 0.7 s before the video does. No outro, no call to action.
-- 228 words (target 210 to 230), 59.2 s (target 55 to 70). The take runs at 234 wpm, above the 215 to 220 house pace; kept, since the narration is locked.
-- 11 place visits and 10 joins (6 whips, 4 flashes): above the 6 to 10 visits aimed at, within the 8 to 12 joins a 60 s video usually has. Six places.
+- 228 words (target 210 to 230), 62.3 s (target 55 to 70). The take is slowed to the 222 wpm house pace.
+- 11 place visits and 10 joins (2 whips, 7 cuts, 1 flash): above the 6 to 10 visits aimed at, within the 8 to 12 joins a 60 s video usually has. Six places.
 - Title: "The Forger Whose Money Was Real", 31 characters.
 
 ## Fact map
@@ -79,21 +81,23 @@ The times below are the real word times (phase 2). The backlog breakdown (`backl
 - **The map of Angola** in the study is drawn freehand for the set.
 - Signs and pills are set dressing: `CADEIA`, `1924`, `ARTUR ALVES REIS`, `WATERLOW & SONS LTD · PRINTERS · LONDON`, `WATERLOW & SONS · LISBOA`, `500 ESCUDOS`, `BANCO DE PORTUGAL`, `SECRET NEW BATCH`, `FOR ANGOLA`, `WATERLOW'S MAN`, `IGNORED`, `THE RITZ · LONDON`, `FEB 1925`, `REAL PAPER / PLATES / INK`, `BANK SHARES`, `FAKE?`, `GENUINE`, `DEC 1925`, `SAME NUMBER`, `REAL MONEY`, `FAKE ORDER`, `REAL PLATES`, `PERFECT`, `REIS'S NOTE`, `IN A POCKET`, `CALLED IN`, the `AVISO` withdrawal notice, `200,000+ CAME BACK`, `FORGED`, `REAL`, `FAKE`.
 
-## Shot list (eleven flights, one per place visit)
+## Shot list (eleven flights, one per place visit; each is ONE push down one line of sight, `pace: 'push'`, no cut inside a place)
 
-| # | Place | From to (s) | Join in | What happens |
-|---|---|---|---|---|
-| 1 | Press hall | 0.00 to 3.75 | (start) | Reis by the running press holds up the contract (`FORGED`); the camera rises over the front frame, past the gears and the copper plate cylinder, to the delivery stack (`REAL MONEY`); the feeder and the printer work the sheets. |
-| 2 | Lisbon, jail | 3.75 to 8.32 | whip | Reis walks out of the `CADEIA` gateway (`1924`, `ARTUR ALVES REIS`), stops, smirks on "con man", thumbs back at the gate on "jail"; the guard shakes his head. A tram pulls away on the left. |
-| 3 | Press hall | 8.32 to 11.97 | whip | The foreman checks a printed sheet (`500 ESCUDOS`); the camera cranes up to the `WATERLOW & SONS LTD` sign on "Waterlow". |
-| 4 | Study, night | 11.97 to 16.97 | whip | Reis writes on Bank letterheads, presses the red seal on "Bank" (`BANCO DE PORTUGAL`), the pile of orders grows (`SECRET NEW BATCH`), he points at the map on "Angola" (`FOR ANGOLA`) and says it. |
-| 5 | Lisbon, post box | 16.97 to 22.88 | whip | From the `WATERLOW & SONS · LISBOA` plaque down to Romer at the red post box (`WATERLOW'S MAN`); he posts three letters (19.4, 19.8, 20.3), turns and points on "This is illegal", facepalms on "ignored" (`IGNORED`). |
-| 6 | The Ritz | 22.88 to 28.50 | whip | Two porters carry suitcases in (`FEB 1925`) and set them down by the man in the top hat on "handed over"; the case on the low table opens on bricks of notes; `REAL PAPER`, `REAL PLATES`, `REAL INK` on their words. |
-| 7 | Lisbon, palace and bank | 28.50 to 35.92 | flash | The pink palace, Reis on its steps; share certificates slapped onto a café table (`BANK SHARES`); the camera flies along to the Bank of Portugal, two people whisper over a note (`FAKE?`), an official checks a note with a glass and nods (`GENUINE`), smug on "Nothing was". |
-| 8 | Porto, night | 35.92 to 43.84 | whip | Three officials sort piles under green lamps (`DEC 1925`, the clock past three); the first pair slides out side by side and lights red on "same number" (`SAME NUMBER`), the finder gasps; a second and third pair light up below. |
-| 9 | Reveal stage | 43.84 to 53.16 | flash | The stack of notes (`REAL MONEY`), the forged order burns red with a cross (`FAKE ORDER`), the x-ray press with its plate cylinder turning gold (`REAL PLATES`), notes fan up (`PERFECT`); then two giant notes, one above the other, their serial tiles lighting up character by character and a gold bridge joining them (`REIS'S NOTE`, `IN A POCKET`), a citizen holding the original. |
-| 10 | Lisbon, the bank, December 1925 | 53.16 to 56.41 | flash | A withdrawal notice on the wall, a queue, a clerk at a table; notes drop into the crate (`CALLED IN`, `200,000+ CAME BACK`). |
-| 11 | Press hall | 56.41 to 59.23 | flash | Over the stack (`REAL`) back to Reis and the contract (`FAKE`). |
+| # | Place | Join in | Depth plan (near to far) and what happens |
+|---|---|---|---|
+| 1 | Press hall | (start) | Reis near (z 3.4) holds up the contract (`FORGED`); the printer and the running press behind him; the stack of new notes far (`REAL MONEY`). The camera looks down over his hat, lands on the contract, then on the stack. |
+| 2 | Lisbon, jail | whip (London to Lisbon) | Reis walks out of the `CADEIA` gate toward the lens (`1924`, `ARTUR ALVES REIS`), the jail wall behind; the guard shakes his head at the side; the tram pulls away. |
+| 3 | Press hall | cut | The foreman near with a printed sheet (`500 ESCUDOS`), the `WATERLOW & SONS LTD` sign far above him on the back wall; the push lands on the sheet, then climbs the sign on "Waterlow". |
+| 4 | Study, night | cut | Reis near the desk (writes, seals the order; `BANCO DE PORTUGAL`, `SECRET NEW BATCH`), the framed map of Angola hung straight behind his head (`FOR ANGOLA`). |
+| 5 | Lisbon, post box | cut | Romer at the red post box near (`WATERLOW'S MAN`, posts three letters, points on "This is illegal", `IGNORED`), the `WATERLOW & SONS · LISBOA` plaque above and far. |
+| 6 | The Ritz | whip (London to the Ritz lobby) | The table and the case near the middle of the lobby (`REAL PAPER / PLATES / INK`); the porters carry their suitcases in from the left edge of the frame, Marang beside the table; the chandeliers above. |
+| 7 | Lisbon, palace and bank | cut | One push along the road: Reis, the butler and the café table with the shares (near, in front of the palace), the whisperers (middle), the bank's official with the glass (far, `GENUINE`). The camera stays on the road side and never passes them. |
+| 8 | Porto, night | cut | Three officials behind the sorting table under green lamps (`DEC 1925`); the first pair slides out and lights red on "same number" (`SAME NUMBER`); two more pairs follow. |
+| 9 | Reveal stage | flash (the one in the video, silent) | One line of sight, near to far: the stack of notes on a plinth (`REAL MONEY`), the easel with the forged order burning red (`FAKE ORDER`), the low x-ray press with its plate cylinder turning gold (`REAL PLATES`, the `PERFECT` fan rises from it; the camera flies over it), the two giant twin notes far (`REIS'S NOTE`, `IN A POCKET`) with the citizen. |
+| 10 | Lisbon, the bank, December 1925 | cut | A push toward the clerk's table and the crate (`CALLED IN`, `200,000+ CAME BACK`), the queue and the `AVISO` notice behind. |
+| 11 | Press hall | cut | The hook's line of sight again: the stack (`REAL`) behind Reis's contract (`FAKE`); focus racks near on "paperwork". |
+
+Joins: 2 whips (s2, s6), 8 hard cuts, 1 flash (s9). Sounds: a swish on each whip, none on the flash.
 
 ## Place cards
 

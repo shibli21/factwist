@@ -128,7 +128,7 @@ export function buildOffice() {
   hev.at(-10).carry({ hand: 'R', carry: [0.4, -0.3, 0.5] });
   hev.at(-1).lookAt(bohr, { dur: W.hevesy - CUT.s3 + 1 });
   hev.at(W.hevesy - 0.1).lookAt([1.0, 1.4, 3], { dur: 1.2 }).face('smug');
-  hev.at(W.wanted).point([WIN.x + 0.3, 0.5, ZB - 4.5], { hand: 'L', hold: 1.4 }).lookAt([WIN.x, 1.2, ZB], { dur: 1.2 });
+  hev.at(W.wanted).point([WIN.x + 0.3, 0.5, ZB - 4.5], { hand: 'L', hold: 1.4 });
   hev.at(W.wanted).says(1.2);
   hev.at(W.bohr).lookAt(bohr, { dur: 3 }).face('deadpan');
 
@@ -141,10 +141,10 @@ export function buildOffice() {
     T: [CUT.s3, LIFT + 0.6, W.offence, TURN + 0.5, W.medal + 0.1, W.hevesy + 0.1, W.bury, W.bohr + 0.3, W.dugUp, CUT.s4],
     pos: [[-0.6, 1.9, 2.0], [-0.5, 1.75, 1.8], [-0.43, 1.45, 0.9], [-0.44, 1.18, 0.42], [-0.42, 1.2, 0.5], [0.6, 1.75, 2.4], [1.0, 1.7, 2.1], [0.45, 1.85, 3.3], [0.4, 1.85, 3.15], [0.38, 1.85, 3.05]],
     look: [[-0.4, 1.0, -0.9], [-0.42, 1.05, -1.1], [-0.44, 1.04, -1.08], [-0.44, 1.03, -1.08], [-0.44, 1.03, -1.08], [0.9, 1.2, -1.55], [1.05, 1.2, -1.6], [0.4, 1.15, -1.6], [0.38, 1.15, -1.6], [0.38, 1.15, -1.6]],
-    fov: [34, 34, 30, 15, 15, 33, 33, 34, 34, 34], focus: [3.2, 3.0, 2.05, 1.5, 1.58, 4.15, 3.75, 4.95, 4.8, 4.7], K: [45, 45, 40, 30, 30, 45, 45, 40, 40, 40],
+    fov: [34, 34, 30, 15, 15, 33, 42, 46, 46, 46], focus: [3.2, 3.0, 2.05, 1.5, 1.58, 4.15, 3.75, 4.95, 4.8, 4.7], K: [45, 45, 40, 30, 30, 45, 45, 40, 40, 40],
   }];
   const labels = [
-    ['SERIOUS OFFENCE', { at: [-0.3, 1.8, -1.4], from: W.offence, to: TURN + 0.1, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
+    ['SERIOUS OFFENCE', { at: [-0.3, 1.8, -1.4], from: W.nazi, to: TURN + 0.1, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
     ['GEORGE DE HEVESY', { at: [HEV_AT[0], 2.05, HEV_AT[2] + 0.3], from: W.george, to: W.bohr - 0.2, size: 0.046 }],
     ['COULD BE DUG UP', { at: [0.4, 2.15, -1.2], from: W.dugUp - 0.05, to: CUT.s4 - 0.02, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
   ];

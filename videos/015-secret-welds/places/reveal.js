@@ -32,7 +32,7 @@ const STAGE = {
 };
 const S = 0.03; // the model's scale: 6.5 m tall
 const PL = 1.0; // plinth height
-const JT = [3.7, 1.45, 2.7]; // the big joint
+const JT = [3.6, 1.45, 3.8]; // the big joint (on the camera's line, between the lens and the model: one push passes both)
 const T_HIT = W.corner2 + 0.05, T_SPLIT = W.twoWalls - 0.05;
 const T_PLATE = W.plates - 0.1, T_WELD = W.welded2;
 const T_LIGHTS = W.n200 - 0.3; // joints on the model light up from here
@@ -100,7 +100,7 @@ export function buildReveal() {
   // ---- the wind: arrows fly at the corner, then split onto the two walls ----
   const CORNER = new THREE.Vector3(T.HALF * S, PL + 110 * S, T.HALF * S); // the corner, mid-height
   const arrows = [arrow(), arrow(), arrow('#ff8a5a')];
-  arrows.forEach((a) => { a.scale.setScalar(0.9); g.add(a); });
+  arrows.forEach((a) => { a.scale.setScalar(0.9); a.userData.floats = true; g.add(a); }); // the wind arrows fly
   const diag = new THREE.Vector3(1, 0, 1).normalize();
   timed.push((t) => {
     const on = t >= W.wind - 0.2 && t < W.n160;
@@ -169,20 +169,20 @@ export function buildReveal() {
   const shots = [{
     // ONE flight: round the x-ray model as the wind hits its corner, over to the big joint for the bolts and the weld,
     // then back up to the model as its joints light up
-    name: 'reveal: wind on a corner, 160% on the bolts, plates welded over 200+ joints', from: CUT.s8, to: CUT.s9, in: 'flash',
+    name: 'reveal: wind on a corner, 160% on the bolts, plates welded over 200+ joints', from: CUT.s8, to: CUT.s9, in: 'cut', pace: 'push',
     mood: STAGE, shadow: 10, hazeD: 0.014, band: 0.05,
     T: [CUT.s8, W.wind, T_HIT, W.once, W.sums2 + 0.2, W.n160, W.bolts, T_PLATE + 0.2, T_WELD + 0.25, W.joints2 + 0.3, CUT.s9],
-    pos: [[7.5, 4.2, 9.0], [7.0, 4.4, 8.4], [6.4, 4.6, 7.8], [6.0, 4.4, 7.4], [5.6, 2.5, 6.4], [5.0, 1.9, 5.2], [4.85, 1.85, 4.95], [4.9, 1.95, 5.2], [5.1, 2.1, 5.6], [6.3, 3.6, 8.3], [6.8, 4.2, 9.2]],
-    look: [[0.3, 3.8, 0.3], [0.4, 3.9, 0.4], [0.5, 4.2, 0.5], [0.5, 4.2, 0.5], [2.6, 2.4, 2.0], [3.6, 1.5, 2.6], [3.6, 1.5, 2.6], [3.4, 1.4, 2.75], [3.3, 1.35, 2.8], [1.2, 3.4, 0.8], [0.6, 3.6, 0.4]],
-    fov: [44, 44, 42, 42, 40, 36, 35, 38, 40, 46, 48], focus: [11, 10.4, 9.6, 9.0, 5.5, 2.75, 2.5, 2.8, 3.25, 9.0, 10.4], K: 50,
+    pos: [[9.0, 4.3, 10.6], [8.5, 4.3, 10.0], [7.9, 4.2, 9.3], [7.5, 4.0, 8.8], [6.4, 2.8, 7.4], [5.6, 2.1, 6.3], [5.3, 2.0, 6.0], [5.2, 2.0, 5.9], [5.5, 2.1, 6.3], [7.0, 3.0, 8.3], [8.2, 3.7, 9.8]],
+    look: [[0.4, 3.8, 0.4], [0.4, 3.9, 0.4], [0.5, 4.2, 0.5], [0.5, 4.2, 0.5], [1.6, 3.2, 1.8], [3.5, 1.6, 3.7], [3.6, 1.5, 3.8], [3.5, 1.5, 3.8], [3.3, 1.6, 3.5], [1.8, 2.6, 1.6], [1.0, 3.2, 0.8]],
+    fov: [44, 44, 42, 42, 40, 36, 35, 38, 40, 46, 48], focus: [14, 13, 11.5, 11, 8, 3.6, 2.7, 2.6, 2.8, 10, 12], K: 50,
   }];
   const labels = [
     ['WIND ON A CORNER', { at: () => [CORNER.x + 1.6, CORNER.y + 1.4, CORNER.z + 1.6], from: W.wind, to: W.twoWalls - 0.1, size: 0.042 }],
     ['TWO WALLS AT ONCE', { at: [CORNER.x + 0.6, CORNER.y + 1.6, CORNER.z + 0.6], from: W.twoWalls, to: W.sums2 - 0.2, icon: 'x', rim: '#ff6b5a', size: 0.042 }],
     ['BY HIS SUMS', { at: [JT[0] - 0.2, JT[1] + 1.0, JT[2] - 0.3], from: W.sums2, to: W.n160 - 0.1, size: 0.045 }],
-    ['+160% ON THE BOLTS', { at: [JT[0], JT[1] + 0.75, JT[2]], from: W.n160, to: T_PLATE - 0.1, icon: 'x', rim: '#ff6b5a', size: 0.05 }],
-    ['2-INCH STEEL PLATE', { at: [JT[0] + 0.1, JT[1] + 0.75, JT[2]], from: T_PLATE + 0.1, to: T_LIGHTS - 0.2, icon: 'tick', size: 0.045 }],
-    ['200+ JOINTS', { at: [0.8, PL + 5.2, 0.8], from: W.n200, to: CUT.s9 + 0.2, icon: 'tick', size: 0.055 }],
+    ['+160% ON THE BOLTS', { at: [JT[0], JT[1] + 0.35, JT[2]], from: W.n160, to: T_PLATE - 0.1, icon: 'x', rim: '#ff6b5a', size: 0.05 }],
+    ['2-INCH STEEL PLATE', { at: [JT[0] + 0.1, JT[1] + 0.4, JT[2]], from: T_PLATE + 0.1, to: T_LIGHTS - 0.2, icon: 'tick', size: 0.045 }],
+    ['200+ JOINTS', { at: [0.8, PL + 3.8, 0.8], from: W.n200, to: CUT.s9 + 0.2, icon: 'tick', size: 0.055 }],
   ];
   return {
     g, cast, shots, labels,

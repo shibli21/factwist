@@ -25,12 +25,12 @@ export const OFFICE_MOOD = {
 };
 
 const X0 = -4, X1 = 4, ZB = -2.6, ZF = 7, H = 3.1, WT = 0.24;
-const WINS = [{ x: -1.9, w: 1.5 }, { x: 1.9, w: 1.5 }];
+const WINS = [{ x: -1.0, w: 1.5 }, { x: 1.3, w: 1.5 }];
 const SILL = 0.95, TOPW = 2.75;
 const DESK = { x: -0.6, z: -0.5, w: 1.7, d: 0.9, h: 0.85 };
 const SEAT = [-0.6, 0, -1.28];
 const CUP_DESK = [-0.36, DESK.h + 0.003, -0.68];
-const CUP_SILL = [1.9, SILL + 0.002, ZB + 0.06];
+const CUP_SILL = [-0.7, SILL + 0.002, ZB + 0.06];
 const MGR = { costume: { kind: 'suit', jacket: '#2f3a52', tie: '#c44140', square: '#f6f1e6' }, hair: 'side', hairColor: '#3a2a20', moustache: true, glasses: true };
 const CLERK_A = { costume: { kind: 'suit', jacket: '#6a5a44', tie: '#2e7d4f' }, hair: 'short', hairColor: '#7a4a2a' };
 const TYPIST = { costume: { kind: 'plain', color: '#7a5aa8', button: '#fbf7ee' }, hair: 'bun', hairColor: '#5a3a26' };
@@ -107,7 +107,7 @@ export function buildOffice() {
   const pot = G(M(lathe([[0, 0], [0.07, 0], [0.095, 0.14], [0.1, 0.16], [0, 0.15]], 16), paint('#b5633c', { roughness: 0.5 })));
   const lr = rng(5);
   for (let i = 0; i < 9; i++) pot.add(M(new THREE.SphereGeometry(0.05 + lr() * 0.03, 8, 6), matte(i % 3 ? '#4f7a3c' : '#d23a3a', 0.7), { at: [(lr() - 0.5) * 0.16, 0.2 + lr() * 0.1, (lr() - 0.5) * 0.12] }));
-  pot.position.set(WINS[0].x + 0.35, SILL, ZB + 0.04);
+  pot.position.set(WINS[0].x - 0.45, SILL, ZB + 0.04);
   g.add(pot);
 
   // ---- the manager's desk and its things ----
@@ -165,15 +165,15 @@ export function buildOffice() {
   fc3.position.set(0.25, 0, ZB + 0.33);
   g.add(fc3);
   const clock = F.wallClock(0.24);
-  clock.position.set(-0.1, 2.35, ZB);
+  clock.position.set(0.15, 2.58, ZB);
   g.add(clock);
   // the calendar: a pad of daily pages; they flip over the top during "by the end of the week"
-  const CAL = { x: 0.62, y: 1.9 };
+  const CAL = { x: 0.15, y: 1.85 };
   const DAYS = [14, 15, 16, 17, 18, 19, 20];
   const FLIP0 = W.week - 0.75, FLIP_DT = 0.22;
   const pages = DAYS.map((d, i) => {
     const hinge = new THREE.Group();
-    hinge.position.set(CAL.x, CAL.y + 0.25, ZB + 0.012 + (DAYS.length - i) * 0.0025);
+    hinge.position.set(CAL.x, CAL.y + 0.25, ZB + 0.012 + (DAYS.length - i) * 0.01);
     const pg = F.card(calendarPage(d), 0.36, 0.48, { rough: 0.8, double: true });
     pg.position.y = -0.24;
     hinge.add(pg);
@@ -241,13 +241,13 @@ export function buildOffice() {
   mgr.at(W.notRipple - 0.1).face('deadpan');
   mgr.at(W.moved - 0.15).stand({ blend: 0.25 });
   mgr.at(W.moved).pickUp(cup, { hand: 'R', grip: CUP_GRIP, dur: 0.3 });
-  mgr.at(W.moved + 0.45).walkTo([0.55, 0, -1.55], { speed: 1.6 }).then.walkTo([CUP_SILL[0] - 0.62, 0, ZB + 0.6], { speed: 1.5, yaw: Math.PI - 0.55 });
+  mgr.at(W.moved + 0.45).walkTo([CUP_SILL[0] - 0.7, 0, ZB + 0.75], { speed: 1.5, yaw: Math.PI / 2 - 0.35 });
   const sillLeg = mgr.baseCues[mgr.baseCues.length - 1], atSill = sillLeg.t0 + sillLeg.dur;
   mgr.at(atSill + 0.02).putDown(cup, CUP_SILL, { hand: 'R', dur: 0.32 });
   mgr.at(atSill + 0.4).lookAt(() => [CUP_SILL[0], CUP_SILL[1] + 0.06, CUP_SILL[2]], { dur: 1.3 }).face('wide');
-  mgr.at(atSill + 0.4).reach([CUP_SILL[0] - 0.75, SILL + 0.02, ZB + 0.1], { hand: 'L', hold: 1.2 });
+  mgr.at(atSill + 0.4).reach([CUP_SILL[0] - 0.3, SILL + 0.05, ZB + 0.15], { hand: 'L', hold: 1.2 });
   mgr.at(W.stillNothing + 0.1).face('deadpan').shrug(0.7);
-  mgr.at(W.stillNothing + 0.55).walkTo([0.55, 0, -1.55], { speed: 1.6 }).then.walkTo([SEAT[0], 0, SEAT[2]], { speed: 1.5, yaw: 0 });
+  mgr.at(W.stillNothing + 0.55).walkTo([SEAT[0], 0, SEAT[2]], { speed: 1.5, yaw: 0 });
   const backLeg = mgr.baseCues[mgr.baseCues.length - 1], atSeat = backLeg.t0 + backLeg.dur;
   mgr.at(atSeat).sit({ seat: 0.55, lean: 0.16 });
   mgr.at(atSeat + 0.1).write([-0.62, DESK.h + 0.01, -0.85], { dur: 8 }).face('calm');
@@ -284,20 +284,23 @@ export function buildOffice() {
   }
 
   const shots = [
-    { name: 'office: a full cup on his desk', from: CUT.s4, to: CUT.s5, in: 'whip', dir: -1, mood: OFFICE_MOOD, shadow: 7, hazeD: 0.016,
+    // each office flight is one push along a line in depth toward its subject; hard cuts between them (Ricks Clips)
+    { name: 'office: a full cup on his desk', from: CUT.s4, to: CUT.s5, in: 'cut', mood: OFFICE_MOOD, shadow: 7, hazeD: 0.016,
       T: [CUT.s4, W.cup, W.desk, W.spills, CUT.s5],
-      pos: [[1.6, 1.75, 3.0], [0.9, 1.6, 2.1], [0.1, 1.42, 0.95], [0.15, 1.55, 1.55], [0.1, 1.6, 1.7]],
-      look: [[-0.5, 1.2, -1.0], [-0.45, 1.15, -1.0], [-0.38, 0.97, -0.72], [-0.5, 1.15, -1.0], [-0.55, 1.2, -1.05]],
-      fov: [36, 34, 30, 33, 33], focus: [4.3, 3.3, 1.75, 2.85, 2.95], K: [44, 44, 60, 44, 44], band: 0.03 },
-    { name: 'office: watched all morning, the window ledge, a week', from: CUT.s6, to: CUT.s7, in: 'whip', dir: 1, mood: OFFICE_MOOD, shadow: 7, hazeD: 0.016,
-      T: [CUT.s6, W.morning, W.notRipple + 0.3, W.moved, W.ledge + 0.4, 36.05, W.stillNothing + 0.1, W.week, W.stopped, CUT.s7],
-      pos: [[1.4, 1.7, 2.4], [0.7, 1.45, 1.3], [-0.15, 1.12, 0.25], [0.55, 1.5, 1.6], [1.4, 1.6, 1.9], [3.3, 1.5, 0.3], [3.0, 1.28, -1.6], [1.6, 1.6, 0.6], [0.7, 1.7, 2.0], [0.55, 1.72, 2.2]],
-      look: [[-0.5, 1.1, -1.0], [-0.4, 1.0, -0.8], [-0.36, 0.9, -0.7], [0.0, 1.1, -1.3], [0.6, 1.2, -1.6], [1.5, 1.15, -2.1], [1.85, 1.02, -2.45], [0.9, 1.55, -2.6], [-0.4, 1.15, -1.0], [-0.45, 1.15, -1.0]],
-      fov: [36, 33, 30, 36, 36, 38, 32, 38, 36, 36], focus: [3.8, 2.5, 1.0, 3.0, 2.8, 3.0, 1.5, 3.2, 3.4, 3.6], K: [44, 50, 70, 44, 44, 44, 50, 40, 44, 44], band: 0.03 },
+      pos: [[1.04, 1.8, 3.2], [0.9, 1.72, 2.8], [0.62, 1.56, 2.0], [0.69, 1.6, 2.2], [0.72, 1.62, 2.3]],
+      look: [[-0.36, 1.0, -0.8], [-0.36, 1.0, -0.8], [-0.36, 1.0, -0.8], [-0.36, 1.0, -0.8], [-0.36, 1.0, -0.8]],
+      fov: [38, 38, 36, 36, 36], focus: [4.08, 3.67, 2.86, 3.06, 3.16], K: [44, 44, 60, 44, 44], pace: 'push', band: 0.03 },
+    // ONE push along x about -0.5, the desk cup, the manager, the cup on the ledge of the window behind his desk and the
+    // calendar beside it are all on the line of the lens (window, calendar and clock were moved to make it so)
+    { name: 'office: all morning; the cup to the ledge; a week', from: CUT.s6, to: CUT.s7, in: 'cut', mood: OFFICE_MOOD, shadow: 7, hazeD: 0.016,
+      T: [CUT.s6, W.morning, W.notRipple + 0.3, W.moved + 0.2, W.ledge + 0.8, W.stillNothing - 0.1, W.week, W.stopped, CUT.s7],
+      pos: [[-0.25, 1.71, 3.6], [-0.31, 1.67, 3.2], [-0.52, 1.54, 1.9], [-0.44, 1.59, 2.4], [-0.41, 1.61, 2.6], [-0.47, 1.57, 2.2], [-0.52, 1.54, 1.9], [-0.55, 1.52, 1.7], [-0.56, 1.51, 1.6]],
+      look: [[-0.4, 0.95, -0.68], [-0.4, 0.95, -0.68], [-0.38, 0.95, -0.68], [-0.45, 1.0, -0.9], [-1.0, 1.05, -2.0], [-1.05, 1.05, -2.45], [-0.3, 1.5, -2.45], [-0.3, 1.5, -2.0], [-0.3, 1.5, -1.6]],
+      fov: [38, 36, 30, 34, 36, 34, 36, 36, 36], focus: [4.35, 3.95, 2.65, 3.35, 4.64, 4.68, 4.36, 3.71, 3.21], K: 50, pace: 'push', band: 0.03 },
   ];
   const labels = [
     ['NOT A RIPPLE', { at: [CUP_DESK[0] - 0.2, CUP_DESK[1] + 0.04, CUP_DESK[2] - 0.6], from: W.notRipple, to: W.moved - 0.1, size: 0.055, icon: 'tick' }],
-    ['STILL NOTHING', { at: [CUP_SILL[0], CUP_SILL[1] + 0.42, CUP_SILL[2] + 0.05], from: W.stillNothing, to: W.stillNothing + 0.6, size: 0.055, icon: 'tick' }],
+    ['STILL NOTHING', { at: [CUP_SILL[0], CUP_SILL[1] + 0.42, CUP_SILL[2] + 0.05], from: W.stillNothing, to: W.week - 0.3, size: 0.06, icon: 'tick' }],
   ];
   return { g, cast, shots, labels, update };
 }

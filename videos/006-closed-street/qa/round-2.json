@@ -1,0 +1,210 @@
+{
+  "video": "006-closed-street",
+  "round": 2,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 85,
+  "attempt": 1,
+  "audio_notes": "Lively, clear narration matching the script; suspense music bed stays audible under the voice without clipping (-14.2 LUFS); whip swishes, street ambience, and toy SFX land on beat, with a silent flash into s8.",
+  "flights": [
+    {
+      "enhancements": [
+        "Pitch the crane-up from 7.0 to 9.12 s higher and shallower so the Manhattan street grid and avenues fill the frame instead of dark intersection asphalt.",
+        "Add a subtle steam puff from a manhole cover near the crosswalk at 6.5 s."
+      ],
+      "flight": "s1",
+      "note": "Strong hook with walkers, barriers, and flowing avenue cabs, but the crane-up from 7.0 to 9.12 s stares down at dark empty asphalt instead of the Manhattan grid.",
+      "scene_prompt": "Continuous flight in closed 42nd Street, Golden Hour light (68 deg). Start low at street level facing two stickmen (yellow and red jackets) walking toward camera past orange-and-white ROAD CLOSED barriers and orange cones, with yellow cabs flowing across the avenue behind them; EARTH DAY 1990 banner overhead. Pop BETTER pill at 3.5 s. At 4.2 s push forward past the walkers and through the barrier (42ND ST CLOSED pill at 6.5 s above caption zone), then from 7.0 to 9.12 s crane smoothly up to y=18 m with a shallow pitch looking north-east over the W 42 ST sign so the long Manhattan street grid, cross avenues, and yellow cabs fill the frame on 'right across the middle of Manhattan'. Keep street ambience and light cab horns.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Lower the GRIDLOCK? pill slightly at 14.0 s so it sits cleanly above the caption zone with breathing room.",
+        "Add a gentle steam puff from the coffee cup on the commissioner's desk."
+      ],
+      "flight": "s2",
+      "note": "Clear commissioner acting and readable midtown table model showing the barrier and clogged side streets; minor label proximity to captions at 14.0 s.",
+      "scene_prompt": "Continuous flight in the transportation commissioner's warm sunlit office. Start past the desk nameplate on a medium shot of the commissioner (suit, glasses, moustache, sweat drop) behind the midtown table model; pop TROUBLE? pill at 11.0 s. On 'Close a main road' (12.0 s), drop the camera look down onto the model as he sets a toy ROAD CLOSED barrier across the main street (CLOSED pill at 12.5 s). Hold the model and filing cabinets in depth as toy cars divert and jam the side streets; pop GRIDLOCK? pill at 13.5-14.5 s cleanly above the 69% caption line while he facepalms. End on a fast whip pan right at 15.0 s with a swish SFX.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Hold the camera framed on both the cab driver and his fedora pal through 18.60 s instead of panning off to the empty wall.",
+        "Lower the GRIDLOCK BY LUNCH? pill slightly from the top edge at 17.5-18.0 s."
+      ],
+      "flight": "s3",
+      "note": "Two-shot framing and acting are clear, but at 18.5 s the camera pans off both stickmen onto an empty yellow window and grey wall while 'he said.' is still finishing.",
+      "scene_prompt": "Continuous slow push on the 42nd Street cab rank sidewalk in Golden Hour light. Frame both the cab driver (blue shirt, cap, moustache) on the left and his pal (brown suit, fedora, holding newspaper) on the right in front of the shopfront window and street clock. On 'laughed' (15.5 s) the driver laughs; on 'idea' (16.2 s) he points at the paper; on 'Gridlock by lunch' (17.2 s) he points up toward the street clock as the GRIDLOCK BY LUNCH? pill pops cleanly below the top edge. Keep both stickmen centered in frame all the way to the hard cut at 18.60 s without panning onto the empty wall. Include street ambience and a light chuckle.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Smooth the camera turn onto the avenue at 22.4 s to reduce the slide/pan flag while keeping the flowing cabs centered."
+      ],
+      "flight": "s4",
+      "note": "Great facial acting on 'He wasn't' and clear flowing avenue traffic from 23.5 to 25.0 s; minor camera slide/pan flag on the turn.",
+      "scene_prompt": "Continuous flight beside the yellow hero cab crawling left-to-right up 42nd Street in low morning sun. Track alongside the driver's window as he looks out smugly on 'crawled' and 'ready to be right' (18.7-21.3 s). Stop at the corner; on 'He wasn't' (21.7 s), cut to a 45-degree front-side angle as his eyes widen and a sweat drop appears. From 22.4 to 25.5 s, rise smoothly up and over the cab roof onto the W 42 ST intersection, keeping 6-8 yellow cabs and cars briskly flowing along the avenue in the middle third of the frame with the FLOWING pill at top-left. Whip pan right at 25.5 s with a swish SFX.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Pull out slightly wider at 29.5-30.5 s so the desk, ÜBER EIN PARADOXON paper, and 1968 calendar are clearly visible beside Braess."
+      ],
+      "flight": "s5",
+      "note": "Clean, readable introduction of Dietrich Braess with clear pills and blackboard network, though the desk paper and 1968 calendar are barely in frame.",
+      "scene_prompt": "Continuous flight in Braess's warm sunlit study. Start on a medium shot of Braess (dark suit, glasses) in front of the green blackboard showing the network (S, A, B, E, t=45, dashed red shortcut, 'Paradoxon'). He turns to camera on 'German' (27.0 s, GERMANY pill), nods on 'Braess' (28.5 s, DIETRICH BRAESS pill), and points to the dashed shortcut on 'predicted' (29.0 s). From 29.5 to 30.95 s, pull back slightly to reveal the desk with his typed paper ÜBER EIN PARADOXON and the 1968 calendar alongside the 1968 pill. Hard cut at 30.95 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Retract the yellow-kerbed shortcut bridge back into its brass housing at 49.0-49.5 s and drain the left narrow road so both routes flow freely on SPREAD OUT.",
+        "Add a push-in or angle change at 44.5-48.5 s toward the TRIP TIME dial and the stuck yellow cab so the camera does not sit still for 7.5 s.",
+        "Ground Braess's feet flush on the board surface at 30.97 s and 48.72 s."
+      ],
+      "flight": "s6",
+      "note": "First half (31-42 s) explains the puzzle clearly, but 43-50.5 s drags in a nearly static wide shot and the payoff fails because the shortcut bridge never retracts and the left narrow road stays jammed.",
+      "scene_prompt": "Continuous flight over Braess's glossy toy board (brass-trimmed plinth, river, HOME and CITY tunnels, red-kerbed narrow roads, green-kerbed wide roads, TRIP TIME dial) in dim blue PUZZLE lighting. Start on Braess at the left edge (feet grounded) and pull up to the full board (31-33 s, glowing blue/yellow routes). Push toward the left narrow road on NARROW (34.0 s), pan gently to the right wide road on WIDE (35.0 s), and show cars splitting evenly (HALF/HALF at 36.8 s). Push down to junction A as the yellow-kerbed SHORTCUT bridge slides out across the river (38.0 s) and cars take it (QUICKER at 41.5 s). At 43.0-46.5 s, push in toward the right narrow pile-up and swing smoothly to the TRIP TIME dial turning red (JAM at 44.5 s, SLOWER at 46.0 s). At 47.0-48.5 s, push down to the yellow cab stuck at junction B on the empty wide road (STILL STUCK at 47.8 s). At 48.9-50.5 s, pan to Braess placing a ROAD CLOSED barrier at A, retract the shortcut bridge completely back into its brass housing, and drain both narrow roads rapidly so cars spread evenly across both routes as the dial returns to green (SPREAD OUT at 50.5 s). Whip pan at 51.0 s with swish SFX.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Shift the flight path 1.5 m clear of the highway pier around 53.0-53.5 s to avoid brief foreground occlusion."
+      ],
+      "flight": "s7",
+      "note": "Effective crane lift of the highway section in dust and clear stream/traffic view below; minor pier occlusion at 53.0-53.5 s and slight pan flag.",
+      "scene_prompt": "Continuous flight in bright DAY light beside the elevated Cheonggye expressway. Start high beside the deck as a yellow crawler crane lifts the middle highway section out in a cloud of dust (SEOUL pill at 51.5-52.5 s), while cars flow on the street below. Descend smoothly in front of the piers (keeping 1.5 m clear of concrete columns at 53.0-53.5 s) down to the stone-walled stream with walkers and the CHEONGGYECHEON sign, with steady traffic flowing along the adjacent roads (NO CHAOS pill at 55.0 s). End on the single silent white flash at 55.5-55.84 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s8",
+      "note": "Clean white-flash arrival, expressive shrug from the cab driver on the bench with his hot dog, and smooth pull-back and up to close the story.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s5",
+      "idea": "Add a subtle chalk dust puff when Braess taps the blackboard on 'predicted'."
+    },
+    {
+      "flight": "s8",
+      "idea": "Add a faint wisp of steam rising from the hot dog in the cab driver's hand."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r2-1",
+      "category": "story",
+      "end_s": 9.12,
+      "fix": "Raise the s1 crane-up end height from 14 m to 18-20 m and pitch the look shallower toward the horizon over the W 42 ST sign from 7.0 to 9.12 s so the Manhattan street grid and flowing avenues fill the frame instead of dark intersection asphalt.",
+      "flight": "s1",
+      "previous_id": "r1-2",
+      "problem": "From 7.5 to 9.0 s the crane-up pitches down onto dark empty intersection asphalt with 3 cars instead of showing the Manhattan grid on \"right across the middle of Manhattan\".",
+      "severity": "medium",
+      "time_s": 7.5
+    },
+    {
+      "id": "r2-2",
+      "category": "camera",
+      "end_s": 18.6,
+      "fix": "Hold the s3 camera aim point centered between the cab driver and his pal from 17.5 to 18.60 s instead of drifting right onto the empty yellow shopfront window and grey wall.",
+      "flight": "s3",
+      "previous_id": "r1-6",
+      "problem": "At 18.5 s the camera has panned off both stickmen onto an empty yellow window and grey wall while \"he said.\" is still finishing.",
+      "severity": "medium",
+      "time_s": 18.5
+    },
+    {
+      "id": "r2-3",
+      "category": "camera",
+      "end_s": 50.5,
+      "fix": "Replace the slow 43.0-50.5 s z-creep in s6 with active camera pushes: push toward the TRIP TIME dial at 45.0-46.5 s, down to the stuck yellow cab at junction B at 47.0-48.5 s, and over to junction A as the barrier lands and the bridge retracts at 48.9-50.5 s.",
+      "flight": "s6",
+      "previous_id": "r1-9",
+      "problem": "The s6 camera stays nearly still in the same high wide angle for ~7.5 s from 43.0 to 50.5 s.",
+      "severity": "medium",
+      "time_s": 43
+    },
+    {
+      "id": "r2-4",
+      "category": "story",
+      "end_s": 51.09,
+      "fix": "Animate the yellow-kerbed shortcut bridge sliding completely back into its brass housing between 49.0 and 49.6 s when Braess places the barrier, and drain the left red-kerbed narrow road from 48.8 s so cars spread evenly across both wide and narrow routes by 50.5 s when SPREAD OUT appears.",
+      "flight": "s6",
+      "previous_id": "r1-11",
+      "problem": "On \"Take the shortcut away, and the cars spread out again\", the shortcut bridge never leaves the river and the top-right narrow road remains jammed bumper-to-bumper at 50.5 s when SPREAD OUT appears.",
+      "severity": "high",
+      "time_s": 49
+    }
+  ],
+  "previous": [
+    {
+      "id": "r1-1",
+      "note": "42ND ST CLOSED pill now ends before 7.0 s and sits cleanly above the caption zone at 6.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-2",
+      "note": "From 7.5 to 9.0 s the frame is still mostly dark empty intersection asphalt with 1-3 cars rather than the Manhattan grid.",
+      "status": "still"
+    },
+    {
+      "id": "r1-3",
+      "note": "TROUBLE? pill at 11.0 s is cleanly inside the frame below the top edge.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-4",
+      "note": "Camera now drops onto the table model from 12.5 to 14.5 s, clearly showing the barrier and clogged side streets.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-5",
+      "note": "Pal now stands beside the cab driver in clear view, and GRIDLOCK BY LUNCH? sits inside the top edge.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-6",
+      "note": "At 18.500 s3 still shows only the empty yellow window and grey wall with both stickmen out of frame.",
+      "status": "still"
+    },
+    {
+      "id": "r1-7",
+      "note": "Avenue lanes now show 6-8 flowing cars across the middle/upper frame and FLOWING is cleanly inside the top-left.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-8",
+      "note": "GERMANY pill at 27.0-27.5 s is cleanly inside the top edge.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-9",
+      "note": "Camera still holds nearly the same high wide framing of the board for 7.5 s from 43.0 to 50.5 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-10",
+      "note": "SLOWER pill now sits cleanly over the TRIP TIME dial inside the frame.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-11",
+      "note": "Shortcut bridge still remains across the river through 50.5 s and the left narrow road remains jammed bumper-to-bumper when SPREAD OUT appears.",
+      "status": "still"
+    },
+    {
+      "id": "r1-12",
+      "note": "CHEONGGYECHEON sign and SEOUL pill are both cleanly inside the frame at 52-53 s.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "New York closed one of its busiest streets for a day, and the traffic got better.",
+    "last_sentence_heard": "Sometimes, the road is the traffic jam.",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1; green EARTH DAY 1990 sign at top, two stickmen in yellow and red jackets walking toward camera in closed 42nd Street with ROAD CLOSED barriers and orange cones, yellow cabs crossing behind, caption 'New York' at 69% down."
+  },
+  "summary": "Eight fixes landed, but four remain: s1's crane shows dark asphalt instead of Manhattan's grid, s3 pans off both actors at 18.5 s, s6 holds a 7.5 s static wide shot, and s6's shortcut bridge never retracts.",
+  "verdict": "fix"
+}

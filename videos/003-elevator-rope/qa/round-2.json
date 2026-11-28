@@ -1,0 +1,262 @@
+{
+  "video": "003-elevator-rope",
+  "round": 2,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 147,
+  "attempt": 1,
+  "audio_notes": "Narrator is fast and clear, but still says \"Elijah Otis\" instead of \"Elisha Otis\" at 14.2 s. Suspense music bed sits cleanly under the voice, and warehouse crash, steam, crowd scream, and brake-catch SFX are crisp and well-balanced at -14.3 LUFS.",
+  "flights": [
+    {
+      "enhancements": [
+        "Place 6-8 spectators along the left velvet rope barrier so \"high above a crowd\" reads clearly in the downward push.",
+        "Add a faint glint or raised-axe anticipation pose on the axe-man at 3.2 s."
+      ],
+      "flight": "s1",
+      "note": "Clean opening on Otis and smooth push down to the axe-man, but no crowd is visible on \"high above a crowd\".",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy world in the Crystal Palace hall (warm sunbeams, checkered floor, brass stanchions with red velvet ropes). Camera starts at 0.0 s in a medium-wide high angle on Elisha Otis (navy suit, top hat) standing on the raised oak hoist platform at the top of the 12.5 m tower, waving on \"stood\". From 1.0 to 3.8 s, push smoothly downward and slightly right past the cross-braces, keeping a cluster of 6-8 upturned crowd stickmen visible behind the left velvet rope barrier on \"high above a crowd\" (1.8-2.8 s), and landing on the axe-man (blue overalls, cap) raising his axe beside the winding drum and taut rope on \"only rope cut\" (3.0-4.0 s). Subtle hall murmur and rope creak.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Have the `1854` pill fade out by 5.7 s so it never drifts below the caption line at 6.0 s."
+      ],
+      "flight": "s2",
+      "note": "Strong street pacing, clean upward crane to the roofline, and both pills stay inside the frame.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Turn the porter toward the camera at the top landing at 9.2 s for a clear shrug on \"stairs\".",
+        "Add small dust motes floating in the warehouse sunbeams before the crash."
+      ],
+      "flight": "s3",
+      "note": "The rope snap and crate-loaded hoist crashing through the hatch sell the stakes, but the porter still faces away behind the stair railing and never shrugs.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy warehouse cut open like a doll's house, golden sunlight slanting in. Camera starts at 8.2 s on the wooden stairs at fov 46, following a porter carrying a sack who reaches the top landing, turns 45 degrees toward the camera (clear of the railing), and shrugs on \"stairs\" (9.2 s). Camera pushes right to two worried workers shaking their heads by the shaft on \"nobody trusted\" (10.0 s), then pulls back and tilts up to the 3rd-floor loaded hoist and roof wheel as the rope snaps on \"snapped\" (11.5 s), tracking the falling platform as it bursts through the floor-1 hatch and crashes into a dust cloud at 12.74 s. Crisp rope-snap, splintering wood, and thud SFX.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Frame the full `E. G. OTIS · SAFETY HOISTS · YONKERS N.Y.` sign inside the shot from 13.6 to 18.5 s.",
+        "Keep Otis facing 3/4 toward camera or the model hoist instead of turning his back at 17.0 s."
+      ],
+      "flight": "s4",
+      "note": "Narrator says \"Elijah\" instead of \"Elisha\", the wall sign clips on both edges, Otis shows the back of his head at 17.0 s, and is half-cropped at 18.5 s.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy workshop in Yonkers, warm wood walls, wood shavings on the floor, workbench in foreground. Camera starts at 13.52 s wide enough (fov 48) so the entire `E. G. OTIS · SAFETY HOISTS · YONKERS N.Y.` wall sign fits with margin on both sides. Otis stands behind the bench demonstrating the tabletop model hoist with sparks on \"safety brake\" (15.5 s), then steps right toward the order lectern on \"Almost nobody bought one\" (17.4-18.5 s) in 3/4 profile facing the lectern (never showing the back of his head or clipping the left edge) as the red `FEW BUYERS` pill pops above the lectern. Camera pushes right to the factory owner (brown suit, grey top hat, moustache, glasses) laughing and pointing left toward the model hoist on \"everything falls\" (19.0-21.9 s). Warm workshop ambience and light chuckles.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Pull the camera wider or aim slightly left at 33.8-34.5 s so the screaming crowd is clearly visible on \"The crowd screamed\".",
+        "Keep the factory owner's shocked face clear of the bottom-right corner at 38.5 s."
+      ],
+      "flight": "s5",
+      "note": "Great rise, drop, `A FEW INCHES` framing, and owner's shock face, but the crowd is missing during \"The crowd screamed\" (33.8-34.26 s).",
+      "scene_prompt": "Vertical 9:16 glossy 3D Crystal Palace hall. Keep the wide opening (22.2-29.0 s) as Otis steps onto the platform (`NEW YORK 1854` pill) and the steam engine hauls him up, and keep the push past the shouting factory owner (31.0-32.5 s) to the axe-man striking the rope (33.0-33.6 s). At 33.7 s, widen rapidly to fov 50 and aim left-center on \"The crowd screamed\" (33.78-34.26 s) so at least 10-15 gasping crowd stickmen behind the left velvet rope are clearly in frame alongside the lower tower and axe-man. Hold wide as the platform drops a few inches with sparks and stops dead (35.0-37.3 s) with Otis waving and `A FEW INCHES` centered above, then push smoothly down-right to center the factory owner's open-mouthed shock face cleanly inside the lower-middle frame (38.0-39.2 s). Crowd gasp, axe chop, metallic clank, and cheer SFX.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Shift the `SLACK` pill 8% right and down so it never touches the top-left frame edge at 44.5-45.0 s.",
+        "Keep the `FALLING SETS THE BRAKE` pill 5% lower at 50.5 s for cleaner top margin."
+      ],
+      "flight": "s6",
+      "note": "Crystal-clear x-ray demonstration of the wagon spring and catches with sparks; only a minor `SLACK` pill clip at 44.5-45.0 s.",
+      "scene_prompt": "Vertical 9:16 glowing cyan/amber x-ray stage over a dark navy grid. Keep the exact camera push from the bent wagon spring (`WAGON SPRING`, `TIGHT ROPE` pills) to the slackening rope (`SLACK` pill shifted inward and down by 8% so its left rim stays cleanly inside the frame at 44.5-45.0 s), the spring snapping flat, and the orange iron catches slamming into the saw-toothed rails with bright sparks (`CATCHES`, `LOCKED`, `FALLING SETS THE BRAKE` pills). Crisp spring-snap and metallic lock SFX.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a subtle warm interior glow or gentle dust sparkle as the 1857 lift rises."
+      ],
+      "flight": "s7",
+      "note": "Clean white-flash entry from 1854 to 1857, and the ornate lift, passengers, and `FIRST SAFE PASSENGER LIFT` pill stay cleanly framed throughout.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Lower the `TODAY` pill anchor so it sits cleanly below the top frame edge at 54.0-54.5 s.",
+        "Start the downward push slightly later or wider so the panicking passenger is not half-clipped on the left at 56.5 s."
+      ],
+      "flight": "s8",
+      "note": "Good modern elevator payoff on the rail grab, but the `TODAY` pill clips the top edge at 54.0-54.5 s and the passenger clips the left edge at 56.5 s.",
+      "scene_prompt": "Vertical 9:16 glossy 3D modern glass-and-steel elevator cab. Start at 53.85 s on the passenger inside the cab with the `TODAY` pill anchored lower so its full border sits cleanly inside the top margin (54.0-55.2 s). Hold the passenger centered as they gasp and brace on \"Start to fall\" (55.8-56.4 s), then push down-right from 56.4 to 57.5 s at a slightly wider fov so the passenger exits cleanly rather than sitting half-clipped at 56.5 s, landing tight on the red safety block clamping the steel guide rail with sparks and the `GRABS THE RAILS` pill above the bottom edge. Modern elevator hum, alarm chime, and heavy clamp SFX.",
+      "score": 3
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Add a tiny puff of chimney smoke drifting across the blue sky above the 5-6 storey roofs at 7.5 s."
+    },
+    {
+      "flight": "s7",
+      "idea": "Have the 1857 lift passengers smile and tip a hat slightly as the cab passes the second floor at 52.5 s."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r2-1",
+      "category": "narration",
+      "end_s": 15,
+      "fix": "Re-record or patch the narration from 13.66 to 17.08 s so the narrator clearly pronounces \"Elisha Otis\" instead of \"Elijah Otis\".",
+      "flight": "s4",
+      "previous_id": "r1-1",
+      "problem": "The narrator says 'Elijah Otis' instead of 'Elisha Otis', conflicting with the on-screen caption 'Elisha Otis' and the script.",
+      "severity": "high",
+      "time_s": 14.2
+    },
+    {
+      "id": "r2-2",
+      "category": "acting",
+      "end_s": 9.5,
+      "fix": "In `places/street.js` (WAREHOUSE spot), rotate the porter 45 degrees toward the camera at the top stair landing at 9.1 s and play a shrug animation on \"stairs\" (9.2 s).",
+      "flight": "s3",
+      "previous_id": "r1-4",
+      "problem": "The porter climbing the stairs faces away with his head partially behind the stair railing and is clipped on the left edge at 9.0 s, never turning to shrug on 'stairs'.",
+      "severity": "medium",
+      "time_s": 8.5
+    },
+    {
+      "id": "r2-3",
+      "category": "picture",
+      "end_s": 18.8,
+      "fix": "In `places/workshop.js`, widen the camera fov to 48 or pull back 1.0 m so the full `E. G. OTIS · SAFETY HOISTS · YONKERS N.Y.` sign stays inside the frame from 13.6 to 18.5 s, keep Otis in 3/4 profile facing the lectern at 17.0 s, and pan right slightly earlier so Otis is not half-cropped at the left edge at 18.5 s.",
+      "flight": "s4",
+      "previous_id": "r1-6",
+      "problem": "The 'E. G. OTIS · SAFETY HOISTS · YONKERS N.Y.' wall sign is clipped on the right edge (14.0-16.5 s) and left edge (17.0 s), Otis shows the back of his head at 17.0 s, and he is half-cropped at the left edge at 18.5 s.",
+      "severity": "medium",
+      "time_s": 14
+    },
+    {
+      "id": "r2-4",
+      "category": "story",
+      "end_s": 34.6,
+      "fix": "In `places/hall.js` (visit 5), widen the camera to fov 50 and aim left-center by 33.75 s so the screaming crowd behind the left velvet rope is clearly visible during \"The crowd screamed\" (33.78-34.26 s).",
+      "flight": "s5",
+      "previous_id": "r1-10",
+      "problem": "During 'The crowd screamed' (33.8-34.7 s), no crowd is visible in frame—only the empty lower tower braces and the axe-man's side at the bottom-right corner.",
+      "severity": "high",
+      "time_s": 33.8
+    },
+    {
+      "id": "r2-5",
+      "category": "labels",
+      "end_s": 45.2,
+      "fix": "In `places/reveal.js` (or `labels.js`), shift the `SLACK` pill anchor 0.35 m to the right and 0.25 m lower so its left and top edges stay cleanly inside the frame at 44.5-45.0 s.",
+      "flight": "s6",
+      "previous_id": "r1-12",
+      "problem": "The 'SLACK' pill drifts into the top-left corner and is clipped by the top edge at 44.5-45.0 s.",
+      "severity": "low",
+      "time_s": 44.5
+    },
+    {
+      "id": "r2-6",
+      "category": "story",
+      "end_s": 2.8,
+      "fix": "In `places/hall.js` (visit 1), place 6-8 crowd stickmen behind the left velvet rope barrier in view of the downward flight so the crowd is visible on \"high above a crowd\" (1.8-2.8 s).",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "During \"high above a crowd\" (1.8-2.8 s), no crowd is visible anywhere in the frame—only empty floor, display cases, and the axe-man at the drum.",
+      "severity": "medium",
+      "time_s": 2
+    },
+    {
+      "id": "r2-7",
+      "category": "labels",
+      "end_s": 54.8,
+      "fix": "In `places/today.js`, lower the `TODAY` pill anchor by 0.35 m so the pill sits cleanly below the top frame edge at 54.0-54.5 s.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "The `TODAY` pill is clipped by the top edge of the frame at 54.0-54.5 s.",
+      "severity": "medium",
+      "time_s": 54
+    },
+    {
+      "id": "r2-8",
+      "category": "picture",
+      "end_s": 56.8,
+      "fix": "In `places/today.js`, delay the downward-right push by 0.2 s or widen fov to 48 at 56.3-56.7 s so the panicking passenger is not half-cropped at the left edge at 56.5 s.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "As the camera pushes toward the rail brake at 56.5 s, the panicking passenger is half-clipped off the left edge of the frame.",
+      "severity": "medium",
+      "time_s": 56.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r1-1",
+      "note": "Still says \"Elijah Otis\" at 14.2 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-2",
+      "note": "Otis's hat is no longer clipped at 0.5 s and the axe-man is visible below, though the crowd is still missing on the left.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-3",
+      "note": "`5 OR 6 STOREYS` fits cleanly at 7.0 s and `1854` ends before hitting the bottom edge.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-4",
+      "note": "Porter still faces away behind the stair railing and never turns to shrug on \"stairs\".",
+      "status": "still"
+    },
+    {
+      "id": "r1-5",
+      "note": "Loader's head stays inside the frame at 11.0-11.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-6",
+      "note": "Wall sign still clips on right (14.0-16.5 s) and left (17.0-18.0 s), Otis shows the back of his head at 17.0 s, and is half-cropped at 18.5 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-7",
+      "note": "Owner points left toward the workbench/Otis rather than empty space on the right.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-8",
+      "note": "Steam plume no longer obscures Otis or the hoist at 27.0-28.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-9",
+      "note": "Camera pushes smoothly past the owner toward the axe-man instead of whipping across empty floor.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-10",
+      "note": "No crowd is visible during \"The crowd screamed\" (33.8-34.26 s).",
+      "status": "still"
+    },
+    {
+      "id": "r1-11",
+      "note": "Otis, the platform, and `A FEW INCHES` stay cleanly in frame from 35.0 to 37.4 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-12",
+      "note": "`SLACK` pill still clips at the top-left edge at 44.5-45.0 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-13",
+      "note": "The 1857 lift, passengers, and `FIRST SAFE PASSENGER LIFT` pill stay cleanly in frame through 53.5 s.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "He stood on a wooden platform high above a crowd, and had the only rope cut.",
+    "last_sentence_heard": "Start to fall, and they grab the rails.",
+    "sheet1_top_left_tile": "00:00:00.000 s1 shows Elisha Otis in a navy suit and top hat standing on a raised wooden platform inside the Crystal Palace oak tower, waving, with an axe-man at the winding drum in the bottom-right."
+  },
+  "summary": "8 of 13 round-1 issues are fixed, but 2 high issues (\"Elijah\" narration, missing crowd on \"screamed\") and 5 medium issues (workshop framing, porter shrug, missing hook crowd, clipped `TODAY` pill, clipped passenger at 56.5 s) remain.",
+  "verdict": "fix"
+}

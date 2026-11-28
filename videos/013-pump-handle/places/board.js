@@ -56,7 +56,7 @@ export function buildBoard() {
   g.add(fp);
   g.add(at(candlestick(false), 1.15, 1.22, ZB + 0.3), at(candlestick(false), 2.05, 1.22, ZB + 0.3));
   const clk = F.wallClock(0.15);
-  clk.position.set(1.6, 1.42, ZB + 0.3);
+  clk.position.set(1.6, 1.37, ZB + 0.3); // on the mantel
   g.add(clk);
   g.add(M(new THREE.PlaneGeometry(2.2, 0.36), mapped(signTex(['GENERAL BOARD OF HEALTH'], { w: 1024, h: 168, bg: '#1e1a20', fg: '#f0c860', border: '#c9a040' }), 0.4), { at: [0, 3.25, ZB + 0.02], cast: false }));
   const lmap = F.framed(1.1, 0.8, (c, w, h) => { c.fillStyle = '#e9dcc0'; c.fillRect(0, 0, w, h); c.strokeStyle = '#6a8aa0'; c.lineWidth = 18; c.beginPath(); c.moveTo(0, h * 0.7); c.bezierCurveTo(w * 0.3, h * 0.5, w * 0.6, h * 0.9, w, h * 0.6); c.stroke(); c.fillStyle = '#2a2430'; c.font = `${h * 0.12}px ${HEAVY}`; c.fillText('LONDON', w * 0.08, h * 0.2); }, { gilt: true, seed: 5 });
@@ -106,8 +106,8 @@ export function buildBoard() {
   const cast = makeCast(g);
   const add = (name, look, o) => cast.add(name, makeStickman(look), o);
   const chair = add('chair', OFFICIAL[0], { at: [-0.25, 0, -1.78], yaw: 0, face: 'stern' });
-  chair.at(-10).sit({ seat: 0.6, lean: 0.12 });
-  g.add(at(F.swivelChair({ seat: 0.6 }), -0.25, 0, -1.86));
+  chair.at(-10).sit({ seat: 0.54, lean: 0.12 });
+  g.add(at(F.swivelChair({ seat: 0.54 }), -0.25, 0, -1.86));
   const left = add('left', OFFICIAL[1], { at: [-1.4, 0, -1.25], yaw: 0.45, face: 'deadpan' });
   const right = add('right', OFFICIAL[2], { at: [1.45, 0, -1.55], yaw: -0.5, face: 'deadpan' });
   right.at(-10).sit({ seat: 0.5 });
@@ -135,15 +135,15 @@ export function buildBoard() {
   timed.push((t) => stars.update(t));
 
   const shots = [{
-    name: 'board of health: studied it all; we see no reason to adopt this belief', from: CUT.s9, to: CUT.s10, in: 'flash', mood: BOARD_LIGHT, shadow: 8, hazeD: 0.01,
+    name: 'board of health: studied it all; we see no reason to adopt this belief', from: CUT.s9, to: CUT.s10, in: 'cut', mood: BOARD_LIGHT, shadow: 8, hazeD: 0.01,
     T: [CUT.s9, W.studied, W.wrote, W.noReason, W.belief, CUT.s10],
-    pos: [[1.1, 2.1, 5.8], [0.7, 1.9, 4.6], [0.45, 1.6, 2.4], [0.72, 1.45, 0.1], [0.72, 1.42, -0.18], [0.72, 1.42, -0.25]],
-    look: [[0.0, 1.15, -1.3], [0.0, 1.15, -1.3], [0.2, 1.05, -1.2], [0.74, 1.0, -1.15], [0.74, 1.0, -1.18], [0.74, 1.0, -1.2]],
-    fov: [34, 33, 32, 30, 30, 30], focus: [7.2, 6.0, 3.6, 1.35, 1.05, 1.0], K: [44, 48, 56, 64, 66, 66], band: 0.07,
+    pos: [[1.1, 2.1, 5.8], [0.9, 1.9, 4.6], [0.8, 1.7, 3.4], [0.76, 1.6, 3.0], [0.74, 1.55, 2.5], [0.74, 1.55, 2.3]],
+    look: [[0.45, 1.15, -1.3], [0.5, 1.12, -1.3], [0.6, 1.05, -1.25], [0.74, 0.95, -1.15], [0.74, 0.88, -1.1], [0.74, 0.85, -1.1]],
+    fov: [34, 33, 34, 38, 38, 38], focus: [7.2, 6.0, 4.9, 4.2, 3.7, 3.5], K: [44, 48, 56, 64, 66, 66], pace: 'push', band: 0.07,
   }];
   const labels = [
     ['BOARD OF HEALTH · 1855', { at: [0, 2.6, -1.4], from: W.government - 0.05, to: W.wrote - 0.2, size: 0.05 }],
-    ['REJECTED', { at: [0.25, 1.38, -1.1], from: W.adopt, to: CUT.s10 - 0.03, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
+    ['REJECTED', { at: [0.74, 1.8, -1.0], from: W.adopt, to: CUT.s10 - 0.03, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
   ];
   return {
     g, cast, shots, labels,

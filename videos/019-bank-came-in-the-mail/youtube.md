@@ -1,6 +1,6 @@
 # YouTube upload: 019-bank-came-in-the-mail
 
-Files: `out/final.mp4` (1080x1920, 30 fps, 51.9 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt` (written by the render).
+Files: `out/final.mp4` (1080x1920, 30 fps, 57.3 s, captions drawn into the picture), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt` (written by the render).
 
 ## Title (30 characters)
 
@@ -29,8 +29,8 @@ the bank that came in the mail, parcel post bank, bank of vernal, vernal utah, w
 ## Thumbnail
 
 - Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
-- If it is missing, pick the frame at about 0:14.8 in the frame selector (the clerk eyeing the parcel-post crate on the scale), the thumbnail's own moment (frame 445).
-- Text: HE MAILED / A *BANK*. Made with `node tools/thumbnail.mjs 019-bank-came-in-the-mail --frame 445 --text "HE MAILED|A *BANK*"` (in `engine/`). Frames 20 (Coltharp at the crate) and 880 (the burning truck) were tried and are weaker.
+- If it is missing, pick the frame at about 0:16.2 in the frame selector (the clerk eyeing the parcel-post crate on the scale), the thumbnail's own moment (frame 485).
+- Text: HE MAILED / A *BANK*. Made with `node tools/thumbnail.mjs 019-bank-came-in-the-mail --frame 485 --text "HE MAILED|A *BANK*"` (in `engine/`). Frames 20 (Coltharp at the crate) and 880 (the burning truck) were tried and are weaker.
 
 ## Settings
 
@@ -41,8 +41,8 @@ the bank that came in the mail, parcel post bank, bank of vernal, vernal utah, w
 
 ## Known faults (checked on stills and one 3 s motion test; nobody has watched it in motion at full length or listened to it)
 
-- 51.9 s long, under the 55 to 70 s target: the Fenrir take came back at about 245 wpm.
-- The hook flight is only 2.5 s; the crane from Coltharp up to the mason passes through the scaffold poles.
+- 57.3 s long, inside the 55 to 70 s target (Fenrir take slowed to 222 wpm).
+- The hook flight is 2.8 s: a push from the street up to the mason on one line of sight.
 - In the counter flight Coltharp carries the crate tilted in one hand before he sets it on the scale.
 - The map's snow-capped ridges read as glossy white blobs close up; the route bends are schematic.
 - The clerk's face is turned away while he watches the front go up, until he turns to the camera on "front go up".

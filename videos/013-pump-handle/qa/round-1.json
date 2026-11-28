@@ -1,0 +1,306 @@
+{
+  "video": "013-pump-handle",
+  "round": 1,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 91,
+  "attempt": 1,
+  "audio_notes": "Crisp, lively narration matches script with no garbling or clipping. Suspense music bed stays audible under voice and fades cleanly at 55 s. Whip swishes, handle clunk, tankard clinks, and earth thud land on beat; mix is balanced (-14.3 LUFS).",
+  "flights": [
+    {
+      "enhancements": [
+        "Add subtle water splash particles and bucket ripples when the woman pumps.",
+        "Add a background passerby walking past the terrace houses to give Broad Street depth.",
+        "Add faint morning chimney smoke drifting from the background rooftops."
+      ],
+      "flight": "s1",
+      "note": "Strong hook and lighting, but Snow's hat hides the vestryman's face and the woman pumping is clipped on the right.",
+      "scene_prompt": "Golden morning on Broad Street. Camera starts in medium-wide from the south and pushes smoothly toward the green-and-brass Broad Street pump (0.00-4.11 s). Foreground left: Dr John Snow in frock coat and top hat, facing three-quarter right, pointing sharply at the pump handle on \"handle\". Midground center: the panelled green-and-brass pump with chained cup and granite steps. Midground left-back, shifted 0.4 m clear of Snow's hat: the vestryman in brown suit and topper, shaking his head on \"pump\". Midground right, framed inside the right edge: a woman in a dark dress pumping water into a wooden bucket. Background: brick terrace houses with sash windows, iron railings, and morning chimney smoke. Pill `CHOLERA` (red X) pops above the pump at 3.5 s. SFX: rhythmic pump creak and water splash.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a faint pulsing glow under the Broad Street pump ring as the death bars rise.",
+        "Add subtle swirling green miasma wisps drifting across the street canyons at 11.5-13.0 s."
+      ],
+      "flight": "s2",
+      "note": "Good framing of the doctors and green fog, but their hats clip early and the black death bars are microscopic.",
+      "scene_prompt": "Dark navy showroom with warm front key and lamp glows. Camera starts high over the walnut-and-brass Soho 1854 model table and pushes down and across toward the two doctors standing beyond it (4.11-13.18 s). Pill `LONDON 1854` pops at 4.5 s. At 8.0 s (\"corner\"), tall, chunky black death bars rise clearly above the model rooftops clustered densely around the glowing Broad Street pump ring, while `500+ DEAD IN 10 DAYS` pops cleanly above the rooftops. By 9.0 s the two doctors in top hats and moustaches rise into the upper frame with full unclipped hats; at 11.5 s green fog blooms around them, one doctor pinches his nose, and `BAD AIR?` pops above them before a fast whip pan right at 13.18 s. SFX: low ominous bass swell on bars rising, whip swish out.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a faint glint on Snow's water glass as he raises it on \"water\".",
+        "Add a black mourning bow swaying slightly when the door of No. 40 opens."
+      ],
+      "flight": "s3",
+      "note": "Shows 2.5 s of the back of Snow's head, then Snow and the resident overlap inside each other on the doorstep.",
+      "scene_prompt": "Golden morning on Broad Street, starting with a whip-pan settle from the pump side toward No. 40's fanlit door (13.18-19.65 s). Snow stands in midground left holding a clear water glass (`DR JOHN SNOW` pill at 13.5 s), then walks at a three-quarter front angle toward No. 40's steps, knocking at 16.8 s while holding his death list. He stops 0.6 m right of the doorway so at 18.0 s the door opens and the resident steps onto the left side of the sill cleanly beside him and nods solemnly. Camera eases slightly back to frame both No. 40's mourning bow and the Broad Street pump on the right (`BROAD STREET PUMP` pill at 19.0 s). SFX: whip swish in, crisp wooden door knock at 16.8 s.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Add faint candle flame flicker and fireplace ember glow in the background.",
+        "Have a second guardian lean over and whisper skeptically at 22.5 s."
+      ],
+      "flight": "s4",
+      "note": "Shows the back of Snow's head early, then clips the flanking guardians and wall sign as the camera pushes in.",
+      "scene_prompt": "Warm gaslit vestry evening. Cut into a medium push from the door side along the green baize table toward the moustachioed chairman (19.65-23.89 s). Foreground right: Snow (hatless) in three-quarter profile facing the board, gesturing toward the table (`7 SEPTEMBER 1854` pill at 20.0 s, `SHUT THE PUMP` pill at 21.0 s). Midground: five guardians behind the table with ledgers, inkwells, and water carafe; the push stops 0.5 m wider so the left and right guardians' full faces and the wall sign `PARISH OF ST JAMES BOARD OF GUARDIANS` remain unclipped. At 22.0-23.5 s the chairman and guardians shake their heads and chuckle while `IT'S THE AIR` pops above the chairman. SFX: muffled scoff/chuckle and paper rustle.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a small metallic spark or dust puff when the bolt comes loose at 24.8 s.",
+        "Have the workman set the detached handle visibly against the railings."
+      ],
+      "flight": "s5",
+      "note": "Clear action and handle removal, only marred by the vestryman's face clipping on the right edge.",
+      "scene_prompt": "Golden morning on Broad Street. Cut into a push from the south onto the Broad Street pump (23.89-29.43 s). Left foreground: Snow holding his death list; center midground: a workman in cap and overalls unbolting the pump handle with a spanner (`8 SEPTEMBER 1854` pill at 24.0 s); right midground, shifted 0.35 m left so his full face stays in frame: the vestryman watching. On \"off\" (24.9 s) the handle detaches cleanly. At 26.5-28.5 s Snow looks worried (`ALREADY FADING` pill at 27.5 s), gives a wry shrug, and walks off left across the frame as the camera whip-pans right at 29.43 s. SFX: metallic wrench clink and handle thud at 24.9 s, whip swish out.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add rising steam wisps from the copper vat in the background.",
+        "Add subtle beer foam slosh when the brewers clink tankards."
+      ],
+      "flight": "s6",
+      "note": "Brewers' feet float 3-5 cm off the floor, heads overlap, Snow is missing, and the camera is nearly static.",
+      "scene_prompt": "Warm sunlit brewery interior with roof beams and high windows. Whip-pan settle from the doorway past the riveted copper vat and great casks, pushing toward the wooden trestle table (29.43-34.67 s). Midground: four brewers in caps and aprons standing with feet firmly grounded on the plank floor (`y = 0`), spaced 0.15 m apart so their hats and faces do not overlap (`70+ WORKERS` pill at 31.0 s). On \"beer\" (32.2 s) they raise wooden tankards (`BEER, NOT WATER` pill) and cheer together on \"not one died\" (`0 DIED` pill at 34.0 s). Foreground left edge: Snow enters or stands ticking his clipboard list. Background: `LION BREWERY HUGGINS & CO` sign, hanging hoist hook, and drifting steam. SFX: whip swish in, hearty tankard clink and cheer at 33.0-34.0 s.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Add gentle sway to the washing line sheets in the yard background.",
+        "Add a faint water stream from the workhouse pump spout as the inmate pumps."
+      ],
+      "flight": "s7",
+      "note": "Snow stands directly in front of the workhouse pump, completely hiding the \"own well\" beat.",
+      "scene_prompt": "Bright pale-brick workhouse yard. Cut to a push from the iron gate toward the yard (34.67-39.20 s). Midground left-center: the grey-blue `WORKHOUSE` pump clearly unobstructed, with an inmate pumping and two residents queuing with buckets (`OWN WELL` pill above the pump at 36.0 s). Foreground right: Snow and the stern matron with her ledger standing 0.6 m to the right of the pump so both are clear of the pump and each other (`535 PEOPLE` pill at 36.8 s, `ONLY 5 DIED` pill at 38.0 s). Background: three-story brick facade with `ST JAMES'S WORKHOUSE POLAND STREET` sign, clock, and washing line. Whip pan at 39.20 s. SFX: rhythmic pump creak and whip swish out.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Add a faint dusty puff when the earth front drops away on \"dug\".",
+        "Add a subtle glowing ripple inside the brick well water as the green drops land."
+      ],
+      "flight": "s8",
+      "note": "Great cutaway concept, but pills collide over captions, WELL label clips, and the mother's head is cut off at the top.",
+      "scene_prompt": "Dark navy map room. Whip-pan settle over the Soho model (`BREWERY · 0` pill over the right brewery block, `WORKHOUSE · 5` pill over the left workhouse block, both clear of each other and above the 69% caption zone) pushing steadily toward the quarter-scale No. 40 cutaway at the back (39.20-48.00 s). On \"dug\" (40.5 s), the earth front drops (`1855` pill), revealing the brick well shaft on the right, the brick cesspool on the left, and the brass caliper (`UNDER 3 FEET` pill at 42.0 s). Place `LEAKING CESSPOOL` pill above the brick arch (y ~ 48%) and a clean `WELL` pill on the well shaft (y ~ 58%), above the captions. From 45.0 to 48.0 s, keep the camera framed slightly higher so the mother on the doorstep remains fully unclipped at the top while she pours her pail into the drain grate and glowing green drops stream through the cracked wall into the well. SFX: whip swish in, heavy earth thud at 40.5 s, liquid pour and trickle at 45.5-47.5 s.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Add a subtle ink-stamp thud animation or highlight glow across \"NO REASON TO ADOPT THIS BELIEF\"."
+      ],
+      "flight": "s9",
+      "note": "Report text is clipped on both sides, captions cover the printed text, and the REJECTED pill is missing.",
+      "scene_prompt": "Cool daylight Board of Health office. Cut to a push from the door over the partners' desk toward the reading stand (48.00-52.41 s). Foreground: the chairman seated left and an official holding Snow's book right (`BOARD OF HEALTH · 1855` pill at 48.5 s). From 50.0 to 52.41 s, stop the camera push 0.4 m further back and aim slightly higher so the entire report page (\"AFTER CAREFUL INQUIRY, WE SEE NO REASON TO ADOPT THIS BELIEF.\") sits cleanly inside the upper-middle frame above the 69% caption zone without left/right clipping. Trigger a red `REJECTED` pill above the stand at 51.5 s. SFX: crisp paper page turn at 49.5 s, heavy stamp/verdict thud at 51.5 s.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Add a warm halo around the lit gas lamp and window in the dusk street.",
+        "Make the detached pump handle leaning against the railings catch a warm rim light so it reads immediately."
+      ],
+      "flight": "s10",
+      "note": "Strong dusk mood and ending look, but Snow's face is clipped on the left edge right after the flash.",
+      "scene_prompt": "Dusk on Broad Street with warm lit gas lamps and glowing house windows. Single 0.3 s white flash join into a slow, steady hold/push on Snow and the handleless pump (52.41-55.10 s). Left midground, shifted 0.35 m right so his full face and top hat are unclipped from 52.41 s: Snow looking at the empty pump bracket on \"advice\", then turning his eyes directly to the camera on \"reason\". Right midground: the Broad Street pump with an empty bracket, and the removed handle leaning visibly against the iron railings beside it catching warm lamp light. SFX: subtle flash chime at 52.41 s, quiet evening street ambience as the music fades out cleanly over the final second.",
+      "score": 4
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Have the Broad Street pump ring pulse red instead of blue as the death bars rise so the danger reads at a glance."
+    },
+    {
+      "flight": "s10",
+      "idea": "Add a faint breath mist in the cool dusk air on Snow's final look to accentuate the quiet 1855 epilogue."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r1-1",
+      "category": "picture",
+      "end_s": 3.8,
+      "fix": "In s1 (places/street.js), shift the vestryman 0.4 m right or back-left so his full face is clear of Snow's top hat, and move the woman pumping 0.3 m left so her face stays inside the right edge through 4.11 s.",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "The vestryman's face is hidden behind Snow's top hat so his head-shake cannot be seen, and the woman pumping on the right is clipped by the right edge from 2.0 s onward.",
+      "severity": "medium",
+      "time_s": 1
+    },
+    {
+      "id": "r1-2",
+      "category": "picture",
+      "end_s": 8,
+      "fix": "In s2 (places/maproom.js), pitch the camera start slightly higher or step the two doctors 0.3 m back from the table so their full top hats stay inside the top frame edge from 4.11 to 8.00 s.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The two doctors' top hats are clipped by the top edge of the frame from 4.11 to 8.00 s.",
+      "severity": "medium",
+      "time_s": 4.5
+    },
+    {
+      "id": "r1-3",
+      "category": "story",
+      "end_s": 12.5,
+      "fix": "In s2 (places/maproom.js), scale the stacked black death bars 4x to 6x taller and wider from 8.0 to 12.5 s so they rise clearly above the model's rooftops around the Broad Street pump corner on \"corner\".",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The black death bars on the Soho model are microscopic specks on the street and fail to show the 500+ deaths clustered around the corner.",
+      "severity": "high",
+      "time_s": 8.5
+    },
+    {
+      "id": "r1-4",
+      "category": "picture",
+      "end_s": 17.5,
+      "fix": "In s3 (places/street.js), angle the camera push from the pump side so Snow walks at a three-quarter front angle toward No. 40's door from 15.0 to 17.5 s instead of straight away from the lens.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "Snow turns his back to the camera and shows only the back of his head and coat for 2.5 seconds while walking to No. 40.",
+      "severity": "medium",
+      "time_s": 15
+    },
+    {
+      "id": "r1-5",
+      "category": "picture",
+      "end_s": 19.65,
+      "fix": "In s3 (places/street.js), stop Snow 0.6 m to the right of the doorway by 17.5 s and place the resident on the left side of the doorstep at 18.0 s so both actors stand side by side without overlapping.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "When the resident steps out of No. 40 at 18.0 s, Snow and the resident stand in the same spot and clip into each other's heads and bodies.",
+      "severity": "high",
+      "time_s": 18
+    },
+    {
+      "id": "r1-6",
+      "category": "picture",
+      "end_s": 21,
+      "fix": "In s4 (places/vestry.js), turn Snow to a three-quarter profile facing toward the chairman and slightly toward the camera from 19.65 to 21.00 s.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "Snow shows the back of his head in the right foreground while addressing the parish board from 19.65 to 21.00 s.",
+      "severity": "medium",
+      "time_s": 19.65
+    },
+    {
+      "id": "r1-7",
+      "category": "picture",
+      "end_s": 23.89,
+      "fix": "In s4 (places/vestry.js), widen the fov slightly or stop the camera push 0.5 m further back from 22.0 to 23.89 s so the flanking guardians' faces and the wall sign remain unclipped.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "The flanking guardians on the left and right are sliced in half by the frame edges and the wall sign is clipped at the top during the push.",
+      "severity": "medium",
+      "time_s": 21.5
+    },
+    {
+      "id": "r1-8",
+      "category": "picture",
+      "end_s": 27.5,
+      "fix": "In s5 (places/street.js), shift the vestryman 0.35 m left toward the pump so his full face stays inside the right edge from 25.0 to 28.0 s.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "The vestryman on the right has half his face clipped off by the right edge of the frame from 25.5 to 27.5 s.",
+      "severity": "medium",
+      "time_s": 25.5
+    },
+    {
+      "id": "r1-9",
+      "category": "acting",
+      "end_s": 34.67,
+      "fix": "In s6 (places/brewery.js), ground all four brewers (b0-b3) to y = 0 throughout 29.43-34.67 s and space them 0.15 m wider apart so their heads and hats do not overlap.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "The four brewers' feet float 3 to 5 cm above the floor (confirmed by spatialcheck.mjs) and their heads and hats overlap each other from 30.0 to 31.5 s.",
+      "severity": "high",
+      "time_s": 30
+    },
+    {
+      "id": "r1-10",
+      "category": "story",
+      "end_s": 34.67,
+      "fix": "In s6 (places/brewery.js), start the camera further back by the copper and vats at 29.43 s, push to the trestle by 32.0 s, and place Snow at the foreground edge ticking his list from 31.5 to 34.67 s.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "Snow is missing from the brewery scene despite the plan calling for him ticking his list at the edge, and the camera barely moves past the copper and vats.",
+      "severity": "medium",
+      "time_s": 29.43
+    },
+    {
+      "id": "r1-11",
+      "category": "story",
+      "end_s": 37.5,
+      "fix": "In s7 (places/workhouse.js), move Snow 0.6 m to the right of the workhouse pump so the grey-blue WORKHOUSE pump and inmate pumping remain clearly visible from 34.67 to 37.50 s.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "The workhouse's own pump is completely hidden behind Snow's body and top hat from 35.0 to 37.0 s, so the \"own well\" beat does not read.",
+      "severity": "high",
+      "time_s": 35
+    },
+    {
+      "id": "r1-12",
+      "category": "labels",
+      "end_s": 40,
+      "fix": "In s8 (places/maproom.js), place BREWERY · 0 over the right brewery block and WORKHOUSE · 5 over the left workhouse block, both above y = 55% or below y = 78%, from 39.20 to 40.20 s.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "The WORKHOUSE · 5 and BREWERY · 0 pills overlap each other and sit directly under the caption \"Months later,\" at 39.5 s.",
+      "severity": "high",
+      "time_s": 39.5
+    },
+    {
+      "id": "r1-13",
+      "category": "labels",
+      "end_s": 44.5,
+      "fix": "In s8 (places/maproom.js), anchor LEAKING CESSPOOL higher over the brick arch (above the 69% caption zone) and make WELL a full pill anchored cleanly on the well shaft at y ~ 58% from 43.0 to 45.0 s.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "The LEAKING CESSPOOL pill crowds the captions at 43.5-44.5 s, and the WELL label is tiny, unstyled, and nearly cut off at the bottom-right edge.",
+      "severity": "medium",
+      "time_s": 43.5
+    },
+    {
+      "id": "r1-14",
+      "category": "picture",
+      "end_s": 47.8,
+      "fix": "In s8 (places/maproom.js), aim the camera slightly higher or stop pushing downward at 45.5 s so the mother's full head and the glowing drops in the cutaway stay inside the frame through 48.00 s.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "The mother's head and face are clipped off by the top edge of the frame from 46.5 to 47.8 s during \"her sick baby's nappies\".",
+      "severity": "high",
+      "time_s": 46.5
+    },
+    {
+      "id": "r1-15",
+      "category": "picture",
+      "end_s": 52.41,
+      "fix": "In s9 (places/board.js), stop the camera push 0.4 m further back at 50.5-52.41 s and tilt slightly up so the full report page sits cleanly above the 69% caption zone, and trigger the REJECTED pill above the stand at 51.5 s.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "The report text on the stand is clipped on both left and right edges, captions cover the printed text, and the REJECTED pill is missing.",
+      "severity": "high",
+      "time_s": 50.5
+    },
+    {
+      "id": "r1-16",
+      "category": "picture",
+      "end_s": 53.3,
+      "fix": "In s10 (places/street.js), shift Snow 0.35 m right so his full face and top hat are inside the frame from 52.41 to 55.10 s, and make the removed handle leaning against the railings catch warm lamp light.",
+      "flight": "s10",
+      "previous_id": "",
+      "problem": "Snow's face is clipped by the left edge of the frame from 52.41 to 53.30 s right after the white flash.",
+      "severity": "medium",
+      "time_s": 52.41
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "He asked the parish to take the handle off a water pump, in the middle of a cholera outbreak.",
+    "last_sentence_heard": "They took his advice, but never his reason.",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1; sunlit brick street with the green-and-brass pump center, Snow in top hat on the left, vestryman behind him, woman pumping on the right, caption \"He asked\"."
+  },
+  "summary": "Strong narration, audio mix, and cutaway concept, but needs fixes for overlapping actors at No. 40, floating brewers, missing death bars, hidden workhouse pump, colliding pills, clipped mother and report text, and edge-clipped faces.",
+  "verdict": "fix"
+}

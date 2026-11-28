@@ -17,6 +17,7 @@ import { BARBOUR, STRANGER, COP, WALKERS } from '../people.js';
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
+const fd = (P, L) => P.map((p, i) => Math.hypot(p[0] - L[i][0], p[1] - L[i][1], p[2] - L[i][2]));
 const between = (t, a, b) => t >= a && t < b;
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const smooth = (x) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
@@ -29,6 +30,10 @@ const POUND = [W.pounded, W.pounded + 0.36];
 const MX = 40; // the meter spot
 const TK = { write: [W.wrote2 - 0.1, W.plateBox + 0.05], place: [W.plateBox + 0.15, W.noPlate3 - 0.15] };
 
+const XW_POS = [[-2.4, 1.5, 5.6], [-2.2, 1.5, 5.2], [-1.6, 1.55, 4.7], [-1.5, 1.6, 4.5]];
+const XW_LOOK = [[-5.8, 1.25, 2.0], [-4.0, 1.2, 1.5], [-3.0, 0.95, 1.0], [-3.0, 0.8, 1.2]];
+const OF_POS = [[MX + 0.9, 1.6, 9.6], [MX + 0.8, 1.5, 8.2], [MX + 0.7, 1.45, 7.0], [MX + 0.7, 2.0, 5.5], [MX + 0.7, 2.05, 5.3]];
+const OF_LOOK = [[MX + 0.9, 1.0, 4.6], [MX + 0.6, 1.1, 4.4], [MX + 0.5, 1.3, 4.3], [MX + 0.64, 1.3, 3.5], [MX + 0.64, 1.3, 3.5]];
 const asphalt = () => canvasTex(256, 256, (c, w, h) => {
   c.fillStyle = '#4a4650'; c.fillRect(0, 0, w, h);
   const r = rng(21);
@@ -220,16 +225,16 @@ export function buildStreet() {
   timed.push((t) => { dust.update(t); stars.update(t); });
 
   const shots = [
+    // the Datsun crosses the still frame from the left and stops; the camera then pushes in on the stranger and the bonnet
     { name: 'street: he stops at the crosswalk; the stranger pounds the bonnet', from: CUT.s5, to: CUT.s6, in: 'whip', dir: 1, mood: SUN5, shadow: 12,
-      T: [CUT.s5, W.liked, W.crosswalk, POUND[0] + 0.1, W.either + 0.3, CUT.s6],
-      pos: [[0.6, 1.1, 4.4], [-1.2, 1.25, 4.6], [-2.6, 1.7, 5.8], [-4.4, 2.0, 5.7], [-4.7, 2.0, 5.5], [-4.9, 2.0, 5.3]],
-      look: [[-6.2, 1.15, 1.6], [-5.6, 1.1, 1.65], [-3.3, 1.0, 1.4], [-2.6, 1.0, 1.1], [-2.5, 1.05, 1.0], [-2.45, 1.05, 1.0]],
-      fov: [32, 30, 34, 36, 35, 34], focus: [6.0, 4.9, 4.7, 4.9, 5.1, 5.1], K: 80, band: 0.04 },
-    { name: 'street: an officer writes NO PLATE in the plate box', from: CUT.s7, to: CUT.s8, in: 'whip', dir: -1, mood: SUN7, shadow: 12,
-      T: [CUT.s7, W.police, W.noPlate2, W.wrote2 + 0.3, W.plateBox, W.noPlate3, CUT.s8],
-      pos: [[MX + 4.5, 1.6, 9.4], [MX + 3.4, 1.45, 8.6], [MX + 2.4, 1.35, 7.8], [MX + 1.4, 1.15, 7.0], [MX + 1.9, 1.4, 6.6], [MX + 2.7, 2.15, 3.55], [MX + 2.6, 2.1, 3.45]],
-      look: [[MX + 2.2, 1.0, 4.5], [MX + 0.9, 1.0, 4.2], [MX + 0.9, 1.1, 4.3], [MX + 0.5, 1.35, 4.5], [MX + 0.6, 1.3, 4.4], [WS[0], WS[1], WS[2]], [WS[0], WS[1], WS[2]]],
-      fov: [36, 34, 34, 32, 34, 32, 30], focus: [5.4, 5.0, 4.1, 2.8, 2.6, 2.25, 2.1], K: [80, 80, 70, 60, 60, 40, 40], band: 0.05 },
+      T: [CUT.s5, W.liked, POUND[0] + 0.1, CUT.s6],
+      pos: XW_POS, look: XW_LOOK,
+      fov: [36, 36, 40, 40], focus: fd(XW_POS, XW_LOOK), K: 80, pace: 'push', band: 0.04 },
+    // ONE push down the sidewalk side: the officer walks in from the right, writes; the camera ends over his shoulder on the glass
+    { name: 'street: an officer writes NO PLATE in the plate box', from: CUT.s7, to: CUT.s8, in: 'cut', mood: SUN7, shadow: 12,
+      T: [CUT.s7, W.noPlate2, W.wrote2 + 0.3, W.noPlate3, CUT.s8],
+      pos: OF_POS, look: OF_LOOK,
+      fov: [36, 34, 34, 32, 32], focus: fd(OF_POS, OF_LOOK), K: [80, 70, 60, 40, 40], pace: 'push', band: 0.05 },
   ];
   const labels = [
     ['NO PLATE?!', { at: [STOP + 2.2, 0.8, LANE - 0.2], from: W.stranger + 0.3, to: W.pounded - 0.2, size: 0.048, icon: 'x', rim: '#ff6b5a' }],

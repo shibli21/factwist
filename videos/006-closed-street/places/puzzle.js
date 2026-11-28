@@ -27,12 +27,12 @@ export const PUZZLE = {
   bloom: 0.8, exposure: 1.02, sat: 1.1,
 };
 const BY = 0.4; // board top
-const S = [0, 8.6], E = [0, -8.6], A = [-3.6, 0], B = [3.6, 0];
-const OPEN = 38.4;                    // the shortcut is in place
-const GATE = W.take;                  // the barrier lands at A: no more cars onto the shortcut
+const S = [0, 8.6], E = [0, -8.6], A = [-2.8, 0], B = [2.8, 0];
+const OPEN = 38.47;                    // the shortcut is in place
+const GATE = W.take - 0.9;                  // the barrier lands at A: no more cars onto the shortcut
 const SCALE = 0.17;                   // toy cars are 0.61 m long
-const CAB_T = 41.5;                   // the yellow cab leaves HOME by the wide road
-const narrowV = (t) => 2.8 + (0.32 - 2.8) * (sm((t - 41.0) / 2.6) - sm((t - 48.9) / 0.8));
+const CAB_T = 41.58;                   // the yellow cab leaves HOME by the wide road
+const narrowV = (t) => 2.8 + (0.32 - 2.8) * (sm((t - 41.0) / 2.6) - sm((t - 47.8) / 0.6)) + 2.4 * sm((t - 48.0) / 0.6); // (the queue drains fast once the shortcut is gone)
 const WIDE_V = 2.0;
 
 function feltTex() {
@@ -81,7 +81,7 @@ function portal(label, col) {
 
 export function buildPuzzle() {
   const g = new THREE.Group(), timed = [], r = rng(61);
-  const cast = makeCast(g);
+  const cast = makeCast(g, { ground: () => BY }); // feet rest on the board top
 
   // ---- the room and the board ----
   g.add(M(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ map: canvasTex(256, 256, (c, w, h) => {
@@ -141,7 +141,7 @@ export function buildPuzzle() {
   cut.add(cutRoad);
   // bridge rails over the river
   const rails = new THREE.Group();
-  for (const s of [-1, 1]) { rails.add(M(rbox(2.0, 0.06, 0.05, 0.02), paint('#f6c35a'), { at: [3.6, BY + 0.2, s * 0.38] })); for (let i = 0; i < 5; i++) rails.add(M(cyl(0.025, 0.2, 6), steel(), { at: [2.8 + i * 0.4, BY + 0.1, s * 0.38] })); }
+  for (const s of [-1, 1]) { rails.add(M(rbox(2.0, 0.06, 0.05, 0.02), paint('#f6c35a'), { at: [(B[0] - A[0]) / 2, BY + 0.2, s * 0.38] })); for (let i = 0; i < 5; i++) rails.add(M(cyl(0.025, 0.2, 6), steel(), { at: [(B[0] - A[0]) / 2 - 0.8 + i * 0.4, BY + 0.1, s * 0.38] })); }
   cut.add(rails);
   // the slot it slides out of: a brass housing just left of A
   g.add(M(rbox(0.5, 0.18, 0.9, 0.05), brass(0.25), { at: [A[0] - 1.1, BY + 0.09, 0] }));
@@ -189,7 +189,7 @@ export function buildPuzzle() {
   needle.position.set(0, 2.9, 0.13);
   needle.add(M(rbox(0.06, 0.8, 0.02, 0.008), paint('#d9342c'), { at: [0, 0.32, 0] }), M(cyl(0.08, 0.05, 16), brass(0.2), { rot: [Math.PI / 2, 0, 0] }));
   dial.add(needle);
-  const trip = (t) => 0.42 - 0.08 * sm((t - 40.4) / 0.8) + 0.5 * back((t - W.slower + 0.35) / 0.6) * (1 - sm((t - W.spread + 0.4) / 0.9)) + 0.02 * Math.sin(t * 9) * (t > W.slower && t < W.spread ? 1 : 0);
+  const trip = (t) => 0.42 - 0.08 * sm((t - 40.5) / 0.8) + 0.5 * back((t - W.slower + 0.35) / 0.6) * (1 - sm((t - W.spread + 0.4) / 0.9)) + 0.02 * Math.sin(t * 9) * (t > W.slower && t < W.spread ? 1 : 0);
   timed.push((t) => { needle.rotation.z = Math.PI * 0.7 - trip(t) * Math.PI * 1.4; });
 
   // ---- the cars ----
@@ -202,7 +202,7 @@ export function buildPuzzle() {
   };
   const spawns = [];
   let k = 0;
-  for (let t = 20; t < 52; t += 0.5) { const kk = k++; spawns.push({ t, lane: (tt) => (tt >= OPEN - 0.6 && tt < GATE ? 'SA' : kk % 2 ? 'SA' : 'SB') }); }
+  for (let t = 20; t < 52; t += (t < 44 ? 0.5 : 0.9)) { const kk = k++; spawns.push({ t, lane: (tt) => (tt >= OPEN - 0.6 && tt < GATE ? 'SA' : kk % 2 ? 'SA' : 'SB') }); }
   const CAB_I = spawns.length;
   spawns.push({ t: CAB_T, lane: 'SB' });
   const next = (c, id, t) => (id === 'SA' ? (t >= OPEN && t < GATE - 0.1 ? 'AB' : 'AE') : id === 'SB' || id === 'AB' ? 'BE' : null);
@@ -210,7 +210,7 @@ export function buildPuzzle() {
   // when the last car has left the shortcut after the gate, it slides back in
   let clear = GATE;
   for (let t = GATE; t < 52; t += 0.05) if (sim.cars.some((c) => { const p = c.at(t); return p && p.lane === 'AB'; })) clear = t + 0.05;
-  const RETRACT = Math.max(clear + 0.1, W.away + 0.2);
+  const RETRACT = Math.max(clear + 0.1, W.take + 0.1);
   const cutK = (t) => back((t - W.shortcut) / 0.5) * (1 - sm((t - RETRACT) / 0.55));
   timed.push((t) => {
     const k2 = Math.max(0, Math.min(1.04, cutK(t)));
@@ -254,23 +254,23 @@ export function buildPuzzle() {
   timed.push((t) => { arm.rotation.x = 0.5 - 1.0 * back((t - (W.add - 0.05)) / 0.4) });
   const gate = barricade(2.4, { sign: true });
   gate.scale.setScalar(0.34);
-  at(gate, -5.3, BY, 2.2, 0.4);
+  at(gate, -5.2, BY, 2.8, 0.4);
   g.add(gate);
   // acting
   br.at(CUT.s6).lookAt([-2.6, 3.0, 6.6], { dur: 1.2 }).face('smug');
-  br.at(32.0).turnTo(1.6, { dur: 0.5 });
+  br.at(32.07).turnTo(1.6, { dur: 0.5 });
   br.at(CUT.s6 + 0.1).wave({ hand: 'R', dur: 1.0, high: false });
   br.at(W.routes - 0.1).point([-0.6, BY + 0.2, 6], { hand: 'R', hold: 1.0 });
   br.at(W.narrow - 0.2).point([-2.0, BY + 0.2, 4.4], { hand: 'R', hold: 0.9 }).lookAt([-2.0, BY, 4.4], { dur: 1.0 });
   br.at(W.wide - 0.2).point([1.8, BY + 0.2, 4.4], { hand: 'R', hold: 1.0 }).lookAt([1.8, BY, 4.4], { dur: 1.0 });
-  br.at(36.2).turnTo(Math.PI / 2 + 0.6, { dur: 0.5 });
+  br.at(36.28).turnTo(Math.PI / 2 + 0.6, { dur: 0.5 });
   br.at(W.add - 0.45).pullLever(HANDLE, { hand: 'L', dir: [0, -0.3, 1], dist: 0.15, dur: 0.35, hold: 0.4 }).lookAt([0, BY, 0], { dur: 1.4 });
-  br.at(W.takes).lookAt(() => { const p = cars.find(({ c }) => { const q = c.at(40.2); return q && q.lane === 'AB'; }); return p ? [p.m.position.x, BY, p.m.position.z] : [0, BY, 0]; }, { dur: 1.6 });
+  br.at(W.takes).lookAt(() => { const p = cars.find(({ c }) => { const q = c.at(40.29); return q && q.lane === 'AB'; }); return p ? [p.m.position.x, BY, p.m.position.z] : [0, BY, 0]; }, { dur: 1.6 });
   br.at(W.quicker - 0.3).nod(2);
   br.at(W.jam - 0.2).face('worried');
   br.at(W.single - 0.2).lookAt(() => cabAt(W.single), { dur: 1.0 }).shakeHead(2);
-  br.at(47.5).pickUp(gate, { hand: 'R', dur: 0.4, grip: { pos: [0, -0.02, 0.02], rot: [0, Math.PI / 2, 0] } });
-  br.at(47.95).walkTo([-4.0, BY, 0.8], { speed: 1.4, yaw: 2.4 });
+  br.at(47.6).pickUp(gate, { hand: 'R', dur: 0.4, grip: { pos: [0, -0.02, 0.02], rot: [0, Math.PI / 2, 0] } });
+  br.at(48.05).walkTo([-4.0, BY, 0.8], { speed: 1.4, yaw: 2.4 });
   br.at(W.take - 0.4).putDown(gate, [-3.25, BY, 0], { hand: 'R', dur: 0.4, rot: [0, Math.PI / 2, 0] }).lookAt([-3.0, BY, 0], { dur: 0.9 });
   br.at(W.spread - 0.4).lookAt([0, BY, 4], { dur: 1 }).face('smug');
   br.at(W.spread - 0.2).nod(1);
@@ -282,25 +282,31 @@ export function buildPuzzle() {
   g.add(stars.g, dust.g);
   timed.push((t) => { stars.update(t); dust.update(t); });
 
+  // depth plan: the camera stays on the board's axis, behind HOME, high, and pushes down it toward CITY. The two routes
+  // run away from it side by side (near layer: HOME and the split; middle: the junction rings and the shortcut crossing
+  // the river; far: CITY and the TRIP TIME dial). The look point drifts a little left to right and back (Braess, the
+  // stuck cab at B, the barrier at A) and the board is wide enough that none of it needs a swing.
+  const P = [[-1.2, 6.8, 14.0], [-0.5, 8.4, 15.0], [-0.2, 7.8, 14.4], [0.2, 7.5, 14.0], [0, 7.3, 13.7], [0, 7.1, 13.4], [0, 6.6, 12.4], [0.4, 6.2, 11.4], [1.8, 5.2, 10.2], [2.2, 4.6, 8.8], [-1.0, 4.8, 9.2], [0, 6.2, 10.8], [0, 6.8, 11.8]];
+  const L = [[-2.4, 1.0, 2.5], [-0.4, 0.2, 3.0], [-0.6, 0.4, 3.2], [0.6, 0.4, 3.0], [0, 0.4, 2.2], [0, 0.4, 0.8], [0, 0.4, 0], [0, 0.4, 0.3], [2.4, 1.8, -3.0], [3.0, 0.7, -0.5], [-2.2, 0.7, 0], [0, 0.5, 0.2], [0, 0.5, 0.4]];
   const shots = [
-    { name: "puzzle: Braess's two routes, the shortcut, the jam, the shortcut taken away", from: CUT.s6, to: CUT.s7, in: 'flash', mood: PUZZLE, shadow: 16, hazeD: 0.006,
-      T: [CUT.s6, 32.5, W.narrow, W.wide, 36.8, W.shortcut + 0.3, W.takes + 0.4, 42.6, W.jam + 0.3, W.slower + 0.3, 47.3, 47.9, W.take + 0.2, CUT.s7],
-      pos: [[-2.6, 3.0, 6.6], [0, 18.5, 17.0], [-4.6, 4.4, 8.6], [4.6, 4.4, 8.6], [0, 17, 15], [-2.4, 4.4, 6.4], [1.6, 5.4, 5.2], [0, 18, 15], [-3.8, 5.6, 8.4], [1.6, 4.6, -2.6], [5.6, 4.0, 4.4], [5.0, 3.8, 4.2], [-1.6, 1.7, -3.0], [0, 18.5, 16.5]],
-      look: [[-4.6, 1.5, 2.3], [0, 0, -0.6], [-2.1, BY, 4.4], [2.1, BY, 4.4], [0, 0, 0.5], [-3.9, 0.8, 0.9], [2.0, BY, -0.6], [0, 0, -0.4], [-2.0, BY, 4.2], [3.3, 2.5, -9.4], [3.6, 0.4, 0.2], [3.6, 0.4, 0.1], [-3.4, 1.0, 0.5], [0, 0, -0.5]],
-      fov: [32, 40, 34, 34, 40, 44, 36, 40, 34, 34, 34, 34, 34, 40], focus: [4.6, 25, 5.9, 5.9, 22, 7.6, 7.2, 23, 6.0, 7.6, 5.0, 4.6, 4.5, 24], K: [70, 18, 50, 50, 20, 40, 40, 18, 45, 40, 50, 50, 50, 18], band: 0.05 },
+    { name: "puzzle: Braess's two routes, the shortcut, the jam, the shortcut taken away", from: CUT.s6, to: CUT.s7, in: 'cut', mood: PUZZLE, shadow: 16, hazeD: 0.006,
+      T: [CUT.s6, W.routes, W.narrow, W.wide, W.split, W.shortcut, W.takes, W.piles, W.trip, W.single, W.take, W.spread, CUT.s7],
+      pos: P, look: L,
+      fov: [44, 42, 42, 42, 44, 44, 44, 44, 44, 44, 44, 44, 44], focus: P.map((p, i) => Math.hypot(p[0] - L[i][0], p[1] - L[i][1], p[2] - L[i][2])),
+      K: [70, 25, 40, 40, 40, 30, 30, 30, 40, 40, 40, 30, 25], pace: 'push', band: 0.06 },
   ];
   const labels = [
-    ['BRAESS', { at: [-4.75, BY + 2.4, 1.6], from: CUT.s6 + 0.15, to: 32.2, size: 0.05 }],
-    ['NARROW', { at: [-2.4, BY + 0.9, 5.3], from: W.narrow, to: W.wide - 0.1, rim: '#ff6b5a', size: 0.06 }],
-    ['WIDE', { at: [2.3, BY + 0.9, 5.3], from: W.wide, to: W.split - 0.2, rim: '#49d67c', size: 0.06 }],
-    ['HALF', { at: [-1.6, BY + 1.0, 4.6], from: W.split, to: W.add - 0.1, size: 0.075 }],
-    ['HALF', { at: [1.6, BY + 1.0, 4.6], from: W.split + 0.15, to: W.add - 0.1, size: 0.075 }],
+    ['BRAESS', { at: [-4.75, BY + 2.4, 1.6], from: CUT.s6 + 0.15, to: 32.27, size: 0.05 }],
+    ['NARROW', { at: [-0.5, BY + 0.8, 5.3], from: W.narrow, to: W.wide - 0.1, rim: '#ff6b5a', size: 0.055 }],
+    ['WIDE', { at: [0.5, BY + 1.0, 5.3], from: W.wide, to: W.split - 0.2, rim: '#49d67c', size: 0.055 }],
+    ['HALF', { at: [-0.5, BY + 0.7, 4.6], from: W.split, to: W.add - 0.1, size: 0.07 }],
+    ['HALF', { at: [0.5, BY + 1.3, 4.6], from: W.split + 0.15, to: W.add - 0.1, size: 0.07 }],
     ['SHORTCUT', { at: [0, BY + 0.8, 0.2], from: W.shortcut + 0.1, to: W.takes - 0.1, rim: '#f6c35a', size: 0.06 }],
-    ['QUICKER', { at: [2.6, BY + 0.9, -2.6], from: W.quicker - 0.3, to: 42.4, icon: 'tick', size: 0.06 }],
-    ['JAM', { at: [-2.2, BY + 1.0, 4.0], from: W.jam, to: W.slower - 0.1, icon: 'x', rim: '#ff6b5a', size: 0.075 }],
-    ['SLOWER', { at: [3.3, BY + 4.3, -9.4], from: W.slower, to: W.single - 0.1, icon: 'x', rim: '#ff6b5a', size: 0.065 }],
-    ['STILL STUCK', { at: (t) => { const p = cabAt(Math.min(t, 48.4)); return [p[0], p[1] + 0.9, p[2]]; }, from: 47.4, to: W.take - 0.1, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
-    ['SPREAD OUT', { at: [0, BY + 1.0, 3.0], from: W.spread, to: CUT.s7 - 0.05, icon: 'tick', size: 0.065 }],
+    ['QUICKER', { at: [0.6, BY + 0.9, -2.2], from: W.quicker - 0.3, to: 42.5, icon: 'tick', size: 0.06 }],
+    ['JAM', { at: [1.6, BY + 1.0, -3.6], from: W.jam, to: W.slower - 0.1, icon: 'x', rim: '#ff6b5a', size: 0.075 }],
+    ['SLOWER', { at: [3.3, BY + 2.3, -9.4], from: W.slower, to: W.single - 0.1, icon: 'x', rim: '#ff6b5a', size: 0.065 }],
+    ['STILL STUCK', { at: (t) => { const p = cabAt(Math.min(t, 48.5)); return [p[0], p[1] + 0.9, p[2]]; }, from: 47.5, to: W.take - 0.1, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
+    ['SPREAD OUT', { at: [0, BY + 1.0, 2.0], from: W.spread, to: CUT.s7 - 0.05, icon: 'tick', size: 0.065 }],
   ];
   return {
     g, cast, shots, labels,

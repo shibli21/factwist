@@ -204,12 +204,13 @@ export function buildReveal() {
       T: [CUT.s8, W.dry, W.clear + 0.5, W.heat, W.straight + 0.3, W.coldSky + 0.3, CUT.s9],
       pos: [[4, 8, 28], [-6, 9, 28], [-14, 9, 27], [-20, 9, 26], [-20.5, 8.5, 25.5], [-21, 8, 25], [-21.2, 8, 24.8]],
       look: [[-4, 2.5, -4], [-6, 4.5, -5], [-7.5, 4, -4.5], [-9.3, 4.2, -4], [-9.3, 5.2, -4], [-9.3, 6.6, -4], [-9.3, 7, -4]],
-      fov: [40, 40, 42, 42, 42, 42, 42], focus: [32, 33, 32, 32, 32, 32, 32], K: 30, band: 0.03 },
+      fov: [40, 40, 42, 42, 42, 42, 42], focus: [32, 33, 32, 32, 32, 32, 32], K: 30, pace: 'push', band: 0.03 },
     { name: 'reveal: day, the wall shades the pond; the dome cut open; thicker than a man is tall', from: CUT.s9, to: CUT.s10, in: 'cut', mood: DAY_SUN, shadow: 40, hazeD: 0.003,
       T: [CUT.s9, W.allDay + 0.1, W.overPit, W.mudBrick, W.surviving, W.thicker + 0.2, CUT.s10],
-      pos: [[-20, 9, 26], [-16, 8.5, 24], [-5, 7, 21], [1.5, 5.5, 17], [10.6, 2.2, 4.4], [10.4, 1.9, 4.0], [10.2, 1.85, 3.8]],
-      look: [[-8, 3.4, -4], [-6.5, 3.2, -3.5], [-1, 3.5, -2], [2.5, 3.2, -0.8], [6.6, 1.0, -0.3], [6.6, 1.0, -0.3], [6.6, 1.0, -0.3]],
-      fov: [42, 42, 40, 40, 44, 44, 44], focus: [32, 29, 24, 18, 5.8, 5.4, 5.2], K: [30, 30, 30, 30, 60, 60, 60], band: 0.04 },
+      // from far and wide (the wall, the pond in its shade and the dome in one frame) straight in to the man at the dome's wall
+      pos: [[-5, 9, 38], [-3.5, 8, 31], [0.5, 6.2, 22], [4.5, 4.2, 13], [9.0, 2.2, 6.8], [9.4, 2.0, 6.0], [9.5, 1.95, 5.8]],
+      look: [[-7, 3.6, -4], [-6, 3.4, -3.8], [-1.5, 3.4, -2], [2.5, 3.2, -0.8], [6.6, 1.0, -0.3], [6.6, 1.0, -0.3], [6.6, 1.0, -0.3]],
+      fov: [46, 44, 40, 40, 44, 44, 44], focus: [44, 36, 26, 19, 6.8, 6.2, 6.0], K: [30, 30, 30, 30, 60, 60, 60], pace: 'push', band: 0.04 },
   ];
   const labels = [
     ['DRY, CLEAR AIR', { at: [PC[0] + 5, 10.5, PC[2]], from: W.dry - 0.1, to: W.night - 0.2, size: 0.052 }],

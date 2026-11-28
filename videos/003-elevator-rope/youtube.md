@@ -29,8 +29,8 @@ the man who cut his own elevator rope, elisha otis, otis elevator, safety elevat
 ## Thumbnail
 
 - Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
-- If it is missing, pick the frame at about 0:01.3 in the frame selector (Otis on the raised platform between the toothed rails). It is the thumbnail's own moment (frame 40).
-- Text: HE CUT / HIS OWN *ROPE*. Made with `node tools/thumbnail.mjs 003-elevator-rope --frame 40 --text "HE CUT|HIS OWN *ROPE*"` (in `engine/`).
+- If it is missing, pick the frame at about 0:33.3 in the frame selector (the axe at the rope), the thumbnail's own moment (frame 1000).
+- Text: HE CUT / HIS OWN *ROPE*. Made with `node tools/thumbnail.mjs 003-elevator-rope --frame 1000 --text "HE CUT|HIS OWN *ROPE*"` (in `engine/`).
 
 ## Settings
 
@@ -41,7 +41,7 @@ the man who cut his own elevator rope, elisha otis, otis elevator, safety elevat
 
 ## Known faults (checked on stills, a one-frame-per-second sheet and one 3-second test render; nobody has watched it in motion at full length or listened)
 
-- The demonstration is one 17-second flight (22.2 to 39.3 s) with fast crane moves between the platform and the crowd; check it in motion.
+- The demonstration is one 17-second flight (22.2 to 39.3 s), restaged as pushes; check it in motion.
 - The warehouse is busy and a little dark under the roof; the porter is mostly seen from the side.
 - The transcriber heard "Elijah" for "Elisha"; check the narration by ear.
 - Reused sound effects from the earlier version (rope snap, crowd gasp, spring lock) were placed by their onsets, not checked by ear.

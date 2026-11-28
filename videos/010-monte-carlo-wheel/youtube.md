@@ -1,6 +1,6 @@
 # YouTube upload: 010-monte-carlo-wheel
 
-Files: `out/final.mp4` (1080x1920, 30 fps, 60.2 s, burned-in captions; the full render of this version is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 60.33 s, burned-in captions; rendered 2026-11-28 at the house pace), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (32 characters)
 

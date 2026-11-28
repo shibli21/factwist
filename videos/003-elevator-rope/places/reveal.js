@@ -51,6 +51,7 @@ export function buildReveal() {
   }
   // the platform as an x-ray: cyan frame, a gold spring, hot orange catches
   const plat = makePlatform();
+  plat.g.userData.floats = true; // the x-ray model is held by its rails and rope
   g.add(plat.g);
   xray(plat.g, '#59d8ff', { gain: 0.75, fill: 0.04 });
   const springMat = xrayMat('#ffd27a', { gain: 1.6, fill: 0.25 }), catchMat = xrayMat('#ff7a3c', { gain: 1.8, fill: 0.3 });
@@ -61,6 +62,7 @@ export function buildReveal() {
   // the rope: a bright white line
   const rope = makeRope(28, 0.035);
   rope.g.traverse((o) => { if (o.isMesh) o.material = glow('#f4efe2', 1.6); });
+  rope.g.userData.floats = true; // hangs from the top of the frame
   g.add(rope.g);
   timed.push((t) => {
     const y = platYAt(t), b = bendAt(t);
@@ -98,19 +100,20 @@ export function buildReveal() {
   timed.push((t) => { sp.update(t); stars.update(t); });
 
   const shots = [
-    { name: 'reveal: the spring, the slack rope, the catches, the teeth', from: CUT.s6, to: CUT.s7, in: 'flash', mood: STAGE, shadow: 10,
-      T: [CUT.s6, W.spring, W.tight, W.slack + 0.2, W.flat, W.shoved, W.teeth, W.falling + 0.3, CUT.s7],
-      pos: [[1.6, 3.8, 9.6], [0.9, 4.0, 4.6], [0.5, 4.6, 4.4], [0.9, 4.3, 4.8], [1.0, 3.8, 4.4], [0.9, 3.5, 3.0], [0.95, 3.3, 2.4], [0.4, 3.4, 8.8], [0.2, 3.5, 9.6]],
-      look: [[-0.6, 2.8, 0], [0, 3.4, 0], [0, 4.0, 0], [0.3, 3.7, 0], [0.6, 3.3, 0], [1.2, 3.2, 0], [1.22, 3.05, 0], [-0.5, 2.6, 0], [-0.6, 2.6, 0]],
-      fov: [34, 31, 31, 32, 32, 30, 28, 34, 34], focus: [9.8, 4.7, 4.5, 4.8, 4.2, 2.8, 2.6, 8.9, 9.7], K: [60, 70, 70, 70, 70, 70, 70, 60, 60], band: 0.06 },
+    { name: 'reveal: the spring, the slack rope, the catches, the teeth', from: CUT.s6, to: CUT.s7, in: 'cut', mood: STAGE, shadow: 10,
+      T: [CUT.s6, W.spring, W.slack + 0.2, W.teeth, CUT.s7],
+      pos: [[1.6, 3.8, 9.6], [0.9, 4.0, 4.8], [0.9, 4.0, 4.4], [0.95, 3.4, 2.5], [0.4, 3.4, 8.8]],
+      look: [[0, 3.2, 0], [0, 3.6, 0], [0.4, 3.5, 0], [1.1, 3.15, 0], [-0.3, 2.8, 0]],
+      fov: [34, 31, 32, 28, 34], focus: [9.8, 4.9, 4.4, 2.6, 8.9], K: [60, 70, 70, 70, 60], band: 0.06, pace: 'push' },
   ];
+
   const labels = [
     ['WAGON SPRING', { at: [-0.25, Y0 + CH + 0.8, 0.3], from: W.spring, to: SLACK - 0.1, size: 0.05, rim: '#ffd27a' }],
     ['TIGHT ROPE', { at: [0.2, Y0 + CH + 1.6, 0], from: W.tight, to: SLACK - 0.1, size: 0.05, icon: 'tick' }],
-    ['SLACK', { at: [0.2, Y0 + CH + 1.5, 0], from: SLACK + 0.05, to: 46.3, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
+    ['SLACK', { at: [0.55, Y0 + CH + 0.9, 0], from: SLACK + 0.05, to: 46.3, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
     ['CATCHES', { at: [0.7, Y0 + CH + 0.45, 0.2], from: W.catches, to: W.rails - 0.05, size: 0.05, rim: '#ff9a5a' }],
     ['LOCKED', { at: [0.5, Y0 - SINK + CH - 0.55, 0.3], from: W.rails, to: W.falling + 0.1, size: 0.06, icon: 'tick', rim: '#49d67c' }],
-    ['FALLING SETS THE BRAKE', { at: [-0.2, Y0 + CH + 1.7, 0], from: W.switched, to: CUT.s7 - 0.05, size: 0.042, rim: '#ffd27a' }],
+    ['FALLING SETS THE BRAKE', { at: [-0.2, Y0 + CH + 1.3, 0], from: W.switched, to: CUT.s7 - 0.05, size: 0.042, rim: '#ffd27a' }],
   ];
   return { g, cast, shots, labels, update(t) { for (const f of timed) f(t); cast.update(t); } };
 }

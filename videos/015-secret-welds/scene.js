@@ -1,7 +1,8 @@
 // 015: the world is six places, each built in its own file with its own acting, flights and labels.
 // makeWorld puts them far apart, shows only the one on screen and joins their flights into one camera.
 // Nine flights, one per visit: boardroom, street, office, boardroom, floor (night), floor (morning), storm room,
-// reveal, street (CUT.s1 to s9 in timing.json).
+// reveal, street (CUT.s1 to s9 in timing.json). Joins: hard cuts, a whip into the office and into the storm room, one
+// white flash into the night floor (the time jump).
 import { makeWorld } from '@kit/stage/world.js';
 import { buildStreet } from './places/street.js';
 import { buildOffice } from './places/office.js';

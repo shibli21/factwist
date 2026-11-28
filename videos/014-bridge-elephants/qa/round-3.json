@@ -1,0 +1,149 @@
+{
+  "video": "014-bridge-elephants",
+  "round": 3,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 76,
+  "attempt": 1,
+  "audio_notes": "Narration matches script cleanly with lively pacing. Music bed stays audible under the voice, swells nicely, and fades at the end. Mix is balanced (-14.3 LUFS), but the stair fall/scream beat still lacks a distinct gasp or scream SFX.",
+  "flights": [
+    {
+      "enhancements": [],
+      "flight": "s1",
+      "note": "Strong opening hook: Barnum waves and points at the cables while the elephant line emerges from the tower arch.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Lower the LONGEST IN THE WORLD pill anchor slightly so it sits comfortably below the top margin.",
+        "Add subtle bobbing wake ripples behind the Fulton ferry bow."
+      ],
+      "flight": "s2",
+      "note": "Clear daytime bridge reveal and ferry doubters, though the LONGEST IN THE WORLD pill crowds the top edge at 6-7 s.",
+      "scene_prompt": "Continuous flight from 3.51 to 9.56 s in Manhattan by day (golden sun). Start wide facing the sunlit Manhattan granite tower with US flags on top and a Fulton ferry steaming across the river in the foreground (MAY 1883 pill). Push and glide along the main span over the river traffic (tugs, schooners), keeping the LONGEST IN THE WORLD pill centered with generous top margin. Descend to land on the ferry bow behind the iron railing on 'Many people did not trust it': a woman in purple polka-dots looks up worried, a man in a bowler points back at the bridge and shakes his head, and a man in a top hat shrugs. Ferry horn and water wash under narration.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a distinct human gasp/scream SFX at 13.8 s when the man shouts 'Someone screamed'.",
+        "Soften the camera's lateral slide during the rise away from the stairs at 16.5-17.5 s."
+      ],
+      "flight": "s3",
+      "note": "Effective stairs crowd, fall, and panic beats, held back only by the missing scream/gasp SFX at 13.8 s.",
+      "scene_prompt": "Continuous flight from 9.56 to 19.82 s on the Manhattan bridge stairs (May 30, 1883). Start at the foot of the wooden stairs under the DECORATION DAY banner and US flag (MAY 30, 1883 pill). Push up over the packed holiday crowd; on 'A woman fell' (12.5 s) a woman in a cream blouse pitches forward onto the steps with a thud; on 'Someone screamed' (13.8 s) the man above her throws his hands up and shouts (IT'S FALLING! pill) with a sharp gasp/scream SFX. On 'crush' (15.7 s) the crowd shuffles down and hats tumble as the camera rises smoothly away (12 DIED pill), revealing the sunlit tower (THE BRIDGE: FINE pill) before landing on worried faces at the top of the stairs on 'fear stayed'.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s4",
+      "note": "All framing fixed: Barnum, the official, the Jumbo poster, NO/YES cards, and the 1883-1884 calendar flip all read cleanly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Offset or remove the promenade lamp post near x=-65.93, z=3.15 so it never crosses in front of the lens at 35.5-36.0 s.",
+        "Add subtle warm breath puffs from Jumbo and the crowd on 'held its breath' at 36.5 s."
+      ],
+      "flight": "s5",
+      "note": "Great parade, camels, Jumbo, and tower rise, but a promenade lamp post passes right in front of the lens at 35.5-36.0 s and blocks Jumbo.",
+      "scene_prompt": "Continuous flight from 26.75 to 41.60 s on the moonlit bridge promenade (May 17, 1884). Start high and wide looking down the plank promenade lined with cheering New Yorkers and glowing lamp posts as 21 elephants and 17 camels march from Manhattan (MAY 17, 1884, 21 ELEPHANTS, 17 CAMELS, FROM MANHATTAN pills). Swoop down over the camels and under the 'P. T. BARNUM'S GREATEST SHOW ON EARTH' banner to meet Jumbo (JUMBO pill, trunk raised). Keep the camera path clear of all lamp posts between 35.0 and 36.5 s so Jumbo and Barnum on the right remain completely unobstructed on 'Barnum's giant star' and 'The crowd held its breath'. Dip low to Jumbo's feet on 'Nothing broke' (NOTHING BROKE pill), then pull back past the banner and rise up the suspenders to the lit tower on 'really was that strong'.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s6",
+      "note": "Crisp x-ray bridge reveal, 4 main cables, 5,000+ steel wire bundle, and 6x strength blocks with clean pacing.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s7",
+      "note": "Inspector and supplier framing is fixed, 1878 and BAD WIRE pills no longer overlap, and the red wires and +150 wire ring read clearly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s8",
+      "note": "Clean, atmospheric pull-away over the moonlit Brooklyn Bridge tower to close the story.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Lower the LONGEST IN THE WORLD pill anchor slightly at 6.0-7.0 s so it has more breathing room below the top edge of the frame."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r3-1",
+      "category": "picture",
+      "end_s": 36.2,
+      "fix": "Move or hide the promenade lamp post at (-65.93, 3.74, 3.15) or shift the camera key at 35.5-36.0 s 0.8 m further onto the promenade centerline so no pole passes in front of the lens.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "From 35.5 to 36.0 s, a dark promenade lamp post passes 0.44 m in front of the camera lens, blocking the center of the frame and hiding Jumbo during 'Barnum's giant star' and 'The crowd'.",
+      "severity": "medium",
+      "time_s": 35.5
+    },
+    {
+      "id": "r3-2",
+      "category": "sfx",
+      "end_s": 14.2,
+      "fix": "Add a distinct body-fall thud at 12.52 s on 'A woman fell' and a sharp human scream/gasp SFX at 13.75 s on 'Someone screamed'.",
+      "flight": "s3",
+      "previous_id": "r2-7",
+      "problem": "Missing distinct fall thud on \"A woman fell\" (12.5 s) and distinct scream/gasp on \"Someone screamed\" (13.8 s).",
+      "severity": "low",
+      "time_s": 12.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r2-1",
+      "note": "21 ELEPHANTS clears before 17 CAMELS appears at 30.5 s; no overlap.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-2",
+      "note": "1878 stays at the top while BAD WIRE sits down by the reel; no overlap.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-3",
+      "note": "Inspector stands clearly to the left of the supplier; both faces are visible.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-4",
+      "note": "Both the official and Barnum stay inside the frame edges during the 1883-1884 calendar flip.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-5",
+      "note": "Barnum is fully inside the right frame edge at 36.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-6",
+      "note": "4 MAIN CABLES clears at 43.0-43.3 s before dropping to the bottom edge.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-7",
+      "note": "Skipped by fixer due to missing scream/gasp asset and ElevenLabs credit limit; only crowd surge plays at 13.8 s.",
+      "status": "still"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "He marched twenty-one elephants across the Brooklyn Bridge, to prove it would not fall.",
+    "last_sentence_heard": "The panic was.",
+    "sheet1_top_left_tile": "00:00:00.000 s1: P. T. Barnum in a plum suit, yellow tie, and black top hat stands in the left foreground smiling with his hand raised to his hat, while a line of dark grey elephants marches out of the stone Brooklyn Bridge tower arch on the right; the caption 'He marched' sits 69% down."
+  },
+  "summary": "Round 2 framing and label overlaps are all fixed. One new medium issue remains: at 35.5-36.0 s in s5, a lamp post passes right in front of the lens and blocks Jumbo. r2-7 (scream SFX) is still open.",
+  "verdict": "fix"
+}

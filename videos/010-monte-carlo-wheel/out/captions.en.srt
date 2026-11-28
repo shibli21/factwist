@@ -11,105 +11,105 @@ You see, Joseph Jagger was no gambler.
 He worked with the machines of Yorkshire's textile mills, and he knew that no spinning wheel is perfect.
 
 4
-00:00:10,640 --> 00:00:13,030
+00:00:10,660 --> 00:00:13,050
 Monte Carlo's casino had six roulette tables.
 
 5
-00:00:13,020 --> 00:00:16,290
+00:00:13,040 --> 00:00:16,290
 So for days his clerks sat at them, writing down every result.
 
 6
-00:00:16,420 --> 00:00:17,610
+00:00:16,520 --> 00:00:17,690
 The casino manager smiled.
 
 7
-00:00:17,900 --> 00:00:19,530
+00:00:17,960 --> 00:00:19,590
 A notebook against pure chance?
 
 8
-00:00:19,760 --> 00:00:20,990
+00:00:19,840 --> 00:00:21,050
 Let them scribble.
 
 9
-00:00:21,000 --> 00:00:22,310
+00:00:21,000 --> 00:00:22,390
 Every night, Jagger read the lists.
 
 10
-00:00:22,640 --> 00:00:23,470
+00:00:22,700 --> 00:00:23,530
 Five wheels were fair.
 
 11
-00:00:23,440 --> 00:00:26,250
+00:00:23,540 --> 00:00:26,350
 On the sixth, a few numbers came up far too often.
 
 12
-00:00:26,200 --> 00:00:27,410
+00:00:26,280 --> 00:00:27,470
 So he bet on them.
 
 13
-00:00:27,300 --> 00:00:27,810
+00:00:27,380 --> 00:00:27,870
 He won.
 
 14
-00:00:27,880 --> 00:00:28,790
+00:00:27,940 --> 00:00:28,830
 And won again.
 
 15
-00:00:28,820 --> 00:00:31,230
+00:00:28,580 --> 00:00:31,350
 Day after day, the casino lost a fortune.
 
 16
-00:00:31,540 --> 00:00:32,910
+00:00:31,680 --> 00:00:33,050
 The manager stopped smiling.
 
 17
-00:00:32,900 --> 00:00:34,890
+00:00:33,060 --> 00:00:35,030
 One night, the wheels were swapped between tables.
 
 18
-00:00:35,040 --> 00:00:37,610
+00:00:35,200 --> 00:00:37,750
 Next morning, Jagger sat at his usual table, and lost.
 
 19
-00:00:37,600 --> 00:00:38,350
+00:00:37,780 --> 00:00:38,530
 And lost again.
 
 20
-00:00:38,540 --> 00:00:40,750
+00:00:38,560 --> 00:00:40,890
 Then he remembered a tiny scratch on his wheel.
 
 21
-00:00:40,860 --> 00:00:44,910
+00:00:41,040 --> 00:00:45,070
 He walked the room, found the scratch on another table, and started winning all over again.
 
 22
-00:00:44,660 --> 00:00:45,750
+00:00:44,820 --> 00:00:45,910
 Here is why it worked.
 
 23
-00:00:45,980 --> 00:00:47,190
+00:00:46,140 --> 00:00:47,330
 A roulette wheel is a machine.
 
 24
-00:00:47,300 --> 00:00:51,390
+00:00:47,440 --> 00:00:51,570
 A tilted spindle or one worn pocket nudges the ball the same way, thousands of times.
 
 25
-00:00:51,620 --> 00:00:52,750
+00:00:51,780 --> 00:00:52,870
 One spin shows nothing.
 
 26
-00:00:53,080 --> 00:00:54,050
+00:00:53,240 --> 00:00:54,150
 Thousands show everything.
 
 27
-00:00:54,120 --> 00:00:57,570
+00:00:54,280 --> 00:00:57,710
 In the end, the casino rebuilt its wheels so they could be rearranged every night.
 
 28
-00:00:57,320 --> 00:00:58,510
+00:00:57,460 --> 00:00:58,650
 He never beat chance.
 
 29
-00:00:58,720 --> 00:00:59,590
+00:00:58,880 --> 00:00:59,710
 He beat the machine.

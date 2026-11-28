@@ -1,0 +1,148 @@
+{
+  "video": "019-bank-came-in-the-mail",
+  "round": 3,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 87,
+  "attempt": 1,
+  "audio_notes": "Crisp, lively narration matches the script word-for-word. Suspense music stays audible under the voice, builds through the truck crash, and fades cleanly. Sound effects and mix are well balanced.",
+  "flights": [
+    {
+      "enhancements": [
+        "Add a subtle puff of mortar dust when the mason taps the top-course brick at 2.40 s."
+      ],
+      "flight": "s1",
+      "note": "Strong opening hook: Coltharp, wrapped brick, BY PARCEL POST pill, and the mason setting the top-course brick all read immediately.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Raise and enlarge the NO RAILROAD pill near the camera so it lands as a clear, punchy visual beat on 'railroad'.",
+        "Add a small dust devil or wagon wheel ruts along the empty dirt road between 5.00 and 6.40 s to keep visual interest during the push."
+      ],
+      "flight": "s2",
+      "note": "Town and road establish Vernal clearly, but the NO RAILROAD pill at 6.50-7.00 s is still tiny at the bottom edge of the frame.",
+      "scene_prompt": "One continuous aerial push south along the single dirt road out of Vernal, Utah, starting high above the false-front town grid with the red bank on the corner (2.76 s) and pushing steadily toward the desert mesas (7.30 s) on a fixed aim down the road. Foreground: false-front roofs, cottonwoods, and chimney smoke drifting from houses. Midground: irrigated green squares among sagebrush and the straight dirt road. Background: layered sandstone mesas and distant ridges under warm golden afternoon sunlight from behind the camera. No stickmen in frame. Labels: '1916' pops at 3.40 s above the town, 'VERNAL, UTAH' pops at 4.40 s over the right side of town, and 'NO RAILROAD' pops large and centered over the empty dirt road at 6.40-7.20 s (anchored close to the camera so it matches the scale of VERNAL, UTAH). Gentle wind ambience under the narration.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Nudge the sample box slightly right so the full 'SALT LAKE PRESSED BRICK' lettering is unclipped.",
+        "Add a subtle glint on the brass safe dial in the background."
+      ],
+      "flight": "s3",
+      "note": "Clear storytelling and great facial acting from Coltharp, with only slight left-edge clipping on the sample box label.",
+      "scene_prompt": "One slow push along the lens toward Coltharp's wooden office desk (7.30 to 14.86 s) under warm interior light and a glowing green-shaded desk lamp. Foreground: polished wooden desk with the open sample box of pressed bricks shifted 10 cm inward so 'SALT LAKE PRESSED BRICK' is fully visible, inkwell, and ledger. Midground: Coltharp seated behind the desk in a green suit, turning a glossy red pressed brick in his hand, pointing at the sample box on 'Salt Lake City' (10.00 s), gasping with sweat drops as the peaked-cap freight agent on the right slaps down the freight bill on 'expensive' (12.60 s), then smiling smugly while holding up the parcel-post rate card (13.80 s). Background: sunlit window looking onto the street, red curtains, framed drawing of the bank's new front, and 1916 calendar. Labels: 'SALT LAKE CITY' at 9.80 s, 'EXPENSIVE' at 12.60 s, 'PARCEL POST' at 13.80 s. Crisp paper-slap and card-snap SFX.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a faint paper-rustle sound as Coltharp lifts the wrapped brick at 20.50 s."
+      ],
+      "flight": "s4",
+      "note": "Great depth staging between Coltharp, the brass scale, and the clerk; the scale needle, wrapped brick, and stamp all land cleanly on the words.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Keep the crate stack centered slightly longer through 24.00 s before the cut to the road.",
+        "Add a couple of loose wrapping-paper scraps fluttering near the boardwalk."
+      ],
+      "flight": "s5",
+      "note": "Quick, readable beat showing the growing wall of crates outside the post office and the clerk shaking his head.",
+      "scene_prompt": "Whip pan into the boardwalk outside the U.S. Post Office (22.10 to 24.23 s), sliding gently along the tall stacks of wooden parcel-post crates. Foreground: dirt street and bottom row of crates. Midground: a drayman in a brown hat walks in from the left and sets another crate onto the stack on 'stacked' (23.00 s), while the bespectacled clerk stands behind the stack shaking his head. Background: false-front post office and general store porches under golden afternoon light. Heavy wooden crate-thud SFX on 'stacked'.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a brief metallic clink as the broken drive chain hits the dirt road at 28.00 s."
+      ],
+      "flight": "s6",
+      "note": "Dynamic disaster sequence: chain snap with sparks, driver jumping clear, truck rolling back, overturning, and catching fire all read clearly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add subtle trowel-tap SFX synced to the masons laying bricks at 38.50 s."
+      ],
+      "flight": "s7",
+      "note": "Great staging: mail truck whooshes across, MORE THAN 37 TONS lands cleanly, brick front rises course by course, and the clerk's reaction turn sells the beat.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a tiny puff of white steam from the miniature mail train as it rounds Colorado at 47.00 s."
+      ],
+      "flight": "s8",
+      "note": "Clear relief-map reveal: crow flight vs. railway/truck detour and both cost pills read cleanly with zero overlap.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a gentle breeze sway to the red-white-and-blue bunting at 56.00 s."
+      ],
+      "flight": "s9",
+      "note": "Crisp, satisfying payoff pull-back revealing the finished Bank of Vernal with bunting, Coltharp tipping his hat, and the clerk's facepalm.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s1",
+      "idea": "Have a second faint stamp mark appear on the open crate lid as Coltharp lifts the first wrapped brick."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r3-1",
+      "category": "labels",
+      "end_s": 7,
+      "fix": "Move the NO RAILROAD pill anchor in places/valley.js closer to the camera along the road (around z = 4 and raised to y = 2.5) so it renders at the same readable scale as VERNAL, UTAH in the lower-middle third between 6.40 and 7.20 s.",
+      "flight": "s2",
+      "previous_id": "r2-1",
+      "problem": "The NO RAILROAD pill at 6.50-7.00 s is anchored too far down the road, making it tiny and unreadable.",
+      "severity": "medium",
+      "time_s": 6.5
+    },
+    {
+      "id": "r3-2",
+      "category": "picture",
+      "end_s": 10,
+      "fix": "Shift the sample box 8-10 cm toward the center of the desk (positive x) in places/office.js so the full 'SALT LAKE PRESSED BRICK' label stays inside the frame from 7.30 to 10.50 s.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "The left edge of the SALT LAKE PRESSED BRICK sample box on the desk is clipped by the left frame edge from 7.5 to 10.0 s, reading 'LT LAKE PRESSED BRICK'.",
+      "severity": "low",
+      "time_s": 7.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r2-1",
+      "note": "At 6.50-7.00 s, the NO RAILROAD pill is still tiny and sits right at the bottom edge of the frame.",
+      "status": "still"
+    },
+    {
+      "id": "r2-2",
+      "note": "SALT LAKE CITY (41.00-41.50 s) and MACK, COLO. (46.50-47.00 s) now sit cleanly inside the frame before the camera pushes past them.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-3",
+      "note": "SENDER PAID 54¢ at 53.50 s now sits below POST OFFICE PAID 75¢ with no overlap.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "He built the front of his bank out of bricks that came in the mail.",
+    "last_sentence_heard": "The Post Office had paid to deliver a bank.",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1: wide street shot of the Bank of Vernal behind wooden scaffolding; Coltharp in a green suit and fedora stands below near stacked parcel-post crates, a mason stands on the upper scaffold deck, and the caption 'He built' sits 69% down."
+  },
+  "summary": "Strong, clear, and well-paced video overall. Two of three round-2 label issues are fixed, but the NO RAILROAD pill in s2 remains tiny at the bottom edge.",
+  "verdict": "fix"
+}

@@ -39,7 +39,7 @@ const BANKERS = [
   [1.0, -0.15, -Math.PI / 2, { costume: { kind: 'suit', jacket: '#2a2a33', tie: '#2e7d4f' }, hair: 'side', hairColor: '#c9c2b8' }],
   [-1.0, 0.95, Math.PI / 2, { costume: { kind: 'suit', jacket: '#4a3a4a', tie: '#c44140' }, hair: 'short', hairColor: '#1c1a20', glasses: true }],
 ];
-const T_GO = W.instead + 0.02, WALK_FROM = [2.35, 0, -2.55];
+const T_GO = W.instead - 0.4, WALK_FROM = [2.35, 0, -2.55];
 
 export function buildBoardroom() {
   const g = new THREE.Group(), timed = [];
@@ -144,7 +144,7 @@ export function buildBoardroom() {
   lem.at(W.storm - 0.45).lookAt([0.3, 1.5, 3], { dur: 1.2 }).face('worried');
   lem.at(0.05).says(3.6);
   // s4: earlier, the same room: he stands by the table with his folder, hesitates, then walks to its head
-  lem.at(CUT.s4 - 0.02).stand({ at: WALK_FROM, yaw: 0.55 });
+  lem.at(CUT.s4 - 0.02).stand({ at: WALK_FROM, yaw: -1.3 });
   cast.attach(fo, CUT.s4 - 0.02, lem.actor.sockets.handR, { pos: [0, -0.02, 0.06], rot: [-0.2, 0.2, 0] });
   lem.at(CUT.s4 - 0.02).carry({ hand: 'R', carry: [0.4, -0.25, 0.55] });
   lem.at(CUT.s4).face('worried').lookAt([2.55, 1.0, -2.1], { dur: 1.3 });
@@ -170,17 +170,18 @@ export function buildBoardroom() {
 
   const shots = [
     // ONE flight: close on him and the model, then up and back down the table as the bankers gasp
-    { name: 'boardroom: he told a bank its skyscraper could blow over', from: CUT.s1, to: CUT.s2, in: 'cut', mood: BOARD_MOOD, shadow: 6, hazeD: 0.01, band: 0.04,
+    { name: 'boardroom: he told a bank its skyscraper could blow over', from: CUT.s1, to: CUT.s2, in: 'cut', pace: 'push', mood: BOARD_MOOD, shadow: 6, hazeD: 0.01, band: 0.04,
       T: [CUT.s1, W.skyscraper, W.blowOver + 0.3, W.storm, CUT.s2],
-      pos: [[0.85, 1.6, 0.9], [0.75, 1.65, 1.2], [0.5, 1.9, 1.9], [0.3, 2.35, 2.9], [0.25, 2.5, 3.2]],
+      pos: [[0.85, 1.6, 0.9], [0.75, 1.65, 1.2], [0.5, 1.9, 1.9], [0.3, 2.4, 3.1], [0.25, 2.55, 3.6]],
       look: [[0.15, 1.3, -2.45], [0.18, 1.25, -2.3], [0.1, 1.15, -2.0], [0.0, 1.0, -1.4], [0.0, 0.95, -1.3]],
-      fov: [36, 36, 38, 44, 45], focus: [3.5, 3.6, 4.1, 4.9, 5.2], K: 45 },
+      fov: [36, 36, 42, 52, 55], focus: [3.5, 3.6, 4.1, 4.9, 5.2], K: 45 },
     // ONE flight: he stands with his folder, then walks to the head of the table and puts it down
-    { name: 'boardroom: he could have kept quiet; he told the bank himself', from: CUT.s4, to: CUT.s5, in: 'whip', dir: -1, mood: BOARD_MOOD, shadow: 6, hazeD: 0.01, band: 0.04,
+    { name: 'boardroom: he could have kept quiet; he told the bank himself', from: CUT.s4, to: CUT.s5, in: 'cut', pace: 'push', mood: BOARD_MOOD, shadow: 6, hazeD: 0.01, band: 0.04,
+      // a still-ish frame the walker crosses (ricks-camera rule 4): the camera only pushes in, aimed at the middle of his walk
       T: [CUT.s4, W.quiet, T_GO + 0.5, W.himself, CUT.s5],
-      pos: [[3.05, 1.9, 0.95], [2.95, 1.9, 0.8], [2.1, 2.2, 1.2], [1.05, 2.4, 1.5], [0.95, 2.42, 1.6]],
-      look: [[2.25, 1.15, -2.5], [2.25, 1.15, -2.5], [1.3, 1.15, -2.5], [0.4, 1.1, -2.45], [0.35, 1.1, -2.45]],
-      fov: [38, 37, 40, 40, 40], focus: [3.6, 3.45, 3.9, 4.2, 4.3], K: 45 },
+      pos: [[-2.5, 1.75, -2.75], [-2.4, 1.75, -2.75], [-2.2, 1.72, -2.72], [-2.0, 1.7, -2.7], [-1.9, 1.7, -2.7]],
+      look: [[1.4, 1.2, -2.5], [1.3, 1.2, -2.5], [1.0, 1.2, -2.5], [0.6, 1.2, -2.5], [0.5, 1.2, -2.5]],
+      fov: [40, 40, 42, 44, 44], focus: [5.0, 4.8, 4.4, 3.9, 3.8], K: 45 },
   ];
   return {
     g, cast, shots,

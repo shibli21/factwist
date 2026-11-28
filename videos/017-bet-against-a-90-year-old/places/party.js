@@ -63,6 +63,7 @@ export function buildParty() {
   for (const [c, r2, x, z, s] of [['#3f7fd0', '#f2c230', 1.3, -0.95, 0.26], ['#d9342c', '#f4efe2', 1.55, -0.6, 0.2], ['#49a36a', '#d9342c', 1.2, -0.45, 0.17]]) g.add(at(present(c, r2, s), x, 0, z, x));
   const balloons = [['#d9342c', -1.0, 1.95, -1.35], ['#f2c230', -0.7, 2.15, -1.55], ['#3f7fd0', -1.25, 2.25, -1.6], ['#e88aa0', 1.05, 2.0, -1.2], ['#49a36a', 1.35, 2.2, -1.35]].map(([c, x, y, z], i) => {
     const b = balloon(c, y - 0.75);
+    b.userData.floats = true; // balloons: meant to be in the air
     b.position.set(x, y, z);
     g.add(b);
     return { b, x, y, z, i };
@@ -126,7 +127,7 @@ export function buildParty() {
 
   const shots = [{
     // ONE flight: on her and the cake, a little round and up for "oldest", then in on her face for the verdict
-    name: 'party: 122, the oldest person ever recorded; her verdict', from: CUT.s9, to: CUT.end, in: 'whip', dir: 1, mood: LOUNGE_MOOD, shadow: 7, hazeD: 0.01, band: 0.03,
+    name: 'party: 122, the oldest person ever recorded; her verdict', from: CUT.s9, to: CUT.end, in: 'whip', dir: 1, mood: LOUNGE_MOOD, pace: 'push', shadow: 7, hazeD: 0.01, band: 0.03,
     T: [CUT.s9, W.h122, W.oldest + 0.3, W.verdict, W.bad, CUT.end],
     pos: [[1.15, 1.45, 3.1], [0.95, 1.5, 2.85], [0.25, 1.75, 3.4], [0.1, 1.5, 2.9], [0.0, 1.35, 2.45], [-0.05, 1.32, 2.3]],
     look: [[0.05, 0.95, -0.85], [0.05, 0.95, -0.85], [-0.05, 1.05, -0.9], [-0.25, 1.0, -0.95], [-0.3, 1.0, -0.95], [-0.3, 1.0, -0.95]],

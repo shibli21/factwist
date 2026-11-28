@@ -3,7 +3,7 @@
 Factwist video 002, remade from scratch in the Glossy Toy look on 2026-11-26 (the first version, in the Painted Cel look, is in git history). Format: mocked maker. Hook formula: the baffling act. Title: 31 characters.
 
 - Words: 211 (`voiceover.txt`, locked; it was `voiceover.v2.txt`).
-- Narration: the Fenrir style (preset `fenrir`), one Gemini request; 58.24 s from first word to last, about 218 wpm. Video 58.93 s (1768 frames at 30 fps).
+- Narration: the Fenrir style (preset `fenrir`), re-paced to 222 wpm on 2026-11-28 (`retime.py`; the old times are in `audio/sentence_times.before-repace.json`); 58.32 s from first word to last. Video 1771 frames at 30 fps.
 - Status: script, narration and timing locked. Picture and cue sheet built 2026-11-26; checked on stills and a 3-second motion test. Full render queued centrally.
 - The plan for this remake is `breakdown.md`.
 
@@ -12,19 +12,19 @@ Factwist video 002, remade from scratch in the Glossy Toy look on 2026-11-26 (th
 | Time | Beat | Line | Place (visit) |
 |---|---|---|---|
 | 0.00 | Hook | He put an eleven-thousand-ton building on rollers, with six hundred people still working inside. | Street, on rollers (s1) |
-| 5.50 | Setup | You see, in 1930, the phone company in Indianapolis needed a bigger headquarters. But the old one stood right in the way. | Street, before the move (s2) |
-| 11.64 | Stakes | Knock it down, and the city's phones go quiet. | Street, before (s2) |
-| 13.94 | The strange idea | So the architect, Kurt Vonnegut Senior, said something strange. Don't knock it down. Turn it around. | Boardroom (s3) |
-| 18.80 | Mockery | The managers laughed. You can't spin a brick building like a dinner plate. | Boardroom (s3) |
-| 22.20 | The test | One manager put a full cup of coffee on his desk. When this spills, he said, we stop. | Office (s4) |
-| 26.80 | The work | The crew lifted the building on jacks, set it on rollers, and began to push. | Street, the work (s5) |
-| 30.90 | Escalation | The manager watched his cup all morning. Not a ripple. He moved it to the window ledge, where it would feel every bump. Still nothing. | Office (s6) |
-| 37.76 | Twist | By the end of the week, he had stopped looking. | Office (s6) |
-| 39.60 | Reveal 1 | Here is why. The building crept just fifteen inches an hour. A garden snail is faster. | Street, the corner (s7) |
-| 44.28 | Reveal 2 | Pipes and phone cables were made longer and flexible, so they stretched as it went. | Cutaway (s8) |
-| 48.00 | Reveal 3 | And a walkway swung along with the front door, so people came and went all day. | Street, the door (s9) |
-| 52.04 | Payoff | It turned ninety degrees in about a month. The phones never stopped. | Street, the turn (s9) |
-| 55.38 | Last line | Six hundred people rode it round, and never stopped working. | Street, the operators' windows (s9) |
+| 5.56 | Setup | You see, in 1930, the phone company in Indianapolis needed a bigger headquarters. But the old one stood right in the way. | Street, before the move (s2) |
+| 11.76 | Stakes | Knock it down, and the city's phones go quiet. | Street, before (s2) |
+| 13.96 | The strange idea | So the architect, Kurt Vonnegut Senior, said something strange. Don't knock it down. Turn it around. | Boardroom (s3) |
+| 18.84 | Mockery | The managers laughed. You can't spin a brick building like a dinner plate. | Boardroom (s3) |
+| 22.26 | The test | One manager put a full cup of coffee on his desk. When this spills, he said, we stop. | Office (s4) |
+| 26.88 | The work | The crew lifted the building on jacks, set it on rollers, and began to push. | Street, the work (s5) |
+| 30.98 | Escalation | The manager watched his cup all morning. Not a ripple. He moved it to the window ledge, where it would feel every bump. Still nothing. | Office (s6) |
+| 37.84 | Twist | By the end of the week, he had stopped looking. | Office (s6) |
+| 39.62 | Reveal 1 | Here is why. The building crept just fifteen inches an hour. A garden snail is faster. | Street, the corner (s7) |
+| 44.26 | Reveal 2 | Pipes and phone cables were made longer and flexible, so they stretched as it went. | Cutaway (s8) |
+| 48.08 | Reveal 3 | And a walkway swung along with the front door, so people came and went all day. | Street, the door (s9) |
+| 52.14 | Payoff | It turned ninety degrees in about a month. The phones never stopped. | Street, the turn (s9) |
+| 55.46 | Last line | Six hundred people rode it round, and never stopped working. | Street, the operators' windows (s9) |
 
 ## Rulebook check
 
@@ -114,3 +114,15 @@ Factwist video 002, remade from scratch in the Glossy Toy look on 2026-11-26 (th
 - **Hero prop:** the building as a glowing x-ray model a quarter of full size on its runways and rollers, with five glowing lines (water, gas, steam, two phone cables) from mains in the floor to its basement.
 - **Flight:** on the mains, the lines short and tight; they grow loops of slack on "longer" (pill `MADE LONGER`), flex on "flexible" (pill `FLEXIBLE`); the camera rises and pulls back as the building turns and the lines pay out on "stretched". An engineer in a lab coat points them out.
 - **Light:** the dark navy reveal stage of 005, strong bloom on the glow.
+
+## Finish pass (2026-11-28)
+
+Brought up to the current pipeline: every time literal moved onto the new word times (street.js turn start is now `W.turned - 0.15`, the walkers, the labels, the cue sheet), every flight restaged as push(es) with `pace: 'push'`, joins reduced to hard cuts, two whips (into the boardroom and into the street work) and one white flash (into the cutaway), music and swishes on the new times.
+
+Decisions:
+- A place may hold several pushes joined by hard cuts (Ricks Clips cuts inside a scene). New CUT keys in `timing.json`: `s3b` (18.84, boardroom: architect, then the laugh and the plate), `s5b` (29.5: lift jack, then push jack), `s6b` (34.61: the cup on the desk, then the window ledge), `s6c` (37.84: the calendar and the manager back at work), `s9b` (52.14: the walkway, then the turn from above), `s9c` (54.26: the operators). Subjects of a place were on opposite sides of the room or street; two lines in depth beat one pan.
+- Street s2 is one push down the right-hand side: board, stake line, crane and wires were moved onto that line (board to x 11, z 17.4; crane to x 22.2; the `1930` pill to the right corner).
+- The office calendar moved to x = -0.6, behind the manager's desk, so one push shows both.
+- Flightcheck left: shot 0 (street hook) SLIDE 0.46 (the camera rises 4 m while it pushes), shot 1 (street 1930) SLIDE/PAN at 10.8 s (the look moves from the stake line to the crane's ball on "knock", a deliberate move), boardroom laugh SLIDE 0.45 (tilt from his face to the plate on "spin").
+- Spatialcheck left, all meant or false alarms: BLOCK at 8.0 s and shots 13 (the aim point is inside the board / the building, so the object hides it by definition), FLOAT of the fountain pen on the blotter (office offset 3000 m, it lies on the desk), FEET of 3 to 8 cm on the swinging walkway and for a walker mid-stride (animation-driven slope), cheering onlookers (jumping).
+- Time literals still in the places are moved ones (48.08, 49.37, 51.06, ..., 52.7, 53.1, 55.09), listed with their words: the walkway people and the turn's onlookers on the new times.

@@ -1,0 +1,276 @@
+{
+  "video": "010-monte-carlo-wheel",
+  "round": 2,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 84,
+  "attempt": 1,
+  "audio_notes": "Narration is crisp, lively, and matches the script. Suspense music sits cleanly under the voice throughout and swells for the reveal. Wheel, chip, writing, and swish sound effects land on beat with balanced -14.2 LUFS loudness.",
+  "flights": [
+    {
+      "enhancements": [
+        "Start slightly wider so two neighboring tables with writing clerks are visible behind Table 6 before pushing in on '6 CLERKS'.",
+        "Shift the far-left clerk clear of the frame edge so no half-face is clipped at 0.00-0.50 s.",
+        "Add a subtle pencil-scratch sound as the clerk logs the number 17."
+      ],
+      "flight": "s1",
+      "note": "Jagger is now clearly visible beside the clerk, but the push-in still shows only one clerk on 'six clerks' and clips a half-face on the far left edge.",
+      "scene_prompt": "Start at 0.00 s on a medium-wide angle in the warm casino hall showing Table 6 in the foreground (roulette wheel spinning, clerk seated with notebook, Jagger standing behind to the left) and at least two neighboring tables with seated clerks writing in the midground depth. Push smoothly toward Table 6 so the ball drops into pocket 17 on 'number' (1.90 s) as the clerk writes, while Jagger points at the notebook and the '6 CLERKS' pill pops cleanly above the clerk without clipping any background faces at the left edge. Keep the warm chandelier light, chip stacks, and brass-trimmed mahogany table. Sound: wheel spin, ball clatter landing at 1.90 s, pencil scratch.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Lower the YORKSHIRE MILL wall sign slightly so it never clips at the top frame edge during the 7.0-8.0 s sweep.",
+        "Add drifting sunlit cotton lint motes in the golden window beams.",
+        "Add a rhythmic mechanical clack-and-whir under the wobbling flywheel."
+      ],
+      "flight": "s2",
+      "note": "Jagger is clear of the iron pole and the worker faces forward, and NEVER PERFECT lands cleanly; only the YORKSHIRE MILL sign clips slightly at the top edge around 7.5 s.",
+      "scene_prompt": "Open at 3.74 s with a hard cut to the golden-lit Yorkshire textile mill. Jagger stands clear of the iron column in the foreground-midground, hand on a spinning frame spindle, shaking his head on 'no gambler' as the 'JOSEPH JAGGER' pill appears. Sweep smoothly right past the rows of bobbins and forward-facing mill worker, keeping the 'YORKSHIRE MILL' sign lowered 0.25 m on the brick wall so it stays unclipped inside the top frame, and land on Jagger beside the large red-and-brass wobbling flywheel as he points at it on 'spinning' and 'NEVER PERFECT' pops cleanly inside the upper right. Sound: loom whir, belt creak, flywheel wobble.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Remove the stray closing quotation mark from the 'chance?' caption at 19.0 s.",
+        "Add faint background murmur and soft chip clinks across the six-table hall sweep."
+      ],
+      "flight": "s3",
+      "note": "Strong continuous sweep across all six tables, and the manager now smiles on 'smiled' and faces the camera laughing on 'scribble'. Only a stray quote remains in the caption.",
+      "scene_prompt": "Enter via whip pan at 10.49 s high over the warm Monte Carlo casino hall, sweeping low along all six roulette tables with clerks writing and croupiers spinning wheels as '6 TABLES' pops at 12.0 s. Glide smoothly to the casino manager standing between tables 5 and 6; he smiles warmly on 'smiled' (17.0 s), points toward clerk 5's notebook on 'A notebook against pure chance?' (with the caption reading 'chance?' without a stray quote), and waves while laughing toward the camera on 'Let them scribble.' Sound: whip swish in, hall ambience, multiple ball spins, manager chuckle.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Hold Jagger's head pose steady before t=21.0 s so his face does not smear right after the join.",
+        "Have Jagger look up directly into the camera lens on 'far too often' (24.8-25.5 s) with a sharp, knowing expression.",
+        "Add a subtle crackle from the fireplace in the background."
+      ],
+      "flight": "s4",
+      "note": "5 FAIR now sits cleanly on the desk, but Jagger's face still smears at 21.00 s and he keeps looking down instead of turning to the camera on 'too often'.",
+      "scene_prompt": "Cut cleanly at 20.91 s into the lamplit hotel room at night, with Jagger already settled at the desk (no head snap or motion smear at 21.00 s) reading six tally sheets laid across the blotter. Push slowly over the desk as he taps the five uniform sheets on 'Five wheels were fair' with the '5 FAIR' pill anchored cleanly on the desk below his chin. On 'On the sixth, a few numbers came up far too often', push closer onto sheet 6 with its three tall red bars as Jagger lifts his head to look straight into the camera with raised eyebrows on 'too often' above the enlarged 'TOO OFTEN' pill. Keep the green banker's lamp, fireplace glow, and night window. Sound: paper rustle, soft fire crackle.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Start the manager with a broad smile when he enters at 31.0 s, then animate his smile dropping into a scowl on 'stopped smiling' (31.8-32.5 s).",
+        "Add a subtle cash-register or chip-stack chime as his piles double."
+      ],
+      "flight": "s5",
+      "note": "A FORTUNE now tracks cleanly over the chip piles, but the manager enters already scowling so his smile never visibly drops on 'stopped smiling'.",
+      "scene_prompt": "Cut at 26.15 s to Table 6 as Jagger pushes three chip stacks onto the felt; the ball drops on 'won' with 'WON' popping over the wheel and the croupier sliding chip piles to Jagger. Push right across the growing stacks as 'A FORTUNE' tracks cleanly over the felt chips, ending on the casino manager standing beside the croupier. Have the manager enter at 31.0 s with a wide, confident smile that visibly drops into a tight scowl and furrowed brow right on 'stopped smiling' (31.8-32.5 s). Sound: chip clatter, ball drop, win chime.",
+      "score": 3
+    },
+    {
+      "enhancements": [],
+      "flight": "s6",
+      "note": "Crisp, readable moonlit swap between the two porters carrying wheels 6 and 5 past each other with SWAPPED timed cleanly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Push in close onto the smooth mahogany rim of Table 6's wheel on 'no scratch' (39.5-40.5 s) so the viewer clearly sees the unmarked wood.",
+        "Add a subtle metallic glint sound when Jagger spots the scratch on Table 5."
+      ],
+      "flight": "s7",
+      "note": "The walk to Table 5, the scratch glint on HIS WHEEL, and the cheer work well, but the camera still never shows a close-up of the rim for NO SCRATCH.",
+      "scene_prompt": "White flash at 34.91 s into the next morning at Table 6. Start on a medium-two-shot of Jagger and the croupier as Jagger's chips are raked away twice on 'lost' and 'lost again' ('LOST' pill). On 'remembered a tiny scratch on his wheel' (38.8-40.5 s), push tightly into a clear close-up of Table 6's wheel rim so the viewer sees smooth, unmarked mahogany as 'NO SCRATCH' pops. Then pull/glide left with Jagger as he walks to Table 5, spots the bright glint on the scratched rim on 'HIS WHEEL', and raises both arms cheering as chips slide to him on 'winning all over again'. Sound: chip rake, disappointed thud, glint chime, win clatter.",
+      "score": 3
+    },
+    {
+      "enhancements": [],
+      "flight": "s8",
+      "note": "Excellent 3x-scale cutaway wheel reveal; tilted spindle, worn pocket, ghost balls, and the 37-bar ring rising on 'thousands' all read clearly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s9",
+      "note": "Wheel maker is now fully framed on the right and Jagger's final turn and nod land cleanly on the closing beat.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Add a brief puff of steam from the overhead mill shaft when the flywheel wobbles."
+    },
+    {
+      "flight": "s8",
+      "idea": "Add a subtle blue pulse along the cutaway rim lines when 'A MACHINE' appears."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r2-1",
+      "category": "camera",
+      "end_s": 3.74,
+      "fix": "Start s1 slightly wider to show two neighboring tables with writing clerks in the midground depth before pushing in onto Table 6 on '6 CLERKS'.",
+      "flight": "s1",
+      "previous_id": "r1-2",
+      "problem": "The camera barely pulls back and fails to reveal the other clerks at the neighboring tables on 'six clerks'.",
+      "severity": "medium",
+      "time_s": 1
+    },
+    {
+      "id": "r2-2",
+      "category": "picture",
+      "end_s": 0.5,
+      "fix": "Shift the neighboring clerk 0.4 m further left or tighten the initial horizontal offset so no half-face is clipped on the left border at 0.00-0.50 s.",
+      "flight": "s1",
+      "problem": "A second clerk's face is half-clipped at the far left edge of the frame from 0.00 to 0.50 s.",
+      "severity": "low",
+      "time_s": 0
+    },
+    {
+      "id": "r2-3",
+      "category": "picture",
+      "end_s": 8,
+      "fix": "Lower the YORKSHIRE MILL sign by 0.25 m on the brick wall so it stays completely inside the top frame edge during the 6.0-8.0 s sweep.",
+      "flight": "s2",
+      "problem": "The YORKSHIRE MILL sign on the brick wall is clipped by the top edge of the frame from 7.00 to 8.00 s.",
+      "severity": "low",
+      "time_s": 7
+    },
+    {
+      "id": "r2-4",
+      "category": "captions",
+      "end_s": 19.5,
+      "fix": "Remove the trailing quotation mark from the caption transcript at 19.0 s so it reads 'chance?'.",
+      "flight": "s3",
+      "previous_id": "r1-6",
+      "problem": "The caption 'chance?\"' has a stray closing quotation mark.",
+      "severity": "low",
+      "time_s": 19
+    },
+    {
+      "id": "r2-5",
+      "category": "picture",
+      "end_s": 21.5,
+      "fix": "Set Jagger's initial head orientation at t=20.4 s (before the join) and remove the fast head rotation at 20.91-21.20 s so his face does not smear at 21.00 s.",
+      "flight": "s4",
+      "previous_id": "r1-7",
+      "problem": "At 21.00 s Jagger's face smears from a fast head snap at t=0, and at 22.50-23.00 s the 5 FAIR pill overlaps Jagger's mouth and chin.",
+      "severity": "medium",
+      "time_s": 20.91
+    },
+    {
+      "id": "r2-6",
+      "category": "acting",
+      "end_s": 25.6,
+      "fix": "Rotate Jagger's head and eyes up to look directly into the camera lens from 24.8 to 25.6 s on 'far too often'.",
+      "flight": "s4",
+      "previous_id": "r1-8",
+      "problem": "Jagger keeps looking down instead of turning to the camera on 'too often', and the TOO OFTEN pill is small and sits low right above the caption.",
+      "severity": "medium",
+      "time_s": 24.5
+    },
+    {
+      "id": "r2-7",
+      "category": "acting",
+      "end_s": 32.8,
+      "fix": "Start the casino manager with the 'happy' face when he enters at 31.0 s, then switch to 'worried'/'stern' at 31.8 s on 'stopped smiling'.",
+      "flight": "s5",
+      "previous_id": "r1-10",
+      "problem": "The manager is already scowling when he enters frame at 31.3 s, so his smile never visibly drops on 'stopped smiling'.",
+      "severity": "medium",
+      "time_s": 31.3
+    },
+    {
+      "id": "r2-8",
+      "category": "camera",
+      "end_s": 40.6,
+      "fix": "Push the camera tightly onto Table 6's wheel rim from 39.2 to 40.5 s so the smooth, unmarked mahogany rim fills the center of the frame for NO SCRATCH.",
+      "flight": "s7",
+      "previous_id": "r1-11",
+      "problem": "The camera stays too far back in a wide shot from 34.91 to 41.00 s, making Jagger tiny and completely missing the close-up on the wheel rim for NO SCRATCH (39.50-40.50 s).",
+      "severity": "high",
+      "time_s": 34.91
+    },
+    {
+      "id": "r2-9",
+      "category": "join",
+      "end_s": 45,
+      "fix": "Keep only one white flash for the morning time jump at 34.91 s (into s7); replace the white flashes at 3.74 s (s2), 20.91 s (s4), 26.15 s (s5), and 44.88 s (s8) with hard cuts or a crash-push into s8.",
+      "flight": "all",
+      "problem": "Five white flashes are used across the video (into s2, s4, s5, s7, and s8), exceeding the house limit of at most one white flash.",
+      "severity": "medium",
+      "time_s": 3.74
+    }
+  ],
+  "previous": [
+    {
+      "id": "r1-1",
+      "note": "Jagger is now clearly visible to the left of the clerk with no two-headed overlap.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-2",
+      "note": "Camera still pushes onto Table 6 only and does not show the other clerks on 'six clerks'.",
+      "status": "still"
+    },
+    {
+      "id": "r1-3",
+      "note": "Jagger is clear of the iron pole and the mill worker now faces forward.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-4",
+      "note": "NEVER PERFECT now appears cleanly inside the top-right frame by 9.50 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-5",
+      "note": "Manager now smiles on 'smiled' and faces the camera laughing on 'scribble'.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-6",
+      "note": "Caption at 19.0 s still reads 'chance?\"' with a stray closing quote.",
+      "status": "still"
+    },
+    {
+      "id": "r1-7",
+      "note": "5 FAIR pill overlap is fixed, but Jagger's face still smears at 21.00 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-8",
+      "note": "TOO OFTEN pill is larger and higher, but Jagger still looks down instead of at the camera on 'too often'.",
+      "status": "still"
+    },
+    {
+      "id": "r1-9",
+      "note": "A FORTUNE now stays anchored over the chip piles on the felt.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-10",
+      "note": "Manager still enters already scowling at 31.0-31.5 s with no visible smile drop.",
+      "status": "still"
+    },
+    {
+      "id": "r1-11",
+      "note": "Jagger is framed closer, but the shot still misses the wheel rim close-up for NO SCRATCH at 39.5-40.5 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-12",
+      "note": "Croupier is now offset to the right of Jagger's head.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-13",
+      "note": "Wheel maker is now fully inside the right side of the frame.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "He paid six clerks to write down every number the roulette wheels landed on.",
+    "last_sentence_heard": "He beat the machine.",
+    "sheet1_top_left_tile": "00:00:00.000 s1: Table 6 roulette wheel in the foreground with caption 'He paid', seated clerk in glasses and orange tie looking down at his notebook, Jagger behind to the left in brown suit and blue tie, and a third stickman's face half-clipped at the far left edge."
+  },
+  "summary": "Round 2 fixed 7 of 13 issues, leaving 6 unfixed (including missing NO SCRATCH rim close-up, missing smile drop, and 21 s face smear) plus 5 white flashes exceeding the one-flash rule. Verdict: fix.",
+  "verdict": "fix"
+}

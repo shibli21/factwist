@@ -54,9 +54,10 @@ export function buildBroadway() {
   g.add(M(rbox(X1 - X0 + 0.6, 0.6, 0.7, 0.04), paint('#efe6cf', { roughness: 0.38 }), { at: [(X0 + X1) / 2, H + 0.4, 0.2] }));
   // the shaft: brass corner posts and a grille, open to us
   for (const [x, z] of [[CX - 1.05, -1.3], [CX + 1.05, -1.3], [CX - 1.05, -3.6], [CX + 1.05, -3.6]]) g.add(M(cyl(0.05, H, 10), brass(0.2), { at: [x, H / 2 + 0.15, z] }));
-  for (let f = 0; f <= 5; f++) g.add(M(rbox(2.2, 0.06, 0.06, 0.01), brass(0.2), { at: [CX, 0.15 + f * STOREY + 1.05, -3.62] }));
+  for (let f = 0; f < 5; f++) g.add(M(rbox(2.2, 0.06, 0.06, 0.01), brass(0.2), { at: [CX, 0.15 + f * STOREY + 1.05, -3.62] }));
   // the car: a walnut cabin with a brass grille, a bench and a lamp, on its rope
   const car = new THREE.Group();
+  car.userData.floats = true; // hangs on its rope
   g.add(car);
   const cw = wood('#7a4428', 6);
   car.add(M(rbox(1.9, 0.12, 2.0, 0.02), cw, { at: [CX, 0, -2.45] }));
@@ -69,6 +70,7 @@ export function buildBroadway() {
   car.add(M(new THREE.SphereGeometry(0.12, 12, 10), glow('#ffe2a8', 2.4), { at: [CX, 2.1, -2.45], cast: false }));
   car.add(M(lathe([[0.1, 2.3], [0.16, 2.6], [0.04, 2.7]], 12), brass(0.2), { at: [CX, 0, -2.45] }));
   const rope = makeRope(6, 0.04);
+  rope.g.userData.floats = true;
   g.add(rope.g);
   timed.push((t) => { const y = carY(t); car.position.y = y; rope.set([[CX, y + 2.7 + 0.15, -2.45], [CX, H + 0.1, -2.45]], { smooth: false }); });
   // passengers ride in the car
@@ -92,11 +94,12 @@ export function buildBroadway() {
 
   const shots = [
     { name: 'broadway 1857: the first safe passenger lift', from: CUT.s7, to: CUT.s8, in: 'flash', mood: SUN, shadow: 18,
-      T: [CUT.s7, W.newYork2, W.first, W.passenger, CUT.s8],
-      pos: [[1.0, 1.9, 10.5], [0.6, 2.4, 9.4], [5.0, 4.2, 8.6], [6.2, 6.0, 6.6], [6.4, 7.0, 5.8]],
-      look: [[-0.6, 3.2, 0], [-1.4, 3.0, 0], [5.4, 4.2, -2.0], [6.6, 6.3, -2.4], [6.7, 7.6, -2.4]],
-      fov: [38, 38, 36, 34, 34], focus: [10.8, 10.4, 11.0, 9.2, 8.4], K: [60, 60, 70, 80, 80], band: 0.04 },
+      T: [CUT.s7, W.first, CUT.s8],
+      pos: [[2.4, 2.2, 12.5], [5.2, 4.8, 9.6], [6.2, 5.8, 8.8]],
+      look: [[4.6, 4.4, -1.2], [6.4, 5.6, -2.4], [6.7, 6.8, -2.4]],
+      fov: [38, 38, 40], focus: [14.2, 11.4, 11.4], K: [60, 70, 80], band: 0.04, pace: 'push' },
   ];
+
   const labels = [
     ['1857', { at: [0.4, 5.0, 0.4], from: W.three, to: 52.3, size: 0.08 }],
     ['FIRST SAFE PASSENGER LIFT', { at: (t) => [CX, carY(t) + 3.1, -1.4], from: W.first, to: CUT.s8 - 0.05, size: 0.04, icon: 'tick', rim: '#49d67c' }],

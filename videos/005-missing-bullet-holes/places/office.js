@@ -469,7 +469,7 @@ export function buildOffice() {
   }
 
   // ---- a model bomber on its brass stand ----
-  const MODEL_S = 0.04, MODEL_AT = V(0.44, TOP + 0.37, -0.44);
+  const MODEL_S = 0.04, MODEL_AT = V(-0.85, TOP + 0.37, -0.4);
   const model = new THREE.Group();
   model.add(makeBomber({ seed: 5, detail: false, holes: 0, flying: true, chocks: false }));
   model.scale.setScalar(MODEL_S);
@@ -561,7 +561,7 @@ export function buildOffice() {
   stand.position.set(2.46, 0, 1.22);
   stand.rotation.y = -0.6;
   g.add(stand);
-  const SUIT = { x: 1.72, z: 1.62, ry: -0.2 };
+  const SUIT = { x: 0.85, z: -2.0, ry: 0.15 }; // by the window, in the line of the push
   const suit = F.suitcase({ tag: 'VIENNA' });
   suit.position.set(SUIT.x, 0.014, SUIT.z);
   suit.rotation.y = SUIT.ry;
@@ -596,7 +596,7 @@ export function buildOffice() {
   const PTR_REST = { pos: ptrRest.getWorldPosition(V(0, 0, 0)), quat: ptrRest.getWorldQuaternion(new THREE.Quaternion()) };
   const SPOT = {
     officialStand: { pos: [0.38, 0, -1.45], yaw: -0.3 }, // beside Wald, stamp in hand
-    officialBack: { pos: [0.55, 0, -2.05], yaw: -0.97 }, // behind the end of the desk, out of Wald's way
+    officialBack: { pos: [0.0, 0, -2.05], yaw: -0.5 }, // behind the end of the desk, out of Wald's way
     colleagueStand: { pos: [-0.9, 0, -1.45], yaw: 0.32 },
     waldPath: [[1.0, 0, -1.3], [1.32, 0, -0.62]], // round the end of the desk, then to the easel where the pointer lies
     waldAtChart: { pos: [1.26, 0, 0.3], yaw: 0.3 },
@@ -793,19 +793,17 @@ export function buildOffice() {
   const shots = [{
     // ONE flight: door plate -> Wald writing -> the skyline -> the Vienna suitcase -> the stamp from above -> the snatched
     // pages -> back with Wald as he crosses to the easel -> the chart's clean engines -> his taps and the card -> his question
-    name: 'office: Wald, New York, RESTRICTED, pages snatched, the clean engines', from: CUT.s4, to: CUT.s5, in: 'flash',
+    name: 'office: Wald, New York, RESTRICTED, pages snatched, the clean engines', from: CUT.s4, to: CUT.s5, in: 'cut',
     mood: OFFICE_MOOD, shadow: 8.5, hazeD: 0.018, band: 0.03,
-    T: [CUT.s4, W.wald, W.wald + 0.65, W.newYork + 0.05, W.fled + 0.08, W.fled + 0.9, W.officially + 0.35, STAMP_T - 0.66, STAMP_T - 0.06,
-      W.colleagues - 0.32, W.page - 0.34, W.snatched - 0.38, W.snatched + 0.75, W.noticed + 0.3, W.count + 0.1, T_AIM, W.home, CUT.s5],
-    pos: [[-1.75, 1.3, 4.95], [-1.1, 1.5, 4.9], [-0.1, 1.7, 4.5], [0.75, 1.8, 4.3], [1.5, 1.2, 4.5], [1.6, 1.0, 4.1],
-      [-1.7, 1.75, 2.9], [-1.35, 2.3, 2.25], [-1.05, 2.7, 1.7], [-0.9, 2.6, 1.5], [0.95, 1.75, 2.4], [0.65, 1.8, 2.1], [0.55, 1.75, 2.5],
-      [0.5, 1.65, 3.2], [1.2, 1.6, 3.4], [1.0, 1.6, 4.2], [0.85, 1.7, 4.0], [0.8, 1.55, 3.0]],
-    look: [[-2.6, 1.24, 0.63], [-1.6, 1.3, -0.3], [-0.2, 1.45, -1.5], [-0.05, 1.9, -2.6], [1.78, 0.22, 1.7], [1.8, 0.18, 1.7],
-      [0.0, 1.2, -1.3], [-0.03, 1.1, -1.25], [-0.1, 0.96, -1.12], [-0.1, 0.94, -1.1], [-0.5, 1.22, -1.3], [-0.55, 1.26, -1.3], [0.2, 1.15, -1.3],
-      [1.1, 1.1, -0.9], [1.85, 1.35, -0.1], [1.7, 1.3, 0.0], [1.65, 1.35, 0.0], [1.45, 1.35, 0.1]],
-    fov: [30, 30, 30, 30, 30, 30, 38, 40, 40, 40, 37, 36, 36, 36, 36, 38, 36, 36],
-    focus: [4.2, 5.2, 6.0, 6.3, 3.0, 2.55, 4.37, 3.83, 3.49, 3.24, 4.0, 3.64, 3.9, 4.05, 3.57, 4.0, 3.8, 2.75],
-    K: [44, 40, 34, 22, 50, 56, 40, 40, 40, 40, 44, 44, 44, 44, 40, 40, 40, 44],
+    // ONE push, a single line from the back of the room down toward the desk, then a pull-back that takes in the easel:
+    // wide on the room, in on Wald, up to the skyline, down to the suitcase by the window, the stamp, the pages, back out as
+    // Wald crosses to the easel, then in on the chart. Window, suitcase, desk and easel all stand in the line of the lens.
+    T: [CUT.s4, W.wald + 0.3, W.newYork + 0.05, W.fled + 0.9, W.officially + 0.35, STAMP_T - 0.06, W.colleagues - 0.32, T_UP, W.noticed + 0.3, W.everyPlane, W.home, CUT.s5],
+    pos: [[-0.7, 1.75, 5.6], [-0.35, 1.6, 4.5], [-0.2, 1.65, 4.3], [0.1, 1.8, 4.1], [0.0, 2.05, 3.7], [-0.2, 2.25, 3.0], [-0.1, 2.2, 3.2], [0.2, 2.1, 3.7], [0.8, 1.85, 4.9], [1.0, 1.6, 4.2], [0.85, 1.7, 4.0], [0.8, 1.55, 3.0]],
+    look: [[-0.1, 1.35, -1.0], [-0.25, 1.25, -1.4], [-0.1, 1.75, -2.2], [0.45, 1.0, -1.9], [0.3, 1.05, -1.5], [-0.1, 0.95, -1.1], [-0.3, 1.05, -1.2], [-0.1, 1.05, -1.2], [0.85, 1.2, -0.7], [1.7, 1.3, 0.0], [1.65, 1.35, 0.0], [1.45, 1.35, 0.1]],
+    fov: [40, 34, 34, 38, 34, 34, 38, 40, 44, 38, 36, 36],
+    focus: [6.7, 5.9, 6.5, 6.1, 5.4, 4.0, 4.4, 5.0, 5.8, 4.4, 4.2, 3.0],
+    K: 42, pace: 'push',
   }];
   return { g, update, shots };
 }

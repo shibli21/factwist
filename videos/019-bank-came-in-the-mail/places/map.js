@@ -39,7 +39,7 @@ function relief(lon, lat) {
   h -= 0.05 * gauss(lat - 40.25, 0.22) * gauss(lon + 109.9, 0.6); // Uinta Basin
   h -= 0.05 * gauss(lat - 40.7, 0.18) * gauss(lon + 111.95, 0.18); // Salt Lake valley
   h += 0.025 * Math.sin(lon * 9.1) * Math.sin(lat * 7.3) + 0.015 * Math.sin(lon * 23 + lat * 17);
-  return Math.max(0.02, h);
+  return Math.max(0.06, h); // (above the table top at 0.02: lower, the wood z-fought through the plain)
 }
 const lonOf = (x) => x / SX + LON0, latOf = (z) => LAT0 - z / SZ;
 const H = (x, z) => TT + relief(lonOf(x), latOf(z));
@@ -75,7 +75,7 @@ function terrain() {
   }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
   geo.computeVertexNormals();
-  return M(geo, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, clearcoat: 0.6, clearcoatRoughness: 0.2 }), { cast: true });
+  return M(geo, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, clearcoat: 0.6, clearcoatRoughness: 0.2 }), { cast: false });
 }
 function tube(curve, r, mat, seg = 200) {
   const m = M(new THREE.TubeGeometry(curve, seg, r, 8, false), mat, { cast: false });
@@ -105,12 +105,12 @@ function town(lon, lat, n, seed, { red = false, spire = false } = {}) {
   for (let i = 0; i < n; i++) {
     const w = 0.04 + r() * 0.04, h = 0.03 + r() * 0.05, d = 0.04 + r() * 0.03;
     const bx = x + (r() - 0.5) * 0.06 * Math.sqrt(n), bz = z + (r() - 0.5) * 0.06 * Math.sqrt(n);
-    g.add(M(rbox(w, h, d, 0.006), paint(red && i === 0 ? PRESSED : cols[i % 4], { roughness: 0.4 }), { at: [bx, H(bx, bz) + h / 2 - 0.005, bz] }));
+    g.add(M(rbox(w, h, d, 0.006), paint(red && i === 0 ? PRESSED : cols[i % 4], { roughness: 0.4 }), { at: [bx, Math.max(H(bx, bz), H(bx - w / 2, bz - d / 2), H(bx + w / 2, bz - d / 2), H(bx - w / 2, bz + d / 2), H(bx + w / 2, bz + d / 2)) + h / 2 - 0.005, bz] }));
   }
   if (spire) g.add(M(new THREE.ConeGeometry(0.015, 0.12, 6), paint('#efe6d2'), { at: [x, H(x, z) + 0.06, z] }));
   return g;
 }
-function nameBoard(text, lon, lat, { w = 0.62, h = 0.15, color = '#efe6d0', fg = '#2a2430', dx = 0, dz = 0.1, post = 0.2, yaw = -0.55 } = {}) {
+function nameBoard(text, lon, lat, { w = 0.62, h = 0.15, color = '#efe6d0', fg = '#2a2430', dx = 0, dz = 0.1, post = 0.2, yaw = -1.4 } = {}) {
   const [x0, z0] = P(lon, lat), x = x0 + dx, z = z0 + dz, y = H(x, z);
   const g = new THREE.Group(), wd = matte('#6a4a30', 0.8);
   g.add(M(cyl(0.008, post, 6), wd, { at: [x, y + post / 2, z] }));
@@ -208,7 +208,7 @@ export function buildMap() {
     crow.visible = t > CROW0 - 0.2 && t < CROW1 + 0.6;
     if (crow.visible) { ride(crow, crowLine, (t - CROW0) / (CROW1 - CROW0), 0.05); crow.userData.flap(t); }
     train.visible = t >= T1[0] - 0.3 && t < T2[1] + 0.8;
-    if (train.visible) { if (t < T2[0]) ride(train, trainCurve1, smooth(clamp01(k1)) * 0.98 + 0.01); else ride(train, trainCurve2, clamp01(k2) * 0.97 + 0.01); }
+    if (train.visible) { if (t < T2[0]) ride(train, trainCurve1, smooth(clamp01(k1)) * 0.98 + 0.01, 0.03); else ride(train, trainCurve2, clamp01(k2) * 0.97 + 0.01, 0.03); }
     miniG.visible = t >= T3[0] - 0.4;
     if (miniG.visible) { ride(miniG, truckCurve, smooth(clamp01(k3)) * 0.96 + 0.02); mini.userData.roll(t * 0.5); }
     puff.update(t); stars.update(t);
@@ -223,16 +223,17 @@ export function buildMap() {
   const shots = [
     { name: 'map: as the crow flies, then the long way round, and the last stretch by truck', from: CUT.s8, to: CUT.s9, in: 'flash', mood: MAP_MOOD, shadow: 5, hazeD: 0.008,
       T: [CUT.s8, W.parcel2, W.crow, W.flies + 0.45, W.long + 0.3, W.colorado + 0.2, W.railways + 0.2, W.last, W.seventyFive, W.fiftyPound, CUT.s9],
-      pos: [[-1.2, 5.6, 6.6], [-4.8, 3.4, 0.6], [-4.6, 3.6, 0.0], [-4.2, 3.2, 0.6], [-2.6, 3.4, 3.6], [-0.4, 3.5, 4.6], [1.6, 3.3, 3.4], [2.2, 2.6, 1.4], [2.3, 2.2, 0.7], [2.4, 2.25, 0.8], [2.5, 2.4, 1.0]],
-      look: [[0, 0.9, -0.2], [-1.0, 1.0, -1.3], [0.2, 1.1, -1.2], [-0.4, 1.0, -1.0], [-0.8, 0.9, 1.4], [1.0, 0.9, 1.0], [1.4, 0.95, -0.1], [1.1, 1.0, -0.6], [1.0, 1.0, -0.7], [1.0, 1.0, -0.75], [0.8, 1.0, -0.8]],
-      fov: [40, 38, 38, 40, 42, 42, 40, 36, 34, 34, 34], focus: [7.9, 4.2, 5.1, 3.9, 3.6, 3.7, 2.8, 2.4, 2.1, 2.2, 2.4], K: [50, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], band: 0.12 },
+      // the table seen from the west, over SLC: the crow line, the rails and the truck road run away along the lens, so one slow push lands on Vernal
+      pos: [[-7.6, 5.9, -0.1], [-6.01, 5.39, -0.12], [-5.42, 5.14, -0.13], [-4.83, 4.89, -0.15], [-4.15, 4.59, -0.17], [-3.56, 4.34, -0.19], [-2.97, 4.09, -0.21], [-2.58, 3.92, -0.22], [-2.09, 3.71, -0.24], [-1.8, 3.58, -0.24], [-1.6, 3.5, -0.25]],
+      look: [[-0.2, 0.9, 0.0], [-0.06, 0.91, -0.03], [0.11, 0.91, -0.08], [0.28, 0.92, -0.12], [0.47, 0.92, -0.17], [0.64, 0.93, -0.21], [0.81, 0.94, -0.25], [0.92, 0.94, -0.28], [1.06, 0.94, -0.32], [1.14, 0.95, -0.34], [1.2, 0.95, -0.35]],
+      fov: [54, 54, 53, 52, 51, 49, 47, 44, 41, 40, 40], focus: [7.9, 7.4, 7.0, 6.5, 5.9, 5.4, 4.9, 4.6, 4.2, 3.9, 3.8], K: 55, pace: 'push', band: 0.12 },
   ];
   const labels = [
     ['PRICED BY DISTANCE', { at: () => crowLine.getPoint(0.3).add(new THREE.Vector3(0, 0.35, 0)).toArray(), from: W.priced, to: W.crow - 0.05, size: 0.048 }],
     ['ABOUT 125 MILES', { at: () => crowLine.getPoint(0.5).add(new THREE.Vector3(0, 0.32, 0)).toArray(), from: W.flies, to: W.long - 0.1, size: 0.052, rim: '#59d8ff' }],
     ['NEARLY 400 MILES', { at: pt(-110.6, 39.35, 0.6).toArray(), from: W.long, to: W.truck2 - 0.1, size: 0.052, rim: '#ffb347' }],
-    ['POST OFFICE PAID 75¢', { at: [1.47, 1.38, -0.24], from: W.seventyFive, to: CUT.s9 - 0.05, size: 0.05, rim: '#ff6b5a', icon: 'x' }],
-    ['SENDER PAID 54¢', { at: [1.65, 1.22, -0.15], from: W.fiftyFour - 0.05, to: CUT.s9 - 0.05, size: 0.05, rim: '#49d67c' }],
+    ['POST OFFICE PAID 75¢', { at: [1.25, 1.45, -0.6], from: W.seventyFive, to: CUT.s9 - 0.05, size: 0.05, rim: '#ff6b5a', icon: 'x' }],
+    ['SENDER PAID 54¢', { at: [0.5, 1.05, 0.1], from: W.fiftyFour - 0.05, to: CUT.s9 - 0.05, size: 0.05, rim: '#49d67c' }],
   ];
   return {
     g, shots, labels,

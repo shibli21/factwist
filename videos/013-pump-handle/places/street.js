@@ -1,7 +1,7 @@
 // 013 place: BROAD STREET, Soho, with its pump outside No. 40. Four visits:
 //   flight 1  (CUT.s1)  7 Sept 1854: a woman pumps; Snow points at the handle; a vestryman shakes his head
-//   flight 3  (CUT.s3)  Snow holds up a glass of the water, walks the street with his list of the dead, asks at a
-//                       door; the camera rises over the black mourning bows clustered round the pump
+//   flight 3  (CUT.s3)  Snow holds up a glass of the water, walks the street with his list of the dead, asks at the
+//                       door of No. 40 (the house behind the pump; it was No. 39 in the first staging); the camera rises over the black mourning bows clustered round the pump
 //   flight 5  (CUT.s5)  8 Sept: a workman unbolts the handle and takes it off; Snow shrugs (already fading), walks on
 //   flight 10 (CUT.s10) 1855, dusk: the pump with no handle, the handle leaning by the wall; Snow looks at us
 // Local space: the street runs along x; the north house fronts at z = -4 (facing +z), the pavement from z = -4 to the
@@ -13,6 +13,7 @@ import { M, G, at, rbox, cyl, signTex, pebbles, tufts, crate, rng } from '@kit/t
 import { MOOD, sunAt } from '@kit/toy/env.js';
 import { puffs, smoke, glint } from '@kit/toy/fx.js';
 import { makeCast, makeStickman } from '@kit/actor';
+import { groundMax, boxGround } from '@kit/actor/ground.js';
 import { SNOW, VESTRY, WOMAN, WOMAN2, WORKMAN, makePump, pumpStream, terraceHouse, gasLamp, handcart, waterButt, bucket, barrel, waterGlass, listSheet, spanner, settTex, flagTex, noticeTex, roofline, rep } from '../props.js';
 import timing from '../timing.json';
 
@@ -29,7 +30,7 @@ const between = (t, a, b) => t >= a && t < b;
 const handleA = (t) => (t < CUT.s2 + 0.2 ? 0.08 + 0.3 * Math.sin(t * 5.2 - 0.6) : -0.12);
 // a point given in the pump's own space -> this place's space
 const P = (x, y, z) => [PUMP[0] + x * PS, PUMP[1] + y * PS, PUMP[2] + z * PS];
-const OPEN_T = W.dead + 0.35; // the door at No. 39 opens, after the knocks
+const OPEN_T = W.dead + 0.35; // the door at No. 40 opens, after the knocks (No. 40's door is at x = -1.45, 2 m from the pump)
 
 export function buildStreet() {
   const g = new THREE.Group(), timed = [];
@@ -121,19 +122,22 @@ export function buildStreet() {
   g.add(at(broom, 2.6, PAVE, FRONT + 0.15));
 
   // ---- people ----
-  const cast = makeCast(g);
+  // the pavements stand 0.15 m above the setts: each foot is planted on them (Cambridge Street's mouth is a gap)
+  const onPave = (x, z) => (z >= FRONT && z <= KERB && !(x > -11.5 && x < -7.5)) || (z >= 5.6 && z <= SOUTH);
+  const inHall = (x, z) => Math.abs(x + 1.45) < 0.6 && z < FRONT && z > FRONT - 1.9; // the hall floor of No. 40 (0.02 above the pavement)
+  const cast = makeCast(g, { ground: (x, z) => (inHall(x, z) ? PAVE + 0.02 : onPave(x, z) ? PAVE : 0) });
   const add = (name, look, o) => cast.add(name, makeStickman(look), o);
   const snow = add('snow', SNOW, { at: [-0.3, PAVE, -1.6], yaw: 0.45, face: 'calm' });
-  const vest = add('vestry', VESTRY, { at: [-1.05, PAVE, -2.85], yaw: 0.55, face: 'stern' });
-  const woman = add('woman', WOMAN, { at: [1.58, PAVE, -3.0], yaw: -0.35, face: 'calm' });
-  const resident = add('resident', WOMAN2, { at: [-3.55, PAVE, -4.9], yaw: 0, face: 'sad' });
+  const vest = add('vestry', VESTRY, { at: [-1.2, PAVE, -3.1], yaw: 0.55, face: 'stern' });
+  const woman = add('woman', WOMAN, { at: [1.2, PAVE, -3.0], yaw: -0.35, face: 'calm' });
+  const resident = add('resident', WOMAN2, { at: [-1.6, PAVE, -4.9], yaw: 0, face: 'sad' });
   const work = add('work', WORKMAN, { at: [1.22, PAVE, -3.0], yaw: -0.5, face: 'deadpan' });
 
   // flight 1: she pumps; he points at the handle; the vestryman shakes his head
   woman.at(-1).reach(knobAt, { hand: 'R', in: 0.01 }).lookAt([0.9, PAVE + 0.6, -1.9]);
-  woman.at(2.4).lookAt(snow, { dur: 2.4 });
+  woman.at(W.pump + 0.35).lookAt(snow, { dur: W.cholera - W.pump });
   snow.at(-1).lookAt([1.4, 1.6, 4.0]);
-  snow.at(0.05).says(2.9);
+  snow.at(0.05).says(W.cholera - 0.5);
   snow.at(W.handle - 0.35).point(() => P(0.7, 1.55, 0), { hold: 1.9 }).lookAt([1.6, 1.55, 3.6], { dur: 1.6 }).face('stern');
   snow.at(W.cholera - 0.4).lookAt([0.2, 1.5, 4.0], { dur: 1.2 }).face('worried');
   vest.at(-1).handsOnHips().lookAt(snow);
@@ -144,26 +148,26 @@ export function buildStreet() {
   const glassP = waterGlass(), list = listSheet();
   g.add(glassP, list);
   const S3 = CUT.s3;
-  snow.at(S3).stand({ at: [-1.3, PAVE, -1.45], yaw: 0.35, blend: 0 });
+  snow.at(S3).stand({ at: [-0.05, PAVE, -3.35], yaw: 0.2, blend: 0 });
   cast.attach(glassP, S3 - 0.01, snow.actor.sockets.handR, { pos: [0, 0.04, 0.02], rot: [-Math.PI / 2, 0, 0] });
   snow.at(S3).carry({ hand: 'R', carry: [0.6, -0.05, 0.75] }).lookAt(glassP, { dur: W.snow - S3 }).face('think');
   snow.at(W.snow).lookAt([0.6, 1.6, 3.2], { dur: W.water - W.snow }).face('stern').says(0.8);
   cast.attach(list, S3 - 0.01, snow.actor.sockets.handL, { pos: [0, 0.1, 0.03], rot: [-0.3, 0, 0] });
   snow.at(S3).carry({ hand: 'L', carry: [0.38, -0.4, 0.45] });
   snow.at(W.water - 0.1).carry({ hand: 'R', carry: [0.45, -0.38, 0.45] });
-  snow.at(W.water + 0.05).walkTo([-4.75, PAVE, -3.05], { speed: 2.1, yaw: 1.25 });
-  snow.at(W.house).lookAt([-3.5, 2.0, -4], { dur: 1.2 });
-  snow.at(W.dead - 0.2).tap([-4.2, PAVE + 1.35, -3.9], [W.dead + 0.05, W.dead + 0.25], { hand: 'L' });
+  snow.at(W.water + 0.05).walkTo([-0.7, PAVE, -3.45], { speed: 1.0, yaw: -0.85 });
+  snow.at(W.house).lookAt([0.6, 1.55, 4.0], { dur: 1.6 }); // (his face toward us on the way to the door)
+  snow.at(W.dead - 0.2).tap([-1.2, PAVE + 1.35, -3.9], [W.dead + 0.05, W.dead + 0.25], { hand: 'L' });
   snow.at(W.dead + 0.4).lookAt(resident, { dur: 1.2 }).says(0.9);
   snow.at(W.dead + 0.9).nod(2).face('calm');
   snow.at(W.pump2 - 0.2).lookAt(() => P(0, 1.6, 0), { dur: 2 });
-  resident.at(OPEN_T + 0.15).walkTo([-3.45, PAVE + 0.32, -3.88], { speed: 1.6, yaw: -0.45 });
+  resident.at(OPEN_T + 0.15).walkTo([-1.65, PAVE, -3.88], { speed: 1.6, yaw: -0.45 });
   resident.at(OPEN_T + 0.4).lookAt(snow).face('sad');
   resident.at(OPEN_T + 0.9).nod(2);
   const hallLamp = new THREE.PointLight('#ffc890', 3, 4, 2);
-  hallLamp.position.set(-3.55, PAVE + 1.9, -4.9);
+  hallLamp.position.set(-1.45, PAVE + 1.9, -4.9);
   g.add(hallLamp);
-  timed.push((t) => { houses[39].userData.leaf.rotation.y = between(t, CUT.s3, CUT.s4) ? 1.45 * Math.min(1, Math.max(0, (t - OPEN_T) / 0.45)) : 0; });
+  timed.push((t) => { houses[40].userData.leaf.rotation.y = between(t, CUT.s3, CUT.s4) ? 1.45 * Math.min(1, Math.max(0, (t - OPEN_T) / 0.45)) : 0; });
 
   // flight 5: the handle comes off; Snow says it was already fading, and goes on looking
   const S5 = CUT.s5, sp = spanner();
@@ -173,13 +177,13 @@ export function buildStreet() {
   const TURNS = [S5 + 0.15, S5 + 0.35, S5 + 0.55, S5 + 0.75];
   work.at(S5).lookAt(BOSS);
   work.at(S5 + 0.05).hammer(BOSS, { times: TURNS, hand: 'R', lift: 0.2, after: 0.15 });
-  work.at(W.off - 0.4).pickUp(handle, { hand: 'L', grip: { pos: [0, 0.03, 0.02], rot: [0, 0, Math.PI / 2 + 0.3] } });
-  work.at(W.off + 0.05).carry({ hand: 'L', carry: [0.5, 0.42, 0.62] }).lookAt([0.2, 1.6, 4.0], { dur: 1.6 }).face('happy');
+  work.at(W.off - 0.4).pickUp(handle, { hand: 'L', grip: { pos: [0, 0.03, 0.02], rot: [0, 0, -Math.PI / 2 - 0.3] } });
+  work.at(W.off + 0.05).carry({ hand: 'L', carry: [0.5, 0.15, 0.62] }).lookAt([0.2, 1.6, 4.0], { dur: 1.6 }).face('happy');
   work.at(W.off + 1.8).lookAt(vest, { dur: 2.6 }).face('deadpan');
-  vest.at(S5).stand({ at: [2.35, PAVE, -2.05], yaw: -0.55, blend: 0 });
+  vest.at(S5).stand({ at: [1.3, PAVE, -2.3], yaw: -0.55, blend: 0 });
   vest.at(S5).handsOnHips().lookAt(BOSS, { dur: 2.0 }).face('stern');
   vest.at(W.off + 0.3).shakeHead(2).lookAt([0.4, 1.7, 4.0], { dur: 2 });
-  snow.at(S5).stand({ at: [-0.35, PAVE, -1.32], yaw: 0.45, blend: 0 });
+  snow.at(S5).stand({ at: [0.15, PAVE, -1.0], yaw: 0.45, blend: 0 });
   snow.at(S5).lookAt(() => handle, { dur: W.admitted - S5 - 0.2 }).face('calm');
   snow.at(W.admitted - 0.1).lookAt([1.0, 1.7, 3.8], { dur: 2.3 }).says(1.6);
   snow.at(W.fading - 0.75).shrug(1.1, { face: 'worried' });
@@ -189,7 +193,7 @@ export function buildStreet() {
   // flight 10: 1855, the pump with no handle
   const S10 = CUT.s10;
   cast.attach(handle, S10 - 0.02, null, { place: [1.62, PAVE + 0.38, FRONT + 0.32], stage: g, rot: [0.15, 0.3, 1.25] });
-  snow.at(S10).stand({ at: [-0.3, PAVE, -1.5], yaw: 0.5, blend: 0 });
+  snow.at(S10).stand({ at: [0.2, PAVE, -1.5], yaw: 0.5, blend: 0 });
   snow.at(S10).lookAt(BOSS, { dur: W.never - S10 - 0.3 }).face('sad');
   snow.at(W.never - 0.25).lookAt([1.2, 1.65, 3.2], { dur: 2 }).face('deadpan');
 
@@ -202,7 +206,7 @@ export function buildStreet() {
   const chim = [[-14.0, 1], [-5.0, 2], [5.5, 3], [10.6, 4], [21.0, 5]].map(([x, seed]) => smoke({ at: [x + 1.3, PAVE + 11.9 + (seed % 2) * 2.9, FRONT - 0.8], rate: 3, life: 6, rise: 0.8, drift: [0.5, -0.1], size: [0.4, 2.6], color: ['#c9c2c8', '#a8a2ae'], opacity: 0.3, seed }));
   chim.forEach((c) => g.add(c.g));
   const stars = glint([
-    { at: P(0.87, 1.4, 0), size: 0.3, t0: 0.9, every: 2.4 }, { at: P(0, 2.66, 0), size: 0.45, t0: W.handle + 0.6 }, { at: P(0, 2.66, 0), size: 0.4, t0: W.pump2 + 0.2 },
+    { at: P(0.87, 1.4, 0), size: 0.3, t0: W.asked + 0.8, every: 2.4 }, { at: P(0, 2.66, 0), size: 0.45, t0: W.handle + 0.6 }, { at: P(0, 2.66, 0), size: 0.4, t0: W.pump2 + 0.2 },
     { at: P(0, 0.92, 0.56), size: 0.25, t0: W.snow + 0.3 }, { at: P(0.21, 1.74, 0.09), size: 0.35, t0: W.never },
   ]);
   g.add(stars.g);
@@ -210,26 +214,28 @@ export function buildStreet() {
 
   // ---- flights ----
   const shots = [
+    // Every flight is one push along the lens (pace 'push'): the camera comes in over the street from the south and the
+    // subjects stand one behind another along the line: Snow near, the pump, the houses far.
     { name: 'street: she pumps; he points at the handle', from: CUT.s1, to: CUT.s2, in: 'cut', mood: DAY1, shadow: 16,
-      T: [CUT.s1, W.handle - 0.3, W.cholera - 0.1, CUT.s2],
-      pos: [[2.3, 1.5, 0.35], [1.45, 1.8, 4.5], [0.35, 1.85, 4.8], [-0.1, 1.9, 5.2]],
-      look: [[1.2, 1.25, -2.7], [0.4, 1.15, -2.2], [-0.4, 1.2, -2.2], [-0.5, 1.25, -2.2]],
-      fov: [31, 32, 32, 32], focusOn: [-0.3, 1.3, -1.9], K: [70, 62, 60, 60], band: 0.05 },
-    { name: 'street: the water, the list of the dead, the bows round the pump', from: CUT.s3, to: CUT.s4, in: 'flash', mood: DAY2, shadow: 18,
-      T: [CUT.s3, W.water, W.house + 0.3, W.dead, W.nearly + 0.75, W.pump2 + 0.25, W.broad + 0.15, CUT.s4],
-      pos: [[-0.3, 1.6, 2.3], [-0.6, 1.6, 2.5], [-1.2, 1.7, 3.6], [-2.0, 1.75, 2.6], [-2.3, 2.0, 2.8], [-3.4, 6.0, 4.4], [-2.4, 7.6, 4.9], [-1.8, 8.2, 5.1]],
-      look: [[-1.3, 1.45, -1.45], [-1.5, 1.4, -1.5], [-2.9, 1.2, -2.3], [-4.2, 1.3, -3.4], [-4.1, 1.3, -3.3], [-1.6, 1.0, -3.0], [0.2, 1.0, -2.8], [0.5, 1.0, -2.7]],
-      fov: [31, 31, 32, 32, 32, 34, 34, 34], focus: [3.9, 4.0, 6.2, 6.4, 6.3, 9.0, 10.5, 11.0], K: [70, 70, 62, 62, 60, 50, 46, 44], band: 0.05 },
-    { name: 'street: the handle comes off; already fading; he walks on', from: CUT.s5, to: CUT.s6, in: 'flash', mood: MORNING, shadow: 16,
-      T: [CUT.s5, W.handle2, W.off + 0.4, W.fading - 0.4, W.kept + 0.4, CUT.s6],
-      pos: [[2.4, 1.65, 0.9], [2.3, 1.7, 1.3], [2.6, 1.8, 3.6], [0.5, 1.7, 3.4], [1.6, 1.75, 4.6], [3.0, 1.8, 5.2]],
-      look: [[0.95, 1.3, -2.65], [0.95, 1.3, -2.6], [1.7, 1.25, -2.4], [-0.3, 1.3, -1.4], [0.3, 1.2, -1.0], [1.1, 1.2, -0.2]],
-      fov: [31, 31, 32, 32, 32, 33], focus: [3.9, 4.1, 6.1, 4.9, 5.0, 5.1], K: [66, 66, 60, 64, 60, 56], band: 0.05 },
+      T: [CUT.s1, W.handle, W.pump, CUT.s2],
+      pos: [[0.6, 1.7, 6.8], [0.45, 1.65, 5.6], [0.35, 1.6, 4.9], [0.25, 1.55, 4.5]],
+      look: [[0.05, 1.35, -2.3], [0.1, 1.4, -2.3], [0.05, 1.45, -2.2], [-0.05, 1.45, -2.1]],
+      fov: [44, 44, 44, 44], focus: [9.1, 7.9, 7.2, 6.8], K: [60, 58, 56, 54], pace: 'push', band: 0.05 },
+    { name: 'street: the water, the list of the dead, the bows round the pump', from: CUT.s3, to: CUT.s4, in: 'whip', dir: 1, mood: DAY2, shadow: 18,
+      T: [CUT.s3, W.water, W.dead, W.pump2, CUT.s4],
+      pos: [[1.0, 1.65, 5.6], [0.9, 1.65, 4.6], [1.3, 1.65, 3.4], [1.2, 1.75, 4.0], [0.8, 1.95, 4.8]],
+      look: [[-0.3, 1.4, -3.2], [-0.6, 1.4, -3.3], [-1.1, 1.4, -3.5], [-0.8, 1.45, -3.1], [-0.5, 1.55, -2.9]],
+      fov: [38, 34, 32, 36, 40], focus: [8.2, 7.3, 6.5, 7.1, 7.8], K: [60, 58, 56, 54, 50], pace: 'push', band: 0.05 },
+    { name: 'street: the handle comes off; already fading; he walks on', from: CUT.s5, to: CUT.s6, in: 'cut', mood: MORNING, shadow: 16,
+      T: [CUT.s5, W.off + 0.4, W.fading - 0.4, W.kept + 0.4, CUT.s6],
+      pos: [[0.9, 1.7, 5.4], [0.8, 1.7, 4.4], [0.5, 1.65, 3.4], [0.4, 1.65, 2.8], [0.4, 1.65, 2.6]],
+      look: [[0.9, 1.4, -2.5], [0.8, 1.4, -2.3], [0.5, 1.4, -1.8], [0.5, 1.4, -1.5], [0.5, 1.4, -1.4]],
+      fov: [42, 38, 36, 34, 34], focus: [7.9, 6.7, 5.2, 4.3, 4.0], K: [60, 58, 56, 54, 54], pace: 'push', band: 0.05 },
     { name: 'street, 1855: no handle', from: CUT.s10, to: CUT.end, in: 'flash', mood: DUSKY, shadow: 14,
       T: [CUT.s10, W.advice, CUT.end],
       pos: [[2.0, 1.5, 1.6], [1.2, 1.6, 3.0], [0.8, 1.65, 3.6]],
       look: [[0.8, 1.3, -2.4], [0.25, 1.25, -2.0], [0.15, 1.25, -1.9]],
-      fov: [31, 32, 32], focus: [4.2, 5.1, 5.6], K: [64, 62, 60], band: 0.05 },
+      fov: [31, 32, 32], focus: [4.2, 5.1, 5.6], K: [64, 62, 60], pace: 'push', band: 0.05 },
   ];
   const labels = [
     ['CHOLERA', { at: P(0, 3.25, 0), from: W.cholera, to: CUT.s2 - 0.03, size: 0.055, icon: 'x', rim: '#ff6b5a' }],

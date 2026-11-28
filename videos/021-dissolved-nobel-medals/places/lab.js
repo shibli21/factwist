@@ -223,7 +223,7 @@ export function buildLab() {
   // gas taps along the middle and a sink with a swan-neck tap at the right end
   for (let i = 0; i < 4; i++) { const tx = -1.6 + i * 1.05; bench.add(M(cyl(0.012, 0.12, 10), brass(0.2), { at: [tx, TOP + 0.06, 0] }), M(cyl(0.008, 0.07, 8), brass(0.2), { at: [tx + 0.03, TOP + 0.11, 0], rot: [0, 0, Math.PI / 2] }), M(rbox(0.04, 0.01, 0.015, 0.004), paint('#c44140'), { at: [tx, TOP + 0.13, 0] })); }
   bench.add(M(rbox(0.5, 0.03, 0.42, 0.01), paint('#e8e4da', { roughness: 0.3 }), { at: [1.85, TOP + 0.002, 0.05] }), M(rbox(0.42, 0.02, 0.34, 0.008), matte('#9a9690', 0.4), { at: [1.85, TOP + 0.012, 0.05], cast: false }));
-  bench.add(M(pipe([[1.85, TOP, -0.2], [1.85, TOP + 0.35, -0.2], [1.85, TOP + 0.42, -0.1], [1.85, TOP + 0.3, -0.02]], 0.014, 8, 20), brass(0.18)));
+  bench.add(M(pipe([[1.85, TOP, -0.2], [1.85, TOP + 0.2, -0.2], [1.85, TOP + 0.26, -0.1], [1.85, TOP + 0.16, -0.02]], 0.014, 8, 20), brass(0.18)));
   at(bench, (BENCH.x0 + BENCH.x1) / 2, 0, BENCH.z);
   g.add(bench);
   const shadowBlob = F.blob(BW + 0.4, BENCH.d + 0.4, { opacity: 0.4 });
@@ -395,7 +395,7 @@ export function buildLab() {
 
   // ---- the people ----
   const hev = add('hevesy', HEVESY, { at: HEV, yaw: 0, face: 'calm' });
-  const col = add('colleague', COLLEAGUE, { at: [2.05, 0, -1.62], yaw: -0.75, face: 'smug' });
+  const col = add('colleague', COLLEAGUE, { at: [2.05, 0, -1.62], yaw: -0.3, face: 'smug' });
   // flight 1: both medals over the flask, one after the other
   hev.at(-1).reach(gripOf(0), { hand: 'R', hold: DROP[0] + 1 + 0.05, grip: false });
   hev.at(-1).reach(gripOf(1), { hand: 'L', hold: DROP[1] + 1 + 0.05, grip: false });
@@ -414,7 +414,7 @@ export function buildLab() {
   hev.at(CARRY.lift + 0.2).walkTo([-1.55, 0, -1.72], { speed: 0.8, yaw: -0.3 });
   hev.at(CARRY.rel + 0.1).lookAt([-0.6, 1.4, 1.2], { dur: 1.2 }).nod(2).face('smug');
   // the colleague: flight 4 at the far end; flight 6 beside the flask
-  col.at(CUT.s4 - 1).stand({ at: [2.05, 0, -1.62], yaw: -0.75 }).handsOnHips({ dur: W.goldInAcid - CUT.s4 + 0.8 }).lookAt(hev, { dur: W.goldInAcid - CUT.s4 + 1 });
+  col.at(CUT.s4 - 1).stand({ at: [2.05, 0, -1.62], yaw: -0.3 }).handsOnHips({ dur: W.goldInAcid - CUT.s4 + 0.8 }).lookAt(hev, { dur: W.goldInAcid - CUT.s4 + 1 });
   col.at(W.goldInAcid - 0.1).says(0.75).shrug(0.9).face('smug');
   col.at(W.youllBe - 0.05).says(1.1).lookAt([1.2, 1.4, 1.2], { dur: 1.2 });
   col.at(W.allDay - 0.15).laugh(1.6);
@@ -490,17 +490,18 @@ export function buildLab() {
       T: [CUT.s6, W.view, W.leaned + 0.4, W.onlyLiquid + 0.3, CARRY.lift + 0.2, CARRY.set, CUT.s7],
       pos: [[-0.78, 1.58, 1.3], [-0.7, 1.62, 1.45], [-0.15, 1.85, 2.7], [-0.6, 1.65, 1.6], [-0.6, 1.85, 2.6], [-0.75, 1.85, 2.5], [-0.7, 1.85, 2.75]],
       look: [CL, [-0.97, 0.97, -1.2], [-0.65, 1.1, -1.45], [-1.0, 0.98, -1.2], [-1.4, 1.15, -1.4], [-1.75, 1.22, -1.35], [-1.7, 1.25, -1.4]],
-      fov: [36, 36, 34, 36, 33, 32, 33], focus: [2.6, 2.75, 4.2, 2.9, 4.1, 4.05, 4.3], K: [55, 55, 45, 55, 45, 45, 45] },
+      fov: [36, 36, 39, 36, 33, 32, 33], focus: [2.6, 2.75, 4.2, 2.9, 4.1, 4.05, 4.3], K: [55, 55, 45, 55, 45, 45, 45] },
     { name: 'lab, 1943: soldiers search the desk and the bench; the flask waits on the shelf', from: CUT.s7, to: CUT.s8, in: 'flash', mood: LAB43, shadow: 9, band: 0.04,
       T: [CUT.s7, W.institute2, W.stayed + 0.5, W.solution + 0.2, CUT.s8],
-      pos: [[3.0, 1.3, 2.6], [1.8, 1.3, 2.5], [-0.6, 1.5, 2.1], [-1.4, 1.6, 1.4], [-1.5, 1.6, 1.25]],
-      look: [[3.4, 1.15, -2.1], [1.6, 1.15, -1.6], [-1.5, 1.2, -1.3], [-1.95, 1.25, -1.25], [-1.95, 1.25, -1.25]],
-      fov: [33, 33, 32, 31, 30], focus: [4.7, 4.1, 3.5, 2.75, 2.6], K: [45, 45, 45, 55, 55] },
+      pos: [[2.5, 1.4, 3.3], [1.8, 1.3, 2.5], [-0.6, 1.5, 2.1], [-1.4, 1.6, 1.4], [-1.5, 1.6, 1.25]],
+      look: [[2.55, 1.15, -2.0], [1.6, 1.15, -1.6], [-1.5, 1.2, -1.3], [-1.95, 1.25, -1.25], [-1.95, 1.25, -1.25]],
+      fov: [46, 36, 32, 31, 30], focus: [5.4, 4.1, 3.5, 2.75, 2.6], K: [45, 45, 45, 55, 55] },
   ];
   const labels = [
     ['AQUA REGIA', { at: [FL[0] + 0.45, TOP + 0.5, FL[2] + 0.2], from: W.acid2, to: W.colleague + 0.3, size: 0.05, rim: '#f6c35a' }],
     ['STILL SOLID', { at: [FL[0] + 0.3, TOP + 0.42, FL[2] + 0.45], from: W.looksRight - 0.1, to: CUT.s5 - 0.05, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
     ['ONLY LIQUID', { at: [FL[0] + 0.3, TOP + 0.42, FL[2] + 0.45], from: W.onlyLiquid, to: W.allThere + 0.3, size: 0.05, rim: '#f6c35a' }],
+    ['DECEMBER 1943', { at: [1.72, 2.0, -2.0], from: CUT.s7 + 0.15, to: W.institute2 + 0.3, size: 0.06, rim: '#7fc4f0' }],
     ['IN SOLUTION', { at: [FL_SHELF[0], FL_SHELF[1] + 0.32, FL_SHELF[2]], from: W.solution - 0.05, to: CUT.s8 - 0.05, size: 0.05, icon: 'tick', rim: '#49d67c' }],
   ];
 

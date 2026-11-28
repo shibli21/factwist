@@ -4,8 +4,10 @@
 //   the skin's bands light up in stress colours (50 tons a square inch); a crack tries to open at the head and is
 //   pressed shut; then along to the tail, the weak point: it snaps, a front of cracks races to the head, and the
 //   whole drop bursts into powder.
-// Local space: the drop lies along x with its head's centre at (0, Y, 0), the tail toward -x; the cut face is the
-// plane z = 0, facing the camera (+z). Everything is a pure function of t.
+// Local space: the drop stands head down on a pedestal, its head's centre at (0, HC, 0), the tail pointing up (the tall
+// frame fits it, and one pull-back shows head and tail together); the cut face is the plane z = 0, facing the camera
+// (+z). The drop is modelled lying along x (its own frame) and a rig turns it upright; P() maps a point of that frame
+// to place space. Everything is a pure function of t.
 import * as THREE from 'three';
 import { paint, matte, brass, glass, glow, canvasTex } from '@kit/toy/mat.js';
 import { M, G, at, rbox, cyl, lathe, rng, scatter } from '@kit/toy/parts.js';
@@ -28,9 +30,10 @@ const STAGE = {
   haze: '#0b1024', hazeD: 0.014, charTint: '#e6ecff', charShadow: [0.62, 0.64, 0.8],
   bloom: 0.95, exposure: 1.0, sat: 1.08,
 };
-const RB = 0.55, LB = 3.3, Y = 1.25;
+const RB = 0.55, LB = 3.3, Y = 1.25, HC = 0.8;
+const P = (x, yy, z = 0) => [yy - Y, HC - x, z]; // the drop's own frame (x along it, yy = Y + the offset across it) -> place space
 const XS = -LB + 0.45; // where the tail snaps
-const T_SNAP = W.snap + 0.08, F0 = W.cracks + 0.05, F1 = 53.3, T_BURST = 53.36; // the snap; the crack front's run; the burst
+const T_SNAP = W.snap + 0.08, F0 = W.cracks + 0.05, F1 = 54.85, T_BURST = 54.91; // the snap; the crack front's run; the burst
 const front = (t) => XS + (RB - XS) * Math.pow(seg(t, F0, F1), 1.15);
 const T_CRACK = W.crack + 0.05;
 const BAND_F = [1.0, 0.92, 0.84, 0.76, 0.68, 0.6];
@@ -58,20 +61,23 @@ export function buildReveal() {
   // ---- the stage: dark glossy floor panels, a backdrop, brass cradles ----
   g.add(M(new THREE.PlaneGeometry(60, 40), new THREE.MeshStandardMaterial({ map: canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#18224a'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(140,180,240,0.45)'; c.lineWidth = 3; c.strokeRect(0, 0, w, h); }, { repeat: [30, 20] }), roughness: 0.22, metalness: 0.35 }), { rot: [-Math.PI / 2, 0, 0], at: [-2, 0, 0], cast: false }));
   g.add(M(new THREE.PlaneGeometry(60, 20), matte('#0b1024', 1), { at: [-2, 10, -9], cast: false }));
-  for (const x of [-0.15, -2.2]) {
-    const rr = dropR(x, RB, LB);
-    const st = G(M(lathe([[0, 0], [0.4, 0], [0.4, 0.06], [0.3, 0.12], [0.08, 0.16], [0.06, 0.3]], 32), paint('#22346a', { roughness: 0.2 })), M(cyl(0.05, Y - rr - 0.3, 16), brass(0.2), { at: [0, 0.3 + (Y - rr - 0.3) / 2, 0] }), M(new THREE.TorusGeometry(rr + 0.02, 0.025, 8, 40, Math.PI), brass(0.2), { at: [0, Y, -0.0], rot: [0, 0, Math.PI] }));
-    st.position.set(x, 0, -0.06);
-    g.add(st);
-  }
+  // the pedestal: the head sits in a brass ring on a stepped plinth (the drop stands head down, tail up)
+  g.add(G(M(lathe([[0, 0], [0.55, 0], [0.55, 0.06], [0.4, 0.12], [0.14, 0.17], [0.1, 0.24]], 32), paint('#22346a', { roughness: 0.2 })),
+    M(new THREE.TorusGeometry(0.47, 0.028, 8, 40), brass(0.2), { at: [0, HC - 0.3, 0], rot: [Math.PI / 2, 0, 0] }),
+    ...[0, 1, 2].map((i) => { const a = i * 2.094 + 0.5; return M(cyl(0.02, 0.2, 8), brass(0.2), { at: [Math.cos(a) * 0.3, 0.3, Math.sin(a) * 0.3], rot: [Math.sin(a) * 0.5, 0, -Math.cos(a) * 0.5] }); })));
   // spotlight pools and little lamps round the stage edge (dressing)
   for (let i = 0; i < 8; i++) { const x = -4.5 + i * 1.2; g.add(M(cyl(0.06, 0.12, 12), brass(0.25), { at: [x, 0.06, 2.4] }), M(new THREE.SphereGeometry(0.04, 10, 8), glow('#9fd8ff', 3), { at: [x, 0.14, 2.4], cast: false })); }
   g.add(scatter(new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#3a5aa0', transparent: true, opacity: 0.25, depthWrite: false }), 3, (i, d) => { d.position.set([0, -1.6, -3.0][i], 0.005, 0.3); d.scale.setScalar([1.4, 1.2, 1.0][i]); }));
 
   // ---- the drop, cut in half ----
+  const rig = new THREE.Group(); // turns the drop upright: its +x (toward the head) points down
+  rig.position.set(-Y, HC, 0);
+  rig.rotation.z = -Math.PI / 2;
+  rig.userData.floats = true; // held by the brass ring on the pedestal
+  g.add(rig);
   const drop = new THREE.Group();
   drop.position.set(0, Y, 0);
-  g.add(drop);
+  rig.add(drop);
   const shellGeo = dropGeo(RB, LB, 0, { seg: 48, rings: 120, phi0: 0, phi: Math.PI, from: XS });
   const skin = M(shellGeo, glass('#cfeefa', 0.35), { cast: false });
   skin.renderOrder = 3;
@@ -184,9 +190,9 @@ export function buildReveal() {
     ring.scale.setScalar(1 + 0.12 * Math.sin(t * 12));
     // the tail snaps: the tip falls away
     const ts = Math.max(0, t - T_SNAP);
-    tipG.position.set(XS - tipLen / 2 - 0.5 * ts, -2.5 * ts * ts, 0.25 * ts);
+    tipG.position.set(XS - tipLen / 2 + 2.5 * ts * ts, 0.9 * ts, 0.25 * ts); // falls away to the side (drop frame: +x is down)
     tipG.rotation.z = 2.5 * ts;
-    tipG.visible = Y - 2.5 * ts * ts > 0.1;
+    tipG.visible = HC - XS + tipLen / 2 - 2.5 * ts * ts > 0.1;
     // the crack front
     const fx = t < F0 ? -99 : front(t);
     frost.uniforms.uFront.value = fx;
@@ -206,50 +212,53 @@ export function buildReveal() {
   // ---- the scholar who explains it ----
   const hooke = makeStickman({ costume: { kind: 'suit', jacket: '#2a2a34', tie: '#f4efe2', square: '#f4efe2' }, hair: 'bald', glasses: true });
   wig(hooke, '#6a4a30', { length: 1.15 });
-  const hk = cast.add('hooke', hooke, { at: [-2.15, 0, -1.35], yaw: -0.35, face: 'calm' }); // behind the tail, facing us through the glass
-  hk.at(CUT.s6).lookAt([0, Y, 0], { dur: 10 });
-  hk.at(W.hot - 0.25).point([-0.1, Y, 0.0], { hand: 'R', hold: 1.3 }).face('smug');
+  const hk = cast.add('hooke', hooke, { at: [1.05, 0, -0.6], yaw: 0.4, face: 'calm' }); // beside the drop, in front, facing us
+  hk.at(CUT.s6).lookAt(P(0, Y, 0), { dur: 10 });
+  hk.at(W.hot - 0.25).point(P(-0.1, Y, 0), { hand: 'R', hold: 1.3 }).face('smug');
   hk.at(W.inside - 0.1).says(0.8);
-  hk.at(W.shell - 0.3).point([0.35, Y + 0.4, 0.0], { hand: 'R', hold: 1.4 });
-  hk.at(W.tons - 0.2).lookAt([0.6, 1.6, 3.5], { dur: 1.3 }).face('wide');
-  hk.at(W.crack).lookAt([Math.cos(CA) * RB, Y + Math.sin(CA) * RB, 0], { dur: 2 }).face('think');
-  hk.at(W.weak - 0.2).point([XS, Y, 0], { hand: 'R', hold: 1.3 }).lookAt([XS, Y, 0], { dur: 2.2 });
-  hk.at(F0 + 0.3).lookAt(() => [front(F0 + 0.6), Y, 0], { dur: 1.2 }).face('worried');
+  hk.at(W.shell - 0.3).point(P(0.35, Y + 0.4, 0), { hand: 'R', hold: 1.4 });
+  hk.at(W.tons - 0.2).lookAt([0.6, 1.6, 6.5], { dur: 1.3 }).face('wide');
+  hk.at(W.crack).lookAt(P(Math.cos(CA) * RB, Y + Math.sin(CA) * RB, 0), { dur: 2 }).face('think');
+  hk.at(W.weak - 0.2).point(P(XS, Y, 0), { hand: 'R', hold: 1.3 }).lookAt(P(XS, Y, 0), { dur: 2.2 });
+  hk.at(F0 + 0.3).lookAt(() => P(front(F0 + 0.6), Y, 0), { dur: 1.2 }).face('worried');
   hk.at(T_BURST + 0.02).flinch(0.9);
-  hk.at(T_BURST + 0.6).face('shock', 1.2).lookAt([-1, 0.2, 0.5], { dur: 1.2 });
+  hk.at(T_BURST + 0.6).face('shock', 1.2).lookAt([-1, 0.2, 2.5], { dur: 1.2 });
 
   // ---- effects ----
   const sh = shatter(), sp = sparks(), pf = puffs();
   g.add(sh.g, sp.g, pf.g);
-  sh.burst(T_BURST, [XS, Y, 0], { along: [RB - XS, 0, 0], count: 700, size: 0.045, speed: 3.6, life: Infinity, floor: 0.02, gravity: 9.8, dir: [0, 0.6, 1], cone: 1, dust: 12, dustSize: 0.9, seed: 7 });
-  sh.burst(T_BURST + 0.01, [0, Y, 0], { count: 260, size: 0.06, speed: 4.2, life: Infinity, floor: 0.02, gravity: 9.8, dir: [0.5, 0.6, 1], cone: 1, dust: 8, dustSize: 1.1, seed: 8 });
-  sp.burst(T_CRACK, [Math.cos(CA) * RB, Y + Math.sin(CA) * RB, 0.03], { count: 8, speed: 1.2, life: 0.3, gravity: 3, streak: 0.04, width: 0.008, color: ['#ffffff', '#9fd8ff'], seed: 2 });
-  sp.burst(T_SNAP, [XS, Y, 0.03], { count: 16, speed: 2.0, life: 0.4, gravity: 5, streak: 0.04, width: 0.01, color: ['#ffffff', '#ffb0a0'], seed: 3 });
-  pf.burst(T_SNAP, [XS, Y, 0.05], { count: 4, size: 0.2, spread: 0.18, life: 0.6, color: '#e8f2f8', opacity: 0.4, seed: 4, flash: 0.12, flashColor: '#ffffff' });
+  sh.burst(T_BURST, P(XS, Y, 0), { along: [0, -(RB - XS), 0], count: 700, size: 0.045, speed: 3.6, life: Infinity, floor: 0.02, gravity: 9.8, dir: [0, 0.6, 1], cone: 1, dust: 12, dustSize: 0.9, seed: 7 });
+  sh.burst(T_BURST + 0.01, P(0, Y, 0), { count: 260, size: 0.06, speed: 4.2, life: Infinity, floor: 0.02, gravity: 9.8, dir: [0.5, 0.6, 1], cone: 1, dust: 8, dustSize: 1.1, seed: 8 });
+  sp.burst(T_CRACK, P(Math.cos(CA) * RB, Y + Math.sin(CA) * RB, 0.03), { count: 8, speed: 1.2, life: 0.3, gravity: 3, streak: 0.04, width: 0.008, color: ['#ffffff', '#9fd8ff'], seed: 2 });
+  sp.burst(T_SNAP, P(XS, Y, 0.03), { count: 16, speed: 2.0, life: 0.4, gravity: 5, streak: 0.04, width: 0.01, color: ['#ffffff', '#ffb0a0'], seed: 3 });
+  pf.burst(T_SNAP, P(XS, Y, 0.05), { count: 4, size: 0.2, spread: 0.18, life: 0.6, color: '#e8f2f8', opacity: 0.4, seed: 4, flash: 0.12, flashColor: '#ffffff' });
   for (const e of cast.events()) if (e.kind === 'step') pf.burst(e.t, [e.pos[0], 0.03, e.pos[2]], { count: 2, size: 0.14, color: '#8fa0c8', life: 0.5, spread: 0.12, opacity: 0.2 });
   const stars = glint([
-    { at: [0.3, Y + 0.45, 0.02], size: 0.35, t0: CUT.s6 + 0.4 },
-    { at: () => [front(52.6), Y + 0.1, 0.08], size: 0.45, t0: 52.45 },
-    { at: [0.1, Y + 0.3, 0.05], size: 0.9, t0: T_BURST - 0.02, dur: 0.25 },
-    { at: [-1.2, 0.1, 0.8], size: 0.3, t0: 54.2 },
+    { at: P(0.3, Y + 0.45, 0.02), size: 0.35, t0: CUT.s6 + 0.4 },
+    { at: () => P(front(F0 + 0.7), Y + 0.1, 0.08), size: 0.45, t0: F0 + 0.55 },
+    { at: P(0.1, Y + 0.3, 0.05), size: 0.9, t0: T_BURST - 0.02, dur: 0.25 },
+    { at: [-0.9, 0.1, 0.8], size: 0.3, t0: T_BURST + 0.9 },
   ]);
   g.add(stars.g);
   timed.push((t) => { sh.update(t); sp.update(t); pf.update(t); stars.update(t); });
 
+  // One pull-back-and-push flight on the lens axis (the drop stands head down, tail up, the camera in front of it): close on
+  // the head for the core, out and up for the arrows and the stress colours, in on the crack that cannot open, then far
+  // enough out to see head and tail for the weak point, the snap and the crack front racing down to the head.
   const shots = [
-    { name: 'reveal: the squeezed skin, and the crack that races to the head', from: CUT.s6, to: CUT.s7, in: 'flash', mood: STAGE, shadow: 7, hazeD: 0.012,
-      T: [CUT.s6, W.hot, W.shrinks, W.inward, W.tons, W.crack + 0.2, W.tight, W.weak, W.snap + 0.2, 52.4, W.n4000, T_BURST + 0.25, CUT.s7],
-      pos: [[0.5, 1.9, 4.6], [0.3, 1.65, 3.8], [0.0, 1.62, 3.45], [-0.6, 2.1, 4.2], [0.4, 1.75, 3.3], [0.38, 2.05, 2.05], [0.3, 2.0, 1.95], [-2.35, 1.75, 3.3], [-2.3, 1.75, 3.35], [-1.4, 1.9, 3.6], [-0.4, 2.0, 4.0], [0.0, 2.3, 5.0], [0.2, 2.5, 5.6]],
-      look: [[-0.3, 1.2, 0], [-0.15, 1.25, 0], [-0.1, 1.25, 0], [-0.6, 1.25, 0], [0.0, 1.35, 0], [0.18, 1.62, 0], [0.18, 1.62, 0], [-2.75, 1.2, 0], [-2.7, 1.2, 0], [-1.2, 1.25, 0], [-0.3, 1.25, 0], [-0.6, 1.0, 0], [-0.8, 0.8, 0]],
-      fov: [34, 34, 34, 34, 34, 32, 32, 33, 33, 34, 34, 36, 37], focus: [4.65, 3.85, 3.45, 4.25, 3.35, 2.1, 2.0, 2.8, 2.8, 3.65, 4.05, 5.15, 5.85], K: 40, band: 0.06 },
+    { name: 'reveal: the squeezed skin, and the crack that races to the head', from: CUT.s6, to: CUT.s7, in: 'cut', mood: STAGE, shadow: 7, hazeD: 0.012, pace: 'push',
+      T: [CUT.s6, W.hot, W.shrinks, W.inward, W.tons, W.crack + 0.2, W.tight, W.weak, W.cracks, W.n4000, T_BURST + 0.25, CUT.s7],
+      pos: [[0.5, 1.0, 3.7], [0.4, 1.0, 3.3], [0.35, 1.2, 3.6], [0.3, 1.5, 4.6], [0.25, 1.7, 5.4], [0.45, 1.1, 3.9], [0.45, 1.1, 3.8], [0.25, 2.25, 7.8], [0.2, 2.2, 7.4], [0.1, 1.9, 6.2], [0.05, 1.8, 5.6], [0.0, 1.7, 5.2]],
+      look: [[0, 0.85, 0], [0, 0.85, 0], [0, 1.0, 0], [0, 1.3, 0], [0, 1.5, 0], [0.35, 0.8, 0], [0.35, 0.8, 0], [0, 2.15, 0], [0, 2.1, 0], [0, 1.7, 0], [0, 1.5, 0], [0, 1.4, 0]],
+      fov: [34, 32, 33, 34, 34, 28, 28, 34, 34, 34, 34, 34], focus: [3.7, 3.3, 3.6, 4.6, 5.4, 3.9, 3.8, 7.8, 7.4, 6.2, 5.6, 5.2], K: 40, band: 0.06 },
   ];
   const labels = [
-    ['HOT CORE', { at: [-0.25, Y + 0.05, 0.1], from: W.hot, to: W.squeezed - 0.15, size: 0.055, rim: '#ff9a4a' }],
-    ['HARD SHELL', { at: [0.25, Y + 0.72, 0.1], from: W.shell - 0.05, to: W.squeezed - 0.15, size: 0.055, rim: '#7fe4ff' }],
-    ['50 TONS / SQ INCH', { at: [0.05, Y + 0.85, 0.1], from: W.tons, to: W.crack - 0.1, size: 0.058, icon: 'tri', rim: '#f2c54e' }],
-    ["CAN'T OPEN", { at: [Math.cos(CA) * RB + 0.05, Y + Math.sin(CA) * RB + 0.22, 0.1], from: T_CRACK + 0.45, to: W.tail3 - 0.1, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
-    ['WEAK POINT', { at: [XS + 0.1, Y + 0.42, 0.1], from: W.weak, to: F0, size: 0.055, icon: 'dot', rim: '#ff6b5a' }],
-    ['4,000 MPH', { at: (t) => [Math.min(front(Math.min(t, F1)), 0.0) - 0.1, Y + 0.75, 0.1], from: W.n4000, to: CUT.s7 - 0.05, size: 0.07, icon: 'tri', rim: '#f2c54e' }],
+    ['HOT CORE', { at: P(-0.55, Y + 0.05, 0.1), from: W.hot, to: W.shell - 0.12, size: 0.055, rim: '#ff9a4a' }],
+    ['HARD SHELL', { at: P(-0.4, Y + 0.7, 0.1), from: W.shell - 0.05, to: W.squeezed - 0.15, size: 0.055, rim: '#7fe4ff' }],
+    ['50 TONS / SQ INCH', { at: P(-1.2, Y + 0.5, 0.1), from: W.tons, to: W.tons + 0.9, size: 0.058, icon: 'tri', rim: '#f2c54e' }],
+    ["CAN'T OPEN", { at: P(-0.1, Y + 0.75, 0.1), from: T_CRACK + 0.45, to: W.tail3 - 0.1, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
+    ['WEAK POINT', { at: P(XS + 0.1, Y + 0.42, 0.1), from: W.weak, to: F0, size: 0.055, icon: 'dot', rim: '#ff6b5a' }],
+    ['4,000 MPH', { at: (t) => P(Math.min(front(Math.min(t, F1)), 0.0) - 0.1, Y + 0.75, 0.1), from: W.n4000, to: CUT.s7 - 0.05, size: 0.07, icon: 'tri', rim: '#f2c54e' }],
   ];
   return {
     g, cast, shots, labels,

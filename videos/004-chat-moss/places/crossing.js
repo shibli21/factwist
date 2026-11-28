@@ -16,8 +16,10 @@ import timing from '../timing.json';
 
 const { W, CUT } = timing;
 const SUN = sunAt({ ...BOG, hazeD: 0.0055, sat: 1.28 }, 115, 15);
-const V = 4.3, X0 = -13; // m/s, and where the loco is at the cut
-export const locoX = (t) => X0 + V * (t - CUT.s7);
+const V = 4.3, X0 = -9.5; // m/s, and where the loco is at the cut (it enters the still frame from the left about 2 s in)
+// Rocket rolls in and eases to a stop in front of the stand (x = 7.5, about 39.5 s), so it stays in the picture for the two sums
+const T1 = 4.35, DEC = 0.8;
+export const locoX = (t) => { const u = Math.min(t - CUT.s7, T1), d = Math.max(0, u - (T1 - DEC)); return X0 + V * (u - (d * d) / (2 * DEC)); };
 const CAR = -5.55; // the carriage behind the tender
 
 // A person riding on something: posed by hand every frame (they never walk), parented to the vehicle.
@@ -123,7 +125,7 @@ export function buildCrossing() {
     const run = x - X0 + 40;
     LU.roll(run);
     coach.userData.roll(run);
-    const k = Math.max(0, Math.min(1, (t - (W.rocket - 0.1)) / 0.25)) * (t < 40.2 ? 1 : Math.max(0, 1 - (t - 40.2) / 0.3));
+    const k = Math.max(0, Math.min(1, (t - (W.rocket - 0.1)) / 0.25)) * (t < 40.07 ? 1 : Math.max(0, 1 - (t - 40.07) / 0.3));
     steph.pose(t, { face: t > W.rocket - 0.1 ? 'laugh' : 'happy', head: [0.35, -0.05, 0], wave: k, waveHand: 'L' });
     driver.pose(t, { face: 'stern', head: [-0.25, 0, 0], handR: [-0.1, 1.05, 0.5], handL: [0.12, 1.0, 0.45] });
     riders.forEach((rd, i) => rd.pose(t, { face: t > W.across - 0.3 ? 'laugh' : 'happy', head: [(i < 2 ? -0.75 : 0.75), -0.05, 0], wave: i === 1 || i === 3 ? Math.max(0, Math.min(1, (t - W.across + 0.4 + i * 0.1) / 0.3)) : 0, waveHand: i < 2 ? 'R' : 'L' }));
@@ -133,9 +135,9 @@ export function buildCrossing() {
   const chim = smoke({ at: (b) => [locoX(b) + LU.chimney[0], RAIL_Y + LU.chimney[1], 0], rate: 16, life: 3.2, rise: 0.7, drift: [-0.6, -0.4], size: [0.35, 2.6], grow: 0.55, color: ['#f1ede8', '#b8b1ba'], opacity: 0.62, from: CUT.s7 - 4, seed: 8 });
   const valve = smoke({ at: (b) => [locoX(b) + LU.valve[0], RAIL_Y + LU.valve[1], 0], rate: 10, life: 0.9, rise: 1.4, drift: [-0.4, 0], size: [0.1, 0.7], soft: true, color: '#ffffff', opacity: 0.45, from: CUT.s7 - 2, seed: 9 });
   const stars = glint([
-    { at: (t) => [locoX(t) - 0.42, RAIL_Y + 1.95, 0.12], size: 0.7, t0: 35.9, every: 1.9 },
-    { at: (t) => [locoX(t) + 0.12, RAIL_Y + 1.6, 0.46], size: 0.5, t0: 37.5, every: 2.3 },
-    { at: (t) => [locoX(t) + 0.75, RAIL_Y + 0.62, 0.72], size: 0.45, t0: 38.4, every: 2.7 },
+    { at: (t) => [locoX(t) - 0.42, RAIL_Y + 1.95, 0.12], size: 0.7, t0: 35.88, every: 1.9 },
+    { at: (t) => [locoX(t) + 0.12, RAIL_Y + 1.6, 0.46], size: 0.5, t0: 37.47, every: 2.3 },
+    { at: (t) => [locoX(t) + 0.75, RAIL_Y + 0.62, 0.72], size: 0.45, t0: 38.36, every: 2.7 },
   ]);
   const puff = puffs();
   for (let k = 0; k < 22; k++) { const t0 = CUT.s7 + k * 0.38; puff.burst(t0, [locoX(t0) + 0.2, RAIL_Y + 0.9, (k % 2 ? 1 : -1) * 0.95], { count: 2, size: 0.35, color: '#ffffff', life: 0.7, spread: 0.3, opacity: 0.4, rise: 0.4, seed: 70 + k }); }
@@ -143,20 +145,19 @@ export function buildCrossing() {
   timed.push((t) => { chim.update(t); valve.update(t); stars.update(t); puff.update(t); });
 
   // ---- the flight: rides with the train (adjust adds its x), then rises over the moss ----
-  const ride = (t, pos, look) => { const x = locoX(Math.min(t, 40.2)); pos.x += x; look.x += x; };
   const shots = [
     { name: 'crossing: January 1830, Rocket rolls straight across; 270,000 said, 28,000 spent', from: CUT.s7, to: CUT.s8, in: 'flash', mood: SUN, shadow: 22,
-      T: [CUT.s7, W.locomotive, W.rocket + 0.2, W.across, 40.2, W.n28, CUT.s8],
-      pos: [[8.5, 1.05, 6.8], [4.4, 1.5, 5.4], [1.6, 1.75, 5.0], [-2.2, 2.3, 7.2], [1.0, 4.2, 12.5], [7.0, 6.0, 15.5], [8.2, 6.4, 16.0]],
-      look: [[0.4, 1.5, 0], [-0.4, 1.6, 0], [-1.4, 1.55, 0], [-3.4, 1.5, -1.4], [0.5, 1.4, -2.2], [5.0, 0.9, -3], [6.0, 0.8, -3.4]],
-      fov: [32, 30, 30, 32, 34, 34, 34], focus: [8.3, 5.9, 5.2, 7.6, 12.0, 15, 15.4], K: [90, 100, 110, 90, 70, 50, 50], band: 0.04,
-      adjust: ride },
+      // the camera stays by the line and pushes in; Rocket crosses the still frame (it is not chased), then the camera lifts to the two sums
+      T: [CUT.s7, W.rocket + 0.2, 40.07, W.n28, CUT.s8],
+      pos: [[3.2, 1.35, 8.6], [3.4, 1.4, 6.6], [4.6, 1.6, 7.0], [7.0, 3.0, 9.0], [7.2, 3.2, 8.4]],
+      look: [[3.0, 1.6, 0], [3.0, 1.6, 0], [5.0, 1.7, 0], [6.8, 2.4, -1], [7.0, 2.4, -1]],
+      fov: [36, 36, 44, 42, 42], focus: [8.6, 6.6, 7.0, 9.5, 8.8], K: [90, 100, 110, 70, 70], pace: 'push', band: 0.04 },
   ];
   const labels = [
-    ['JANUARY 1830', { at: (t) => [locoX(t) + 1.6, RAIL_Y + 4.3, 0], from: W.january, to: W.rocket - 0.1, size: 0.06 }],
-    ['ROCKET', { at: (t) => [locoX(t) + 0.2, RAIL_Y + 3.0, 0.4], from: W.rocket, to: W.across - 0.2, size: 0.05, icon: 'tri' }],
-    ['GILES: £270,000', { at: [locoX(40.2) + 3.0, 4.6, -3.0], from: W.n270, to: W.n28 - 0.1, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
-    ['ACTUAL: £28,000', { at: [locoX(40.2) + 5.5, 3.6, -3.0], from: W.n28, to: CUT.s8 - 0.05, size: 0.064, icon: 'tick', rim: '#49d67c' }],
+    ['JANUARY 1830', { at: [3.0, RAIL_Y + 3.1, 0], from: W.january, to: W.rocket - 0.1, size: 0.06 }],
+    ['ROCKET', { at: (t) => [locoX(t) + 0.2, RAIL_Y + 2.5, 0.4], from: W.rocket, to: W.across - 0.2, size: 0.062, icon: 'tri' }],
+    ['GILES: £270,000', { at: [6.3, 3.9, -1.5], from: W.n270, to: W.n28 - 0.1, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
+    ['ACTUAL: £28,000', { at: [7.7, 3.2, -1.5], from: W.n28, to: CUT.s8 - 0.05, size: 0.064, icon: 'tick', rim: '#49d67c' }],
   ];
   return {
     g, cast, shots, labels,

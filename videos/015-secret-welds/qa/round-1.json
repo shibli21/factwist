@@ -1,0 +1,279 @@
+{
+  "video": "015-secret-welds",
+  "round": 1,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 158,
+  "attempt": 1,
+  "audio_notes": "Clear, lively Fenrir narration with accurate pronunciation including LeMessurier. Suspense music stays audible under the voice and fades cleanly at the end. Welding sparks, fan wind, tower thud, and whip swishes land on beat; mix is well balanced.",
+  "flights": [
+    {
+      "enhancements": [
+        "Widen the end of the pull-back (fov 48 or pull back 0.4 m further) so the foreground bankers on both sides keep their full faces inside the frame.",
+        "Add a subtle glass reflection and a tiny desk lamp highlight on the skyscraper model's aluminum fins.",
+        "Have the foreground banker on the right lean back slightly at 2.2 s so he does not partially block the model's base at 0.0-1.5 s."
+      ],
+      "flight": "s1",
+      "note": "Strong hook and expression shift on LeMessurier, but the foreground bankers' faces are clipped by the left and right edges at 3.0-3.5 s.",
+      "scene_prompt": "Boardroom in cool daylight. Camera starts close on LeMessurier (grey hair, glasses, blue suit, red tie) at the head of the long mahogany table with the 1:294 Citicorp Center model to his right, keeping the nearest banker's head clear of the model base. On 'could blow over' (2.0 s), LeMessurier's brow shifts to worry with a sweat drop as the model rocks gently on its baseboard; the camera pushes smoothly back and up the table, widening slightly so all five seated bankers down both sides remain fully inside the frame with unclipped faces as they gasp on 'storm' (3.2 s). Depth: bankers' shoulders and water jug near, LeMessurier and model middle, Manhattan window wall and CITICORP brass letters back. Sound: subtle wind creak on the model rock, soft boardroom gasp on 'storm'.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Re-stage the 11.8-13.5 s leg to look directly at the granite church corner with its copper roof, gold cross, stained-glass slit, and ST PETER'S CHURCH sign instead of a blank grey side wall.",
+        "Turn the phone booth 45 degrees toward the sidewalk and move the trash can back so the student's profile and pointing hand are clearly visible through the glass at 14.0-15.2 s.",
+        "Lower the NOT THE CORNERS pill anchor by 15% of frame height at 10.8-11.5 s so it sits cleanly below the top border."
+      ],
+      "flight": "s2",
+      "note": "Fails to show the church at 12.0-13.0 s (blocked by a blank grey wall and tree), clips the NOT THE CORNERS pill at the top edge, and shows only the back of the student's head in the phone booth.",
+      "scene_prompt": "Clear morning on Lexington Ave. Continuous push north along the east face of Citicorp Center: start wide on the tower on its four nine-storey stilts with NEW YORK 1978 pill at 4.5 s (lower-right, clear of captions). Push past the east stilt (9 STOREYS pill at 8.0 s, clear of the red flag) and tilt up to the cantilevered north-east corner (NOT THE CORNERS pill at 10.8 s, anchored 15% below the top edge). On 'because a church kept one corner of the block' (11.8-13.5 s), angle the push across the plaza directly onto the granite St. Peter's Church tucked under the corner, clearly framing its copper roof, gold cross, stained-glass slit, and ST PETER'S CHURCH sign. Continue to the 54th St corner phone booth angled 45 degrees toward the camera (no foreground trash can blocking it), showing the student in an orange sweater and glasses in clear profile on the phone, pointing up at the tower on 'questioned' (14.4 s), then whip-pan right at 15.5 s. Sound: city traffic ambience, phone ring/click, whip swish at 15.5 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Pin a second sheet labeled BOLTED (showing red bolt dots on the joint) on the left side of the corkboard easel beside the WELDED sheet so both drawings are visible at 20.5-22.5 s.",
+        "Keep the camera slightly wider or further back during the easel pan (19.8-23.0 s) so LeMessurier's full face stays in frame as he points at both sheets.",
+        "Add a brief pencil-tap sound when he works the calculator at 19.0 s."
+      ],
+      "flight": "s3",
+      "note": "Great fan test and tower tip, but the easel lacks the BOLTED sheet (leaving empty corkboard under the X BOLTED pill) and LeMessurier's face is clipped at the right edge at 20.0 s and 22.5 s.",
+      "scene_prompt": "Warm afternoon office with desk lamp glow and Manhattan ribbon-window backdrop. Start on LeMessurier at his desk on the phone, patting the desk model confidently on 'sure it was safe' (17.5 s), nameplate W. LEMESSURIER legible in foreground. He hangs up, scribbles and taps the calculator on 'ran the sums again' (18.8 s). Camera pushes slightly back and slides left to frame both the corkboard easel and LeMessurier's full face without clipping at the right edge: the easel holds two side-by-side sheets—a builder's sheet labeled BOLTED on the left and his own drawing labeled WELDED on the right. He points to the left sheet on 'bolted' (21.5 s, X BOLTED pill) and the right sheet on 'welded' (22.4 s, DRAWN: WELDED pill). Camera returns to the desk as he switches on the brass desk fan on 'By his numbers' (24.2 s, BY HIS NUMBERS pill). The model vibrates, its stilt pops with sparks on 'tear them apart' (26.2 s), and it topples into his hand on 'bring the tower down' (27.1 s). Sound: phone hangup, calculator taps, fan whirr, spark crackle, soft thud.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Angle the camera from the front-quarter of the table (rather than behind him) so LeMessurier walks toward/across the frame and his determined face stays visible on 'Instead, he told the bank himself' (28.6-30.0 s).",
+        "Keep the nearest seated banker slightly lower or further left so he does not obscure LeMessurier when he sets the folder down."
+      ],
+      "flight": "s4",
+      "note": "Shows the back of LeMessurier's head at 29.0 s and obscures him behind a seated banker at 29.5 s during a key emotional beat.",
+      "scene_prompt": "Boardroom in cool daylight, angled from the front-quarter of the table so LeMessurier's face is visible throughout. At 27.8 s he stands near the table's corner holding a blue folder, eyes cast down on 'He could have kept quiet'. On 'Instead, he told the bank himself' (28.6-30.0 s), he walks along the far side of the table toward its head in three-quarter profile toward the camera (never turning his back), seated bankers in the foreground watching him, and sets the folder firmly on the table on 'himself' (29.8 s), triggering the single 0.3 s white flash transition at 30.0 s. Sound: soft footsteps, firm folder thud, flash whoosh.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Give the second welder walking past at 32.5-34.0 s a focused, serious expression instead of a wide grin to match the secret emergency mood.",
+        "Add faint rising smoke wisps above the welding enclosure."
+      ],
+      "flight": "s5",
+      "note": "Strong night lighting, clear 8 PM TO 4 AM label, energetic welding sparks, and smooth depth staging with the second welder entering.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Lower the TOLD: \"STRENGTHENING\" pill anchor by 15% of frame height so it sits cleanly below the top border at 35.5-36.5 s.",
+        "Pull the camera 0.3 m further back as the tenant turns at 36.0-36.7 s so her full face stays inside the right edge of the frame."
+      ],
+      "flight": "s6",
+      "note": "Clear notice board and morning shift, but the TOLD: \"STRENGTHENING\" pill is clipped at the top edge and the tenant's face is clipped on the right edge at 36.5 s.",
+      "scene_prompt": "Office floor in bright morning daylight. Start on the closed plywood enclosure bearing the bold printed sign NOTICE: WIND BRACING BEING STRENGTHENED / MANAGEMENT, with the TOLD: \"STRENGTHENING\" pill anchored cleanly 15% below the top edge at 35.4 s. A tenant in a red sweater holding a coffee mug steps back and turns toward the camera in three-quarter profile with a puzzled shrug on 'being strengthened' (36.2 s), framed 0.3 m wider so her full face remains inside the right frame edge. Background shows desks with a second worker typing by the daylight skyline window before a fast whip-pan at 37.0 s. Sound: office typing ambience, mug clink, whip swish at 37.0 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Position LeMessurier and the official in three-quarter profile on either side of the table from 37.5-41.0 s so their faces and worried expressions are visible instead of the backs of their heads.",
+        "Widen the framing slightly at 44.5-45.3 s so LeMessurier's full face stays inside the left edge as the official cheers.",
+        "End the OUT TO SEA pill 0.2 s earlier (by 45.3 s) so it does not bleed onto the s8 x-ray tower cut."
+      ],
+      "flight": "s7",
+      "note": "Map and evacuation ring read very well, but both characters show only the backs of their heads for 3.5 s (37.5-40.5 s), LeMessurier's face is clipped at 45.0 s, and OUT TO SEA bleeds into s8.",
+      "scene_prompt": "Cool storm-watch room with chequered lino, EAST COAST 1978 wall map in back, and city-block evacuation table in middle. Stage LeMessurier (left) and the official (right) in three-quarter profile flanking the table—never with their backs to the camera—watching the red HURRICANE ELLA marker climb the dashed coastal line (37.5-40.0 s, HURRICANE ELLA pill). On 'unfinished' (40.5 s, X REPAIRS UNFINISHED pill), they lean toward the table; on 'empty the tower and the streets around it' (41.5-43.5 s, EVACUATION PLAN pill), a red evacuation ring widens around the miniature tower as tiny figures move outward and the official points. On 'turned out to sea' (44.3 s), the storm marker hooks right into the Atlantic; widen slightly so LeMessurier's full face (left) and the cheering official (right) stay unclipped. Remove the OUT TO SEA pill cleanly by 45.3 s before the cut. Sound: low room hum, radar ping, relief exhale/chime on 'out to sea'.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Lower the +160% ON THE BOLTS pill (51.0-52.5 s) and 200+ JOINTS pill (55.0 s) by 15% of frame height so they never touch or clip the top border.",
+        "Keep the glowing blue-and-orange x-ray tower centered above the foreground steel joint during the weld close-up."
+      ],
+      "flight": "s8",
+      "note": "Excellent x-ray mechanism reveal and steel plate welding animation, marred only by top-edge clipping on the +160% ON THE BOLTS and 200+ JOINTS pills.",
+      "scene_prompt": "Dark blue-grid x-ray stage. Start on the glowing cyan-and-orange x-ray Citicorp tower on its turntable as red wind arrows push two adjacent walls at once (46.5-49.0 s; WIND ON A CORNER, TWO WALLS AT ONCE pills). On 'By his sums' (49.2 s, BY HIS SUMS pill), push smoothly down onto the foreground steel I-beam joint with 8 glowing red bolts; anchor the +160% ON THE BOLTS pill 15% below the top edge (51.0-52.5 s) so it stays completely unclipped. On 'So steel plates were welded' (53.0 s, 2-INCH STEEL PLATE pill), two-inch steel plates slide onto both sides of the joint and weld shut in bright sparks. Pull slightly back as the full x-ray tower glows bright gold, anchoring 200+ JOINTS cleanly below the top edge (55.0 s). Sound: wind whoosh, metallic bolt creak, welding crackle.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Delay or remove the red car at 56.0 s so the newsstand man and NO PAPERS / STRIKE sign are unobstructed from the first frame.",
+        "Keep the pull-back and tilt-up centered along the street/plaza line so no foreground building slides across the lens at 59.5-60.0 s.",
+        "Lower the HIDDEN UNTIL 1995 pill by 12% of frame height so it sits cleanly below the top-left border."
+      ],
+      "flight": "s9",
+      "note": "A red car blocks the newsstand right at 56.0 s, and a foreground building slides in front of the camera at 59.5-60.0 s, hiding the tower on the final beat.",
+      "scene_prompt": "Golden-hour Manhattan street. Start clearly on the newsstand with NO PAPERS / STRIKE sign and the mustachioed newsstand man shrugging on 'The newspapers were on strike' (56.0-57.0 s, X ON STRIKE pill), with no foreground car crossing in front of the stand. On 'The full story stayed hidden for seventeen years' (57.2-60.0 s), execute a smooth pull-back and upward tilt along the open plaza axis so the golden-lit Citicorp Center tower and its stilts remain completely unobstructed in frame all the way to 60.33 s (no foreground building sliding across the lens). Anchor HIDDEN UNTIL 1995 pill 12% below the top-left edge. Sound: soft street ambience, music bed fading smoothly in the last second.",
+      "score": 3
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s5",
+      "idea": "Show a wall clock inside the night floor reading 11:30 PM (and 9:00 AM in s6) to reinforce the secret overnight shift visually."
+    },
+    {
+      "flight": "s8",
+      "idea": "Add subtle pulsing stress lines radiating from the red bolts at 51-52 s to emphasize the 160% tension increase."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r1-1",
+      "category": "acting",
+      "end_s": 3.5,
+      "fix": "Widen the boardroom pull-back (fov 48 or pull back 0.4 m further) from 2.5 to 3.85 s so the foreground bankers on the left and right keep their full faces inside the frame.",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "Foreground bankers' faces are clipped by the left and right frame edges during the pull-back at 3.0-3.5 s.",
+      "severity": "medium",
+      "time_s": 3
+    },
+    {
+      "id": "r1-2",
+      "category": "labels",
+      "end_s": 11.5,
+      "fix": "Lower the NOT THE CORNERS pill anchor by 15% of frame height at 10.8-11.5 s so it sits cleanly below the top-left border.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "NOT THE CORNERS pill label is jammed against and clipped at the top-left edge at 11.0 s.",
+      "severity": "medium",
+      "time_s": 11
+    },
+    {
+      "id": "r1-3",
+      "category": "story",
+      "end_s": 13.2,
+      "fix": "Re-aim the street push between 11.8 and 13.5 s onto the granite church under the corner so its copper roof, cross, stained-glass slit, and ST PETER'S CHURCH sign are clearly visible instead of a blank grey wall and tree.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The church beat at 12.0-13.0 s fails to show a recognizable church; the camera faces a blank grey side wall and a tree while the narration says a church kept one corner of the block.",
+      "severity": "high",
+      "time_s": 12
+    },
+    {
+      "id": "r1-4",
+      "category": "picture",
+      "end_s": 15.3,
+      "fix": "Rotate the phone booth 45 degrees toward the sidewalk and move the foreground trash can out of the shot at 14.0-15.3 s so the student's face/profile and pointing gesture are visible through the glass.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The student questioning the design at 14.0-15.2 s is seen only from the back of the head through tinted phone-booth glass behind a foreground trash can.",
+      "severity": "medium",
+      "time_s": 14
+    },
+    {
+      "id": "r1-5",
+      "category": "story",
+      "end_s": 22.5,
+      "fix": "Add a second drawing sheet labeled BOLTED (with red bolt dots) on the left side of the corkboard easel beside the WELDED sheet at 20.5-22.5 s so both sheets exist when X BOLTED and DRAWN: WELDED appear.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "The corkboard easel only shows the WELDED sheet at 20.5-22.5 s; the BOLTED builder sheet is missing, leaving blank corkboard behind the X BOLTED pill.",
+      "severity": "medium",
+      "time_s": 21
+    },
+    {
+      "id": "r1-6",
+      "category": "picture",
+      "end_s": 22.8,
+      "fix": "Widen or pull back the camera 0.4 m during the easel pan (19.8-23.0 s) so LeMessurier's full face remains inside the right edge of the frame.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "LeMessurier's face is sliced in half by the right frame edge at 20.0 s and 22.5 s during the pan to the easel.",
+      "severity": "medium",
+      "time_s": 22.5
+    },
+    {
+      "id": "r1-7",
+      "category": "picture",
+      "end_s": 29.8,
+      "fix": "Move the s4 camera to the front-quarter of the table so LeMessurier walks in three-quarter profile toward the camera (28.6-30.0 s) and is not blocked behind the seated banker.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "Shows the back of LeMessurier's head at 29.0 s and obscures him behind a seated banker at 29.5 s on 'Instead, he told the bank himself'.",
+      "severity": "medium",
+      "time_s": 29
+    },
+    {
+      "id": "r1-8",
+      "category": "labels",
+      "end_s": 36.5,
+      "fix": "Lower the TOLD: \"STRENGTHENING\" pill anchor by 15% of frame height at 35.4-36.5 s so it is not clipped at the top edge.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "TOLD: \"STRENGTHENING\" pill label is placed too high and clipped at the top edge at 35.5-36.5 s.",
+      "severity": "medium",
+      "time_s": 36
+    },
+    {
+      "id": "r1-9",
+      "category": "picture",
+      "end_s": 36.8,
+      "fix": "Pull the s6 camera 0.3 m further back at 36.0-36.8 s so the tenant's full face stays inside the right edge when she turns and shrugs.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "The tenant's face is clipped by the right edge of the frame at 36.5 s.",
+      "severity": "medium",
+      "time_s": 36.5
+    },
+    {
+      "id": "r1-10",
+      "category": "picture",
+      "end_s": 45.2,
+      "fix": "Stage LeMessurier and the official in three-quarter profile on either side of the table from 37.5-41.0 s, and widen slightly at 44.5-45.3 s so LeMessurier's face is not clipped on the left edge.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "Both LeMessurier and the official show only the backs of their heads for 3.5 s (37.5-40.5 s), and LeMessurier's face is clipped by the left edge at 45.0 s.",
+      "severity": "medium",
+      "time_s": 38
+    },
+    {
+      "id": "r1-11",
+      "category": "sync",
+      "end_s": 45.7,
+      "fix": "End the OUT TO SEA pill at 45.3 s so it clears before the cut to s8 at 45.51 s.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "The OUT TO SEA pill bleeds onto the start of the s8 x-ray tower cut at 45.5 s.",
+      "severity": "low",
+      "time_s": 45.5
+    },
+    {
+      "id": "r1-12",
+      "category": "labels",
+      "end_s": 55.2,
+      "fix": "Lower the +160% ON THE BOLTS pill (51.0-52.5 s) and 200+ JOINTS pill (55.0 s) by 15% of frame height so they sit cleanly below the top border.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "+160% ON THE BOLTS (51.0-52.5 s) and 200+ JOINTS (55.0 s) pills are jammed against and clipped at the top edge of the frame.",
+      "severity": "medium",
+      "time_s": 51.5
+    },
+    {
+      "id": "r1-13",
+      "category": "picture",
+      "end_s": 56.4,
+      "fix": "Delay or remove the passing red car at 55.9-56.4 s so the newsstand man and NO PAPERS / STRIKE sign are unobstructed at the start of s9.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "A passing red car blocks the newsstand man and the NO PAPERS / STRIKE sign right as s9 opens at 56.0 s.",
+      "severity": "medium",
+      "time_s": 56
+    },
+    {
+      "id": "r1-14",
+      "category": "camera",
+      "end_s": 60.3,
+      "fix": "Keep the s9 pull-back and tilt-up centered along the open plaza axis from 57.5 to 60.33 s so no foreground building slides across the lens at 59.5-60.0 s.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "A foreground building wall slides across the camera at 59.5-60.0 s, obscuring the Citicorp Center tower on the final beat ('seventeen years').",
+      "severity": "high",
+      "time_s": 59.5
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "He told a bank that its brand-new skyscraper could blow over in a storm.",
+    "last_sentence_heard": "The full story stayed hidden for seventeen years.",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1; shows LeMessurier in a dark blue suit, red tie, glasses, and stern expression behind a boardroom table with the skyscraper desk model to his right, a blurred banker head in the bottom-right foreground, and the caption \"He told\"."
+  },
+  "summary": "Strong narration, mix, and x-ray reveal, but a missing church view (12 s), missing bolted drawing (21 s), clipped or hidden faces, top-edge clipped pills, and a final building occlusion (59.5 s) need fixes.",
+  "verdict": "fix"
+}

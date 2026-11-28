@@ -38,7 +38,7 @@ for i, cut in enumerate(("s2", "s4", "s5", "s6")):
 # Flight 1: the two medals go into the acid (lab.js DROP = W.two - 0.05, W.medals + 0.05; they reach the surface
 # about 0.26 s later and the bottom about 0.42 s later)
 for d in (W["two"] - 0.05, W["medals"] + 0.05):
-    m.place(LIB / "rubberduck-water-40/splash_02.ogg", d + 0.26, -14, align="onset", note="medal enters the acid")
+    m.place(LIB / "rubberduck-water-40/splash_02.ogg", d + 0.26, -10, align="onset", note="medal enters the acid")
     m.place(UI / "glass_002.ogg", d + 0.42, -16, note="medal settles on the glass")
 
 # Flight 2: the labels
@@ -66,6 +66,7 @@ m.place(UI / "confirmation_002.ogg", W["onlyLiquid"], -15, note="ONLY LIQUID lab
 m.place(UI / "glass_004.ogg", W["see"] + 0.2, -12, note="flask set on the shelf")
 
 # Flight 7: the search (lab.js: drawer at CUT.s7 - 0.6, papers at CUT.s7 + 0.9, again at W.solution + 0.2)
+m.place(UI / "drop_003.ogg", CUT["s7"] + 0.15, -15, note="DECEMBER 1943 label")
 m.place(RPG / "doorOpen_1.ogg", CUT["s7"] + 0.05, -18, note="drawer pulled open")
 m.place(RPG / "bookFlip1.ogg", CUT["s7"] + 1.0, -14, note="papers searched")
 m.place(RPG / "bookFlip3.ogg", CUT["s7"] + 1.7, -15, note="papers searched")
@@ -92,3 +93,4 @@ m.place(UI / "glass_006.ogg", W["struck"] + 0.2, -15, note="glint on the new med
 m.place(LIB / "expl0it3r-applause/applause-clapping-church-crowd-immersive.wav", CUT["s10"], -24, fade_in=0.4, fade_out=0.8, length=LENGTH - CUT["s10"], note="applause in the hall")
 m.place(UI / "drop_001.ogg", W["y1952"], -15, note="1952 label")
 m.place(UI / "confirmation_003.ogg", W["sameGold"], -13, note="SAME GOLD label and glint")
+m.place(UI / "glass_006.ogg", W["sameGold"] + 0.05, -12, note="glint chime on the medal")

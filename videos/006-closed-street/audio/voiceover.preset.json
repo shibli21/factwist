@@ -14,6 +14,7 @@
     },
     "measured": "008 v2: 189 Hz median, 179 Hz spread, 217 wpm, 62.3 s for 224 words",
     "reference": "videos/008-rat-tails/audio/voiceover.v2.raw.wav",
-    "reference_direction": "Read this aloud as a fast, high-energy young American YouTube Shorts storyteller: bright, punchy and playful, with big expressive pitch swings and no pauses between sentences. Use a gruff, amused old-man voice for the rat catcher's line. Say only the story:"
+    "reference_direction": "Read this aloud as a fast, high-energy young American YouTube Shorts storyteller: bright, punchy and playful, with big expressive pitch swings and no pauses between sentences. Use a gruff, amused old-man voice for the rat catcher's line. Say only the story:",
+    "max_wpm": 222.0
   }
 }

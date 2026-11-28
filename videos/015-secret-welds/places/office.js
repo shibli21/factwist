@@ -34,8 +34,8 @@ export const ROOM_MOOD = {
 const TOP = 0.85, DESK = { x: 0, z: -1.0, w: 2.1, d: 1.0 };
 const SEAT = [0, 0, -1.72];
 const MODEL = { x: 0.62, z: -0.92, s: 0.0034 }; // the desk model of the tower: 0.74 m tall
-const FAN = [1.18, TOP, -0.62];
-const EASEL = [-1.0, 0, -1.9]; // the easel with the two drawings, to his right
+const FAN = [0.92, TOP, -0.62]; // on the desk (its edge is at x = 1.05)
+const EASEL = [-1.35, 0, -1.95]; // the easel with the two drawings, to his right
 const CRADLE = [-0.78, TOP + 0.16, -0.86];
 // times
 const T_HANG = W.again - 1.45; // he puts the phone down
@@ -125,7 +125,7 @@ export function buildOffice() {
   // the two sheets
   // the two drawings pinned side by side on an easel to his right: the builder's (BOLTED) and his own (WELDED)
   const easel = F.easel({ w: 1.0, h: 1.3, bottom: 0.75 });
-  at(easel, EASEL[0], 0, EASEL[2], 0.5);
+  at(easel, EASEL[0], 0, EASEL[2], 0.35);
   g.add(easel);
   const brd = easel.userData.board;
   const sheetB = F.card(drawingTex('bolted'), 0.46, 0.345, { rough: 0.8 }), sheetA = F.card(drawingTex('welded'), 0.46, 0.345, { rough: 0.8 });
@@ -252,17 +252,17 @@ export function buildOffice() {
 
   const shots = [{
     // ONE flight: on the phone with the model, over the pad, down over the two sheets, back out to the fan and the model
-    name: 'office: sure it was safe; the sums; bolted, not welded; the model goes over', from: CUT.s3, to: CUT.s4, in: 'whip', dir: 1,
+    name: 'office: sure it was safe; the sums; bolted, not welded; the model goes over', from: CUT.s3, to: CUT.s4, in: 'whip', pace: 'push', dir: 1,
     mood: ROOM_MOOD, shadow: 5, hazeD: 0.012, band: 0.04,
-    T: [CUT.s3, W.safe, T_HANG + 0.4, W.again, W.learned + 0.3, W.bolted, W.welded + 0.3, W.drawn + 0.25, T_FAN + 0.2, T_POP[0], T_TIP + 0.2, CUT.s4],
-    pos: [[1.0, 1.45, 2.4], [0.75, 1.45, 2.0], [0.35, 1.75, 1.95], [0.05, 1.85, 1.7], [-0.05, 1.55, 1.9], [-0.15, 1.55, 1.85], [-0.2, 1.55, 1.85], [0.35, 1.95, 1.6], [1.45, 1.55, 1.95], [1.55, 1.5, 1.9], [1.5, 1.5, 1.95], [1.4, 1.5, 2.15]],
-    look: [[0.15, 1.12, -1.2], [0.2, 1.1, -1.15], [-0.1, 1.0, -1.2], [-0.15, 0.97, -1.2], [-0.5, 1.25, -1.5], [-0.55, 1.25, -1.5], [-0.5, 1.25, -1.5], [0.1, 1.05, -1.2], [0.25, 1.15, -1.1], [0.25, 1.15, -1.1], [0.2, 1.15, -1.15], [0.2, 1.15, -1.2]],
-    fov: [36, 34, 36, 36, 42, 42, 42, 38, 38, 37, 38, 38],
+    T: [CUT.s3, W.safe, W.ran, W.again + 0.3, W.learned + 0.4, W.bolted, W.welded + 0.3, W.drawn + 0.25, T_FAN + 0.2, T_POP[0], T_TIP + 0.2, CUT.s4],
+    pos: [[1.0, 1.45, 2.4], [0.75, 1.45, 2.0], [0.35, 1.75, 1.95], [0.05, 1.85, 1.7], [-0.3, 1.55, 1.8], [-0.4, 1.55, 1.75], [-0.2, 1.58, 1.8], [0.5, 1.7, 1.75], [1.35, 1.55, 1.9], [1.5, 1.5, 1.85], [1.5, 1.5, 1.95], [1.4, 1.5, 2.15]],
+    look: [[0.15, 1.12, -1.2], [0.2, 1.1, -1.15], [-0.1, 1.0, -1.2], [-0.15, 0.97, -1.2], [-0.4, 1.3, -1.4], [-0.45, 1.3, -1.4], [-0.3, 1.2, -1.35], [0.2, 1.1, -1.25], [0.25, 1.15, -1.1], [0.25, 1.15, -1.1], [0.2, 1.15, -1.15], [0.2, 1.15, -1.2]],
+    fov: [36, 34, 36, 36, 50, 50, 50, 42, 38, 37, 38, 38],
     focus: [3.85, 3.4, 3.3, 3.1, 3.45, 3.4, 3.4, 3.1, 3.4, 3.45, 3.5, 3.7], K: 50,
   }];
   const labels = [
     ['BOLTED', { at: [SB[0] + 0.15, SB[1] + 0.3, SB[2] + 0.05], from: W.bolted, to: W.drawn + 0.4, icon: 'x', rim: '#ff6b5a', size: 0.05 }],
-    ['DRAWN: WELDED', { at: [SA[0], SA[1] - 0.33, SA[2] + 0.05], from: W.welded, to: W.drawn + 0.4, icon: 'tick', size: 0.045 }],
+    ['DRAWN: WELDED', { at: [SA[0] - 0.3, SA[1] - 0.33, SA[2] + 0.05], from: W.welded, to: W.drawn + 0.4, icon: 'tick', size: 0.045 }],
     ['BY HIS NUMBERS', { at: [MODEL.x + 0.1, TOP + 0.95, MODEL.z], from: W.numbers - 0.05, to: W.tear, size: 0.042 }],
   ];
   return {

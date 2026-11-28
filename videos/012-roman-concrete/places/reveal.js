@@ -165,7 +165,7 @@ export function buildReveal() {
   });
 
   // ---- Masic beside the block ----
-  const ma = cast.add('masic', makeStickman({ costume: { kind: 'labcoat', shirt: '#8fb3d9', tie: '#3d4a66' }, hair: 'side', hairColor: '#2b2420' }), { at: [2.45, PL, 1.55], yaw: -0.6, face: 'calm' });
+  const ma = cast.add('masic', makeStickman({ costume: { kind: 'labcoat', shirt: '#8fb3d9', tie: '#3d4a66' }, hair: 'side', hairColor: '#2b2420' }), { at: [1.9, PL, 1.55], yaw: -0.6, face: 'calm' });
   ma.at(CUT.s8).lookAt([0.3, PL + 4.5, FACE], { dur: 1.2 });
   ma.at(W.crack - 0.1).point([0.2, PL + 3.5, FACE], { hand: 'R', hold: 1.4 });
   ma.at(W.lump).lookAt([LUMP[0], LUMP[1], FACE], { dur: 3 });
@@ -176,11 +176,13 @@ export function buildReveal() {
   timed.push((t) => stars.update(t));
 
   const shots = [
-    { name: 'reveal: the crack, the water, the lime, the plug', from: CUT.s8, to: CUT.s9, in: 'flash', mood: STAGE, shadow: 8, hazeD: 0.01,
+    // depth plan: the cut face is one flat plane facing the lens, the crack runs from its top down into the lump; one
+    // straight push in on the axis (x 0 to 0.8), sinking with the crack, then easing back a hair on "gap" (no orbit)
+    { name: 'reveal: the crack, the water, the lime, the plug', from: CUT.s8, to: CUT.s9, in: 'cut', mood: STAGE, shadow: 8, hazeD: 0.01,
       T: [CUT.s8, W.crack + 0.25, W.lump + 0.1, W.dissolves, W.hardens, W.gap, CUT.s9],
-      pos: [[4.6, 3.6, 14.8], [2.8, 4.4, 9.6], [-0.9, 3.1, 6.6], [-1.5, 2.7, 5.3], [-0.4, 2.5, 5.2], [1.4, 2.7, 6.3], [2.0, 2.8, 6.6]],
-      look: [[0.6, 2.8, 0.6], [0.2, 3.9, FACE], [0.05, 2.5, FACE], [0.05, 2.2, FACE], [0.05, 2.1, FACE], [0.1, 2.2, FACE], [0.15, 2.3, FACE]],
-      fov: [36, 34, 34, 32, 32, 34, 34], focus: [15.3, 9.3, 6.0, 4.8, 4.4, 5.8, 6.3], K: 60, band: 0.06 },
+      pos: [[1.3, 4.2, 15.4], [0.9, 3.9, 10.6], [0.6, 3.2, 8.0], [0.4, 2.8, 6.7], [0.3, 2.65, 6.2], [0.4, 2.7, 6.5], [0.5, 2.75, 6.7]],
+      look: [[0.4, 3.0, 0.6], [0.2, 3.7, FACE], [0.05, 2.5, FACE], [0.05, 2.2, FACE], [0.05, 2.1, FACE], [0.1, 2.2, FACE], [0.15, 2.3, FACE]],
+      fov: [36, 36, 38, 38, 38, 38, 38], focus: [16.2, 11.4, 8.7, 7.4, 6.8, 7.1, 7.3], K: 60, pace: 'push', band: 0.06 },
   ];
   const labels = [
     ['INSIDE ROMAN CONCRETE', { at: [0.2, PL + BH + 0.6, 0.5], from: CUT.s8 + 0.15, to: W.crack - 0.05, rim: '#7fc4f0', size: 0.042 }],

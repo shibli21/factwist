@@ -21,7 +21,7 @@ export const OFFICE = { ...MOOD.ROOM, sunDir: dir(200, 26), sun: '#ffd8a4', sunI
 
 const TX = -0.3, TZ = -0.5, TH = 0.86;            // the model table: centre and top height
 const ZM = 0, ZN = -0.36, ZS = 0.36, JX = -0.86;    // model streets (table-local z) and the junction (x)
-const CLOSE = 11.5;                                 // cars after this turn off; the barrier lands at about 12.2
+const CLOSE = 11.53;                                 // cars after this turn off; the barrier lands at about 12.2
 const SC = 0.05;                                    // model cars, 18 cm long
 
 function modelCity() {
@@ -79,7 +79,7 @@ export function buildOffice() {
 
   // ---- the model's cars, simulated once ----
   const mx = (x) => x, LEN = 3.6 * SC;
-  const main = (t) => 0.32, side = (t) => 0.26 + (0.05 - 0.26) * sm((t - 12.9) / 1.2);
+  const main = (t) => 0.32, side = (t) => 0.26 + (0.05 - 0.26) * sm((t - 12.93) / 1.2);
   const lanes = {
     M1: { pts: [[-1.32, ZM + 0.02], [JX, ZM + 0.02]], speed: main },
     M2: { pts: [[JX, ZM + 0.02], [1.32, ZM + 0.02]], speed: main },
@@ -182,16 +182,20 @@ export function buildOffice() {
   chief.at(W.squeezes + 0.3).point([TX + 0.2, TH + 0.05, TZ + ZS], { hand: 'R', hold: 0.9 }).lookAt([TX + 0.2, TH, TZ + ZS], { dur: 0.9 });
   chief.at(W.beside - 0.1).facepalm(1.0);
 
+  // depth plan: the camera stands at the right end of the table and pushes left along the main street; the model is the
+  // near layer (low), the commissioner at its far end (face in profile, then the facepalm); the side-street jams stack
+  // up in depth along the line of the lens
+  const P = [[2.8, 1.8, 0.6], [2.0, 1.6, -0.1], [1.7, 1.65, 0.1], [1.5, 1.7, 0.2], [1.4, 1.7, 0.2], [1.5, 1.7, 0.4]];
+  const L = [[-1.4, 1.2, -0.6], [-1.7, 1.4, -0.65], [-1.4, 1.1, -0.6], [-1.3, 1.05, -0.55], [-1.5, 1.2, -0.6], [-1.6, 1.3, -0.62]];
   const shots = [
-    { name: 'office: the commissioner expects trouble; close the main road and the side streets clog', from: CUT.s2, to: CUT.s3, in: 'whip', dir: -1, mood: OFFICE, shadow: 7,
-      T: [CUT.s2, 10.3, W.trouble + 0.1, 12.3, 13.6, CUT.s3],
-      pos: [[0.4, 1.7, 2.7], [-0.1, 1.8, 2.2], [-0.2, 1.75, 1.9], [-0.4, 1.4, 2.0], [0.5, 2.4, 0.8], [0.9, 2.0, 2.1]],
-      look: [[-1.4, 1.1, -0.4], [-1.7, 1.2, -0.7], [-1.9, 1.45, -0.7], [-1.4, 1.05, -0.5], [-0.25, TH, -0.55], [-1.2, 1.2, -0.8]],
-      fov: [30, 34, 30, 34, 36, 36], focus: [4.0, 3.4, 3.1, 2.9, 2.0, 3.6], K: [80, 60, 70, 70, 60, 60], band: 0.05 },
+    { name: 'office: the commissioner expects trouble; close the main road and the side streets clog', from: CUT.s2, to: CUT.s3, in: 'cut', mood: OFFICE, shadow: 7,
+      T: [CUT.s2, W.trouble + 0.1, W.close + 0.3, W.everyCar + 0.2, W.beside, CUT.s3],
+      pos: P, look: L,
+      fov: [36, 30, 36, 38, 38, 36], focus: P.map((p, i) => Math.hypot(p[0] - L[i][0], p[1] - L[i][1], p[2] - L[i][2])), K: [80, 70, 60, 60, 60, 70], pace: 'push', band: 0.05 },
   ];
   const labels = [
-    ['TROUBLE?', { at: [TX - 1.62, 2.2, TZ - 0.15], from: W.trouble, to: W.close - 0.1, icon: 'x', rim: '#ff6b5a', size: 0.06 }],
-    ['CLOSED', { at: [BAR_AT[0], TH + 0.3, BAR_AT[2]], from: 12.25, to: W.everyCar + 0.3, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
+    ['TROUBLE?', { at: [TX - 1.62, 2.05, TZ - 0.15], from: W.trouble, to: W.close - 0.1, icon: 'x', rim: '#ff6b5a', size: 0.06 }],
+    ['CLOSED', { at: [BAR_AT[0], TH + 0.3, BAR_AT[2]], from: 12.28, to: W.everyCar + 0.3, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
     ['GRIDLOCK?', { at: [TX - 0.1, TH + 0.3, TZ + ZS], from: W.squeezes + 0.2, to: CUT.s3 - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.06 }],
   ];
   return {

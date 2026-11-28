@@ -27,7 +27,9 @@ const between = (t, a, b) => t >= a && t < b;
 const ENV_GRIP = { pos: [0.02, 0.0, 0.05], rot: [0.2, 0.3, 1.35] };
 
 // the bicycle in flight 4: along the road toward +x at 3.6 m/s
-const BIKE_Z = 3.35, BIKE_V = 3.6, BIKE_T0 = CUT.s4 + 0.1, BIKE_X0 = -9.0; // she rides into view as the postman posts
+// she crosses a still frame at a calm 1.3 m/s: in from the left as the postman posts, centred on "hundred", gone by "bicycle"
+const BIKE_Z = 3.35, BIKE_V = 1.3, BIKE_T0 = CUT.s4 - 1.0;
+const BIKE_X0 = 1.15 + 0.35 - BIKE_V * (W.hundred + 0.3 - BIKE_T0); // x of the letterbox (1.1 + 0.05) at the centre
 const bikeX = (t) => BIKE_X0 + BIKE_V * (t - BIKE_T0);
 
 export function buildStreet() {
@@ -54,7 +56,7 @@ export function buildStreet() {
   g.add(wallFoot);
 
   // ---- buildings: the hero in the middle, neighbours either side, a row opposite, the town beyond ----
-  const hero = townhouse({ w: 8.4, cols: 3, floors: 4, color: '#e6b878', shutter: '#5f8aa0', seed: 7, door: 0, balcony: 1, closed: 0.15, name: 'CALMENT', number: 12, doorColor: '#2f5a4a' });
+  const hero = townhouse({ w: 8.4, cols: 3, floors: 4, color: '#e6b878', shutter: '#5f8aa0', seed: 7, door: 1, balcony: 1, closed: 0.15, name: 'CALMENT', number: 12, doorColor: '#2f5a4a' });
   hero.position.y = PV;
   g.add(hero);
   const HU = hero.userData;
@@ -77,11 +79,11 @@ export function buildStreet() {
   const lamp = lampPost(4.2, false), lampLit = lampPost(4.2, true);
   at(lamp, 4.4, PV, 2.3); at(lampLit, 4.4, PV, 2.3);
   g.add(lamp, lampLit);
-  const POST = { x: 1.55, z: 1.25 };
+  const POST = { x: -1.4, z: 1.25 };
   const pb = postBox();
-  at(pb, POST.x, PV, POST.z, Math.PI / 2); // its slot faces +x, up the street
+  at(pb, POST.x, PV, POST.z, -Math.PI / 2); // its slot faces -x, toward the widow coming up the street
   g.add(pb);
-  const SLOT = [POST.x + 0.22, PV + 1.31, POST.z];
+  const SLOT = [POST.x - 0.22, PV + 1.31, POST.z];
   for (const x of [-5.2, -1.0, 2.9, 6.0, 11.5, -12.5]) g.add(at(bollard(), x, PV, 2.42));
   const caf = new THREE.Group();
   caf.position.set(8.8, PV, 0);
@@ -123,14 +125,14 @@ export function buildStreet() {
   // ---- the people ----
   // flight 1: Calment (90) at her door, Raffray (47) on the pavement; both turned three-quarters to the street
   const calm1 = cast.add('calm1', makeStickman(CALMENT[90]), { at: [DOOR[0] - 0.25, PV, 0.98], yaw: 0.72, face: 'calm' });
-  const raf1 = cast.add('raf1', makeStickman(RAFFRAY[47]), { at: [DOOR[0] + 1.05, PV, 1.3], yaw: -0.85, face: 'smug' });
+  const raf1 = cast.add('raf1', makeStickman(RAFFRAY[47]), { at: [DOOR[0] + 0.9, PV, 1.3], yaw: -0.85, face: 'smug' });
   const env1 = envelope();
   g.add(env1);
   const GIVE = [DOOR[0] + 0.42, PV + 1.02, 1.22];
   cast.attach(env1, -10, raf1.actor.sockets.handR, ENV_GRIP);
   raf1.at(-10).carry({ hand: 'R', carry: [0.4, -0.36, 0.5] });
-  raf1.at(0).lookAt(calm1, { dur: 3.4 });
-  calm1.at(0).lookAt(raf1, { dur: 3.0 });
+  raf1.at(-1).lookAt(calm1, { dur: W.died + 1 });
+  calm1.at(-1).lookAt(raf1, { dur: W.died - 0.3 + 1 });
   raf1.at(W.pay - 0.15).reach(GIVE, { hand: 'R', hold: 1.45 });
   raf1.at(W.pay).says(1.1);
   calm1.at(W.everyMonth - 0.05).reach([GIVE[0] - 0.02, GIVE[1] + 0.02, GIVE[2]], { hand: 'L', hold: 0.55 });
@@ -142,11 +144,11 @@ export function buildStreet() {
   raf1.at(W.getFlat - 0.55).lookAt(BALC, { dur: 1.3 }).point([BALC[0], BALC[1] + 0.9, BALC[2]], { hand: 'L', hold: 1.3 });
 
   // flight 4: the postman walks up the pavement to the letterbox and posts the envelope; she rides past at 100
-  const post = cast.add('post', makeStickman(POSTMAN), { at: [0.9, PV, 0.72], yaw: -Math.PI / 2, face: 'calm' });
+  const post = cast.add('post', makeStickman(POSTMAN), { at: [LETTER[0] + 1.0, PV, 0.72], yaw: -Math.PI / 2, face: 'calm' });
   const env4 = envelope();
   g.add(env4);
   cast.attach(env4, -10, post.actor.sockets.handR, ENV_GRIP);
-  post.at(CUT.s4 - 1.2).walkTo([LETTER[0] + 0.55, PV, 0.6], { speed: 1.6, yaw: -Math.PI / 2 - 0.25 });
+  post.at(CUT.s4 - 0.1).walkTo([LETTER[0] + 0.55, PV, 0.6], { speed: 1.6, yaw: -Math.PI / 2 - 0.25 });
   post.at(W.envelopes - 0.3).reach([LETTER[0], LETTER[1] + 0.02, LETTER[2] + 0.02], { hand: 'R', hold: 0.55 });
   cast.attach(env4, W.wentOut + 0.05, null, { place: [LETTER[0], LETTER[1], -0.3], stage: g });
   post.at(W.turned100 - 0.1).lookAt(() => [bikeX(W.turned100 + 0.6), 1.5, BIKE_Z], { dur: 2.6 });
@@ -160,17 +162,17 @@ export function buildStreet() {
   rider.at(W.hundred + 0.2).face('laugh', 0.8);
 
   // flight 7: the widow walks down from the cafe to the post box and posts the envelope
-  const widow = cast.add('widow', makeStickman(WIDOW), { at: [4.6, PV, 1.4], yaw: -Math.PI / 2, face: 'sad' });
+  const widow = cast.add('widow', makeStickman(WIDOW), { at: [-4.4, PV, 1.4], yaw: Math.PI / 2, face: 'sad' });
   const env7 = envelope();
   g.add(env7);
   cast.attach(env7, -10, widow.actor.sockets.handR, ENV_GRIP);
   widow.at(-10).carry({ hand: 'R', carry: [0.36, -0.36, 0.5] });
-  const T_WALK = W.lawyerDied;
-  const arrive = widow.at(T_WALK).walkTo([SLOT[0] + 0.5, PV, POST.z + 0.05], { speed: 0.8, yaw: -Math.PI / 2 + 0.45 }).then.t;
+  const T_WALK = CUT.s7 + 0.9;
+  const arrive = widow.at(T_WALK).walkTo([SLOT[0] - 0.5, PV, POST.z + 0.05], { speed: 0.8, yaw: Math.PI / 2 - 0.45 }).then.t;
   widow.at(W.sheWas - 0.2).lookAt([BALC[0], BALC[1] + 1.2, 0.6], { dur: 1.6 });
   widow.at(W.keepPaying - 0.45).reach([SLOT[0] + 0.03, SLOT[1] + 0.02, SLOT[2]], { hand: 'R', hold: 0.6 }).lookAt(SLOT, { dur: 1.0 });
   cast.attach(env7, W.keepPaying + 0.1, null, { place: [POST.x, PV + 1.0, POST.z], stage: g });
-  widow.at(W.paying + 0.05).lookAt([3.5, 1.5, 7], { dur: 2 });
+  widow.at(W.paying + 0.05).lookAt([-2.5, 1.5, 7], { dur: 2 });
   void arrive;
 
   // ---- effects: footfall dust, a chimney, glints on brass, the bicycle's dust ----
@@ -182,7 +184,7 @@ export function buildStreet() {
   g.add(chim.g);
   const stars = glint([
     { at: [LETTER[0] - 0.1, LETTER[1] + 0.05, 0.12], size: 0.35, t0: W.wentOut + 0.1 },
-    { at: [DOOR[0] + 0.32, PV + 1.55, 0.14], size: 0.3, t0: 1.6 },
+    { at: [DOOR[0] + 0.32, PV + 1.55, 0.14], size: 0.3, t0: W.pay + 0.6 },
     { at: (t) => [bikeX(t) + 0.47, 1.05, BIKE_Z - 0.14], size: 0.35, t0: W.riding },
   ]);
   g.add(stars.g);
@@ -211,29 +213,32 @@ export function buildStreet() {
 
   // ---- the flights ----
   const shots = [
-    // ONE flight: on the two of them at her door (the envelope changes hands on "every month"), then up to her flat
-    { name: 'street: the lawyer pays her, just to get her flat', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN1, shadow: 18,
-      T: [CUT.s1, 1.9, W.died + 0.2, CUT.s2],
-      pos: [[DOOR[0] + 0.75, 1.5, 8.2], [DOOR[0] + 0.5, 1.55, 7.4], [DOOR[0] + 1.3, 2.3, 9.2], [DOOR[0] + 2.4, 3.5, 11.8]],
-      look: [[DOOR[0] + 0.4, 1.02, 1.1], [DOOR[0] + 0.42, 1.05, 1.1], [DOOR[0] + 1.1, 2.0, 0.9], [DOOR[0] + 2.6, 4.2, 0.4]],
-      fov: [34, 33, 36, 40], focus: [7.1, 6.3, 8.4, 11.6], K: [70, 70, 90, 120], band: 0.04 },
-    // ONE flight: the postman at the letterbox, then round with her as she rides past at 100
-    { name: 'street: the envelopes went out; at 100 she still rides her bicycle', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: SUN4, shadow: 20,
-      T: [CUT.s4, W.wentOut + 0.1, W.turned100 + 0.2, W.riding - 0.4, CUT.s5],
-      pos: [[LETTER[0] - 3.2, 1.5, 3.7], [LETTER[0] - 3.0, 1.45, 3.4], [LETTER[0] - 1.8, 1.7, 8.9], [bikeX(W.riding - 0.4) + 2.4, 1.6, 8.4], [bikeX(CUT.s5) + 1.4, 1.55, 8.6]],
-      look: [[LETTER[0] + 0.1, 1.15, 0.5], [LETTER[0] + 0.1, 1.15, 0.5], [bikeX(W.turned100 + 0.2) + 1.0, 1.15, BIKE_Z - 0.4], [bikeX(W.riding - 0.4) - 0.1, 1.15, BIKE_Z], [bikeX(CUT.s5) - 0.2, 1.1, BIKE_Z]],
-      fov: [34, 33, 36, 34, 34], focus: [4.6, 4.3, 7.0, 5.2, 5.2], K: [80, 80, 110, 90, 90], band: 0.04 },
-    // ONE flight: the Christmas lights and the wreath, the widow walking down, her flat, the post box
-    { name: 'street: Christmas Day 1995; his widow keeps paying', from: CUT.s7, to: CUT.s8, in: 'flash', mood: DUSK, shadow: 18, hazeD: 0.006,
+    // ONE flight, a slow push on the facade: the two at her door (the envelope changes hands on "every month") low in the
+    // frame, her balcony right above them (the door is under it) high in the frame; the aim drifts up as the push lands
+    { name: 'street: the lawyer pays her, just to get her flat', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN1, pace: 'push', shadow: 18,
+      T: [CUT.s1, W.everyMonth + 0.2, W.died + 0.2, CUT.s2],
+      pos: [[0.9, 1.5, 10.2], [0.85, 1.6, 9.2], [0.8, 1.8, 8.8], [0.8, 2.0, 8.2]],
+      look: [[0.25, 1.45, 1.0], [0.3, 1.6, 1.0], [0.25, 2.4, 0.8], [0.2, 2.9, 0.6]],
+      fov: [36, 35, 37, 38], focus: [9.2, 8.2, 8.0, 7.6], K: [70, 70, 80, 90], band: 0.06 },
+    // ONE flight on a still frame: the postman posts the envelope at the letterbox while she rides across the picture
+    // at 100 (in from the left, centred on "hundred", gone by "bicycle"); the camera only pushes in
+    { name: 'street: the envelopes went out; at 100 she still rides her bicycle', from: CUT.s4, to: CUT.s5, in: 'cut', mood: SUN4, pace: 'push', shadow: 20,
+      T: [CUT.s4, W.wentOut + 0.1, W.hundred + 0.3, W.riding, CUT.s5],
+      pos: [[1.0, 1.55, 9.4], [1.1, 1.5, 8.6], [1.2, 1.5, 7.8], [1.25, 1.5, 7.3], [1.3, 1.5, 7.0]],
+      look: [[1.5, 1.2, 0.6], [1.5, 1.2, 0.6], [1.5, 1.2, 0.8], [1.5, 1.2, 1.0], [1.5, 1.25, 1.3]],
+      fov: [44, 44, 44, 42, 40], focus: [8.8, 8.0, 5.0, 5.0, 5.0], K: [60, 60, 70, 70, 70], band: 0.1 },
+    // ONE flight: the Christmas lights and the wreath over her door, a push down to his widow walking up the street
+    // from the left to the post box
+    { name: 'street: Christmas Day 1995; his widow keeps paying', from: CUT.s7, to: CUT.s8, in: 'flash', mood: DUSK, pace: 'push', shadow: 18, hazeD: 0.006,
       T: [CUT.s7, W.y1995, W.heWas + 0.1, W.h120, W.widow, CUT.s8],
-      pos: [[DOOR[0] + 0.6, 2.9, 9.4], [DOOR[0] + 1.8, 3.2, 10.0], [2.0, 2.8, 10.6], [1.3, 3.1, 10.8], [-0.2, 1.75, 6.2], [-0.4, 1.6, 5.4]],
-      look: [[DOOR[0] - 0.1, 2.8, 0.4], [DOOR[0] + 0.9, 3.3, 0.6], [3.0, 2.4, 0.9], [1.6, 3.0, 0.9], [2.1, 1.15, 1.3], [2.15, 1.15, 1.3]],
-      fov: [38, 38, 40, 40, 36, 34], focus: [9.1, 9.5, 9.7, 9.9, 5.6, 4.9], K: [70, 70, 80, 80, 80, 80], band: 0.04 },
+      pos: [[-0.5, 2.6, 12.4], [-0.55, 2.5, 11.4], [-0.65, 2.2, 10.2], [-0.75, 1.9, 9.0], [-0.9, 1.7, 7.6], [-1.0, 1.65, 6.9]],
+      look: [[0.0, 2.9, 0.6], [-0.1, 2.7, 0.8], [-0.5, 2.0, 1.0], [-0.9, 1.6, 1.2], [-1.5, 1.3, 1.3], [-1.7, 1.25, 1.3]],
+      fov: [42, 40, 38, 36, 33, 30], focus: [12.0, 11.0, 9.5, 8.0, 6.0, 5.4], K: [70, 70, 80, 80, 80, 80], band: 0.04 },
   ];
 
   const labels = [
     ['EVERY MONTH', { at: [GIVE[0], GIVE[1] + 1.05, GIVE[2]], from: W.everyMonth, to: W.died + 0.4, size: 0.05 }],
-    ['HER FLAT', { at: [BALC[0], BALC[1] + 2.4, BALC[2] + 0.4], from: W.getFlat + 0.05, to: CUT.s2 - 0.03, size: 0.055, icon: 'tri' }],
+    ['HER FLAT', { at: [BALC[0], BALC[1] + 1.7, BALC[2] + 0.4], from: W.getFlat + 0.05, to: CUT.s2 - 0.03, size: 0.055, icon: 'tri' }],
     ['100', { at: (t) => [bikeX(t) - 0.1, 2.15, BIKE_Z], from: W.hundred, to: CUT.s5 - 0.03, size: 0.07, rim: '#f6c35a' }],
     ['25 DEC 1995', { at: [DOOR[0] + 0.6, 4.4, 1.2], from: W.christmas, to: W.heWas, size: 0.055, rim: '#ff6b5a' }],
     ['HE WAS 77', { at: [2.7, 2.7, 1.6], from: W.heWas, to: W.widow - 0.2, size: 0.05 }],

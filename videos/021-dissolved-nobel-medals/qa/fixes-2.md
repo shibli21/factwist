@@ -1,0 +1,8 @@
+- r2-1 (repeat of r1-3): a still showed the sign was drawn but the floor band at y = 3.4 ran in front of its lettering; the sign now stands proud of the band. The door also sat inside its own trim box (a flat cream slab); it is now in front of it.
+- r2-2: s2 pulls straight back out of the window (no slide past the pillar); MAX VON LAUE and JAMES FRANCK go at 8.6 s, before the pull-back.
+- r2-3: Hevesy points at the garden without turning his head away; the two-shot widens to fov 42 on "bury" and 46 from "Bohr" on. The slide across the desk at 15.5 s: not changed.
+- r2-4: the colleague turned to face the camera three-quarters (yaw -0.75 to -0.3) through flight 4. The return move over the wall at 24.5 s: not changed.
+- r2-5: skipped: the flask's carry path follows the hand and the walk; low severity.
+- r2-6: s7 opens from farther back and at fov 46 so both soldiers fit.
+- r2-7 (repeat of r1-12): a still showed the worker standing between the lens and the press, filling the frame with the back of his cap; he now stands behind the bar end, facing the camera, at [1.95, 0, -1.75].
+- r2-8: the push off the presenter now ends at 54.82 s ("received"), so he leaves the frame during the move.

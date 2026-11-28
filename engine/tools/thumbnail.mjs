@@ -12,7 +12,7 @@
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ENGINE, ROOT, videoInfo, remotion } from './common.mjs';
+import { ENGINE, ROOT, videoInfo, remotion, gpuLock } from './common.mjs';
 
 const args = process.argv.slice(2);
 const name = args[0];
@@ -21,6 +21,7 @@ const frame = Number(opt('--frame', 0));
 const text = opt('--text', '');
 if (!name || !text) throw new Error('Usage: node tools/thumbnail.mjs <video> --frame N --text "LINE ONE|LINE *TWO*"');
 const { dir, id, look, width } = videoInfo(name);
+await gpuLock(`thumbnail ${name}`);
 
 const skill = path.join(ROOT, '.claude/skills/directing-stickman-videos');
 const require = createRequire(path.join(skill, 'package.json'));

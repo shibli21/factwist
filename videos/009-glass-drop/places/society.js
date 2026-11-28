@@ -97,6 +97,7 @@ export function buildSociety() {
   const scope = new THREE.Group(); // a brass telescope on a tripod by the wall
   scope.add(M(lathe([[0.06, 0], [0.065, 0.1], [0.05, 0.9], [0.04, 1.1]], 20), brass(0.22), { at: [0, 0, 0], rot: [0, 0, 1.1] }));
   scope.position.set(2.7, 1.45, 0.6);
+  scope.userData.floats = true; // rests on the tripod
   g.add(scope);
   for (let i = 0; i < 3; i++) { const a = (i / 3) * Math.PI * 2; g.add(M(cyl(0.015, 1.5, 6), F.wood('#4a2a18', 66, 0.4, 0.5), { at: [2.7 + Math.cos(a) * 0.22, 0.72, 0.6 + Math.sin(a) * 0.22], rot: [Math.sin(a) * 0.15, 0, -Math.cos(a) * 0.15] })); }
   // ---- the long table and what is on it ----
@@ -133,7 +134,7 @@ export function buildSociety() {
     ['f3', { costume: { kind: 'suit', jacket: '#2f3f5a', tie: '#f4efe2' }, hair: 'bald', moustache: true }, '#d9c8a0', [1.55, 0, -0.7], -1.3],
   ];
   const fel = FELLOWS.map(([name, look, wc, pos, yaw]) => { const a = makeStickman(look); wig(a, wc, { length: 1.15 }); return cast.add(name, a, { at: pos, yaw, face: 'calm' }); });
-  const page = cast.add('page', makeStickman({ costume: { kind: 'plain', color: '#a3202e', button: '#f2c54e' }, hair: 'short', hairColor: '#7a4a2a' }), { at: [-1.5, 0, 0.15], yaw: 1.0, face: 'calm' });
+  const page = cast.add('page', makeStickman({ costume: { kind: 'plain', color: '#a3202e', button: '#f2c54e' }, hair: 'short', hairColor: '#7a4a2a' }), { at: [-2.0, 0, -0.2], yaw: 1.0, face: 'calm' });
   const BOX = [TABLE.x, TABLE.h + 0.1, TABLE.z + 0.25];
   page.at(CUT.s3 - 0.3).lookAt(BOX, { dur: 1.6 });
   page.at(W.puzzled - 0.3).nod(2);
@@ -162,21 +163,19 @@ export function buildSociety() {
   const stars = glint([
     { at: () => { const v = new THREE.Vector3(); drops[0].getWorldPosition(v); return g.worldToLocal(v).toArray(); }, size: 0.08, t0: T_OPEN + 0.5 },
     { at: () => { const v = new THREE.Vector3(); drops[1].getWorldPosition(v); return g.worldToLocal(v).toArray(); }, size: 0.07, t0: W.royal + 0.3 },
-    { at: [-1.05, TABLE.h + 0.32, TABLE.z - 0.15], size: 0.14, t0: 13.9 },
+    { at: [-1.05, TABLE.h + 0.32, TABLE.z - 0.15], size: 0.14, t0: W.royal + 0.2 },
   ]);
   g.add(stars.g);
   timed.push((t) => stars.update(t));
 
   const shots = [
-    { name: 'society: the casket opens, nobody can explain', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: SOCIETY, shadow: 5,
+    { name: 'society: the casket opens, nobody can explain', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: SOCIETY, shadow: 5, pace: 'push',
       T: [CUT.s3, W.puzzled, T_OPEN + 0.3, W.royal + 0.2, W.explain, CUT.s4],
-      pos: [[0.55, 1.35, 0.75], [0.45, 1.4, 0.95], [0.25, 1.6, 1.4], [0.0, 1.85, 2.7], [-0.15, 1.9, 3.05], [-0.2, 1.92, 3.2]],
+      pos: [[0.55, 1.75, 1.9], [0.5, 1.7, 1.8], [0.35, 1.7, 2.1], [0.0, 1.85, 2.9], [-0.15, 1.9, 3.05], [-0.2, 1.92, 3.2]],
       look: [[0.0, 0.95, -0.6], [0.0, 0.95, -0.6], [0.0, 1.0, -0.7], [0.0, 1.45, -1.6], [0.05, 1.45, -1.6], [0.05, 1.45, -1.6]],
-      fov: [32, 32, 34, 36, 37, 37], focus: [1.4, 1.6, 2.2, 4.0, 4.4, 4.6], K: 34, band: 0.1 },
+      fov: [36, 35, 35, 36, 37, 37], focus: [2.7, 2.6, 2.8, 4.2, 4.5, 4.7], K: 34, band: 0.1 },
   ];
-  const labels = [
-    ['ROYAL SOCIETY', { at: [0, 2.3, ZB + 0.3], from: W.royal, to: CUT.s4 - 0.05, size: 0.058, icon: 'tri', rim: '#f2c54e' }],
-  ];
+  const labels = []; // the wall sign already says ROYAL SOCIETY (QA r1-4)
   return {
     g, cast, shots, labels,
     update(t) {

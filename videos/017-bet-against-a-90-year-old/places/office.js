@@ -223,7 +223,7 @@ export function buildOffice() {
   // 1965
   const raf = cast.add('raf', makeStickman(RAFFRAY[47]), { at: SEAT_R, yaw: 0, face: 'calm' });
   const cal = cast.add('cal', makeStickman(CALMENT[90]), { at: SEAT_C, yaw: 0.85, face: 'calm' });
-  raf.at(-10).sit({ seat: 0.57, lean: 0.12, blend: 0 });
+  raf.at(-10).sit({ seat: 0.54, lean: 0.12, blend: 0 });
   cal.at(-10).sit({ seat: 0.54, lean: 0.1, blend: 0 });
   // she signs the contract
   const SIGN = [CONTRACT.x + 0.02, TOP + 0.01, CONTRACT.z + 0.08];
@@ -292,26 +292,25 @@ export function buildOffice() {
   }
   update(0);
 
+  const AX = [-0.6, -0.6, -0.5, -0.55, -0.6, -0.7, -0.45, -0.55, -0.4, -0.45, -0.55];
+  const OPOS = AX.map((x, i) => [x - 0.05, 1.5, [5.0, 4.9, 4.6, 4.4, 4.2, 4.1, 4.0, 4.2, 3.7, 3.6, 4.1][i]]);
+  const OLOOK = AX.map((x, i) => [x, [1.0, 1.0, 1.1, 1.05, 1.0, 1.05, 1.1, 1.1, 1.0, 1.05, 1.1][i], [-0.8, -0.8, -1.0, -0.9, -0.8, -0.7, -1.0, -0.9, -0.9, -0.9, -0.9][i]]);
+  const OFOV = [44, 44, 42, 42, 42, 40, 42, 44, 40, 42, 44];
   const shots = [
-    // ONE flight: her pen on the contract, across to him and his name plate, the envelope, the key, both of them, his
-    // pad, both again for "a bargain"
-    { name: 'office: the life sale; 2,500 francs a month; 90 and 47; a bargain', from: CUT.s3, to: CUT.s4, in: 'flash', mood: OFFICE_MOOD, shadow: 8, hazeD: 0.012, band: 0.03,
+    // ONE flight, one line of sight from the front of the desk: she (near, left), the contract and the envelope (the desk),
+    // he (far, behind it) are all within a metre and a half of the aim, so the push only drifts the aim a little
+    // and lands on each beat with the fov: her pen on the contract, him, the contract, the envelope, her, the key,
+    // both of them, the pad, both again for "a bargain"
+    { name: 'office: the life sale; 2,500 francs a month; 90 and 47; a bargain', from: CUT.s3, to: CUT.s4, in: 'cut', mood: OFFICE_MOOD, pace: 'push', shadow: 8, hazeD: 0.012, band: 0.05,
       T: [CUT.s3, (W.sold + W.lawyer2) / 2, W.raffray + 0.2, W.frenchWay + 0.2, W.francs + 0.3, W.long + 0.2, W.flatHis + 0.3, W.fortySeven, W.maths + 0.5, W.atMost, CUT.s4],
-      pos: [[-0.35, 1.55, 2.4], [-0.15, 1.6, 2.6], [0.7, 1.5, 2.9], [0.2, 1.75, 2.3], [-0.2, 1.75, 3.2], [-1.0, 1.45, 2.9], [0.55, 1.45, 2.75], [-0.25, 1.75, 3.9], [0.65, 1.7, 1.75], [0.55, 1.55, 2.6], [0.0, 1.6, 3.6]],
-      look: [[-0.75, 0.95, -0.6], [-0.7, 0.95, -0.65], [0.05, 1.05, -1.45], [-0.4, 0.9, -0.75], [-0.4, 0.95, -0.85], [-1.2, 1.0, -0.6], [0.1, 1.15, -1.5], [-0.55, 1.05, -1.0], [0.25, 0.92, -1.15], [0.15, 1.0, -1.3], [-0.55, 1.0, -1.0]],
-      fov: [34, 34, 34, 32, 36, 34, 34, 38, 32, 34, 37], focus: [3.3, 3.5, 4.4, 3.2, 4.2, 3.6, 4.3, 5.1, 3.0, 3.95, 4.7], K: [40, 40, 40, 44, 40, 40, 40, 36, 44, 40, 36] },
+      pos: OPOS, look: OLOOK, fov: OFOV, focus: OPOS.map((p, i) => Math.hypot(p[0] - OLOOK[i][0], p[1] - OLOOK[i][1], p[2] - OLOOK[i][2])), K: 40 },
     // ONE flight: a quick push in on the grey Raffray and his towers of envelopes
-    { name: 'office: about 1990, the envelopes kept going out', from: CUT.s6, to: CUT.s7, in: 'whip', dir: -1, mood: OFFICE_90, shadow: 8, hazeD: 0.012, band: 0.03,
+    { name: 'office: about 1990, the envelopes kept going out', from: CUT.s6, to: CUT.s7, in: 'cut', mood: OFFICE_90, pace: 'push', shadow: 8, hazeD: 0.012, band: 0.03,
       T: [CUT.s6, W.kept, CUT.s7],
       pos: [[-0.9, 1.75, 3.8], [-0.6, 1.65, 3.3], [-0.5, 1.6, 3.1]],
       look: [[0.2, 1.0, -1.2], [0.15, 1.0, -1.2], [0.15, 1.0, -1.25]],
       fov: [38, 36, 35], focus: [5.0, 4.5, 4.3], K: [40, 42, 44] },
   ];
-  const SHIFT = [0.3, 0.3, 0, 0, 0.15, 0.3, 0, 0.15, 0, 0, 0.15]; // toward her where she is the beat; both in frame where both are
-  shots[0].pos = shots[0].pos.map(([x, y, z], i) => [x - SHIFT[i], y, z]);
-  shots[0].look = shots[0].look.map(([x, y, z], i) => [x - SHIFT[i], y, z]);
-  shots[0].fov = [34, 34, 34, 32, 41, 34, 34, 42, 32, 34, 42];
-  pullBack(shots[0], [1.5, 1.5, 1.45, 1.2, 1.4, 1.5, 1.4, 1.3, 1.25, 1.4, 1.4]);
   pullBack(shots[1], 0.95);
   const labels = [
     ['A.-F. RAFFRAY', { at: [SEAT_R[0], 2.05, SEAT_R[2]], from: W.raffray, to: W.frenchWay - 0.1, size: 0.046 }],

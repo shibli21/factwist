@@ -1,0 +1,231 @@
+{
+  "video": "011-desert-freezer",
+  "round": 2,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 90,
+  "attempt": 1,
+  "audio_notes": "Clear, lively narration matches the script word-for-word. Suspense music bed stays audible under the voice throughout and fades at the end. Digging, swish, ice crack, door creak, coin, and fridge SFX are well-balanced at -14.4 LUFS.",
+  "flights": [
+    {
+      "enhancements": [
+        "Add small puffs of sand dust rising from the pit with each shovel stroke at 0.0-1.0 s",
+        "Add subtle heat-shimmer ripples over the distant desert dunes behind the pit"
+      ],
+      "flight": "s1",
+      "note": "Strong opening hook; builder is well-framed in the pit, digs on cue, and points into the pit while speaking.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add gentle sway to the hanging copper pots and market awnings in the hot breeze",
+        "Include a passing background shopper wiping their brow near the turquoise dome"
+      ],
+      "flight": "s2",
+      "note": "Diagonal poles and floating pots are fixed, and 100°F pill is clear, but the camera still pans/slides sharply at 4.37 s past the seated townsman.",
+      "scene_prompt": "Continuous push-in flight through the Central Persia market under blazing noon sun. Start at 3.17 s centered under the 'CENTRAL PERSIA' arch looking toward the distant turquoise dome and minarets. Push steadily down the packed-earth street, staging the bench with two wilting townsmen slightly further left of the right frame edge so they stay unclipped as the camera passes at 4.0-4.5 s (one facepalms on 'summer days'). Keep a smooth, shallow curve toward the merchant's fruit stall on the right, landing at 5.5-7.0 s on a waist-up shot of the merchant fanning himself behind heaps of pomegranates and lemons, copper pots hanging from a visible crossbar above, with the '100°F' pill clear at top-left.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Show workers actively tossing earth onto spoil heaps beside the north-side pond trenches",
+        "Add a camel shifting or flicking its tail in the background caravan"
+      ],
+      "flight": "s3",
+      "note": "Builder's turban/face is still clipped or off-screen at 8.0-8.5 s, 11.5-12.4 s, and 15.5-17.0 s; back of head shows at 12.5-13.0 s; 5-second static hold at 18.0-23.0 s with clipped worker feet.",
+      "scene_prompt": "Continuous flight at the desert site under blazing noon light. Start at 7.32 s on a two-shot across the pit: merchant in red robe on the upper bank laughing and letting sand run through his fingers (8.6-10.6 s), builder in blue robe visible from chest up in the lower-left pit. On 'ignores him' (11.5-12.4 s), frame the builder whole on the right climbing out of the pit with a blank look. Track him at a three-quarter front angle (never back of head) to the mud wall rising east to west ('EAST TO WEST' pill at 14.0 s). Tilt/step back at 15.5-17.0 s so the builder pointing up stays unclipped in the lower-left foreground under the '30 FT' wall. Curve smoothly around the wall end into its shaded north side ('NORTH SIDE' pill) and keep a steady push-in from 18.0 to 23.0 s past two workers with grounded feet digging fresh dirt trenches beside the merchant laughing louder and shrugging on 'In a desert?'.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Add glowing water ripples advancing down the channel toward the yakhchal dome",
+        "Add faint cold breath mist from the builder on 'coldest nights'"
+      ],
+      "flight": "s4",
+      "note": "Atmospheric winter night lighting and warm lantern glow on the builder's face; could push a bit further along the flooding pond.",
+      "scene_prompt": "Continuous winter-night flight under a starry sky and moonlight. Start at 23.28 s looking down past date palms toward the stone qanat sluice mouth as the builder walks in carrying a glowing warm lantern on 'winter'. Push in as he lifts the wooden sluice gate on 'floods' (25.0-26.5 s), with bright blue water surging into the channel, then glide east along the filling pond toward the yakhchal dome silhouette before the cut to dawn at 27.66 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add frost crystals glinting along the pond's mud kerbs in the pink dawn light",
+        "Show steam/cold vapor rising off the freshly cracked ice slabs"
+      ],
+      "flight": "s5",
+      "note": "Worker strikes the ice at 29.0 s, but from 30.1-32.6 s he stands motionless holding his pole with no ice carried or piled into the pit.",
+      "scene_prompt": "Continuous pink-dawn flight along the frozen north-side ponds. Start at 27.66 s over the frosted ice tiles as a brown-robed worker strikes the sheet with a pole (28.5-29.5 s), sending ice shards flying as the 'FROZEN' pill pops on. At 30.0 s, a second worker lifts a loose square ice slab from the pond and walks left-to-right toward the open west vestibule door of the yakhchal. Pan and push with the carrier from 30.5 to 32.5 s so he enters the doorway where stacked ice blocks are visibly piling up inside the pit before the whip pan to summer.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Add subtle heat-wave distortion behind the merchant's stall"
+      ],
+      "flight": "s6",
+      "note": "Clean close-up of the sweating merchant with no obstructing poles, though the 100°F pill vanishes in ~0.5 s.",
+      "scene_prompt": "Continuous tight push-in on the merchant behind his fruit stall in the blazing summer market (32.73-35.19 s). Keep the '100°F' pill visible at top-left from 33.0 to 34.5 s while sweat drops fly off his brow and his hand fan blurs gently beside his turban, clear of foreground fruit.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add faint cold mist wisps drifting around the straw-topped ice crate as the merchant takes his block"
+      ],
+      "flight": "s7",
+      "note": "Strong payoff flight: builder pulls open the door, cold mist rolls over stacked ice, 'ICE IN SUMMER' pill is cleanly framed, and the coin sale reads clearly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Brighten the brass 'ICE PIT' plaque slightly with a soft rim light so it reads clearly at night"
+      ],
+      "flight": "s8",
+      "note": "Heat arrows and starry sky read well, but the pond stays blue instead of freezing and the tiny builder sits in the caption zone at 44.5-46.0 s.",
+      "scene_prompt": "Continuous night-time orbit of the cut-open yakhchal model on a navy stage (39.41-46.38 s). Start on the cut dome and stacked ice pit ('DRY, CLEAR AIR' pill at 41.0 s), then push closer to the pond as glowing wavy orange heat arrows rise straight up into the starry sky ('HEAT OUT', 'COLD SKY' pills). Stage the small builder slightly higher on the pond bank so he stays above the 69% caption zone while pointing up, and transition the pond surface from blue water to frosted white ice between 44.0 and 46.0 s as the heat escapes.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add subtle floating dust motes in the daytime sunbeams stopping on the shade wall"
+      ],
+      "flight": "s9",
+      "note": "Clear daytime reveal: sunbeams stop on the shade wall, cut dome shows thick mud brick, and the gold/blue comparison bars with the builder read immediately.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add gentle warm steam rising from the samovar and tea glasses on the counter"
+      ],
+      "flight": "s10",
+      "note": "Clean finale: window view of the old yakhchal with 'YAKHCHAL = ICE PIT' pill transitions smoothly to the modern kitchen fridge and smiling woman.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s4",
+      "idea": "Add a subtle water-rushing sound effect as the blue water surges from the sluice gate into the pond channel."
+    },
+    {
+      "flight": "s8",
+      "idea": "Add a faint shimmer or chime when the 'COLD SKY' pill pops up at 45.5 s."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r2-1",
+      "category": "picture",
+      "end_s": 12.4,
+      "fix": "Raise the camera target or pull back slightly at 7.5-8.5 s so the builder's full head and shoulders stay above the bottom edge, and frame wider at 11.5-12.4 s so the builder is clearly visible in the right half of the frame looking blankly past the merchant as he climbs out.",
+      "flight": "s3",
+      "previous_id": "r1-3",
+      "problem": "The builder's turban is clipped at the bottom edge at 7.5-8.5 s, and on 'The builder ignores him' (11.5-12.4 s) the builder is clipped off-screen so his reaction is missing.",
+      "severity": "medium",
+      "time_s": 11.7
+    },
+    {
+      "id": "r2-2",
+      "category": "picture",
+      "end_s": 17,
+      "fix": "Tilt the camera down slightly or step back at 15.5-17.0 s so the builder's head, face, and pointing arm remain unclipped in the lower-left foreground while the 30 FT wall rises behind him.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "At 15.5-17.0 s on 'Some of these walls stood thirty feet high', the builder is clipped at the bottom-left edge and only the tops of the builder's and merchant's turbans remain visible.",
+      "severity": "medium",
+      "time_s": 15.5
+    },
+    {
+      "id": "r2-3",
+      "category": "camera",
+      "end_s": 23,
+      "fix": "Keep a steady push-in along the shaded north side from 18.0 to 23.0 s toward the merchant on 'laughs louder', raise worker w3/w1's ground height by 8-10 cm so their feet sit on the sand/kerb instead of sinking into the pond edge, and show fresh dirt/spoil heaps being dug.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "From 18.0 to 23.0 s, the camera holds nearly still for 5 seconds on a static two-shot of the merchant and a digger whose feet clip into the pond kerb, while the ponds are already finished.",
+      "severity": "medium",
+      "time_s": 18
+    },
+    {
+      "id": "r2-4",
+      "category": "story",
+      "end_s": 32.6,
+      "fix": "Animate a second worker picking up a broken ice slab at 30.2 s and walking it to the open west vestibule door of the yakhchal as the camera pushes from the pond toward the doorway from 30.5 to 32.5 s, showing stacked ice blocks piling up inside the pit.",
+      "flight": "s5",
+      "previous_id": "r1-6",
+      "problem": "On 'Workers break it up and pile it in the pit, night after night' (30.1-32.6 s), one worker stands motionless holding a pole after a single strike; no ice is broken, carried, or piled into the pit.",
+      "severity": "high",
+      "time_s": 30.3
+    },
+    {
+      "id": "r2-5",
+      "category": "picture",
+      "end_s": 46,
+      "fix": "Transition the pond surface from blue water to frosted white ice between 44.0 and 46.0 s as the heat arrows rise, and move the builder slightly higher on the pond bank so he stays above the 69% caption zone.",
+      "flight": "s8",
+      "previous_id": "r1-9",
+      "problem": "The builder beside the pond is very small (~10% frame height) and stands in the caption zone at 44.5-46.0 s, and the pond stays blue instead of freezing as heat escapes.",
+      "severity": "low",
+      "time_s": 44.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r1-1",
+      "note": "Diagonal awning poles removed, copper pots hang from a crossbar, and townsmen bench shifted clear.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-2",
+      "note": "100°F pill is now anchored lower and unclipped at 5.5-6.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-3",
+      "note": "Builder's turban is still clipped at 8.0-8.5 s and he is still clipped/off-screen at 11.5-12.4 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-4",
+      "note": "Merchant no longer blocks the builder at 13.0-14.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-5",
+      "note": "Worker w3 is now visible digging behind the merchant at 18.0-20.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-6",
+      "note": "Worker still stands holding his pole at 30.5-32.0 s with no ice carried or piled into the pit.",
+      "status": "still"
+    },
+    {
+      "id": "r1-7",
+      "note": "Stall pole crossing the merchant's turban is gone.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-8",
+      "note": "Builder opens the door himself, stays unclipped, and ICE IN SUMMER pill is fully in frame.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-9",
+      "note": "Skipped in r2; builder is still tiny in the caption zone and pond stays blue.",
+      "status": "still"
+    },
+    {
+      "id": "r1-10",
+      "note": "YAKHCHAL / = ICE PIT pill now appears on time at 54.5 s and is unclipped.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "He dug a pit in the desert, and said it would hold ice all summer.",
+    "last_sentence_heard": "In Iran today, it's still the word for a fridge.",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1; stickman builder in blue robe and white turban with red jewel standing inside a circular mud-brick pit in the desert holding a shovel, caption 'He dug' 69% down."
+  },
+  "summary": "Strong audio, market, summer door, and kitchen finale, with 7 of 10 round-1 issues fixed. Needs fixes in s3 (clipped builder at 8-17 s, 5 s static hold) and s5 (missing ice-carrying/piling beat).",
+  "verdict": "fix"
+}

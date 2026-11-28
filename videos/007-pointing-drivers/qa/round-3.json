@@ -1,0 +1,220 @@
+{
+  "video": "007-pointing-drivers",
+  "round": 3,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 85,
+  "attempt": 1,
+  "audio_notes": "Fast, clear narration matches the script with zero garbled words. Suspense music bed sits cleanly under the voice and fades at the end. Add an emergency brake screech at 32.2 s and a crossing bell at 22.0 s.",
+  "flights": [
+    {
+      "enhancements": [
+        "Add a subtle station departure chime at 0.4 s as the driver and station master point.",
+        "Add a gentle breeze sway to the background trees and overhead wires."
+      ],
+      "flight": "s1",
+      "note": "Clean, punchy opening hook with both railwaymen pointing into empty air and clear station dressing.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Tilt the speedometer gauge face 30 degrees toward the windscreen so the dial and needle are clearly visible beside the driver's hand at 12.2-13.9 s.",
+        "Add a passing trackside signal pole with a green aspect sweeping past the right edge at 10.8 s."
+      ],
+      "flight": "s2",
+      "note": "Good pointing beat on the signal, but the speedometer dial is hidden behind the grey dashboard and his cap brim covers his eyes when looking down.",
+      "scene_prompt": "Continuous push from ahead of the moving cream-and-green train cab (7001, LOCAL MIDORI) on the side away from the signals, 4.56-14.24 s. Push smoothly straight in toward the windscreen without sliding off into the trackside trees at the end. Veteran driver (moustache) sits at the controls: at 5.0 s he glances toward the lens, at 7.7 s he raises his white-gloved hand and points past the camera at the off-screen signal as a green signal post sweeps past the right edge (SIGNAL: GREEN pill at 11.0 s). At 12.1 s he tilts his head only 15 degrees so his eyes stay visible under his cap brim and points at a visible, angled speedometer dial mounted on top of the grey dashboard showing 45 km/h (45 KM/H pill at 13.4 s). Morning gold sun, trackside rice paddies and houses rushing past.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Start the whip-in 0.3 m wider so the station master on the left is not clipped at 14.5 s.",
+        "Add a crisp camera shutter click SFX at 15.0 s when the FILMED pill pops up."
+      ],
+      "flight": "s3",
+      "note": "Clear acting on the new driver's embarrassment and visitor walking away; only minor left-edge clipping on the station master at 14.5 s.",
+      "scene_prompt": "Continuous straight push down the Midori station platform, 14.24-20.08 s. Land the whip pan wide enough that the station master on the left is fully inside the frame at 14.5 s before the camera pushes past him. Center the new driver in the middle ground between the yellow tactile strip and the track, with the three visitors on the right holding a camera and phones, filming and laughing (FILMED pill at 15.0 s). On 'Now imagine you're the new driver' (16.3 s), push in to frame him from knees up as he nervously tries pointing with a sweat drop; on 'It feels ridiculous' (17.8 s), he rubs his forehead (SILLY? pill at 18.0 s) while the visitors turn and walk off down the platform on 'Nobody is listening' (19.3 s).",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add the level crossing with red flashing lamps, lowered barrier, and waiting yellow car in the background right at 21.5-23.5 s, with a crossing bell SFX.",
+        "Have the new driver lean forward slightly rather than tilting back so both faces remain fully clear."
+      ],
+      "flight": "s4",
+      "note": "The new driver's backward lean at 22.0 s blocks half the trainer's face, and the level crossing beat is out of frame.",
+      "scene_prompt": "Continuous push ahead of the moving cab windscreen, 20.08-23.72 s, keeping both the trainer (glasses, left) and new driver (right) cleanly framed side-by-side without sideways slide. At 20.5 s the trainer turns and points forward-right at a trackside signal; at 21.5 s the new driver leans slightly forward (never backward) and points alongside him so the trainer's face stays 100% unobstructed (EVERY SIGNAL pill at 22.0 s). At 22.5 s a level crossing with flashing red lights, striped barrier, and a waiting yellow car passes visibly outside the cab window on the right, accompanied by a ringing crossing bell SFX, before the trainer nods and a 0.3 s white flash transitions to s5.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a bright orange-yellow spark burst under the front bogie wheels at 32.3-33.0 s with a metallic brake screech SFX.",
+        "Push the camera slowly closer to the windscreen from 26.0 to 31.0 s to build tension instead of holding a static framing."
+      ],
+      "flight": "s5",
+      "note": "Strong red cab light at 32.0 s, but the 26-31 s stretch is static and the driver only gasps without slamming the emergency brake or triggering bogie sparks.",
+      "scene_prompt": "Continuous push from ahead of the cab at cool dawn, 23.72-33.05 s, emerging from the white flash. The tired new driver sits alone, head drooping at 24.5 s; a trackside signal sweeps past unpointed on the right at 25.0 s (SKIPPED pill). From 26.0 to 31.2 s, push steadily closer to the windscreen (no static 5-second hold) as dawn mist and trackside poles rush past (1,000 TIMES pill at 29.0 s, GREEN pill at 31.5 s). At 31.9 s on 'But the signal is red', flood the cab in bright red light (RED pill): the driver's eyes go wide, he points and slams his right hand down onto a red emergency mushroom brake button on the console, triggering an emergency brake screech SFX and bright orange sparks spraying from under the front bogie wheels from 32.3 to 33.0 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Fade out the EYES pill once the camera moves on to the mouth and ear at 40.5 s so it does not linger at the left edge."
+      ],
+      "flight": "s6",
+      "note": "Standout flight: clean staging, crisp beam and sound-ring animations, well-timed pills, and an unmistakable four-way lock-in payoff.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Angle the open rule book on a tilted reading stand or desk lectern at 25 degrees toward the camera so the bold printed line and handwritten '+ AND POINT AT IT' are legible.",
+        "Keep the POINTING: LATER pill in the upper-right corner clear of the official's cap."
+      ],
+      "flight": "s7",
+      "note": "The official bends his head so far down at 46.5 s and 48.5 s that only his cap top is visible, the rule book text is unreadable, and the pill overlaps his cap.",
+      "scene_prompt": "Continuous push from the doorway of the warm lamp-lit 1913 railway office toward the desk, 44.85-49.23 s. Behind the desk sits the official (glasses, moustache) with a 1913 wall calendar and clock behind him; on the desk sits an open rule book propped at a 25-degree angle toward the camera next to a green banker's lamp and inkwell. At 46.2 s ('rules') he taps the bold printed heading RULE 1: CALL OUT EVERY SIGNAL while keeping his head tilted no more than 15 degrees so his eyes and glasses remain clearly visible above the cap brim. At 47.0 s he looks up and nods (1913 pill top-right). At 48.2 s ('added pointing later') he writes '+ AND POINT AT IT' onto the angled page with his eyes still visible, while the POINTING: LATER pill pops in at the upper-right corner, well clear of his cap and hands.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Add a crisp red buzzer SFX when the look-only worker gets a red cross and a bright chime when the point-and-call worker gets a green tick."
+      ],
+      "flight": "s8",
+      "note": "The look-only worker on the left is cropped out of frame during the comparison, leaving only the wall chart bars to carry the test beat.",
+      "scene_prompt": "Continuous flight in the 1990s test room, 49.23-54.48 s, framed wide enough from 49.5 to 54.4 s that both test consoles and both workers stay inside the frame side-by-side under the MISTAKES PER 100 wall chart. At 49.5 s (1990s TEST pill), the left worker (blue cap, LOOK ONLY) only glances and presses buttons, receiving a red cross on his console light with a soft buzz; at 50.8 s the right worker (green cap, POINT + CALL pill at top-right) points with a white-gloved hand, calls out, and gets a green tick. On 'almost eighty-five percent fewer' (52.0-54.0 s), keep both workers visible in the lower half while the red bar (2.38) and tiny green bar (0.38) grow on the wall chart above them (ALMOST 85% FEWER pill).",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Snap the station master's shoes flush to y=0.00 on the platform surface."
+      ],
+      "flight": "s9",
+      "note": "Great comedic shrug and callback ending with the visitor copying them; only the station master's 3 cm floating feet remain.",
+      "scene_prompt": "Continuous slow push in on the Midori station platform, 54.48-56.63 s. The station master (left, shoes planted flush at y=0.00 on the yellow tactile strip) and new driver (right) face the camera, with the green-jacketed visitor holding a phone in the background between them. On 'It looks silly' (54.7 s), the station master shrugs; on 'That's the whole point' (55.1 s), both railwaymen point straight at the lens while the visitor behind them copies their pose and points too.",
+      "score": 4
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Add a subtle rhythmic rail-clack SFX bed during the cab shots (s2, s4, s5) to heighten the sense of speed."
+    },
+    {
+      "flight": "s6",
+      "idea": "Give each of the four models a distinct soft musical harmonic tone as its beam locks in, forming a 4-note chord on 'four parts of you have to agree'."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r3-1",
+      "category": "picture",
+      "end_s": 23,
+      "fix": "In s4 at 22.0-23.0 s, replace the new driver's backward head/torso tilt with a slight forward lean so the trainer's face stays unobstructed, and stage the level crossing with bell and waiting yellow car passing visibly on the right side of the frame.",
+      "flight": "s4",
+      "previous_id": "r2-2",
+      "problem": "At 22.0-23.0 s, the new driver tilts back awkwardly and partially hides the trainer's face behind him, and the level crossing with waiting car is out of frame.",
+      "severity": "low",
+      "time_s": 22
+    },
+    {
+      "id": "r3-2",
+      "category": "story",
+      "end_s": 33,
+      "fix": "In s5 at 32.0-33.0 s, animate the driver slamming his right hand down onto the red emergency brake mushroom button at 32.1 s, trigger an orange-yellow spark burst under the front bogie from 32.3 to 33.0 s, and add a metallic brake screech SFX.",
+      "flight": "s5",
+      "previous_id": "r2-3",
+      "problem": "At 32.0-33.0 s ('But the signal is red'), the red light on the cab is barely visible and the driver only gasps instead of slamming the emergency brake with sparks under the bogie.",
+      "severity": "medium",
+      "time_s": 32
+    },
+    {
+      "id": "r3-3",
+      "category": "camera",
+      "end_s": 31.2,
+      "fix": "In s5 from 26.0 to 31.2 s, add a steady forward camera push toward the cab windscreen (ending ~25% closer) so the shot builds tension instead of holding static.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "From 26.0 to 31.2 s (over 5 seconds), the camera holds nearly static on the front of the cab with nothing new entering the frame.",
+      "severity": "medium",
+      "time_s": 26
+    },
+    {
+      "id": "r3-4",
+      "category": "picture",
+      "end_s": 49,
+      "fix": "In s7 at 46.2-48.8 s, limit the official's head tilt to 15 degrees so his eyes and glasses stay visible above his cap brim, prop the open rule book at a 25-degree angle toward the lens so the text reads clearly, and move the POINTING: LATER pill to the top-right corner clear of his cap.",
+      "flight": "s7",
+      "previous_id": "r2-4",
+      "problem": "At 46.50 and 48.50 s, the official bends his head down so only the top of his cap is visible, the rule book text is unreadable, and at 48.50 s the 'POINTING: LATER' pill covers his cap and hands.",
+      "severity": "medium",
+      "time_s": 46.5
+    },
+    {
+      "id": "r3-5",
+      "category": "picture",
+      "end_s": 54,
+      "fix": "In s8 from 49.5 to 54.0 s, widen the camera framing or pull back 1.2 m so both the left 'LOOK ONLY' worker (receiving red crosses) and the right 'POINT + CALL' worker (receiving green ticks) remain in frame together beneath the wall chart.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "From 50.0 to 54.0 s, the 'LOOK ONLY' worker on the left is cropped out of frame, hiding the side-by-side comparison of mistakes vs. point-and-call.",
+      "severity": "medium",
+      "time_s": 50
+    },
+    {
+      "id": "r3-6",
+      "category": "picture",
+      "end_s": 55.5,
+      "fix": "In s9 at 54.5-56.6 s, lower the station master's ground/y-offset by 0.03 m so his shoes sit flush on the platform surface at y=0.00.",
+      "flight": "s9",
+      "previous_id": "r2-5",
+      "problem": "At 55.00 s in s9, the station master's feet float 3 cm above the platform surface.",
+      "severity": "low",
+      "time_s": 55
+    },
+    {
+      "id": "r3-7",
+      "category": "picture",
+      "end_s": 13.9,
+      "fix": "In s2 at 12.1-13.9 s, mount/tilt the speedometer dial 30 degrees toward the windscreen above the grey dashboard lip so its face is visible, and keep the veteran driver's head tilt subtle so his cap brim does not cover his eyes.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "At 12.5-13.9 s ('points at the speedometer'), the speedometer dial is hidden behind the grey dashboard box and the driver's cap brim covers his eyes.",
+      "severity": "low",
+      "time_s": 12.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r2-1",
+      "note": "At 15.50 s the station master is clear of the frame (only briefly clipped at the left edge at 14.50 s during the whip-in).",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-2",
+      "note": "Skipped by fixer; at 22.0 s the new driver still tilts back and blocks the trainer's face, and the level crossing is out of frame.",
+      "status": "still"
+    },
+    {
+      "id": "r2-3",
+      "note": "The red cab light is now strong at 32.0-32.5 s, but the driver still only gasps with no emergency brake slam and no sparks under the bogie.",
+      "status": "still"
+    },
+    {
+      "id": "r2-4",
+      "note": "At 46.50 and 48.50 s the official still bends his head all the way down hiding his face under his cap, the rule book text is unreadable, and POINTING: LATER still covers his cap.",
+      "status": "still"
+    },
+    {
+      "id": "r2-5",
+      "note": "Skipped by fixer; spatialcheck.mjs still reports the station master's feet 3 cm above the platform at 55.00 s.",
+      "status": "still"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "Japanese train drivers point at empty air and talk to themselves, all day long.",
+    "last_sentence_heard": "That's the whole point.",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1. Cream-and-green train on the left with the driver seated in the open cab, station master standing on the yellow tactile strip on the right, EXIT sign above, and white-outlined 'Japanese' caption 69% down."
+  },
+  "summary": "Strong concept and s6 reveal, but four prior issues remain: s7's official still hides his face under his cap, s5 lacks the brake slam and drags, s8 crops the look-only worker, and s4 blocks the trainer.",
+  "verdict": "fix"
+}

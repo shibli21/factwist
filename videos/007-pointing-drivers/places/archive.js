@@ -184,6 +184,7 @@ export function buildArchive() {
   g.add(at(F.rug(2.6, 2.0, { seed: 5 }), 0, 0, -0.6, 0));
   const pend = F.pendant({ drop: 0.7 });
   pend.position.set(0, H, -0.3);
+  pend.userData.floats = true; // hangs from the ceiling on its cord
   g.add(pend);
   g.add(at(F.sideChair(), 1.6, 0, 0.5, -0.6));
   const L1 = new THREE.PointLight('#ffdcae', 4, 6, 2);
@@ -201,6 +202,8 @@ export function buildArchive() {
   off.at(W.rules - 0.3).tap([0.25, TOP + 0.06, -0.62], [W.rules], { hand: 'R', after: 0.3 }).lookAt([0.2, TOP, -0.6], { dur: 0.6 });
   off.at(W.y1913 + 0.05).lookAt([0.9, 1.3, 2.4], { dur: 0.6 }).face('smug', 0.7).nod(1);
   off.at(T_WRITE).write(PEN_AT, { dur: 1.2, hand: 'R' }).face('think');
+  off.at(T_WRITE + 0.15).lookAt([0.9, 1.3, 2.4], { dur: 1.3 }); // writes with his eyes up at us, so the cap does not hide his face
+  off.at(W.rules + 0.4).lookAt([0.9, 1.3, 2.4], { dur: 0.8 });
   const pen = F.fountainPen();
   g.add(pen);
   cast.attach(pen, -10, off.actor.sockets.handR, { pos: [0, 0.03, 0.02], rot: [0.4, 0, 0] });
@@ -211,13 +214,13 @@ export function buildArchive() {
   const shots = [{
     name: 'office, 1913: the rule book says call; pointing is added later', from: CUT.s7, to: CUT.s8, in: 'whip', mood: OFFICE_1913, shadow: 6, hazeD: 0.012,
     T: [CUT.s7, W.y1913, W.later, CUT.s8],
-    pos: [[1.4, 1.3, 3.4], [0.6, 1.3, 1.6], [0.95, 1.85, 0.25], [0.9, 1.88, 0.15]],
-    look: [[0, 1.2, -1.0], [0, 1.25, -1.3], [0.15, 0.88, -0.5], [0.16, 0.86, -0.48]],
-    fov: [34, 34, 36, 36], focus: [4.9, 3.0, 1.45, 1.35], K: 44, band: 0.05,
+    pos: [[1.6, 1.25, 3.8], [1.3, 1.12, 2.6], [1.1, 1.05, 2.1], [1.0, 1.05, 1.85]],
+    look: [[0, 1.2, -1.0], [0.05, 1.15, -0.8], [0.1, 1.12, -0.6], [0.12, 1.1, -0.55]],
+    fov: [34, 34, 36, 36], focus: [4.9, 3.6, 2.1, 1.7], K: 44, band: 0.05, pace: 'push',
   }];
   const labels = [
     ['1913', { at: [0.45, 2.15, ZB + 0.2], from: W.y1913 - 0.05, to: CUT.s8 - 0.05, size: 0.07 }],
-    ['POINTING: LATER', { at: [0.35, TOP + 0.35, -0.3], from: W.pointing3 - 0.05, to: CUT.s8 - 0.05, icon: 'tick', rim: '#ffd27a', size: 0.045 }],
+    ['POINTING: LATER', { at: [0.95, TOP + 0.6, -0.5], from: W.pointing3 - 0.05, to: CUT.s8 - 0.05, icon: 'tick', rim: '#ffd27a', size: 0.045 }],
   ];
   return { g, cast, shots, labels, update(t) { for (const f of timed) f(t); cast.update(t); } };
 }

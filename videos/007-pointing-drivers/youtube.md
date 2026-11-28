@@ -1,6 +1,6 @@
 # YouTube upload: 007-pointing-drivers
 
-Files: `out/final.mp4` (1080x1920, 30 fps, 56.6 s, burned-in captions; the full render of this remake is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 56.6 s, burned-in captions), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (43 characters)
 
@@ -29,8 +29,8 @@ why japanese train drivers point at nothing, pointing and calling, shisa kanko, 
 ## Thumbnail
 
 - Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
-- If it is missing, pick the frame at about 0:09.5 in the frame selector (the veteran in his cab, white glove raised). It is the thumbnail's own moment (frame 285).
-- Text: WHY THEY / *POINT* AT NOTHING. Made with `node tools/thumbnail.mjs 007-pointing-drivers --frame 285 --text "WHY THEY|*POINT* AT NOTHING"` (in `engine/`).
+- If it is missing, pick the frame at about 0:11 in the frame selector (the veteran in his cab, white glove raised). It is the thumbnail's own moment (frame 330).
+- Text: WHY THEY / *POINT* AT NOTHING. Made with `node tools/thumbnail.mjs 007-pointing-drivers --frame 330 --text "WHY THEY|*POINT* AT NOTHING"` (in `engine/`).
 
 ## Settings
 

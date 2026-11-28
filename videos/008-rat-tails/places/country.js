@@ -1,7 +1,8 @@
 // 008 place: the COUNTRYSIDE outside Hanoi. Rice paddies, a dirt road to town, a farm with bamboo pens.
-//   flight 7 (50.68-56.35)  a man pushes a hand cart of straw-covered baskets toward town; a rat looks out of one
-//                           (SMUGGLED IN); the camera swings to the farm: pens full of rats, a woman feeding them
-//                           (RAT FARMS, JUST FOR TAILS)
+//   flight 7 (CUT.s7-s8)  a man pushes a hand cart of straw-covered baskets toward town across the road in front of the
+//                         farm; a rat looks out of one (SMUGGLED IN); the camera pushes toward the farm on the line x = 7
+//                         (the cart crosses the picture in front of the pens, nothing is chased): pens full of rats, a
+//                         woman feeding them (RAT FARMS, JUST FOR TAILS)
 // Local space: the road runs along x at z = 0 to 2.6; paddies either side; the farm at x = 6 to 11, z = -3 to -7.
 // Everything is a pure function of t.
 import * as THREE from 'three';
@@ -11,6 +12,7 @@ import { MOOD, sunAt } from '@kit/toy/env.js';
 import { puffs, smoke } from '@kit/toy/fx.js';
 import { makeRat, ratRun } from '@kit/toy/animals.js';
 import { makeCast, makeStickman } from '@kit/actor';
+import { groundMax, boxGround } from '@kit/actor/ground.js';
 import { HUNTER, conicalHat, handcart, basket, straw, cage, sack, streetTree, plasterTex } from '../props.js';
 import timing from '../timing.json';
 
@@ -50,7 +52,7 @@ export function buildCountry() {
   gate.add(M(new THREE.PlaneGeometry(2.4, 3.4), matte('#1e1618', 1), { at: [0, 1.7, 1.52], cast: false }));
   // a sign post by the road: HANOI 3 KM
   const sign = G(M(cyl(0.05, 1.9, 8), matte('#6a4a30'), { at: [0, 0.95, 0] }), M(new THREE.PlaneGeometry(1.2, 0.34), mapped(signTex(['HANOI 3 KM'], { w: 512, h: 146, bg: '#efe6d0', fg: '#2a2430', border: '#2a2430' }), 0.6, { side: THREE.DoubleSide }), { at: [0.35, 1.7, 0.03], cast: false }));
-  g.add(at(sign, 2.0, 0.15, -0.35, 0.2));
+  g.add(at(sign, 2.0, 0.15, 0.3, 0.2));
 
   // ---- the farm: a thatched hut, bamboo pens full of rats, sacks of feed ----
   const farm = new THREE.Group();
@@ -75,7 +77,7 @@ export function buildCountry() {
     // feed troughs
     p.add(M(rbox(0.8, 0.08, 0.14, 0.02), matte('#6a4a2a'), { at: [0, 0.05, 0.3] }));
     const rats = [];
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 10; i++) {
       const r = makeRat({ size: 0.26, seed: 800 + pens.length * 10 + i, fur: ['#7f7477', '#6e6468', '#8a7c76', '#9a8e88'][i % 4] });
       p.add(r.g);
       const cx = -0.45 + (i % 4) * 0.3, cz = -0.25 + Math.floor(i / 4) * 0.4, rad = 0.12 + (i % 3) * 0.05;
@@ -94,10 +96,10 @@ export function buildCountry() {
   for (const [x, z] of [[11.8, -5.0], [12.2, -5.5]]) farm.add(at(G(M(lathe([[0, 0], [0.26, 0.05], [0.32, 0.36], [0.26, 0.62], [0.16, 0.7], [0, 0.7]], 18), paint('#7a4a30', { roughness: 0.4 }))), x, 0.17, z));
 
   // ---- the smuggler and his cart ----
-  const cast = makeCast(g);
-  const sm = cast.add('smuggler', makeStickman(HUNTER[1]), { at: [-9, 0.15, 1.4], yaw: Math.PI / 2, face: 'smug' });
+  const cast = makeCast(g, { ground: groundMax(boxGround({ x: 0, z: 1.3, w: 120, d: 2.6, top: 0.15 }), boxGround({ x: 8.5, z: -5, w: 8, d: 6.5, top: 0.175 })) }); // the road and the farm yard
+  const sm = cast.add('smuggler', makeStickman(HUNTER[1]), { at: [2.0, 0.15, 1.4], yaw: Math.PI / 2, face: 'smug' });
   conicalHat(sm.actor, '#d8c48c');
-  sm.at(49.2).walkTo([7, 0.15, 1.4], { speed: 1.2 });
+  sm.at(CUT.s7 - 0.1).walkTo([16, 0.15, 1.4], { speed: 2.6 }); // brisk: he and the cart are across the picture and gone before the pens matter
   const cart = handcart('#8a6a44');
   g.add(cart);
   const load = new THREE.Group();
@@ -111,12 +113,12 @@ export function buildCountry() {
   // the rat that looks out of the top basket
   const peek = makeRat({ size: 0.3, seed: 850 });
   load.add(peek.g);
-  const PEEK = [51.4, 53.2];
+  const PEEK = [W.smuggled + 0.3, W.countryside + 0.3];
   timed.push((t) => {
     const r = sm.rootAt(t);
     cart.position.set(r.x + 1.95, 0.15, r.z);
     cart.rotation.y = Math.PI / 2;
-    cart.children.slice(0, 2).forEach((w) => { w.rotation.x = (r.x + 9) / 0.45; });
+    cart.children.slice(0, 2).forEach((w) => { w.rotation.x = (r.x - 2.0) / 0.45; });
     const up = Math.min(1, Math.max(0, (t - PEEK[0]) / 0.35)) * Math.min(1, Math.max(0, (PEEK[1] - t) / 0.35));
     peek.g.visible = up > 0.02;
     peek.g.position.set(0, B + 0.5 + 0.17 * up, 0.08);
@@ -130,16 +132,17 @@ export function buildCountry() {
   const farmer = cast.add('farmer', makeStickman({ ...HUNTER[2], hair: 'bun', hairColor: '#1c1618' }), { at: [7.6, 0.17, -4.25], yaw: -0.5, face: 'happy' });
   conicalHat(farmer.actor, '#e2d0a0', 0.4);
   const feed = basket(0.16, 0.14, { seed: 30 });
+  feed.userData.floats = true; // carried by the farmer
   g.add(feed);
   cast.attach(feed, -10, farmer.actor.sockets.handL, { pos: [0, 0.05, 0.04], rot: [Math.PI, 0, 0] });
   farmer.at(-10).carry({ hand: 'L', carry: [0.4, -0.3, 0.5] });
-  for (const [tt, x, z] of [[53.6, 6.8, -3.7], [54.6, 8.3, -3.6], [55.5, 7.5, -4.9]]) farmer.at(tt).tap([x, 0.85, z], [tt + 0.3], { hand: 'R', lift: 0.25 });
-  farmer.at(53.3).lookAt([7.6, 0.4, -3.8], { dur: 2.2 });
+  for (const [tt, x, z] of [[W.outside + 0.6, 6.8, -3.7], [W.breeding + 0.3, 8.3, -3.6], [W.theirTails - 0.2, 7.5, -4.9]]) farmer.at(tt).tap([x, 0.85, z], [tt + 0.3], { hand: 'R', lift: 0.25 });
+  farmer.at(W.outside + 0.3).lookAt([7.6, 0.4, -3.8], { dur: 2.2 });
   farmer.at(W.theirTails - 0.3).lookAt([5, 1.4, 2], { dur: 1.5 }).face('smug');
   // the feed: grains thrown into the pens
   const grain = puffs();
   g.add(grain.g);
-  for (const [tt, x, z] of [[53.6, 6.8, -3.7], [54.6, 8.3, -3.6], [55.5, 7.5, -4.9]]) grain.burst(tt + 0.3, [x, 0.6, z + 0.2], { count: 6, size: 0.12, color: '#f0e0a0', life: 0.7, spread: 0.35, rise: -0.6, opacity: 0.8, seed: Math.round(tt * 10) });
+  for (const [tt, x, z] of [[W.outside + 0.6, 6.8, -3.7], [W.breeding + 0.3, 8.3, -3.6], [W.theirTails - 0.2, 7.5, -4.9]]) grain.burst(tt + 0.3, [x, 0.6, z + 0.2], { count: 6, size: 0.12, color: '#f0e0a0', life: 0.7, spread: 0.35, rise: -0.6, opacity: 0.8, seed: Math.round(tt * 10) });
   const dust = puffs();
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], e.pos[1] + 0.04, e.pos[2]], { count: 2, size: 0.22, color: '#c9a878', life: 0.55, spread: 0.2, opacity: 0.3, seed: Math.round(e.t * 100) });
@@ -149,13 +152,13 @@ export function buildCountry() {
 
   const shots = [
     { name: 'country: smuggled in from the countryside, then the rat farm', from: CUT.s7, to: CUT.s8, in: 'whip', dir: 1, mood: SUN, shadow: 16,
-      T: [CUT.s7, 51.6, 52.5, 53.4, 54.4, 55.4, CUT.s8],
-      pos: [[-1.2, 1.9, 5.0], [0.2, 1.6, 3.8], [1.0, 2.0, 4.6], [4.6, 2.4, 2.4], [6.6, 1.7, 0.6], [7.0, 1.55, 0.1], [7.1, 1.5, -0.1]],
-      look: [[-6.0, 0.9, 1.4], [-4.4, 0.9, 1.3], [-3.2, 0.9, 1.3], [7.2, 0.6, -3.8], [7.5, 0.85, -4.0], [7.6, 0.95, -4.1], [7.6, 0.95, -4.2]],
-      fov: [34, 32, 36, 36, 34, 32, 32], focus: [6.5, 5.6, 5.1, 6.8, 4.7, 4.3, 4.2], K: [56, 60, 56, 50, 54, 56, 56], band: 0.04 },
+      T: [CUT.s7, W.smuggled, W.countryside, W.outside, W.breeding, W.theirTails, CUT.s8],
+      pos: [[7.0, 1.9, 9.8], [7.1, 1.85, 9.0], [7.2, 1.8, 8.2], [7.3, 1.75, 7.6], [7.4, 1.7, 6.9], [7.5, 1.65, 6.4], [7.5, 1.65, 6.2]],
+      look: [[6.6, 0.9, 1.4], [6.7, 0.9, 1.4], [6.9, 0.9, 0.0], [7.1, 0.8, -3.0], [7.4, 0.8, -4.0], [7.6, 0.95, -4.1], [7.6, 0.95, -4.1]],
+      fov: [34, 34, 33, 32, 30, 29, 29], focus: [8.4, 7.6, 8.2, 10.6, 10.9, 10.5, 10.3], K: 50, pace: 'push', band: 0.05 },
   ];
   const labels = [
-    ['SMUGGLED IN', { at: () => [cart.position.x, 1.8, cart.position.z], from: W.smuggled + 0.2, to: 53.0, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
+    ['SMUGGLED IN', { at: () => [cart.position.x, 1.8, cart.position.z], from: W.smuggled + 0.2, to: W.countryside + 0.2, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
     ['RAT FARMS', { at: [6.6, 1.75, -4.2], from: W.breeding, to: CUT.s8 - 0.05, size: 0.06, rim: '#f6c35a' }],
     ['JUST FOR TAILS', { at: [7.2, 0.95, -3.0], from: W.theirTails, to: CUT.s8 - 0.05, size: 0.05, icon: 'tri' }],
   ];

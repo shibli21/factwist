@@ -131,7 +131,7 @@ export function buildRoom() {
   const jag = cast.add('jagger', makeStickman({ costume: { kind: 'suit', jacket: '#7a5234', tie: '#2e5f8a', shirt: '#f4efe2' }, hair: 'side', moustache: true, hairColor: '#6a4a30' }), { at: SEAT, yaw: 0, face: 'think' });
   jag.at(-10).sit({ seat: 0.55 });
   const P = (k, dx = 0, dz = 0) => { const p = LIST(k); return [p[0] + dx, p[1] + 0.02, p[2] + dz]; };
-  jag.at(CUT.s4).lookAt(P(1), { dur: 0.6 });
+  jag.at(-1).lookAt(P(1), { dur: 0.6 });
   jag.at(W.read - 0.2).lookAt(P(2), { dur: 0.5 }).after(0.5).lookAt(P(3), { dur: 0.5 });
   // "Five wheels were fair": a tap on each of the five
   const TAPS = [0, 1, 2, 3, 4].map((i) => W.five - 0.15 + i * 0.16);
@@ -139,20 +139,23 @@ export function buildRoom() {
   jag.at(TAPS[0] - 0.3).tap((tt) => fiveAt(tt), TAPS, { hand: 'L', after: 0.15 }).lookAt((tt) => fiveAt(tt), { dur: 0.9 });
   jag.at(W.fair).face('calm').nod(1);
   jag.at(W.sixth - 0.2).point(P(6, 0.05, 0.02), { hand: 'R', hold: 2.4 }).lookAt(P(6), { dur: 2.4 }).face('wide');
-  jag.at(W.often - 0.1).lookAt([0.9, 1.6, 2.4], { dur: 0.9 }).face('smug');
+  jag.at(W.often - 0.4).lookAt([0.5, 1.9, 2.9], { dur: 0.7 }).face('smug');
 
   const stars = glint([{ at: [0.5, DESK.h + 0.25, -0.25], size: 0.3, t0: W.often - 0.05 }]);
   g.add(stars.g);
+  // Depth plan: the camera stands in front of the desk and pushes along z: the tally sheets near (two rows, front row
+  // z -0.5), Jagger behind the desk. Only the height changes a little; his taps cross the frame, the camera stays.
   const shots = [{
-    name: 'room at night: he reads the lists; five fair, the sixth not', from: CUT.s4, to: CUT.s5, in: 'flash', mood: NIGHT_ROOM, shadow: 6, hazeD: 0.012,
+    name: 'room at night: he reads the lists; five fair, the sixth not', from: CUT.s4, to: CUT.s5, in: 'cut', mood: NIGHT_ROOM, shadow: 6, hazeD: 0.012, pace: 'push',
     T: [CUT.s4, W.lists, W.five + 0.2, W.sixth + 0.2, W.often, CUT.s5],
-    pos: [[2.2, 2.1, 4.6], [1.6, 2.4, 4.2], [0.4, 3.5, 2.6], [0.8, 3.2, 2.5], [1.4, 2.3, 3.6], [1.5, 2.2, 3.9]],
-    look: [[0.0, 1.25, -1.2], [0.0, 1.2, -1.0], [0.0, 0.9, -0.75], [0.5, 0.9, -0.7], [0.3, 1.2, -1.0], [0.25, 1.25, -1.1]],
-    fov: [34, 34, 36, 34, 34, 34], focus: [6.3, 5.8, 3.5, 3.4, 4.8, 5.2], K: [44, 44, 40, 40, 44, 44], band: 0.05,
+    pos: [[0.5, 2.3, 5.2], [0.5, 2.2, 4.6], [0.4, 2.2, 3.8], [0.5, 2.0, 3.3], [0.5, 1.9, 3.0], [0.5, 1.9, 2.9]],
+    look: [[0.1, 1.15, -1.2], [0.1, 1.1, -1.0], [0.1, 1.0, -0.8], [0.4, 0.95, -0.6], [0.2, 1.2, -1.2], [0.2, 1.2, -1.3]],
+    fov: [36, 36, 40, 36, 34, 34], focus: [6.5, 5.8, 4.8, 4.0, 4.5, 4.4], K: [44, 44, 40, 40, 44, 44], band: 0.05,
   }];
+
   const labels = [
-    ['5 FAIR', { at: [-0.0, 1.15, -0.65], from: W.five, to: W.sixth - 0.1, icon: 'tick', size: 0.065 }],
-    ['TOO OFTEN', { at: [0.6, 1.12, -0.22], from: W.often - 0.25, to: CUT.s5 - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.065 }],
+    ['5 FAIR', { at: [0.1, 1.0, -0.15], from: W.five, to: W.sixth - 0.1, icon: 'tick', size: 0.065 }],
+    ['TOO OFTEN', { at: [0.7, 1.05, -0.1], from: W.often - 0.35, to: CUT.s5 - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.075 }],
   ];
   return {
     g, cast, shots, labels,

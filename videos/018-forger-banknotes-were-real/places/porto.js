@@ -140,7 +140,7 @@ export function buildPorto() {
   });
 
   // ---- the officials ----
-  const cast = makeCast(g);
+  const cast = makeCast(g, { ground: () => 0 }) // feet rest on the floor (ground.js);
   const finder = cast.add('finder', makeStickman(OFFICIAL), { at: [0.0, 0, -0.95], yaw: 0, face: 'deadpan' });
   const left = cast.add('left', makeStickman(OFFICIAL2), { at: [-0.95, 0, -0.95], yaw: 0.2, face: 'deadpan' });
   const right = cast.add('right', makeStickman(OFFICIAL3), { at: [0.95, 0, -0.95], yaw: -0.2, face: 'deadpan' });
@@ -166,11 +166,11 @@ export function buildPorto() {
   timed.push((t) => stars.update(t));
 
   const shots = [{
-    name: 'porto: sorting all night; two notes with the same number, another pair, another', from: CUT.s8, to: CUT.s9, in: 'whip', dir: -1, mood: NIGHT_BANK, shadow: 5, hazeD: 0.01,
+    name: 'porto: sorting all night; two notes with the same number, another pair, another', from: CUT.s8, to: CUT.s9, in: 'cut', mood: NIGHT_BANK, shadow: 5, hazeD: 0.01,
     T: [CUT.s8, W.december + 0.2, W.night, W.found, W.same + 0.2, W.another2, CUT.s9],
     pos: [[1.6, 2.1, 5.2], [0.9, 2.0, 4.4], [0.3, 2.1, 3.4], [0.05, 2.05, 2.25], [0.0, 2.1, 2.15], [0.0, 2.2, 2.2], [0.0, 2.25, 2.25]],
     look: [[0.2, 1.3, -1.0], [0.5, 1.55, -1.8], [0.0, 1.15, -0.4], [0.0, 1.05, -0.1], [0.0, 1.05, -0.1], [0.0, 1.1, -0.2], [0.0, 1.12, -0.25]],
-    fov: [38, 36, 36, 40, 40, 40, 40], focus: [6.6, 6.5, 3.9, 2.3, 2.2, 2.3, 2.35], K: [50, 50, 40, 30, 30, 32, 32], band: 0.06,
+    fov: [38, 36, 36, 40, 40, 40, 40], focus: [6.6, 6.5, 3.9, 2.3, 2.2, 2.3, 2.35], K: [50, 50, 40, 30, 30, 32, 32], pace: 'push', band: 0.06,
   }];
   const labels = [
     ['DEC 1925', { at: [0.75, 2.2, ZB + 0.2], from: W.december - 0.05, to: W.night - 0.3, size: 0.06 }],

@@ -36,8 +36,8 @@ export function psiAt(t) {
   if (t < CUT.s7) return t < W.began ? 0 : -0.006 * ease((t - W.began) / 0.6) * (t - W.began);
   if (t < CUT.s9) return -0.12 - 0.0045 * (t - CUT.s7);
   const creep = (x) => -0.2 - 0.004 * (x - CUT.s9);
-  if (t < 52.0) return creep(t);
-  return lerp(creep(52.0), FINAL, ease((t - 52.0) / 2.3));
+  if (t < W.turned - 0.15) return creep(t);
+  return lerp(creep(W.turned - 0.15), FINAL, ease((t - (W.turned - 0.15)) / 2.3));
 }
 const LIFT_UP = 1.55, LIFT_DOWN = 1.2, LIFT_V5 = 1.25;
 function liftAt(t) {
@@ -204,10 +204,10 @@ export function buildStreet() {
   stuff.add(poleLine([-42, 0, 18.9], [54, 0, 18.9], 7, 8.2));
   for (const x of [-26, -13, 13, 26]) stuff.add(at(lampPole(4.8, false), x, 0.16, 17.0, Math.PI / 2));
   const autumn = ['#d2873a', '#c0592e', '#e2b04a', '#b8662e'];
-  for (const [x, z, s] of [[-22, 17.6, 7], [9.5, 17.8, 8], [22, 17.6, 9], [18.6, 4, 10], [18.6, -9, 11], [-19, -6, 12], [-19, 8, 13]]) stuff.add(at(tree(6.5, s, autumn), x, 0.16, z));
+  for (const [x, z, s] of [[-22, 17.6, 7], [-12, 17.8, 8], [30, 17.6, 9], [18.6, 4, 10], [18.6, -9, 11], [-19, -6, 12], [-19, 8, 13]]) stuff.add(at(tree(6.5, s, autumn), x, 0.16, z));
   stuff.add(at(hydrant(), 15.6, 0.16, 17.2), at(mailbox(), -15.5, 0.16, 17.4, 0.2));
   // parked sedans and one on the side street
-  stuff.add(at(sedan({ color: '#2f5d8c' }), -18, 0, 21.2, 0), at(sedan({ color: '#7a2f2b' }), 10, 0, 21.2, Math.PI), at(sedan({ color: '#2e5d3e' }), 23.8, 0, -14, Math.PI / 2));
+  stuff.add(at(sedan({ color: '#2f5d8c' }), -18, 0, 21.2, 0), at(sedan({ color: '#7a2f2b' }), -6, 0, 21.2, Math.PI), at(sedan({ color: '#2e5d3e' }), 23.8, 0, -14, Math.PI / 2));
   // the move's own clutter: timber, drums, a tool chest, a rope barrier on sawhorses
   const crib = (x, z, n, s, ry = 0) => { const c = G(); for (let i = 0; i < n; i++) c.add(M(rbox(2.6, 0.18, 0.2, 0.02), mapped(plankTex('#9a7a52', s + i, 4), 0.85), { at: [0, 0.09 + Math.floor(i / 4) * 0.18, -0.36 + (i % 4) * 0.24] })); return at(c, x, 0, z, ry); };
   stuff.add(crib(-10.5, 13.6, 12, 40, 0.3), crib(13.8, 11.0, 8, 52, -0.6), crib(-14, -2, 12, 60, 1.4));
@@ -236,10 +236,10 @@ export function buildStreet() {
   // ---- s2 only: the board, the stake line, the crane, the overhead cables ----
   const before = new THREE.Group();
   g.add(before);
-  before.add(at(billboard(), -11.2, 0, 13.6, 0.18));
+  before.add(at(billboard(), 11.0, 0, 17.4, 0.12));
   before.add(stakeLine([-14.5, 0, 12.6], [15, 0, 12.6], 12), stakeLine([-14.5, 0, 12.6], [-14.5, 0, -13], 10), stakeLine([3.5, 0, 12.6], [3.5, 0, 8.6], 3));
   const crane = wreckingCrane({ boom: 15, angle: 0.95 });
-  at(crane, 27, 0, 3.2, Math.PI);
+  at(crane, 22.2, 0, 3.2, Math.PI);
   before.add(crane);
   const poleTop = [[16.0, 7.75, 18.9], [16.0, 7.6, 18.9]];
   const bracket = [12.25, 9.4, 6.4];
@@ -265,7 +265,8 @@ export function buildStreet() {
   // the clerk on the telephone: receiver at his ear (the hand at the side of his head), talking
   const ear = (s) => [s.pos[0] + 0.26, s.pos[1] + 1.28, s.pos[2] + 0.1];
   w2.at(-5).reach(ear(S.w2), { hand: 'L' }).lookAt([S.w2.window[0], S.w2.window[1] - 0.3, S.w2.window[2] + 3]);
-  for (const t0 of [0, 6, 12, 50, 56]) w2.at(t0 + 0.3).says(2.2).after(3).nod(2);
+  for (const t0 of [0, 6, 12, 50.05, 56.08]) w2.at(t0 + 0.3).says(2.2).after(3).nod(2);
+  for (const n of ['o1', 'o2', 'o3', 'o4']) S[n].pos[1] += 0.15; // seated higher so the sill clears their mouths
   const ops = ['o1', 'o2', 'o3', 'o4'].map((n, i) => sitAt(n, OPER(['#2e7d6f', '#c4703a', '#7a5aa8', '#3f6fb0'][i]), S[n], 'calm'));
   // the switchboard on each operator's desk; she plugs a cord in every couple of seconds
   const sbM = new THREE.MeshStandardMaterial({ map: switchboardTex(), roughness: 0.5, emissive: '#ffffff', emissiveMap: switchboardTex(), emissiveIntensity: 0.25 });
@@ -309,14 +310,14 @@ export function buildStreet() {
   {
     const gA = toPlace([jA.at[0], 0.77 - LIFT_V5, B.D / 2 - 0.55 + 1.2], 0, LIFT_V5).toArray();
     const gC = toPlace([jC.at[0], 0.77 - LIFT_V5, B.D / 2 - 0.55 + 1.2], 0, LIFT_V5).toArray();
-    crewA.at(CUT.s5).stand({ at: [gA[0] + 0.62, 0, gA[2] + 0.3], yaw: -Math.PI / 2 + 0.45 });
+    crewA.at(CUT.s5).stand({ at: [gA[0] + 0.62, 0, gA[2] + 0.3], yaw: 0.5 });
     crewA.at(CUT.s5).reach(gripW(jA), { hand: 'R', in: 0.01 });
     crewA.at(CUT.s5 + 0.01).lookAt([1.2, 1.4, 12.6], { dur: W.lifted - CUT.s5 - 0.2 }).after(W.lifted - CUT.s5 - 0.2).lookAt(gripW(jA), { dur: 1.0 });
     crewA.at(W.set + 0.3).lookAt([1.6, 1.2, 12.0], { dur: 1.6 }).face('happy');
-    crewC.at(CUT.s5).stand({ at: [gC[0] - 0.6, 0, gC[2] + 0.32], yaw: Math.PI / 2 - 0.5 });
+    crewC.at(CUT.s5).stand({ at: [gC[0] - 0.6, 0, gC[2] + 0.32], yaw: -0.5 });
     crewC.at(CUT.s5).reach(gripW(jC), { hand: 'L', in: 0.01 });
     crewC.at(W.onRollers + 0.2).face('happy');
-    crewB.at(CUT.s5).stand({ at: [PJ.x + 1.45, 0, PJ.z + 0.35], yaw: -Math.PI / 2 + 0.5 });
+    crewB.at(CUT.s5).stand({ at: [PJ.x + 1.45, 0, PJ.z + 0.35], yaw: 0.4 });
     crewB.at(CUT.s5).handsOnHips().lookAt([3, 1.0, 8.3]);
     crewB.at(W.began - 0.45).reach(() => plever.localToWorld(new THREE.Vector3(0, 0, 0.9)).sub(g.position).toArray(), { hand: 'R', in: 0.3 }).lookAt(() => [PJ.x - 0.9, 0.62, PJ.z], { dur: 3 });
     crewB.at(W.began - 0.35).reach(() => plever.localToWorld(new THREE.Vector3(0, 0, 0.78)).sub(g.position).toArray(), { hand: 'L', in: 0.3 });
@@ -363,16 +364,16 @@ export function buildStreet() {
     const foot = ww.foot, top = ww.top;
     const arcPt = (dth, dr = 0) => { const R = R_FOOT + dr; return [Math.sin(dth) * R, -B.LIFT, Math.cos(dth) * R]; };
     // P1 and P2 come out and live on the street, so the turn leaves them be; P3 goes in and rides on the building
-    const p1a = toPlace(ww.along(0.4), psiAt(48)).toArray(), p1f = toPlace(foot, psiAt(49.3)).toArray();
-    P1.at(CUT.s9 - 1).stand({ at: p1a, yaw: psiAt(48) });
-    P1.at(CUT.s9 + 0.05).walkTo(p1f, { speed: 1.5 }).then.walkTo([p1f[0] - 2.2, 0.0, p1f[2] - 0.2], { speed: 1.4 }).then.walkTo([p1f[0] - 5.5, 0.0, p1f[2] - 1.6], { speed: 1.4 });
+    const p1a = toPlace(ww.along(0.4), psiAt(48.08)).toArray(), p1f = toPlace(foot, psiAt(49.37)).toArray(); p1f[1] = 0.10;
+    P1.at(CUT.s9 - 1).stand({ at: p1a, yaw: psiAt(48.08) });
+    P1.at(CUT.s9 + 0.05).walkTo(p1f, { speed: 1.5 }).then.walkTo([p1f[0] - 2.2, 0.10, p1f[2] - 0.2], { speed: 1.4 }).then.walkTo([p1f[0] - 5.5, 0.10, p1f[2] - 1.6], { speed: 1.4 });
     P1.at(CUT.s9 + 0.3).lookAt([3, 1.6, 19], { dur: 1.5 }).face('happy');
     P3.at(CUT.s9 - 1).stand({ at: arcPt(-0.42, 0.25), yaw: Math.PI / 2 + 0.3 });
-    P3.at(W.people - 1.0).walkTo(foot, { speed: 1.4 }).then.walkTo(top, { speed: 1.5 }).then.walkTo([-0.4, 0, B.D / 2 - 1.4], { speed: 1.4 }).then.walkTo([-2.6, 0, B.D / 2 - 2.2], { speed: 1.4 });
+    P3.at(W.people - 1.0).walkTo(foot, { speed: 1.4 }).then.walkTo(top, { speed: 1.5 }).then.walkTo([-0.4, 0.1, B.D / 2 - 1.4], { speed: 1.4 }).then.walkTo([-2.6, 0.1, B.D / 2 - 2.2], { speed: 1.4 });
     P3.at(W.people).lookAt(P1, { dur: 1.0 });
-    const pTop = toPlace(top, psiAt(48.2)).toArray(), pFoot = toPlace(foot, psiAt(51.0)).toArray();
-    P2.at(CUT.s9 - 1).stand({ at: [pTop[0], pTop[1], pTop[2]], yaw: psiAt(48) });
-    P2.at(48.25).walkTo(pFoot, { speed: 1.5 }).then.walkTo([0.0, 0.08, R_FOOT + 1.0], { speed: 1.4 }).then.walkTo([0.4, 0.16, R_FOOT + 5.5], { speed: 1.4 });
+    const pTop = toPlace(top, psiAt(48.28)).toArray(), pFoot = toPlace(foot, psiAt(51.06)).toArray(); pFoot[1] = 0.10;
+    P2.at(CUT.s9 - 1).stand({ at: [pTop[0], pTop[1], pTop[2]], yaw: psiAt(48.08) });
+    P2.at(48.33).walkTo(pFoot, { speed: 1.5 }).then.walkTo([0.0, 0.10, R_FOOT + 1.0], { speed: 1.4 }).then.walkTo([0.4, 0.16, R_FOOT + 5.5], { speed: 1.4 });
     P2.at(W.door).lookAt([4, 1.6, 20], { dur: 1.2 });
     P2.at(W.came).wave({ hand: 'R', dur: 1.0 });
   }
@@ -381,9 +382,9 @@ export function buildStreet() {
   const on3 = add('on3', { costume: { kind: 'plain', color: '#e9c44a' }, hat: 'cap', hairColor: '#7a4a2a' }, { at: [6.8, 0.16, 17.6], yaw: Math.PI, face: 'calm' });
   on1.at(-5).lookAt([0, 6, 6]); on2.at(-5).lookAt([0, 4, 6]); on3.at(-5).lookAt([2, 2, 8]);
   on1.at(1.2).point([2, 6, 8], { hand: 'R', hold: 1.8 }).says(1.4);
-  on2.at(52.6).lookAt([0, 9, 0], { dur: 2.6 }).after(0.2).gasp(1.0);
-  on3.at(53.0).cheer(1.6);
-  on1.at(52.4).lookAt([0, 10, 0], { dur: 3 });
+  on2.at(52.7).lookAt([0, 9, 0], { dur: 2.6 }).after(0.2).gasp(1.0);
+  on3.at(53.1).cheer(1.6);
+  on1.at(52.5).lookAt([0, 10, 0], { dur: 3 });
 
   // ---- effects ----
   const DUST = '#b9ae9e';
@@ -394,8 +395,8 @@ export function buildStreet() {
   for (let i = 0; i < 6; i++) dust.burst(W.onRollers - 0.02 + i * 0.02, [-3 + i * 1.4, 0.8, B.D / 2 - 0.2], { count: 5, size: 0.5, color: DUST, life: 1.1, spread: 0.6, opacity: 0.4, seed: 30 + i });
   const stars = glint([
     { at: () => toPlace([1.2, 3.25, B.D / 2 + 0.05], psiAt(1)).toArray(), size: 0.8, t0: 3.3 },
-    { at: () => toPlace([0, B.H + 7.3, B.D / 2 - 1.2], 0).toArray(), size: 1.4, t0: 6.9 },
-    { at: () => toPlace([-1.75, 2.75, B.D / 2 + 0.42], psiAt(49)).toArray(), size: 0.7, t0: 49.2 },
+    { at: () => toPlace([0, B.H + 7.3, B.D / 2 - 1.2], 0).toArray(), size: 1.4, t0: 6.95 },
+    { at: () => toPlace([-1.75, 2.75, B.D / 2 + 0.42], psiAt(49.07)).toArray(), size: 0.7, t0: 49.27 },
   ]);
   g.add(stars.g);
 
@@ -404,42 +405,48 @@ export function buildStreet() {
   const hp = (p, t) => toPlace(p, psiAt(t)).toArray();
   const fr = (u, y, z, t) => hp(onFace('front', u, y, z).toArray(), t);
   const shots = [
+    // ONE push toward the clerk on the telephone: far and low at the rollers, then in and up the facade to the window
     { name: 'street: on rollers, with six hundred inside', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN, shadow: 16,
       T: [CUT.s1, W.rollers, W.n600, W.working, CUT.s2],
-      pos: [fr(8.4, -0.8, 6.4, 0), fr(5.4, -0.95, 2.6, 1.9), fr(4.6, 3.4, 6.6, 2.8), fr(6.4, 5.1, 5.0, 4.1), fr(6.6, 5.15, 4.5, 5.2)],
-      look: [fr(2.4, 4.0, -1.0, 0), fr(3.0, -0.6, -1.2, 1.9), fr(4.4, 5.3, -0.8, 2.8), fr(6.8, 5.2, -1.4, 4.1), fr(6.85, 5.2, -1.4, 5.2)],
-      fov: [52, 34, 38, 30, 29], focus: [6.4, 4.6, 7.4, 6.0, 5.6], K: [80, 80, 90, 70, 70], band: 0.04 },
-    { name: 'street: 1930, the old one stood in the way', from: CUT.s2, to: CUT.s3, in: 'flash', mood: SUN, shadow: 34, hazeD: 0.0065,
-      T: [CUT.s2, W.y1930, W.indianapolis, W.hq, W.inTheWay, W.knock, W.phones, CUT.s3],
-      pos: [[4.5, 5.5, 33], [3.5, 5.4, 32], [0.5, 5.0, 30.5], [-6.6, 3.4, 22.6], [-4.2, 4.6, 24], [8.5, 6.5, 27], [14.5, 8.6, 27.8], [15.6, 9.0, 27.0]],
-      look: [[0, 10.5, 0], [-0.5, 10.5, 0], [-2, 9, 0], [-11.0, 3.8, 13.7], [-2.5, 2.6, 9.5], [15, 7, 4], [16.4, 8.0, 18.4], [17.2, 8.0, 18.2]],
-      fov: [44, 44, 44, 36, 38, 38, 34, 33], focus: [33, 32, 31, 10, 16, 22, 9.5, 9.0], K: [50, 50, 50, 70, 60, 50, 80, 80], band: 0.03 },
-    { name: 'street: jacks, rollers, push', from: CUT.s5, to: CUT.s7, in: 'whip', dir: 1, mood: SUN, shadow: 14,
-      T: [CUT.s5, W.lifted, W.set, W.onRollers, W.began, CUT.s7],
-      pos: [[-0.8, 1.5, 13.4], [0.5, 1.45, 12.8], [0.9, 0.95, 11.9], [1.1, 0.85, 11.6], [4.6, 1.5, 13.6], [5.1, 1.5, 13.3]],
-      look: [[1.6, 1.05, 9.0], [2.9, 1.05, 8.9], [1.4, 0.9, 8.2], [1.5, 0.9, 8.1], [7.3, 0.95, 8.7], [7.6, 0.95, 8.6]],
-      fov: [38, 36, 34, 34, 36, 35], focus: [5.0, 4.6, 3.8, 3.6, 5.3, 5.0], K: 70, band: 0.04 },
-    { name: 'street: fifteen inches an hour, and a snail', from: CUT.s7, to: CUT.s8, in: 'flash', mood: SUN_LOW, shadow: 10,
+      pos: [fr(6.3, 1.0, 14.0, 0), fr(6.4, 1.5, 12.0, 1.9), fr(6.5, 2.4, 9.5, 2.8), fr(6.6, 4.9, 6.4, 4.1), fr(6.65, 5.7, 5.0, 5.2)],
+      look: [fr(6.2, 2.4, -1.0, 0), fr(6.2, 1.8, -1.0, 1.9), fr(6.4, 3.4, -1.0, 2.8), fr(6.8, 5.1, -1.4, 4.1), fr(6.85, 5.0, -1.4, 5.2)],
+      fov: [58, 56, 48, 34, 30], focus: [14.0, 12.0, 10.0, 6.4, 5.5], K: [60, 60, 70, 70, 70], pace: 'push', band: 0.04 },
+    // ONE push down the right-hand side of the street, staged in depth along the lens: the corner of the building and its sign
+    // far off, the new-headquarters board, the stake line, the crane's ball, then the telephone wires overhead
+    { name: 'street: 1930, the old one stood in the way', from: CUT.s2, to: CUT.s3, in: 'cut', mood: SUN, shadow: 34, hazeD: 0.0065,
+      T: [CUT.s2, W.y1930, W.indianapolis + 0.3, W.hq, W.inTheWay, W.knock, W.phones, CUT.s3],
+      pos: [[14.2, 7.4, 36], [14.2, 7.4, 34], [14.2, 7.2, 31], [13.2, 4.8, 29.5], [14.2, 4.3, 22.5], [14.2, 4.5, 19.5], [14.2, 5.0, 17.5], [14.2, 5.1, 17.0]],
+      look: [[11.5, 8, 4], [11.5, 8, 4], [11.4, 4.6, 8], [11.0, 3.9, 17.4], [12.6, 3.4, 12.6], [13.2, 6.4, 3.2], [13.6, 7.8, 11.0], [13.4, 7.9, 10.5]],
+      fov: [44, 42, 40, 56, 42, 36, 34, 33], focus: [33, 30, 27, 12.5, 10.0, 16.0, 6.0, 5.5], K: [50, 50, 50, 70, 60, 50, 80, 80], pace: 'push', band: 0.03 },
+    // ONE push: the lift jack and the building rising on it, then along the rollers to the push jack on "began"
+    { name: 'street: jacks lift it, set it on rollers, the push jack starts it', from: CUT.s5, to: CUT.s6, in: 'whip', dir: 1, mood: SUN, shadow: 14,
+      T: [CUT.s5, W.lifted, W.set, W.onRollers, W.began, W.push, CUT.s6],
+      pos: [[4.54, 3.04, 16.2], [4.42, 2.92, 15.6], [5.04, 2.64, 15.2], [6.58, 2.38, 14.6], [8.2, 2.2, 14.0], [8.42, 2.02, 13.5], [8.4, 2.0, 13.4]],
+      look: [[3.1, 1.6, 9.0], [3.1, 1.6, 9.0], [3.8, 1.4, 9.0], [5.4, 1.2, 8.7], [7.1, 1.1, 8.5], [7.4, 1.0, 8.4], [7.4, 1.0, 8.4]],
+      fov: [46, 44, 42, 42, 42, 42, 42], focus: [7.48, 6.86, 6.44, 6.13, 5.72, 5.3, 5.2], K: 70, pace: 'push', band: 0.04 },
+    { name: 'street: fifteen inches an hour, and a snail', from: CUT.s7, to: CUT.s8, in: 'cut', mood: SUN_LOW, shadow: 10,
       T: [CUT.s7, W.n15, W.snail, CUT.s8],
       pos: [bv(BOARD0, dirB, nrmB, 0.2, 2.0, 4.6), bv(BOARD0, dirB, nrmB, 0.5, 1.2, 3.0), bv(BOARD0, dirB, nrmB, 0.75, 0.62, 1.75), bv(BOARD0, dirB, nrmB, 0.8, 0.55, 1.55)],
       look: [bv(BOARD0, dirB, nrmB, 1.1, 0.8, 0.2), bv(BOARD0, dirB, nrmB, 1.0, 0.45, 0.2), bv(BOARD0, dirB, nrmB, 0.85, 0.15, 0.25), bv(BOARD0, dirB, nrmB, 0.85, 0.15, 0.25)],
       fov: [38, 34, 30, 30], focus: [4.8, 2.9, 1.6, 1.4], K: [70, 90, 110, 110], band: 0.05 },
-    { name: 'street: the walkway, the turn, the operators', from: CUT.s9, to: CUT.end, in: 'flash', mood: SUN_HIGH, shadow: 16,
-      T: [CUT.s9, W.walkway, W.door, W.people, 51.9, 53.2, W.phonesNever, W.n600b, CUT.end],
-      pos: [fr(3.6, 1.2, 9.6, 48), fr(3.2, 1.0, 8.8, 48.5), fr(2.6, 1.3, 7.6, 49.8), fr(2.8, 1.1, 8.4, 50.4), [7, 9, 28], [20, 44, 40], [6, 16, 30], [-2.7, 6.5, 16.6], [-3.0, 6.45, 15.7]],
-      look: [fr(-0.6, -0.4, 2.6, 48), fr(-0.5, -0.5, 2.4, 48.5), fr(-0.3, 0.6, 0.4, 49.8), fr(-0.4, -0.2, 2.2, 50.4), [-1, 6, 4], [0, 8, 0], [-2.5, 7, 11], [-3.1, 6.45, 12.0], [-3.1, 6.45, 12.0]],
-      fov: [36, 36, 36, 36, 40, 40, 36, 32, 30], focus: [8.2, 7.6, 7.2, 7.6, 25, 52, 20, 4.7, 3.8], K: [70, 70, 70, 70, 40, 30, 40, 60, 60], band: 0.04 },
+    // ONE flight: the walkway and the door on the ground, the camera backs off and rises (the turn, seen from above), then
+    // comes in to the operators' windows, which face the street once the building has turned
+    { name: 'street: the walkway, the turn, the operators', from: CUT.s9, to: CUT.end, in: 'cut', mood: SUN_HIGH, shadow: 16,
+      T: [CUT.s9, W.door, W.people, 51.4, W.n90, W.about, W.phonesNever, W.n600b, CUT.end],
+      pos: [fr(2.09, 0.67, 9.8, 48.0), fr(1.6, 0.9, 8.4, 49.9), fr(1.25, 1.05, 7.4, 50.5), [3.5, 5, 17], [4, 10, 25], [-1.5, 11, 26], [-3.1, 9.0, 24], [-3.1, 8.2, 18.5], [-3.1, 8.0, 18.0]],
+      look: [fr(-0.5, 0.3, 2.4, 48.0), fr(-0.5, 0.3, 2.4, 49.9), fr(-0.5, 0.3, 2.4, 50.5), [-0.3, 3, 3], [0, 7, 2], [-1.5, 7, 8], [-3.1, 6.35, 12], [-3.1, 6.35, 12], [-3.1, 6.35, 12]],
+      fov: [40, 38, 36, 44, 40, 38, 34, 34, 34], focus: [8, 7, 6, 14, 28, 22, 14, 10.5, 10], K: 60, pace: 'push', band: 0.04 },
   ];
 
   const labels = [
     ['11,000 TONS', { at: () => fr(4.6, 0.9, 1.6, 0.8), from: W.n11000, to: CUT.s2 - 0.05, size: 0.06, icon: 'tri' }],
     ['600 INSIDE', { at: () => fr(5.2, 6.9, 0.4, 3.0), from: W.n600, to: CUT.s2 - 0.05, size: 0.055 }],
-    ['1930', { at: [-6.5, 19, 8.6], from: W.y1930, to: W.hq - 0.3, size: 0.07 }],
-    ['PHONES GO QUIET', { at: [16.4, 9.7, 18.6], from: W.phones, to: CUT.s3 - 0.05, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
-    ['15 INCHES AN HOUR', { at: bv(BOARD0, dirB, nrmB, 1.0, 0.42, 0.1), from: W.n15, to: CUT.s8 - 0.05, size: 0.05 }],
-    ['90°', { at: [0, 21, 3], from: W.n90, to: 55.0, size: 0.08 }],
-    ['ABOUT A MONTH', { at: [-3, 12.5, 8], from: W.about, to: 55.0, size: 0.05 }],
-    ['600 PEOPLE', { at: [-3.1, 6.95, 11.6], from: W.n600b, to: CUT.end, size: 0.06 }],
+    ['1930', { at: [10.5, 19, 9.0], from: W.y1930, to: W.hq - 0.3, size: 0.07 }],
+    ['PHONES GO QUIET', { at: [13.2, 9.6, 10.0], from: W.phones, to: CUT.s3 - 0.05, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
+    ['15 INCHES AN HOUR', { at: bv(BOARD0, dirB, nrmB, 1.0, 0.22, 0.1), from: W.n15, to: CUT.s8 - 0.05, size: 0.05 }],
+    ['90°', { at: [0, 13, 3], from: W.n90, to: W.phonesNever - 0.2, size: 0.08 }],
+    ['ABOUT A MONTH', { at: [-3, 12.5, 8], from: W.about, to: W.phonesNever - 0.2, size: 0.05 }],
+    ['600 PEOPLE', { at: [-3.1, 7.7, 11.6], from: W.n600b, to: CUT.end, size: 0.06 }],
   ];
 
   const show = {
@@ -513,7 +520,7 @@ export function buildStreet() {
       const on = show[v];
       for (const r2 of cast.roles) r2.actor.g.visible = insideNames.has(r2.name) || on.includes(r2.name);
       // the walkers who go in are put away once they are through the door
-      if (P3.actor.g.visible && t > 55.0) P3.actor.g.visible = false;
+      if (P3.actor.g.visible && t > 55.09) P3.actor.g.visible = false;
       dust.update(t); stars.update(t); chim.forEach((s) => s.update(t));
       cast.update(t);
     },

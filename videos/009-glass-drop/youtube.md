@@ -1,6 +1,6 @@
 # YouTube upload: 009-glass-drop
 
-Files: `out/final.mp4` (1080x1920, 30 fps, 57.2 s, burned-in captions; rendered centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 58.9 s, burned-in captions; rendered centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (30 characters)
 

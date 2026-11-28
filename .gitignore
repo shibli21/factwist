@@ -58,3 +58,6 @@ engine/out-regress/
 # Over GitHub's 100 MB file limit: kept on disk only
 videos/014-bridge-elephants/out/final.mp4
 videos/024-boat-gatecrashed-navy/out/final.mp4
+
+# QA working folders (sheets, the video copy, agy scratch); report.md and round JSONs are kept
+videos/*/qa/.work-*/

@@ -69,50 +69,50 @@ export function buildMoss() {
   hook.add(at(hut(2), -9, 0, -16, 0.4), at(lampPole(4, false), 2.4, 0, -5.5, Math.PI));
   const steph1 = add('steph1', STEPHENSON, { at: [-0.2, DECK, 1.3], yaw: 0.75, face: 'smug' });
   steph1.at(-1).handsOnHips();
-  steph1.at(0.3).lookAt([4, 1.4, 9], { dur: 1.6 });
-  steph1.at(2.05).lookAt([2.6, 0.9, 2.6], { dur: 1.3 }).after(0.3).point([2.6, 0.5, 2.6], { hand: 'L', hold: 1.0 });
+  steph1.at(0.31).lookAt([4, 1.4, 9], { dur: 1.6 });
+  steph1.at(2.09).lookAt([2.6, 0.9, 2.6], { dur: 1.3 }).after(0.3).point([2.6, 0.5, 2.6], { hand: 'L', hold: 1.0 });
   const nav1 = add('navvy1', NAVVY[0], { at: [1.2, DECK, 1.0], yaw: 1.3, face: 'calm' });
   const sp1 = heldSpade();
   g.add(sp1);
   cast.attach(sp1, -10, nav1.actor.sockets.handR, { pos: [0, 0.32, 0.02], rot: [0.15, 0, 0] });
   nav1.at(-10).carry({ hand: 'R', carry: [0.45, -0.55, 0.3] });
-  nav1.at(0.85).walkTo([2.65, 0, 2.7], { speed: 2.0 }).then.sinkInto({ depth: 0.5, dur: 0.5, flail: 0.8 });
-  nav1.at(1.74).lookAt([6, 1.4, 9], { dur: 1.5 });
-  mud.burst(1.8, [2.65, 0.05, 2.7], { count: 8, size: 0.35, color: MUD, life: 0.9, spread: 0.45, opacity: 0.6, rise: 0.1, seed: 2 });
+  nav1.at(0.87).walkTo([2.65, 0, 2.7], { speed: 2.0 }).then.sinkInto({ depth: 0.5, dur: 0.5, flail: 0.8 });
+  nav1.at(1.77).lookAt([6, 1.4, 9], { dur: 1.5 });
+  mud.burst(1.83, [2.65, 0.05, 2.7], { count: 8, size: 0.35, color: MUD, life: 0.9, spread: 0.45, opacity: 0.6, rise: 0.1, seed: 2 });
 
   // ================= CHAT =================
   const chat = new THREE.Group();
   g.add(chat);
   const PLANK_X = CHAT;
   for (let i = 0; i < 9; i++) chat.add(at(plank(3.05), PLANK_X, 0, 5.5 - i * 3, Math.PI / 2 + (i % 2 ? 0.02 : -0.015)));
-  moorAround(chat, CHAT, 21, (x, z) => Math.abs(x - PLANK_X) > 0.4 && !(Math.abs(x - PLANK_X + 0.62) < 0.7 && Math.abs(z + 2.5) < 0.7) && !(x > CHAT + 2 && x < CHAT + 7 && z > -1 && z < 5) && !(x < CHAT - 2 && x > CHAT - 6 && z > 5));
-  const sign = signBoard(['CHAT MOSS'], { w: 2.6, h: 0.9, post: 1.7, bg: '#efe6d0', lean: 0.03 });
-  at(sign, CHAT - 3.6, 0, 7.4, 0.35);
+  moorAround(chat, CHAT, 21, (x, z) => Math.abs(x - PLANK_X) > 0.4 && !(Math.abs(x - PLANK_X + 0.62) < 0.7 && Math.abs(z + 2.5) < 0.7) && !(x > CHAT - 1 && x < CHAT + 3.4 && z > -1 && z < 4) && !(x < CHAT - 0.2 && x > CHAT - 3.4 && z > 6.5 && z < 10));
+  const sign = signBoard(['CHAT MOSS'], { w: 2.1, h: 0.8, post: 1.7, bg: '#efe6d0', lean: 0.03 });
+  at(sign, CHAT - 1.7, 0, 8.4, 0.1);
   chat.add(sign);
   for (let i = 0; i < 6; i++) chat.add(at(peg(i % 2 ? '#c44140' : '#e3b23a'), CHAT + 1.4, 0, 2 - i * 6));
   chat.add(at(levelTripod(), CHAT - 5.6, 0, 2.6, -0.6), at(turfStack(3, 5), CHAT - 4.4, 0, 1.2, 0.4), at(tarBarrel(), CHAT - 3.6, 0, 3.4), at(heatherBundle(5), CHAT - 2.6, 0, 4.6, 0.3), at(spade(-0.2), CHAT + 3.0, 0, 6.2, 0.2), at(wheelbarrow('#3f6a66'), CHAT - 5.4, 0, 4.4, 0.6), at(hut(4), CHAT - 12, 0, -8, 0.6), at(crate(0.6, 3), CHAT + 5.3, 0, 5.4, 0.4));
   // the probing rod: an iron rod pushed down into the peat until it is gone
-  const ROD = [CHAT + 3.9, 1.9], RX = ROD[0], RZ = 1.6;
+  const ROD = [CHAT + 0.55, 1.9], RX = ROD[0], RZ = 1.0; // the rod stands just off the planks, on the camera's line down them
   const rod = ink(M(cyl(0.022, 1.9, 8), iron(0.35)), 0.008);
   chat.add(rod);
-  const rodBottom = (t) => -1.45 * ease((t - 9.95) / 1.45) - 0.12 * clamp01((t - 11.4) / 0.4);
+  const rodBottom = (t) => -1.45 * ease((t - 10.01) / 1.45) - 0.12 * clamp01((t - 11.46) / 0.4);
   timed.push((t) => { rod.position.set(RX, rodBottom(t) + 0.95, RZ); });
   const prober = add('prober', NAVVY[2], { at: [RX - 0.1, 0, RZ - 0.62], yaw: 0.5, face: 'calm' }); // behind the rod, a little to its side: faces the camera
   // he lets go once the rod top is below his waist (following it down bows his head: only the cap shows); the rod sinks on
   const grip = (t) => [RX, Math.max(0.85, Math.min(1.35, rodBottom(t) + 1.85)), RZ];
-  prober.at(9.3).reach(grip, { hand: 'L' }).reach((t) => { const p = grip(t); return [p[0], p[1] - 0.12, p[2]]; }, { hand: 'R' });
+  prober.at(9.36).reach(grip, { hand: 'L' }).reach((t) => { const p = grip(t); return [p[0], p[1] - 0.12, p[2]]; }, { hand: 'R' });
   // watches the rod top go down, then looks up at us, wide-eyed, on "thirty feet" (looking at his feet shows only his cap)
-  prober.at(9.3).lookAt([RX, 1.1, RZ], { dur: 0.4 }).after(0.5).lookAt([CHAT + 4.6, 1.6, 7], { dur: 0.6 }).face('wide');
-  mud.burst(10.0, [RX, 0.04, RZ], { count: 4, size: 0.2, color: MUD, life: 0.8, spread: 0.2, opacity: 0.5, seed: 7 });
+  prober.at(9.36).lookAt([RX, 1.1, RZ], { dur: 0.4 }).after(0.5).lookAt([CHAT + 0.3, 1.7, 8], { dur: 0.6 }).face('wide');
+  mud.burst(10.06, [RX, 0.04, RZ], { count: 4, size: 0.2, color: MUD, life: 0.8, spread: 0.2, opacity: 0.5, seed: 7 });
   // Dixon walks the planks toward us, slips off, sinks; Locke behind him kneels and reaches for his hand
   const dixon = add('dixon', DIXON, { at: [PLANK_X, 0.05, -4.6], yaw: 0, face: 'calm' });
-  dixon.at(11.0).walkTo([PLANK_X, 0.05, -2.9], { speed: 1.45 }).then.walkTo([PLANK_X - 0.62, 0, -2.5], { speed: 1.6, yaw: -0.45 }).then.sinkInto({ depth: 0.6, dur: 0.55 });
-  dixon.at(13.9).sinkInto({ depth: 0.33, dur: 0.5, flail: 1.2 });
+  dixon.at(11.06).walkTo([PLANK_X, 0.05, -2.9], { speed: 1.45 }).then.walkTo([PLANK_X - 0.62, 0, -2.5], { speed: 1.6, yaw: -0.45 }).then.sinkInto({ depth: 0.6, dur: 0.55 });
+  dixon.at(13.97).sinkInto({ depth: 0.33, dur: 0.5, flail: 1.2 });
   const locke = add('locke', NAVVY[1], { at: [PLANK_X, 0.05, -7.6], yaw: 0, face: 'calm' });
-  locke.at(10.3).walkTo([PLANK_X, 0.05, -5.0], { speed: 1.3 }).then.walkTo([PLANK_X, 0.05, -3.3], { speed: 2.6 }).then.kneel({ yaw: -0.75 }); // behind Dixon, facing us
-  locke.at(13.2).lookAt(dixon).face('worried');
-  locke.at(14.0).reach(() => { const r = dixon.rootAt(14.0); return [r.x + 0.3, r.y + 1.3, r.z - 0.05]; }, { hand: 'R' });
-  for (const [tt, x] of [[12.95, PLANK_X - 0.62], [13.95, PLANK_X - 0.62]]) mud.burst(tt, [x, 0.05, -2.5], { count: 9, size: 0.38, color: MUD, life: 1.0, spread: 0.55, opacity: 0.62, rise: 0.12, seed: Math.round(tt * 10) });
+  locke.at(10.36).walkTo([PLANK_X, 0.05, -5.0], { speed: 1.3 }).then.walkTo([PLANK_X, 0.05, -3.3], { speed: 2.6 }).then.kneel({ yaw: -0.75 }); // behind Dixon, facing us
+  locke.at(13.28).lookAt(dixon).face('worried');
+  locke.at(14.07).reach(() => { const r = dixon.rootAt(14.07); return [r.x + 0.3, r.y + 1.3, r.z - 0.05]; }, { hand: 'R' });
+  for (const [tt, x] of [[13.04, PLANK_X - 0.62], [14.02, PLANK_X - 0.62]]) mud.burst(tt, [x, 0.05, -2.5], { count: 9, size: 0.38, color: MUD, life: 1.0, spread: 0.55, opacity: 0.62, rise: 0.12, seed: Math.round(tt * 10) });
 
   // ================= TIP =================
   const tip = new THREE.Group();
@@ -132,9 +132,9 @@ export function buildMoss() {
   at(staff, HEAD + 1.8, 0, -3.9, 0.4);
   tip.add(staff);
   tip.add(at(hut(6), TIP - 22, 0, -10, 0.3), at(turfStack(4, 8), TIP - 10, BANK_H, -3.9, 0.1), at(turfStack(3, 9), TIP - 13, BANK_H, 3.8, 0.3), at(tarBarrel(), TIP - 6, BANK_H, -4.0), at(tarBarrel(), TIP - 6.7, BANK_H, -3.8), at(tarBarrel(true), TIP - 7.4, BANK_H, 4.0, 0.2));
-  tip.add(at(wheelbarrow(), TIP - 9, BANK_H, 4.0, 1.2), at(heatherBundle(7), TIP - 4.4, BANK_H, 4.1, 0.2), at(heatherBundle(8), TIP - 4.9, BANK_H, 3.9, 0.5), at(hurdle(), TIP - 17, BANK_H, -3.6, 0.05), at(spade(0.3), TIP - 3.2, BANK_H, -4.1, 0.4), at(spade(-0.2), TIP - 3.8, BANK_H, -4.2, 1.0), at(lampPole(4.2, false), TIP - 2.6, BANK_H, 4.4, Math.PI), at(drum('#c44140', 0.8, 0.26), TIP - 11, BANK_H, -4.0));
+  tip.add(at(wheelbarrow(), TIP - 9, BANK_H, 4.0, 1.2), at(heatherBundle(7), TIP - 4.4, BANK_H, 4.1, 0.2), at(heatherBundle(8), TIP - 4.9, BANK_H, 3.9, 0.5), at(hurdle(), TIP - 17, BANK_H, -3.6, 0.05), at(spade(0.3), TIP - 3.2, BANK_H, -4.1, 0.4), at(spade(-0.2), TIP - 3.8, BANK_H, -4.2, 1.0), at(lampPole(4.2, false), TIP - 8.0, BANK_H, 4.4, Math.PI), at(drum('#c44140', 0.8, 0.26), TIP - 11, BANK_H, -4.0));
   // three wagons, each pushed to the head by one navvy and tipped on its word
-  const TIPS = [24.95, 26.6, 27.15], STARTS = [21.8, 23.45, 24.0], WX0 = -150.6, STOPX = HEAD - 1.05;
+  const TIPS = [24.98, 26.59, 27.13], STARTS = [21.79, 23.49, 24.02], WX0 = -150.6, STOPX = HEAD - 1.05;
   const RT = BANK_H - MAT_H; // rails' foot level on the bank (the wagon kit stands on the moss level of a floatLine)
   const wagons = TRACKS.map((z, i) => {
     const w = tipWagon(['#8a5a3a', '#7a6a4a', '#9a6a44'][i]);
@@ -171,16 +171,16 @@ export function buildMoss() {
     return { w, pusher };
   });
   // Stephenson at the bank head: "started anyway"
-  const steph5 = add('steph5', STEPHENSON, { at: [HEAD - 2.4, BANK_H, 5.2], yaw: 0.6, face: 'stern' });
+  const steph5 = add('steph5', STEPHENSON, { at: [HEAD - 0.4, BANK_H, 3.9], yaw: 0.75, face: 'stern' });
   steph5.at(-1).handsOnHips();
-  steph5.at(22.9).point([HEAD + 12, 0.6, 1], { hand: 'L', hold: 1.3 }).lookAt([HEAD + 9, 0.8, 4], { dur: 1.4 }).face('smug');
-  steph5.at(24.4).lookAt([HEAD + 1, 0.3, 0], { dur: 4.2 });
-  steph5.at(27.6).face('worried');
+  steph5.at(22.95).point([HEAD + 12, 0.6, 1], { hand: 'L', hold: 1.3 }).lookAt([HEAD + 9, 0.8, 4], { dur: 1.4 }).face('smug');
+  steph5.at(24.44).lookAt([HEAD + 1, 0.3, 0], { dur: 4.2 });
+  steph5.at(27.57).face('worried');
   // two locals at the edge laugh: Giles had been right
-  const loc1 = add('local1', LOCAL[0], { at: [TIP - 6.6, 0, 6.2], yaw: 0.4, face: 'calm' });
-  const loc2 = add('local2', LOCAL[1], { at: [TIP - 5.6, 0, 7.1], yaw: -0.2, face: 'calm' });
-  loc1.at(24).lookAt([HEAD + 1, 0.3, 0], { dur: 5.6 });
-  loc2.at(24).lookAt([HEAD + 1, 0.3, 0], { dur: 5.6 });
+  const loc1 = add('local1', LOCAL[0], { at: [HEAD + 3.0, 0, -7.6], yaw: 0.15, face: 'calm' });
+  const loc2 = add('local2', LOCAL[1], { at: [HEAD + 4.0, 0, -8.4], yaw: -0.1, face: 'calm' });
+  loc1.at(24.02).lookAt([HEAD + 1, 0.3, 0], { dur: 5.6 });
+  loc2.at(24.02).lookAt([HEAD + 1, 0.3, 0], { dur: 5.6 });
   loc1.at(W.gilesRight - 0.05).laugh(1.3).point([HEAD + 1, 0.2, 0], { hand: 'R', hold: 1.0 });
   loc2.at(W.gilesRight + 0.1).lookAt(loc1, { dur: 0.6 }).after(0.15).laugh(1.2);
   loc1.at(W.people).says(0.5);
@@ -213,56 +213,56 @@ export function buildMoss() {
   const w2 = tipWagon('#7a6a4a'); at(w2, BOARD + 7.5, 0, -6.5, 0.15); board.add(w2);
   const steph6 = add('steph6', STEPHENSON, { at: [BOARD + 1.25, PD, 0.25], yaw: -0.97, face: 'stern' });
   steph6.at(-1).handsOnHips();
-  steph6.at(33.5).hammer([BOARD + 0.62, PD + 0.8, 0.15], { times: [33.86, 34.2], hand: 'R', lift: 0.5 }).face('angry');
-  steph6.at(34.5).point([BOARD - 7, 1.4, -9], { hand: 'L', hold: 0.9 });
-  steph6.at(34.72).says(0.45);
-  dirs.forEach((d, i) => { d.at(31.2 + i * 0.15).lookAt(i === 1 ? [BOARD - 1.0, 1.5, 6] : dirs[1], { dur: 1.5 }); d.at(33.7 + i * 0.05).lookAt(steph6); d.at(33.86).face('shock', 0.5); });
+  steph6.at(33.44).hammer([BOARD + 0.62, PD + 0.8, 0.15], { times: [33.77, 34.11], hand: 'R', lift: 0.5 }).face('angry');
+  steph6.at(34.4).point([BOARD - 7, 1.4, -9], { hand: 'L', hold: 0.9 });
+  steph6.at(34.61).says(0.45);
+  dirs.forEach((d, i) => { d.at(31.13 + i * 0.15).lookAt(i === 1 ? [BOARD - 1.0, 1.5, 6] : dirs[1], { dur: 1.5 }); d.at(33.62 + i * 0.05).lookAt(steph6); d.at(33.77).face('shock', 0.5); });
   dirs[1].at(W.ready - 0.2).shrug(1.0, { face: 'sad' }).says(0.8);
   dirs[0].at(W.ready).shakeHead(2);
-  dirs[2].at(32.4).facepalm(1.1);
+  dirs[2].at(32.33).facepalm(1.1);
   dirs[3].at(W.quit).shakeHead(2);
-  dirs.forEach((d) => d.at(34.6).face('wide'));
+  dirs.forEach((d) => d.at(34.49).face('wide'));
   const navB = [add('navB0', NAVVY[0], { at: [BOARD - 3.0, 0, 2.5], yaw: 2.4, face: 'calm' }), add('navB1', NAVVY[3], { at: [BOARD - 3.8, 0, 1.7], yaw: 2.2, face: 'calm' })];
   // "Stephenson told his men to keep going": he looks at his two navvies (camera side) the whole shot
-  steph6.at(31.3).lookAt(navB[0], { dur: 1.6 });
-  navB.forEach((n, i) => { n.at(31.2).lookAt(steph6, { dur: 3.4 }); n.at(34.8 + i * 0.18).walkTo([BOARD - 7.5 - i, 0, -6 - i], { speed: 1.6 }); });
+  steph6.at(31.22).lookAt(navB[0], { dur: 1.6 });
+  navB.forEach((n, i) => { n.at(31.13).lookAt(steph6, { dur: 3.4 }); n.at(34.69 + i * 0.18).walkTo([BOARD - 7.5 - i, 0, -6 - i], { speed: 1.6 }); });
   for (const e of cast.events()) if (e.kind === 'hit' && e.who === 'steph6') dust.burst(e.t, e.pos, { count: 4, size: 0.18, color: '#cdbf9f', life: 0.5, spread: 0.25, opacity: 0.35, seed: Math.round(e.t * 100) });
 
   // ---- effects ----
   const stoves = [[-9 - 1.0, 3.75, -16 - 0.4], [TIP - 22 - 1.0, 3.75, -10 - 0.4], [BOARD - 7 - 1.0, 3.75, -9 - 0.4], [CHAT - 12 - 1, 3.75, -8.4]].map((p, i) => smoke({ at: p, rate: 4, life: 5, rise: 0.8, drift: [0.4, 0.15], size: [0.4, 2.4], color: ['#cfc8cc', '#b0a9b2'], opacity: 0.3, seed: 3 + i }));
   stoves.forEach((s) => g.add(s.g));
-  const stars = glint([{ at: [CHAT + 4.9, 1.45, 4.0], size: 0.5, t0: 8.2, every: 2.4 }, { at: [HEAD + 1.85, BANK_H + 0.3, -3.8], size: 0.45, t0: 28.6 }]);
+  const stars = glint([{ at: [RX + 0.5, 1.5, RZ + 0.4], size: 0.5, t0: 8.26, every: 2.4 }, { at: [HEAD + 1.85, BANK_H + 0.3, -3.8], size: 0.45, t0: 28.54 }]);
   g.add(stars.g);
   timed.push((t) => { mud.update(t); dust.update(t); stoves.forEach((s) => s.update(t)); stars.update(t); });
 
   // ---- the flights ----
   const shots = [
     { name: 'moss: a railway on a bog too soft to stand on', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN, shadow: 14,
-      T: [CUT.s1, 1.9, CUT.s2], pos: [[9.6, 0.75, 15.5], [5.6, 1.35, 9.2], [4.6, 1.5, 8.2]], look: [[0.9, 0.9, 0.4], [1.4, 1.0, 1.7], [1.9, 0.85, 2.1]],
-      fov: [30, 28, 27], focusOn: [1.2, 1.0, 1.9], K: 90, band: 0.04 },
-    { name: 'moss: Chat Moss, 30 ft deep, Dixon slips off the plank', from: CUT.s3, to: CUT.s4, in: 'whip', dir: 1, mood: SUN, shadow: 16,
-      T: [CUT.s3, W.chatMoss + 0.3, 9.9, 11.3, 12.1, W.slipped + 0.3, CUT.s4],
-      pos: [[CHAT - 1.5, 5.6, 19], [CHAT - 2.4, 2.4, 12.4], [CHAT + 7.0, 1.9, 7.0], [CHAT + 6.4, 1.6, 6.0], [CHAT - 0.4, 1.7, 4.8], [CHAT - 1.5, 1.45, 3.0], [CHAT - 1.3, 1.3, 2.5]],
-      look: [[CHAT - 3, 1.2, 4], [CHAT - 3.4, 1.8, 7.2], [RX - 0.3, 1.0, RZ], [RX - 0.3, 0.7, RZ], [PLANK_X - 0.2, 1.0, -2.8], [PLANK_X - 0.35, 0.85, -2.85], [PLANK_X - 0.3, 0.6, -2.9]],
-      fov: [36, 30, 32, 32, 29, 29, 29], focus: [16, 6.6, 6.8, 5.6, 7.7, 5.6, 5.0], K: [60, 110, 120, 120, 120, 120, 120], band: 0.04 },
+      T: [CUT.s1, 1.94, CUT.s2], pos: [[9.6, 0.75, 15.5], [6.0, 1.35, 10.2], [5.2, 1.5, 9.0]], look: [[0.9, 0.9, 0.4], [1.2, 1.0, 1.6], [1.3, 1.0, 1.8]],
+      fov: [32, 34, 34], focusOn: [1.2, 1.0, 1.9], K: 90, pace: 'push', band: 0.04 },
+    { name: 'moss: Chat Moss, 30 ft deep, Dixon slips off the plank', from: CUT.s3, to: CUT.s4, in: 'cut', mood: SUN, shadow: 16,
+      // ONE push down the planks: the sign (left, near), the probing rod (right of the planks, middle), Dixon on the planks (far)
+      T: [CUT.s3, 11.3, 13.27, CUT.s4],
+      pos: [[CHAT + 0.1, 2.9, 20], [CHAT + 0.15, 1.7, 7.4], [CHAT + 0.1, 1.5, 3.7], [CHAT + 0.1, 1.35, 3.0]],
+      look: [[CHAT - 1.2, 1.5, 8.4], [RX - 0.15, 1.1, RZ], [CHAT - 0.4, 0.85, -2.8], [CHAT - 0.4, 0.6, -2.85]],
+      fov: [42, 30, 29, 29], focus: [11.9, 6.4, 6.5, 5.8], K: [60, 110, 120, 120], pace: 'push', band: 0.04 },
     { name: 'moss: started anyway, wagon after wagon sank, not an inch, Giles was right', from: CUT.s5, to: CUT.s6, in: 'whip', dir: -1, mood: SUN_TIP, shadow: 18,
-      T: [CUT.s5, 23.6, 25.0, 26.4, 27.6, 28.3, W.rise, 29.4, 30.3, CUT.s6],
-      pos: [[HEAD + 5.0, 1.85, 10.4], [HEAD + 5.4, 2.1, 9.8], [HEAD + 6.6, 4.6, 12.6], [HEAD + 5.4, 3.4, 10.0], [HEAD + 4.4, 1.25, 6.4], [HEAD + 4.2, 1.4, 3.2], [HEAD + 4.0, 1.45, 2.7], [HEAD + 3.8, 1.5, 2.3], [TIP - 2.2, 1.75, 13.4], [TIP - 2.8, 1.75, 12.5]],
-      look: [[HEAD - 2.4, 1.35, 5.2], [HEAD - 2.2, 1.3, 4.9], [HEAD - 1.5, 0.7, 0], [HEAD - 0.4, 0.6, 0], [HEAD + 1.0, 0.25, 0], [HEAD + 1.75, 1.0, -3.6], [HEAD + 1.8, 1.0, -3.9], [HEAD + 1.8, 1.0, -3.9], [TIP - 6.1, 1.1, 6.6], [TIP - 6.1, 1.1, 6.6]],
-      fov: [28, 28, 34, 32, 30, 32, 32, 31, 28, 27], focus: [9.0, 9.1, 12.6, 10.2, 6.6, 7.2, 7.0, 6.6, 7.4, 6.5], K: [110, 110, 80, 90, 110, 110, 110, 110, 110, 110], band: 0.04,
-      // hold the aim on the staff while NOT AN INCH is up (the curve would swing toward the locals early)
-      adjust: (t, pos, look) => { const k = Math.min(1, Math.max(0, (t - 28.2) / 0.3)) * Math.min(1, Math.max(0, (29.75 - t) / 0.35)); look.lerp(new THREE.Vector3(HEAD + 1.8, 1.05, -3.9), k * k * (3 - 2 * k)); } },
+      // ONE push down the line of the three spoil piles (near to far), the staff and the laughing locals beyond them; Stephenson near
+      T: [CUT.s5, W.anyway, 25.0, 28.3, 30.4, CUT.s6],
+      pos: [[HEAD + 1.2, 2.0, 16.5], [HEAD + 1.2, 1.8, 10.6], [HEAD + 1.3, 1.75, 8.0], [HEAD + 1.6, 1.6, 5.2], [HEAD + 1.8, 1.55, 4.2], [HEAD + 1.8, 1.55, 3.8]],
+      look: [[HEAD - 0.4, 1.5, 3.9], [HEAD - 0.3, 1.4, 3.9], [HEAD + 0.2, 1.0, 0.6], [HEAD + 1.8, 1.0, -3.9], [HEAD + 3.1, 1.2, -7.2], [HEAD + 3.1, 1.2, -7.2]],
+      fov: [36, 34, 46, 38, 36, 36], focus: [13, 7.2, 8.5, 9.2, 11.4, 11.4], K: 100, pace: 'push', band: 0.05 },
     { name: 'moss: the directors meet on the bog, ready to quit; keep going', from: CUT.s6, to: CUT.s7, in: 'cut', mood: SUN_BOARD, shadow: 12,
-      T: [CUT.s6, 33.4, CUT.s7],
+      T: [CUT.s6, 33.34, CUT.s7],
       // swings left round the table so Stephenson's face (turned to his men) and the directors' both read
       pos: [[BOARD + 3.9, 2.6, 8.4], [BOARD + 0.6, 2.2, 7.8], [BOARD - 1.0, 2.0, 7.4]], look: [[BOARD - 0.5, 1.0, -0.5], [BOARD + 0.4, 1.15, -0.4], [BOARD + 0.6, 1.2, -0.3]],
-      fov: [32, 31, 32], focus: [9.4, 8.0, 7.5], K: 100, band: 0.04 },
+      fov: [32, 31, 32], focus: [9.4, 8.0, 7.5], K: 100, pace: 'push', band: 0.04 },
   ];
   const labels = [
     ['TOO SOFT', { at: [3.3, 1.9, 3.0], from: W.soft + 0.05, to: CUT.s2 - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.05 }],
-    ['30 FT DEEP', { at: [RX + 0.1, 1.8, RZ], from: W.n30, to: 12.3, size: 0.06 }],
-    ['NOT AN INCH', { at: [HEAD + 1.8, 2.15, -3.9], from: W.rise, to: 29.75, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
-    ['READY TO QUIT', { at: [BOARD - 0.1, 2.35, -0.8], from: W.ready, to: 34.55, icon: 'x', rim: '#ff6b5a', size: 0.05 }],
+    ['30 FT DEEP', { at: [RX + 0.1, 1.8, RZ], from: W.n30, to: 12.39, size: 0.06 }],
+    ['NOT AN INCH', { at: [HEAD + 1.8, 2.15, -3.9], from: W.rise, to: 29.6, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
+    ['READY TO QUIT', { at: [BOARD - 0.1, 2.35, -0.8], from: W.ready, to: 34.45, icon: 'x', rim: '#ff6b5a', size: 0.05 }],
     ['KEEP GOING', { at: [BOARD + 0.9, 2.5, 0.3], from: W.keep, to: CUT.s7 - 0.05, icon: 'tick', size: 0.055 }],
   ];
 

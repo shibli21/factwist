@@ -162,8 +162,8 @@ export function buildCounter() {
   g.add(pl);
 
   // ================= people =================
-  const clerk = cast.add('clerk', makeStickman(CLERK), { at: [-0.05, 0, -1.25], yaw: 0.7, face: 'deadpan' });
-  const col = cast.add('coltharp', makeStickman(COLTHARP), { at: [2.05, 0, -0.1], yaw: -1.1, face: 'calm' });
+  const clerk = cast.add('clerk', makeStickman(CLERK), { at: [0.3, 0, -1.25], yaw: 0.3, face: 'deadpan' });
+  const col = cast.add('coltharp', makeStickman(COLTHARP), { at: [1.75, 0, 0.2], yaw: -0.55, face: 'calm' });
   const crate = mailCrate({ open: true, seed: 3 });
   g.add(crate);
   // the brick he lifts out is the crate's fourth: swap it for a loose one when the crate lands
@@ -180,14 +180,14 @@ export function buildCounter() {
   col.at(W.package + 0.1).face('smug');
   col.at(W.other).shrug(0.9);
   col.at(LIFT_T).pickUp(loose, { hand: 'L', grip: { pos: [0, 0, 0.05], rot: [0, 0, 0] }, carry: [0.25, 0.1, 0.8] });
-  col.at(LIFT_T + 0.4).lookAt(loose, { dur: 1.0 }).after(1.0).lookAt([0.5, 2.0, 2.4]);
+  col.at(LIFT_T + 0.4).lookAt(loose, { dur: 1.0 }).after(1.0).lookAt([1.25, 1.8, 3.0]);
 
   clerk.at(-10).lookAt(col, { dur: 0.5 });
   clerk.at(W.eyed - 0.05).lookAt(() => [ON[0], ON[1] + 0.2, ON[2]], { dur: 1.0 }).face('think');
   clerk.at(W.thats - 0.05).lookAt(col, { dur: Infinity }).face('deadpan');
   clerk.at(W.thats - 0.02).says(0.5);
   clerk.at(W.where - 0.02).says(1.55).face('stern');
-  clerk.at(W.where + 0.15).point([-2.6, 1.2, 1.2], { hand: 'R', hold: 1.3 });
+  clerk.at(W.where + 0.15).point([3.0, 1.2, 1.0], { hand: 'R', hold: 1.3 });
   // the stamp: off the counter, onto the crate's label
   const LABEL = [ON[0] + 0.04, ON[1] + CRATE[1] * 0.55, ON[2] + CRATE[2] / 2 + 0.03];
   clerk.at(W.each - 0.05).pickUp(stamp, { hand: 'R', grip: { pos: [0, 0.02, 0.05], rot: [Math.PI, 0, 0] } });
@@ -222,9 +222,9 @@ export function buildCounter() {
     // ONE flight: the clerk, the crate on the scale, his two lines, the door with its crates, in on the open crate
     { name: 'counter: that\'s a package; ten to a crate', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: PO_MOOD, shadow: 9,
       T: [CUT.s4, W.first, W.thats, W.where + 0.2, W.other, W.wrapped, W.ten, CUT.s5],
-      pos: [[1.0, 1.95, 6.4], [1.05, 1.9, 5.7], [2.4, 1.75, 3.7], [1.9, 1.75, 3.5], [-0.6, 1.8, 3.5], [0.35, 1.8, 2.7], [0.45, 1.8, 2.5], [0.5, 1.8, 2.4]],
-      look: [[1.0, 1.2, -0.6], [1.0, 1.2, -0.6], [0.4, 1.45, -1.0], [0.0, 1.4, -0.9], [1.4, 1.35, -0.3], [1.45, 1.35, -0.4], [1.4, 1.33, -0.45], [1.4, 1.33, -0.45]],
-      fov: [40, 40, 38, 38, 40, 40, 40, 40], focus: [7.1, 6.4, 5.1, 4.8, 4.3, 3.2, 3.0, 2.9], K: [70, 70, 70, 70, 70, 60, 60, 60], band: 0.05 },
+      pos: [[1.0, 1.9, 6.6], [1.0, 1.9, 5.8], [1.0, 1.95, 5.1], [1.0, 2.0, 4.6], [1.0, 2.05, 4.2], [1.0, 2.1, 3.9], [1.0, 2.15, 3.6], [1.0, 2.2, 3.4]],
+      look: [[1.0, 1.35, -0.6], [1.0, 1.35, -0.6], [1.0, 1.35, -0.6], [1.0, 1.35, -0.6], [1.0, 1.3, -0.6], [1.0, 1.25, -0.55], [1.0, 1.22, -0.5], [1.0, 1.2, -0.5]],
+      fov: [48, 48, 48, 48, 48, 49, 50, 50], focus: [7.2, 6.4, 5.7, 5.2, 4.7, 4.1, 3.5, 3.3], K: [70, 70, 70, 70, 70, 60, 60, 60], pace: 'push', band: 0.05 },
   ];
   const labels = [
     ['10 BRICKS = 50 LB', { at: [ON[0] + 0.3, ON[1] + 0.55, ON[2] + 0.35], from: W.ten, to: CUT.s5 - 0.05, size: 0.052, rim: '#f6c35a' }],

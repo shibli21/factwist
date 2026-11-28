@@ -1,37 +1,37 @@
 # The Bullet Holes That Weren't There
 
-Factwist video 005, the channel's worked example. Format: mocked maker (the doubted expert). Hook formula: the baffling act. 220 words (`voiceover.txt`, script version 2 of 2026-11-26, the former `voiceover.v2.txt`). Narration: the locked Fenrir style (preset `fenrir`: Gemini Fenrir, raised one semitone, pauses cut to 0.06 s), one request; 56.52 s from first word to last, 233 wpm. Video length: 57.2 s (1716 frames at 30 fps). Title is 35 characters.
+Factwist video 005, the channel's worked example. Format: mocked maker (the doubted expert). Hook formula: the baffling act. 220 words (`voiceover.txt`, script version 2 of 2026-11-26, the former `voiceover.v2.txt`). Narration: the locked Fenrir style (preset `fenrir`: Gemini Fenrir, raised one semitone, pauses cut to 0.06 s), one request; 59.65 s from first word to last, slowed (tempo only, x0.952, no new request) from the take's 233 wpm to the house pace of 222 wpm on 2026-11-28. Video length: 60.15 s (1805 frames at 30 fps). Title is 35 characters.
 
 Idea 3 in `ideas.md` was titled "He Armoured the Wrong Part of the Plane". The fact check changed the title and hook: Wald never armoured anything and no source shows he argued with officers. See "Left out on purpose".
 
 Status: locked. A changed word means new audio and new timing. Version 1 (ElevenLabs Alex, 221 words, 66.5 s, with the 78 / 39 numbers and the memo line) and the first Painted Cel picture are in git history. The transcript of `voiceover.wav` matches the script word for word (the transcriber writes "war planes", "armor", "20" and "10"; spelling only).
 
-## Beats (real times from `sentence_times.json`)
+## Beats (real times from `sentence_times.json`, the house-pace narration of 2026-11-28)
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 4.34 | He counted the bullet holes on warplanes, and said the danger was where the holes were missing. | 1 airfield, the holed bomber |
-| Setup | 4.78 to 7.86 | You see, in 1943, America was losing planes to enemy fire. | 2 sky, 1943 |
-| Stakes | 8.12 to 10.42 | Armour could save them, but it was too heavy to put everywhere. | 3 weighbridge |
-| The obvious plan | 11.04 to 15.10 | So the military studied the planes that came back, and wanted to armour the parts with the most holes. | 3 the row, the chart |
-| Doubter | 15.66 to 18.04 | It seemed obvious. Cover the places where the bullets land. | 3 the chart |
-| The outsider | 18.64 to 22.74 | The problem reached Abraham Wald, a mathematician in New York who had fled Nazi Austria. | 4 office |
-| Mockery | 23.30 to 28.96 | Officially he was an enemy alien, banned from secret papers. Colleagues joked that every page he wrote should be snatched away from him. | 4 office |
-| Turn | 29.12 to 34.82 | But Wald noticed what the count left out. Every plane on it had made it home. So where were the ones that didn't? | 4 office, the chart |
-| Twist | 35.00 to 45.22 | Here is the catch. Bullets don't aim. They hit every part of a plane about equally. So for their size, the engines should have had just as many holes. The planes hit there were missing from the count. They never came back. | 5 sky, three bombers |
-| Reveal | 45.60 to 52.16 | In his worked example, one hit on the body brought a plane down about one time in twenty. One hit on an engine, nearly four times in ten. | 6 reveal stage |
-| Last line | 52.58 to 56.52 | The holes didn't show where planes were weak. They showed where a plane could be hit, and still come home. | 7 airfield, the runway |
+| Hook | 0.00 to 4.54 | He counted the bullet holes on warplanes, and said the danger was where the holes were missing. | 1 airfield, the holed bomber |
+| Setup | 5.06 to 8.28 | You see, in 1943, America was losing planes to enemy fire. | 2 sky, 1943 |
+| Stakes | 8.56 to 10.98 | Armour could save them, but it was too heavy to put everywhere. | 3 weighbridge |
+| The obvious plan | 11.64 to 15.90 | So the military studied the planes that came back, and wanted to armour the parts with the most holes. | 3 over the bomber to the chart |
+| Doubter | 16.52 to 18.98 | It seemed obvious. Cover the places where the bullets land. | 3 the chart, the steel |
+| The outsider | 19.60 to 23.92 | The problem reached Abraham Wald, a mathematician in New York who had fled Nazi Austria. | 4 office |
+| Mockery | 24.52 to 32.74 | Officially he was an enemy alien, banned from secret papers. Colleagues joked that every page he wrote should be snatched away from him. | 4 office |
+| Turn | 31.2 to 36.60 | But Wald noticed what the count left out. Every plane on it had made it home. So where were the ones that didn't? | 4 office, the chart |
+| Twist | 36.82 to 47.56 | Here is the catch. Bullets don't aim. They hit every part of a plane about equally. So for their size, the engines should have had just as many holes. The planes hit there were missing from the count. They never came back. | 5 sky, three bombers |
+| Reveal | 48.02 to 54.88 | In his worked example, one hit on the body brought a plane down about one time in twenty. One hit on an engine, nearly four times in ten. | 6 reveal stage |
+| Last line | 54.88 to 59.44 | The holes didn't show where planes were weak. They showed where a plane could be hit, and still come home. | 7 airfield, the runway |
 
 ## Rulebook check
 
 - Hook: 17 words, a concrete baffling act, first word at 0.0 s, no intro.
 - "You see," opens the setup at 4.78 s. Stakes by 10.4 s.
 - Doubter: the military's real inclination (15.7 s); mockery: the real office joke about Wald (26.2 s).
-- Turn at 29 s and the question "So where were the ones that didn't?" at 33.5 s; the twist lands at 42.8 s ("The planes hit there"), when two engine-hit bombers burn and fall.
-- Mechanism reveal in the last quarter (from 45.6 s of 57.2), with Wald's own odds.
+- Turn at about 31 s and the question "So where were the ones that didn't?" at 35.3 s; the twist lands at 45 s ("The planes hit there"), when two engine-hit bombers burn and fall.
+- Mechanism reveal in the last quarter (from 48.0 s of 60.15), with Wald's own odds.
 - Last line: 20 words, ends 0.7 s before the video does. No outro, no call to action.
-- 220 words (target 210 to 230), 57.2 s (target 55 to 70). The Fenrir take came back at 233 wpm, above the 215 to 220 house pace; kept, since the narration is locked.
-- 7 places visits (target 6 to 10) and 6 joins, fewer than the 8 to 12 a 60 s video usually has; the user's plan for this version groups the words into seven long flights.
+- 220 words (target 210 to 230), 60.15 s (target 55 to 70), 222 wpm (the take's 233 wpm slowed to the house maximum).
+- 7 place visits (target 6 to 10) and 6 joins, fewer than the 8 to 12 a 60 s video usually has; one continuous flight per visit (the user's rule). The weighbridge, the row and the chart share one flight by standing in one line of the lens. Joins: two whips (into the sky, s2 and s5), hard cuts at s3, s4 and s6, one white flash (s7, the way home).
 - Title: "The Bullet Holes That Weren't There", 35 characters.
 
 ## Fact map
@@ -76,17 +76,17 @@ Status: locked. A changed word means new audio and new timing. Version 1 (Eleven
 - **"America was losing planes"** is general wartime fact, no figure given.
 - The man with the clipboard on the airfield is Wald as a picture of the idea; he worked from data sheets in New York and is not known to have visited an airfield. Signs `1943`, `TOO HEAVY`, `ARMOUR HERE`, `STATISTICAL RESEARCH GROUP`, `VIENNA`, `RESTRICTED`, `ONLY PLANES THAT RETURNED`, `WALD'S EXAMPLE`, `1 IN 20` and `NEARLY 4 IN 10` are set dressing.
 
-## Shot list (seven flights, one per place visit)
+## Shot list (seven flights, one per place visit; the Ricks Clips camera: pushes in one line, `pace: 'push'`)
 
 | # | Place | From to (s) | Join in | What happens |
 |---|---|---|---|---|
-| 1 | Airfield, the holed bomber | 0.00 to 4.56 | (start) | Close on Wald on the wing root tapping three holes with his pencil (0.45, 0.95, 1.45); the camera pulls out and round as he points at the clean inner engine on "danger"; the mechanic laughs, the officer shakes his head. |
-| 2 | Sky, 1943 | 4.56 to 7.99 | flash | Nine bombers in flak, pill `1943` on "1943"; the lead plane is hit in an engine on "losing" and drops away. |
-| 3 | Airfield, weighbridge and row | 7.99 to 18.34 | whip | Two mechanics hammer seven plates on from "armour" (8.22 to 9.29), the dial swings into the red, pill `TOO HEAVY`, the tail sags (9.50). The camera flies along the apron past returned bombers to two officers walking to the dot chart; dots go on from "studied", the marker taps the last ones on (12.9); the senior officer points at the thickest cluster on "most holes", shrugs on "obvious", steel goes over the clusters on "cover", "places" and "bullets land", pill `ARMOUR HERE`. |
-| 4 | Office, New York | 18.34 to 34.91 | flash | One flight: the door plate, Wald writing, the skyline on "New York", the `VIENNA` suitcase on "fled"; the official stamps `RESTRICTED` on "banned" and puts the stamp back; the colleague walks in and snatches two pages ("page", "snatched"); Wald puts his pen down, gets up (28.18), walks round the desk to the easel, takes the pointer off its ledge (30.07) and turns to the chart (30.94) while the camera passes over its clean engines on "count left out"; he taps the clean engines (31.68, 32.20), turns to us on "home", and asks the question on "where" as the camera pushes in. |
-| 5 | Sky, three bombers | 34.91 to 45.41 | whip | One flight: ahead of the stack on "Here is the catch"; tracers land evenly from "Bullets" to just after "equally", engines included; the camera dives in close past the lead plane's holed engines ("engines", "holes"), grey wisps from them; on "hit there" (42.8) the two planes with engine hits catch fire and fall (43.0, 43.3); the camera rises and ends on the third, flying on, on "never came back". |
-| 6 | Reveal stage | 45.41 to 52.37 | flash | One flight: the x-ray bomber, pill `WALD'S EXAMPLE` on "example", one hot hit lands on its body on "one hit"; up and over twenty toy bombers, one goes down on "down", pill `1 IN 20`; across to ten, four go down on "four", pill `NEARLY 4 IN 10`. |
-| 7 | Airfield, the runway | 52.37 to 57.20 | flash | The riddled bomber comes in low, touches down on "showed" (54.34) and rolls up while the crew cheer; the camera ends on its untouched engine on "come home". |
+| 1 | Airfield, the holed bomber | 0.00 to 4.80 | (start) | Close on Wald on the wing root tapping three holes (0.47, 1.00, 1.52); the camera pulls back and up along one line while the lens widens: on "danger" Wald points at the clean inner engine, the mechanic on his stand laughs, the officer shakes his head. |
+| 2 | Sky, 1943 | 4.80 to 8.40 | whip | Nine bombers in flak, pill `1943` on "1943"; the lead plane is hit in an engine on "losing" and drops away. |
+| 3 | Airfield, weighbridge, row and chart | 8.40 to 19.29 | cut | One push along the apron, -x: down on the two mechanics hammering seven plates onto the bomber (8.64 to 9.77), pill `TOO HEAVY` on "heavy", the tail sags; then over the fuselage and 22 m on to the chart, which stands in the same line of the lens behind a returned bomber; the dots go on from "studied" (11.64), the marker taps the last (13.57 to 14.7), the senior officer points on "most holes", shrugs on "obvious", steel goes on the clusters on "cover", "places" and "bullets land", pill `ARMOUR HERE`. |
+| 4 | Office, New York | 19.29 to 36.71 | cut | One flight in a line from the back of the room: wide, in on Wald, up to the skyline on "New York", down to the `VIENNA` suitcase by the window on "fled"; the official stamps `RESTRICTED` on "banned"; the colleague snatches two pages ("page", "snatched"); the lens pulls back as Wald gets up and crosses to the easel, then pushes in on the chart: he taps the clean engines (33.31, 33.83), turns to us on "home", and asks the question on "where". |
+| 5 | Sky, three bombers | 36.71 to 47.76 | whip | One flight: ahead of the stack on "Here is the catch"; tracers land evenly from "Bullets" to just after "equally", engines included; the camera dives in close past the lead plane's holed engines ("engines", "holes"), grey wisps from them; on "hit there" the two planes with engine hits catch fire and fall; the camera rises and ends on the third, flying on, on "never came back". |
+| 6 | Reveal stage | 47.76 to 55.08 | cut | One push over a line of three: the x-ray bomber (near), the twenty toy bombers, the ten; pill `WALD'S EXAMPLE` on "example", one hot hit on the body on "one hit"; one of twenty goes down on "down", pill `1 IN 20`; four of ten go down on "four", pill `NEARLY 4 IN 10`. |
+| 7 | Airfield, the runway | 55.08 to 60.15 | flash (the one in the video) | Down the runway axis: the riddled bomber comes in head-on from far off, touches down on "land" (57.15) and rolls up to the camera, which ends on its untouched engine on "come home". |
 
 ## Place cards
 
@@ -94,11 +94,13 @@ Status: locked. A changed word means new audio and new timing. Version 1 (Eleven
 
 - **Purpose:** the hook (the man who counts holes and points where there are none), the stakes and the obvious plan, then the last line.
 - **Hero prop:** the four-engine bomber (`bomber.js`, 8+ kinds of small part and brass trim), riddled with holes on the body and wings, none on the engines.
-- **People:** Wald (suit, glasses) taps the holes and points at the clean engine on "danger"; a mechanic laughs at him, an officer shakes his head. On the weighbridge two mechanics hammer the plates (one strike per sound), flinch and gasp at the sag; the chief gasps on "too heavy". On the row two officers walk to the chart (from 9.3), the marker taps dots on, the senior officer points on "most holes", shrugs and speaks on "obvious", slaps steel on with the marker, nods. On the runway two ground crew wave and cheer the touchdown.
-- **Flights:** 1: close on Wald, out and round to the clean engine. 3: from the wing (hammering) to the dial (TOO HEAVY), back along the apron to the officers and down to the chart. 7: low beside the runway, the bomber passes and rolls up to the camera; ends on its clean engine.
-- **Dressing:** foreground drums, crates, a cart, ladders, sandbags; midground parked bombers, work stands, a lamp pole; background hangar, tower, windsocks and a forested hill. Grass tufts and pebbles on the ground, a dashed runway.
+- **People:** Wald (suit, glasses) taps the holes and points at the clean engine on "danger"; a mechanic laughs at him from a stand, an officer shakes his head. On the weighbridge two mechanics hammer the plates (one strike per sound) and sink with the sagging bomber; the chief gasps on "too heavy". At the chart a senior officer, a second officer and the marker stand at its sides in profile: the marker taps dots on, the senior officer points on "most holes", shrugs and speaks on "obvious", slaps steel on, nods. On the runway two ground crew wave and cheer (out of frame in this version).
+- **Depth plan, flight 1:** near, the camera high at the nose end; middle, the clean engine and the mechanic on his stand; far, Wald on the wing root. The camera starts tight on Wald and pulls back and up along one line (turn under 3 degrees a second), the lens widening to take in the others.
+- **Depth plan, flight 3 (re-staged on 2026-11-28):** one line along the apron, -x, at z about 3. Near, the two mechanics on the bomber (the dial tower stands low in the foreground at the start); middle, the bomber's fuselage, passed over at 6 m up; far, the chart, 22 m behind the bomber, in front of a second returned bomber broadside and a forest wall. The push lands on the hammering (leg 1, 8.40 to 10.02), flies over the bomber (to 12.04) and lands on the chart (13.57), then creeps in on the officers. No cut, no swing; the only flag left is a short burst of sideways slide as the camera passes the bomber at about 10 s (a near aim point passing at speed), meant.
+- **Depth plan, flight 7:** the runway axis; the bomber far, then near; the camera hardly moves (3 m), the bomber comes to it.
+- **Dressing:** foreground drums, crates, ladders, sandbags; midground parked bombers, work stands, lamp poles; background hangar, tower, windsocks and forested hills. Grass tufts and pebbles on the ground, a dashed runway.
 - **Light:** golden hour (`sunAt(MOOD.GOLDEN, 82, 24)`), lower for the landing.
-- **Labels:** `TOO HEAVY` on "too heavy", `ARMOUR HERE` with the first steel slap.
+- **Labels:** `TOO HEAVY` on "too heavy" (over the weighbridge bomber), `ARMOUR HERE` over the chart with the first steel slap.
 
 ### Sky (`places/sky.js`), flights 2 and 5
 
@@ -113,9 +115,9 @@ Status: locked. A changed word means new audio and new timing. Version 1 (Eleven
 ### Office (`places/office.js`), flight 4
 
 - **Purpose:** the outsider and the mockery, then the turn: Wald sees what the count left out.
-- **Hero props:** the desk with the stamp, the sheets and a model bomber; the easel chart `HITS COUNTED` with the card `ONLY PLANES THAT RETURNED`, and its pointer.
-- **People:** Wald writes at the desk, leans away from the stamp, watches his pages go, puts his pen down, gets up and walks to the easel, takes the pointer, taps the clean engines, turns to us. The official arrives while the camera is on the suitcase, stamps on "banned", puts the stamp back and steps aside to watch. The colleague walks in by the door while the camera is on the stamp, snatches two pages laughing, and watches Wald go.
-- **Flight:** one flight, from the door plate across the room to the window, down to the suitcase, over the desk from above, round to the front, then back and right with Wald to the chart, and in on him.
+- **Hero props:** the desk with the stamp, the sheets and a model bomber; the easel chart `HITS COUNTED` with the card `ONLY PLANES THAT RETURNED`, and its pointer; the `VIENNA` suitcase, moved on 2026-11-28 from the front of the room to beside the window so that window, suitcase and desk stand in one line.
+- **People:** Wald writes at the desk, leans away from the stamp, watches his pages go, puts his pen down, gets up and walks to the easel, takes the pointer, taps the clean engines, turns to us. The official arrives while the camera is on the suitcase, stamps on "banned", puts the stamp back and steps aside to watch. The colleague walks in by the door, snatches two pages laughing, and watches Wald go.
+- **Depth plan:** the camera stays on the front side of the room (z 3 to 5.6) and moves only a little: wide at 19.3 s, in on Wald (near the desk), tilts up to the window behind him and down to the suitcase, over the desk to the stamp and the pages, then pulls back and rises as Wald crosses and pushes in on the chart. No swing across the room; the door plate is no longer shown.
 - **Dressing:** bookcase, blackboard with sums, typewriter table, filing cabinets, fan, radio, clock, 1943 calendar, pictures, globe, coat stand, rug, side chair, waste basket; the city skyline through the sash window, a shaft of low sun.
 - **Light:** a warm late-afternoon room (`OFFICE_MOOD`): the sun through the window is the only shadow caster, three lamps fill.
 - **Labels:** none; the door plate, the `VIENNA` tag, the `RESTRICTED` stamp and the card are in the world.
@@ -125,7 +127,12 @@ Status: locked. A changed word means new audio and new timing. Version 1 (Eleven
 - **Purpose:** Wald's worked example, as odds a viewer can see.
 - **Hero props:** the x-ray bomber on its plinth (cyan body, gold engines); two rows of toy bombers on brass stands, each with one hot hit.
 - **People:** none.
-- **Flight:** round the x-ray, then up and over the twenty, across to the ten.
+- **Depth plan (re-staged on 2026-11-28):** one line along -z. Near, the x-ray bomber; middle, the twenty (z -9.5); far, the ten (z -20). The camera starts low round the x-ray, rises to a wide frame that holds the x-ray and the twenty, then flies on forward above them at 12 m, landing on the twenty ("down") and the ten ("four"). Any flag left is a short burst of tilt at about 49.4 s, when the aim leaves the x-ray for the twenty, meant.
 - **Dressing:** dark glossy floor panels with a glowing grid, a navy back wall.
 - **Light:** a dark showroom, cool key, strong bloom on the glowing parts.
 - **Labels:** `WALD'S EXAMPLE` over each group, `1 IN 20`, `NEARLY 4 IN 10`.
+
+## Time literals and spatial findings
+
+- Moved with `retime.py --map` on 2026-11-28 (old to new): the plate times 8.22..9.29 to 8.64..9.77 (`PLATE_T`, and the same in `sounds.py`), the chart time 12.9 to 13.57, the pencil ticks 0.45, 0.95, 1.45 to 0.47, 1.00, 1.52, the flak 4.95..7.55 to 5.21..7.94 (`FLAK_T`), the glints at 3.05 and 3.95 to 3.21 and 4.15. Wald's, the mechanic's and the officer's cues in flight 1 are now `W.danger` expressions.
+- `spatialcheck.mjs` leaves only what is meant to move or is too small to show: held and moving props in the office (the model bomber on its stand, the pen, the pages, the stamp), the aim point of the sky flight hiding behind another plane for a quarter second, a hammering mechanic's feet during the swing (the actor lifts and drops by up to 10 cm), and a 3 x 0 cm sliver on the chart's frame.

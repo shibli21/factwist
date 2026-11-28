@@ -19,21 +19,21 @@ m.place(BIRDS, CUT["s7"], -28, fade_in=0.3, fade_out=0.6, length=LENGTH - CUT["s
 m.place(m.sfx / "bomber-drone.mp3", CUT["s2"], -17, fade_in=0.25, fade_out=0.35, length=CUT["s3"] - CUT["s2"], note="generated: bomber formation drone, sky 1")
 m.place(m.sfx / "bomber-drone.mp3", CUT["s5"], -19, fade_in=0.25, fade_out=0.4, length=CUT["s6"] - CUT["s5"], loop=True, note="generated: bomber formation drone, sky 2")
 
-# Whip pans where the place changes (the white flashes are left silent)
-for i, cut in enumerate(("s3", "s5")):
+# Whip pans into the sky (the white flash at s7 is left silent)
+for i, cut in enumerate(("s2",)):  # the two jumps into the sky; the other joins are hard cuts, s7 the one white flash
     m.place(SWISH / f"swish-{(9, 4)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
 
 # Flight 1: pencil ticks as Wald counts holes (airfield.js, his taps)
-for at in (0.45, 0.95, 1.45):
+for at in (0.47, 1.0, 1.52):
     m.place(UI / "tick_002.ogg", at, -13, note="pencil tick")
 
 # Flight 2: flak (sky.js FLAK_T). The generated clip is ONE burst (measured), so it is placed once per puff on screen
-for at, gain in ((4.95, -9), (5.45, -11), (5.95, -11), (6.44, -6), (7.05, -12), (7.55, -12)):
+for at, gain in ((5.21, -9), (5.73, -11), (6.26, -11), (6.77, -6), (7.41, -12), (7.94, -12)):
     m.place(m.sfx / "flak-bursts.mp3", at, gain, length=1.2, fade_out=0.4, align="onset", note="generated: flak burst")
 m.place(m.sfx / "plane-going-down.mp3", W["losing"] + 0.02, 2, fade_out=0.5, length=1.4, note="generated: hit plane dives away (quiet source, peak 0.35)")
 
 # Flight 3: steel plates hammered on (airfield.js PLATE_T), the needle swings, the tail drops
-for i, at in enumerate((8.22, 8.46, 8.7, 8.93, 9.07, 9.19, 9.29)):
+for i, at in enumerate((8.64, 8.9, 9.15, 9.39, 9.54, 9.66, 9.77)):
     m.place(IMPACT / f"impactMetal_heavy_00{i % 5}.ogg", at, -11, note="armour plate hammered on")
 m.place(GEN / "sfx100v2_metal_hit_01.ogg", W["tooHeavy"] - 0.08, -8, note="scale groans: too heavy")
 m.place(UI / "drop_002.ogg", W["tooHeavy"], -13, note="TOO HEAVY label")

@@ -30,6 +30,9 @@ const ENV_S = 1.6, ENV_T = 0.0145, PER_FLAT = 40; // envelope size, thickness in
 const TL = { x0: 3.7, x1: 10.7, z: -0.5, y0: 1965, y1: 1997 }; // the timeline rail
 const yearX = (y) => TL.x0 + ((y - TL.y0) / (TL.y1 - TL.y0)) * (TL.x1 - TL.x0);
 const DIED = 1995.98;
+// the timeline group is turned a quarter so local +x runs away along -z: world = [px + z, y, pz - x]
+const TLW = { px: 3.5, pz: 6.3 };
+const tw = (x, y, z) => [TLW.px + z, y, TLW.pz - x];
 
 // envelopes on the pan over time: a few from "every month", more off screen while the timeline runs, then a flood
 const T_E0 = W.everyMonth2 + 0.1, T_E1 = W.again + 0.3, T_F0 = W.inTheEnd + 0.3, T_F1 = W.double + 0.5;
@@ -119,7 +122,7 @@ export function buildReveal() {
   });
 
   // ================= the calendar block: one date, a "?" =================
-  const CB = [-2.7, 0, 0.3];
+  const CB = [-0.55, 0, -3.4]; // far behind the balance, in the gap between its pole and its left pan, so one push passes both
   const block = new THREE.Group();
   at(block, ...CB, 0.35);
   g.add(block);
@@ -135,14 +138,17 @@ export function buildReveal() {
   timed.push((t) => { const k = clamp01((t - W.oneDate) / 0.3) * (1 + 0.25 * Math.sin(t * 6)); qGlow.setScalar(1 + 0.9 * k); pad.rotation.y = 0.04 * Math.sin(t * 0.9); });
 
   // ================= the timeline =================
+  // the rail runs away from the camera (1965 near, 1997 far) so the flight pushes along it instead of panning
   const tl = new THREE.Group();
+  tl.rotation.y = Math.PI / 2;
+  tl.position.set(TLW.px, 0, TLW.pz);
   g.add(tl);
   tl.add(M(rbox(TL.x1 - TL.x0 + 0.6, 0.12, 0.5, 0.05), paint('#2e2860', { roughness: 0.2 }), { at: [(TL.x0 + TL.x1) / 2, 0.06, TL.z] }));
   tl.add(M(cyl(0.03, TL.x1 - TL.x0 + 0.5, 12), brass(0.15), { at: [(TL.x0 + TL.x1) / 2, 0.14, TL.z + 0.26], rot: [0, 0, Math.PI / 2] }));
   for (const y of [1965, 1975, 1985, 1995, 1997]) {
     const x = yearX(y);
     tl.add(M(cyl(0.025, 1.75, 10), brass(0.2), { at: [x, 0.95, TL.z - 0.22] }));
-    tl.add(M(new THREE.PlaneGeometry(0.62, 0.24), mapped(signTex([String(y)], { w: 256, h: 96, bg: '#141a33', fg: '#ffffff', border: '#7fc4f0' }), 0.4), { at: [x, 1.95, TL.z - 0.2], cast: false }));
+    tl.add(M(new THREE.PlaneGeometry(0.62, 0.24), mapped(signTex([String(y)], { w: 256, h: 96, bg: '#141a33', fg: '#ffffff', border: '#7fc4f0' }), 0.4), { at: [x, 1.95, TL.z - 0.2], rot: [0, -Math.PI / 2, 0], cast: false }));
   }
   // the threads grow along the rail: hers at the top, his below until 1995, then his family's
   const thread = (color, y) => {
@@ -191,20 +197,23 @@ export function buildReveal() {
 
   const shots = [{
     // ONE flight: the balance, the "?" date, the envelopes landing, along the timeline, back to the balance as it tips
-    name: 'reveal: a bet on one date; the contract follows her life; more than double', from: CUT.s8, to: CUT.s9, in: 'flash', mood: STAGE, shadow: 10, hazeD: 0.008, band: 0.05,
+    name: 'reveal: a bet on one date; the contract follows her life; more than double', from: CUT.s8, to: CUT.s9, in: 'cut', foreground: true, mood: STAGE, pace: 'push', shadow: 10, hazeD: 0.008, band: 0.05,
     T: [CUT.s8, W.lifeSale, W.oneDate + 0.2, W.seller, W.lives, W.again, W.herLife, W.notHis + 0.3, W.family2, W.paid, W.double + 0.2, CUT.s9],
-    pos: [[0.2, 2.8, 9.8], [-0.5, 2.7, 9.0], [-1.9, 2.0, 4.2], [-1.6, 2.1, 4.4], [2.4, 2.6, 4.6], [2.6, 2.5, 4.3], [5.2, 2.1, 3.8], [7.5, 2.1, 3.8], [10.4, 2.1, 3.9], [2.0, 2.9, 8.6], [1.8, 2.6, 7.4], [1.6, 2.7, 7.6]],
-    look: [[0, 1.9, 0], [-0.4, 1.9, 0], [-2.6, 1.55, 0.3], [-2.6, 1.55, 0.3], [1.6, 1.6, 0], [1.65, 1.6, 0], [4.7, 1.1, TL.z], [7.0, 1.0, TL.z], [10.2, 1.0, TL.z], [0.6, 1.8, 0], [0.8, 1.8, 0], [0.7, 1.85, 0]],
-    fov: [38, 37, 34, 34, 34, 33, 36, 36, 36, 38, 36, 36], focus: [9.8, 9.0, 4.2, 4.3, 4.8, 4.5, 4.4, 4.3, 4.4, 8.7, 7.5, 7.7], K: 55,
+    // one wide push from far back and high: the balance (middle), the calendar far behind it, the right pan and the rail
+    // (running away to the right) all inside a wide frame; the aim drifts only a metre or two
+    pos: [[0.9, 2.9, 13.5], [0.5, 2.8, 12.5], [0.3, 2.6, 11.0], [1.0, 2.5, 10.2], [1.4, 2.4, 9.6], [1.5, 2.4, 9.4], [1.9, 2.2, 9.2], [2.0, 2.2, 8.6], [2.0, 2.2, 8.0], [1.9, 2.3, 8.4], [1.8, 2.4, 8.0], [1.8, 2.4, 7.8]],
+    look: [[0.4, 1.9, 0], [0.0, 1.9, 0], [-0.4, 1.9, -1.5], [0.8, 1.7, -0.5], [1.0, 1.6, -0.3], [1.0, 1.6, -0.3], [2.2, 1.4, 0.5], [2.8, 1.1, -1.5], [2.9, 1.0, -2.5], [2.0, 1.7, 0], [1.8, 1.8, 0], [1.7, 1.8, 0]],
+    fov: [44, 42, 44, 44, 42, 40, 40, 38, 38, 40, 38, 38], K: 55,
   }];
+  shots[0].focus = shots[0].pos.map((p, i) => Math.hypot(p[0] - shots[0].look[i][0], p[1] - shots[0].look[i][1], p[2] - shots[0].look[i][2]));
   const labels = [
     ['LIFE SALE', { at: [0, PIV + 0.9, 0], from: W.lifeSale, to: W.oneDate - 0.1, size: 0.055, rim: '#f6c35a' }],
     ['THE FLAT', { at: (t) => { const th = tiltAt(t); return [-Math.cos(th) * ARM, PIV - Math.sin(th) * ARM - HANG + 1.25, 0.3]; }, from: W.lifeSale + 0.3, to: W.oneDate - 0.1, size: 0.045 }],
     ['ONE DATE', { at: [CB[0], 2.55, CB[2]], from: W.oneDate, to: W.everyMonth2 - 0.1, size: 0.055, icon: 'dot', rim: '#ff6b5a' }],
     ['EVERY MONTH', { at: (t) => { const th = tiltAt(t); return [Math.cos(th) * ARM, PIV + Math.sin(th) * ARM - HANG + 0.6, 0.2]; }, from: W.everyMonth2 + 0.1, to: W.contract - 0.2, size: 0.05 }],
-    ['HER LIFE', { at: (t) => [yearX(yearAt(t)) - 0.2, 1.75, TL.z], from: W.herLife, to: W.debt, size: 0.048, rim: '#f6c35a' }],
-    ['NOT HIS', { at: (t) => [yearX(Math.min(yearAt(t), DIED)) - 0.3, 0.45, TL.z + 0.4], from: W.notHis + 0.25, to: W.debt + 0.2, size: 0.048, icon: 'x', rim: '#ff6b5a' }],
-    ['HIS FAMILY', { at: [yearX(1995.6), 0.45, TL.z + 0.4], from: W.passed + 0.2, to: W.inTheEnd + 0.1, size: 0.048, rim: '#46e0b0' }],
+    ['HER LIFE', { at: (t) => tw(yearX(yearAt(t)) - 0.2, 1.75, TL.z), from: W.herLife, to: W.debt, size: 0.048, rim: '#f6c35a' }],
+    ['NOT HIS', { at: (t) => tw(yearX(Math.min(yearAt(t), DIED)) - 0.3, 0.45, TL.z + 0.4), from: W.notHis + 0.25, to: W.debt + 0.2, size: 0.048, icon: 'x', rim: '#ff6b5a' }],
+    ['HIS FAMILY', { at: tw(yearX(1995.6), 0.45, TL.z + 0.4), from: W.passed + 0.2, to: W.inTheEnd + 0.1, size: 0.048, rim: '#46e0b0' }],
     ["FLAT'S VALUE", { at: (t) => { const th = tiltAt(t); return [Math.cos(th) * ARM - 0.75, PIV + Math.sin(th) * ARM + ringAt(1), 0.3]; }, from: W.paid, to: W.double - 0.1, size: 0.045, rim: '#ffd36a' }],
     ['MORE THAN 2×', { at: (t) => { const th = tiltAt(t); return [Math.cos(th) * ARM - 0.45, PIV + Math.sin(th) * ARM + ringAt(2) + 0.2, 0.3]; }, from: W.double, to: CUT.s9 - 0.02, size: 0.058, rim: '#ff7a5a' }],
   ];

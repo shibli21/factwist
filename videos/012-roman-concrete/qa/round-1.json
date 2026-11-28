@@ -1,0 +1,250 @@
+{
+  "video": "012-roman-concrete",
+  "round": 1,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 131,
+  "attempt": 1,
+  "audio_notes": "Narration is clear, well-paced, and matches the script. The suspense music bed sits cleanly under the voice throughout and fades at the end. SFX (whips, concrete thud, steam hiss, mallet crack, water, seal chime) land on beat.",
+  "flights": [
+    {
+      "enhancements": [
+        "Add subtle dust motes in the golden sunlight around the wall lumps",
+        "Have the clerk jot a quick note on her clipboard before laughing on 'sloppy'"
+      ],
+      "flight": "s1",
+      "note": "Good golden light and clear magnifying-glass hook, but both characters show the backs of their heads for the first 2.5 s.",
+      "scene_prompt": "Ruin A at golden hour. Camera starts 4.5 m back in a medium two-shot, pushing smoothly in toward the professor and the lumpy Roman wall from 0.00 to 6.24 s, landing on 'experts' (2.68 s), 'sloppy' (3.48 s), and 'You see' (4.55 s). Depth: tall grass tufts and a small red toolbox in foreground; professor (tweed suit, fedora, glasses, moustache) and clerk (navy suit, bun, clipboard) in middle ground in 3/4 profile facing toward the camera and wall so both faces are visible from frame 1; broken concrete core wall with proud white lime lumps and diamond reticulatum facing behind, cypresses and pines on a ridge in back. Professor holds a magnifier to a large lump to 2.51 s, turns to camera and shakes his head on 'sloppy', points on 'You see'; clerk jots on her clipboard, nods on 'experts', and laughs on 'sloppy'. Label `SLOPPY MIXING?` pops at 3.48 s. Keep subtle magnifier glint chime and whip swish at 6.24 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a visible sun shaft descending through the oculus into the drum",
+        "Add two café tables with espresso cups near the piazza fountain"
+      ],
+      "flight": "s2",
+      "note": "Grand Pantheon model, but tourists are clipped at the bottom edge, the frieze is clipped, and the camera slides over a plain dome for 4 s.",
+      "scene_prompt": "Pantheon piazza in bright day light (sun at 40 degrees). Camera starts 4 m farther back and slightly lower at 6.24 s, framing three tourists from waist-up in the lower third pointing up at the portico while the full `M·AGRIPPA·L·F·COS·TERTIVM·FECIT` frieze fits cleanly inside the 9:16 width. Push straight along the central axis past the portico from 6.24 to 8.50 s, climb cleanly over the pediment by 10.50 s (avoiding sideways slide), and push close to the bronze-rimmed oculus with a visible sun shaft from 10.50 to 12.89 s, landing on 'largest', 'dome', 'steel' (label `NO STEEL` at 9.47 s), and '1,900 YEARS' (at 11.36 s). Depth: tourists and obelisk fountain in near foreground, 16-column portico in middle, ribbed lead dome and ochre/terracotta town houses behind.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a faint dust cloud lingering under the ceiling hole after the chunk breaks free",
+        "Add a parked car's hazard lights blinking softly in the background"
+      ],
+      "flight": "s3",
+      "note": "Punchy, well-timed concrete fall and worker reaction; minor caption overlap on the worker's helmet at 15.5 s.",
+      "scene_prompt": "Modern car-park deck in low-angle daylight reaching under the slab. Camera pushes straight in from low angle from 12.89 to 16.00 s toward the worker in hi-vis overalls and yellow helmet standing behind yellow-and-black caution tape and orange cones, keeping his head above 65% frame height so captions at 69% never cover his eyes. Depth: cones and tape in foreground, worker in middle, stained concrete deck with exposed rusty rebar and `BUILT 1975` pillar behind, apartment block in back. On 'crumble' (14.57 s) the concrete chunk and two crumbs break from the ceiling hole and fall down the frame, hitting the ground beside the worker at 15.42 s with dust puffs and a heavy thud; worker flinches and shakes his head as `A FEW DECADES` pops at 15.44 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add glowing orange embers or heat shimmer around the freshly poured quicklime lumps",
+        "Add a second Roman worker carrying a basket of volcanic ash in the far background"
+      ],
+      "flight": "s4",
+      "note": "Good shovel-and-hiss beat, but the foreman shows the back of his head until 21.5 s and dense steam hides the worker.",
+      "scene_prompt": "Roman building site in warm daylight. Camera pushes in toward the plank hot-mix trough from 16.00 to 25.39 s. Depth: dry quicklime heap on its board and soaking tub in foreground; worker (tan tunic, red scarf) and foreman (white tunic, red scarf, grey hair, moustache) behind the trough in 3/4 profile facing toward the camera from 16.00 s so both faces are visible; Roman wall under construction and cypresses in back. Worker scoops quicklime at 17.22 s, pours it at 17.92 s (label `QUICKLIME`), flinches on 'hisses' (20.08 s) as moderate, 50%-opacity steam rises from the front of the pit without hiding his face (label `HISS!`). Foreman scoffs and points to his soaking tub on 'Soak it first' (label `SOAK IT FIRST!` at 22.18 s); worker shrugs as white lumps remain visible in the mortar (`LUMPS` at 24.52 s). Keep shovel scrape, hiss, and whip swish at 16.00 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Have the middle scientist hold a small magnifying loupe while tapping her lump",
+        "Add a clipboard and sample bags resting on the grass in the foreground"
+      ],
+      "flight": "s5",
+      "note": "Clear chalk-ring beat, but the foreground survey pole slices across the left scientist's face the entire flight.",
+      "scene_prompt": "Ruin B in golden hour light, 40 m along the Roman wall. Move the red-and-white survey pole 0.8 m left out of the scientists' silhouettes. Camera pushes straight in from 25.39 to 29.48 s toward three scientists in white lab coats standing shoulder to shoulder in front of the lumpy wall, with a red toolbox and fallen column drum in the near grass. From 25.39 to 26.64 s each scientist turns slightly to tap a lump on the wall as a bright red chalk ring springs up around it; on 'sided with the doubter' (28.14 s) all three turn to the camera and nod sternly. Labels `LUMPS EVERYWHERE` (27.42 s) and `LAZY MIXING` (28.14 s) pop cleanly above their heads.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a faint red thermal glow pulsing on the heat-map monitor on 'great heat'",
+        "Add subtle water ripples inside the glass reservoir above the test rig"
+      ],
+      "flight": "s6",
+      "note": "Weakest flight: 6 s static start, overlapping chalkboard text (`WHY LUMPHOT MIX`), Masic sliced at left edge, and empty cabinets.",
+      "scene_prompt": "MIT lab in bright indoor lighting. Stage the bench in depth along the camera's push line so the camera pushes forward without sliding past empty cabinets or slicing Masic at the frame edge. From 29.48 to 35.36 s, push smoothly in toward Admir Masic (label `ADMIR MASIC` at 30.5 s) seated behind the bench holding a Roman concrete chunk; on 'careful builders' (33.50 s) he holds the chunk up toward the lens. From 35.36 to 41.80 s, push past Masic toward the microscope, the `LIME LUMP x200` / `HEAT MAP` monitor (`GREAT HEAT` at 39.8 s), the quicklime jar (`QUICKLIME` at 41.3 s), and a clean chalkboard behind with `WHY LUMPS?` on the left and `HOT MIX` on the right (no overlap). From 41.80 to 44.92 s, push onto the female researcher at the test rig as she taps the lumpy cylinder with a mallet (`CRACKED` at 43.5 s) and opens the valve to run water through the crack.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Add a slow drip of water falling into a catch tray under the leaking right cylinder",
+        "Add a subtle green checkmark glow on the left cylinder's sealed crack"
+      ],
+      "flight": "s7",
+      "note": "Clear side-by-side comparison, but 5 s static camera leaves the cylinders small and `STILL LEAKING` overlaps `DAY 30`.",
+      "scene_prompt": "MIT lab one month later, entered via the single white flash at 44.92 s. Move the `DAY 30` wall calendar 0.4 m higher or to the right so pills never overlap it. Camera pushes steadily in from 44.92 to 50.07 s toward the two concrete cylinder rigs (`WITH LUMPS` left, `NO LUMPS` right) so the sealed crack vs. dripping water in the right cylinder fill the middle third of the frame. Left researcher smiles and gestures to the dry `WITH LUMPS` rig (`1 MONTH` at 45.5 s, `SEALED` at 46.5 s); right researcher sweats and watches water continuously drip through the `NO LUMPS` rig (`STILL LEAKING` at 48.5 s).",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a subtle warm shimmer inside the lime lump as crystals lock the crack shut"
+      ],
+      "flight": "s8",
+      "note": "Very clear, readable cutaway explanation; only fault is a sliced stickman on the far right edge at 50.0-50.5 s.",
+      "scene_prompt": "Dark cutaway stage. Remove the background stickman from the right edge of the entry frame (50.07 s) so the cut-open concrete block and its large white lime lump command the frame cleanly. Camera pushes smoothly into the lump from 50.07 to 56.04 s (`INSIDE ROMAN CONCRETE` at 50.5 s): a dark crack splits down through the lump (`CRACK` at 51.0 s, `LIME` at 52.0 s), blue water droplets flow down the crack (`WATER` at 52.5 s) and dissolve the lime (`LIME DISSOLVES` at 53.0 s), then white-cyan crystals recrystallize (`HARDENS AGAIN` at 54.5 s) and plug the gap completely (`SEALED` at 55.5 s).",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Have the foreman take off his cap or scratch his head in sheepish realization on 'repair kit'"
+      ],
+      "flight": "s9",
+      "note": "Good comic closing beat, but the foreman shows the back of his head for the first 1.2 s and floats 3 cm off the ground.",
+      "scene_prompt": "Roman building site, later. Ground the foreman's feet at y = 0.00 m and face both the worker (left) and foreman (right) in 3/4 profile toward the camera from 56.04 s. Camera pushes gently in from 56.04 to 58.87 s as the worker smiles smugly and taps the white lumps in the finished wall with his trowel handle on 'never', 'mistake' (`NOT A MISTAKE` at 56.5 s), and 'repair'; the foreman shrugs, then widens his eyes and sweats sheepishly as `REPAIR KIT` pops at 57.8 s.",
+      "score": 3
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Add sunlit dust motes drifting inside the Pantheon oculus sun shaft."
+    },
+    {
+      "flight": "s8",
+      "idea": "Add a subtle warm inner glow to the lime lump as the crystals seal the crack."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r1-1",
+      "category": "picture",
+      "end_s": 2.5,
+      "fix": "Rotate the professor and clerk at t=0.00 s to 3/4 profile facing toward the camera and the wall so their faces and expressions are visible from frame 1.",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "Both the professor and the clerk face away from the camera, showing the backs/sides of their heads for the first 2.5 seconds of the hook.",
+      "severity": "medium",
+      "time_s": 0
+    },
+    {
+      "id": "r1-2",
+      "category": "picture",
+      "end_s": 8,
+      "fix": "Start the s2 flight 4 m farther back and slightly lower at 6.24 s so the tourists are framed from waist-up in the lower third and the full M·AGRIPPA·L·F·COS·TERTIVM·FECIT frieze fits inside the 9:16 width before pushing in.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The piazza tourists are clipped at the bottom edge at 6.50 s and out of frame by 7.00 s (losing their pointing/gasping beat), and the Pantheon inscription is clipped on both sides from 6.50 to 8.00 s.",
+      "severity": "medium",
+      "time_s": 6.5
+    },
+    {
+      "id": "r1-3",
+      "category": "camera",
+      "end_s": 12.89,
+      "fix": "Tighten the climb over the pediment from 8.50 to 10.50 s, push closer to the golden oculus and sun shaft from 10.50 to 12.89 s, and keep the camera centered on the dome's axis to eliminate the sideways slide.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "After climbing over the pediment at 8.50 s, the flight lingers on the plain grey dome for over 4 seconds with no new subject in view and a noticeable sideways slide.",
+      "severity": "medium",
+      "time_s": 8.5
+    },
+    {
+      "id": "r1-4",
+      "category": "captions",
+      "end_s": 15.8,
+      "fix": "Raise the worker's camera framing slightly or keep his crouch above 65% frame height at 15.42 s so his face stays clear of the caption at 69% down.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "When the worker flinches as the concrete chunk hits at 15.42 s, the caption 'a few decades.' overlaps his eyes and hard hat.",
+      "severity": "low",
+      "time_s": 15.4
+    },
+    {
+      "id": "r1-5",
+      "category": "picture",
+      "end_s": 23.5,
+      "fix": "Turn the foreman to 3/4 profile toward the camera from 16.00 s, and reduce the steam particle opacity by 50% and shift the emitter slightly forward toward the pit edge from 20.50 to 24.00 s so the worker's face stays clearly visible.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "The foreman shows only the back/side of his head with no visible face from 16.00 to 21.50 s, and dense white steam obscures the worker's face and torso from 21.00 to 23.50 s.",
+      "severity": "medium",
+      "time_s": 16
+    },
+    {
+      "id": "r1-6",
+      "category": "picture",
+      "end_s": 29.48,
+      "fix": "Move the red-and-white survey pole 0.8 m to the left (out of the scientist's silhouette) at 25.39 s so all three scientists are unobstructed.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "The vertical red-and-white survey pole in the foreground cuts directly across the leftmost scientist's face and body throughout the flight.",
+      "severity": "medium",
+      "time_s": 25.5
+    },
+    {
+      "id": "r1-7",
+      "category": "camera",
+      "end_s": 35.36,
+      "fix": "Start pushing in closer to Masic and the Roman concrete chunk from 30.00 to 35.36 s (ending with him at 45% frame height) and have him hold up and rotate the chunk toward the lens on 'careful builders' at 33.50 s.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "The camera holds on Admir Masic at the desk for nearly 6 seconds (29.48 to 35.36 s) with almost no new visual information.",
+      "severity": "medium",
+      "time_s": 29.48
+    },
+    {
+      "id": "r1-8",
+      "category": "labels",
+      "end_s": 42,
+      "fix": "Separate the two chalkboard lines vertically or place `WHY LUMPS?` on the left half and `HOT MIX` on the right half of the chalkboard so they do not overlap.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "On the lab chalkboard, the text `WHY LUMPS?` overlaps directly with `HOT MIX`, reading as garbled `WHY LUMPHOT MIX`.",
+      "severity": "medium",
+      "time_s": 37
+    },
+    {
+      "id": "r1-9",
+      "category": "picture",
+      "end_s": 42,
+      "fix": "Re-stage the microscope, heat-map monitor, quicklime jar, and test rig closer in depth along the camera's push line so the camera pushes past Masic without slicing him at the edge or panning across empty cabinets.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "During the sideways pan across the bench, Masic's face is sliced in half by the left frame edge (39.00-40.00 s), followed by empty cabinets from 41.00 to 42.00 s.",
+      "severity": "medium",
+      "time_s": 39
+    },
+    {
+      "id": "r1-10",
+      "category": "camera",
+      "end_s": 50.07,
+      "fix": "Push the camera in toward the two test rigs from 45.00 to 50.00 s so the water level and droplets in the `NO LUMPS` cylinder are clearly visible, and shift the `DAY 30` calendar 0.4 m higher or to the right so `STILL LEAKING` does not cover it.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "The 5-second flight is completely static, leaving the sealed vs. leaking cylinders small in the wide frame, and the `STILL LEAKING` pill overlaps the `DAY 30` wall calendar at 48.50-49.50 s.",
+      "severity": "medium",
+      "time_s": 45
+    },
+    {
+      "id": "r1-11",
+      "category": "picture",
+      "end_s": 50.6,
+      "fix": "Remove the background stickman from the right edge of the cutaway stage or move them 1.0 m inward/behind the block out of the entry frame at 50.07 s.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "A stickman in a lab coat on the far right is sliced in half by the right edge of the frame at the start of the cutaway shot.",
+      "severity": "medium",
+      "time_s": 50
+    },
+    {
+      "id": "r1-12",
+      "category": "picture",
+      "end_s": 57.2,
+      "fix": "Face the foreman in 3/4 profile toward the worker and camera from 56.04 s and ground his feet to y = 0.00 m.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "The foreman shows the back/side of his head with no visible face for the first 1.2 s of the closing flight, and his feet float 3 cm above the ground at 57.06 s.",
+      "severity": "medium",
+      "time_s": 56.04
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "Roman builders left white lumps all through their concrete, and experts called it sloppy mixing.",
+    "last_sentence_heard": "They were the repair kit.",
+    "sheet1_top_left_tile": "00:00:00.000 s1: two stickmen in front of a lumpy brown Roman wall with diamond facing and green grass; left stickman in brown suit/fedora holds a magnifier to the wall facing away, right stickman in navy suit holds a clipboard; caption 'Roman builders left'."
+  },
+  "summary": "Strong story, narration, mix, and cutaway reveal, but needs fixes for back-of-head framing (s1, s4, s9), clipped subjects (s2, s8), obstructing survey pole (s5), static/sliding camera stretches (s2, s6, s7), and overlapping chalkboard text (s6).",
+  "verdict": "fix"
+}

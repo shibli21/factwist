@@ -1,67 +1,62 @@
   0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
   0.00 s   -27.0 dB  birds-isaiah658_0.ogg  street birds
-  0.73 s   -14.0 dB  Stationery_04.wav  envelope held out
-  2.04 s   -15.0 dB  drop_002.ogg  EVERY MONTH label
-  2.46 s   -12.0 dB  Stationery_07.wav  she takes the envelope
-  3.77 s   -14.0 dB  drop_003.ogg  HER FLAT label
-  4.24 s   -15.0 dB  swish-9.wav  whip pan
-  4.33 s   -31.0 dB  amb_outdoor1_loop.ogg  the town through the balcony doors
-  4.84 s   -15.0 dB  drop_001.ogg  1965 label
-  7.63 s   -16.0 dB  bookPlace1.ogg  photograph lifted
-  8.84 s   -15.0 dB  Stationery_12.wav  pen on the contract
- 13.22 s   -12.0 dB  bookPlace2.ogg  envelope put down at her end of the desk
- 13.22 s   -15.0 dB  drop_002.ogg  2,500 F A MONTH label
- 15.32 s   -13.0 dB  Stationery_07.wav  she takes it
- 16.44 s   -11.0 dB  Key_Lock_Door_03.wav  the key lifted
- 17.52 s   -15.0 dB  tick_002.ogg  90 label
- 18.16 s   -15.0 dB  tick_001.ogg  47 label
- 18.82 s   -14.0 dB  Stationery_15.wav  his sums on the pad
- 21.02 s   -13.0 dB  confirmation_001.ogg  A BARGAIN label
- 21.47 s   -15.0 dB  swish-4.wav  whip pan
- 21.56 s   -27.0 dB  birds-isaiah658_0.ogg  street birds, 1975
- 21.61 s   -20.0 dB  footstep00.ogg  postman's steps
- 21.94 s   -20.0 dB  footstep01.ogg  postman's steps
- 22.27 s   -20.0 dB  footstep02.ogg  postman's steps
- 22.29 s   -11.0 dB  metalLatch.ogg  envelope through the letterbox
- 22.92 s   -15.0 dB  drop_004.ogg  100 label
- 23.22 s   -16.0 dB  bicycle-horn-1.wav  her bicycle horn
- 24.62 s   -15.0 dB  swish-7.wav  whip pan
- 24.71 s   -31.0 dB  amb_outdoor1_loop.ogg  the town through the balcony doors
- 25.14 s   -15.0 dB  drop_001.ogg  109 label
- 25.85 s   -12.0 dB  sfx100v2_air_01.ogg  she blows out the candles
- 27.31 s   -16.0 dB  metalClick.ogg  cigarette lifted from the ashtray
- 28.26 s   -20.0 dB  sfx100v2_air_02.ogg  one small puff
- 29.10 s   -15.0 dB  drop_003.ogg  UNTIL 117 label
- 30.33 s   -15.0 dB  swish-11.wav  whip pan
- 30.79 s   -12.0 dB  bookPlace3.ogg  envelope on the tower
- 31.89 s   -28.0 dB  amb_outdoor1_loop.ogg  town at dusk, Christmas
- 32.22 s   -16.0 dB  drop_002.ogg  25 DEC 1995 label
- 34.71 s   -22.0 dB  footstep04.ogg  the widow's steps
- 35.33 s   -22.0 dB  footstep05.ogg  the widow's steps
- 35.95 s   -22.0 dB  footstep06.ogg  the widow's steps
- 36.57 s   -22.0 dB  footstep07.ogg  the widow's steps
- 37.19 s   -22.0 dB  footstep08.ogg  the widow's steps
- 37.81 s   -22.0 dB  footstep09.ogg  the widow's steps
- 38.18 s   -12.0 dB  metalLatch.ogg  envelope into the post box
- 40.10 s   -15.0 dB  drop_001.ogg  LIFE SALE label
- 41.26 s   -14.0 dB  drop_004.ogg  ONE DATE label
- 43.42 s   -17.0 dB  Stationery_03.wav  an envelope lands
- 43.60 s   -17.0 dB  Stationery_02.wav  an envelope lands
- 43.77 s   -17.0 dB  Stationery_03.wav  an envelope lands
- 43.95 s   -17.0 dB  Stationery_02.wav  an envelope lands
- 44.12 s   -17.0 dB  Stationery_03.wav  an envelope lands
- 44.30 s   -17.0 dB  Stationery_02.wav  an envelope lands
- 44.47 s   -17.0 dB  Stationery_03.wav  an envelope lands
- 44.65 s   -17.0 dB  Stationery_02.wav  an envelope lands
- 44.82 s   -17.0 dB  Stationery_03.wav  an envelope lands
- 45.00 s   -17.0 dB  Stationery_02.wav  an envelope lands
- 45.60 s   -15.0 dB  drop_002.ogg  HER LIFE label
- 46.33 s   -15.0 dB  error_004.ogg  NOT HIS label
- 47.44 s   -15.0 dB  drop_003.ogg  HIS FAMILY label
- 48.54 s   -12.0 dB  Stationery_20.wav  the flood of envelopes
- 48.86 s    -9.0 dB  sfx100v2_metal_hit_01.ogg  the balance swings level
- 49.56 s    -7.0 dB  impactMetal_heavy_002.ogg  the balance tips
- 49.61 s   -14.0 dB  drop_004.ogg  MORE THAN 2x label
- 50.75 s   -15.0 dB  swish-2.wav  whip pan
- 51.38 s   -20.0 dB  applause-clapping-church-crowd-immersive.wav  a little applause
- 52.64 s   -15.0 dB  confirmation_002.ogg  OLDEST PERSON EVER RECORDED label
+  0.79 s   -14.0 dB  Stationery_04.wav  envelope held out
+  2.20 s   -15.0 dB  drop_002.ogg  EVERY MONTH label
+  2.62 s   -12.0 dB  Stationery_07.wav  she takes the envelope
+  4.07 s   -14.0 dB  drop_003.ogg  HER FLAT label
+  4.58 s   -15.0 dB  swish-9.wav  whip pan
+  4.67 s   -31.0 dB  amb_outdoor1_loop.ogg  the town through the balcony doors
+  5.22 s   -15.0 dB  drop_001.ogg  1965 label
+  8.25 s   -16.0 dB  bookPlace1.ogg  photograph lifted
+  9.54 s   -15.0 dB  Stationery_12.wav  pen on the contract
+ 14.27 s   -12.0 dB  bookPlace2.ogg  envelope put down at her end of the desk
+ 14.27 s   -15.0 dB  drop_002.ogg  2,500 F A MONTH label
+ 16.53 s   -13.0 dB  Stationery_07.wav  she takes it
+ 17.76 s   -11.0 dB  Key_Lock_Door_03.wav  the key lifted
+ 18.91 s   -15.0 dB  tick_002.ogg  90 label
+ 19.60 s   -15.0 dB  tick_001.ogg  47 label
+ 20.32 s   -14.0 dB  Stationery_15.wav  his sums on the pad
+ 22.69 s   -13.0 dB  confirmation_001.ogg  A BARGAIN label
+ 23.27 s   -27.0 dB  birds-isaiah658_0.ogg  street birds, 1975
+ 23.27 s   -20.0 dB  footstep00.ogg  postman's steps
+ 23.60 s   -20.0 dB  footstep01.ogg  postman's steps
+ 24.06 s   -11.0 dB  metalLatch.ogg  envelope through the letterbox
+ 24.74 s   -15.0 dB  drop_004.ogg  100 label
+ 25.04 s   -16.0 dB  bicycle-horn-1.wav  her bicycle horn
+ 26.67 s   -31.0 dB  amb_outdoor1_loop.ogg  the town through the balcony doors
+ 27.14 s   -15.0 dB  drop_001.ogg  109 label
+ 27.90 s   -12.0 dB  sfx100v2_air_01.ogg  she blows out the candles
+ 29.49 s   -16.0 dB  metalClick.ogg  cigarette lifted from the ashtray
+ 30.46 s   -20.0 dB  sfx100v2_air_02.ogg  one small puff
+ 31.41 s   -15.0 dB  drop_003.ogg  UNTIL 117 label
+ 33.23 s   -12.0 dB  bookPlace3.ogg  envelope on the tower
+ 34.43 s   -28.0 dB  amb_outdoor1_loop.ogg  town at dusk, Christmas
+ 34.78 s   -16.0 dB  drop_002.ogg  25 DEC 1995 label
+ 35.43 s   -22.0 dB  footstep04.ogg  the widow's steps
+ 36.03 s   -22.0 dB  footstep05.ogg  the widow's steps
+ 36.63 s   -22.0 dB  footstep06.ogg  the widow's steps
+ 37.23 s   -22.0 dB  footstep07.ogg  the widow's steps
+ 37.83 s   -22.0 dB  footstep08.ogg  the widow's steps
+ 41.21 s   -12.0 dB  metalLatch.ogg  envelope into the post box
+ 43.29 s   -15.0 dB  drop_001.ogg  LIFE SALE label
+ 44.54 s   -14.0 dB  drop_004.ogg  ONE DATE label
+ 46.85 s   -17.0 dB  Stationery_03.wav  an envelope lands
+ 47.04 s   -17.0 dB  Stationery_02.wav  an envelope lands
+ 47.23 s   -17.0 dB  Stationery_03.wav  an envelope lands
+ 47.41 s   -17.0 dB  Stationery_02.wav  an envelope lands
+ 47.60 s   -17.0 dB  Stationery_03.wav  an envelope lands
+ 47.79 s   -17.0 dB  Stationery_02.wav  an envelope lands
+ 47.98 s   -17.0 dB  Stationery_03.wav  an envelope lands
+ 48.16 s   -17.0 dB  Stationery_02.wav  an envelope lands
+ 48.35 s   -17.0 dB  Stationery_03.wav  an envelope lands
+ 48.54 s   -17.0 dB  Stationery_02.wav  an envelope lands
+ 49.23 s   -15.0 dB  drop_002.ogg  HER LIFE label
+ 49.99 s   -15.0 dB  error_004.ogg  NOT HIS label
+ 51.20 s   -15.0 dB  drop_003.ogg  HIS FAMILY label
+ 52.38 s   -12.0 dB  Stationery_20.wav  the flood of envelopes
+ 52.75 s    -9.0 dB  sfx100v2_metal_hit_01.ogg  the balance swings level
+ 53.50 s    -7.0 dB  impactMetal_heavy_002.ogg  the balance tips
+ 53.55 s   -14.0 dB  drop_004.ogg  MORE THAN 2x label
+ 54.79 s   -15.0 dB  swish-2.wav  whip pan
+ 55.47 s   -20.0 dB  applause-clapping-church-crowd-immersive.wav  a little applause
+ 56.83 s   -15.0 dB  confirmation_002.ogg  OLDEST PERSON EVER RECORDED label

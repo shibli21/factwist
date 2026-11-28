@@ -194,14 +194,16 @@ export function buildKitchen() {
   const shots = [{
     name: 'kitchen: the old yakhchal out of the window; still the word for a fridge', from: CUT.s10, to: CUT.end, in: 'whip', dir: -1,
     mood: sunAt(KITCHEN, 24, 40), shadow: 8, hazeD: 0.003,
+    // ONE pull-back: close on the window with the old dome beyond it, then back out through the room, so the fridge
+    // (on the same wall) slides into the frame without a turn; the last leg pushes in to it as the door opens
     T: [CUT.s10, W.icePit + 0.2, W.iran + 0.3, OPEN_T + 0.2, W.fridge, CUT.end],
-    pos: [[-1.0, 1.55, -1.7], [-0.9, 1.6, -1.2], [0.6, 1.7, 3.0], [2.0, 1.65, 3.6], [2.2, 1.6, 3.4], [2.3, 1.6, 3.2]],
-    look: [[-5.5, 6.0, -44], [-5.5, 6.2, -44], [1.9, 1.2, -1.4], [2.0, 1.15, -2.0], [2.05, 1.15, -2.0], [2.05, 1.15, -2.0]],
-    fov: [30, 30, 40, 36, 36, 36], focus: [40, 40, 4.0, 5.3, 5.2, 5.0], K: [20, 20, 50, 50, 50, 50], band: 0.05,
+    pos: [[-1.2, 1.75, 3.6], [-1.0, 1.75, 5.4], [0.2, 1.7, 8.2], [1.0, 1.65, 7.6], [1.3, 1.6, 6.4], [1.4, 1.6, 6.0]],
+    look: [[-1.2, 1.85, -3.0], [-1.0, 1.8, -3.0], [0.0, 1.5, -3.0], [1.4, 1.3, -2.6], [1.7, 1.2, -2.7], [1.7, 1.2, -2.7]],
+    fov: [28, 30, 42, 38, 33, 32], focus: [6.8, 8.6, 11.2, 10.4, 9.2, 8.8], K: [20, 20, 40, 50, 50, 50], pace: 'push', band: 0.05,
   }];
   const labels = [
-    ['YAKHCHAL', { at: [DOME_AT[0], 15.4, DOME_AT[2]], from: W.yakhchal, to: W.iran - 0.1, size: 0.06 }],
-    ['= ICE PIT', { at: [DOME_AT[0], 12.6, DOME_AT[2]], from: W.icePit, to: W.iran - 0.1, size: 0.05, rim: '#ffcf5a' }],
+    ['YAKHCHAL', { at: [DOME_AT[0] + 1, 9.0, DOME_AT[2]], from: W.yakhchal, to: W.iran - 0.1, size: 0.06 }],
+    ['= ICE PIT', { at: [DOME_AT[0] + 1, 6.8, DOME_AT[2]], from: W.icePit, to: W.iran - 0.1, size: 0.05, rim: '#ffcf5a' }],
     ['FRIDGE', { at: [FX, 2.25, FZ + 0.2], from: W.fridge, to: CUT.end, icon: 'tick', size: 0.06 }],
   ];
   return {

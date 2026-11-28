@@ -24,7 +24,7 @@ const ZB = -2.6, X0 = -3.2, X1 = 3.2, H = 3.4;
 const DESK = { x: 0, z: -0.72, w: 1.9, d: 1.0, h: 0.8 };
 const SEAT = [0.0, 0, -1.48];
 const PAPER = [-0.05, DESK.h + 0.004, -0.55];
-const MAP = [1.45, 1.85, ZB + 0.02];
+const MAP = [0.15, 1.9, ZB + 0.02]; // straight behind Reis, in the line of the lens
 const SEAL_T = W.bank;
 
 function angolaTex() {
@@ -121,7 +121,7 @@ export function buildStudy() {
   g.add(flameSmoke.g);
 
   // ---- Reis, without his hat (it is on the stand), writing ----
-  const cast = makeCast(g);
+  const cast = makeCast(g, { ground: () => 0 }) // feet rest on the floor (ground.js);
   const reis = cast.add('reis', makeStickman(REIS_BARE), { at: SEAT, yaw: 0, face: 'think' });
   reis.at(-10).sit({ seat: 0.55 });
   const pen = F.fountainPen();
@@ -145,16 +145,16 @@ export function buildStudy() {
   });
 
   const shots = [{
-    name: 'study: the forged orders, the seal, For Angola', from: CUT.s4, to: CUT.s5, in: 'whip', dir: -1, mood: NIGHT_STUDY, shadow: 5, hazeD: 0.01,
+    name: 'study: the forged orders, the seal, For Angola', from: CUT.s4, to: CUT.s5, in: 'cut', mood: NIGHT_STUDY, shadow: 5, hazeD: 0.01,
     T: [CUT.s4, W.bank, W.secret, W.angola, CUT.s5],
-    pos: [[0.9, 1.65, 2.3], [0.8, 1.7, 2.5], [0.4, 1.75, 2.9], [0.35, 1.8, 3.3], [0.3, 1.8, 3.4]],
-    look: [[-0.05, 1.0, -0.9], [0.0, 1.05, -1.0], [0.0, 1.25, -1.3], [0.75, 1.45, -1.6], [0.8, 1.45, -1.6]],
-    fov: [38, 38, 38, 40, 40], focus: [3.5, 3.6, 4.3, 4.9, 5.0], K: [40, 40, 44, 44, 44], band: 0.05,
+    pos: [[0.2, 1.8, 4.0], [0.2, 1.75, 3.5], [0.15, 1.7, 3.1], [0.15, 1.65, 2.7], [0.15, 1.65, 2.6]],
+    look: [[0.1, 1.35, -1.2], [0.1, 1.3, -1.2], [0.1, 1.3, -1.2], [0.1, 1.35, -1.2], [0.1, 1.35, -1.2]],
+    fov: [42, 42, 42, 42, 42], focus: [5.2, 4.7, 4.3, 3.9, 3.8], K: [40, 40, 44, 44, 44], pace: 'push', band: 0.05,
   }];
   const labels = [
-    ['BANCO DE PORTUGAL', { at: [PAPER[0] - 0.05, DESK.h + 0.14, PAPER[2] + 0.25], from: W.bank - 0.1, to: W.ordering + 0.3, size: 0.045 }],
+    ['BANCO DE PORTUGAL', { at: [PAPER[0] - 0.05, DESK.h + 0.1, PAPER[2] + 0.3], from: W.bank - 0.1, to: W.ordering + 0.3, size: 0.045 }],
     ['SECRET NEW BATCH', { at: [0.3, 1.8, -0.7], from: W.secret - 0.05, to: W.angola - 0.3, size: 0.048 }],
-    ['FOR ANGOLA', { at: [MAP[0], MAP[1] + 0.72, MAP[2] + 0.1], from: W.angola, to: CUT.s5 - 0.05, size: 0.06 }],
+    ['FOR ANGOLA', { at: [MAP[0], MAP[1] + 0.45, MAP[2] + 0.1], from: W.angola, to: CUT.s5 - 0.05, size: 0.06 }],
   ];
   return { g, cast, shots, labels, update(t) { for (const f of timed) f(t); cast.update(t); } };
 }

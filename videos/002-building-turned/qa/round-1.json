@@ -1,0 +1,341 @@
+{
+  "video": "002-building-turned",
+  "round": 1,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 93,
+  "attempt": 1,
+  "audio_notes": "Lively narration matches the script cleanly with no garbled words. Suspense music bed sits well under the voice and fades at the end. Jack, calendar, and whip SFX land well; mix is balanced at -14.3 LUFS.",
+  "flights": [
+    {
+      "enhancements": [
+        "Remove or move the foreground tree to the far left edge so the rollers and crew stay clear.",
+        "Show two crew members pumping lever jacks beside striped steel rollers before rising to the window.",
+        "Put a black candlestick telephone in the clerk's hand and raise his desk so his full face clears the sill."
+      ],
+      "flight": "s1",
+      "note": "Giant tree canopy blocks 65-100% of the frame for the first 2.75 s and swallows the camera at 2.50 s; clerk's chin is behind the sill with no phone visible.",
+      "scene_prompt": "Start low and wide on the street corner at 0.00 s with no trees in the foreground path, looking up at the seven-storey glossy brick building resting on red-oxide grillage, timber cribbing, and striped steel rollers. Foreground: two crew members in caps pumping lever jacks on the left; middle: the open rollers and riveted beams under the cream stone ground floor; back: warm sunlit brick facade and city skyline. Keep the 11,000 TONS pill in the upper-middle left, clear of the caption zone. On \"rollers\" (1.8 s), push smoothly along the striped rollers; on \"six hundred people still working inside\" (2.8-4.96 s), crane up to the second-floor window where a clerk with glasses holds a candlestick phone to his ear, full face clear above the brick sill, with a green desk lamp and filing cabinet behind him and the 600 INSIDE pill above the window. Sound: steady jack ratchets, faint street rumble, telephone bell ring at 3.5 s.",
+      "score": 1
+    },
+    {
+      "enhancements": [
+        "Fix the billboard texture so NEW HEADQUARTERS fits cleanly without clipping the S.",
+        "Show the red-flagged wooden stake line marching toward the front steps on \"stood right in the way\".",
+        "Keep the camera on the crane and taut telephone cables instead of whipping into empty sky."
+      ],
+      "flight": "s2",
+      "note": "Camera clips past the billboard edge at 8.0-10.5 s, sign text drops the S in HEADQUARTERS, PHONES GO QUIET pill is clipped at 13.0 s, and the flight ends on 0.5 s of empty blurred sky.",
+      "scene_prompt": "Cut at 5.25 s to a wide street view of the intact 1930 building on its stone foundation, sun golden from the right. Foreground: sawhorses and a row of red-flagged survey stakes leading straight into the building; middle: the cream-and-brick facade with the INDIANA BELL sign and the NEW HEADQUARTERS ON THIS SITE 1930 billboard cleanly framed without clipping; back: yellow wrecking crane and multi-storey city blocks. Place the 1930 pill top-center at 5.8 s. Push smoothly past the right side of the billboard (no clipping through it) toward the stake line on \"in the way\" (10.0-11.5 s), then tilt up to frame the black wrecking ball poised beside the thick black telephone cables on \"knock it down\" (11.76 s). Land with the cables centered and the PHONES GO QUIET pill fully inside the upper-center frame at 12.8 s, holding on the cables until the whip at 13.76 s. Sound: distant city traffic, crane cable creak, electric hum on the wires.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Shift the camera slightly right or widen FOV from 46 to 48 so the nameplate and right manager are not clipped.",
+        "Add a subtle nod from Vonnegut before he leans in to rotate the model building."
+      ],
+      "flight": "s3",
+      "note": "Good staging and model-turning action, though the right-side manager and K. VONNEGUT nameplate are clipped at the frame edge.",
+      "scene_prompt": "Whip pan into a warm wood-panelled boardroom at 13.76 s, wider framing (FOV 48) centered on Kurt Vonnegut Sr. standing behind the mahogany table with the miniature brick building on the site plan. Foreground: rolled blueprints, carafe, and the full K. VONNEGUT / ARCHITECT nameplate well inside the right margin; middle: Vonnegut with glasses and moustache, flanked by seated managers whose faces sit cleanly inside the frame; back: curtained window with dusk city lights and framed Indianapolis map. Pop KURT VONNEGUT SR. top-center at 14.8 s. Push gently toward the model as he lifts a finger on \"said\" (16.0 s), shakes his head on \"don't knock it down\" (17.0 s), and rotates the model a quarter turn on \"turn it around\" (17.8 s) without dipping his glasses behind the roofline. Sound: crisp whip swish, wood-on-paper slide as the model turns.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Widen slightly so the third manager on the far right is not clipped at 19.0 s.",
+        "Add a subtle bounce to the coffee carafe on the table when the plate spins."
+      ],
+      "flight": "s3b",
+      "note": "Strong acting and clear plate-spinning gag; only a sliver of a third manager on the far right edge is clipped.",
+      "scene_prompt": "Continue in the boardroom from 18.84 to 22.12 s, framed slightly wider on the two managers at the table so no third head is clipped on the right edge. The left manager laughs heartily on \"laughed\" (19.0 s) then sweats nervously on \"brick building\" (20.5 s), while the right manager spins a ceramic dinner plate on the polished table on \"spin\" (20.0 s) and points smugly on \"plate\" (21.3 s). Warm pendant light overhead, dusk city window behind. Sound: hearty chuckles, ceramic plate spin whirr.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Keep as is; optionally show a distant typist glancing up in the soft-focus background."
+      ],
+      "flight": "s4",
+      "note": "Sharp framing, expressive glare, and crisp timing on the coffee cup set-down and \"we stop\" beat.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Show two crewmen pumping opposite lift jacks and the red-oxide grillage visibly rising off the cribbing before settling onto the striped rollers.",
+        "Merge s5 and s5b into one continuous push along the foundation without cutting."
+      ],
+      "flight": "s5",
+      "note": "Shows only one worker from behind and the building is already on rollers rather than lifting on jacks and setting down.",
+      "scene_prompt": "Whip pan at 26.59 s to a low three-quarter view along the front foundation in golden afternoon sun, merging s5 and s5b into one continuous flight. Foreground: two crewmen in caps facing three-quarters toward camera, pumping lever-operated blue lift jacks on timber cribs; middle: the red-oxide grillage and stone base visibly rising 15 cm on \"lifted the building on jacks\" (27.2 s), then lowering onto the striped steel rollers with a small puff of dust on \"set it on rollers\" (28.3 s); back: sunlit sidewalk and autumn street. On \"began to push\" (29.5 s), push smoothly right along the cribbing to a horizontal blue push jack as a third worker pumps its handle and the striped rollers begin to turn. Sound: whip swish, rhythmic metallic jack ratchets, heavy timber settle thud, hydraulic push creak.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Eliminate this cut by folding the push jack into s5's continuous flight."
+      ],
+      "flight": "s5b",
+      "note": "Abrupt cut inside the street scene; worker is clipped in half at 29.50 s and the final second stares at a static wooden box.",
+      "scene_prompt": "Fold into s5 as the end of one continuous flight (29.50-30.82 s): push smoothly past the striped rollers to frame the horizontal blue push jack and its operator in full profile on the right, pumping the lever as the piston extends and the rollers visibly rotate under the grillage. Keep the worker's full head and torso inside the frame. Sound: rhythmic hydraulic pump and steel roller groan.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Include the wall clock racing in the upper-right background while he stares at the coffee cup."
+      ],
+      "flight": "s6",
+      "note": "Clean push to the coffee cup and well-timed NOT A RIPPLE pill; wall clock is out of frame during the morning wait.",
+      "scene_prompt": "Cut at 30.82 s to the manager seated at his desk, leaning forward intently over the full coffee cup as the camera pushes smoothly toward the saucer. Frame slightly higher at the start so the wall clock in the upper-right visibly spins its hands through the morning hours on \"watched his cup all morning\" (31.0-32.5 s). Land in a tight close-up on the flat, mirror-still coffee surface with NOT A RIPPLE popping cleanly above the cup at 33.0 s. Sound: rapid clock ticking/whirring, soft ceramic clink.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Keep the manager's face visible in three-quarter profile as he sets the cup on the window ledge, and anchor STILL NOTHING cleanly above the cup."
+      ],
+      "flight": "s6b",
+      "note": "Stares at an empty window for 1.5 s before the manager enters, then shows only the back of his head while STILL NOTHING shrinks into a tiny dot.",
+      "scene_prompt": "Combine s6, s6b, and s6c into one continuous office flight, or start s6b at 33.95 s already tracking the manager in three-quarter profile as he carries the coffee cup from his desk to the sunlit sash window on \"He moved it to the window ledge\" (34.0-35.5 s), eliminating the empty 1.5 s wait. Show his face in side-three-quarter view watching the cup on the wooden ledge as the city skyline and water towers slide slowly past outside the glass on \"feel every bump\" (35.8-37.0 s). Keep the STILL NOTHING pill anchored at steady screen size above the cup at 36.6 s. Sound: footsteps, cup set down on wood, subtle distant street slide.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Pan or pull back from the flipping calendar to show the manager back at his desk writing, ignoring the cup on the ledge."
+      ],
+      "flight": "s6c",
+      "note": "Tight shot of the flipping calendar clips the manager's head at the bottom-right and never shows him back at his desk ignoring the cup.",
+      "scene_prompt": "From the window ledge (37.84-39.48 s), pull back and pan slightly right past the wall calendar flipping OCT 14 to OCT 20 on \"By the end of the week\" (37.8-38.7 s) to reveal the manager seated back at his desk writing calmly with his back turned to the window-ledge cup on \"he had stopped looking\" (38.8-39.4 s), keeping his full head and shoulders cleanly framed. Sound: brisk calendar page flips, pen scratching on paper.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Keep the 15 INCHES AN HOUR pill lower so it stays well clear of the top border at 43.0-43.5 s.",
+        "Add tiny dust motes in the low golden sunbeam under the building edge."
+      ],
+      "flight": "s7",
+      "note": "Charming and crystal-clear snail overtake beat; only the 15 INCHES AN HOUR pill drifts too close to the top edge at 43.0-43.5 s.",
+      "scene_prompt": "Cut at 39.48 s to the low ground-level angle under the building's corner, lit by warm low sun. Foreground: a wooden measuring board marked in inches and a glossy orange-shelled garden snail; middle: a brass plumb bob hanging from the red-oxide grillage; back: blue lift jack on timber cribbing. Push smoothly toward the plumb bob and ruler on \"fifteen inches an hour\" (40.5 s) with the 15 INCHES AN HOUR pill anchored at 35% from the top so it never touches the upper edge. On \"A garden snail is faster\" (42.8-43.9 s), the snail glides smoothly past the plumb bob. Sound: faint mechanical creak, gentle whimsical slide/chime as the snail passes.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Rotate the x-ray building slowly during the shot so the viewer sees the lines stretching with the turn.",
+        "Place the lab-coat engineer fully inside the right-middle third instead of clipping him in half at the edge."
+      ],
+      "flight": "s8",
+      "note": "Clear glowing cutaway concept, but the lab-coat engineer is clipped in half on the right edge at 47.0-47.5 s and the x-ray building does not visibly rotate.",
+      "scene_prompt": "Cut at 44.08 s to the dark navy cutaway stage with the glowing cyan x-ray building resting on its runway ring and four bright glowing utility lines (blue, yellow, red, green) running from floor mains into the basement. Push and rise gently from the mains as the lines grow generous S-loops on \"longer\" (45.2 s, MADE LONGER pill) and flex as the glowing building visibly rotates clockwise on \"flexible, so they stretched as it went\" (46.0-47.8 s, FLEXIBLE pill). Position the lab-coat engineer fully inside the right-middle frame pointing toward the flexing cables, never clipped by the edge. Sound: subtle sci-fi hum, elastic stretch/pulse as the lines pay out.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Keep the foreground walker from clipping his hat at the bottom edge at 51.0-51.5 s by ending the walkway beat slightly higher."
+      ],
+      "flight": "s9",
+      "note": "Lively walkway motion with people coming and going; foreground walker's hat clips the bottom edge at 51.0-51.5 s.",
+      "scene_prompt": "Cut at 47.97 s to the hinged wooden plank walkway at the brass-framed front entrance in warm golden sun. Two suited stickmen in fedoras walk down the ramp toward the camera while a third walks up into the open doorway as the walkway subtly pivots with the building. Begin rising slightly at 50.5 s so the foreground walker's hat clears the bottom frame cleanly before the camera cranes up for the 90-degree turn. Sound: wooden plank footsteps, bustling entrance murmur.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Lower the 90° pill slightly from the top edge and fade it out cleanly at 54.26 s before s9c begins.",
+        "Join s9, s9b, and s9c into a single continuous crane-up and crane-down flight if possible."
+      ],
+      "flight": "s9b",
+      "note": "Clear 90-degree time-lapse rotation of the building; 90° pill sits very high and lingers 0.25 s into s9c.",
+      "scene_prompt": "Continue craning up from the walkway (or cut cleanly at 52.14 s) to a high three-quarter aerial view of the seven-storey brick building rotating 90 degrees over a two-second time-lapse on \"It turned ninety degrees in about a month\" (52.14-54.04 s). Place the 90° pill at 12% from the top (clear of the border) and ABOUT A MONTH at 45%, dismissing both cleanly before 54.26 s. Sound: brisk time-lapse whoosh/ratchet hum.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Pull back slightly to frame three adjacent windows with telephone operators actively plugging cords at glowing switchboards.",
+        "Animate the operators' arms and heads so the final 4.5 seconds feel alive and bustling."
+      ],
+      "flight": "s9c",
+      "note": "Static 4.5-second hold on a single motionless operator with her mouth behind the window sash and no visible switchboard, cords, or phones.",
+      "scene_prompt": "From 54.26 to 59.03 s, push smoothly toward three sunlit side-street windows (now facing front after the 90-degree turn) so multiple telephone operators are visible inside at raised switchboards with glowing indicator lamps, headsets, and hanging cords. On \"The phones never stopped\" (54.3 s) and \"Six hundred people rode it round, and never stopped working\" (55.5-58.3 s), the operators actively plug and unplug cords and nod at their boards, heads and faces raised cleanly above the window mullions. Pop the 600 PEOPLE pill at full size above the center window at 55.5 s. Sound: overlapping switchboard clicks, soft operator chatter, triumphant final music swell and clean fade at 59.0 s.",
+      "score": 2
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Add subtle animated chimney smoke and passing 1930 sedans in the background street to make the city feel even more alive."
+    },
+    {
+      "flight": "s7",
+      "idea": "Add a tiny animated tick-mark highlight on the measuring board as the snail crosses each inch mark."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r1-1",
+      "category": "picture",
+      "end_s": 2.75,
+      "fix": "Remove or move the foreground tree at the street corner to the far left edge so it never blocks the camera path; re-aim s1 to show two crewmen pumping jacks beside the striped rollers from 0.00 to 2.75 s.",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "A giant brown-and-yellow tree canopy blocks 65-100% of the frame from 0.00 to 2.75 s and swallows the camera in solid brown at 2.50 s, hiding the rollers and workers.",
+      "severity": "high",
+      "time_s": 0
+    },
+    {
+      "id": "r1-2",
+      "category": "story",
+      "end_s": 5.25,
+      "fix": "Raise the clerk's desk or lower the window sill and place a candlestick telephone in his hand from 3.00 to 5.25 s so his full face is visible and he is clearly on the phone.",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "From 3.00 to 5.00 s, the clerk's chin and mouth are hidden behind the brick windowsill and no telephone is visible to sell \"working inside\".",
+      "severity": "medium",
+      "time_s": 3
+    },
+    {
+      "id": "r1-3",
+      "category": "picture",
+      "end_s": 10.5,
+      "fix": "Shift the s2 camera path 1.5 m right so it does not clip through the NEW HEADQUARTERS billboard, and fix the sign texture so the full word HEADQUARTERS (with the S) fits inside the board.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "Camera clips past the edge of the NEW HEADQUARTERS billboard at 8.0-10.5 s, and the sign text reads NEW HEADQUARTER with the S missing or clipped.",
+      "severity": "medium",
+      "time_s": 8
+    },
+    {
+      "id": "r1-4",
+      "category": "labels",
+      "end_s": 13.76,
+      "fix": "Move the PHONES GO QUIET pill anchor left toward the center of the telephone cables at 12.8 s so the full label stays inside the frame, and keep the camera on the cables until the whip at 13.76 s instead of panning into empty sky at 13.5 s.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The PHONES GO QUIET pill is clipped off the top-right edge (showing only GO QUIET) at 13.0 s, and the camera swings into an empty blurred sky/wall for the final 0.5 s.",
+      "severity": "high",
+      "time_s": 13
+    },
+    {
+      "id": "r1-5",
+      "category": "picture",
+      "end_s": 18.5,
+      "fix": "Widen s3 FOV from 46 to 48 or pan slightly right so the right-side manager's face and the full K. VONNEGUT / ARCHITECT nameplate stay inside the frame.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "The manager on the right and the K. VONNEGUT / ARCHITECT nameplate are partially clipped by the right edge of the frame from 14.0 to 18.5 s.",
+      "severity": "low",
+      "time_s": 14
+    },
+    {
+      "id": "r1-6",
+      "category": "acting",
+      "end_s": 29.5,
+      "fix": "Show two crewmen facing three-quarters toward the camera pumping jacks while the red-oxide grillage visibly lifts 15 cm off the cribbing on \"lifted\" (27.2 s) and settles onto the striped rollers on \"set it on rollers\" (28.3 s).",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "Only one worker is shown with his back/cap to the camera from 27.0 to 28.5 s, and the building is already resting on the rollers rather than visibly lifting on jacks and lowering onto them.",
+      "severity": "medium",
+      "time_s": 27
+    },
+    {
+      "id": "r1-7",
+      "category": "picture",
+      "end_s": 30.82,
+      "fix": "Remove the cut to s5b by extending s5's camera push smoothly right onto the horizontal blue push jack, keeping the push-jack operator's full head and torso inside the right third of the frame.",
+      "flight": "s5b",
+      "previous_id": "",
+      "problem": "Unnecessary cut from s5 within the same street scene; the worker on the right is clipped in half at 29.50 s and the camera stares at a static wooden crib box and blue cylinder from 30.00 to 30.82 s.",
+      "severity": "medium",
+      "time_s": 29.5
+    },
+    {
+      "id": "r1-8",
+      "category": "picture",
+      "end_s": 37.5,
+      "fix": "Start s6b already tracking the manager in three-quarter profile carrying the cup to the window ledge at 34.0 s, and keep him in side-three-quarter view instead of showing the back of his head.",
+      "flight": "s6b",
+      "previous_id": "",
+      "problem": "Cuts to an empty window and radiator for 1.5 s (34.0-35.5 s) before the manager enters, then shows only the back of his head from 36.0 to 37.0 s.",
+      "severity": "medium",
+      "time_s": 34
+    },
+    {
+      "id": "r1-9",
+      "category": "labels",
+      "end_s": 37.5,
+      "fix": "Anchor STILL NOTHING in screen space or above the cup at a fixed scale from 36.5 to 37.5 s so it does not shrink into the background window.",
+      "flight": "s6b",
+      "previous_id": "",
+      "problem": "The STILL NOTHING pill shrinks to a tiny unreadable dot in the background window by 37.0 s.",
+      "severity": "medium",
+      "time_s": 36.5
+    },
+    {
+      "id": "r1-10",
+      "category": "story",
+      "end_s": 39.48,
+      "fix": "Pull back and pan right from the flipping calendar at 38.6 s to show the manager back at his desk writing with his back to the window-ledge cup on \"stopped looking\" (38.8-39.4 s), with his full head in frame.",
+      "flight": "s6c",
+      "previous_id": "",
+      "problem": "Cuts to a tight shot of the flipping calendar with the manager's head clipped at the bottom-right (38.0-38.5 s), failing to show him back at his desk ignoring the cup on \"stopped looking\".",
+      "severity": "medium",
+      "time_s": 37.84
+    },
+    {
+      "id": "r1-11",
+      "category": "labels",
+      "end_s": 44,
+      "fix": "Lower the 15 INCHES AN HOUR pill anchor so it sits at about 35% from the top of the frame instead of drifting into the top border at 43.0-43.5 s.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "The 15 INCHES AN HOUR pill drifts up and touches the very top edge of the frame at 43.0-43.5 s.",
+      "severity": "low",
+      "time_s": 43
+    },
+    {
+      "id": "r1-12",
+      "category": "picture",
+      "end_s": 47.97,
+      "fix": "Move the lab-coat engineer 1 m left so he is fully inside the frame at 47.0-47.5 s, and rotate the glowing x-ray building clockwise as the cables stretch.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "The lab-coat engineer is clipped in half on the right edge at 47.0-47.5 s, and the x-ray building stays static instead of rotating as the lines pay out.",
+      "severity": "medium",
+      "time_s": 47
+    },
+    {
+      "id": "r1-13",
+      "category": "picture",
+      "end_s": 52.14,
+      "fix": "Begin craning upward slightly at 50.5 s so the foreground walker's hat clears the bottom frame edge cleanly before the transition to s9b.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "The foreground walker's hat and face are clipped at the bottom edge of the frame at 51.0-51.5 s.",
+      "severity": "low",
+      "time_s": 51
+    },
+    {
+      "id": "r1-14",
+      "category": "labels",
+      "end_s": 54.6,
+      "fix": "Move the 90° pill down to 12% from the top and dismiss it at 54.26 s so it does not linger into s9c.",
+      "flight": "s9b",
+      "previous_id": "",
+      "problem": "The 90° pill sits right against the top edge and lingers for 0.25 s into s9c at 54.5 s.",
+      "severity": "low",
+      "time_s": 52.5
+    },
+    {
+      "id": "r1-15",
+      "category": "story",
+      "end_s": 59.03,
+      "fix": "Frame three side-street windows with multiple operators at raised switchboards, headsets, and cords actively plugging calls from 54.26 to 59.03 s, with faces raised clear above the window sashes, and spawn 600 PEOPLE at full scale at 55.5 s.",
+      "flight": "s9c",
+      "previous_id": "",
+      "problem": "Static 4.5-second hold on a single motionless operator with her mouth behind the window sash and no visible switchboard, cords, or phones to sell \"the phones never stopped\" or \"600 people\".",
+      "severity": "medium",
+      "time_s": 54.26
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "He put an eleven-thousand-ton building on rollers, with six hundred people still working inside.",
+    "last_sentence_heard": "Six hundred people rode it round, and never stopped working.",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1. A large low-poly brown-and-yellow tree canopy blocks the right 65% of the frame; on the left are two brick building windows, the 11,000 TONS pill, a sliver of a worker's cap, rollers, a wooden plank ramp, and a striped sawhorse, with caption \"He put an\"."
+  },
+  "summary": "Strong audio, pacing, and standout coffee-cup and snail beats, but needs fixes: a tree blocks the opening 2.75 s, PHONES GO QUIET clips at 13 s, several mid-flight cuts clip people, and the final 4.5 s is static.",
+  "verdict": "fix"
+}

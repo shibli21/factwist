@@ -12,159 +12,159 @@
   1.90 s   -10.0 dB  impactPlate_light_002.ogg  ball drops into its pocket
   2.25 s   -20.0 dB  Stationery_05.wav  pencil on notebook
   2.45 s   -20.0 dB  Stationery_07.wav  pencil on notebook
-  2.65 s   -18.0 dB  impactPlate_light_004.ogg  wheel 5 ball drops, off to the side
-  3.73 s   -22.0 dB  sfx100v2_loop_machine_02.ogg  mill machinery
-  8.58 s   -21.0 dB  sfx100v2_metal_01.ogg  flywheel knocks as it wobbles
-  9.23 s   -21.0 dB  sfx100v2_metal_01.ogg  flywheel knocks as it wobbles
-  9.78 s   -13.0 dB  drop_002.ogg  NEVER PERFECT label
-  9.88 s   -21.0 dB  sfx100v2_metal_01.ogg  flywheel knocks as it wobbles
- 10.38 s   -15.0 dB  swish-9.wav  whip pan
- 10.47 s   -32.0 dB  crowd_shouting_0.ogg  casino murmur
- 10.53 s   -21.0 dB  sfx100v2_metal_01.ogg  flywheel knocks as it wobbles
- 11.76 s   -14.0 dB  drop_001.ogg  6 TABLES label
- 13.55 s   -21.0 dB  Stationery_18.wav  clerks writing
- 13.85 s   -21.0 dB  Stationery_13.wav  clerks writing
- 14.15 s   -17.0 dB  impactPlate_light_001.ogg  a ball drops at another table
- 14.45 s   -21.0 dB  Stationery_11.wav  clerks writing
- 14.85 s   -17.0 dB  impactPlate_light_001.ogg  a ball drops at another table
- 15.15 s   -21.0 dB  Stationery_18.wav  clerks writing
- 15.65 s   -17.0 dB  impactPlate_light_001.ogg  a ball drops at another table
- 15.75 s   -21.0 dB  Stationery_16.wav  clerks writing
- 15.95 s   -17.0 dB  impactPlate_light_001.ogg  a ball drops at another table
- 16.25 s   -21.0 dB  Stationery_13.wav  clerks writing
- 16.65 s   -17.0 dB  impactPlate_light_001.ogg  a ball drops at another table
- 17.85 s   -17.0 dB  impactPlate_light_001.ogg  a ball drops at another table
- 20.87 s   -26.0 dB  fire-1.wav  hotel fire
- 21.12 s   -14.0 dB  bookFlip1.ogg  lists turned
- 21.62 s   -15.0 dB  bookFlip3.ogg  lists turned
- 22.49 s   -14.0 dB  tick_002.ogg  tap on a fair list
- 22.65 s   -14.0 dB  tick_002.ogg  tap on a fair list
- 22.69 s   -16.0 dB  confirmation_001.ogg  5 FAIR label
- 22.81 s   -14.0 dB  tick_002.ogg  tap on a fair list
- 22.97 s   -14.0 dB  tick_002.ogg  tap on a fair list
- 23.13 s   -14.0 dB  tick_002.ogg  tap on a fair list
- 24.76 s   -17.0 dB  Fidget_Spinner2.wav  ball runs round the track
- 25.41 s   -15.0 dB  error_004.ogg  TOO OFTEN label
- 26.10 s   -32.0 dB  crowd_shouting_0.ogg  casino murmur
- 26.38 s   -11.0 dB  Money_36.wav  chips
- 26.43 s   -13.0 dB  Money_05.wav  chips
- 26.63 s   -11.0 dB  Money_01.wav  chips
- 26.68 s   -13.0 dB  Money_08.wav  chips
- 26.90 s   -11.0 dB  Money_04.wav  chips
- 26.94 s   -16.0 dB  impactGlass_light_000.ogg  ball skips over the frets
- 26.95 s   -13.0 dB  Money_11.wav  chips
- 27.06 s   -15.0 dB  impactGlass_light_001.ogg  ball skips over the frets
- 27.16 s   -14.0 dB  impactGlass_light_002.ogg  ball skips over the frets
- 27.24 s   -13.0 dB  impactGlass_light_003.ogg  ball skips over the frets
- 27.31 s   -12.0 dB  impactGlass_light_004.ogg  ball skips over the frets
- 27.36 s   -10.0 dB  impactPlate_light_002.ogg  ball drops into its pocket
- 27.40 s   -13.0 dB  confirmation_002.ogg  WON label
- 27.63 s    -7.0 dB  Money_11.wav  chips
- 27.70 s    -9.0 dB  Money_18.wav  chips
- 27.77 s    -7.0 dB  Money_25.wav  chips
- 27.84 s    -9.0 dB  Money_32.wav  chips
- 28.26 s    -7.0 dB  Money_17.wav  chips
- 28.33 s    -9.0 dB  Money_24.wav  chips
- 28.40 s    -7.0 dB  Money_31.wav  chips
- 28.47 s    -9.0 dB  Money_38.wav  chips
- 28.82 s   -10.0 dB  Money_23.wav  chips
- 28.87 s   -12.0 dB  Money_30.wav  chips
- 29.14 s   -10.0 dB  Money_26.wav  chips
- 29.19 s   -12.0 dB  Money_33.wav  chips
- 29.46 s   -10.0 dB  Money_29.wav  chips
- 29.51 s   -12.0 dB  Money_36.wav  chips
- 29.78 s   -10.0 dB  Money_32.wav  chips
- 29.83 s   -12.0 dB  Money_01.wav  chips
- 30.10 s   -10.0 dB  Money_36.wav  chips
- 30.15 s   -12.0 dB  Money_05.wav  chips
- 30.42 s   -10.0 dB  Money_01.wav  chips
- 30.47 s   -12.0 dB  Money_08.wav  chips
- 30.56 s    -8.0 dB  handleCoins2.ogg  A FORTUNE
- 31.80 s   -12.0 dB  impactSoft_heavy_001.ogg  the manager's smile drops
- 32.69 s   -15.0 dB  swish-4.wav  whip pan
- 32.78 s   -27.0 dB  sfx100v2_loop_ambient_01.ogg  empty hall at night
- 32.93 s   -19.0 dB  footstep_wood_000.ogg  porter's footsteps
- 33.22 s   -19.0 dB  footstep_wood_001.ogg  porter's footsteps
- 33.51 s   -19.0 dB  footstep_wood_002.ogg  porter's footsteps
- 33.68 s   -13.0 dB  drop_004.ogg  SWAPPED label
- 33.80 s   -19.0 dB  footstep_wood_003.ogg  porter's footsteps
- 34.09 s   -19.0 dB  footstep_wood_004.ogg  porter's footsteps
- 34.38 s   -19.0 dB  footstep_wood_000.ogg  porter's footsteps
- 34.69 s   -12.0 dB  impactWood_medium_002.ogg  a wheel set down
- 34.84 s   -32.0 dB  crowd_shouting_0.ogg  casino murmur
- 34.88 s   -17.0 dB  Fidget_Spinner2.wav  ball runs round the track
- 36.66 s   -16.0 dB  impactGlass_light_000.ogg  ball skips over the frets
- 36.78 s   -15.0 dB  impactGlass_light_001.ogg  ball skips over the frets
- 36.88 s   -14.0 dB  impactGlass_light_002.ogg  ball skips over the frets
- 36.96 s   -13.0 dB  impactGlass_light_003.ogg  ball skips over the frets
- 37.03 s   -12.0 dB  impactGlass_light_004.ogg  ball skips over the frets
- 37.08 s   -10.0 dB  impactPlate_light_002.ogg  ball drops into its pocket
- 37.12 s   -15.0 dB  error_002.ogg  LOST label
- 37.25 s   -10.0 dB  Money_31.wav  chips
- 37.32 s   -12.0 dB  Money_38.wav  chips
- 37.39 s   -10.0 dB  Money_07.wav  chips
- 37.76 s   -10.0 dB  Money_36.wav  chips
- 37.83 s   -12.0 dB  Money_05.wav  chips
- 37.90 s   -10.0 dB  Money_12.wav  chips
- 39.60 s   -14.0 dB  error_006.ogg  NO SCRATCH label
- 40.66 s   -17.0 dB  footstep_carpet_000.ogg  Jagger's footsteps
- 40.98 s   -17.0 dB  footstep_carpet_001.ogg  Jagger's footsteps
- 41.00 s   -17.0 dB  Fidget_Spinner2.wav  ball runs round the track
- 41.30 s   -17.0 dB  footstep_carpet_003.ogg  Jagger's footsteps
- 41.62 s   -17.0 dB  footstep_carpet_000.ogg  Jagger's footsteps
- 41.95 s   -12.0 dB  scratch_002.ogg  the scratch
- 42.05 s   -14.0 dB  confirmation_003.ogg  HIS WHEEL label
- 42.98 s   -16.0 dB  impactGlass_light_000.ogg  ball skips over the frets
- 43.10 s   -15.0 dB  impactGlass_light_001.ogg  ball skips over the frets
- 43.20 s   -14.0 dB  impactGlass_light_002.ogg  ball skips over the frets
- 43.28 s   -13.0 dB  impactGlass_light_003.ogg  ball skips over the frets
- 43.35 s   -12.0 dB  impactGlass_light_004.ogg  ball skips over the frets
- 43.40 s   -10.0 dB  impactPlate_light_002.ogg  ball drops into its pocket
- 43.77 s    -7.0 dB  Money_20.wav  chips
- 43.84 s    -9.0 dB  Money_27.wav  chips
- 43.91 s    -7.0 dB  Money_34.wav  chips
- 43.98 s    -9.0 dB  Money_03.wav  chips
- 44.05 s    -7.0 dB  Money_10.wav  chips
- 44.79 s   -24.0 dB  Fidget_Spinner2.wav  the big rotor turning
- 44.79 s   -28.0 dB  sfx100v2_loop_ambient_01.ogg  reveal room tone
- 47.25 s   -12.0 dB  sfx100v2_metal_02.ogg  spindle leans
- 48.62 s   -13.0 dB  pluck_001.ogg  WORN POCKET
- 49.30 s   -16.0 dB  impactPlate_light_000.ogg  ghost ball drops in the same place
- 49.47 s   -17.0 dB  impactPlate_light_001.ogg  ghost ball drops in the same place
- 49.64 s   -18.0 dB  impactPlate_light_002.ogg  ghost ball drops in the same place
- 49.81 s   -16.0 dB  impactPlate_light_003.ogg  ghost ball drops in the same place
- 49.98 s   -17.0 dB  impactPlate_light_004.ogg  ghost ball drops in the same place
- 50.15 s   -18.0 dB  impactPlate_light_000.ogg  ghost ball drops in the same place
- 50.32 s   -16.0 dB  impactPlate_light_001.ogg  ghost ball drops in the same place
- 50.49 s   -17.0 dB  impactPlate_light_002.ogg  ghost ball drops in the same place
- 50.66 s   -18.0 dB  impactPlate_light_003.ogg  ghost ball drops in the same place
- 50.83 s   -16.0 dB  impactPlate_light_004.ogg  ghost ball drops in the same place
- 50.99 s   -19.0 dB  Fidget_Spinner2.wav  ball runs round the track
- 51.00 s   -17.0 dB  impactPlate_light_000.ogg  ghost ball drops in the same place
- 51.17 s   -18.0 dB  impactPlate_light_001.ogg  ghost ball drops in the same place
- 51.77 s   -17.0 dB  impactGlass_light_000.ogg  ball skips over the frets
- 51.89 s   -16.0 dB  impactGlass_light_001.ogg  ball skips over the frets
- 51.99 s   -15.0 dB  impactGlass_light_002.ogg  ball skips over the frets
- 52.07 s   -14.0 dB  impactGlass_light_003.ogg  ball skips over the frets
- 52.14 s   -13.0 dB  impactGlass_light_004.ogg  ball skips over the frets
- 52.19 s   -11.0 dB  impactPlate_light_002.ogg  ball drops into its pocket
- 52.22 s   -14.0 dB  select_002.ogg  one bar rises
- 53.08 s   -17.0 dB  click_003.ogg  bars rise
- 53.14 s   -17.0 dB  click_003.ogg  bars rise
- 53.20 s   -17.0 dB  click_003.ogg  bars rise
- 53.26 s   -17.0 dB  click_003.ogg  bars rise
- 53.32 s   -17.0 dB  click_003.ogg  bars rise
- 53.38 s   -17.0 dB  click_003.ogg  bars rise
- 53.44 s   -17.0 dB  click_003.ogg  bars rise
- 53.44 s   -12.0 dB  maximize_004.ogg  the tall bars
- 53.50 s   -17.0 dB  click_003.ogg  bars rise
- 53.87 s   -15.0 dB  swish-6.wav  whip pan
- 53.96 s   -33.0 dB  crowd_shouting_0.ogg  casino murmur
- 54.79 s   -14.0 dB  sfx100v2_metal_03.ogg  rotor lifted off the spindle
- 56.24 s   -13.0 dB  sfx100v2_switch_01.ogg  rotor turned to a new place
- 56.28 s   -19.0 dB  footstep_carpet_000.ogg  Jagger's footsteps
- 56.34 s   -15.0 dB  drop_003.ogg  REARRANGED NIGHTLY label
- 56.64 s   -19.0 dB  footstep_carpet_001.ogg  Jagger's footsteps
- 57.00 s   -19.0 dB  footstep_carpet_003.ogg  Jagger's footsteps
- 57.36 s   -19.0 dB  footstep_carpet_000.ogg  Jagger's footsteps
- 59.10 s   -18.0 dB  impactBell_heavy_002.ogg  last note on 'machine'
+  2.66 s   -18.0 dB  impactPlate_light_004.ogg  wheel 5 ball drops, off to the side
+  3.74 s   -22.0 dB  sfx100v2_loop_machine_02.ogg  mill machinery
+  8.60 s   -21.0 dB  sfx100v2_metal_01.ogg  flywheel knocks as it wobbles
+  9.25 s   -21.0 dB  sfx100v2_metal_01.ogg  flywheel knocks as it wobbles
+  9.80 s   -13.0 dB  drop_002.ogg  NEVER PERFECT label
+  9.90 s   -21.0 dB  sfx100v2_metal_01.ogg  flywheel knocks as it wobbles
+ 10.40 s   -15.0 dB  swish-9.wav  whip pan
+ 10.49 s   -32.0 dB  crowd_shouting_0.ogg  casino murmur
+ 10.55 s   -21.0 dB  sfx100v2_metal_01.ogg  flywheel knocks as it wobbles
+ 11.78 s   -14.0 dB  drop_001.ogg  6 TABLES label
+ 13.58 s   -21.0 dB  Stationery_18.wav  clerks writing
+ 13.88 s   -21.0 dB  Stationery_13.wav  clerks writing
+ 14.18 s   -17.0 dB  impactPlate_light_001.ogg  a ball drops at another table
+ 14.48 s   -21.0 dB  Stationery_11.wav  clerks writing
+ 14.88 s   -17.0 dB  impactPlate_light_001.ogg  a ball drops at another table
+ 15.18 s   -21.0 dB  Stationery_18.wav  clerks writing
+ 15.68 s   -17.0 dB  impactPlate_light_001.ogg  a ball drops at another table
+ 15.78 s   -21.0 dB  Stationery_16.wav  clerks writing
+ 15.98 s   -17.0 dB  impactPlate_light_001.ogg  a ball drops at another table
+ 16.28 s   -21.0 dB  Stationery_13.wav  clerks writing
+ 16.68 s   -17.0 dB  impactPlate_light_001.ogg  a ball drops at another table
+ 17.89 s   -17.0 dB  impactPlate_light_001.ogg  a ball drops at another table
+ 20.91 s   -26.0 dB  fire-1.wav  hotel fire
+ 21.16 s   -14.0 dB  bookFlip1.ogg  lists turned
+ 21.66 s   -15.0 dB  bookFlip3.ogg  lists turned
+ 22.54 s   -14.0 dB  tick_002.ogg  tap on a fair list
+ 22.70 s   -14.0 dB  tick_002.ogg  tap on a fair list
+ 22.74 s   -16.0 dB  confirmation_001.ogg  5 FAIR label
+ 22.86 s   -14.0 dB  tick_002.ogg  tap on a fair list
+ 23.02 s   -14.0 dB  tick_002.ogg  tap on a fair list
+ 23.18 s   -14.0 dB  tick_002.ogg  tap on a fair list
+ 24.82 s   -17.0 dB  Fidget_Spinner2.wav  ball runs round the track
+ 25.46 s   -15.0 dB  error_004.ogg  TOO OFTEN label
+ 26.15 s   -32.0 dB  crowd_shouting_0.ogg  casino murmur
+ 26.43 s   -11.0 dB  Money_37.wav  chips
+ 26.48 s   -13.0 dB  Money_06.wav  chips
+ 26.68 s   -11.0 dB  Money_01.wav  chips
+ 26.73 s   -13.0 dB  Money_08.wav  chips
+ 26.95 s   -11.0 dB  Money_04.wav  chips
+ 27.00 s   -13.0 dB  Money_11.wav  chips
+ 27.00 s   -16.0 dB  impactGlass_light_000.ogg  ball skips over the frets
+ 27.12 s   -15.0 dB  impactGlass_light_001.ogg  ball skips over the frets
+ 27.22 s   -14.0 dB  impactGlass_light_002.ogg  ball skips over the frets
+ 27.30 s   -13.0 dB  impactGlass_light_003.ogg  ball skips over the frets
+ 27.37 s   -12.0 dB  impactGlass_light_004.ogg  ball skips over the frets
+ 27.42 s   -10.0 dB  impactPlate_light_002.ogg  ball drops into its pocket
+ 27.46 s   -13.0 dB  confirmation_002.ogg  WON label
+ 27.69 s    -7.0 dB  Money_11.wav  chips
+ 27.76 s    -9.0 dB  Money_18.wav  chips
+ 27.83 s    -7.0 dB  Money_25.wav  chips
+ 27.90 s    -9.0 dB  Money_32.wav  chips
+ 28.32 s    -7.0 dB  Money_18.wav  chips
+ 28.39 s    -9.0 dB  Money_25.wav  chips
+ 28.46 s    -7.0 dB  Money_32.wav  chips
+ 28.53 s    -9.0 dB  Money_01.wav  chips
+ 28.88 s   -10.0 dB  Money_23.wav  chips
+ 28.93 s   -12.0 dB  Money_30.wav  chips
+ 29.20 s   -10.0 dB  Money_27.wav  chips
+ 29.25 s   -12.0 dB  Money_34.wav  chips
+ 29.52 s   -10.0 dB  Money_30.wav  chips
+ 29.57 s   -12.0 dB  Money_37.wav  chips
+ 29.84 s   -10.0 dB  Money_33.wav  chips
+ 29.89 s   -12.0 dB  Money_02.wav  chips
+ 30.16 s   -10.0 dB  Money_36.wav  chips
+ 30.21 s   -12.0 dB  Money_05.wav  chips
+ 30.48 s   -10.0 dB  Money_01.wav  chips
+ 30.53 s   -12.0 dB  Money_08.wav  chips
+ 30.62 s    -8.0 dB  handleCoins2.ogg  A FORTUNE
+ 31.86 s   -12.0 dB  impactSoft_heavy_001.ogg  the manager's smile drops
+ 32.76 s   -15.0 dB  swish-4.wav  whip pan
+ 32.85 s   -27.0 dB  sfx100v2_loop_ambient_01.ogg  empty hall at night
+ 33.00 s   -19.0 dB  footstep_wood_000.ogg  porter's footsteps
+ 33.29 s   -19.0 dB  footstep_wood_001.ogg  porter's footsteps
+ 33.58 s   -19.0 dB  footstep_wood_002.ogg  porter's footsteps
+ 33.75 s   -13.0 dB  drop_004.ogg  SWAPPED label
+ 33.87 s   -19.0 dB  footstep_wood_003.ogg  porter's footsteps
+ 34.16 s   -19.0 dB  footstep_wood_004.ogg  porter's footsteps
+ 34.45 s   -19.0 dB  footstep_wood_000.ogg  porter's footsteps
+ 34.76 s   -12.0 dB  impactWood_medium_002.ogg  a wheel set down
+ 34.91 s   -32.0 dB  crowd_shouting_0.ogg  casino murmur
+ 34.96 s   -17.0 dB  Fidget_Spinner2.wav  ball runs round the track
+ 36.74 s   -16.0 dB  impactGlass_light_000.ogg  ball skips over the frets
+ 36.86 s   -15.0 dB  impactGlass_light_001.ogg  ball skips over the frets
+ 36.96 s   -14.0 dB  impactGlass_light_002.ogg  ball skips over the frets
+ 37.04 s   -13.0 dB  impactGlass_light_003.ogg  ball skips over the frets
+ 37.11 s   -12.0 dB  impactGlass_light_004.ogg  ball skips over the frets
+ 37.16 s   -10.0 dB  impactPlate_light_002.ogg  ball drops into its pocket
+ 37.20 s   -15.0 dB  error_002.ogg  LOST label
+ 37.33 s   -10.0 dB  Money_32.wav  chips
+ 37.40 s   -12.0 dB  Money_01.wav  chips
+ 37.47 s   -10.0 dB  Money_08.wav  chips
+ 37.84 s   -10.0 dB  Money_37.wav  chips
+ 37.91 s   -12.0 dB  Money_06.wav  chips
+ 37.98 s   -10.0 dB  Money_13.wav  chips
+ 39.68 s   -14.0 dB  error_006.ogg  NO SCRATCH label
+ 40.74 s   -17.0 dB  footstep_carpet_000.ogg  Jagger's footsteps
+ 41.06 s   -17.0 dB  footstep_carpet_001.ogg  Jagger's footsteps
+ 41.09 s   -17.0 dB  Fidget_Spinner2.wav  ball runs round the track
+ 41.38 s   -17.0 dB  footstep_carpet_003.ogg  Jagger's footsteps
+ 41.70 s   -17.0 dB  footstep_carpet_000.ogg  Jagger's footsteps
+ 42.03 s   -12.0 dB  scratch_002.ogg  the scratch
+ 42.13 s   -14.0 dB  confirmation_003.ogg  HIS WHEEL label
+ 43.07 s   -16.0 dB  impactGlass_light_000.ogg  ball skips over the frets
+ 43.19 s   -15.0 dB  impactGlass_light_001.ogg  ball skips over the frets
+ 43.29 s   -14.0 dB  impactGlass_light_002.ogg  ball skips over the frets
+ 43.37 s   -13.0 dB  impactGlass_light_003.ogg  ball skips over the frets
+ 43.44 s   -12.0 dB  impactGlass_light_004.ogg  ball skips over the frets
+ 43.49 s   -10.0 dB  impactPlate_light_002.ogg  ball drops into its pocket
+ 43.86 s    -7.0 dB  Money_21.wav  chips
+ 43.93 s    -9.0 dB  Money_28.wav  chips
+ 44.00 s    -7.0 dB  Money_35.wav  chips
+ 44.07 s    -9.0 dB  Money_04.wav  chips
+ 44.14 s    -7.0 dB  Money_11.wav  chips
+ 44.88 s   -24.0 dB  Fidget_Spinner2.wav  the big rotor turning
+ 44.88 s   -28.0 dB  sfx100v2_loop_ambient_01.ogg  reveal room tone
+ 47.35 s   -12.0 dB  sfx100v2_metal_02.ogg  spindle leans
+ 48.72 s   -13.0 dB  pluck_001.ogg  WORN POCKET
+ 49.40 s   -16.0 dB  impactPlate_light_000.ogg  ghost ball drops in the same place
+ 49.57 s   -17.0 dB  impactPlate_light_001.ogg  ghost ball drops in the same place
+ 49.74 s   -18.0 dB  impactPlate_light_002.ogg  ghost ball drops in the same place
+ 49.91 s   -16.0 dB  impactPlate_light_003.ogg  ghost ball drops in the same place
+ 50.08 s   -17.0 dB  impactPlate_light_004.ogg  ghost ball drops in the same place
+ 50.25 s   -18.0 dB  impactPlate_light_000.ogg  ghost ball drops in the same place
+ 50.42 s   -16.0 dB  impactPlate_light_001.ogg  ghost ball drops in the same place
+ 50.59 s   -17.0 dB  impactPlate_light_002.ogg  ghost ball drops in the same place
+ 50.76 s   -18.0 dB  impactPlate_light_003.ogg  ghost ball drops in the same place
+ 50.93 s   -16.0 dB  impactPlate_light_004.ogg  ghost ball drops in the same place
+ 51.10 s   -19.0 dB  Fidget_Spinner2.wav  ball runs round the track
+ 51.10 s   -17.0 dB  impactPlate_light_000.ogg  ghost ball drops in the same place
+ 51.27 s   -18.0 dB  impactPlate_light_001.ogg  ghost ball drops in the same place
+ 51.88 s   -17.0 dB  impactGlass_light_000.ogg  ball skips over the frets
+ 52.00 s   -16.0 dB  impactGlass_light_001.ogg  ball skips over the frets
+ 52.10 s   -15.0 dB  impactGlass_light_002.ogg  ball skips over the frets
+ 52.18 s   -14.0 dB  impactGlass_light_003.ogg  ball skips over the frets
+ 52.25 s   -13.0 dB  impactGlass_light_004.ogg  ball skips over the frets
+ 52.30 s   -11.0 dB  impactPlate_light_002.ogg  ball drops into its pocket
+ 52.32 s   -14.0 dB  select_002.ogg  one bar rises
+ 53.19 s   -17.0 dB  click_003.ogg  bars rise
+ 53.25 s   -17.0 dB  click_003.ogg  bars rise
+ 53.31 s   -17.0 dB  click_003.ogg  bars rise
+ 53.37 s   -17.0 dB  click_003.ogg  bars rise
+ 53.43 s   -17.0 dB  click_003.ogg  bars rise
+ 53.49 s   -17.0 dB  click_003.ogg  bars rise
+ 53.55 s   -17.0 dB  click_003.ogg  bars rise
+ 53.55 s   -12.0 dB  maximize_004.ogg  the tall bars
+ 53.61 s   -17.0 dB  click_003.ogg  bars rise
+ 53.98 s   -15.0 dB  swish-6.wav  whip pan
+ 54.07 s   -33.0 dB  crowd_shouting_0.ogg  casino murmur
+ 54.90 s   -14.0 dB  sfx100v2_metal_03.ogg  rotor lifted off the spindle
+ 56.35 s   -13.0 dB  sfx100v2_switch_01.ogg  rotor turned to a new place
+ 56.40 s   -19.0 dB  footstep_carpet_000.ogg  Jagger's footsteps
+ 56.45 s   -15.0 dB  drop_003.ogg  REARRANGED NIGHTLY label
+ 56.76 s   -19.0 dB  footstep_carpet_001.ogg  Jagger's footsteps
+ 57.12 s   -19.0 dB  footstep_carpet_003.ogg  Jagger's footsteps
+ 57.48 s   -19.0 dB  footstep_carpet_000.ogg  Jagger's footsteps
+ 59.22 s   -18.0 dB  impactBell_heavy_002.ogg  last note on 'machine'

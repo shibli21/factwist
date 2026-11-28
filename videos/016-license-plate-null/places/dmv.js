@@ -16,6 +16,7 @@ import { BARBOUR, CLERK, WALKERS } from '../people.js';
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
+const fd = (P, L) => P.map((p, i) => Math.hypot(p[0] - L[i][0], p[1] - L[i][1], p[2] - L[i][2]));
 const between = (t, a, b) => t >= a && t < b;
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const smooth = (x) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
@@ -77,6 +78,8 @@ const letterTex = () => once('envDMV', () => canvasTex(512, 256, (c, w, h) => {
   c.strokeStyle = '#2f6fb0'; c.lineWidth = 4; c.strokeRect(w - 84, 18, 62, 74); c.fillStyle = '#2f6fb0'; c.fillRect(w - 76, 26, 46, 58);
 }));
 
+const DMV_POS = [[1.5, 1.75, -3.3], [1.25, 1.75, -3.0], [0.95, 1.85, -2.3], [0.5, 1.95, -1.65], [0.45, 2.0, -1.55], [0.6, 1.9, -2.0], [0.65, 1.92, -2.6], [0.62, 1.92, -2.7]];
+const DMV_LOOK = [[1.4, 1.2, 5.0], [1.1, 1.2, 3.4], [0.6, 1.25, 1.4], [0.2, 1.08, 0.3], [0.15, 1.07, 0.25], [0.35, 1.3, 0.55], [0.4, 1.35, 0.7], [0.4, 1.35, 0.7]];
 export function buildDMV() {
   const g = new THREE.Group();
   const cast = makeCast(g);
@@ -235,8 +238,8 @@ export function buildDMV() {
   g.add(reply);
 
   // ---- people ----
-  const b = add('barbour', BARBOUR, { at: [2.0, 0, ZF - 0.7], yaw: Math.PI, face: 'happy' });
-  b.at(CUT.s2 + 0.15).walkTo([BAR.x, 0, BAR.z], { yaw: Math.PI + 0.15, speed: Math.hypot(2.0 - BAR.x, ZF - 0.7 - BAR.z) / (ARRIVE - CUT.s2 - 0.27) });
+  const b = add('barbour', BARBOUR, { at: [1.5, 0, ZF - 0.7], yaw: Math.PI, face: 'happy' });
+  b.at(CUT.s2 + 0.15).walkTo([BAR.x, 0, BAR.z], { yaw: Math.PI + 0.15, speed: Math.hypot(1.5 - BAR.x, ZF - 0.7 - BAR.z) / (ARRIVE - CUT.s2 - 0.27) });
   b.at(ARRIVE - 0.2).lookAt([CLK.x, 1.5, CLK.z], { dur: 0.9 }).says(0.6);
   b.at(ARRIVE + 0.35).pickUp(penP, { hand: 'R', grip: { pos: [0, 0, 0.02], rot: [-0.4, 0, 0] } });
   const lineAt = (i) => { const z = FORM.z + 0.24 - ((270 + i * 120 + 19) / 680) * 0.48; return [FORM.x, TOPY + 0.02, z]; };
@@ -246,7 +249,7 @@ export function buildDMV() {
   b.at(LINES[2][1] + 0.2).putDown(penP, penRest.pos, { hand: 'R', rot: penRest.rot });
   b.at(LINES[2][1] + 0.4).lookAt([CLK.x, 1.4, CLK.z], { dur: 1.0 }).face('happy');
   b.at(HAND_T[2] - 0.3).reach(() => plateAt(HAND_T[2] - 0.01), { hand: 'R', hold: 0.5 });
-  b.at(SHOW).carry({ hand: 'R', carry: [0.12, 0.2, 0.72] }).carry({ hand: 'L', carry: [0.12, 0.2, 0.72] });
+  b.at(SHOW).carry({ hand: 'R', carry: [0.12, 0.34, 0.72] }).carry({ hand: 'L', carry: [0.12, 0.34, 0.72] });
   b.at(SHOW + 0.1).lookAt([1.5, 1.5, -1.3], { dur: 2 }).face('happy');
   b.at(SHOW + 0.3).nod(2);
   const clerk = add('clerk', CLERK, { at: [CLK.x, 0, CLK.z], yaw: 0.25, face: 'deadpan' });
@@ -318,21 +321,22 @@ export function buildDMV() {
 
   // ---- the flights ----
   const shots = [
-    { name: 'dmv: spring 1979, he walks in; SAILING, BOATING, NO PLATE; his new plates', from: CUT.s2, to: CUT.s3, in: 'flash', mood: DMV_MOOD, shadow: 9, hazeD: 0.01,
-      T: [CUT.s2, W.y1979, W.losAngeles, W.datsun - 0.3, W.sailing - 0.25, LINES[0][1], LINES[2][0], LINES[2][1] + 0.15, HAND_T[0] + 0.3, SHOW + 0.15, CUT.s3],
-      pos: [[1.3, 1.75, -1.6], [1.4, 1.7, -1.5], [1.35, 1.65, -1.35], [1.0, 1.75, -1.0], [0.4, 1.85, -0.55], [0.3, 1.72, -0.42], [0.28, 1.7, -0.42], [1.0, 1.8, -1.3], [1.9, 2.0, -2.0], [1.8, 1.98, -1.95], [1.75, 1.96, -1.9]],
-      look: [[2.0, 1.15, 4.6], [1.8, 1.2, 3.6], [1.2, 1.25, 2.4], [0.6, 1.3, 1.0], [0.15, 1.1, 0.3], [0.12, 1.06, 0.2], [0.12, 1.06, 0.2], [0.4, 1.2, 0.6], [0.5, 1.15, 0.6], [0.5, 1.15, 0.75], [0.5, 1.15, 0.75]],
-      fov: [30, 30, 30, 32, 34, 32, 32, 34, 32, 31, 30], focus: [6.6, 5.4, 4.0, 2.2, 1.3, 0.92, 0.92, 2.2, 3.0, 2.9, 2.85], K: [60, 60, 60, 60, 40, 30, 30, 40, 50, 50, 50], band: 0.05 },
-    { name: 'dmv: his letter; just change your plates', from: CUT.s4, to: CUT.s5, in: 'whip', dir: -1, mood: DMV_MOOD, shadow: 9, hazeD: 0.01,
+    // ONE push from behind the counter along the line to the doors: Barbour walks toward us down the lens, the camera
+    // creeps in over the form (it faces this side), and ends on him holding the plate; the look hardly turns
+    { name: 'dmv: spring 1979, he walks in; SAILING, BOATING, NO PLATE; his new plates', from: CUT.s2, to: CUT.s3, in: 'cut', mood: DMV_MOOD, shadow: 9, hazeD: 0.01,
+      T: [CUT.s2, W.losAngeles, W.datsun - 0.3, W.sailing - 0.25, LINES[2][0], HAND_T[0] + 0.3, SHOW + 0.15, CUT.s3],
+      pos: DMV_POS, look: DMV_LOOK,
+      fov: [34, 34, 34, 36, 38, 40, 42, 42], focus: fd(DMV_POS, DMV_LOOK), K: 50, pace: 'push', band: 0.05 },
+    { name: 'dmv: his letter; just change your plates', from: CUT.s4, to: CUT.s5, in: 'cut', dir: -1, mood: DMV_MOOD, shadow: 9, hazeD: 0.01,
       T: [CUT.s4, W.dmv + 0.2, W.answer, CUT.s5],
       pos: [[1.0, 1.4, 1.9], [0.8, 1.45, 2.1], [0.5, 1.5, 2.6], [0.4, 1.5, 2.9]],
       look: [[0.2, 1.22, -0.6], [0.2, 1.25, -0.6], [0.05, 1.2, -0.7], [0.0, 1.2, -0.7]],
-      fov: [32, 34, 34, 33], focus: [0.9, 1.9, 3.0, 3.3], K: [50, 50, 50, 50], band: 0.05 },
+      fov: [32, 34, 34, 33], focus: [0.9, 1.9, 3.0, 3.3], K: [50, 50, 50, 50], pace: 'push', band: 0.05 },
   ];
   const labels = [
     ['SPRING 1979', { at: [1.6, 2.6, 5.6], from: W.spring, to: W.special, size: 0.052 }],
     ['ROBERT BARBOUR', { at: (t) => { const r = b.rootAt(t); return [r.x, 2.05, r.z]; }, from: W.robert, to: W.datsun + 0.2, size: 0.048 }],
-    ['NO 3RD CHOICE', { at: [FORM.x - 0.05, TOPY + 0.12, FORM.z + 0.05], from: W.third, to: LINES[2][0], size: 0.05, icon: 'x', rim: '#ff6b5a' }],
+    ['NO 3RD CHOICE', { at: [FORM.x + 0.2, TOPY + 0.2, FORM.z - 0.1], from: W.third, to: LINES[2][0], size: 0.05, icon: 'x', rim: '#ff6b5a' }],
   ];
 
   const VIS = { barbour: [CUT.s2, CUT.s3], clerk: [CUT.s2, CUT.s3], clerk4: [CUT.s4, CUT.s5], w1: [CUT.s2, CUT.s3], w2: [CUT.s2, CUT.s3] };

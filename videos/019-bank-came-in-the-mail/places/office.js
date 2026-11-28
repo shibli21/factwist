@@ -144,7 +144,7 @@ export function buildOffice() {
   g.add(at(F.sideChair({}), 1.6, 0, 0.6, -2.4));
   g.add(at(F.wasteBasket({ seed: 2 }), -1.25, 0, -1.1));
   const box = sampleBox();
-  at(box, -0.5, TOP, -0.42, 0.08);
+  at(box, -0.41, TOP, -0.42, 0.08);
   g.add(box);
   const lamp = F.bankersLamp({ lit: true });
   at(lamp, 0.62, TOP, -0.95, -0.3);
@@ -170,7 +170,7 @@ export function buildOffice() {
   col.at(-10).sit({ seat: 0.55 });
   col.at(-10).hold(brick, { hand: 'R', grip: { pos: [0, 0, 0.06], rot: [0.2, 0.3, 0] }, carry: [0.1, 0.02, 0.85] });
   col.at(-10).lookAt([-0.05, 1.3, -0.95], { dur: Infinity }).face('happy');
-  col.at(W.salt - 0.2).point([-0.5, TOP + 0.1, -0.42], { hand: 'L', hold: 1.1 }).lookAt([-0.5, TOP, -0.4], { dur: 1.0 });
+  col.at(W.salt - 0.2).point([-0.41, TOP + 0.1, -0.42], { hand: 'L', hold: 1.1 }).lookAt([-0.5, TOP, -0.4], { dur: 1.0 });
   col.at(W.newFront - 0.15).lookAt([1.25, 1.95, ZB], { dur: 0.75 });
   col.at(W.freight - 0.05).lookAt([0.55, TOP, -0.5], { dur: 0.6 }).face('worried');
   col.at(W.expensive - 0.05).gasp(0.7);
@@ -178,7 +178,7 @@ export function buildOffice() {
   col.at(W.then - 0.3).pickUp(card, { hand: 'L', grip: { pos: [0, 0.1, 0.03], rot: [0, 0, 0] }, carry: [0.32, -0.08, 0.8] }).lookAt(CARD_AT, { dur: 0.6 }).face('think');
   col.at(W.checked + 0.1).lookAt([0.6, 1.7, 3.0], { dur: Infinity }).face('smug');
 
-  const agent = cast.add('agent', makeStickman(AGENT), { at: [1.38, 0, -0.62], yaw: -0.85, face: 'stern' });
+  const agent = cast.add('agent', makeStickman(AGENT), { at: [1.1, 0, -0.62], yaw: -0.85, face: 'stern' });
   const bill = freightBill();
   g.add(bill);
   agent.at(-10).hold(bill, { hand: 'R', grip: { pos: [0, 0.12, 0.03], rot: [0.2, 0, 0] }, carry: [0.25, -0.15, 0.7] });
@@ -197,11 +197,11 @@ export function buildOffice() {
 
   const shots = [
     // ONE flight: in on the brick in his hand, across to the sample box, back for the agent's bill, round to the notice
-    { name: 'office: fine pressed bricks; private freight was expensive; parcel post', from: CUT.s3, to: CUT.s4, in: 'flash', mood: OFFICE_MOOD, shadow: 8,
+    { name: 'office: fine pressed bricks; private freight was expensive; parcel post', from: CUT.s3, to: CUT.s4, in: 'cut', mood: OFFICE_MOOD, shadow: 8,
       T: [CUT.s3, W.pressed + 0.2, W.salt + 0.3, W.newFront + 0.2, W.expensive, W.checked, CUT.s4],
-      pos: [[0.9, 1.6, 3.3], [0.6, 1.55, 3.0], [-0.4, 1.7, 3.2], [0.2, 1.95, 3.9], [0.9, 2.1, 4.2], [0.7, 1.75, 3.2], [0.6, 1.72, 3.0]],
-      look: [[0.0, 1.15, -1.2], [-0.05, 1.15, -1.2], [-0.35, 1.0, -0.8], [0.4, 1.4, -1.5], [0.7, 1.1, -0.9], [-0.15, 1.35, -1.3], [-0.15, 1.35, -1.3]],
-      fov: [38, 37, 38, 40, 40, 42, 42], focus: [4.7, 4.4, 4.2, 5.4, 5.0, 4.9, 4.7], K: [70, 70, 70, 80, 80, 80, 80], band: 0.05 },
+      pos: [[0.35, 1.7, 5.2], [0.35, 1.68, 4.8], [0.35, 1.66, 4.5], [0.35, 1.64, 4.2], [0.35, 1.62, 3.95], [0.35, 1.6, 3.7], [0.35, 1.6, 3.6]],
+      look: [[0.35, 1.2, -0.9], [0.35, 1.2, -0.9], [0.3, 1.2, -0.9], [0.3, 1.22, -0.95], [0.3, 1.22, -0.95], [0.3, 1.25, -1.0], [0.3, 1.25, -1.0]],
+      fov: [48, 48, 47, 46, 46, 45, 45], focus: [6.1, 5.7, 5.4, 5.1, 4.9, 4.7, 4.6], K: [70, 70, 70, 70, 70, 70, 70], pace: 'push', band: 0.05 },
   ];
   const labels = [
     ['SALT LAKE CITY', { at: [-0.5, TOP + 0.42, -0.42], from: W.salt, to: W.newFront - 0.1, size: 0.05 }],

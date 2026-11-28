@@ -59,14 +59,14 @@ export function makeChart(o = {}) {
   board.rotation.x = o.easel === false ? 0 : -0.14;
   g.add(board);
   board.add(M(rbox(w + 0.1, h + 0.1, 0.04, 0.012), mapped(plankTex('#8a6a48', 3, 6), 0.8), { at: [0, 0, -0.025] }));
-  board.add(M(new THREE.PlaneGeometry(w, h), mapped(boardTex(), 0.75), { cast: false }));
+  board.add(M(new THREE.PlaneGeometry(w, h), mapped(boardTex(), 0.75), { at: [0, 0, 0.004], cast: false }));
   if (o.easel !== false) {
     const wood = mapped(plankTex('#9a7650', 5, 2), 0.85);
     for (const s of [-1, 1]) g.add(M(rbox(0.06, 2.3, 0.05, 0.01), wood, { at: [s * w * 0.36, 1.12, -0.12], rot: [-0.12, 0, s * 0.08] }));
     g.add(M(rbox(0.06, 2.2, 0.05, 0.01), wood, { at: [0, 1.05, -0.55], rot: [0.38, 0, 0] }));
     g.add(M(rbox(w * 0.9, 0.06, 0.1, 0.01), wood, { at: [0, 1.42 - h / 2 - 0.07, 0.0] }));
   }
-  const at = (u, v, lift = 0.006) => new THREE.Vector3(u * w, v * h, lift);
+  const at = (u, v, lift = 0.009) => new THREE.Vector3(u * w, v * h, lift);
   // red dots: thick on the rear body, the wings between and beyond the engines, and the tail. None on the engines.
   const spots = [];
   const zone = (n, x0, x1, y0, y1) => { for (let i = 0; i < n; i++) spots.push([x0 + r() * (x1 - x0), y0 + r() * (y1 - y0)]); };

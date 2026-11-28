@@ -30,8 +30,9 @@ const STORM_ROOM = {
   top: '#7a8496', hor: '#c2c4cc', gnd: '#4a4c54', glow: 0.4, disc: 0, envI: 1.0,
   haze: '#a8acb6', hazeD: 0.012, charTint: '#f4f6ff', charShadow: [0.74, 0.76, 0.84], bloom: 0.55, exposure: 0.64, sat: 1.1,
 };
-const MAP = { x: -3.78, z: -0.9, y: 1.85, w: 3.8, h: 2.3 };
-const uvAt = (u, v) => [MAP.x + 0.04, MAP.y - MAP.h / 2 + v * MAP.h, MAP.z + MAP.w / 2 - u * MAP.w];
+// the wall map hangs on the BACK wall, above the table with the plan, so one push toward the wall passes both (ricks-camera)
+const MAP = { x: -0.2, z: -3.17, y: 2.0, w: 2.64, h: 1.6 };
+const uvAt = (u, v) => [MAP.x - MAP.w / 2 + u * MAP.w, MAP.y - MAP.h / 2 + v * MAP.h, MAP.z + 0.04];
 // the storm's track on the map (u east, v north), keyed on the words
 const TRACK = [[W.september - 0.2, 0.6, 0.12], [W.coast, 0.64, 0.38], [W.unfinished, 0.63, 0.47], [W.plan + 0.6, 0.65, 0.53], [W.turned - 0.1, 0.66, 0.56], [W.sea + 0.1, 0.84, 0.64], [CUT.s8, 0.88, 0.66]];
 function stormUV(t) {
@@ -44,7 +45,7 @@ function stormUV(t) {
   return [L[1], L[2]];
 }
 export const stormAt = (t) => uvAt(...stormUV(t));
-const TABLE = { x: -0.55, z: -0.45, w: 2.0, d: 1.3, h: 0.86 };
+const TABLE = { x: 0.35, z: -1.9, w: 2.0, d: 1.3, h: 0.86 };
 
 function coastTex() {
   return canvasTex(1024, 620, (c, w, h) => {
@@ -108,9 +109,9 @@ export function buildWeather() {
   g.add(room);
 
   // ---- the wall map, its frame and the storm marker ----
-  const map = M(new THREE.PlaneGeometry(MAP.w, MAP.h), (() => { const tx = coastTex(); return new THREE.MeshStandardMaterial({ map: tx, roughness: 0.6, emissive: '#ffffff', emissiveMap: tx, emissiveIntensity: 0.35 }); })(), { at: [MAP.x + 0.02, MAP.y, MAP.z], rot: [0, Math.PI / 2, 0], cast: false });
+  const map = M(new THREE.PlaneGeometry(MAP.w, MAP.h), (() => { const tx = coastTex(); return new THREE.MeshStandardMaterial({ map: tx, roughness: 0.6, emissive: '#ffffff', emissiveMap: tx, emissiveIntensity: 0.35 }); })(), { at: [MAP.x, MAP.y, MAP.z + 0.02], cast: false });
   g.add(map);
-  g.add(M(rbox(0.06, MAP.h + 0.12, MAP.w + 0.12, 0.02), F.wood('#5c3722', 5), { at: [MAP.x - 0.05, MAP.y, MAP.z] }));
+  g.add(M(rbox(MAP.w + 0.12, MAP.h + 0.12, 0.06, 0.02), F.wood('#5c3722', 5), { at: [MAP.x, MAP.y, MAP.z - 0.02] }));
   // the forecast line from the storm toward New York, drawn on the map (dashes)
   const dashes = [];
   for (let k = 0; k < 10; k++) { const a = uvAt(lerp(0.64, 0.575, k / 10), lerp(0.38, 0.67, k / 10)); dashes.push(a); }
@@ -125,33 +126,34 @@ export function buildWeather() {
     marker.add(arm);
   }
   marker.add(M(cyl(0.04, 0.06, 12), paint('#f4efe2'), { rot: [0, 0, Math.PI / 2] }));
+  marker.rotation.order = 'YXZ'; marker.rotation.y = -Math.PI / 2; // its axis points out of the back wall
   g.add(marker);
-  timed.push((t) => { const p = stormAt(t); marker.position.set(p[0] + 0.03, p[1], p[2]); marker.rotation.x = -t * 2.2; });
+  timed.push((t) => { const p = stormAt(t); marker.position.set(p[0], p[1], p[2] + 0.03); marker.rotation.x = -t * 2.2; });
   // the calendar, the board of welded joints, a sign, the clock
   const cal = F.card(canvasTex(320, 420, (c, w, h) => { c.fillStyle = '#efe6cf'; c.fillRect(0, 0, w, h); c.fillStyle = '#b3262a'; c.fillRect(0, 0, w, 130); c.fillStyle = '#f6efdc'; c.font = '800 46px Poppins, sans-serif'; c.textAlign = 'center'; c.fillText('SEPTEMBER', w / 2, 70); c.font = '800 34px Poppins, sans-serif'; c.fillText('1978', w / 2, 112); c.fillStyle = '#3b3542'; for (let k = 0; k < 30; k++) c.fillRect(24 + (k % 7) * 40, 150 + Math.floor(k / 7) * 52, 30, 36); c.strokeStyle = '#b3262a'; c.lineWidth = 6; c.beginPath(); c.arc(24 + 5 * 40 + 15, 150 + 18, 26, 0, 6.28); c.stroke(); }), 0.62, 0.82);
-  at(cal, -2.6, 2.05, -3.18);
+  cal.position.set(-3.78, 1.9, 1.3); cal.rotation.y = Math.PI / 2;
   g.add(cal);
   const board = F.card(boardTex(), 0.9, 1.12);
-  at(board, 1.6, 1.75, -3.18);
-  g.add(board, M(rbox(0.98, 1.2, 0.04, 0.02), F.wood('#5c3722', 6), { at: [1.6, 1.75, -3.2] }));
-  const sign = M(new THREE.PlaneGeometry(1.8, 0.36), new THREE.MeshStandardMaterial({ map: textTex(['STORM WATCH'], { w: 1024, h: 200, bg: '#2a2a33', fg: '#f2d79a', border: '#f2b24a' }), roughness: 0.4 }), { at: [-0.6, 2.75, -3.18], cast: false });
+  at(board, 2.55, 1.75, -3.18);
+  g.add(board, M(rbox(0.98, 1.2, 0.04, 0.02), F.wood('#5c3722', 6), { at: [2.55, 1.75, -3.2] }));
+  const sign = M(new THREE.PlaneGeometry(1.8, 0.36), new THREE.MeshStandardMaterial({ map: textTex(['STORM WATCH'], { w: 1024, h: 200, bg: '#2a2a33', fg: '#f2d79a', border: '#f2b24a' }), roughness: 0.4 }), { at: [-3.78, 2.7, -0.8], rot: [0, Math.PI / 2, 0], cast: false });
   g.add(sign);
   g.add(at(F.wallClock(0.22), 3.0, 2.5, -3.18));
   const cork = new THREE.Group(), cr = rng(12);
   cork.add(M(rbox(1.3, 0.9, 0.04, 0.02), matte('#b98a55', 0.9)), M(rbox(1.38, 0.98, 0.03, 0.02), F.wood('#5c3722', 8), { at: [0, 0, -0.01] }));
   for (let i = 0; i < 7; i++) { const sh = F.card(F.typedTex({ seed: 80 + i, lines: 6 }), 0.24, 0.3); sh.position.set(-0.48 + (i % 4) * 0.32, 0.17 - Math.floor(i / 4) * 0.38, 0.025); sh.rotation.z = (cr() - 0.5) * 0.15; cork.add(sh, at(F.pin(['#b3262a', '#2f6fb0', '#f0b83a'][i % 3]), sh.position.x, sh.position.y + 0.12, 0.03)); }
-  at(cork, -1.0, 1.7, -3.17);
+  at(cork, -3.77, 1.7, 0.1, Math.PI / 2);
   g.add(cork);
   const shelf = new THREE.Group();
   shelf.add(M(rbox(1.4, 0.04, 0.3, 0.01), F.wood('#8a5a34', 9), { at: [0, 0.9, 0] }), M(rbox(1.4, 0.04, 0.3, 0.01), F.wood('#8a5a34', 9), { at: [0, 0.45, 0] }));
   for (const sx of [-0.68, 0.68]) shelf.add(M(rbox(0.04, 0.95, 0.3, 0.01), F.wood('#8a5a34', 9), { at: [sx, 0.47, 0] }));
   for (let i = 0; i < 9; i++) shelf.add(M(rbox(0.1, 0.32, 0.26, 0.01), paint(['#2f6fb0', '#c44140', '#2f8a4c', '#f0b83a'][i % 4], { roughness: 0.4 }), { at: [-0.55 + i * 0.13, 0.63, 0], rot: [0, 0, i === 8 ? 0.3 : 0] }));
   shelf.add(at(F.radio(), -0.3, 0.92, 0, 0.1), at(F.cup('#2f8a4c'), 0.4, 0.92, 0));
-  at(shelf, 0.4, 0, -3.0);
+  at(shelf, -3.62, 0, -1.9, Math.PI / 2);
   g.add(shelf);
   // a barometer
   const baro = G(M(cyl(0.2, 0.06, 28), F.wood('#5c3722', 7), { rot: [Math.PI / 2, 0, 0] }), M(new THREE.CircleGeometry(0.16, 28), matte('#f4efe2', 0.6), { at: [0, 0, 0.032], cast: false }), M(rbox(0.012, 0.13, 0.01, 0.003), paint('#b3262a'), { at: [0.03, 0.04, 0.04], rot: [0, 0, -0.6] }));
-  at(baro, 2.5, 1.75, -3.15);
+  at(baro, -3.75, 1.9, -2.5, Math.PI / 2);
   g.add(baro);
   // a teleprinter chattering out paper, a television with the storm on it, a radio, cabinets
   const tele = new THREE.Group();
@@ -208,20 +210,20 @@ export function buildWeather() {
   const fill = new THREE.PointLight('#eef2fa', 2.4, 9, 2);
   fill.position.set(0.5, 2.8, 1.8);
   const mapL = new THREE.PointLight('#f4f2ea', 3.0, 6, 2);
-  mapL.position.set(-2.0, 2.6, -0.6);
+  mapL.position.set(0.0, 2.9, -1.4);
   g.add(fill, mapL);
 
   // ---- people ----
   const cast = makeCast(g);
-  const lem = cast.add('lem', makeStickman(LEM), { at: [0.05, 0, -1.5], yaw: -0.25, face: 'worried' });
-  const off = cast.add('official', makeStickman({ costume: { kind: 'plain', color: '#e9e4d8', button: '#2f6fb0' }, hair: 'side', hairColor: '#2b2420', moustache: true }), { at: [-1.15, 0, -1.45], yaw: 0.05, face: 'stern' });
+  const lem = cast.add('lem', makeStickman(LEM), { at: [0.05, 0, -2.95], yaw: 0.25, face: 'worried' });
+  const off = cast.add('official', makeStickman({ costume: { kind: 'plain', color: '#e9e4d8', button: '#2f6fb0' }, hair: 'side', hairColor: '#2b2420', moustache: true }), { at: [-0.5, 0, -2.9], yaw: -0.2, face: 'stern' });
   // the two at the table: watching the map, then the plan, then the storm going away
   for (const [r, k] of [[lem, 0], [off, 1]]) {
     r.at(CUT.s7).lookAt(k ? lem : [PT[0], PT[1], PT[2]], { dur: W.hurricane - CUT.s7 });
     r.at(W.hurricane).lookAt((t) => stormAt(t), { dur: W.plan - W.hurricane - 0.3 });
     r.at(W.plan - 0.2).lookAt([PT[0], PT[1], PT[2]], { dur: W.turned - W.plan + 0.1 });
     r.at(W.turned).lookAt((t) => stormAt(t), { dur: 0.7 });
-    r.at(W.sea - 0.3).lookAt([1.0, 1.7, 2.2], { dur: 1.2 });
+    r.at(W.sea - 0.3).lookAt([0.4, 1.7, 2.2], { dur: 1.2 });
   }
   off.at(W.empty - 0.3).point([PT[0] - 0.25, PT[1] + 0.05, PT[2] + 0.1], { hand: 'L', hold: 1.4 });
   off.at(W.empty - 0.2).says(1.3);
@@ -233,18 +235,18 @@ export function buildWeather() {
     g, cast,
     shots: [{
       // ONE flight: the calendar, across to the map as the storm creeps north, down over the plan, back for the turn
-      name: 'storm room: Hurricane Ella moved up the coast; a plan to empty the tower; the storm turned out to sea', from: CUT.s7, to: CUT.s8, in: 'whip', dir: -1,
+      name: 'storm room: Hurricane Ella moved up the coast; a plan to empty the tower; the storm turned out to sea', from: CUT.s7, to: CUT.s8, in: 'whip', pace: 'push', dir: -1,
       mood: STORM_ROOM, shadow: 7, hazeD: 0.012, band: 0.035,
       T: [CUT.s7, W.september + 0.2, W.ella, W.coast + 0.3, W.unfinished + 0.2, W.plan + 0.4, W.empty + 0.3, W.streets + 0.4, W.turned - 0.1, W.sea - 0.3, CUT.s8],
-      pos: [[0.6, 1.95, 2.4], [0.4, 1.95, 2.2], [0.0, 1.9, 1.5], [0.2, 1.85, 1.6], [0.6, 1.95, 1.9], [0.2, 2.25, 1.35], [0.1, 2.3, 1.2], [0.05, 2.3, 1.2], [0.2, 1.95, 1.7], [1.0, 1.8, 2.1], [1.15, 1.8, 2.25]],
-      look: [[-2.1, 1.95, -3.1], [-2.3, 1.95, -3.1], [-3.7, 1.55, -1.1], [-3.7, 1.75, -1.4], [-2.2, 1.95, -2.6], [-0.5, 1.05, -0.9], [-0.5, 1.05, -0.95], [-0.5, 1.05, -0.95], [-3.6, 1.85, -1.8], [-0.5, 1.35, -1.4], [-0.45, 1.35, -1.4]],
-      fov: [44, 44, 40, 40, 42, 44, 44, 44, 42, 44, 44], focus: [4.3, 4.3, 4.3, 4.4, 4.8, 3.0, 2.9, 2.9, 4.4, 4.2, 4.3], K: 45,
+      pos: [[0.4, 1.95, 2.3], [0.4, 1.95, 2.2], [0.4, 1.92, 2.0], [0.4, 1.9, 1.85], [0.4, 1.85, 1.7], [0.4, 1.75, 1.8], [0.4, 1.68, 1.65], [0.4, 1.65, 1.6], [0.4, 1.7, 1.55], [0.4, 1.75, 1.5], [0.4, 1.76, 1.45]],
+      look: [[-0.1, 1.8, -3.2], [-0.1, 1.8, -3.2], [0.35, 1.75, -3.2], [0.45, 1.7, -3.2], [0.4, 1.5, -3.0], [0.4, 1.0, -1.9], [0.4, 1.1, -1.9], [0.4, 1.15, -2.0], [0.4, 1.5, -2.9], [0.5, 1.8, -3.2], [0.5, 1.85, -3.2]],
+      fov: [50, 50, 50, 50, 50, 48, 46, 46, 46, 46, 46], focus: [5.5, 5.4, 5.2, 5.0, 4.8, 3.8, 3.4, 3.3, 4.0, 4.6, 4.6], K: 45,
     }],
     labels: [
       ['HURRICANE ELLA', { at: (t) => { const p = stormAt(t); return [p[0] + 0.1, p[1] + 0.32, p[2]]; }, from: W.hurricane, to: W.coast + 0.6, icon: 'dot', size: 0.045 }],
       ['REPAIRS UNFINISHED', { at: [1.6, 2.5, -3.0], from: W.unfinished, to: W.plan + 0.2, icon: 'x', rim: '#ff6b5a', size: 0.04 }],
-      ['EVACUATION PLAN', { at: [PT[0], PT[1] + 0.5, PT[2]], from: W.plan, to: W.turned - 0.3, size: 0.042 }],
-      ['OUT TO SEA', { at: (t) => { const p = stormAt(t); return [p[0] + 0.1, p[1] + 0.3, p[2]]; }, from: W.sea - 0.05, to: CUT.s8 + 0.5, icon: 'tick', size: 0.045 }],
+      ['EVACUATION PLAN', { at: [PT[0] + 0.75, PT[1] + 0.4, PT[2]], from: W.plan, to: W.turned - 0.3, size: 0.042 }],
+      ['OUT TO SEA', { at: (t) => { const p = stormAt(t); return [p[0] + 0.1, p[1] + 0.3, p[2]]; }, from: W.sea - 0.05, to: CUT.s8 - 0.2, icon: 'tick', size: 0.045 }],
     ],
     update(t) {
       for (const f of timed) f(t);

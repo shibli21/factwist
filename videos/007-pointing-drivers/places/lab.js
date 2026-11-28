@@ -23,7 +23,7 @@ export const LAB = {
 };
 const LAMP_C = ['#ff4a3a', '#ffc23a', '#3cff8a', '#59a8ff', '#e8e8f0'];
 const TX = [-0.95, 0.95]; // the two consoles
-const TABLE_H = 0.74, LAMP_Y = 1.62;
+const TABLE_H = 0.74, LAMP_Y = 2.15; // above the seated workers' heads (at 1.62 the lamp box hid their eyes)
 // the lamp sequence: one lamp every 0.55 s, the same order on both consoles
 const STEP = 0.55, T0 = CUT.s8 - 1;
 const lampIdx = (t) => { const n = Math.floor((t - T0) / STEP); return Math.abs((n * 7 + 3) % 5); };
@@ -56,10 +56,11 @@ export function buildLab() {
   g.add(box(X0, X1, 1.05, 1.15, ZB, ZB + 0.02, paint('#2f6fb3', { roughness: 0.4 })), box(X0, X1, 0, 0.1, ZB, ZB + 0.03, matte('#5a5e66', 0.6)));
   // a window with venetian blinds, green outside
   g.add(M(new THREE.PlaneGeometry(WIN.w, WIN.top - WIN.sill), glow('#cfe8c8', 1.2), { at: [WIN.x, (WIN.top + WIN.sill) / 2, ZB - 0.15], cast: false }));
-  for (let y = WIN.sill + 0.08; y < WIN.top; y += 0.09) g.add(M(rbox(WIN.w, 0.06, 0.01, 0.003), paint('#f2f0e8', { roughness: 0.4 }), { at: [WIN.x, y, ZB + 0.02], rot: [0.5, 0, 0] }));
+  for (let y = WIN.sill + 0.08; y < WIN.top; y += 0.09) { const sl = M(rbox(WIN.w, 0.06, 0.01, 0.003), paint('#f2f0e8', { roughness: 0.4 }), { at: [WIN.x, y, ZB + 0.02], rot: [0.5, 0, 0] }); sl.userData.floats = true; g.add(sl); } // blind slats hang from the head rail
   g.add(M(rbox(WIN.w + 0.12, 0.06, 0.12, 0.01), steel(0.3), { at: [WIN.x, WIN.sill, ZB + 0.04] }));
+  const hung = (o) => { o.userData.floats = true; return o; }; // hung from the ceiling on rods
   // ceiling light panels (hanging), so the room reads as lit
-  for (const x of [-1.6, 0, 1.6]) for (const z of [-1.2, 0.6]) g.add(G(M(rbox(1.2, 0.05, 0.4, 0.01), glow('#f4f8ff', 1.6), { at: [x, H - 0.25, z], cast: false }), M(rbox(1.26, 0.04, 0.46, 0.01), steel(0.3), { at: [x, H - 0.21, z] }), M(cyl(0.008, 0.2, 4), steel(0.3), { at: [x, H - 0.1, z] })));
+  for (const x of [-1.6, 0, 1.6]) for (const z of [-1.2, 0.6]) g.add(hung(G(M(rbox(1.2, 0.05, 0.4, 0.01), glow('#f4f8ff', 1.6), { at: [x, H - 0.25, z], cast: false }), M(rbox(1.26, 0.04, 0.46, 0.01), steel(0.3), { at: [x, H - 0.21, z] }), M(cyl(0.008, 0.2, 4), steel(0.3), { at: [x, H - 0.1, z] }))));
 
   // ---- the chart on the back wall, with real bars that grow ----
   const CH = { x: 0, y: 1.95, w: 2.4, h: 1.7 };
@@ -185,16 +186,16 @@ export function buildLab() {
   timed.push((t) => { stars.update(t); const mins = 10 * 60 + 5 + t / 60, hd = clock.userData.hands; hd.s.rotation.z = -((t % 60) / 60) * 6.283; hd.m.rotation.z = -((mins % 60) / 60) * 6.283; hd.h.rotation.z = -((mins / 60) / 12) * 6.283; });
 
   const shots = [{
-    name: 'test room, 1990s: point and call, almost 85 percent fewer mistakes', from: CUT.s8, to: CUT.s9, in: 'whip', dir: -1, mood: LAB, shadow: 7, hazeD: 0.01,
+    name: 'test room, 1990s: point and call, almost 85 percent fewer mistakes', from: CUT.s8, to: CUT.s9, in: 'cut', mood: LAB, shadow: 7, hazeD: 0.01, pace: 'push',
     T: [CUT.s8, W.test, W.workers, W.called, W.almost, W.fewer, CUT.s9],
-    pos: [[0.0, 2.4, 6.2], [0.1, 2.25, 5.0], [0.75, 1.85, 2.6], [0.5, 1.95, 2.7], [0.3, 2.25, 2.9], [0.3, 2.3, 2.55], [0.3, 2.3, 2.4]],
-    look: [[0, 1.2, -0.8], [0.1, 1.2, -0.8], [0.9, 1.2, -0.8], [0.6, 1.35, -1.3], [0.3, 1.75, -2.2], [0.3, 1.8, -2.4], [0.3, 1.8, -2.45]],
-    fov: [36, 36, 34, 34, 36, 36, 36], focus: [6.4, 5.6, 3.5, 4.0, 5.0, 4.9, 4.75], K: 44, band: 0.05,
+    pos: [[0.0, 2.4, 6.2], [0.1, 2.25, 5.0], [0.3, 1.95, 3.7], [0.35, 1.95, 3.3], [0.3, 2.2, 3.3], [0.3, 2.3, 3.4], [0.3, 2.3, 3.4]],
+    look: [[0, 1.2, -0.8], [0.05, 1.2, -0.8], [0.35, 1.2, -0.8], [0.4, 1.35, -1.2], [0.3, 1.75, -2.2], [0.3, 1.8, -2.4], [0.3, 1.8, -2.45]],
+    fov: [36, 36, 34, 34, 40, 42, 42], focus: [6.4, 5.6, 3.5, 4.0, 5.0, 4.9, 4.75], K: 44, band: 0.05,
   }];
   const labels = [
     ['1990s TEST', { at: [0, 2.35, -1.2], from: W.test - 0.05, to: W.workers - 0.1, size: 0.055 }],
-    ['POINT + CALL', { at: [TX[1], 2.05, -1.0], from: W.pointed - 0.1, to: W.almost - 0.2, icon: 'tick', rim: '#49d67c', size: 0.048 }],
-    ['ALMOST 85% FEWER', { at: [CH.x, CH.y + CH.h / 2 + 0.3, ZB + 0.2], from: W.eightyFive - 0.05, to: CUT.s9 - 0.05, icon: 'tick', rim: '#49d67c', size: 0.055 }],
+    ['POINT + CALL', { at: [TX[1], 2.5, -1.0], from: W.pointed - 0.1, to: W.almost - 0.2, icon: 'tick', rim: '#49d67c', size: 0.048 }],
+    ['ALMOST 85% FEWER', { at: [CH.x, CH.y + CH.h / 2 + 0.12, ZB + 0.2], from: W.eightyFive - 0.05, to: CUT.s9 - 0.05, icon: 'tick', rim: '#49d67c', size: 0.055 }],
   ];
   return { g, cast, shots, labels, update(t) { for (const f of timed) f(t); cast.update(t); } };
 }

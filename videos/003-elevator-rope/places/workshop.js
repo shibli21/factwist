@@ -114,6 +114,7 @@ export function buildWorkshop() {
   mrope.set([mplat.ropeEye(1).map((v, i) => (i === 1 ? v + 1.6 : v)), [0, 6.0, 0]], { smooth: false });
   // tools on the bench and the wall
   const hammer = G(M(cyl(0.014, 0.3, 8), matte('#a8794a', 0.8), { at: [0, 0.1, 0] }), M(rbox(0.12, 0.05, 0.05, 0.01), steel(0.3), { at: [0, 0.26, 0] }));
+  hammer.userData.floats = true; // held, then laid on the bench
   g.add(hammer);
   for (let i = 0; i < 6; i++) bench.add(M(rbox(0.04 + r() * 0.03, 0.02, 0.22, 0.005), r() < 0.5 ? steel(0.3) : brass(0.25), { at: [0.3 + i * 0.12, 0.95, 0.25], rot: [0, r() * 0.6, 0] }));
   bench.add(at(wagonSpring(0.9), 0.75, 0.95, -0.15, 0.2));
@@ -135,7 +136,7 @@ export function buildWorkshop() {
   g.add(lect);
   // dressing round the walls
   const dress = [
-    [stove(), -3.5, 0, -2.7, 0], [anvil(), 3.0, 0, -2.75, 0.4], [lathe2(), -3.2, 0, -0.4, Math.PI / 2], [wagonSpring(1.5), -3.85, 0.12, -1.6, 1.4],
+    [stove(), -3.5, 0, -2.7, 0], [anvil(), 3.0, 0, -2.75, 0.4], [lathe2(), -3.2, 0, -0.4, Math.PI / 2], [wagonSpring(1.5), -3.85, 0.01, -1.6, 1.4],
     [crate(0.7, 3), -3.6, 0, 1.4, 0.2], [crate(0.55, 4), -3.55, 0.7, 1.4, -0.3], [drum('#7a5a3a', 0.85, 0.3), 3.2, 0, 0.9, 0], [ladder(3.0), -4.05, 0, 0.6, Math.PI / 2],
   ];
   for (const [o, x, y, z, ry] of dress) g.add(at(o, x, y, z, ry));
@@ -161,7 +162,7 @@ export function buildWorkshop() {
   otis.at(CUT.s4 - 0.5).lookAt(SPRING, { dur: 3.2 });
   otis.at(CUT.s4 - 0.4).hammer(SPRING, { times: [14.0, 14.4, W.built, W.brake - 0.05], hand: 'R', lift: 0.35 });
   otis.at(16.0).lookAt([0.3, 1.7, 2.8], { dur: 0.9 }).face('smug');
-  otis.at(16.85).walkTo([0.62, 0, -2.25], { speed: 1.5, yaw: 0.9 });
+  otis.at(16.85).walkTo([0.62, 0, -2.25], { speed: 1.5, yaw: 0.5 });
   otis.at(W.almost - 0.1).lookAt([1.15, 1.1, -2.2], { dur: 1.4 });
   otis.at(W.bought).face('sad').shrug(0.9, { face: 'sad' });
   const owner = cast.add('owner', makeStickman(OWNER), { at: [4.8, 0, -1.0], yaw: -1.57, face: 'smug' });
@@ -189,12 +190,13 @@ export function buildWorkshop() {
   timed.push((t) => { dust.update(t); sp.update(t); stv.update(t); stars.update(t); });
 
   const shots = [
-    { name: 'workshop: the brake, Yonkers, no orders, the owner laughs', from: CUT.s4, to: CUT.s5, in: 'flash', mood: SHOP, shadow: 9,
-      T: [CUT.s4, 15.2, W.yonkers, W.bought, W.laughed, 20.6, W.falls, CUT.s5],
-      pos: [[1.0, 2.0, 3.6], [0.6, 1.9, 3.3], [0.3, 2.3, 3.6], [1.6, 1.9, 2.4], [1.0, 1.9, 3.8], [1.9, 1.8, 2.8], [1.7, 1.6, 2.9], [1.6, 1.55, 2.8]],
-      look: [[-1.0, 1.35, -1.7], [-0.9, 1.4, -1.8], [-0.6, 2.0, -3.4], [0.75, 1.35, -2.1], [1.5, 1.25, -1.4], [2.35, 1.3, -1.05], [2.25, 1.0, -1.0], [2.2, 1.0, -1.0]],
-      fov: [36, 34, 38, 34, 38, 34, 35, 35], focus: [6.0, 5.6, 7.0, 4.6, 5.6, 3.9, 3.9, 3.8], K: [90, 90, 80, 90, 80, 90, 90, 90], band: 0.05 },
+    { name: 'workshop: the brake, Yonkers, no orders, the owner laughs', from: CUT.s4, to: CUT.s5, in: 'cut', mood: SHOP, shadow: 9,
+      T: [CUT.s4, W.yonkers, W.bought, W.laughed, CUT.s5],
+      pos: [[0.8, 2.2, 6.2], [0.4, 2.0, 4.6], [1.5, 1.9, 3.5], [1.9, 1.8, 3.4], [1.7, 1.6, 3.0]],
+      look: [[-0.6, 1.9, -1.7], [-0.8, 1.6, -1.8], [0.9, 1.35, -1.8], [2.1, 1.3, -1.2], [2.25, 1.0, -1.0]],
+      fov: [52, 50, 46, 38, 35], focus: [8.0, 6.5, 5.2, 4.4, 3.9], K: 90, band: 0.05, pace: 'push' },
   ];
+
   const labels = [
     ['FEW BUYERS', { at: [1.15, 1.75, -2.1], from: W.bought, to: 18.9, icon: 'x', rim: '#ff6b5a', size: 0.05 }],
   ];

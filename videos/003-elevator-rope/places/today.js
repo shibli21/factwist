@@ -110,7 +110,7 @@ export function buildToday() {
     g.add(at(p, x, 0, z));
   }
   g.add(at(G(M(rbox(1.8, 0.08, 0.5, 0.02), wood(OAK, 13), { at: [0, 0.45, 0] }), M(rbox(0.06, 0.45, 0.45, 0.01), steel(0.3), { at: [-0.8, 0.22, 0] }), M(rbox(0.06, 0.45, 0.45, 0.01), steel(0.3), { at: [0.8, 0.22, 0] })), -3.2, 0, 4.2, 0.2));
-  const watchers = makeCrowd(cast, [[-3.6, -2.6, 0.9, 'modern'], [3.3, -2.4, -0.8, 'modern'], [-4.4, -2.5, 0.7, 'modern']], { seed: 71, y: 8, prefix: 'b' });
+  const watchers = makeCrowd(cast, [[-3.6, -2.6, 0.9, 'modern'], [3.3, -2.4, -0.8, 'modern'], [-4.4, -2.5, 0.7, 'modern']], { seed: 71, y: 8.18, prefix: 'b' });
   watchers.each((p) => { p.at(CUT.s8 - 1).lookAt(() => [0, carY(55) + 1.2, 0]); });
   const lobby = makeCrowd(cast, [[2.6, 3.2, -0.6, 'modern'], [-2.3, 3.6, 0.5, 'modern']], { seed: 72, prefix: 'l' });
   lobby.each((p) => { p.at(CUT.s8 - 1).lookAt([0, 5, 0]); p.at(GRAB + 0.1).gasp(0.8); });
@@ -124,14 +124,15 @@ export function buildToday() {
   timed.push((t) => { sp.update(t); stars.update(t); });
 
   const shots = [
-    { name: 'today: the car slips and the safety gear grabs the rails', from: CUT.s8, to: CUT.end, in: 'whip', dir: 1, mood: SUN, shadow: 12,
-      T: [CUT.s8, W.today + 0.2, W.same, W.fall, W.grab + 0.1, CUT.end],
-      pos: [[1.4, 8.4, 6.8], [1.0, 7.9, 5.8], [0.4, 6.4, 4.8], [0.3, 5.6, 5.4], [0.0, 4.15, 3.0], [0.0, 4.05, 2.8]],
-      look: [[-0.1, 7.2, 0], [-0.1, 7.2, 0], [0.5, 5.6, 0], [0.5, 5.4, 0], [0.95, 3.85, 0], [0.95, 3.85, 0]],
-      fov: [34, 34, 36, 40, 30, 30], focus: [7.0, 6.0, 4.9, 5.4, 3.1, 2.9], K: [60, 70, 70, 80, 80, 80], band: 0.05 },
+    { name: 'today: the car slips and the safety gear grabs the rails', from: CUT.s8, to: CUT.end, in: 'cut', mood: SUN, shadow: 12,
+      T: [CUT.s8, W.fall, CUT.end],
+      pos: [[1.4, 8.4, 6.8], [0.4, 4.7, 5.6], [0.0, 3.9, 3.1]],
+      look: [[-0.1, 7.2, 0], [-0.1, 5.5, 0], [0.95, 3.85, 0]],
+      fov: [34, 52, 40], focus: [7.0, 5.4, 3.1], K: [60, 80, 80], band: 0.05, pace: 'push' },
   ];
+
   const labels = [
-    ['TODAY', { at: [0.2, 9.6, 1.2], from: W.today, to: W.same, size: 0.07 }],
+    ['TODAY', { at: [0.2, 8.5, 1.2], from: W.today, to: W.same, size: 0.07 }],
     ['GRABS THE RAILS', { at: [0.15, ySt - 0.25, 0.5], from: W.grab + 0.05, to: CUT.end, size: 0.05, icon: 'tick', rim: '#49d67c' }],
   ];
   return { g, cast, shots, labels, update(t) { for (const f of timed) f(t); cast.update(t); ccast.update(t); } };

@@ -27,8 +27,8 @@ m.place(GEN / "sfx100v2_loop_machine_02.ogg", W["computer"], -22, fade_in=0.15, 
 m.place(OUTSIDE, CUT["s9"], -30, fade_in=0.2, fade_out=0.3, length=CUT["s10"] - CUT["s9"], loop=True, note="court: the city outside")
 
 # Whip pans where the place changes (the white flashes are left silent)
-for i, cut in enumerate(("s3", "s4", "s5", "s7", "s10")):
-    m.place(SWISH / f"swish-{(9, 4, 6, 2, 11)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
+for i, cut in enumerate(("s3", "s5", "s10")):
+    m.place(SWISH / f"swish-{(9, 6, 11)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
 
 # Flight 1: three turns of the screwdriver (house.js b1 taps), the glint on the plate
 for at in (0.35, 0.75, 1.15):

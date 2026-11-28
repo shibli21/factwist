@@ -2,72 +2,75 @@
   0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
   0.00 s   -25.0 dB  sfx100v2_loop_highway.ogg  traffic flowing
   1.90 s   -16.0 dB  car1.wav  cabs passing the barriers
-  3.28 s   -14.0 dB  drop_002.ogg  BETTER label
-  6.24 s   -12.0 dB  impactMetal_light_002.ogg  42ND ST CLOSED label
-  6.27 s   -15.0 dB  drop_001.ogg  42ND ST CLOSED label
-  9.01 s   -15.0 dB  swish-9.wav  whip pan
-  9.10 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  office room tone
- 11.12 s   -14.0 dB  drop_003.ogg  TROUBLE? label
- 12.24 s   -10.0 dB  impactWood_light_002.ogg  toy barrier set on the model
- 12.25 s   -15.0 dB  drop_002.ogg  CLOSED label
- 12.90 s   -19.0 dB  tick_002.ogg  little cars bunching up
- 13.12 s   -19.0 dB  tick_001.ogg  little cars bunching up
- 13.34 s   -19.0 dB  tick_002.ogg  little cars bunching up
- 13.54 s   -14.0 dB  drop_004.ogg  GRIDLOCK? label
- 13.56 s   -19.0 dB  tick_001.ogg  little cars bunching up
- 13.78 s   -19.0 dB  tick_002.ogg  little cars bunching up
- 14.00 s   -19.0 dB  tick_001.ogg  little cars bunching up
- 14.98 s   -15.0 dB  swish-7.wav  whip pan
- 15.07 s   -27.0 dB  amb_outdoor1_loop.ogg  city air
- 15.07 s   -25.0 dB  sfx100v2_loop_highway.ogg  traffic flowing
- 15.25 s   -14.0 dB  bookFlip2.ogg  newspaper
- 16.24 s   -15.0 dB  bookFlip3.ogg  newspaper
- 17.64 s   -14.0 dB  drop_003.ogg  GRIDLOCK BY LUNCH? label
- 18.61 s   -16.0 dB  generic_car_startengine.wav  cab engine
- 19.60 s   -20.0 dB  car1.wav  traffic passing the crawling cab
- 21.32 s   -12.0 dB  impactSoft_medium_001.ogg  the cab stops at the corner
- 21.62 s    -8.0 dB  impactPunch_medium_002.ogg  He wasn't
- 22.30 s   -14.0 dB  car1.wav  the avenue flowing
- 23.52 s   -14.0 dB  confirmation_001.ogg  FLOWING label
- 25.45 s   -15.0 dB  swish-4.wav  whip pan
- 25.54 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  study room tone
- 25.62 s   -22.0 dB  impactWood_light_000.ogg  chalk on the board
- 25.85 s   -22.0 dB  impactWood_light_001.ogg  chalk on the board
- 26.10 s   -22.0 dB  impactWood_light_002.ogg  chalk on the board
- 26.42 s   -22.0 dB  impactWood_light_003.ogg  chalk on the board
- 26.70 s   -22.0 dB  impactWood_light_004.ogg  chalk on the board
- 27.10 s   -16.0 dB  drop_001.ogg  GERMANY label
- 28.32 s   -15.0 dB  drop_002.ogg  DIETRICH BRAESS label
- 29.94 s   -13.0 dB  drop_004.ogg  1968 label
- 30.89 s   -31.0 dB  sfx100v2_loop_highway.ogg  toy traffic on the board
- 33.66 s   -15.0 dB  drop_001.ogg  NARROW label
- 35.10 s   -15.0 dB  drop_002.ogg  WIDE label
- 36.54 s   -15.0 dB  drop_003.ogg  HALF label
- 36.69 s   -16.0 dB  drop_003.ogg  HALF label
- 37.79 s   -11.0 dB  impactMetal_light_001.ogg  lever pulled
- 37.84 s   -17.0 dB  swish-2.wav  the shortcut slides out
- 37.94 s   -14.0 dB  drop_004.ogg  SHORTCUT label
- 41.28 s   -15.0 dB  confirmation_002.ogg  QUICKER label
- 43.30 s   -19.0 dB  bicycle-horn-1.wav  toy horns in the jam
- 44.10 s   -17.0 dB  bicycle-horn-1.wav  toy horns in the jam
- 44.36 s   -13.0 dB  error_004.ogg  JAM label
- 44.70 s   -18.0 dB  bicycle-horn-1.wav  toy horns in the jam
- 45.40 s   -19.0 dB  bicycle-horn-1.wav  toy horns in the jam
- 45.60 s   -14.0 dB  error_002.ogg  SLOWER label
- 45.85 s   -14.0 dB  impactPlate_light_002.ogg  the dial swings into the red
- 46.20 s   -20.0 dB  bicycle-horn-1.wav  toy horns in the jam
- 47.40 s   -16.0 dB  error_001.ogg  STILL STUCK label
- 48.82 s   -10.0 dB  impactMetal_light_003.ogg  ROAD CLOSED barrier set down at A
- 50.30 s   -14.0 dB  confirmation_003.ogg  SPREAD OUT label
- 50.30 s   -18.0 dB  swish-5.wav  the shortcut slides back in
- 50.89 s   -15.0 dB  swish-11.wav  whip pan
- 50.98 s   -22.0 dB  sfx100v2_loop_construction_site.ogg  Seoul: the crane at work
- 51.06 s   -15.0 dB  drop_001.ogg  SEOUL label
- 51.47 s    -8.0 dB  impactMining_002.ogg  concrete breaks free
- 51.55 s   -12.0 dB  impactPlank_medium_001.ogg  concrete breaks free
- 53.40 s   -24.0 dB  loop_water_01.ogg  Seoul: the stream
- 53.60 s   -30.0 dB  birds-isaiah658_0.ogg  Seoul: birds by the stream
- 54.68 s   -14.0 dB  confirmation_001.ogg  NO CHAOS label
- 55.72 s   -27.0 dB  amb_outdoor1_loop.ogg  city air
- 55.72 s   -31.0 dB  birds-isaiah658_0.ogg  lunch in the closed street
- 55.72 s   -25.0 dB  sfx100v2_loop_highway.ogg  traffic flowing
+  3.29 s   -14.0 dB  drop_002.ogg  BETTER label
+  6.25 s   -12.0 dB  impactMetal_light_002.ogg  42ND ST CLOSED label
+  6.28 s   -15.0 dB  drop_001.ogg  42ND ST CLOSED label
+  9.12 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  office room tone
+ 11.14 s   -14.0 dB  drop_003.ogg  TROUBLE? label
+ 12.27 s   -10.0 dB  impactWood_light_002.ogg  toy barrier set on the model
+ 12.28 s   -15.0 dB  drop_002.ogg  CLOSED label
+ 12.93 s   -19.0 dB  tick_002.ogg  little cars bunching up
+ 13.15 s   -19.0 dB  tick_001.ogg  little cars bunching up
+ 13.37 s   -19.0 dB  tick_002.ogg  little cars bunching up
+ 13.57 s   -14.0 dB  drop_004.ogg  GRIDLOCK? label
+ 13.59 s   -19.0 dB  tick_001.ogg  little cars bunching up
+ 13.81 s   -19.0 dB  tick_002.ogg  little cars bunching up
+ 14.03 s   -19.0 dB  tick_001.ogg  little cars bunching up
+ 15.01 s   -15.0 dB  swish-7.wav  whip pan
+ 15.10 s   -27.0 dB  amb_outdoor1_loop.ogg  city air
+ 15.10 s   -25.0 dB  sfx100v2_loop_highway.ogg  traffic flowing
+ 15.30 s   -14.0 dB  bookFlip2.ogg  newspaper
+ 16.27 s   -15.0 dB  bookFlip3.ogg  newspaper
+ 17.68 s   -14.0 dB  drop_003.ogg  GRIDLOCK BY LUNCH? label
+ 18.65 s   -16.0 dB  generic_car_startengine.wav  cab engine
+ 19.64 s   -20.0 dB  car1.wav  traffic passing the crawling cab
+ 21.36 s   -12.0 dB  impactSoft_medium_001.ogg  the cab stops at the corner
+ 21.66 s    -8.0 dB  impactPunch_medium_002.ogg  He wasn't
+ 22.35 s   -14.0 dB  car1.wav  the avenue flowing
+ 23.57 s   -14.0 dB  confirmation_001.ogg  FLOWING label
+ 25.50 s   -15.0 dB  swish-4.wav  whip pan
+ 25.59 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  study room tone
+ 25.67 s   -22.0 dB  impactWood_light_000.ogg  chalk on the board
+ 25.90 s   -22.0 dB  impactWood_light_001.ogg  chalk on the board
+ 26.15 s   -22.0 dB  impactWood_light_002.ogg  chalk on the board
+ 26.47 s   -22.0 dB  impactWood_light_003.ogg  chalk on the board
+ 26.75 s   -22.0 dB  impactWood_light_004.ogg  chalk on the board
+ 27.16 s   -16.0 dB  drop_001.ogg  GERMANY label
+ 28.38 s   -15.0 dB  drop_002.ogg  DIETRICH BRAESS label
+ 30.00 s   -13.0 dB  drop_004.ogg  1968 label
+ 30.95 s   -31.0 dB  sfx100v2_loop_highway.ogg  toy traffic on the board
+ 33.73 s   -15.0 dB  drop_001.ogg  NARROW label
+ 35.17 s   -15.0 dB  drop_002.ogg  WIDE label
+ 36.62 s   -15.0 dB  drop_003.ogg  HALF label
+ 36.77 s   -16.0 dB  drop_003.ogg  HALF label
+ 37.87 s   -11.0 dB  impactMetal_light_001.ogg  lever pulled
+ 37.92 s   -17.0 dB  swish-2.wav  the shortcut slides out
+ 38.02 s   -14.0 dB  drop_004.ogg  SHORTCUT label
+ 41.37 s   -15.0 dB  confirmation_002.ogg  QUICKER label
+ 43.38 s   -19.0 dB  bicycle-horn-1.wav  toy horns in the jam
+ 44.18 s   -17.0 dB  bicycle-horn-1.wav  toy horns in the jam
+ 44.45 s   -13.0 dB  error_004.ogg  JAM label
+ 44.78 s   -18.0 dB  bicycle-horn-1.wav  toy horns in the jam
+ 45.48 s   -19.0 dB  bicycle-horn-1.wav  toy horns in the jam
+ 45.69 s   -14.0 dB  error_002.ogg  SLOWER label
+ 45.94 s   -14.0 dB  impactPlate_light_002.ogg  the dial swings into the red
+ 46.30 s   -20.0 dB  bicycle-horn-1.wav  toy horns in the jam
+ 47.50 s   -16.0 dB  error_001.ogg  STILL STUCK label
+ 48.15 s   -22.0 dB  footstep00.ogg  Braess steps across the board
+ 48.51 s   -22.0 dB  footstep03.ogg  Braess steps across the board
+ 48.87 s   -22.0 dB  footstep06.ogg  Braess steps across the board
+ 48.92 s   -10.0 dB  impactMetal_light_003.ogg  ROAD CLOSED barrier set down at A
+ 49.23 s   -22.0 dB  footstep09.ogg  Braess steps across the board
+ 50.40 s   -14.0 dB  confirmation_003.ogg  SPREAD OUT label
+ 50.40 s   -18.0 dB  swish-5.wav  the shortcut slides back in
+ 51.00 s   -15.0 dB  swish-11.wav  whip pan
+ 51.09 s   -22.0 dB  sfx100v2_loop_construction_site.ogg  Seoul: the crane at work
+ 51.17 s   -15.0 dB  drop_001.ogg  SEOUL label
+ 51.58 s    -8.0 dB  impactMining_002.ogg  concrete breaks free
+ 51.66 s   -12.0 dB  impactPlank_medium_001.ogg  concrete breaks free
+ 53.51 s   -24.0 dB  loop_water_01.ogg  Seoul: the stream
+ 53.71 s   -30.0 dB  birds-isaiah658_0.ogg  Seoul: birds by the stream
+ 54.79 s   -14.0 dB  confirmation_001.ogg  NO CHAOS label
+ 55.84 s   -27.0 dB  amb_outdoor1_loop.ogg  city air
+ 55.84 s   -31.0 dB  birds-isaiah658_0.ogg  lunch in the closed street
+ 55.84 s   -25.0 dB  sfx100v2_loop_highway.ogg  traffic flowing

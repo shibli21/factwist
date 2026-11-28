@@ -1,0 +1,224 @@
+{
+  "video": "001-break-step",
+  "round": 2,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 109,
+  "attempt": 1,
+  "audio_notes": "Narration is crisp, well-paced, and matches the script. Suspense music sits cleanly under the voice and rises for the snap. Whip swishes, marching boots, whistling, crack, splash, and s4 metronome ticks are all audible in a balanced -14.2 LUFS mix.",
+  "enhancements": null,
+  "flights": [
+    {
+      "enhancements": [
+        "Have the sergeant lower his pointing stick and step half a pace left at 3.1 s to clear the sightline to the bridge.",
+        "Add a subtle dust puff under the boots as the squad breaks stride on the planks."
+      ],
+      "flight": "s1",
+      "note": "Notice board, sergeant face, and pill timing are fixed; only the sergeant blocking the squad on 'only on bridges' holds it back.",
+      "scene_prompt": "ORDERS daytime courtyard in front of a red-brick barracks and canal chain bridge. Foreground left: the white-and-red notice board 'BY ORDER / TROOPS WILL / BREAK STEP / ON ALL BRIDGES' and the red-coated sergeant facing three-quarter toward camera. Midground right: 12 red-coated soldiers in three rows of four marching in step across the parade ground onto the wooden bridge deck. Background: cream bridge pylons, Union Flag, cottages, and green hills. Camera starts close on the notice board and sergeant at 0.00 s, pushing slowly right and slightly back so by 3.30-4.30 s the sergeant stays left-of-center while the squad is clearly visible breaking out of step onto the bridge planks. Pills: 'BREAK STEP' (2.0-3.2 s), 'ONLY ON BRIDGES' (3.4-4.3 s). SFX: crisp boot steps breaking into irregular scuffs at 3.5 s, followed by a whip-pan swish at 4.5 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Show the lieutenant calling cadence beside the front row as they step onto the bridge.",
+        "Include a passing view of the rippled River Irwell and a rowing boat through the side rails at 12.0-13.5 s."
+      ],
+      "flight": "s2",
+      "note": "12 seconds locked behind identical shako backs with no faces, no river view, and no visible boots on 'in perfect step'.",
+      "scene_prompt": "BROUGHTON west road in golden-hour sun leading onto the 44 m Broughton Suspension Bridge over the River Irwell. Foreground-to-midground: 32 green-coated riflemen in eight rows of four plus a lieutenant marching toward and past camera. Background: cream fluted iron pylons with 'BROUGHTON SUSPENSION BRIDGE' name board, river boats, stone cottages, and smoking Manchester mills. Camera starts at a three-quarter front-side angle along the road at 4.51 s (y=1.8 m), gliding alongside the column as it passes the milestone and enters the bridge gateway (9.3-13.7 s), revealing the River Irwell below the rails, then dipping low to y=0.55 m at 13.8-16.3 s to frame the rows of black boots striking the wooden planks in unison. Pills: '1831' (5.0 s), 'ABOUT 70 SOLDIERS' (6.0 s), 'RIVER IRWELL' (12.5 s) above the water, 'IN STEP' (15.0 s) above the boots. SFX: steady rhythmic boot thuds growing louder on the hollow wood planks.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Give the laughing soldiers distinct open-mouth laugh expressions and slight shoulder bobbing at 23.4-24.3 s.",
+        "Add tiny dust motes bouncing off the wooden deck planks on each heavy footfall from 29.5 s."
+      ],
+      "flight": "s3",
+      "note": "Hanger rods, bounce, whistle notes, and chain grab read well, but the mockery beat lacks laughing, pointing, and shrugging.",
+      "scene_prompt": "BROUGHTON bridge deck midspan in golden light, camera inside the near red handrail looking back along the green-coated riflemen marching four abreast. Foreground: nervous young soldier in the near file looking down at the bouncing planks and up at the chains at 21.5 s. Around him: neighbour soldiers laugh with open mouths at 23.36 s, one points up at the iron chains at 24.40 s, one shrugs with both hands at 25.76 s, and four whistle with rising music notes at 27.16 s. Camera pushes smoothly back from 29.1-32.2 s to show the whole midspan heaving higher, then moves in on the young soldier stepping out to grip the hanger rod at 32.7 s. Pills: 'BOUNCE' (18.5 s), 'HIGHER' (32.0 s). SFX: creaking iron chains, rhythmic plank thuds, four-part whistling, and a sharp metal clank on the grab.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s3b",
+      "note": "Strong disaster sequence: clear bolt crack with sparks, dramatic deck drop, falling men, river splash puffs, and clean single white flash.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a subtle cyan pulse ring on the x-ray bridge deck each time the gold boot prints land.",
+        "Add a faint whoosh sound effect synced to each of the four swing pushes."
+      ],
+      "flight": "s4",
+      "note": "Three-quarter side swing view and audible metronome ticks are great improvements; only the x-ray bridge cutting across the swing from 40-46 s remains.",
+      "scene_prompt": "REVEAL dark navy showroom with a glowing cyan x-ray bridge model on a brass-trimmed plinth in the foreground-left, a red toy metronome ticking beside it, and a red toy swing set on a green mat staged 1.8 m to the right so the model never blocks the swing. From 40.0-43.5 s the camera pushes past the ticking metronome onto the swaying x-ray bridge; at 43.8-46.2 s gold boot prints land on the x-ray deck on each down-swing; at 46.3-52.5 s the camera glides to a clear three-quarter side view of the young soldier giving the laughing yellow-clad child four timed pushes as the swing arc rises higher. Pills: 'ITS BEAT', 'STEPS ON THE BEAT', 'TINY PUSH', 'RIGHT MOMENT', 'ALL ADDED UP'. SFX: crisp metronome ticks synced to the sway, soft whoosh and child's giggle on each push.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add concentric water ripples and a few floating wooden planks around the standing soldiers.",
+        "Keep the collapsed bridge end visible in the upper-left background for spatial continuity."
+      ],
+      "flight": "s5",
+      "note": "Blank green grass slope fills the middle of the frame while the soldiers in water are clipped at the bottom and the lieutenant is clipped at the top.",
+      "scene_prompt": "BROUGHTON river shallows just below the collapsed bridge in golden light. Foreground lower-left: soaked riflemen standing waist-deep in rippled blue-green water, shaking off water, one waving and the nervous young soldier nodding deadpan. Midground right on a low grassy bank (only 0.8 m above water): the lieutenant standing unclipped writing the new rule in his small notebook, with the fallen bridge deck edge visible behind them. Camera starts low over the water at 52.65 s and pushes diagonally forward-right toward the lieutenant, keeping both the men in the water and the lieutenant comfortably framed without a steep vertical pan. Pill: 'NOBODY DIED' (53.5 s) centered above the water. SFX: gentle river lapping, wet splashes, and pencil scribbling.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Shift the sergeant 0.6 m left so his face and shako stay unclipped at 55.5-56.5 s."
+      ],
+      "flight": "s6",
+      "note": "Red-coat squad visibly walks out of step and pills read cleanly; only the foreground sergeant is half-clipped on the right edge at 55.5-56.0 s.",
+      "scene_prompt": "ORDERS canal bridge in bright daytime sun. Foreground right: the red-coated sergeant standing fully inside the right third of the frame, nodding with satisfaction as he watches the bridge. Midground center: the 12 red-coated soldiers crossing the bridge deck visibly out of step—staggered spacing, varied arm swings, and uneven strides—while the bridge remains rock-steady. Camera starts low beside the bridgehead at 55.34 s and pulls back/up to a clean wide of the whole bridge by 58.0 s. Pills: 'NEVER IN STEP' (56.0 s), 'STAYS UP' (58.0 s). SFX: irregular, scattered footsteps on wood planks and bright closing chord.",
+      "score": 4
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s3",
+      "idea": "Have the wooden handrail visibly flex slightly where the nervous young soldier grips it just before the bolt snaps."
+    },
+    {
+      "flight": "s6",
+      "idea": "Add a small bird perched calmly on the bridge lamp post to underscore that the bridge stays steady when troops break step."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r2-1",
+      "category": "camera",
+      "end_s": 16.49,
+      "fix": "Re-stage s2 from a three-quarter front-side angle along the west road and bridge approach (camera at y=1.6 m, z=5.5 m) pushing past the marching front row, then dipping low (y=0.6 m) at 13.82-16.30 s to frame the soldiers' boots hitting the planks in unison.",
+      "flight": "s2",
+      "previous_id": "r1-4",
+      "problem": "For 12 seconds (4.51 to 16.49 s), the camera stays locked behind the backs of identical shakos with nothing new entering view and no visible boots on 'in perfect step'.",
+      "severity": "high",
+      "time_s": 4.51
+    },
+    {
+      "id": "r2-2",
+      "category": "picture",
+      "end_s": 55.34,
+      "fix": "Stage s5 as a diagonal push across the shallow river from 52.65 to 55.34 s with the soldiers waist-deep in rippled water in the lower-left foreground and the lieutenant writing in his notebook on the low bank in the mid-right, keeping both unclipped and removing the vertical pan.",
+      "flight": "s5",
+      "previous_id": "r1-11",
+      "problem": "The water around the standing men is barely visible, the middle of the frame is a blank green slope, and the lieutenant writing the rule is tiny and clipped at the top edge.",
+      "severity": "medium",
+      "time_s": 52.65
+    },
+    {
+      "id": "r2-3",
+      "category": "acting",
+      "end_s": 26.72,
+      "fix": "Animate the neighbour soldiers in rows 1 and 2 with open-mouth laugh faces and head tilts at 23.36 s, a raised arm pointing up at the chain at 24.40 s, and a two-handed shrug at 25.76 s.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "During 'The others laughed at him. It's a bridge, they said. It's built to hold us.' (23.36-26.72 s), none of the soldiers in frame visibly laugh, point at the chains, or shrug; their faces remain flat or angry.",
+      "severity": "medium",
+      "time_s": 23.36
+    },
+    {
+      "id": "r2-4",
+      "category": "story",
+      "end_s": 4.3,
+      "fix": "Shift the sergeant 0.8 m further left at 3.00 s and widen the end framing slightly (fov 46) so the squad stepping onto the bridge planks in scattered strides is clearly visible to the right of the sergeant.",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "On 'but only on bridges' (3.30-4.30 s), the sergeant and notice board post block the red-coat squad behind them, hiding the soldiers breaking step onto the bridge.",
+      "severity": "medium",
+      "time_s": 3.3
+    },
+    {
+      "id": "r2-5",
+      "category": "picture",
+      "end_s": 46,
+      "fix": "Raise the swing set plinth 0.6 m higher or shift the swing set 1.8 m to the right of the x-ray bridge so both stay side-by-side without overlapping.",
+      "flight": "s4",
+      "previous_id": "r1-9",
+      "problem": "The glowing x-ray bridge cuts across the child and soldier directly behind it from 40.00 to 46.00 s.",
+      "severity": "low",
+      "time_s": 40
+    },
+    {
+      "id": "r2-6",
+      "category": "labels",
+      "end_s": 16.3,
+      "fix": "Move the 'RIVER IRWELL' pill anchor up to y=2.4 m beside the bridge rail at 12.50 s and the 'IN STEP' pill anchor above the front boots at 55% frame height.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The 'RIVER IRWELL' pill at 13.50-14.00 s and 'IN STEP' pill at 16.00 s sit low in the frame, right below the caption zone.",
+      "severity": "low",
+      "time_s": 13.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r1-1",
+      "note": "Notice board is fully inside the left edge from 0.00 to 1.50 s and completely readable.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-2",
+      "note": "Sergeant now faces three-quarter toward the camera from 2.00 to 4.00 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-3",
+      "note": "BREAK STEP disappears before ONLY ON BRIDGES appears at 3.50 s; no overlap.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-4",
+      "note": "Camera still stays behind the backs of identical shakos for 12 s (4.51-16.49 s) with no visible boots on 'in perfect step'.",
+      "status": "still"
+    },
+    {
+      "id": "r1-5",
+      "note": "Camera is now inside the near rail so hanger rods no longer cross faces, and the young soldier's grab at 33.00-33.50 s is unobstructed.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-6",
+      "note": "Camera pulls back wide from 29.50 to 32.00 s to show the heaving deck and column.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-7",
+      "note": "Dropped deck, falling soldiers, and white water splashes in the river are clearly visible at 38.00-39.00 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-8",
+      "note": "Camera swings to a three-quarter side view from 46.50 to 52.50 s, clearly showing the pusher, child, and growing swing arc.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-9",
+      "note": "Glowing x-ray bridge still cuts across the child and soldier behind it from 40.00 to 46.00 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-10",
+      "note": "Metronome ticks are now clearly audible in s4 under the narration.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-11",
+      "note": "Middle of the frame is still a blank green slope (53.00-54.50 s), men in water are clipped at the bottom, and the lieutenant is clipped at the top edge.",
+      "status": "still"
+    },
+    {
+      "id": "r1-12",
+      "note": "Red-coat soldiers are now visibly staggered and walking out of step; sergeant faces three-quarter rather than showing the back of his head.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "The British Army ordered its soldiers to stop marching in step, but only on bridges.",
+    "last_sentence_heard": "Walk badly, and the bridge stays up.",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1, showing the white-and-red notice board (BY ORDER / TROOPS WILL / BREAK STEP / ON ALL BRIDGES) on the left, the red-coated sergeant pointing left at it, cream bridge columns on the right, and caption 'The British Army'."
+  },
+  "summary": "Eight of twelve round-1 issues are fixed, including the s3 hanger rods, s3b river drop, and s4 swing angle. Three round-1 issues remain (s2 12-second shako backs, s5 blank green slope, s4 x-ray overlap) plus missing mockery acting in s3.",
+  "verdict": "fix"
+}

@@ -110,7 +110,7 @@ export function buildReveal() {
 
   const top = Y0 + 0.18 + AR + 2 * SP * 0.82;
   const shots = [{
-    name: 'reveal: aqua regia pulls the gold atoms off the surface into the liquid', from: CUT.s8, to: CUT.s9, in: 'flash', mood: STAGE, shadow: 8, hazeD: 0.01, band: 0.05,
+    name: 'reveal: aqua regia pulls the gold atoms off the surface into the liquid', from: CUT.s8, to: CUT.s9, in: 'push', mood: STAGE, shadow: 8, hazeD: 0.01, band: 0.05,
     T: [CUT.s8, W.aqua + 0.3, W.atoms + 0.2, W.hold, W.liquid + 0.3, W.gone + 0.2, W.stillThere + 0.2, CUT.s9],
     pos: [[0.6, 4.2, 10.5], [0.9, 3.4, 7.2], [1.4, 2.5, 3.6], [0.4, 2.45, 3.4], [-1.2, 2.8, 3.8], [-1.6, 3.1, 4.8], [-0.6, 3.6, 6.8], [0.2, 3.8, 7.6]],
     look: [[0, 2.6, 0], [0, 2.4, 0], [0, top - 0.05, 0], [0, top, 0], [0, 2.4, 0], [0, 2.2, 0], [0, 2.4, 0], [0, 2.5, 0]],

@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",
+    "@openrouter/sdk": "^1.5.144",
     "@remotion/cli": "^4.0.546",
     "mp4-muxer": "5",
     "react": "18",

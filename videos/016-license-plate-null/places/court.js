@@ -14,6 +14,7 @@ import { COP, OFFICIAL } from '../people.js';
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
+const fd = (P, L) => P.map((p, i) => Math.hypot(p[0] - L[i][0], p[1] - L[i][1], p[2] - L[i][2]));
 const between = (t, a, b) => t >= a && t < b;
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const smooth = (x) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
@@ -43,6 +44,8 @@ const memoTex = () => once('memo', () => canvasTex(512, 640, (c, w, h) => {
   c.strokeStyle = '#d23b32'; c.lineWidth = 7; c.beginPath(); c.ellipse(w / 2, 560, 180, 58, -0.04, 0, 6.283); c.stroke();
 }));
 
+const CT_POS = [[0.55, 1.9, 5.0], [0.55, 1.8, 3.6], [0.5, 1.7, 2.0], [0.42, 1.6, 1.1], [0.4, 1.55, 0.8]];
+const CT_LOOK = [[0.5, 1.2, -1.2], [0.45, 1.0, -0.9], [0.4, 0.95, -0.8], [0.25, 1.15, -1.7], [0.25, 1.15, -1.75]];
 export function buildCourt() {
   const g = new THREE.Group();
   const cast = makeCast(g);
@@ -154,15 +157,16 @@ export function buildCourt() {
   }
 
   const shots = [
-    { name: 'court: write NONE instead; let\'s hope nobody asks for NONE', from: CUT.s9, to: CUT.s10, in: 'flash', mood: COURT_MOOD, shadow: 8, hazeD: 0.012,
-      T: [CUT.s9, W.dmv2, W.none1 - 0.2, W.none1 + 0.6, W.sighed, W.hope + 0.3, CUT.s10],
-      pos: [[1.4, 1.7, 4.6], [1.5, 1.7, 3.9], [0.7, 1.7, 1.0], [0.55, 1.65, 0.8], [0.5, 1.55, 1.9], [0.35, 1.5, 2.4], [0.3, 1.5, 2.5]],
-      look: [[0.6, 1.5, -1.4], [0.95, 1.2, -0.7], [0.45, 0.9, -0.72], [0.4, 0.95, -0.8], [0.25, 1.3, -1.6], [0.25, 1.38, -1.75], [0.25, 1.38, -1.75]],
-      fov: [36, 34, 32, 32, 32, 31, 31], focus: [6.4, 5.0, 2.0, 1.75, 3.5, 4.1, 4.2], K: [50, 50, 40, 40, 50, 50, 50], band: 0.05 },
+    // ONE push down the room along the line to the desk: the officer walks in and lays the bulletin, the camera pushes on
+    // it for NONE, then on to the official behind it, who sighs (bulletin and face stand one behind the other)
+    { name: 'court: write NONE instead, hope nobody asks for NONE', from: CUT.s9, to: CUT.s10, in: 'cut', mood: COURT_MOOD, shadow: 8, hazeD: 0.012,
+      T: [CUT.s9, W.dmv2, W.none1 - 0.2, W.sighed, CUT.s10],
+      pos: CT_POS, look: CT_LOOK,
+      fov: [34, 33, 32, 32, 30], focus: fd(CT_POS, CT_LOOK), K: 50, pace: 'push', band: 0.05 },
   ];
   const labels = [
     ['2 YEARS IN', { at: [0.2, 2.3, -2.6], from: W.years - 0.1, to: W.police2, size: 0.05 }],
-    ['WRITE "NONE"', { at: [MEMO_DESK[0] - 0.05, MEMO_DESK[1] + 0.35, MEMO_DESK[2]], from: W.none1, to: W.official - 0.05, size: 0.056, icon: 'tick' }],
+    ['WRITE "NONE"', { at: [MEMO_DESK[0] - 0.05, MEMO_DESK[1] + 0.1, MEMO_DESK[2]], from: W.none1, to: W.official - 0.05, size: 0.056, icon: 'tick' }],
   ];
   const VIS = { official: [CUT.s9, CUT.s10], cop: [CUT.s9, CUT.s10] };
   return {

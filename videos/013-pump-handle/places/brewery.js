@@ -19,7 +19,7 @@ const BREW_LIGHT = {
   haze: '#9a8068', hazeD: 0.012, charTint: '#fff2dc', charShadow: [0.66, 0.62, 0.66], bloom: 0.68, exposure: 1.08, sat: 1.12,
 };
 const ZB = -5, X0 = -5, X1 = 5, H = 6;
-const ROW = [-1.2, -0.4, 0.4, 1.2]; // the four brewers behind the trestle
+const ROW = [-0.98, -0.33, 0.33, 0.98]; // the four brewers behind the trestle
 const RZ = -0.75;
 
 // The copper: a riveted copper vessel on a brick base, brass bands, a domed lid with a vent pipe, a gauge glass,
@@ -77,7 +77,9 @@ export function buildBrewery() {
   for (const y of [0.25, 0.95]) rack.add(M(rbox(3.4, 0.08, 0.12, 0.01), mapped(F.woodTex('#6a4a2a', 64), 0.8), { at: [0, y, -0.32] }), M(rbox(3.4, 0.08, 0.12, 0.01), mapped(F.woodTex('#6a4a2a', 65), 0.8), { at: [0, y, 0.32] }));
   for (let row = 0; row < 2; row++) for (let i = 0; i < 4; i++) { const b = lyingBarrel({ r: 0.32, h: 0.8, seed: 80 + i + row * 4, color: ['#9a6a3a', '#8a5a32'][(i + row) % 2] }); b.rotation.y = Math.PI / 2; at(b, -1.25 + i * 0.82, 0.3 + row * 0.7, 0.4); rack.add(b); }
   const chain = M(pipe([[0.5, H - 0.4, 0.5], [0.5, 2.6, 0.5]], 0.02, 6, 6), iron(0.4));
-  g.add(chain, M(new THREE.TorusGeometry(0.1, 0.025, 8, 16, Math.PI * 1.4), iron(0.4), { at: [0.5, 2.5, 0.5], rot: [0, 0, Math.PI] }));
+  const hook = M(new THREE.TorusGeometry(0.1, 0.025, 8, 16, Math.PI * 1.4), iron(0.4), { at: [0.5, 2.5, 0.5], rot: [0, 0, Math.PI] });
+  chain.userData.floats = hook.userData.floats = true; // hung from the beam
+  g.add(chain, hook);
   // malt sacks, standing casks, a cart, buckets, a scale
   const sack = (x, z, ry, c = '#c7b48a') => g.add(M(new THREE.SphereGeometry(0.35, 14, 10), matte(c, 0.95), { at: [x, 0.3, z], scale: [1, 0.85, 0.75], rot: [0, ry, 0.08] }));
   sack(-4.2, -1.0, 0.2); sack(-4.3, -0.3, 1.0, '#b8a478'); sack(-4.0, 0.4, 0.5); sack(-4.25, -0.65, 0.8, '#d0bc90');
@@ -91,7 +93,9 @@ export function buildBrewery() {
   cask.rotation.z = Math.PI / 2;
   cask.position.set(1.95 + 0.35, 1.1, RZ + 0.55);
   g.add(cask, M(rbox(0.5, 0.35, 0.5, 0.02), tw, { at: [2.3, 0.75 - 0.02, RZ + 0.55] }));
-  g.add(M(cyl(0.025, 0.12, 8), brass(0.15), { at: [1.92, 1.02, RZ + 0.55], rot: [0, 0, Math.PI / 2] }), M(rbox(0.04, 0.08, 0.02, 0.005), brass(0.15), { at: [1.86, 1.08, RZ + 0.55] }));
+  const spigot = [M(cyl(0.025, 0.12, 8), brass(0.15), { at: [1.92, 1.02, RZ + 0.55], rot: [0, 0, Math.PI / 2] }), M(rbox(0.04, 0.08, 0.02, 0.005), brass(0.15), { at: [1.86, 1.08, RZ + 0.55] })];
+  spigot.forEach((m) => { m.userData.floats = true; }); // fixed to the cask
+  g.add(...spigot);
   for (let i = 0; i < 3; i++) { const tk = tankard(); at(tk, -1.5 + i * 0.25, 0.755, RZ + 0.75); g.add(tk); }
   const bl = F.blob(4, 1.4, { opacity: 0.35 });
   bl.position.z = RZ + 0.55;
@@ -107,7 +111,7 @@ export function buildBrewery() {
     const lift = W.beer - 0.35 + i * 0.12;
     m.at(lift).reach([ROW[i] - 0.1, 1.28, RZ + 0.42], { hand: 'R', hold: 0.75, in: 0.25 }).lookAt([ROW[i] * 0.5, 1.6, 3.5], { dur: 1.6 });
     m.at(lift + 1.0).carry({ hand: 'R', carry: [0.4, -0.15, 0.6] });
-    m.at(W.notOne - 0.1 + i * 0.07).cheer(1.3);
+    m.at(W.notOne - 0.1 + i * 0.07).reach([ROW[i] * 1.05, 1.85, RZ + 0.25], { hand: 'R', hold: 1.0, in: 0.2 }).laugh(1.3); // the tankard raised; the feet stay on the floor
   });
   men[1].at(W.seventy - 0.5).laugh(1.0);
   men[2].at(W.seventy - 0.3).says(0.8);
@@ -117,12 +121,12 @@ export function buildBrewery() {
   w1.at(CUT.s6 - 0.2).walkTo([0.6, 0, -2.0], { speed: 1.1 }).then.walkTo([1.2, 0, -1.6], { speed: 1.0, yaw: 0.5 });
   w2.at(CUT.s6 + 0.3).hammer([2.2, 1.05, -2.25], { hits: 6, rate: 1.8, hand: 'R' }).lookAt([2.2, 1.0, -2.25], { dur: 3.4 });
   w2.at(W.notOne).lookAt(men[3], { dur: 1 }).face('happy');
-  const snow = add('snow', SNOW_IN, { at: [2.45, 0, 0.55], yaw: -0.55, face: 'calm' });
+  const snow = add('snow', SNOW_IN, { at: [1.35, 0, -1.1], yaw: -0.4, face: 'calm' });
   const list = listSheet();
   g.add(list);
   cast.attach(list, -10, snow.actor.sockets.handL, { pos: [0, 0.1, 0.03], rot: [-0.3, 0, 0] });
   snow.at(-1).carry({ hand: 'L', carry: [0.35, -0.2, 0.55] }).lookAt(men[3]);
-  snow.at(W.notOne - 0.2).write([2.32, 1.05, 0.95], { hand: 'R', dur: 1.0 }).lookAt([2.3, 1.0, 0.9], { dur: 1.0 });
+  snow.at(W.notOne - 0.2).write([1.3, 1.05, -0.6], { hand: 'R', dur: 1.0 }).lookAt([1.25, 1.0, -0.65], { dur: 1.0 });
   snow.at(W.died2 + 0.1).lookAt([1.6, 1.6, 3.5], { dur: 1.2 }).face('smug');
 
   // ---- effects: steam from the copper, froth flecks, glints ----
@@ -138,16 +142,17 @@ export function buildBrewery() {
   timed.push((t) => { steam.update(t); vent.update(t); fx.update(t); stars.update(t); });
 
   const shots = [{
+    // one push at the trestle from the door: the copper and the vats far left, the four brewers in the middle
     name: 'brewery: seventy men; beer, not water; not one died', from: CUT.s6, to: CUT.s7, in: 'whip', dir: -1, mood: BREW_LIGHT, shadow: 12, hazeD: 0.012,
     T: [CUT.s6, W.seventy, W.beer, W.notOne, CUT.s7],
-    pos: [[1.6, 3.1, 5.6], [0.9, 2.2, 4.8], [-0.5, 1.75, 3.7], [0.75, 1.75, 3.8], [1.5, 1.75, 4.0]],
-    look: [[-0.6, 1.5, -1.8], [-0.2, 1.25, -0.8], [-0.8, 1.25, -0.75], [0.8, 1.25, -0.65], [1.6, 1.2, -0.2]],
-    fov: [34, 33, 32, 32, 32], focus: [8.4, 6.0, 4.5, 4.5, 4.3], K: [44, 50, 56, 56, 56], band: 0.06,
+    pos: [[1.3, 3.2, 8.2], [0.7, 2.3, 6.6], [0.35, 1.8, 5.5], [0.2, 1.7, 5.0], [0.2, 1.7, 4.8]],
+    look: [[-0.6, 1.5, -1.8], [-0.2, 1.35, -1.1], [0.2, 1.3, -0.8], [0.3, 1.3, -0.7], [0.3, 1.3, -0.6]],
+    fov: [38, 42, 46, 48, 48], focus: [10.5, 8.0, 6.3, 5.7, 5.4], K: [44, 50, 54, 56, 56], pace: 'push', band: 0.06,
   }];
   const labels = [
     ['70+ WORKERS', { at: [0, 2.45, RZ], from: W.seventy - 0.1, to: W.beer - 0.15, size: 0.055 }],
-    ['BEER, NOT WATER', { at: [-0.8, 2.25, RZ], from: W.beer, to: W.notOne - 0.1, size: 0.05, icon: 'tick' }],
-    ['0 DIED', { at: [0.8, 2.3, RZ], from: W.notOne + 0.2, to: CUT.s7 - 0.03, size: 0.07, icon: 'tick' }],
+    ['BEER, NOT WATER', { at: [-0.3, 2.25, RZ], from: W.beer, to: W.notOne - 0.1, size: 0.05, icon: 'tick' }],
+    ['0 DIED', { at: [0.3, 2.3, RZ], from: W.notOne + 0.2, to: CUT.s7 - 0.03, size: 0.07, icon: 'tick' }],
   ];
   return {
     g, cast, shots, labels,

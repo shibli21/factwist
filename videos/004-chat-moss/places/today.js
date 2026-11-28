@@ -12,7 +12,7 @@ import timing from '../timing.json';
 
 const { W, CUT } = timing;
 const SUN = sunAt({ ...MOOD.DAY, exposure: 0.9, sat: 1.15 }, 130, 30);
-const V = 13, PASS = 58.55; // the nose passes x = 0 at PASS
+const V = 13, PASS = 58.53; // the nose passes x = 0 at PASS
 export const noseX = (t) => V * (t - PASS);
 const CAR_L = 9.2;
 
@@ -93,7 +93,7 @@ export function buildToday() {
   walker.at(W.hold - 0.3).lookAt([-1.2, 0.2, 9.0], { dur: 0.7 }).face('wide');
   // waves at the cars still coming past (towards camera-left), so the face stays on the camera side
   walker.at(W.carries - 0.3).lookAt([-6, 2.0, 4.5], { dur: 2 }).wave({ hand: 'R', dur: 1.6 }).face('happy');
-  const stars = glint([{ at: (t) => [noseX(t) + 0.25, RAIL_Y + 1.35, 0.75], size: 1.0, t0: 56.2, every: 1.6 }]);
+  const stars = glint([{ at: (t) => [noseX(t) + 0.25, RAIL_Y + 1.35, 0.75], size: 1.0, t0: 56.24, every: 1.6 }]);
   g.add(stars.g);
   timed.push((t) => stars.update(t));
   const shots = [
@@ -103,7 +103,7 @@ export function buildToday() {
       // aims keep the walker just right of centre, so the cars sweep past behind him on "trains"
       pos: [[-5.6, 1.25, 10.8], [-4.6, 1.4, 10.8], [-4.0, 1.6, 11.0], [-3.6, 1.8, 11.2]],
       look: [[-0.17, 1.4, 6.38], [0.51, 1.2, 6.01], [0.77, 1.5, 5.88], [0.9, 1.7, 5.83]],
-      fov: [30, 29, 30, 32], focusOn: [1.8, 1.4, 5.4], K: 70, band: 0.04 },
+      fov: [30, 29, 30, 32], focusOn: [1.8, 1.4, 5.4], K: 70, pace: 'push', band: 0.04 },
   ];
   const labels = [
     ['NEARLY 200 YEARS LATER', { at: [1.6, 3.4, 4.0], from: W.n200, to: W.hold - 0.3, size: 0.048 }],

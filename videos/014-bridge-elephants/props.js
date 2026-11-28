@@ -31,7 +31,7 @@ export function castCrowd(cast, name, spots, { seed = 1, face = 'calm', look = t
   return spots.map(([x, y, z, yaw], i) => cast.add(`${name}${i}`, makeStickman(look(i, seed)), { at: [x, y, z], yaw, face, seed: i * 3.7 + seed }));
 }
 // a distant crowd: many tiny two-tone figures in one instanced mesh each for bodies, heads and hats
-export function farCrowd(spots, { seed = 1, scale = 1 } = {}) {
+export function farCrowd(spots, { seed = 1, scale = 1, mood = 'happy' } = {}) {
   const g = new THREE.Group(), r = rng(seed), col = new THREE.Color();
   const body = new THREE.InstancedMesh(lathe([[0, 0], [0.17, 0], [0.22, 0.12], [0.23, 0.32], [0.2, 0.46], [0.13, 0.52], [0, 0.54]], 10), matte('#ffffff', 0.85), spots.length);
   const legs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 0.6, 0.1), matte('#2a2430', 0.9), spots.length);
@@ -40,7 +40,11 @@ export function farCrowd(spots, { seed = 1, scale = 1 } = {}) {
     c.fillStyle = '#f6efe4'; c.fillRect(0, 0, w, h);
     c.fillStyle = '#130c10';
     for (const dx of [-15, 15]) { c.beginPath(); c.ellipse(w * 0.25 + dx, h * 0.45, 5.5, 9, 0, 0, TAU); c.fill(); }
-    c.lineWidth = 5; c.strokeStyle = '#130c10'; c.beginPath(); c.arc(w * 0.25, h * 0.56, 12, 0.35, Math.PI - 0.35); c.stroke();
+    c.lineWidth = 5; c.strokeStyle = '#130c10'; c.beginPath();
+    if (mood === 'worried') {   // wide eyes, slanted brows, a small frown
+      for (const dx of [-15, 15]) { c.beginPath(); c.moveTo(w * 0.25 + dx * 1.5, h * (dx < 0 ? 0.2 : 0.14)); c.lineTo(w * 0.25 + dx * 0.5, h * (dx < 0 ? 0.14 : 0.2)); c.stroke(); }
+      c.beginPath(); c.arc(w * 0.25, h * 0.7, 11, Math.PI + 0.35, 2 * Math.PI - 0.35); c.stroke();
+    } else c.arc(w * 0.25, h * 0.56, 12, 0.35, Math.PI - 0.35), c.stroke();
   });
   const head = new THREE.InstancedMesh(new THREE.SphereGeometry(0.29, 14, 10), mapped(faceTex, 0.8), spots.length);
   const hat = new THREE.InstancedMesh(cyl(0.22, 0.26, 10), matte('#ffffff', 0.85), spots.length);

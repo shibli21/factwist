@@ -91,7 +91,7 @@ export function buildMill() {
     for (const xx of [-0.7, 0, 0.7]) g.add(box(x + xx - 0.03, x + xx + 0.03, 1.9, 4.7, ZB, ZB + 0.06, iron(0.5)));
     for (const yy of [2.6, 3.3, 4.0, 4.7]) g.add(box(x - 0.7, x + 0.7, yy - 0.025, yy + 0.025, ZB, ZB + 0.06, iron(0.5)));
   }
-  const board = M(new THREE.PlaneGeometry(3.4, 0.8), mapped(signTex(['YORKSHIRE MILL'], { w: 1024, h: 240, bg: '#1d3a2c', fg: '#f2d27a', border: '#f2d27a' }), 0.5), { at: [-1.85, 5.2, ZB + 0.06], cast: false });
+  const board = M(new THREE.PlaneGeometry(3.4, 0.8), mapped(signTex(['YORKSHIRE MILL'], { w: 1024, h: 240, bg: '#1d3a2c', fg: '#f2d27a', border: '#f2d27a' }), 0.5), { at: [1.0, 4.6, ZB + 0.06], cast: false });
   g.add(board);
   // cast iron columns, an overhead line shaft with pulleys and belts down to the frames and the flywheel
   for (const x of [-6.5, -3.4, -0.3, 4.9]) for (const z of [-3.9, 1.2]) g.add(at(G(M(cyl(0.1, 4.6, 12), paint('#3a4a5a', { roughness: 0.4 }), { at: [0, 2.3, 0] }), M(cyl(0.2, 0.1, 16), paint('#3a4a5a'), { at: [0, 0.05, 0] }), M(cyl(0.18, 0.12, 16), brass(0.3), { at: [0, 4.55, 0] })), x, 0, z));
@@ -103,7 +103,7 @@ export function buildMill() {
   g.add(M(pipe([[FLY.x, 4.3, -1.5], [FLY.x + FLY.r * 0.4, 3.0, -1.1], [FLY.x + FLY.r * 0.98, FLY.y + 0.3, FLY.z]], 0.04, 6, 10), belt, { cast: false }));
   // two spinning frames, and the flywheel
   const frames = [spinningFrame(6.4, 1), spinningFrame(6.4, 2)];
-  at(frames[0], -3.2, 0, -1.5); at(frames[1], -2.8, 0, -3.2);
+  at(frames[0], -2.4, 0, -1.5); at(frames[1], -2.8, 0, -3.2);
   g.add(...frames);
   const fw = flywheel(FLY.r);
   fw.position.set(FLY.x, FLY.y, FLY.z);
@@ -136,29 +136,28 @@ export function buildMill() {
 
   // ---- people ----
   const JAG = { costume: { kind: 'suit', jacket: '#7a5234', tie: '#2e5f8a', shirt: '#f4efe2' }, hair: 'side', moustache: true, hairColor: '#6a4a30' };
-  const jag = cast.add('jagger', makeStickman(JAG), { at: [-1.4, 0, -0.55], yaw: 0.3, face: 'calm' });
-  const w1 = cast.add('w1', makeStickman({ costume: { kind: 'overalls', denim: '#6a5a8a', shirt: '#efe2c8' }, hair: 'bun', hairColor: '#7a4a2a' }), { at: [-4.6, 0, -0.75], yaw: 0.15, face: 'calm' });
-  const w2 = cast.add('w2', makeStickman({ costume: { kind: 'overalls', denim: '#3f6fb0', kerchief: '#c44140' }, hat: 'cap', hatOpt: { color: '#5a4a3a' }, hairColor: '#3a2a20' }), { at: [-5.5, 0, -2.45], yaw: Math.PI / 2, face: 'calm' });
+  const jag = cast.add('jagger', makeStickman(JAG), { at: [0.9, 0, -0.55], yaw: 0.3, face: 'calm' });
+  const w1 = cast.add('w1', makeStickman({ costume: { kind: 'overalls', denim: '#6a5a8a', shirt: '#efe2c8' }, hair: 'bun', hairColor: '#7a4a2a' }), { at: [-3.4, 0, -0.75], yaw: 0.15, face: 'calm' });
+  const w2 = cast.add('w2', makeStickman({ costume: { kind: 'overalls', denim: '#3f6fb0', kerchief: '#c44140' }, hat: 'cap', hatOpt: { color: '#5a4a3a' }, hairColor: '#3a2a20' }), { at: [-1.6, 0, -2.4], yaw: 0.15, face: 'calm' });
   // Jagger: hand on a spindle, turns to us and shakes his head on "no gambler", walks to the flywheel and points
-  jag.at(CUT.s2).reach([-1.45, 1.1, -1.32], { hand: 'R', hold: 1.0 }).lookAt([-1.45, 1.1, -1.3], { dur: 0.9 });
+  jag.at(CUT.s2).reach([0.75, 1.1, -1.32], { hand: 'R', hold: 1.0 }).lookAt([0.75, 1.1, -1.3], { dur: 0.9 });
   jag.at(W.joseph - 0.2).lookAt([-0.9, 1.8, 5], { dur: 1.6 }).face('smug');
   jag.at(W.gambler - 0.25).shakeHead(2);
-  const T_AT = jag.at(W.machines - 0.3).walkTo([0.3, 0, 0.55], { speed: 1.4 }).then.walkTo([1.2, 0, -0.05], { speed: 1.4, yaw: 0.45 }).then.t;
+  const T_AT = jag.at(W.machines - 0.3).walkTo([1.0, 0, 0.3], { speed: 1.4, yaw: 0.45 }).then.t;
   jag.at(W.machines).lookAt(frames[0], { dur: 1.2 }).face('calm');
   jag.at(T_AT - 0.2).lookAt([FLY.x - 0.6, FLY.y + 0.5, FLY.z + 1.2], { dur: 1.2 }).face('think');
   jag.at(W.spinning - 0.2).lookAt([2.2, 1.9, 6.8], { dur: 1.6 });
   jag.at(W.spinning - 0.35).point([FLY.x - FLY.r * 0.5, FLY.y + 0.9, FLY.z + 0.1], { hand: 'L', hold: 1.6 });
   jag.at(W.perfect - 0.15).face('smug');
   // workers mind the frames
-  w1.at(CUT.s2).reach([-4.6, 1.05, -1.32], { hand: 'R', hold: 1.4 }).lookAt([-4.6, 1.05, -1.3], { dur: 2 });
-  w1.at(W.machines - 0.2).walkTo([-3.2, 0, -0.75], { speed: 1.0, yaw: 0.1 }).then.reach([-3.2, 1.05, -1.32], { hand: 'L', hold: 2 });
-  w2.at(CUT.s2).walkTo([-1.0, 0, -2.45], { speed: 0.8 });
+  w1.at(CUT.s2).reach([-3.4, 1.05, -1.32], { hand: 'R', hold: 1.4 }).lookAt([-3.4, 1.05, -1.3], { dur: 2 });
+  w1.at(W.machines - 0.2).walkTo([-2.3, 0, -0.75], { speed: 1.0, yaw: 0.1 }).then.reach([-2.3, 1.05, -1.32], { hand: 'L', hold: 2 });
   w2.at(W.yorkshire).lookAt(jag, { dur: 2 }).nod(1);
 
   // ---- motion: the flywheel turns and wobbles, the line shaft and gears turn, a little lint drifts ----
   const lint = smoke({ at: [-2.5, 1.6, -1.6], rate: 3, life: 5, rise: 0.15, drift: [0.12, 0.05], size: [0.04, 0.16], color: '#fbf6ea', opacity: 0.4, soft: true, seed: 2 });
   g.add(lint.g);
-  const stars = glint([{ at: [FLY.x, FLY.y, FLY.z + 0.16], size: 0.5, t0: W.perfect - 0.05 }, { at: [-1.85, 5.2, ZB + 0.2], size: 0.6, t0: W.yorkshire + 0.2 }]);
+  const stars = glint([{ at: [FLY.x, FLY.y, FLY.z + 0.16], size: 0.5, t0: W.perfect - 0.05 }, { at: [1.0, 4.6, ZB + 0.2], size: 0.6, t0: W.yorkshire + 0.2 }]);
   g.add(stars.g);
   function update(t) {
     const wh = fw.userData.wheel, a = t * 2.4;
@@ -168,16 +167,22 @@ export function buildMill() {
     lint.update(t); stars.update(t);
     cast.update(t);
   }
+  // Depth plan (ricks-camera): the camera stands in front and pushes along z: Jagger and the spinning frame near, the board
+  // and the flywheel behind. It rises to the board on "mills" (a tilt of about 15 degrees a second, no sideways move), comes
+  // back down and ends on Jagger by the flywheel. He crosses the frame on "machines"; the camera does not chase him.
   const shots = [{
-    name: 'mill: no gambler, the machines, no spinning wheel is perfect', from: CUT.s2, to: CUT.s3, in: 'flash', mood: sunAt(MOOD.GOLDEN, -20, 42), shadow: 14, hazeD: 0.008,
+    name: 'mill: no gambler, the machines, no spinning wheel is perfect', from: CUT.s2, to: CUT.s3, in: 'cut', mood: sunAt(MOOD.GOLDEN, -20, 42), shadow: 14, hazeD: 0.008, pace: 'push',
     T: [CUT.s2, W.gambler, W.machines + 0.2, W.mills, W.knew, W.perfect, CUT.s3],
-    pos: [[-2.5, 2.0, 5.6], [-2.0, 1.95, 5.4], [-1.2, 3.0, 6.2], [-0.4, 3.4, 6.4], [2.0, 2.2, 6.9], [2.2, 2.1, 6.6], [2.3, 2.1, 6.4]],
-    look: [[-1.4, 1.35, -0.6], [-1.3, 1.35, -0.6], [-2.8, 1.4, -2.0], [-1.85, 3.8, -4.6], [1.8, 1.5, -0.3], [1.85, 1.5, -0.35], [1.9, 1.5, -0.35]],
-    fov: [34, 34, 40, 40, 36, 36, 35], focus: [6.3, 6.1, 9.0, 11.0, 7.3, 7.0, 6.8], K: [50, 50, 70, 70, 55, 55, 55], band: 0.04,
+    pos: [[1.0, 2.2, 9.0], [1.0, 2.15, 8.6], [1.1, 2.1, 8.1], [1.2, 2.05, 7.5], [1.5, 1.95, 6.0], [1.8, 1.85, 4.6], [1.9, 1.85, 3.9]],
+    look: [[0.9, 2.4, -0.6], [0.9, 2.35, -0.6], [0.9, 2.3, -0.6], [1.0, 2.3, -0.7], [1.3, 1.9, -0.6], [1.5, 1.6, -0.5], [1.6, 1.55, -0.5]],
+    fov: [44, 44, 43, 42, 38, 36, 35], focus: [9.6, 9.2, 8.7, 8.1, 6.6, 5.2, 4.5], K: [60, 60, 60, 60, 55, 55, 55], band: 0.04,
   }];
+
+
+
   const labels = [
-    ['JOSEPH JAGGER', { at: [-1.4, 2.35, -0.55], from: W.joseph, to: W.machines - 0.2, size: 0.055 }],
-    ['NEVER PERFECT', { at: [FLY.x - 0.35, FLY.y + 1.0, FLY.z + 0.3], from: W.perfect - 0.1, to: CUT.s3 - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
+    ['JOSEPH JAGGER', { at: [0.9, 2.35, -0.55], from: W.joseph, to: W.machines - 0.2, size: 0.055 }],
+    ['NEVER PERFECT', { at: [FLY.x - 0.35, FLY.y + 0.85, FLY.z + 0.3], from: W.perfect - 0.6, to: CUT.s3 - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
   ];
   return { g, cast, shots, labels, update };
 }

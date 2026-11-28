@@ -1,0 +1,196 @@
+{
+  "video": "016-license-plate-null",
+  "round": 3,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 87,
+  "attempt": 1,
+  "audio_notes": "Fast, clear narration with crisp SFX (screwdriver, pen, whip swishes, bonnet thuds, typewriter, stamp) and a steady suspense music bed that fades cleanly at 59 s. Only flaw: 'Barbour' is pronounced 'Barber' at 6.0 s and 'Bar-wer' at 56.3 s.",
+  "flights": [
+    {
+      "enhancements": [
+        "Replace the grey jagged rubble chunks on the concrete driveway with clean expansion joints and subtle oil/leaf specks.",
+        "Add a tiny glinting sun highlight on the chrome bumper as Barbour nods on 'got it'."
+      ],
+      "flight": "s1",
+      "note": "Strong hook on the NO PLATE close-up and proud nod, with minor grey rubble clutter on the driveway.",
+      "scene_prompt": "Start tight at 0.00 s on the rear California NO PLATE plate of the glossy orange Datsun on a clean suburban concrete driveway with expansion joints (no grey rubble chunks). Barbour kneels on the left in his blue shirt, turning the red-handled screwdriver three times (0.35, 0.75, 1.15 s). Push smoothly back and slightly up from 1.2 s so Barbour stands on the left, puts his hands on his hips, and nods smugly at 3.2 s on 'got it', with the house porch and warm golden sun behind him. Include crisp screwdriver clicks and a subtle metallic glint on the plate.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Keep the parking-lot Datsun clearly framed through the glass doors as Barbour walks in.",
+        "Add a subtle rubber-stamp thump SFX when the clerk hands over the plate."
+      ],
+      "flight": "s2",
+      "note": "Good pacing and readable form writing, but Barbour's face is clipped at the top-left edge during 10.5-13.0 s and 'Barbour' is mispronounced as 'Barber'.",
+      "scene_prompt": "Cut cleanly into the sunny Los Angeles DMV Field Office at 4.22 s from behind the counter, looking toward the glass entrance doors with the orange Datsun parked in the lot outside. Barbour walks in smiling (`SPRING 1979`, `ROBERT BARBOUR`) and steps up to window 3. As the camera dips over the personalized plate application form at 9.8-13.5 s, pull back 0.4 m and aim higher so Barbour's full head and expression stay completely inside the top-left frame while he writes SAILING, BOATING, pauses (`NO 3RD CHOICE`), and writes NO PLATE. Rise back over the counter at 13.8 s as the clerk hands him the plate and he holds it up beaming with the yellow text above the 69% caption line.",
+      "score": 3
+    },
+    {
+      "enhancements": [],
+      "flight": "s3",
+      "note": "Clear acting, well-timed labels, and lively mail-sack spill on 'dozens' and 'hundreds'.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Tilt down slightly at 25.0-25.6 s so Barbour's stamped letter on the counter is fully visible above the caption zone before pushing to the clerk's shrug."
+      ],
+      "flight": "s4",
+      "note": "Punchy clerk shrug, though Barbour's letter at the bottom edge is barely visible.",
+      "scene_prompt": "Whip-pan from s3 onto the DMV counter at 24.96 s, framing Barbour's stamped letter clearly in the lower-middle third above the 69% caption zone on 'He wrote to the DMV'. Push smoothly up to the clerk's face at 25.8 s as she looks up from the letter, raises her eyebrows, and shrugs on 'Just change your plates' at 26.7 s, with window 3 and the DMV wall sign behind her.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s5",
+      "note": "Crosswalk framing now holds the front NO PLATE plate, NO PLATE?! pill, and stranger pounding the bonnet cleanly together.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s6",
+      "note": "Great climb over the 2,500-notice mountain with readable vehicle notices down to Barbour typing on the porch.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a soft pen-scratch SFX while the officer fills in the plate box at 43.5-44.5 s."
+      ],
+      "flight": "s7",
+      "note": "Officer and plateless sedan read well until 44.5 s, then the windscreen ticket at 45.5 s is completely washed out by the early white flash.",
+      "scene_prompt": "Whip-pan at 40.98 s onto a plateless white sedan parked at an expired meter on a sunny street. The mustachioed officer walks up from the sidewalk, points at the empty plate bracket (`NO PLATE ON CAR`) at 43.0 s, writes in his ticket book, and steps forward to slap the parking ticket onto the sedan's windscreen. Frame the windscreen ticket clearly from 45.0 to 45.80 s so LICENSE NO. NO PLATE and the `PLATE BOX` pill are crisp and readable before the single white flash begins at 45.80 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Slow the 46.7-47.5 s lateral pan slightly so the ticket sliding into the 1970s computer console reads more clearly before sweeping the x-ray cars."
+      ],
+      "flight": "s8",
+      "note": "Strong dark showroom reveal, with minor label/caption overlap on UNPAID (46.5 s) and 1 MATCH near the top edge (49.5 s).",
+      "scene_prompt": "Flash in at 45.86 s onto the giant PARKING TICKET on its stand in the dark navy showroom, raised 0.2 m so the red UNPAID stamp slams cleanly above the 69% caption zone at 46.5 s (`UNPAID`). Glide smoothly across as the ticket feeds into the 1970s tape-reel computer, then sweep over the 15 toy cars as the cyan scan beam highlights the solid orange Datsun (`SEARCH: NO PLATE`). Land on the Datsun inside its gold ring at 49.0-50.5 s with `1 MATCH` lowered 180 px below the top frame edge and `HIS` clearly framed.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s9",
+      "note": "Court official's face, sweat drop, and WRITE 'NONE' bulletin now sit cleanly above the captions.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Remove the grey rubble scatter on the driveway so the final pull-back looks clean."
+      ],
+      "flight": "s10",
+      "note": "Warm closing callback polishing the plate and waving, with minor driveway rubble scatter.",
+      "scene_prompt": "Whip-pan at 56.59 s to the clean concrete driveway (no grey rubble chunks) where Barbour bends over polishing the rear NO PLATE plate of his orange Datsun with a yellow cloth. As he finishes, he stands, turns to camera, smiles, and waves on 'The DMV changed instead' while the camera pulls back and rises smoothly over the driveway and golden-lit house as the music fades out in the final second.",
+      "score": 4
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s8",
+      "idea": "Add subtle glowing data-pulse particles moving from the computer console into the cyan scan beam as it sweeps the 15 cars."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r3-1",
+      "category": "narration",
+      "end_s": 56.8,
+      "fix": "Re-synthesize or patch the pronunciation of 'Barbour' at 6.0 s and 56.3 s to say 'BAR-ber' (not 'Barber' or 'Bar-wer').",
+      "flight": "s2",
+      "previous_id": "r2-1",
+      "problem": "\"Barbour\" is mispronounced as \"Barber\" at 6.0 s and swallowed as \"Bar-wer\" at 56.3 s.",
+      "severity": "medium",
+      "time_s": 6
+    },
+    {
+      "id": "r3-2",
+      "category": "picture",
+      "end_s": 45.8,
+      "fix": "Delay the white flash onset to 45.80 s and frame the sedan windscreen cleanly at 45.10-45.75 s so the ticket's LICENSE NO. NO PLATE text and PLATE BOX pill are sharp and readable.",
+      "flight": "s7",
+      "previous_id": "r2-4",
+      "problem": "The officer's head is clipped by the left frame edge at 44.5-45.0 s and the windscreen ticket at 45.5 s is washed out by the white flash.",
+      "severity": "medium",
+      "time_s": 44.5
+    },
+    {
+      "id": "r3-3",
+      "category": "picture",
+      "end_s": 4.2,
+      "fix": "Remove or scale down the grey jagged rubble chunks on the concrete driveway in s1 (0.0-4.2 s) and s10 (56.6-59.5 s).",
+      "flight": "s1",
+      "previous_id": "r2-6",
+      "problem": "Grey jagged rubble chunks are scattered across the concrete driveway in s1 (0.0-4.2 s) and s10 (56.6-59.5 s).",
+      "severity": "low",
+      "time_s": 0
+    },
+    {
+      "id": "r3-4",
+      "category": "picture",
+      "end_s": 13,
+      "fix": "Pull the s2 camera back 0.4 m and aim 0.15 m higher/left during 10.0-13.5 s so Barbour's full head remains inside the top-left frame above the DMV form.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "Barbour's face is clipped off at the top-left edge of the frame while he writes on the DMV form from 10.5 to 13.0 s.",
+      "severity": "medium",
+      "time_s": 10.5
+    },
+    {
+      "id": "r3-5",
+      "category": "labels",
+      "end_s": 50,
+      "fix": "Lower the 1 MATCH pill anchor by 180 px at 49.0-50.0 s so it clears the top edge, and raise the giant ticket 0.2 m in s8 so the UNPAID stamp sits above the 69% caption zone at 46.5 s.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "The 1 MATCH pill touches the top frame edge at 49.5-50.0 s and the red UNPAID stamp is partially covered by captions at 46.5 s.",
+      "severity": "low",
+      "time_s": 49.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r2-1",
+      "note": "Still says 'Barber' at 6.0 s and 'Bar-wer' at 56.3 s (narration was locked).",
+      "status": "still"
+    },
+    {
+      "id": "r2-2",
+      "note": "Held plate raised so NO PLATE sits cleanly above the captions at 15.0-15.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-3",
+      "note": "Crosswalk framing now keeps the front plate, NO PLATE?! pill, and pounding stranger all inside the frame.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-4",
+      "note": "Officer's head is now inside the frame at 44.5-45.0 s, but the windscreen ticket at 45.5 s is still completely washed out by the white flash.",
+      "status": "still"
+    },
+    {
+      "id": "r2-5",
+      "note": "Court official's face now sits cleanly above the captions at 54.0-56.3 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-6",
+      "note": "Grey rubble chunks are still scattered on the driveway in s1 and s10.",
+      "status": "still"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "He asked California for a license plate that said no plate, and got it.",
+    "last_sentence_heard": "The DMV changed instead.",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1; close-up of the orange Datsun rear showing DATSUN, tail lights, chrome bumper, California NO PLATE license plate, red screwdriver handle on the left, and caption 'He asked' 69% down."
+  },
+  "summary": "Strong pacing, acting, and audio mix, with r2-2, r2-3, and r2-5 fixed. Three medium issues remain: Barbour's mispronunciation (r2-1), the washed-out windscreen ticket at 45.5 s (r2-4), and Barbour's clipped face at 10.5-13.0 s.",
+  "verdict": "fix"
+}

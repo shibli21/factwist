@@ -21,8 +21,8 @@ const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 const BOARD_MOOD = { ...OFFICE_MOOD, sunDir: dir(155, 24), sunI: 3.8 };
 const X0 = -4, X1 = 4, ZB = -3.2, ZF = 6, H = 3.3, WT = 0.24;
 const TOP = 0.82;
-const MODEL = { x: -0.62, z: 0.05, s: 0.0135 };
-const PLATE = [0.98, TOP + 0.002, -0.05];
+const MODEL = { x: -0.3, z: 0.05, s: 0.0135 };
+const PLATE = [0.32, TOP + 0.002, -0.05];
 export const ARCH = { costume: { kind: 'suit', jacket: '#4a4a52', tie: '#2b4d8c', square: '#f6f1e6' }, hair: 'side', hairColor: '#6a6460', glasses: true, moustache: true };
 const MAN1 = { costume: { kind: 'suit', jacket: '#2f3a52', tie: '#c44140' }, hair: 'short', hairColor: '#3a2a20', moustache: true };
 const MAN2 = { costume: { kind: 'suit', jacket: '#5a4a3c', tie: '#f0b83a' }, hair: 'bald' };
@@ -147,9 +147,9 @@ export function buildBoardroom() {
 
   // ---- people ----
   const add = (name, look, o) => cast.add(name, makeStickman(look), o);
-  const arch = add('arch', ARCH, { at: [-0.62, 0, -0.85], yaw: 0.1, face: 'calm' });
-  const m1 = add('m1', MAN1, { at: [0.98, 0, -0.95], yaw: 0, face: 'smug' });
-  const m2 = add('m2', MAN2, { at: [0.28, 0, -0.95], yaw: 0.15, face: 'stern' });
+  const arch = add('arch', ARCH, { at: [-0.3, 0, -0.85], yaw: 0.1, face: 'calm' });
+  const m1 = add('m1', MAN1, { at: [0.32, 0, -0.95], yaw: 0, face: 'smug' });
+  const m2 = add('m2', MAN2, { at: [0.98, 0, -0.95], yaw: 0.15, face: 'stern' });
   const m3 = add('m3', MAN3, { at: [1.88, 0, 0.1], yaw: -Math.PI / 2, face: 'calm' });
   m1.at(-5).sit({ seat: 0.52, lean: 0.08 }); m2.at(-5).sit({ seat: 0.52, lean: 0.05 }); m3.at(-5).sit({ seat: 0.52, lean: 0.05 });
   m1.at(-5).lookAt(arch); m2.at(-5).lookAt(arch); m3.at(-5).lookAt(arch);
@@ -195,12 +195,14 @@ export function buildBoardroom() {
   update(0);
 
   const shots = [
-    { name: 'boardroom: the architect turns it around; the managers laugh', from: CUT.s3, to: CUT.s4, in: 'whip', dir: 1, mood: BOARD_MOOD, shadow: 7, hazeD: 0.014,
+    // ONE push down the table (x about 0): the architect and the model, then both managers, then the plate; the plate and
+    // its manager were moved onto the line of the lens (x 0.32) beside the architect, so nothing needs a swing
+    { name: 'boardroom: the architect turns it around; the managers laugh; a plate', from: CUT.s3, to: CUT.s4, in: 'whip', dir: 1, mood: BOARD_MOOD, shadow: 7, hazeD: 0.014,
       T: [CUT.s3, W.kurt, W.strange, W.turn, W.around + 0.4, W.laughed + 0.2, W.spin, W.plate, CUT.s4],
-      pos: [[0.9, 2.4, 3.9], [-0.2, 1.5, 2.3], [-0.05, 1.5, 2.4], [-0.5, 2.0, 2.2], [-0.45, 1.95, 2.3], [0.95, 1.55, 2.9], [1.25, 1.35, 1.6], [1.3, 1.3, 1.35], [1.25, 1.32, 1.3]],
-      look: [[-0.3, 0.95, -0.3], [-0.6, 1.2, -0.85], [-0.6, 1.2, -0.85], [-0.62, 1.05, -0.4], [-0.6, 1.05, -0.4], [0.95, 1.1, -0.6], [0.95, 1.0, -0.4], [0.98, 0.98, -0.3], [0.98, 0.98, -0.3]],
-      fov: [40, 34, 34, 36, 36, 40, 34, 32, 32], focus: [4.6, 3.2, 3.3, 3.25, 3.35, 3.4, 2.1, 1.8, 1.75], K: [40, 46, 46, 60, 60, 40, 50, 56, 56], band: 0.03 },
+      pos: [[-0.2, 1.57, 4.2], [-0.2, 1.54, 3.8], [-0.2, 1.51, 3.4], [-0.2, 1.49, 3.1], [-0.2, 1.49, 3.0], [0.1, 1.48, 2.9], [0.42, 1.46, 2.7], [0.42, 1.46, 2.6], [0.42, 1.45, 2.55]],
+      look: [[-0.3, 1.1, -0.6], [-0.3, 1.15, -0.6], [-0.3, 1.15, -0.6], [-0.3, 1.1, -0.5], [-0.3, 1.1, -0.5], [0.0, 1.2, -0.8], [0.32, 1.05, -0.45], [0.32, 1.05, -0.45], [0.32, 1.05, -0.45]],
+      fov: [52, 50, 48, 48, 48, 50, 48, 48, 48], focus: [4.82, 4.42, 4.02, 3.62, 3.52, 3.71, 3.18, 3.08, 3.03], K: [40, 46, 46, 60, 60, 50, 56, 56, 56], pace: 'push', band: 0.03 },
   ];
-  const labels = [['KURT VONNEGUT SR.', { at: [-0.62, 1.95, -0.85], from: W.kurt, to: W.dont - 0.2, size: 0.05 }]];
+  const labels = [['KURT VONNEGUT SR.', { at: [-0.3, 1.95, -0.85], from: W.kurt, to: W.dont - 0.2, size: 0.05 }]];
   return { g, cast, shots, labels, update };
 }

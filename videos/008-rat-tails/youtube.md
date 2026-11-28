@@ -1,7 +1,6 @@
 # YouTube upload: 008-rat-tails
 
-Files: `out/final.mp4` (1080x1920, 30 fps, 62.1 s, burned-in captions; made by the central render of this Glossy Toy
-remake), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 62.0 s, burned-in captions), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (32 characters)
 
@@ -40,8 +39,9 @@ the city that paid for dead rats, great hanoi rat hunt, hanoi rat massacre, hano
 - Visibility: not uploaded yet.
 - Pinned comment: source link https://en.wikipedia.org/wiki/Great_Hanoi_Rat_Massacre (with Michael Vann's paper and book in its references), or https://www.atlasobscura.com/articles/hanoi-rat-massacre-1902
 
-## Known faults (checked on still frames and a 3-second motion test; nobody has watched the full video or listened to the mix)
+## Known faults (finish pass 2026-11-28: stills, an agy review that passed in round 2; nobody has watched the full video or listened to the mix)
 
-- Rats are small in the wide sewer views of the French quarter; they read best at the counter, in the street and in the yard.
-- Several customers at the counter are seen in profile; the frames are built on the official's face.
-- The plague flag in 1903 is a plain yellow cloth on a pole.
+- The RULED BY FRANCE pill clips the top edge for about 0.2 s at 7.0 s as the camera dives to the bathroom (the review's one open low issue).
+- Rats are small in the sewer main and in the flood in the crews' tunnel.
+- Narration (not touched): the transcriber heard "carried" for "carry", "canceled a reward" for "cancelled the reward"; not checked by ear.
+- Spatial exceptions (net dips, step into the channel, kerb steps) are listed in `script.md`.

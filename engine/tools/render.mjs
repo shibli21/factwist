@@ -9,9 +9,10 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ENGINE, videoInfo } from './common.mjs';
+import { ENGINE, videoInfo, gpuLock } from './common.mjs';
 
 const v = videoInfo(process.argv[2]);
+await gpuLock(`render ${v.name}`);
 const build = path.join(v.dir, 'out', '.build'), picture = path.join(build, 'captioned.mp4'), caps = path.join(build, 'captions.json');
 fs.mkdirSync(build, { recursive: true });
 fs.rmSync(caps, { force: true });

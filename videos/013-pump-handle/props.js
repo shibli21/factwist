@@ -272,7 +272,7 @@ export function terraceHouse({ w = 5.4, floors = 3, fh = 2.9, base = '#9a5038', 
   // the hall behind the door: dark walls, a lit end
   const hall = new THREE.Group();
   hall.position.set(dx, 0, -T);
-  hall.add(M(new THREE.BoxGeometry(DW + 0.3, 0.02, 1.6), matte('#5a4436', 0.9), { at: [0, 0.01, -0.8] }));
+  hall.add(M(new THREE.BoxGeometry(DW + 0.3, 0.02, 1.9), matte('#5a4436', 0.9), { at: [0, 0.01, -0.65] })); // (from the sill in)
   hall.add(M(new THREE.PlaneGeometry(DW + 0.3, DH + 0.3), matte('#4a3a34', 0.95), { at: [0, (DH + 0.3) / 2, -1.6], cast: false }));
   for (const s of [-1, 1]) hall.add(M(new THREE.PlaneGeometry(1.6, DH + 0.3), matte('#6a5444', 0.95, { side: THREE.DoubleSide }), { at: [s * (DW / 2 + 0.15), (DH + 0.3) / 2, -0.8], rot: [0, Math.PI / 2, 0], cast: false }));
   hall.add(M(new THREE.PlaneGeometry(DW + 0.3, 1.6), matte('#3a2e2a', 0.95, { side: THREE.DoubleSide }), { at: [0, DH + 0.02, -0.8], rot: [Math.PI / 2, 0, 0], cast: false }));

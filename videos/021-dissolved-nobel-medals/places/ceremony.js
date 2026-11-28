@@ -84,10 +84,10 @@ export function buildCeremony() {
   timed.push((t) => st.update(t));
 
   const shots = [{
-    name: 'ceremony: Franck receives his new medal, 1952', from: CUT.s10, to: CUT.end, in: 'flash', mood: HALL, shadow: 6, band: 0.04,
-    T: [CUT.s10, W.y1952 + 0.2, W.sameGold, CUT.end],
-    pos: [[0.0, 1.85, 3.9], [0.15, 1.7, 2.9], [0.45, 1.32, 1.7], [0.45, 1.3, 1.55]],
-    look: [[0.05, 1.1, -1.2], [0.15, 1.05, -1.0], [0.45, 1.12, -0.55], [0.45, 1.12, -0.55]],
+    name: 'ceremony: Franck receives his new medal, 1952', from: CUT.s10, to: CUT.end, in: 'cut', mood: HALL, shadow: 6, band: 0.04,
+    T: [CUT.s10, W.received + 0.3, W.sameGold, CUT.end],
+    pos: [[0.0, 1.85, 3.9], [0.32, 1.7, 2.9], [0.45, 1.32, 1.7], [0.45, 1.3, 1.55]],
+    look: [[0.05, 1.1, -1.2], [0.32, 1.05, -1.0], [0.45, 1.12, -0.55], [0.45, 1.12, -0.55]],
     fov: [34, 34, 32, 31], focus: [5.15, 4.0, 2.23, 2.08], K: [45, 45, 40, 40],
   }];
   const labels = [

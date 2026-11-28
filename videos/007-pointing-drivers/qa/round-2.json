@@ -1,0 +1,229 @@
+{
+  "video": "007-pointing-drivers",
+  "round": 2,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 80,
+  "attempt": 1,
+  "audio_notes": "Narration is crisp, well-paced, and matches the script. Suspense music bed stays audible under the voice, builds into the red-signal beat, and fades cleanly. Station chime, whip swishes, camera click, sound rings, and test dings land on cue.",
+  "flights": [
+    {
+      "enhancements": [
+        "Add faint dust motes or morning sunbeams slanting across the platform canopy.",
+        "Add a subtle idle bob and blink to the background passengers if any are added down the platform."
+      ],
+      "flight": "s1",
+      "note": "Strong opening hook: both driver and station master point cleanly at the lens, station chime and ALL DAY pill land on beat.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Mount a small raised speedometer bezel on top of the cab console sill so the dial and needle are visible at 12-13.5 s.",
+        "Add subtle cab vibration and passing overhead wire shadows across the windscreen."
+      ],
+      "flight": "s2",
+      "note": "Driver head clipping is fixed and SIGNAL: GREEN and 45 KM/H pills read clearly, though the speedometer dial itself stays hidden below the windscreen sill.",
+      "scene_prompt": "Camera pushes smoothly from high ahead of the moving train (4.56 to 14.24 s, fov 33) toward the veteran driver in the cutaway cab. Morning golden sunlight hits the cream-and-green nose. Foreground: track ballast and sleepers rushing under the coupler. Midground: the veteran driver behind the windscreen with a raised speedometer pod mounted on the sill so its dial and needle are visible. On 'white-gloved hand', he raises his glove and points right at the lens; on 'colour', SIGNAL: GREEN pops top-right as signal A sweeps past the edge. On 'speedometer', he looks down and points at the raised dial; 45 KM/H pops above it before a whip pan right into s3.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Start the s3 push slightly wider or shift the station master 0.3 m inward so his face is not clipped at 15.5 s.",
+        "Add a subtle shutter flash on the visitor's camera at 15.0 s."
+      ],
+      "flight": "s3",
+      "note": "New driver acting and visitor walk-off are fixed, but the station master's face is clipped by the left frame edge at 15.5 s during the push.",
+      "scene_prompt": "Whip pan lands on a straight push down Midori platform (14.24 to 20.08 s). Foreground left: station master on the yellow tactile strip, shifted 0.3 m inward so his full face clears the left edge as the camera passes at 15.5 s. Midground center: the new driver in navy uniform with gold cap band. Background right: three visitors with camera and phones (FILMED pill at 15.0 s). On 'new driver', push closes to 40% frame height as sweat drops appear; on 'ridiculous' (SILLY? pill), he rubs his eyes; on 'Nobody is listening', he faces three-quarters forward looking downcast while visitors walk off right.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Keep the new driver's head upright during his second point at 22.0 s so the trainer's face stays unobstructed.",
+        "Widen slightly or pan past a ringing level crossing with a waiting yellow car in the background."
+      ],
+      "flight": "s4",
+      "note": "Clear two-shot and pointing rhythm, though the new driver still tilts back at 22.0 s partially covering the trainer's face, and the level crossing is out of frame.",
+      "scene_prompt": "Hard cut to ahead of the moving cab windscreen (20.08 to 23.72 s). Trainer with glasses and moustache stands behind the new driver's left shoulder. Both look ahead toward signals B and C. On 'makes you do it anyway', the trainer taps his shoulder and points firmly; on 'every signal' (EVERY SIGNAL pill), the new driver points cleanly without tilting his head back, keeping the trainer's full face visible. A level crossing with flashing red lamps and a waiting yellow car flashes past the right window edge with a crossing bell before a 0.3 s white flash at 23.72 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Frame the lower half of the train nose and front bogie from 32.0 to 33.0 s so bright sparks burst under the wheels as he slams the emergency brake mushroom.",
+        "Add a cab alarm chime and air-brake hiss at 32.2 s."
+      ],
+      "flight": "s5",
+      "note": "Dawn lighting, rushing trackside posts, and the red cab glow work well, but the driver still does not slam the emergency brake and bogie sparks remain out of frame.",
+      "scene_prompt": "White flash clears into a cool dawn push ahead of the cab (23.72 to 33.05 s), slightly left of center, with trackside posts every 4.5 m streaking past the right edge. The tired new driver droops his eyelids; on 'skip it', X SKIPPED pops; on 'thousand times', 1,000 TIMES pops top-right; on 'Green', GREEN pops. On 'But the signal is red' (31.8 s), X RED pops, bright red light floods the cab, the driver gasps and slams his right hand down onto the red emergency brake mushroom on the console while the camera tilts slightly wider/lower (fov 44) to reveal orange sparks spraying from under the front bogie with an air-brake hiss.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add subtle floating dust motes in the spotlight cones behind the four brass stands."
+      ],
+      "flight": "s6",
+      "note": "Strongest reveal sequence: arm obstruction and AUTOPILOT/MOUTH overlap are both fixed, and all four beams locking into 4 CHECKS AGREE read effortlessly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Tilt the open rule book up on a wooden lectern or shoot from a slightly higher three-quarter angle so RULE 1 CALL OUT EVERY SIGNAL and the penned + AND POINT AT IT line are legible.",
+        "Keep the official's head tilted only slightly so his eyes and glasses stay visible under the cap brim."
+      ],
+      "flight": "s7",
+      "note": "Warm 1913 office mood is great, but the official's head still drops so only his cap shows at 46.5 and 48.5 s, the rule book text is unreadable, and POINTING: LATER overlaps his cap.",
+      "scene_prompt": "Whip pan lands in the warm lamp-lit 1913 railway office (44.85 to 49.23 s), pushing in from the doorway toward the official seated behind the wooden desk with banker's lamp, inkwell, 1913 calendar on the back wall, and steam train passing the window. Angle the camera slightly higher (y 1.38) looking down at 15 degrees onto a tilted open rule book so 'RULE 1: CALL OUT EVERY SIGNAL' is readable. Keep the official's head tilt subtle (max 15 degrees) so his glasses and face remain visible under the cap brim. Place 1913 top-right at 47.0 s and POINTING: LATER to the right of the desk at 48.5 s, clear of his cap, as he writes '+ AND POINT AT IT' with a fountain pen.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Shift the POINT + CALL whiteboard label 6 cm higher so the right worker's green cap never touches the letters.",
+        "Add a faint green glow pulse on the winning bar when ALMOST 85% FEWER pops."
+      ],
+      "flight": "s8",
+      "note": "Raised lamp box and wider chart framing fixed the major issues; eyes, ticks, crosses, and ALMOST 85% FEWER read cleanly.",
+      "scene_prompt": "Cut to the 1990s test room (49.23 to 54.48 s), pushing in on two workers at test consoles below a raised 3-lamp bar (y 2.15 m) with the whiteboard chart MISTAKES PER 100 centered behind them. Left worker (LOOK ONLY) presses buttons without pointing and gets red crosses; right worker (POINT + CALL) points with a white glove and gets green ticks. Raise the whiteboard 'POINT + CALL' text 6 cm so the right worker's cap never overlaps it. On 'almost 85% fewer', the red bar climbs to 2.38 and the green bar to 0.38, with ALMOST 85% FEWER cleanly above the title.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Ground the station master's shoes to y=0.00 throughout the shrug so they do not float 3 cm."
+      ],
+      "flight": "s9",
+      "note": "Great payoff beat with the station master, new driver, and background visitor all pointing at the camera, with only a minor 3 cm foot float on the shrug.",
+      "scene_prompt": "Cut back to Midori platform (54.48 to 56.63 s) for a slow push on the station master (left) and new driver (right), with the green-jacketed visitor behind them. Ensure the station master's feet stay planted at y=0.00 on the tactile strip during his shrug on 'It looks silly'. On 'That's the whole point', both railwaymen and the visitor behind them point straight at the lens as the music resolves cleanly.",
+      "score": 4
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Add a subtle reflection of passing green trees on the cab windscreen glass."
+    },
+    {
+      "flight": "s8",
+      "idea": "Have the left worker glance sideways in annoyance at the right worker's green ticks around 52.0 s."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r2-1",
+      "category": "picture",
+      "end_s": 16,
+      "fix": "Shift the station master 0.3 m right (inward from the platform edge) or widen s3 fov from 40 to 44 so his face is not clipped by the left frame edge between 15.3 and 16.0 s.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "At 15.50 s, the left half of the station master's face is clipped by the left edge of the frame as the camera pushes past him.",
+      "severity": "medium",
+      "time_s": 15.5
+    },
+    {
+      "id": "r2-2",
+      "category": "picture",
+      "end_s": 23,
+      "fix": "Reduce the new driver's upward head pitch at 22.0-22.5 s so his cap does not overlap the trainer's face, and include the level crossing with waiting car in the right window background.",
+      "flight": "s4",
+      "previous_id": "r1-3",
+      "problem": "At 22.0-23.0 s, the new driver tilts back awkwardly and partially hides the trainer's face behind him, and the level crossing with waiting car is out of frame.",
+      "severity": "low",
+      "time_s": 22
+    },
+    {
+      "id": "r2-3",
+      "category": "story",
+      "end_s": 33,
+      "fix": "Animate the driver's right hand slamming down onto the red emergency brake mushroom at 32.1 s with a brake-hiss SFX, and pull the s5 end framing down/wider (fov 44, look y 1.7) so sparks under the front bogie are visible at 32.3-33.0 s.",
+      "flight": "s5",
+      "previous_id": "r1-5",
+      "problem": "At 32.0-33.0 s ('But the signal is red'), the red light on the cab is barely visible and the driver only gasps instead of slamming the emergency brake with sparks under the bogie.",
+      "severity": "medium",
+      "time_s": 31.8
+    },
+    {
+      "id": "r2-4",
+      "category": "picture",
+      "end_s": 49,
+      "fix": "Limit the official's head-down pitch to 15 degrees at 46.5 and 48.5 s so his glasses stay visible, tilt the open rule book 25 degrees toward a slightly higher camera (y 1.38) so the text is readable, and move the 'POINTING: LATER' pill to the right of the desk above his left hand.",
+      "flight": "s7",
+      "previous_id": "r1-8",
+      "problem": "At 46.50 and 48.50 s, the official bends his head down so only the top of his cap is visible, the rule book text is unreadable, and at 48.50 s the 'POINTING: LATER' pill covers his cap and hands.",
+      "severity": "medium",
+      "time_s": 46.5
+    },
+    {
+      "id": "r2-5",
+      "category": "picture",
+      "end_s": 55.5,
+      "fix": "Clamp the station master's root y to 0.00 during the shrug animation in s9 at 55.00 s so his shoes remain planted on the platform surface.",
+      "flight": "s9",
+      "previous_id": "r1-11",
+      "problem": "At 55.00 s in s9, the station master's feet float 3 cm above the platform surface.",
+      "severity": "low",
+      "time_s": 55
+    }
+  ],
+  "previous": [
+    {
+      "id": "r1-1",
+      "note": "Driver head no longer clipped at top edge and 45 KM/H pill carries the speed beat, though the speedometer dial itself remains below the cab sill.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-2",
+      "note": "New driver now faces three-quarters forward on 'Nobody is listening' and visitors walk off right.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-3",
+      "note": "New driver still tilts back at 22.0 s covering part of the trainer's face, and level crossing remains out of frame.",
+      "status": "still"
+    },
+    {
+      "id": "r1-4",
+      "note": "Trackside posts now streak past every 4.5 m during the 26.5-31.5 s push.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-5",
+      "note": "Red cab light is now clearly visible, but driver still only gasps with no emergency brake slam and no bogie sparks in frame.",
+      "status": "still"
+    },
+    {
+      "id": "r1-6",
+      "note": "Gloved arm now clears signal post 1 on 'arm join in' at 39.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-7",
+      "note": "X AUTOPILOT pill now clears before MOUTH appears.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-8",
+      "note": "Official's head still drops so only his cap is visible at 46.5 and 48.5 s, rule book text is still unreadable, and POINTING: LATER pill sits right on his cap at 48.5 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-9",
+      "note": "3-lamp box raised above workers' heads so both faces and eyes are clearly visible.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-10",
+      "note": "Full MISTAKES PER 100 chart is now in frame and ALMOST 85% FEWER pill sits cleanly above the title.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-11",
+      "note": "Station master's feet still report 3 cm above the platform at 55.00 s.",
+      "status": "still"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "Japanese train drivers point at empty air and talk to themselves, all day long.",
+    "last_sentence_heard": "That's the whole point.",
+    "sheet1_top_left_tile": "00:00.000 s1: Front of cream-and-green train 7001 on left track with driver in cab pointing at camera; station master in navy uniform and red-banded cap on right yellow tactile strip; dark-green canopy with EXIT sign behind; caption 'Japanese'."
+  },
+  "summary": "Round 2 fixed 7 of 11 prior issues, but s5 still lacks the brake slam and bogie sparks, s7 still hides the official's face and rule book under his cap and pill, and s3 clips the station master's face at 15.5 s.",
+  "verdict": "fix"
+}

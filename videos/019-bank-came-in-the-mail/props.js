@@ -461,7 +461,7 @@ export function scaffold({ W = BANK.W + 1.2, decks = [2.1, 4.3, 6.4], z = 1.0, s
   for (const x of xs) for (const zz of [z - 0.45, z + 0.45]) g.add(M(cyl(0.06, 8.6, 8), pole, { at: [x, 4.3, zz] }));
   for (const y of decks) {
     for (const zz of [z - 0.45, z + 0.45]) g.add(M(cyl(0.05, W + 0.4, 8), pole, { at: [0, y - 0.06, zz], rot: [0, 0, Math.PI / 2] }));
-    for (const dz of [-0.3, 0, 0.3]) g.add(M(rbox(W + 0.2, 0.06, 0.28, 0.01), plank, { at: [0, y, z + dz] }));
+    for (const dz of [-0.45, -0.15, 0.15, 0.45]) g.add(M(rbox(W + 0.2, 0.06, 0.31, 0.01), plank, { at: [0, y, z + dz] }));
     g.add(M(cyl(0.03, W, 6), pole, { at: [0, y + 0.62, z + 0.45], rot: [0, 0, Math.PI / 2] })); // guard rail, below the masons' faces
   }
   // ladder up the right end

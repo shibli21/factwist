@@ -27,7 +27,7 @@ export const OFFICE = {
 const X0 = -3.2, X1 = 3.2, ZB = -2.6, H = 3.6, WT = 0.24;
 const WIN = { x: -0.4, w: 1.9, sill: 0.95, top: 3.1, blind: 2.6 };
 const DESK = { x: 0, z: -0.95, w: 1.9, d: 1.0, h: 0.85 };
-const CAL = [2.3, 1.85, ZB + 0.03];
+const CAL = [1.2, 1.85, ZB + 0.03];   // on the wall just right of the official's head: one push reaches both
 const FLIP = [W.yearLater, W.yearLater + 0.45]; // the 1883 page flips over
 const TURN = [W.yes - 0.5, W.yes - 0.2];              // the card turns from NO to YES
 const INKC = '#2a2430';
@@ -144,7 +144,7 @@ export function buildOffice() {
   const fc2 = F.filingCabinet({ w: 0.55, h: 1.35, color: '#4f5f52', seed: 7 });
   fc2.position.set(X0 + 0.98, 0, ZB + 0.38); g.add(fc2);
   const clock = F.wallClock(0.22); clock.position.set(1.15, 2.45, ZB + 0.02); g.add(clock);
-  const plan = F.framed(1.0, 0.62, bridgeDrawing, { seed: 2 }); plan.position.set(1.25, 1.75, ZB + 0.01); g.add(plan);
+  const plan = F.framed(1.0, 0.62, bridgeDrawing, { seed: 2 }); plan.position.set(2.45, 1.75, ZB + 0.01); g.add(plan);
   const port = F.framed(0.42, 0.56, portrait, { gilt: true, seed: 3 }); port.position.set(X0 + 0.02, 1.85, -0.9); port.rotation.y = Math.PI / 2; g.add(port);
   const cs = F.coatStand({ coat: '#3d4a66', scarf: '#a3322e', hat: '#2a2622' }); cs.position.set(X0 + 0.5, 0, 1.4); g.add(cs);
   const rg = F.rug(3.2, 2.2, { seed: 5 }); rg.position.set(0.2, 0.003, 0.2); g.add(rg);
@@ -176,7 +176,7 @@ export function buildOffice() {
   const cast = makeCast(g);
   const off = cast.add('official', makeStickman(OFFICIAL), { at: [DESK.x, 0, DESK.z - 0.82], yaw: 0, face: 'stern' });
   off.at(-1).sit({ seat: 0.55, lean: 0.06 });
-  const barnum = cast.add('barnum', makeStickman(BARNUM), { at: [0.8, 0, 0.35], yaw: -0.35, face: 'happy' });
+  const barnum = cast.add('barnum', makeStickman(BARNUM), { at: [1.3, 0, -0.5], yaw: -0.45, face: 'happy' });
   const POSTER_AT = [-0.5, 1.35, 0.05];
   barnum.at(CUT.s4).lookAt([1.45, 1.5, 2.6], { dur: 1.1 });
   barnum.at(W.showman - 0.05).wave({ hand: 'L', dur: 1.0 });
@@ -206,22 +206,22 @@ export function buildOffice() {
       prop.quaternion.copy(qInv).multiply(qW);
     },
   });
-  off.at(W.turned - 0.3).point([0.75, 2.25, -0.9], { hand: 'R', hold: 2.0 });
+  off.at(W.turned - 0.3).point([1.05, 1.5, -1.05], { hand: 'R', hold: 2.0 });
   off.at(W.circus - 0.2).laugh(1.3);
   off.at(W.circus - 0.1).says(1.2);
   
   off.at(W.yearLater - 0.3).lookAt(CAL, { dur: 0.9 });
-  off.at(TURN[0] - 0.35).point([0.75, 2.25, -0.9], { hand: 'R', hold: 1.4 }).lookAt(barnum, { dur: 2 }).face('happy');
+  off.at(TURN[0] - 0.35).point([1.05, 1.5, -1.05], { hand: 'R', hold: 1.4 }).lookAt(barnum, { dur: 2 }).face('happy');
   off.at(W.yes).nod(2);
   off.at(W.yes - 0.3).says(0.6);
 
   // ---- camera: ONE flight ----
   const shots = [{
-    name: 'office: Barnum offers Jumbo, NO, a circus stunt on a bridge?, the calendar turns, YES', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: OFFICE, shadow: 6, hazeD: 0.012,
+    name: 'office: Barnum offers Jumbo, NO, a circus stunt on a bridge?, the calendar turns, YES', from: CUT.s4, to: CUT.s5, in: 'cut', mood: OFFICE, shadow: 6, hazeD: 0.012,
     T: [CUT.s4, W.offered - 0.1, W.star + 0.4, W.turned - 0.1, W.onABridge, W.yearLater - 0.25, W.yearLater + 0.3, W.yes - 0.45, CUT.s5],
-    pos: [[1.45, 1.5, 2.6], [0.6, 1.55, 4.6], [0.45, 1.5, 4.0], [0.35, 1.45, 2.4], [0.15, 1.4, 2.15], [-0.15, 1.7, 0.65], [0.8, 1.75, -0.55], [-0.2, 1.45, 1.6], [-0.2, 1.45, 1.85]],
-    look: [[0.6, 1.35, 0.35], [0.15, 1.2, -0.6], [0.1, 1.2, -0.7], [0.15, 1.35, -1.5], [0.0, 1.3, -1.6], [1.9, 1.8, -2.3], [CAL[0], CAL[1], CAL[2]], [0.15, 1.35, -1.3], [0.2, 1.35, -1.2]],
-    fov: [36, 40, 40, 36, 36, 34, 32, 36, 36], focus: [2.3, 5.0, 4.3, 3.9, 3.8, 3.6, 2.6, 2.9, 3.1], K: 80, band: 0.05,
+    pos: [[1.45, 1.5, 2.6], [0.9, 1.55, 4.6], [0.8, 1.5, 4.0], [0.35, 1.45, 2.4], [0.15, 1.4, 2.15], [0.5, 1.5, 1.9], [0.6, 1.55, 1.8], [0.8, 1.55, 3.0], [0.9, 1.55, 3.2]],
+    look: [[1.2, 1.4, -0.4], [0.85, 1.25, -0.5], [0.8, 1.25, -0.6], [0.15, 1.35, -1.5], [0.0, 1.3, -1.6], [0.5, 1.65, -2.5], [0.65, 1.7, -2.6], [0.6, 1.5, -1.0], [0.6, 1.45, -0.9]],
+    fov: [36, 42, 42, 36, 36, 48, 50, 48, 48], focus: [2.4, 5.2, 4.6, 3.9, 3.8, 4.1, 4.1, 3.4, 3.5], K: 80, band: 0.05,
   }];
   const labels = [
     ['P. T. BARNUM', { at: () => { const p = barnum.rootAt(W.showman); return [p.x, 2.35, p.z]; }, from: W.barnum - 0.1, to: W.offered + 0.4, size: 0.055, rim: '#ffd27a' }],

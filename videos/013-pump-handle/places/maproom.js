@@ -14,6 +14,7 @@ import { dir } from '@kit/toy/env.js';
 import { smoke, glint, puffs } from '@kit/toy/fx.js';
 import * as F from '@kit/toy/furniture.js';
 import { makeCast, makeStickman, back } from '@kit/actor';
+import { groundMax, boxGround } from '@kit/actor/ground.js';
 import { DOCTOR, WOMAN, makePump, terraceHouse, brickTex, earthTex, flagTex, bucket, hanky, rep, HEAVY } from '../props.js';
 import timing from '../timing.json';
 
@@ -31,7 +32,7 @@ const TX = 1.8, TZ = 2.7; // half sizes
 const PUMPM = [0.12, TH, 0.12]; // the pump on the model
 const BREW = [0.13, 0.62, -0.78, -0.12]; // x0 x1 z0 z1 of the brewery on the model
 const WORK = [-1.68, -1.22, -1.15, -0.2]; // the workhouse
-const DX = 3.5, DZ = 0.7, PH = 0.35; // the cutaway's plinth
+const DX = 0, DZ = -4.2, PH = 0.35; // the cutaway's plinth: behind the table, in line with the lens (the camera pushes over the model onto it)
 const DS = 0.25; // the cutaway's scale against the street (1 : 4)
 const G0 = 0.8; // street level in the cutaway, above the plinth
 // the cutaway, in its own space -> this place
@@ -69,7 +70,7 @@ export function buildMapRoom() {
   // brass stanchions with a red rope
   const posts = [[-2.4, 3.4], [0, 3.6], [2.4, 3.4], [2.6, -3.5], [-2.6, -3.5]];
   for (const [x, z] of posts) g.add(M(lathe([[0.14, 0], [0.14, 0.04], [0.04, 0.1], [0.03, 0.9], [0.05, 0.95], [0.04, 1.0], [0, 1.02]], 16), brass(0.18), { at: [x, 0, z] }));
-  for (let i = 0; i < 2; i++) { const a = posts[i], b = posts[i + 1]; g.add(M(pipe([[a[0], 0.9, a[1]], [(a[0] + b[0]) / 2, 0.7, (a[1] + b[1]) / 2], [b[0], 0.9, b[1]]], 0.025, 8, 20), matte('#a3222a', 0.6))); }
+  for (let i = 0; i < 2; i++) { const a = posts[i], b = posts[i + 1]; const rope = M(pipe([[a[0], 0.9, a[1]], [(a[0] + b[0]) / 2, 0.7, (a[1] + b[1]) / 2], [b[0], 0.9, b[1]]], 0.025, 8, 20), matte('#a3222a', 0.6)); rope.userData.floats = true; g.add(rope); } // (slung between the posts)
   // chairs and a side table with ledgers along the back
   g.add(at(F.sideChair({ pad: '#7a3b34' }), -2.4, 0, -4.4, 0.3), at(F.sideChair({ pad: '#7a3b34' }), 2.2, 0, -4.4, -0.4));
   const side = F.smallTable({ w: 1.2, d: 0.55, h: 0.8, base: F.WALNUT });
@@ -160,12 +161,12 @@ export function buildMapRoom() {
   for (const f of fronts) {
     const d = Math.hypot(f.x - PUMPM[0], f.z - PUMPM[2]);
     const n = Math.floor((0.45 + r() * 1.0) * 11 * Math.exp(-d / 0.45));
-    for (let k = 0; k < Math.min(n, 9); k++) bars.push({ x: f.x + f.nx * (0.016 + k * 0.016), z: f.z + f.nz * (0.016 + k * 0.016), along: f.along, len: Math.min(0.065, f.w * 0.8), d: d + k * 0.004 });
+    for (let k = 0; k < Math.min(n, 9); k++) bars.push({ x: f.x + f.nx * (0.03 + k * 0.032), z: f.z + f.nz * (0.03 + k * 0.032), along: f.along, len: Math.min(0.09, f.w * 0.9), d: d + k * 0.004 });
   }
   const wx = WORK[1] + 0.012;
-  for (let k = 0; k < 5; k++) bars.push({ x: wx + 0.004 + k * 0.016, z: (WORK[2] + WORK[3]) / 2, along: 'z', len: 0.05, d: Math.hypot(wx - PUMPM[0], -0.65 - PUMPM[2]) + k * 0.004 });
+  for (let k = 0; k < 5; k++) bars.push({ x: wx + 0.02 + k * 0.032, z: (WORK[2] + WORK[3]) / 2, along: 'z', len: 0.08, d: Math.hypot(wx - PUMPM[0], -0.65 - PUMPM[2]) + k * 0.004 });
   bars.sort((a, b) => a.d - b.d);
-  const barIM = new THREE.InstancedMesh(hGeo, new THREE.MeshPhysicalMaterial({ color: '#111014', roughness: 0.3, clearcoat: 1 }), bars.length);
+  const barIM = new THREE.InstancedMesh(hGeo, new THREE.MeshPhysicalMaterial({ color: '#0c0b10', roughness: 0.3, clearcoat: 1, emissive: new THREE.Color('#7a0c18'), emissiveIntensity: 0.9 }), bars.length);
   barIM.castShadow = true;
   g.add(barIM);
   const barT = (i) => BARS0 + ((BARS1 - BARS0) * i) / bars.length;
@@ -173,8 +174,8 @@ export function buildMapRoom() {
   timed.push((t) => {
     bars.forEach((b, i) => {
       const k = clamp01((t - barT(i)) / 0.18), s = k > 0 ? back(k) : 0.0001;
-      tmpP.set(b.x, TH + 0.004 + 0.009 * s, b.z);
-      tmpS.set(b.along === 'x' ? b.len : 0.011, 0.018 * s, b.along === 'x' ? 0.011 : b.len);
+      tmpP.set(b.x, TH + 0.004 + 0.11 * s, b.z);
+      tmpS.set(b.along === 'x' ? b.len : 0.03, 0.22 * s, b.along === 'x' ? 0.03 : b.len);
       barIM.setMatrixAt(i, mm.compose(tmpP, q, tmpS));
     });
     barIM.instanceMatrix.needsUpdate = true;
@@ -187,7 +188,7 @@ export function buildMapRoom() {
   fogs.forEach((f) => g.add(f.g));
 
   // ---- the doctors behind the table (flight 2) ----
-  const cast = makeCast(g);
+  const cast = makeCast(g, { ground: groundMax(() => 0, boxGround({ x: DX, z: DZ, w: 1.6, d: 1.0, top: PH + G0 })) });
   const doc1 = cast.add('doc1', makeStickman(DOCTOR[0]), { at: [-0.4, 0, -TZ - 0.45], yaw: 0.12, face: 'stern' });
   const doc2 = cast.add('doc2', makeStickman(DOCTOR[1]), { at: [0.42, 0, -TZ - 0.4], yaw: -0.12, face: 'calm' });
   const hk = hanky();
@@ -203,8 +204,10 @@ export function buildMapRoom() {
   const cut = new THREE.Group();
   cut.position.set(DX, PH, DZ);
   g.add(cut);
-  g.add(M(rbox(2.0, PH, 1.4, 0.03), paint('#22305a', { roughness: 0.25 }), { at: [DX, PH / 2, DZ] }), M(rbox(2.04, 0.03, 1.44, 0.01), brass(0.2), { at: [DX, PH - 0.02, DZ] }));
-  g.add(M(new THREE.PlaneGeometry(1.0, 0.16), mapped(signTex(['40 BROAD STREET'], { w: 640, h: 104, bg: '#2a2026', fg: '#f0c860', border: '#f0c860' }), 0.4), { at: [DX, PH / 2, DZ + 0.705], cast: false }));
+  const shell = new THREE.Group(); // the plinth and its sign: shown only in the reveal
+  g.add(shell);
+  shell.add(M(rbox(2.0, PH, 1.4, 0.03), paint('#22305a', { roughness: 0.25 }), { at: [DX, PH / 2, DZ] }), M(rbox(2.04, 0.03, 1.44, 0.01), brass(0.2), { at: [DX, PH - 0.02, DZ] }));
+  shell.add(M(new THREE.PlaneGeometry(1.0, 0.16), mapped(signTex(['40 BROAD STREET'], { w: 640, h: 104, bg: '#2a2026', fg: '#f0c860', border: '#f0c860' }), 0.4), { at: [DX, PH / 2, DZ + 0.705], cast: false }));
   const CES = [-0.32, -0.07, 0.33, 0.68]; // x0 x1 y0 y1 of the cesspool
   const WELL = { x: 0.25, r: 0.12, y0: 0.04 };
   const earth = mapped(rep(earthTex(3), 3, 2), 0.95);
@@ -304,27 +307,30 @@ export function buildMapRoom() {
 
   // ---- flights ----
   const shots = [
-    { name: 'map room: Soho 1854, the bars round one corner, bad air', from: CUT.s2, to: CUT.s3, in: 'flash', mood: MAPLIGHT, shadow: 8, hazeD: 0.008,
+    // flight 2: one push from above the table's end toward the doctors behind it: the model near, the doctors far
+    { name: 'map room: Soho 1854, the bars round one corner, bad air', from: CUT.s2, to: CUT.s3, in: 'cut', mood: MAPLIGHT, shadow: 8, hazeD: 0.008,
       T: [CUT.s2, W.london, W.died, W.doctors, W.badAir + 0.2, CUT.s3],
-      pos: [[1.0, 3.3, 4.4], [0.75, 2.4, 2.4], [0.55, 2.2, 1.7], [0.45, 2.1, 1.5], [0.3, 1.95, 1.3], [0.25, 1.9, 1.15]],
-      look: [[0.0, TH, 0.4], [0.08, TH, 0.0], [0.1, TH, -0.05], [0.0, 1.3, -2.4], [0.0, 1.42, -2.9], [0.0, 1.45, -3.0]],
-      fov: [34, 32, 32, 34, 34, 34], focus: [4.6, 2.7, 2.2, 3.8, 3.9, 3.9], K: [50, 60, 70, 56, 56, 56], band: 0.07 },
-    { name: 'map room: brewery 0, workhouse 5, then the cutaway of the well and the cesspool', from: CUT.s8, to: CUT.s9, in: 'flash', mood: MAPLIGHT, shadow: 8, hazeD: 0.008,
-      T: [CUT.s8, W.dug - 0.25, W.well2 - 0.35, W.three + 0.2, W.leaking + 0.3, W.mother, W.poured + 0.6, CUT.s9],
-      pos: [[-0.55, 5.6, 3.3], [-0.35, 5.3, 3.5], [3.85, 1.45, 3.9], [3.7, 0.95, 3.1], [3.4, 0.95, 3.1], [3.15, 1.45, 2.1], [3.35, 1.3, 2.6], [3.6, 1.25, 3.0]],
-      look: [[-0.6, TH, -0.55], [-0.5, TH, -0.5], [3.45, 0.85, 1.0], [3.5, 0.72, 1.15], [3.5, 0.68, 1.15], [3.0, 1.12, 0.45], [3.2, 0.95, 0.8], [3.4, 0.85, 0.9]],
-      fov: [36, 36, 32, 32, 32, 30, 32, 32], focus: [6.3, 6.1, 2.6, 2.0, 2.0, 1.7, 1.9, 2.25], K: [50, 50, 60, 66, 66, 66, 62, 60], band: 0.08 },
+      pos: [[1.1, 3.2, 4.8], [0.75, 2.4, 3.6], [0.4, 1.8, 2.7], [0.25, 1.6, 2.2], [0.2, 1.55, 2.0], [0.2, 1.55, 1.9]],
+      look: [[0.05, 1.2, 0.1], [0.08, 1.2, 0.0], [0.1, 1.15, -0.3], [0.05, 1.4, -1.3], [0.05, 1.55, -1.8], [0.05, 1.6, -2.0]],
+      fov: [36, 34, 34, 36, 36, 36], focus: [5.6, 4.0, 3.2, 4.4, 4.9, 5.1], K: [50, 58, 62, 56, 54, 54], pace: 'push', band: 0.07 },
+    // flight 8: the camera starts over the model (brewery 0, workhouse 5) and pushes down the table onto the cutaway
+    // standing behind it: no turn, one line of sight
+    { name: 'map room: brewery 0, workhouse 5, then the cutaway of the well and the cesspool', from: CUT.s8, to: CUT.s9, in: 'whip', dir: -1, mood: MAPLIGHT, shadow: 8, hazeD: 0.008,
+      T: [CUT.s8, W.well2 - 0.35, W.three + 0.2, W.leaking + 0.3, W.mother, W.poured + 0.6, CUT.s9],
+      pos: [[-0.4, 2.7, 3.6], [0.0, 1.7, 0.5], [0.0, 1.5, -0.4], [0.0, 1.4, -0.9], [-0.05, 1.4, -1.3], [-0.05, 1.35, -1.6], [-0.05, 1.3, -1.8]],
+      look: [[-0.2, 1.0, -2.8], [DX, 1.1, DZ + 0.7], [-0.05, 0.95, DZ + 0.8], [-0.12, 0.85, DZ + 0.8], [-0.15, 1.25, DZ + 0.6], [-0.15, 1.2, DZ + 0.65], [-0.15, 1.2, DZ + 0.7]],
+      fov: [46, 34, 32, 32, 30, 32, 32], focus: [5.0, 4.0, 3.0, 2.5, 2.3, 2.1, 1.9], K: [50, 60, 66, 66, 66, 62, 60], pace: 'push', band: 0.08 },
   ];
   const labels = [
     ['LONDON 1854', { at: [0, TH + 0.45, -0.3], from: W.y1854, to: W.corner, size: 0.06 }],
     ['500+ DEAD IN 10 DAYS', { at: [0.1, TH + 0.3, -0.05], from: W.fiveHundred + 0.1, to: W.doctors - 0.1, size: 0.05, icon: 'dot', rim: '#ff6b5a' }],
     ['BAD AIR?', { at: [0.0, TH + 0.75, -1.6], from: W.badAir, to: CUT.s3 - 0.03, size: 0.06 }],
-    ['BREWERY · 0', { at: [(BREW[0] + BREW[1]) / 2 - 0.35, TH + 0.25, (BREW[2] + BREW[3]) / 2], from: CUT.s8 + 0.1, to: W.dug - 0.15, size: 0.06, icon: 'tick' }],
-    ['WORKHOUSE · 5', { at: [(WORK[0] + WORK[1]) / 2 + 0.2, TH + 0.25, (WORK[2] + WORK[3]) / 2], from: CUT.s8 + 0.3, to: W.dug - 0.2, size: 0.06, icon: 'tick' }],
+    ['BREWERY · 0', { at: [0.4, 2.0, (BREW[2] + BREW[3]) / 2], from: CUT.s8 + 0.1, to: W.dug - 0.15, size: 0.06, icon: 'tick' }],
+    ['WORKHOUSE · 5', { at: [-0.9, 2.4, (WORK[2] + WORK[3]) / 2], from: CUT.s8 + 0.3, to: W.dug - 0.2, size: 0.06, icon: 'tick' }],
     ['1855', { at: C(0.3, G0 + 0.55, 0.3), from: W.well2 - 0.45, to: W.well2 + 0.3, size: 0.06 }],
     ['UNDER 3 FEET', { at: C(0.03, 0.76, 0.55), from: W.three, to: W.cesspool + 0.1, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
-    ['LEAKING CESSPOOL', { at: C(-0.2, 0.25, 0.55), from: W.leaking, to: W.mother - 0.2, size: 0.045, icon: 'dot', rim: '#ff6b5a' }],
-    ['WELL', { at: C(WELL.x, 0.12, 0.6), from: W.leaking + 0.2, to: W.mother - 0.2, size: 0.045 }],
+    ['LEAKING CESSPOOL', { at: C(-0.2, 0.52, 0.55), from: W.leaking, to: W.mother - 0.2, size: 0.045, icon: 'dot', rim: '#ff6b5a' }],
+    ['WELL', { at: C(WELL.x, 0.3, 0.6), from: W.leaking + 0.2, to: W.mother - 0.2, size: 0.05, icon: 'dot' }],
   ];
   const s2 = (t) => t < CUT.s4;
   return {
@@ -333,6 +339,7 @@ export function buildMapRoom() {
       const early = s2(t);
       doc1.actor.g.visible = doc2.actor.g.visible = hk.visible = early;
       fogs.forEach((f) => { f.g.visible = early; });
+      cut.visible = shell.visible = pail.visible = mom.actor.g.visible = !early;
       for (const f of timed) f(t);
       cast.update(t);
     },

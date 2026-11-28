@@ -12,13 +12,13 @@ ROOMTONE = GEN / "sfx100v2_loop_ambient_02.ogg"
 # Music: a subtle suspense bed from the first second to the last, up to the cut and the drop, low under the reveal
 m.music(
     MUSIC,
-    [(0.00, -40), (0.30, -24), (22.2, -24), (32.7, -22), (33.4, -17), (36.8, -17), (39.3, -24), (57.0, -24), (LENGTH, -60)],
+    [(0.00, -40), (0.30, -24), (CUT["s5"], -24), (W["then"], -22), (W["cut2"], -17), (W["dead"] + 0.3, -17), (CUT["s6"], -24), (LENGTH - 0.9, -24), (LENGTH, -60)],
     note="music bed, CC BY 4.0 Kevin MacLeod",
 )
 
 # Whip pans where the place changes (the white flashes are left silent)
-for i, at in enumerate((CUT["s2"], CUT["s3"], CUT["s5"], CUT["s8"])):
-    m.place(SWISH / f"swish-{(9, 7, 4, 11)[i]}.wav", at - 0.09, -15, note="whip pan")
+# the only whip is Yonkers to the Crystal Palace (s5); the white flash into 1857 (s7) is silent; the rest are hard cuts
+m.place(SWISH / "swish-4.wav", CUT["s5"] - 0.09, -15, note="whip pan")
 
 # Shot 1 (0.0-4.2): the hall, a look ahead. Crowd murmur and the engine ticking over; the axe goes up
 m.place(CROWD, 0.0, -27, fade_in=0.2, fade_out=0.3, length=CUT["s2"], note="exhibition crowd")
@@ -68,10 +68,10 @@ m.place(RPG / "creak1.ogg", 29.0, -13, note="rope creaks as it hauls")
 m.place(LAUGH, 29.9, -18, fade_out=0.3, length=0.9, note="the owner laughs up at him")
 m.place(RPG / "chop.ogg", W["cut2"], -2, note="axe bites the rope")
 m.place(m.sfx / "crowd-gasp.mp3", W["screamed"], 0, align="onset", note="old generated: crowd gasp (reused)")
-m.place(RPG / "chop.ogg", 35.02, -2, note="second blow")
-m.place(m.sfx / "rope-cut.mp3", 35.02, -4, align="onset", note="old generated: the rope parts (reused)")
-m.place(m.sfx / "spring-lock.mp3", 35.26, -2, align="onset", note="old generated: the catches lock (reused)")
-m.place(IMPACT / "impactMetal_heavy_002.ogg", 35.26, -5, note="the platform stops dead")
+m.place(RPG / "chop.ogg", W["dropped"] - 0.01, -2, note="second blow")
+m.place(m.sfx / "rope-cut.mp3", W["dropped"] - 0.01, -4, align="onset", note="old generated: the rope parts (reused)")
+m.place(m.sfx / "spring-lock.mp3", W["dropped"] + 0.14, -2, align="onset", note="old generated: the catches lock (reused)")
+m.place(IMPACT / "impactMetal_heavy_002.ogg", W["dropped"] + 0.14, -5, note="the platform stops dead")
 m.place(UI / "drop_002.ogg", W["inches"], -14, note="A FEW INCHES label")
 m.place(APPLAUSE, 36.6, -14, fade_in=0.4, fade_out=0.5, length=CUT["s6"] - 36.6, note="applause")
 

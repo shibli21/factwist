@@ -1,6 +1,6 @@
 # YouTube upload: 011-desert-freezer
 
-Files: `out/final.mp4` (1080x1920, 30 fps, 55.6 s, burned-in captions; the full render of this version is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 58.6 s, burned-in captions), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (29 characters)
 

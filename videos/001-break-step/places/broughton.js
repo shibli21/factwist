@@ -27,7 +27,7 @@ export const MARCH = { t0: 3.0, dist: 29.3, speed: 0.857, lead: -31.3 };
 export const CLOCK = marchClock(MARCH.t0, MARCH.dist, MARCH.speed); // first footfall and seconds between footfalls
 const JUMP = 22.2; // shot 3 is later: the squad is 22.2 m further on (halfway across)
 const AFTER = 40; // hidden time (the reveal is on screen): everyone is moved to where shot 5 finds them
-const TSN = W.snapped, TD0 = 34.78, TD1 = 35.55, DROP = 5.2;
+const TSN = W.snapped, TD0 = 37.13, TD1 = 37.96, DROP = 5.2;
 const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const lin = (keys, t) => {
   if (t <= keys[0][0]) return keys[0][1];
@@ -35,7 +35,7 @@ const lin = (keys, t) => {
   return keys[keys.length - 1][1];
 };
 // how far the deck bounces: nothing until halfway, a little in time with the boots, more and more after "grew"
-const AMP = [[16.1, 0], [17.3, 0.08], [19.6, 0.12], [27.4, 0.15], [28.9, 0.3], [29.9, 0.45], [33.9, 0.52]];
+const AMP = [[17.19, 0], [18.47, 0.08], [20.93, 0.12], [29.26, 0.15], [30.86, 0.3], [31.93, 0.45], [36.20, 0.52]];
 const dropK = (t) => {
   if (t < TD0) return 0;
   if (t < TD1) return ((t - TD0) / (TD1 - TD0)) ** 2;
@@ -51,7 +51,7 @@ export function deckD(x, z, t, zc = 2.22) {
   const sx = smooth((Math.min(x, HH) + 2) / 20), kz = 0.25 + 0.75 * Math.max(0, Math.min(1, (z + zc) / (2 * zc)));
   return b * Math.max(0, 1 - k) - DROP * k * sx * kz;
 }
-const colTilt = (t) => (t < TSN + 0.12 ? 0 : t < 35.3 ? 0.64 * ((t - TSN - 0.12) / (35.3 - TSN - 0.12)) ** 2 : 0.64 + 0.02 * Math.sin((t - 35.3) * 14) * Math.exp(-(t - 35.3) * 6));
+const colTilt = (t) => (t < TSN + 0.12 ? 0 : t < 37.69 ? 0.64 * ((t - TSN - 0.12) / (37.69 - TSN - 0.12)) ** 2 : 0.64 + 0.02 * Math.sin((t - 37.69) * 14.95) * Math.exp(-(t - 37.69) * 6));
 
 function bankSlope(x0, x1, y1, seed) {
   // a strip of grassy bank from (x0, 0) down to (x1, y1), running along z
@@ -136,28 +136,30 @@ export function buildBroughton() {
   const nervDy = deckUnder(nerv);
   const ahead = (role, dx, y, dz) => (t) => { const p = role.rootAt(t); return [p.x + dx, y, p.z + dz]; };
   // ---- shot 2: on the road. The officer glances back at his men on "seventy"
-  officer.at(5.4).lookAt(ahead(officer, -3, 1.2, 0.6), { dur: 1.4 });
+  officer.at(5.77).lookAt(ahead(officer, -3, 1.2, 0.6), { dur: 1.4 });
   // ---- shot 3: halfway across
-  nerv.at(15.9).face('worried').lookAt(ahead(nerv, 1.0, 0.0, 0.5), { dur: 1.8 });
-  nerv.at(18.3).lookAt(ahead(nerv, 0.5, 2.0, 1.0), { dur: 1.3 });
+  nerv.at(16.98).face('worried').lookAt(ahead(nerv, 1.0, 0.0, 0.5), { dur: 1.8 });
+  nerv.at(19.54).lookAt(ahead(nerv, 0.5, 2.0, 1.0), { dur: 1.3 });
   nerv.at(W.nervous - 0.1).lookAt(n1, { dur: 1.4 }).point(ahead(nerv, 1.2, 0.0, 0.2), { hand: 'L', hold: 1.0 });
-  nerv.at(21.9).lookAt(ahead(nerv, 1.4, 0.1, 0.4), { dur: 1.5 });
-  nerv.at(23.6).lookAt(n1, { dur: 1.4 });
-  nerv.at(25.5).lookAt(ahead(nerv, 0.6, 2.4, 1.2), { dur: 2.0 });
-  nerv.at(28.85).gasp(0.8);
-  for (const [who, tt, d] of [[n1, 21.92, 1.25], [n2, 21.98, 1.1], [n3, 22.05, 1.3], [sq.at(3, 1), 22.1, 1.1], [sq.at(2, 2), 22.0, 1.0]]) who.at(tt).laugh(d);
-  n1.at(21.8).lookAt(nerv, { dur: 2.4 });
+  nerv.at(23.39).lookAt(ahead(nerv, 1.4, 0.1, 0.4), { dur: 1.5 });
+  nerv.at(25.20).lookAt(n1, { dur: 1.4 });
+  nerv.at(27.23).lookAt(ahead(nerv, 0.6, 2.4, 1.2), { dur: 2.0 });
+  nerv.at(30.81).gasp(0.8);
+  for (const [who, tt, d] of [[n1, 23.41, 1.25], [n2, 23.47, 1.1], [n3, 23.55, 1.3], [sq.at(3, 1), 23.60, 1.1], [sq.at(2, 2), 23.49, 1.0]]) who.at(tt).laugh(d);
+  n1.at(23.28).lookAt(nerv, { dur: 2.4 });
+  for (const [rr, cc, tt] of [[0, 3, 23.45], [1, 3, 23.5], [0, 2, 23.55], [1, 2, 23.6]]) sq.at(rr, cc).at(tt).laugh(1.3).face('happy', 1.4);
+  sq.at(0, 3).at(W.built).shrug(1.0);
   n1.at(W.itsABridge).says(1.0).face('smug', 1.4).point(ahead(n1, 1.0, 2.6, 1.6), { hand: 'R', hold: 1.0 });
-  n2.at(21.9).lookAt(nerv, { dur: 3.3 });
+  n2.at(23.39).lookAt(nerv, { dur: 3.3 });
   n2.at(W.built - 0.1).says(0.9).shrug(1.0);
-  n3.at(22.0).lookAt(nerv, { dur: 1.6 });
+  n3.at(23.49).lookAt(nerv, { dur: 1.6 });
   const whistlers = [sq.at(2, 2), sq.at(1, 3), sq.at(5, 3), sq.at(1, 1)];
-  whistlers.forEach((w, i) => w.at(25.5 + i * 0.12).face('whistle', 2.4 - i * 0.12));
-  sq.at(1, 3).at(25.6).lookAt(ahead(sq.at(1, 3), 2, 1.6, 2.5), { dur: 1.7 });
+  whistlers.forEach((w, i) => w.at(27.23 + i * 0.12).face('whistle', 2.4 - i * 0.12));
+  sq.at(1, 3).at(27.33).lookAt(ahead(sq.at(1, 3), 2, 1.6, 2.5), { dur: 1.7 });
   // he breaks step: out to the rail on "grabbed", hand on the hanger, and he holds on through the fall
-  const p0 = nerv.rootAt(30.62);
-  nerv.at(30.62).walkTo([p0.x + 0.55, 0, 1.72], { speed: 0.9, yaw: 0.55 });
-  const grabX = (() => { const p = nerv.rootAt(31.8); const xw = p.x + JUMP; return bridge.stations.reduce((a, b) => (Math.abs(b - xw) < Math.abs(a - xw) ? b : a)); })();
+  const p0 = nerv.rootAt(32.69);
+  nerv.at(32.69).walkTo([p0.x + 0.55, 0, 1.72], { speed: 0.9, yaw: 0.55 });
+  const grabX = (() => { const p = nerv.rootAt(33.95); const xw = p.x + JUMP; return bridge.stations.reduce((a, b) => (Math.abs(b - xw) < Math.abs(a - xw) ? b : a)); })();
   const hangerGrip = (t) => [grabX - jump(t), deckD(grabX, zc, t) + 1.22 - nervDy(t), zc + 0.03];
   nerv.at(W.grabbed - 0.15).reach(hangerGrip, { hand: 'L' }).face('shock', 0.4);
   nerv.at(W.grabbed + 0.4).face('worried');
@@ -192,9 +194,9 @@ export function buildBroughton() {
   nerv.at(AFTER).stand({ at: [12.6, BED, 4.75], yaw: -1.5, blend: 0 });
   nerv.at(AFTER + 0.02).face('deadpan');
   nerv.at(W.nobody - 0.2).lookAt([20, -3.2, 12], { dur: 2.4 }).nod(2);
-  sq.at(0, 0).at(49.5).shakeHead(2);
-  sq.at(1, 2).at(49.7).laugh(1.3);
-  sq.at(0, 2).at(50.0).wave({ hand: 'R', dur: 1.4 });
+  sq.at(0, 0).at(52.85).shakeHead(2);
+  sq.at(1, 2).at(53.06).laugh(1.3);
+  sq.at(0, 2).at(53.38).wave({ hand: 'R', dur: 1.4 });
   const notebook = G(M(rbox(0.16, 0.22, 0.03, 0.01), paint('#7a2f2a', { roughness: 0.5 })), M(new THREE.PlaneGeometry(0.13, 0.19), matte('#f4eedd', 0.8), { at: [0, 0, 0.017], cast: false }));
   notebook.position.set(0, -60, 0); // out of sight until the lieutenant takes it out
   g.add(notebook);
@@ -220,56 +222,62 @@ export function buildBroughton() {
     splash.burst(TD1 + 0.02 * i, [x, y, z], { count: 9, size: 1.1, color: ['#f4f8fb', '#cfe0ea'], life: 1.4, spread: 1.4, rise: 1.0, opacity: 0.75, seed: 20 + i });
     spray.burst(TD1 + 0.02 * i, [x, y + 0.2, z], { count: 16, speed: 6, life: 0.9, gravity: 9.8, color: ['#ffffff', '#cfe3f0'], streak: 0.05, width: 0.03, dir: [0, 1, 0.3], cone: 0.5, seed: 40 + i });
   }
-  const notes = musicNotes(whistlers.map((w, i) => ({ at: (t) => { const s = sq.of(w); const p = w.rootAt(t); return [p.x + jump(t), p.y + deckD(p.x + jump(t), p.z, t) + 1.55, p.z]; }, from: 25.7 + i * 0.15, to: 27.6, every: 0.5 })));
+  const notes = musicNotes(whistlers.map((w, i) => ({ at: (t) => { const s = sq.of(w); const p = w.rootAt(t); return [p.x + jump(t), p.y + deckD(p.x + jump(t), p.z, t) + 1.55, p.z]; }, from: 27.44 + i * 0.15, to: 29.47, every: 0.5 })));
   g.add(notes.g);
   const stars = glint([
-    { at: [-xc, 6.3, zc], size: 0.9, t0: 11.05 }, { at: [-xc, 5.5, zc], size: 0.6, t0: 11.6 },
-    { at: [L[0], L[1] + 0.25, L[2] + 0.2], size: 0.7, t0: 33.6 },
+    { at: [-xc, 6.3, zc], size: 0.9, t0: 11.80 }, { at: [-xc, 5.5, zc], size: 0.6, t0: 12.39 },
+    { at: [L[0], L[1] + 0.25, L[2] + 0.2], size: 0.7, t0: 35.88 },
   ]);
   g.add(stars.g);
 
   // ================= cameras =================
   const P = (t, dx, y, z) => [LX(t) + dx, y, z];
   const P2 = (t, dx, y, z) => [LX(Math.min(t, CUT.s3 - 1e-3)) + dx, y, z]; // shot 2 ends where the jump begins
-  const T2 = [CUT.s2, 5.6, 7.5, 8.9, 10.0, 11.2, 12.4, 13.6, CUT.s3];
-  const T3 = [CUT.s3, 17.2, 18.4, 20.1, 21.9, 23.5, 25.6, 27.66, 28.9, 29.9, 30.9, 31.6, 32.15, 32.75, 33.9, 34.75, 35.6, CUT.s4];
+  // shot 2: on the road line behind and above the column, looking on through the gateway of the pylons (rows of four near, the bridge far), then lower and nearer
+  const T2 = [CUT.s2, W.seventy, W.suspension, W.irwell, CUT.s3];
+  // shot 3: ONE flight (the user's rule: no cut inside a place). The camera starts above and behind the column and pushes
+  // forward with it: the nervous soldier and the laughers are near and middle, the far anchor, the far column and the deck
+  // that drops are ahead on the same lens line, so the crack and the drop are reached by a short turn, never a swing
+  // (QA asked for faces; they are seen from behind and in profile)
+  const T3 = [CUT.s3, W.bounce, W.nervous, W.laughed, W.whistling, W.grew, W.higher, W.grabbed, W.chain2, W.crack, W.snapped, W.farEnd, CUT.s4];
   const shots = [
     { name: 'broughton: the road, the bridge ahead, rows of four', from: CUT.s2, to: CUT.s3, in: 'whip', dir: 1, mood: SUN, shadow: 22, hazeD: 0.0075,
+      // on the road line behind and above the column, looking on through the gateway of the pylons (rows of four near,
+      // the bridge far); lower and nearer as it goes. (QA r1-4 asked for faces here; the side and front positions
+      // were tried and lose the column behind the abutment or the bridge, so this stays.)
       T: T2,
-      pos: [P(T2[0], 3.6, 0.6, 3.6), P(T2[1], 3.0, 2.4, 8.0), P(T2[2], 1.4, 2.2, 7.4), P(T2[3], 3.0, 2.3, 3.6), [-17.2, 3.0, 1.0], [-21.0, 3.4, 4.6], [-21.6, 2.8, 6.2], P2(T2[7], 3.3, 0.95, 1.5), P2(T2[8], 2.9, 0.5, 1.45)],
-      look: [P(T2[0], -0.8, 0.8, 0.3), P(T2[1], -3.4, 1.0, 0), P(T2[2], -2.4, 1.4, 1.6), P(T2[3], -1.0, 1.3, 0.3), [-25.5, 3.2, 0.1], [-15, 3.0, 2.2], [-6, -1.6, 0], P2(T2[7], -0.4, 0.85, 0.5), P2(T2[8], -0.8, 0.35, 0.5)],
-      fov: [32, 34, 34, 34, 36, 32, 34, 32, 30], focus: [4.4, 9.6, 7.0, 6.5, 8.5, 4.5, 10, 4.0, 3.6], K: 90, band: 0.04 },
-    { name: 'broughton: halfway across, the bounce, the laugh, the snap, the drop', from: CUT.s3, to: CUT.s4, in: 'cut', mood: SUN, shadow: 22, hazeD: 0.0075,
+      pos: [P(T2[0], -15, 3.9, 0), P(T2[1], -14, 3.5, 0), P(T2[2], -12.5, 2.9, 0), P(T2[3], -11, 2.4, 0), P2(T2[4], -10, 2.0, 0)],
+      look: [P(T2[0], 3, 1.0, 0), P(T2[1], 3.5, 1.0, 0), P(T2[2], 4.5, 1.2, 0), P(T2[3], 5, 1.3, 0), P2(T2[4], 5.5, 1.3, 0)],
+      fov: [36, 36, 35, 34, 34], focus: [17, 15, 12.5, 11.5, 11], K: 90, band: 0.04, pace: 'push' },
+    { name: 'broughton: halfway across, the bounce, the laugh, the grab, the crack, the drop', from: CUT.s3, to: CUT.s4, in: 'cut', mood: SUN, shadow: 22, hazeD: 0.0075,
       T: T3,
-      pos: [P(T3[0], 1.4, 0.8, 4.6), P(T3[1], 1.8, 0.85, 4.8), P(T3[2], 1.4, 1.3, 5.6), P(T3[3], 1.4, 1.55, 6.2), P(T3[4], 1.6, 1.75, 6.4), P(T3[5], 1.5, 1.65, 6.2), P(T3[6], 2.6, 1.75, 6.0), P(T3[7], 1.4, 2.6, 8.5), P(T3[8], 1.0, 4.2, 13), P(T3[9], 0.2, 5.0, 15), P(T3[10], -1.0, 2.4, 7.4), P(T3[11], -1.4, 2.0, 6.0),
-        [24, 3.4, 10], [L[0] + 1.5, L[1] + 1.0, L[2] + 2.4], [L[0] + 1.3, L[1] + 0.9, L[2] + 2.2], [33.5, 3.6, 12], [32, 5.6, 16], [31, 6.2, 18.5]],
-      look: [P(T3[0], -2.4, 0.7, 0.6), P(T3[1], -2.2, 0.7, 0.5), P(T3[2], -2.6, 0.7, 0.4), P(T3[3], -2.9, 1.15, 1.0), P(T3[4], -2.8, 1.1, 0.7), P(T3[5], -2.6, 1.1, 0.7), P(T3[6], -1.4, 1.2, 0.5), P(T3[7], -2.5, 0.8, 0.2), P(T3[8], -3.5, 0.3, 0), P(T3[9], -4.0, 0.1, 0), P(T3[10], -2.6, 1.1, 1.5), P(T3[11], -2.5, 1.2, 1.7),
-        [L[0] - 1.5, 1.2, L[2]], [L[0] - 0.05, L[1] + 0.15, L[2]], [L[0] - 0.05, L[1] + 0.15, L[2]], [20, 0.0, 1.0], [15, -2.6, 0.5], [14, -3.0, 0]],
-      fov: [30, 30, 32, 30, 31, 31, 31, 32, 34, 34, 32, 30, 32, 36, 36, 32, 36, 36], focus: [5.5, 5.8, 6.4, 6.8, 7.1, 6.8, 6.9, 9, 14, 16, 6.2, 4.8, 8, 3.0, 2.75, 17, 25, 27], K: 85, band: 0.04 },
+      pos: [P(T3[0], -10, 3.4, 1.6), P(T3[1], -9.5, 3.2, 1.8), P(T3[2], -8.5, 2.8, 1.8), P(T3[3], -7.5, 2.5, 1.8), P(T3[4], -7, 2.4, 1.8), P(T3[5], -8.5, 3.2, 1.9), P(T3[6], -8, 3.0, 1.9), P(T3[7], -5.5, 2.3, 2.0), P(T3[8], -5.5, 2.35, 2.0), P(T3[9], -5.5, 2.4, 2.0), P(T3[10], -4.5, 2.5, 2.5), P(T3[11], -4, 3.3, 2.7), P(T3[12], -4, 4.2, 3.0)],
+      look: [P(T3[0], 2, 0.9, 0.2), P(T3[1], 2, 0.9, 0.2), P(T3[2], -2.5, 1.2, 1.2), P(T3[3], -2, 1.2, 1.0), P(T3[4], -1.5, 1.3, 0.8), P(T3[5], 1, 0.8, 0.5), P(T3[6], 1.5, 0.8, 0.5), P(T3[7], -1.0, 1.3, 1.7), P(T3[8], 3, 1.0, 1.5), [L[0] - 3, L[1] + 0.8, L[2] - 0.3], [L[0] - 1.5, L[1] + 0.4, L[2]], [L[0] - 4.5, 0.4, 1.4], [L[0] - 9, -1.2, 1.0]],
+      fov: [38, 38, 34, 34, 34, 40, 40, 34, 34, 34, 34, 38, 40], focus: [13, 12.5, 7.5, 6.5, 6.0, 11, 11, 7.0, 10, 14, 11, 14, 17], K: 45, band: 0.04, pace: 'push' },
     { name: 'broughton: in the shallows, nobody died, the lieutenant writes', from: CUT.s5, to: CUT.s6, in: 'whip', dir: -1, mood: SUN_LOW, shadow: 22, hazeD: 0.0075,
-      T: [CUT.s5, 50.6, CUT.s6],
-      pos: [[7.2, -2.9, 4.4], [7.9, -2.6, 4.6], [8.6, -2.3, 4.8]],
-      look: [[17, -3.6, 5.2], [19, -2.6, 5.8], [20.5, -1.9, 6.2]],
-      fov: [34, 34, 33], focus: [6.2, 5.6, 5.0], K: 60, band: 0.04 },
+      T: [CUT.s5, 54.02, CUT.s6],
+      pos: [[8.0, -3.4, 6.5], [10.5, -3.0, 6.0], [13.0, -2.7, 5.8]],
+      look: [[18, -2.9, 4.8], [20, -2.4, 5.4], [22.5, -1.2, 6.0]],
+      fov: [36, 32, 30], focus: [10, 10, 9.6], K: 60, band: 0.04, pace: 'push' },
   ];
 
   // pill labels, in this place's own space
   const above = (role, y) => (t) => { const p = role.rootAt(t); return [p.x + jump(t), y, p.z]; };
   const labels = [
-    ['1831', { at: above(sq.at(0, 2), 2.5), from: W.y1831, to: 5.55, size: 0.07 }],
-    ['ABOUT 70 SOLDIERS', { at: above(sq.at(4, 2), 2.4), from: W.seventy, to: 8.5, size: 0.05 }],
-    ['RIVER IRWELL', { at: [-11, -3.8, 5], from: W.irwell, to: 13.6, size: 0.05, rim: '#7fc4f0' }],
-    ['IN STEP', { at: above(sq.at(1, 2), 0.25), from: W.inStep - 0.1, to: CUT.s3 - 0.05, size: 0.06, icon: 'tick' }],
-    ['BOUNCE', { at: () => [LX(17.5) - 2.2, 0.15, 2.0], from: W.bounce, to: 18.9, size: 0.05, rim: '#ffd27a' }],
-    ['HIGHER', { at: () => [LX(29.5) - 3.5, 1.9, 1.0], from: W.higher, to: 30.7, size: 0.06, rim: '#ffd27a', icon: 'tri' }],
-    ['SNAP', { at: [L[0] - 0.2, L[1] + 0.75, L[2] + 0.2], from: TSN, to: 34.6, size: 0.07, rim: '#ff6b5a', icon: 'x' }],
+    ['1831', { at: above(sq.at(0, 2), 2.5), from: W.y1831, to: 5.93, size: 0.07 }],
+    ['ABOUT 70 SOLDIERS', { at: above(sq.at(4, 2), 2.4), from: W.seventy, to: 9.08, size: 0.05 }],
+    ['RIVER IRWELL', { at: [-19.5, 1.5, 3.2], from: W.irwell, to: 14.52, size: 0.05, rim: '#7fc4f0' }],
+    ['IN STEP', { at: above(sq.at(1, 2), 1.3), from: W.inStep - 0.1, to: CUT.s3 - 0.05, size: 0.06, icon: 'tick' }],
+    ['BOUNCE', { at: () => [LX(18.69) - 2.2, 0.15, 2.0], from: W.bounce, to: 20.18, size: 0.05, rim: '#ffd27a' }],
+    ['HIGHER', { at: () => [LX(31.50) - 3.5, 1.9, 1.0], from: W.higher, to: 32.78, size: 0.06, rim: '#ffd27a', icon: 'tri' }],
+    ['SNAP', { at: [L[0] - 0.2, L[1] + 0.75, L[2] + 0.2], from: TSN, to: 36.94, size: 0.07, rim: '#ff6b5a', icon: 'x' }],
     ['NOBODY DIED', { at: [14.5, -2.3, 5.0], from: W.nobody, to: CUT.s6 - 0.05, size: 0.055, icon: 'tick' }],
   ];
 
   return {
     g, cast, shots, labels, bridge,
     update(t) {
-      const tb = t < AFTER ? t : 37.0; // shot 5 sees the bridge as it lies after the fall
+      const tb = t < AFTER ? t : 39.50; // shot 5 sees the bridge as it lies after the fall
       const after = t >= AFTER;
       // bridge, falling column, the loose back stay, the bolt
       bridge.colNearFar.rotation.z = colTilt(tb);

@@ -109,3 +109,25 @@ Checked on 2026-11-26 against Samuel Smiles's text (downloaded from the Project 
 - **Flight**: low by the boardwalk on the side the train comes from, the walker just right of centre; the train sweeps in behind him on "trains". Pills `NEARLY 200 YEARS LATER`, `STILL FLOATING`.
 - **Dressing**: boardwalk, green `CHAT MOSS / RAILWAY SINCE 1830` sign, fence, drains, birches, pools, heather, cotton grass, wires.
 - **Light**: `MOOD.DAY`.
+
+## Finish pass (2026-11-28): re-paced narration, push camera
+
+Narration re-paced to 222 wpm; every `W`/`CUT` moved by `engine/tools/retime.py` and every time literal in `places/*.js` and `sounds.py` moved with the same mapping (shifts were under 0.3 s). Joins: whip only on the three jumps in space (into the room at 3.4 s, onto the bog at 22.6 s, into the line today at 55.4 s, each with a swish); hard cuts at 7.6, 14.8, 31.0 and 43.8 s; one white flash (into Rocket, 35.2 s, silent).
+
+Place cards (depth plan, all with `pace: 'push'`):
+- Moss, hook: navvy sinks beside the float line; one push along the line.
+- Moss, Chat Moss (7.6 to 14.8): one push down the planks: sign (left, near), probing rod beside the planks (middle, landing 11.3 s), Dixon slipping off the planks (far, landing 13.3 s). Rod moved to the planks' edge, sign moved onto the line.
+- Room, plan: pull up and back over the map, landing on Liverpool and Manchester.
+- Room, Giles: starts already near Giles; pushes to the board on "dig".
+- Moss, tip (22.6 to 31.0): one push down the line of the three spoil piles (near to far), landing on Stephenson ("anyway"), the tips (25.0), the staff (28.3, NOT AN INCH) and the laughing locals beyond it (30.4). Stephenson and the locals moved onto that line.
+- Moss, board: unchanged push.
+- Crossing: the camera no longer rides with the train; it stays by the line and pushes in while Rocket crosses the still frame (the loco now starts at x = -9.5 so it enters about 2 s in), then lifts to the two sums. Labels anchored in the world.
+- Reveal: one push at the cut face on one line (bottom, mat, snowshoe man, loco); snowshoe man moved next to the loco's stop. Join changed from flash to cut.
+- Today: unchanged.
+
+Deliberate leftover flightcheck flags (all one continuous flight per place, no cuts inside a place):
+- Shot 1 (room, plan) SLIDE at 3.7 s: the opening close-up of the map pulls up and back; the aim travels about 1 m across the map in the first leg.
+- Shots 2 and 4 (moss) PAN: the push is long and slow (about 1 m/s down the line), so the 0.5 to 1.5 m the aim moves sideways between subjects (sign to rod to Dixon; Stephenson to piles to staff) outweighs it. Turn rates stay under 10 degrees a second.
+- Shot 6 (crossing) SLIDE: the aim moves 2 m along the line from the crowd to the stopped Rocket while it brakes (35 to 39.5 s).
+- Shot 7 (reveal) SLIDE: the vertical tilt from the bottom of the peat up to the mat (the tilt counts as slide), 45.9 to 47.4 s.
+spatialcheck (262 findings, none left unexplained): bunting flags, the map's town models and the Rocket-day sleepers float or sink by design (flags hang on a line; hurdles are inset 8 cm in the mat; the line settles 4 cm on "floats"); the pushers' and Stephenson's feet are within 8 cm of the bank top; Dixon and navvy1 sink on purpose; BLOCK at 46.6 to 46.8 s is the navvy and the dropping heather crossing the aim for under a second. Footsteps in `sounds.py` are hand-placed (this video's cue sheet does not read `cast.events()`).

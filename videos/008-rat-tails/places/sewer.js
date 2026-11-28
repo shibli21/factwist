@@ -1,8 +1,11 @@
 // 008 place: the SEWER, June 1902. A brick tunnel with a foul channel between two walkways, daylight falling down a
 // manhole shaft, lanterns on the walls.
-//   flight 3 (17.38-26.83)  a worker climbs down the shaft; the crews net rats and stack cages full of them
+//   flight 3 (CUT.s3-s4)  a worker climbs down the shaft; the crews net rats and stack cages full of them
 //                           (20,000+ in one day); a flood of rats runs past (not enough); the crews wade toward us
 //                           through the filth, throw down their nets and strike
+// The camera stays on the tunnel's axis at the Z1 end and pushes in along it (x slides about a metre): the shaft far left,
+// the crews and their nets down the tunnel, the cages on the left walkway, the flood coming along the channel and the crews
+// wading toward us all sit on the same line of the lens.
 // Local space: the tunnel runs along z, walkways at y = 0 (x beyond +-1.1), the channel floor at y = -0.5, its water
 // at y = -0.15. Cameras look mostly toward -z. Everything is a pure function of t. No rat is hurt on screen.
 import * as THREE from 'three';
@@ -116,7 +119,7 @@ export function buildSewer() {
   cart.scale.setScalar(0.6);
   g.add(at(cart, 1.85, 0, -11, Math.PI));
   // the cages full of rats, stacked on the right walkway; more are added through the shot
-  const CAGE_AT = (i) => [1.55 + (i % 2) * 0.55, Math.floor(i / 4) * 0.37, -2.5 - (Math.floor(i / 2) % 2) * 0.4];
+  const CAGE_AT = (i) => [-1.55 - (i % 2) * 0.55, Math.floor(i / 4) * 0.37, -2.5 - (Math.floor(i / 2) % 2) * 0.4];
   const cages = [];
   for (let i = 0; i < 8; i++) {
     const c = cage(0.5, 0.35, 0.36);
@@ -128,61 +131,64 @@ export function buildSewer() {
   timed.push((t) => cages.forEach((r) => r.pose({ t })));
 
   // ---- the crews ----
-  const cast = makeCast(g);
+  // the walkways are at y = 0; the channel between them at y = -0.5, with a short slope for the step down
+  const groundAt = (x) => { const a = Math.abs(x); return a <= WALK ? CH_Y : a >= WALK + 0.3 ? 0 : CH_Y * (1 - (a - WALK) / 0.3); };
+  const cast = makeCast(g, { ground: (x) => groundAt(x) });
   const add = (name, look, o) => cast.add(name, makeStickman(look), o);
   const w1 = add('w1', WORKER[2], { at: [-2.15, 2.9, 0], yaw: -Math.PI / 2, face: 'calm' });
-  const w2 = add('w2', WORKER[0], { at: [1.65, 0, -5.2], yaw: -0.45, face: 'stern' });
-  const w3 = add('w3', WORKER[3], { at: [-1.7, 0, -6.6], yaw: 0.45, face: 'stern' });
-  const w4 = add('w4', WORKER[1], { at: [0.2, CH_Y, -8.2], yaw: 0.1, face: 'stern' });
+  const w2 = add('w2', WORKER[0], { at: [1.65, 0, -3.7], yaw: -0.45, face: 'stern' });
+  const w3 = add('w3', WORKER[3], { at: [-1.7, 0, -5.1], yaw: 0.45, face: 'stern' });
+  const w4 = add('w4', WORKER[1], { at: [0.2, CH_Y, -6.7], yaw: 0.1, face: 'stern' });
   conicalHat(w1.actor, '#d9c490'); conicalHat(w3.actor);
   const n2 = net(1.2), n3 = net(1.2), n4 = net(1.2), c3 = cage(0.5, 0.35, 0.36);
   g.add(n2, n3, n4, c3);
+  for (const o of [n2, n3, n4, c3]) o.userData.floats = true; // carried, then laid down
   const NET_GRIP = { pos: [0, -0.3, 0.02] };
   for (const [r, n, h] of [[w2, n2, 'R'], [w3, n3, 'L'], [w4, n4, 'R']]) { cast.attach(n, -10, r.actor.sockets['hand' + h], NET_GRIP); r.at(-10).carry({ hand: h, carry: [0.4, -0.2, 0.55] }); }
   // w1 climbs down the shaft on "down", then goes to the cages
-  w1.at(17.35).climbTo([-2.15, 0, 0], { dur: 1.6 });
-  w1.at(19.1).walkTo([-1.7, 0, 1.0], { speed: 1.1, yaw: 0.5 });
-  w1.at(19.6).lookAt([2, 0.6, -2.7], { dur: 4 });
+  w1.at(CUT.s3 + 0.02).climbTo([-2.15, 0, 0], { dur: 1.6 });
+  w1.at(W.down + 0.23).walkTo([-1.7, 0, 1.0], { speed: 1.1, yaw: 0.5 });
+  w1.at(W.kill - 0.55).lookAt([-1.6, 0.6, -2.7], { dur: 4 });
   // the nets come down on the walkway as rats dart past ("to kill them")
   const swing = (r, pts, times) => r.at(times[0] - 0.4).hammer(pts, { times, hand: r === w3 ? 'L' : 'R', lift: 0.7 });
-  swing(w2, [1.5, 0.15, -4.3], [20.18, 20.75, 21.35]);
-  swing(w3, [-1.45, 0.15, -5.7], [20.45, 21.05]);
-  swing(w4, [0.35, WATER + 0.1, -7.2], [20.3, 21.0]);
-  w2.at(20.0).lookAt([1.4, 0.7, -3.6], { dur: 2 });
-  w3.at(20.2).lookAt([-1.3, 0.7, -5.0], { dur: 1.6 });
+  swing(w2, [1.5, 0.15, -3.0], [W.kill, W.kill + 0.57, W.kill + 1.17]);
+  swing(w3, [-1.45, 0.15, -4.4], [W.kill + 0.27, W.kill + 0.87]);
+  swing(w4, [0.35, WATER + 0.1, -5.7], [W.kill + 0.12, W.kill + 0.82]);
+  w2.at(W.kill - 0.13).lookAt([1.4, 0.7, -2.6], { dur: 2 });
+  w3.at(W.kill + 0.07).lookAt([-1.3, 0.7, -4.0], { dur: 1.6 });
   // a cage set down on the stack on "twenty thousand"
   cast.attach(c3, -10, w3.actor.sockets.handR, { pos: [0, 0.4, 0], rot: [Math.PI, 0, 0] });
   w3.at(-10).carry({ hand: 'R', carry: [0.35, -0.42, 0.25] });
-  w3.at(21.5).walkTo([-1.4, 0, -3.6], { speed: 1.4 }).then.walkTo([1.05, 0, -3.0], { speed: 1.3, yaw: Math.PI / 2 + 0.3 });
-  w3.at(22.6).putDown(c3, [1.6, 0.74, -2.6], { hand: 'R', dur: 0.4 });
+  w3.at(W.june + 0.24).walkTo([-1.4, 0, -3.8], { speed: 1.4 }).then.walkTo([-1.0, 0, -3.0], { speed: 1.3, yaw: -Math.PI / 2 - 0.2 });
+  w3.at(W.n20000 + 0.26).putDown(c3, [-1.6, 0.74, -2.6], { hand: 'R', dur: 0.4 });
   // "it wasn't enough": they turn to the flood of rats
   for (const [r, d] of [[w1, 0], [w2, 0.1], [w3, 0.2], [w4, 0.05]]) r.at(W.enough - 0.4 + d).lookAt([0, 0.3, -14], { dur: 1.1 }).face('worried');
   w2.at(W.enough).gasp(0.7);
   // "wading through filth, the workers went on strike": down into the channel, toward us, nets thrown down
-  const STRIKE = [[-0.65, CH_Y, 1.9], [0.25, CH_Y, 2.45], [0.75, CH_Y, 1.4], [-0.3, CH_Y, 0.9]];
+  const STRIKE = [[-0.85, CH_Y, 0.3], [0.3, CH_Y, 0.85], [0.95, CH_Y, -0.2], [-0.25, CH_Y, -0.7]];
   w1.at(W.wading - 0.25).walkTo([-0.75, CH_Y, 0.4], { speed: 1.1 }).then.walkTo(STRIKE[0], { speed: 1.0, yaw: 0.1 });
-  w2.at(W.wading - 0.4).walkTo([0.6, CH_Y, -3.0], { speed: 1.4 }).then.walkTo(STRIKE[2], { speed: 1.2, yaw: -0.1 });
-  w3.at(W.wading - 0.15).walkTo([0.4, CH_Y, -2.0], { speed: 1.3 }).then.walkTo(STRIKE[3], { speed: 1.0, yaw: 0 });
-  w4.at(W.wading - 0.6).walkTo([0.2, CH_Y, -4.0], { speed: 1.5 }).then.walkTo(STRIKE[1], { speed: 1.3, yaw: 0 });
-  w2.at(25.95).putDown(n2, [2.0, 0.03, 1.6], { hand: 'R', dur: 0.3, rot: [Math.PI / 2, 0, 0.4] });
-  w4.at(26.05).putDown(n4, [1.6, 0.03, 2.6], { hand: 'R', dur: 0.3, rot: [Math.PI / 2, 0, 0.9] });
-  w3.at(26.1).putDown(n3, [-1.6, 0.03, 1.2], { hand: 'L', dur: 0.3, rot: [Math.PI / 2, 0, -0.6] });
-  for (const [r, d] of [[w1, 0.05], [w2, 0.4], [w3, 0.45], [w4, 0.4]]) r.at(26.0 + d).handsOnHips().face('angry').lookAt([0.1, 1.3, 7], { dur: 1.2 });
+  w2.at(W.wading - 0.4).walkTo([0.6, CH_Y, -2.0], { speed: 1.4 }).then.walkTo(STRIKE[2], { speed: 1.2, yaw: -0.1 });
+  w3.at(W.wading - 0.15).walkTo([0.4, CH_Y, -2.4], { speed: 1.3 }).then.walkTo(STRIKE[3], { speed: 1.0, yaw: 0 });
+  w4.at(W.wading - 0.6).walkTo([0.2, CH_Y, -3.6], { speed: 1.5 }).then.walkTo(STRIKE[1], { speed: 1.3, yaw: 0 });
+  w2.at(W.strike - 0.38).putDown(n2, [2.0, 0.03, -0.1], { hand: 'R', dur: 0.3, rot: [Math.PI / 2, 0, 0.4] });
+  w4.at(W.strike - 0.28).putDown(n4, [1.6, 0.03, 0.9], { hand: 'R', dur: 0.3, rot: [Math.PI / 2, 0, 0.9] });
+  w3.at(W.strike - 0.23).putDown(n3, [-1.6, 0.03, -0.4], { hand: 'L', dur: 0.3, rot: [Math.PI / 2, 0, -0.6] });
+  for (const [r, d] of [[w1, 0.05], [w2, 0.4], [w3, 0.45], [w4, 0.4]]) r.at(W.strike - 0.33 + d).handsOnHips().face('angry').lookAt([0.1, 1.3, 9], { dur: 1.2 });
   w1.at(W.strike - 0.1).shakeHead(2);
 
   // ---- rats ----
   const runs = [];
   const fr = rng(44);
-  const mk = (o, path, t0, speed, more = {}) => { const r = makeRat(o); g.add(r.g); runs.push({ r, path, t0, speed, ...more }); return r; };
+  const mk = (o, path, t0, speed, more = {}) => { const r = makeRat(o); r.g.userData.floats = true; g.add(r.g); runs.push({ r, path, t0, speed, ...more }); return r; };
   // darting along the walkways while the nets come down: each runs out of the dark and past
   for (let i = 0; i < 8; i++) {
     const s = i % 2 ? -1 : 1, x = s * (1.7 + fr() * 0.5);
-    mk({ size: 0.36, seed: 200 + i, fur: '#a0948e' }, [[x, 0, 7 + fr() * 2], [x + (fr() - 0.5) * 0.4, 0, -4], [x, 0, -20]], 19.2 + i * 0.3, 2.6 + fr() * 0.6, { before: 'wait', after: 'hide' });
+    mk({ size: 0.36, seed: 200 + i, fur: '#a0948e' }, [[x, 0, 7 + fr() * 2], [x + (fr() - 0.5) * 0.4, 0, -4], [x, 0, -20]], W.kill - 0.93 + i * 0.3, 2.6 + fr() * 0.6, { before: 'wait', after: 'hide' });
   }
   // the flood: "it wasn't enough"
   for (let i = 0; i < 22; i++) {
     const s = i % 2 ? -1 : 1, x = s * (1.4 + fr() * 0.9);
-    mk({ size: 0.36, seed: 300 + i, fur: ['#a0948e', '#8f8580', '#aa9c94', '#968a86'][i % 4] }, [[x, 0, -30 - fr() * 6], [x + (fr() - 0.5) * 0.3, 0, -3], [x, 0, 10]], 22.2 + i * 0.09 + fr() * 0.2, 4.0 + fr() * 0.8, { before: 'hide', after: 'hide' });
+    mk({ size: 0.36, seed: 300 + i, fur: ['#a0948e', '#8f8580', '#aa9c94', '#968a86'][i % 4] }, [[x, 0, -30 - fr() * 6], [x + (fr() - 0.5) * 0.3, 0, -3], [x, 0, 10]], W.n20000 - 0.14 + i * 0.09 + fr() * 0.2, 4.0 + fr() * 0.8, { before: 'hide', after: 'hide' });
   }
   timed.push((t) => { for (const o of runs) { if (o.before === 'hide' && t < o.t0) { o.r.g.visible = false; continue; } ratRun(o.r, t, o); } });
 
@@ -200,16 +206,18 @@ export function buildSewer() {
   timed.push((t) => { fx.update(t); steam.update(t); steam2.update(t); lamps.forEach((l, i) => { l.intensity = 3.2 * (0.92 + 0.08 * Math.sin(t * 9 + i * 2.1)); }); });
 
   const shots = [
+    // ONE push along the tunnel's axis from its near end: the climber in the shaft far left, the nets down the tunnel, the
+    // cages on the left walkway, the flood along the channel (the aim runs far down the axis), the crews wading toward us
     { name: 'sewer: down the shaft, nets and cages, the flood of rats, the strike', from: CUT.s3, to: CUT.s4, in: 'whip', dir: 1, mood: SEWER_MOOD, shadow: 12, hazeD: 0.03,
-      T: [CUT.s3, 18.6, 19.7, 20.8, 22.2, 23.6, 24.4, 25.3, 26.2, CUT.s4],
-      pos: [[1.3, 0.9, 4.6], [1.1, 0.9, 4.4], [0.4, 1.3, 2.8], [0.0, 1.25, 0.8], [-0.4, 1.3, 0.9], [0.4, 1.5, 2.2], [0.0, 1.4, 4.0], [0.0, 1.35, 5.8], [0.0, 1.3, 6.4], [0.0, 1.3, 6.6]],
-      look: [[-1.9, 2.6, 0.0], [-1.9, 1.5, 0.0], [-1.8, 0.9, 0.6], [1.0, 0.6, -6.0], [1.5, 0.5, -3.2], [0.4, 0.4, -8], [0.0, 0.3, -6], [0.0, 0.5, -1.0], [0.0, 0.55, 1.5], [0.0, 0.55, 1.6]],
-      fov: [34, 34, 34, 34, 32, 34, 34, 34, 32, 32], focus: [5.0, 4.9, 4.9, 6.9, 4.4, 10, 10, 6.9, 4.9, 5.0], K: [46, 46, 46, 46, 46, 40, 40, 46, 50, 50], band: 0.04 },
+      T: [CUT.s3, W.down, W.kill, W.n20000, W.enough, W.strike, CUT.s4],
+      pos: [[-0.9, 1.6, 11.2], [-0.6, 1.55, 10.6], [0.0, 1.5, 10.2], [-0.2, 1.5, 9.8], [0.0, 1.5, 9.5], [0.0, 1.5, 9.2], [0.0, 1.5, 9.1]],
+      look: [[-1.9, 2.0, 0.0], [-1.7, 1.0, 0.0], [0.2, 0.8, -5.0], [-1.0, 0.9, -3.0], [0.0, 0.6, -10.0], [0.0, 0.8, -0.5], [0.0, 0.8, -0.5]],
+      fov: [36, 35, 34, 33, 32, 30, 29], focus: [11.2, 10.6, 15.2, 13.0, 19.5, 9.7, 9.6], K: 40, pace: 'push', band: 0.05 },
   ];
   const labels = [
-    ['20,000+ IN ONE DAY', { at: [0.2, 1.7, -3.4], from: W.n20000, to: 23.5, size: 0.05, icon: 'dot' }],
-    ['NOT ENOUGH', { at: [0, 1.2, -8], from: W.enough, to: 24.8, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
-    ['ON STRIKE', { at: [0.1, 1.55, 1.8], from: W.strike, to: CUT.s4 - 0.05, size: 0.07, icon: 'x', rim: '#ff6b5a' }],
+    ['20,000+ IN ONE DAY', { at: [-0.8, 2.0, -2.8], from: W.n20000, to: W.enough - 0.4, size: 0.05, icon: 'dot' }],
+    ['NOT ENOUGH', { at: [0, 1.2, -6], from: W.enough, to: W.wading + 0.1, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
+    ['ON STRIKE', { at: [0.1, 1.55, 0.6], from: W.strike, to: CUT.s4 - 0.05, size: 0.07, icon: 'x', rim: '#ff6b5a' }],
   ];
   return {
     g, cast, shots, labels,

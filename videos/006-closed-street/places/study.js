@@ -68,7 +68,9 @@ export function buildStudy() {
   }), 0.36, 0.5, { rough: 0.8 });
   at(cal, 0.65, 1.75, -2.585, 0);
   g.add(cal);
-  g.add(at(F.framed(0.5, 0.36, (c, w, h) => { c.fillStyle = '#a8c0d8'; c.fillRect(0, 0, w, h); c.fillStyle = '#5f8f43'; c.fillRect(0, h * 0.62, w, h); c.fillStyle = '#c44140'; c.fillRect(w * 0.4, h * 0.4, w * 0.2, h * 0.25); }, { seed: 3 }), 2.98, 1.7, -0.6, -Math.PI / 2));
+  const pic = (at(F.framed(0.5, 0.36, (c, w, h) => { c.fillStyle = '#a8c0d8'; c.fillRect(0, 0, w, h); c.fillStyle = '#5f8f43'; c.fillRect(0, h * 0.62, w, h); c.fillStyle = '#c44140'; c.fillRect(w * 0.4, h * 0.4, w * 0.2, h * 0.25); }, { seed: 3 }), 2.98, 1.7, -0.6, -Math.PI / 2));
+  pic.userData.floats = true; // hung on the wall
+  g.add(pic);
   g.add(at(F.rug(3.0, 2.0, { seed: 8, field: '#5c2a26' }), 0.2, 0, 0.6, 0), at(F.globe({ seed: 2 }), -2.55, 1.3, -1.05, 0.3));
 
   // Braess at the board
@@ -79,7 +81,7 @@ export function buildStudy() {
   cast.attach(chalkStick, -10, br.actor.sockets.handR, { pos: [0, 0, 0.03] });
   // he taps the chalk network on the board beside him, then turns his face to us
   br.at(CUT.s5 - 0.6).lookAt([BB.x + 0.6, 1.55, -2.6], { dur: 1.4 });
-  br.at(CUT.s5 - 0.3).tap([BB.x + 0.78, 1.5, -2.58], [25.62, 25.85, 26.1, 26.42], { hand: 'L', after: 0.2 });
+  br.at(CUT.s5 - 0.3).tap([BB.x + 0.78, 1.5, -2.58], [25.67, 25.9, 26.15, 26.47], { hand: 'L', after: 0.2 });
   br.at(W.german - 0.2).face('calm');
   br.at(W.german - 0.2).lookAt([0.6, 1.5, 3.0], { dur: 1.2 });
   br.at(W.braess - 0.2).nod(1).face('smug');
@@ -91,10 +93,10 @@ export function buildStudy() {
       T: [CUT.s5, W.german, W.braess + 0.2, W.predicted + 0.4, CUT.s6],
       pos: [[1.2, 1.6, 1.4], [1.0, 1.6, 1.2], [0.7, 1.6, 1.1], [0.6, 1.8, 1.9], [0.7, 1.7, 2.2]],
       look: [[0.3, 1.45, -2.2], [0.35, 1.35, -2.1], [0.4, 1.4, -2.1], [0.05, 1.55, -2.3], [0.2, 1.6, -2.2]],
-      fov: [32, 31, 31, 34, 36], focus: [4.0, 3.5, 3.2, 4.1, 4.6], K: 70, band: 0.05 },
+      fov: [32, 31, 31, 34, 36], focus: [4.0, 3.5, 3.2, 4.1, 4.6], K: 70, pace: 'push', band: 0.05 },
   ];
   const labels = [
-    ['GERMANY', { at: [BB.x + 1.3, 2.12, -2.1], from: W.german, to: W.braess - 0.1, size: 0.05 }],
+    ['GERMANY', { at: [BB.x + 1.3, 1.98, -2.1], from: W.german, to: W.braess - 0.1, size: 0.05 }],
     ['DIETRICH BRAESS', { at: [BB.x + 1.3, 2.12, -2.1], from: W.braess, to: W.predicted, size: 0.05 }],
     ['1968', { at: [0.65, 2.1, -2.5], from: W.y1968, to: CUT.s6 - 0.05, size: 0.08, rim: '#f6c35a' }],
   ];

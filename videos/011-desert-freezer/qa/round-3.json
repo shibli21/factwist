@@ -1,0 +1,193 @@
+{
+  "video": "011-desert-freezer",
+  "round": 3,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 87,
+  "attempt": 1,
+  "audio_notes": "Narration is crisp, well-paced, and matches the exact text with distinct character voice lines. Suspense music stays audible under voice throughout and fades cleanly at the end. Digging, whip swishes, water rush, ice crack, door creak, and coin clink land well.",
+  "flights": [
+    {
+      "enhancements": [
+        "Add a few small falling sand clods tumbling back down the brick pit rim as the shovel lifts."
+      ],
+      "flight": "s1",
+      "note": "Strong hook: clean framing on the builder digging in the pit, clear gesture on 'hold ice all summer', and a crisp whip pan into the market.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add subtle heat-shimmer distortion rising off the sunlit market street ahead of the merchant's stall.",
+        "Have a background pedestrian pause in the shade of an awning to wipe their brow."
+      ],
+      "flight": "s2",
+      "note": "Enters cleanly under the CENTRAL PERSIA arch and lands well on the sweating merchant at 100°F, though the curved turn past the bench has noticeable lateral slide/pan.",
+      "scene_prompt": "Continuous 9:16 toy-world push down a sun-baked Persian market street (3.17-7.32 s) under blazing noon light. Camera starts high-center in front of the mud-brick entrance arch bearing the CENTRAL PERSIA sign with the turquoise tiled dome behind, pushes straight down the street past two townsmen wilting on a shaded bench on the right (foreground/midground) without swinging sideways, and glides smoothly into a medium close-up of the red-robed, gold-turbaned merchant fanning himself behind his fruit stall of pomegranates and melons on 'top one hundred degrees Fahrenheit' (5.5-7.0 s). Pop the navy '100°F' pill at 5.5 s above his stall as sweat drops appear on his brow. Audio: market murmur, fan flutter, subtle pop on the 100°F pill.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Animate the second pond trench excavating from flat sand to a recessed channel as the diggers swing their pickaxes on 'digs long, shallow ponds'.",
+        "Have the brick-maker tap a fresh mud brick out of the wooden mould onto the drying row as the wall rises."
+      ],
+      "flight": "s3",
+      "note": "Merchant's mocking line in the foreground reads well, but the builder is clipped off-screen on 'ignores him' (11.7-12.4 s), both turbans clip at the bottom on 'thirty feet high' (16.0-16.5 s), and the merchant's left side is clipped for 5 s along the ponds.",
+      "scene_prompt": "Continuous 9:16 toy-world flight at the desert site (7.32-23.28 s) under blazing noon sun. Start on a medium two-shot across the circular pit: builder in the lower-left foreground, red-robed merchant standing across the rim pointing and laughing on 'laughs' and letting sand run through his fingers on 'Ice doesn't grow in sand' (8.6-10.6 s). At 11.3-12.5 s ('The builder ignores him'), pull back 0.8 m and track right so the builder stays centered in frame as he climbs out of the pit with a blank look and walks to the mud wall rising east to west ('EAST TO WEST' pill at 13.8 s). From 15.0 to 17.0 s ('Some of these walls stood thirty feet high'), lower the look target and widen to fov 50 so the builder's full upper body and the '30 FT' pill at the wall top both fit cleanly. Crest the wall's end onto the shaded north side ('NORTH SIDE' pill at 18.0 s) and push along the two parallel mud-kerbed ponds where diggers excavate sand, keeping the merchant's full body and shrugging hand completely inside the right frame edge through 23.2 s ('Ponds? In a desert?'). Audio: merchant laugh SFX, brick thuds, pickaxe strikes, second laugh.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a faint cold mist breath puff from the builder as he lifts the wooden sluice gate."
+      ],
+      "flight": "s4",
+      "note": "Atmospheric tilt down from the starry night sky to the lantern-lit builder lifting the sluice gate as water rushes into the pond.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Keep the carrier visible slightly longer walking into the open west doorway with the ice slab on 'pile it in the pit'.",
+        "Add faint pink dawn breath puffs from both workers in the cold morning air."
+      ],
+      "flight": "s5",
+      "note": "Pink winter dawn and FROZEN pill read clearly, and the worker now lifts and carries an ice slab left, though the right worker is half-clipped on the right edge at 31-32 s after the carrier exits.",
+      "scene_prompt": "Continuous 9:16 toy-world flight at pink winter dawn (27.66-32.73 s) over the ice-tiled north ponds. Start high looking down across the builder and two workers beside the frosted blue-white ice tiles on 'By dawn, the water is a sheet of ice' (pop 'FROZEN' pill at 29.4 s). Push gently forward and frame slightly wider so the right worker striking with his pole stays wholly inside the right edge while the left worker bends, lifts a loose ice slab out of the sheet (30.4 s), and carries it left toward the open west door of the dome through 32.2 s ('pile it in the pit, night after night'), ending with a fast whip pan at 32.5 s into the summer market. Audio: crisp ice crack and chime on 'ice', tile lift scrape, whip swish.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a faint heat-wave shimmer over the fruit stall as the merchant fans faster."
+      ],
+      "flight": "s6",
+      "note": "Snappy whip-in to the merchant fanning furiously with flying sweat drops and 100°F pill; clean framing and crisp whip out.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a subtle clink glint on the gold coin as the merchant hands it over on 'buys some'."
+      ],
+      "flight": "s7",
+      "note": "Great reveal as the builder pulls the studded door open, cold mist rolls off the stacked ice blocks, ICE IN SUMMER pops, and the merchant buys a block.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a faint frost sheen spreading across the pond surface as the heat arrows rise into the cold sky."
+      ],
+      "flight": "s8",
+      "note": "Cut-open model and wavy glowing HEAT OUT arrows rising toward COLD SKY explain the physics clearly, but the tiny builder sits in the caption zone and the pond stays blue instead of freezing.",
+      "scene_prompt": "Continuous 9:16 cutaway model flight on a dark navy grid stage under a starry night sky and bright moon (39.41-46.38 s). Open from the white flash onto the cross-sectioned yakhchal dome filled with stacked ice layers (right), soil strata with brass 'ICE PIT' plaque, shade wall, and blue pond (left). Pop 'DRY, CLEAR AIR' over the pond at 41.0 s. As 'So at night, the water's heat escapes' plays (42.6-46.2 s), push 1.2 m closer to the pond with a slightly lower angle so the small builder pointing up sits above the 69% caption zone, while glowing wavy orange arrows ('HEAT OUT') rise straight up toward 'COLD SKY' and the pond surface cross-fades from blue water to white ice. Audio: soft airy whoosh as heat arrows rise.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add tiny dust motes floating in the diagonal day sunbeams above the shade wall."
+      ],
+      "flight": "s9",
+      "note": "Hard cut to day cleanly shows sunbeams stopped by the wall, SHADE on the pond, MUD BRICK on the dome section, and the animated height-vs-wall-thickness comparison.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Have a faint cool vapor wisp drift out of the open fridge door as the woman smiles."
+      ],
+      "flight": "s10",
+      "note": "Clever visual link from the desert yakhchal seen through the kitchen window to the modern fridge opening on the final word.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s5",
+      "idea": "Show a stack of ice slabs growing inside the open west doorway in the background as the carrier walks toward it on 'night after night'."
+    },
+    {
+      "flight": "s10",
+      "idea": "Hold 0.3 s longer on the smiling woman and glowing open fridge at 58.0-58.6 s so the final 'FRIDGE' payoff settles before the loop."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r3-1",
+      "category": "picture",
+      "end_s": 12.5,
+      "fix": "In s3, pull the camera back 0.8 m and track right by 0.6 m between 11.3 s and 12.5 s so the builder stays centered in frame as he climbs out of the pit and walks toward the wall.",
+      "flight": "s3",
+      "previous_id": "r2-1",
+      "problem": "The builder's turban is clipped at the bottom edge at 7.5-8.5 s, and on 'The builder ignores him' (11.5-12.4 s) the builder is clipped off-screen so his reaction is missing.",
+      "severity": "medium",
+      "time_s": 11.7
+    },
+    {
+      "id": "r3-2",
+      "category": "picture",
+      "end_s": 17,
+      "fix": "In s3 from 15.3 s to 17.0 s, tilt the camera look target down by 0.5 m (y from 2.6 to 2.1) and widen fov from 46 to 50 so both the builder's full upper body and the 30 FT wall top fit in frame.",
+      "flight": "s3",
+      "previous_id": "r2-2",
+      "problem": "At 15.5-17.0 s on 'Some of these walls stood thirty feet high', the builder is clipped at the bottom-left edge and only the tops of the builder's and merchant's turbans remain visible.",
+      "severity": "medium",
+      "time_s": 15.5
+    },
+    {
+      "id": "r3-3",
+      "category": "picture",
+      "end_s": 23.1,
+      "fix": "In s3 from 17.8 s to 23.2 s, shift the camera look target 0.45 m to the right (toward the merchant) or step the merchant 0.4 m left toward the pond kerb so his full body and shrugging hand stay inside the right frame edge.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "From 18.0 to 23.1 s on the north side ponds, the merchant stands with his left shoulder and arm clipped off the right edge of the frame for the entire 5-second beat.",
+      "severity": "medium",
+      "time_s": 18
+    },
+    {
+      "id": "r3-4",
+      "category": "picture",
+      "end_s": 46,
+      "fix": "In s8, push the camera 1.2 m closer to the pond between 43.5 s and 46.0 s with a slightly lower angle so the builder sits above the 69% caption line, and cross-fade the pond surface material from blue water to white ice between 44.5 s and 46.2 s.",
+      "flight": "s8",
+      "previous_id": "r2-5",
+      "problem": "The builder beside the pond is very small (~10% frame height) and stands in the caption zone at 44.5-46.0 s, and the pond stays blue instead of freezing as heat escapes.",
+      "severity": "low",
+      "time_s": 44.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r2-1",
+      "note": "At 11.5 s the builder is clipped on the right edge, and at 12.0 s on 'ignores him.' he is completely off-screen.",
+      "status": "still"
+    },
+    {
+      "id": "r2-2",
+      "note": "At 15.5 s the builder is in frame, but at 16.0-16.5 s on 'feet high.' his turban is still clipped at the bottom-left and only the tops of both turbans show.",
+      "status": "still"
+    },
+    {
+      "id": "r2-3",
+      "note": "The camera now pushes forward along the pond from 18.0 to 23.0 s and the digger's feet no longer clip the kerb top.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-4",
+      "note": "At 30.5-31.2 s a worker lifts an ice slab from the pond and carries it off-frame left toward the open door while the second worker strikes with the pole.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-5",
+      "note": "Builder is still ~10% height in the caption zone at 44.5-46.0 s and the pond stays blue instead of freezing.",
+      "status": "still"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "He dug a pit in the desert, and said it would hold ice all summer.",
+    "last_sentence_heard": "In Iran today, it's still the word for a fridge.",
+    "sheet1_top_left_tile": "00:00:00.000 s1: the builder (blue robe, white turban with red gem, black moustache) standing inside a circular brick-lined pit holding a shovel, with a sand mound and desert behind him and the caption 'He dug'."
+  },
+  "summary": "Audio, pacing, and most flights are strong, with r2-3 and r2-4 fixed. Three medium framing/clipping issues remain in s3 (11.7 s, 16.0 s, and 18-23 s) plus the low s8 pond/builder issue.",
+  "verdict": "fix"
+}

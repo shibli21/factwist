@@ -45,7 +45,7 @@ const H = TABLE.H, X0 = -13, X1 = 13, ZB = -6.5;
 const wheelX = (k) => TX[k - 1] + TABLE.wheelX; // table k's wheel centre x
 const SEAT = (k) => [TX[k - 1] - 0.45, 0, -0.98]; // the player's seat at table k
 const NOTE = (k) => [TX[k - 1] - 0.45, H + 0.006, -0.47]; // the notebook in front of it
-const CROUP = (k) => [wheelX(k), 0, -1.0]; // the croupier, behind the wheel
+const CROUP = (k) => [wheelX(k) + (k === 6 ? 0.4 : 0), 0, -1.0]; // the croupier, behind the wheel
 // a number's cell on the felt of table k (table space -> place space)
 function cell(k, num) {
   const col = Math.floor((num - 1) / 3), row = 3 - (num - col * 3);
@@ -198,14 +198,14 @@ export function buildCasino() {
   // the spins of every wheel (the ball runs from t0 and lands on `land`)
   const P = (n) => pocketOf(n);
   const wheels = {
-    1: makeWheel({ seed: 1, spins: [{ t0: 10.85, land: 14.15, pocket: P(11) }], phase: 0.4 }),
-    2: makeWheel({ seed: 2, spins: [{ t0: 11.65, land: 14.85, pocket: P(30) }], phase: 1.7 }),
-    3: makeWheel({ seed: 3, spins: [{ t0: 12.85, land: 15.95, pocket: P(2) }], phase: 2.5 }),
-    4: makeWheel({ seed: 4, spins: [{ t0: 13.15, land: 16.65, pocket: P(25) }], phase: 3.1 }),
+    1: makeWheel({ seed: 1, spins: [{ t0: 10.87, land: 14.18, pocket: P(11) }], phase: 0.4 }),
+    2: makeWheel({ seed: 2, spins: [{ t0: 11.67, land: 14.88, pocket: P(30) }], phase: 1.7 }),
+    3: makeWheel({ seed: 3, spins: [{ t0: 12.88, land: 15.98, pocket: P(2) }], phase: 2.5 }),
+    4: makeWheel({ seed: 4, spins: [{ t0: 13.18, land: 16.68, pocket: P(25) }], phase: 3.1 }),
     // wheel 5 goes to table 6 in the night and takes Jagger's losing spin there
-    5: makeWheel({ seed: 5, spins: [{ t0: -0.75, land: 2.65, pocket: P(33) }, { t0: 14.55, land: 17.85, pocket: P(8) }, { t0: 34.2, land: W.lost - 0.02, pocket: P(4) }], phase: 0.9 }),
+    5: makeWheel({ seed: 5, spins: [{ t0: -0.75, land: 2.66, pocket: P(33) }, { t0: 14.58, land: 17.89, pocket: P(8) }, { t0: 34.27, land: W.lost - 0.02, pocket: P(4) }], phase: 0.9 }),
     // wheel 6 is Jagger's, with the scratch: the hook's number, his first wins, then the win at table 5
-    6: makeWheel({ seed: 6, scratch: true, spins: [{ t0: -1.4, land: W.number - 0.06, pocket: P(17) }, { t0: 12.25, land: 15.65, pocket: P(19) }, { t0: 24.3, land: W.won - 0.02, pocket: P(19) }, { t0: 40.5, land: W.winning - 0.02, pocket: P(7) }], phase: 2.2 }),
+    6: makeWheel({ seed: 6, scratch: true, spins: [{ t0: -1.4, land: W.number - 0.06, pocket: P(17) }, { t0: 12.27, land: 15.68, pocket: P(19) }, { t0: 24.35, land: W.won - 0.02, pocket: P(19) }, { t0: 40.58, land: W.winning - 0.02, pocket: P(7) }], phase: 2.2 }),
   };
   for (const w of Object.values(wheels)) g.add(w.g);
   const home = (k) => V(...wells[k - 1]);
@@ -229,8 +229,8 @@ export function buildCasino() {
     // they write after each landing, and look up at the wheel in between
     c.at(-1).lookAt(home(k).clone().setY(0.9).toArray(), { dur: 1.5 });
     c.at(W.number - 1.25 + i * 0.13).write(wr, { dur: 2.4 + (i % 3) * 0.3 });
-    c.at(11.45 + i * 0.5).lookAt(home(k).clone().setY(0.9).toArray(), { dur: 1.2 });
-    c.at(12.85 + i * 0.45).write(wr, { dur: 6.5 - i * 0.3 });
+    c.at(11.47 + i * 0.5).lookAt(home(k).clone().setY(0.9).toArray(), { dur: 1.2 });
+    c.at(12.88 + i * 0.45).write(wr, { dur: 6.5 - i * 0.3 });
     return c;
   });
   // croupiers behind their wheels
@@ -242,7 +242,7 @@ export function buildCasino() {
     crou[kk - 1].at(s.t0 - 0.45).reach(() => home(kk).clone().add(V(0.12, 0.38, 0.1)).toArray(), { hand: 'R', hold: 0.45 });
   }
   // Jagger
-  const jag = add('jagger', JAGGER, { at: [8.1, 0, -1.85], yaw: 0.25, face: 'calm' });
+  const jag = add('jagger', JAGGER, { at: [7.0, 0, -1.7], yaw: 0.45, face: 'calm' });
   // the manager
   const man = add('manager', MANAGER, { at: [7.6, 0, -2.4], yaw: 0.35, face: 'smug' });
   // porters (G) and the wheel maker (J)
@@ -254,11 +254,13 @@ export function buildCasino() {
   jag.at(-1).handsOnHips({ dur: CUT.s2 + 1 });
 
   // ---- C: along the tables to the manager (CUT.s3 to s4) ----
+  man.at(CUT.s3 - 0.01).stand({ at: [6.9, 0, 1.1], yaw: -Math.PI / 2 });
   man.at(CUT.s3).lookAt(clerks[4], { dur: 2.2 });
-  man.at(W.manager - 0.1).lookAt([5.6, 1.6, 3.6], { dur: 1.2 }).face('smug');
+  man.at(W.manager - 0.1).lookAt([2.5, 1.7, 1.8], { dur: 1.2 }).face('smug');
+  man.at(W.smiled - 0.15).face('happy');
   man.at(W.notebook - 0.25).point(NOTE(5), { hand: 'R', hold: 1.3 }).lookAt(NOTE(5), { dur: 1.2 });
   man.at(W.notebook - 0.2).says(1.4);
-  man.at(W.scribble - 0.45).lookAt([6.6, 1.7, 2.4], { dur: 1.2 }).wave({ hand: 'L', dur: 0.9, high: 0.4 }).after(0.15).laugh(1.0);
+  man.at(W.scribble - 0.45).lookAt([2.5, 1.7, 1.8], { dur: 1.2 }).wave({ hand: 'L', dur: 0.9, high: 0.4 }).after(0.15).laugh(1.0);
   man.at(W.scribble - 0.45).says(1.0);
 
   // ---- F: Jagger bets and wins (CUT.s5 to s6) ----
@@ -270,10 +272,9 @@ export function buildCasino() {
   jag.at(W.again).lookAt([8.6, 1.5, 2.6], { dur: 1.6 }).face('smug');
   jag.at(W.day + 0.2).nod(2);
   jag.at(W.fortune - 0.3).lookAt(home(6).clone().setY(0.8).toArray(), { dur: 1.5 });
-  man.at(CUT.s5 - 0.01).stand({ at: [11.5, 0, -2.3], yaw: -0.35 });
-  man.at(CUT.s5).lookAt(jag, { dur: 3 }).face('smug');
-  man.at(W.fortune - 0.4).face('worried');
-  man.at(W.stopped - 0.15).lookAt([10.4, 1.7, 3.0], { dur: 1.2 }).face('stern').handsOnHips();
+  man.at(CUT.s5 - 0.01).stand({ at: [11.3, 0, -1.55], yaw: -0.4 });
+  man.at(CUT.s5).lookAt(jag, { dur: 3 }).face('happy');
+  man.at(W.stopped - 0.2).lookAt([10.4, 1.7, 3.0], { dur: 1.2 }).face('stern').handsOnHips();
   // croupier 6 pays out twice with the rake
   const PAY = [W.won + 0.2, W.again + 0.05]; // a pile slides over from the bank, 0.45 s each
   PAY.forEach((tt) => crou[5].at(tt - 0.15).reach(() => payAt(Math.min(tt + 0.45, Math.max(tt, cur.t))).toArray(), { hand: 'R', hold: 0.7 }));
@@ -311,10 +312,11 @@ export function buildCasino() {
   maker.at(CUT.s9).lookAt(() => home(5).clone().setY(0.9).toArray(), { dur: 2 });
   for (const s of ['L', 'R']) maker.at(T_LIFT - 0.3).reach(() => rotorGrip(cur.t, s).toArray(), { hand: s, hold: W.night - T_LIFT + 0.6 });
   maker.at(W.never - 0.2).lookAt(jag, { dur: 1.2 }).after(0.2).face('stern');
-  jag.at(CUT.s9 - 0.01).stand({ at: [3.6, 0, 1.75], yaw: Math.PI / 2 });
-  jag.at(W.never - 1.45).walkTo([5.65, 0, 1.6], { speed: 1.3, yaw: 0.3 });
+  jag.at(CUT.s9 - 0.01).stand({ at: [3.6, 0, 1.2], yaw: Math.PI / 2 });
+  jag.at(W.never - 1.45).walkTo([5.65, 0, 1.0], { speed: 1.3, yaw: 0.3 });
+  jag.at(W.never + 0.3).turnTo(0.1, { dur: 0.4 });
   jag.at(W.never - 0.1).lookAt([5.6, 1.6, 4.6], { dur: 1.2 }).face('smug');
-  jag.at(W.beat - 0.3).lookAt(() => home(5).clone().setY(0.9).toArray(), { dur: 1.5 }).after(0.4).nod(1);
+  jag.at(W.beat - 0.3).lookAt([7.8, 1.45, 1.3], { dur: 1.2 }).after(0.4).nod(1); // a profile glance toward the wheel, never the back of his head
 
   // a cursor clock the reach targets above read (they are functions of the role's own time)
   const cur = { t: 0 };
@@ -373,8 +375,8 @@ export function buildCasino() {
     { at: () => home(6).clone().add(V(0.1, 0.36, 0.05)).toArray(), size: 0.25, t0: W.won + 0.05 },
     { at: () => home(5).clone().add(V(0.13, 0.2, 0.49)).toArray(), size: 0.3, t0: W.scratch2 - 0.05 },
     { at: () => home(5).clone().add(V(0.05, 0.4, 0)).toArray(), size: 0.28, t0: W.machine2 - 0.3 },
-    { at: () => home(1).clone().add(V(0.05, 0.37, 0)).toArray(), size: 0.3, t0: 11.25 },
-    { at: () => home(4).clone().add(V(0.05, 0.37, 0)).toArray(), size: 0.3, t0: 15.15 },
+    { at: () => home(1).clone().add(V(0.05, 0.37, 0)).toArray(), size: 0.3, t0: 11.27 },
+    { at: () => home(4).clone().add(V(0.05, 0.37, 0)).toArray(), size: 0.3, t0: 15.18 },
   ]);
   g.add(stars.g);
 
@@ -387,42 +389,50 @@ export function buildCasino() {
     const pos = o.pos.map((p, i) => o.look[i].map((l, j) => l + (p[j] - l) * (k[i] ?? 1)));
     return { ...o, pos, focus: pos.map((p, i) => Math.hypot(p[0] - o.look[i][0], p[1] - o.look[i][1], p[2] - o.look[i][2]) * (o.fk ?? 1)) };
   };
+  // Camera plans (ricks-camera: pushes along the lens, subjects staged in depth, no cut inside a visit).
+  // 1 hook: the camera sits on the line clerk 6 -> wheel 6 (the wheel in front, the clerk behind, Jagger behind him) and pushes in.
+  // 3 tables: it pushes along the row from the left end, so the six tables and clerks stand one behind another, to the manager.
+  // 5 wins: from in front of table 6, in over the felt to the piles; the manager stands behind the croupier.
+  // 6 night: a slow push on the porters. 7 morning: along the row from the left (table 6 behind table 5); the one deliberate
+  //   sideways move is the follow of Jagger's walk to table 5 (W.walked to W.scratch2, 1.1 s). 9 later: in from the front.
+  const NB6 = NOTE(6), DL = [0.79, 0.28, 0.54];
+  const onLine = (D) => [NB6[0] + D * DL[0], NB6[1] + D * DL[1] + 0.05, NB6[2] + D * DL[2]];
   const shots = [
-    fly({ name: 'casino: the ball lands, the clerk writes it down', from: CUT.s1, to: CUT.s2, in: 'cut', mood: S1, shadow: 10,
+    { name: 'casino: the ball lands, the clerk writes it down', from: CUT.s1, to: CUT.s2, in: 'cut', mood: S1, shadow: 10, pace: 'push',
       T: [CUT.s1, W.number - 0.06, W.landed - 0.15, CUT.s2],
-      pos: [[w6.x + 0.35, 1.95, 1.35], [w6.x - 0.05, 2.05, 1.95], [9.4, 1.9, 3.5], [8.9, 2.0, 4.2]],
-      look: [[w6.x - 0.02, 0.72, 0.02], [w6.x - 0.35, 0.8, -0.25], [9.0, 1.0, -0.8], [8.7, 1.05, -0.9]],
-      fov: [30, 32, 34, 34], K: [30, 34, 44, 50], band: 0.05 }, [1.3, 1.55, 1.45, 1.45]),
-    fly({ name: 'casino: six tables, a clerk at each, the manager smiles', from: CUT.s3, to: CUT.s4, in: 'whip', dir: 1, mood: S2, shadow: 18,
+      pos: [onLine(5.3), onLine(4.9), onLine(4.6), onLine(4.2)],
+      look: [[9.65, 0.9, -0.3], [9.65, 0.9, -0.3], [9.6, 0.92, -0.35], [9.5, 0.98, -0.45]],
+      fov: [32, 32, 32, 32], focus: [5.3, 4.9, 4.6, 4.2], K: [30, 34, 44, 50], band: 0.05 },
+    { name: 'casino: six tables, a clerk at each, the manager smiles', from: CUT.s3, to: CUT.s4, in: 'whip', dir: 1, mood: S2, shadow: 18, pace: 'push',
       T: [CUT.s3, W.sixTables + 0.1, W.days + 0.1, W.result, W.smiled - 0.1, W.chance, CUT.s4],
-      pos: [[-10.6, 4.6, 7.6], [-8.6, 5.4, 7.2], [-7.6, 2.2, 3.3], [-1.9, 2.1, 3.4], [5.0, 2.0, 3.7], [6.2, 1.9, 2.9], [6.7, 1.8, 2.0]],
-      look: [[-6.5, 3.4, -6], [-1.5, 0.6, -0.8], [-9.6, 0.95, -1.0], [-2.5, 0.95, -1.0], [7.4, 1.3, -2.2], [7.0, 1.2, -1.9], [7.5, 1.35, -2.3]],
-      fov: [42, 42, 34, 34, 34, 34, 34], K: [60, 60, 50, 50, 50, 50, 50], band: 0.04 }, [1, 1, 1.45, 1.45, 1.25, 1.4, 1.45]),
-    fly({ name: 'casino: he bets, he wins, the manager stops smiling', from: CUT.s5, to: CUT.s6, in: 'flash', mood: S1, shadow: 12,
+      pos: [[-12.2, 3.4, 3.4], [-11.6, 2.9, 3.0], [-9.4, 2.2, 2.5], [-5.2, 2.0, 2.2], [-1.6, 1.9, 1.9], [1.2, 1.85, 1.7], [1.8, 1.85, 1.65]],
+      look: [[0.0, 1.0, -0.8], [1.0, 1.0, -0.8], [3.4, 1.0, -0.6], [5.2, 1.15, -0.4], [6.1, 1.3, 0.3], [6.8, 1.4, 1.0], [6.9, 1.4, 1.1]],
+      fov: [40, 40, 36, 34, 32, 28, 28], focus: [14, 13, 11, 9, 7.2, 5.4, 5.2], K: [60, 60, 55, 50, 50, 50, 50], band: 0.04 },
+    { name: 'casino: he bets, he wins, the manager stops smiling', from: CUT.s5, to: CUT.s6, in: 'cut', mood: S1, shadow: 12, pace: 'push',
       T: [CUT.s5, W.bet + 0.1, W.won + 0.1, W.day + 0.1, W.fortune, W.stopped, CUT.s6],
-      pos: [[8.0, 1.85, 3.0], [8.5, 1.95, 2.5], [9.4, 1.95, 2.15], [8.9, 1.7, 2.6], [9.7, 2.0, 3.4], [10.3, 1.9, 3.0], [10.6, 1.85, 2.5]],
-      look: [[9.2, 1.15, -0.7], [9.4, 1.0, -0.5], [9.8, 1.0, -0.45], [9.25, 1.2, -0.8], [10.3, 1.3, -1.2], [11.4, 1.45, -2.3], [11.5, 1.45, -2.3]],
-      fov: [34, 33, 33, 33, 36, 34, 34], K: [44, 44, 40, 44, 50, 50, 50], band: 0.05 }, [1.55, 1.6, 1.55, 1.6, 1.4, 1.3, 1.4]),
-    { name: 'casino at night: the wheels are swapped', from: CUT.s6, to: CUT.s7, in: 'whip', dir: -1, mood: SN, shadow: 14,
+      pos: [[9.0, 2.0, 5.9], [9.2, 2.0, 5.2], [9.5, 2.0, 4.6], [9.7, 2.0, 4.3], [10.2, 2.0, 4.5], [10.4, 2.0, 4.8], [10.5, 2.0, 5.0]],
+      look: [[9.4, 1.25, -0.6], [9.4, 1.2, -0.5], [9.5, 1.15, -0.4], [9.6, 1.15, -0.4], [9.9, 1.2, -0.7], [10.3, 1.3, -1.2], [10.5, 1.35, -1.4]],
+      fov: [38, 37, 36, 36, 38, 40, 40], focus: [6.7, 6.0, 5.3, 5.0, 5.3, 6.6, 6.9], K: [44, 44, 40, 44, 50, 50, 50], band: 0.05 },
+    { name: 'casino at night: the wheels are swapped', from: CUT.s6, to: CUT.s7, in: 'whip', dir: -1, mood: SN, shadow: 14, pace: 'push',
       T: [CUT.s6, W.swapped, CUT.s7],
-      pos: [[3.4, 2.4, 5.6], [3.2, 2.35, 5.3], [3.0, 2.3, 5.0]], look: [[9.3, 1.15, 1.6], [8.0, 1.1, 1.5], [7.3, 1.0, 1.2]],
-      fov: [36, 35, 34], focus: [6.6, 6.2, 5.9], K: 50, band: 0.05 },
-    fly({ name: 'casino next morning: lost, no scratch, he finds his wheel', from: CUT.s7, to: CUT.s8, in: 'flash', mood: S1, shadow: 12,
-      T: [CUT.s7, W.sat, W.lost, W.lost2 + 0.1, W.remembered, W.scratch + 0.05, W.walked + 0.1, W.scratch2 + 0.1, W.started - 0.3, W.winning + 0.3, CUT.s8],
-      pos: [[8.4, 1.8, 3.6], [8.5, 1.8, 3.0], [9.4, 1.95, 2.4], [9.2, 1.75, 2.6], [9.5, 1.7, 2.1], [w6.x + 0.35, 1.3, 1.45], [8.6, 1.8, 3.0], [7.1, 1.8, 2.3], [7.2, 1.75, 2.5], [7.0, 1.85, 2.9], [6.9, 1.9, 3.2]],
-      look: [[9.7, 1.35, -1.0], [9.2, 1.2, -0.8], [9.6, 1.05, -0.5], [9.3, 1.15, -0.7], [9.6, 1.1, -0.5], [w6.x + 0.1, 0.82, 0.35], [8.0, 1.35, -0.9], [6.9, 1.1, -0.1], [6.95, 1.2, -0.45], [6.85, 1.25, -0.5], [6.8, 1.25, -0.6]],
-      fov: [34, 34, 33, 33, 32, 30, 35, 30, 33, 33, 34], K: [44, 44, 40, 44, 40, 26, 44, 26, 40, 44, 44], band: 0.05 }, [1.45, 1.55, 1.5, 1.55, 1.5, 1.05, 1.55, 1.05, 1.5, 1.5, 1.5]),
-    fly({ name: 'casino, later: the rotor lifted, rearranged; he leaves', from: CUT.s9, to: CUT.end, in: 'whip', dir: 1, mood: SE, shadow: 12,
+      pos: [[3.6, 2.4, 5.8], [3.4, 2.35, 5.5], [3.2, 2.3, 5.2]], look: [[8.6, 1.1, 0.6], [8.5, 1.05, 0.7], [8.4, 1.05, 0.8]],
+      fov: [40, 38, 36], focus: [6.6, 6.2, 5.9], K: 50, band: 0.05 },
+    { name: 'casino next morning: lost, no scratch, he finds his wheel', from: CUT.s7, to: CUT.s8, in: 'flash', mood: S1, shadow: 12, pace: 'push',
+      T: [CUT.s7, W.sat, W.lost, W.remembered, W.scratch + 0.05, W.walked + 0.1, W.scratch2 + 0.1, W.started - 0.3, W.winning + 0.3, CUT.s8],
+      pos: [[2.0, 1.9, 2.4], [2.4, 1.9, 2.3], [2.8, 1.9, 2.2], [3.8, 1.8, 2.1], [4.2, 1.7, 2.1], [3.4, 1.8, 2.3], [2.7, 1.8, 2.2], [2.8, 1.8, 2.3], [3.0, 1.8, 2.4], [3.1, 1.8, 2.4]],
+      look: [[8.8, 1.2, -0.6], [8.8, 1.1, -0.5], [8.8, 1.0, -0.4], [9.6, 0.95, -0.1], [10.0, 0.9, 0.2], [8.6, 1.2, -0.5], [7.3, 1.1, -0.2], [6.9, 1.1, -0.3], [6.8, 1.2, -0.4], [6.8, 1.2, -0.4]],
+      fov: [40, 38, 36, 31, 27, 36, 34, 34, 34, 34], focus: [7.5, 7.0, 6.6, 6.6, 6.0, 5.4, 5.1, 4.9, 4.8, 4.7], K: [60, 60, 56, 50, 40, 50, 46, 46, 46, 46], band: 0.05 },
+    { name: 'casino, later: the rotor lifted, rearranged; he leaves', from: CUT.s9, to: CUT.end, in: 'whip', dir: 1, mood: SE, shadow: 12, pace: 'push',
       T: [CUT.s9, W.rebuilt + 0.1, W.rearranged + 0.1, W.never, W.beat, CUT.end],
-      pos: [[4.9, 2.4, 3.2], [5.6, 2.6, 2.4], [w5.x - 0.6, 2.6, 1.9], [5.4, 1.9, 4.5], [5.7, 1.85, 4.6], [5.85, 1.85, 4.7]],
-      look: [[6.8, 1.2, -0.4], [6.7, 1.2, -0.3], [w5.x + 0.2, 1.15, -0.2], [5.65, 1.35, 0.6], [5.95, 1.3, 0.55], [6.05, 1.3, 0.5]],
-      fov: [34, 33, 31, 36, 35, 34], K: [44, 40, 30, 44, 44, 44], band: 0.05 }, [1.45, 1.55, 1.35, 1.35, 1.35, 1.35]),
+      pos: [[3.4, 2.5, 7.2], [3.9, 2.4, 6.8], [4.4, 2.3, 6.4], [5.0, 2.1, 6.0], [5.3, 2.0, 5.8], [5.4, 2.0, 5.7]],
+      look: [[6.7, 1.1, -0.4], [6.7, 1.1, -0.3], [6.55, 1.1, -0.1], [6.0, 1.35, 0.5], [6.25, 1.35, 0.4], [6.35, 1.35, 0.3]],
+      fov: [34, 33, 31, 36, 35, 34], focus: [8.0, 7.5, 7.0, 5.7, 5.4, 5.4], K: [44, 40, 30, 44, 44, 44], band: 0.05 },
   ];
   const labels = [
     ['6 CLERKS', { at: [w6.x - 0.85, 1.45, -0.4], from: W.clerks, to: CUT.s2 - 0.05, size: 0.06 }],
     ['6 TABLES', { at: [-1.9, 2.7, -0.4], from: W.sixTables, to: W.days, size: 0.07 }],
-    ['WON', { at: [w6.x + 0.15, 1.3, 0.15], from: W.won, to: W.won + 1.3, icon: 'tick', size: 0.06 }],
-    ['A FORTUNE', { at: [9.6, 1.55, -0.6], from: W.fortune - 0.1, to: W.stopped - 0.4, icon: 'tri', size: 0.06 }],
+    ['WON', { at: [w6.x - 0.3, 1.0, 0.45], from: W.won, to: W.won + 1.3, icon: 'tick', size: 0.06 }],
+    ['A FORTUNE', { at: [9.2, 1.15, 0.0], from: W.day + 0.6, to: W.stopped - 0.4, icon: 'tri', size: 0.06 }],
     ['SWAPPED', { at: [8.2, 2.3, 1.2], from: W.swapped, to: CUT.s7 - 0.05, size: 0.07, rim: '#ff6b5a' }],
     ['LOST', { at: [w6.x - 0.5, 1.4, -0.4], from: W.lost, to: W.remembered - 0.4, icon: 'x', rim: '#ff6b5a', size: 0.06 }],
     ['NO SCRATCH', { at: [w6.x + 0.13, 1.05, 0.42], from: W.scratch, to: W.walked - 0.15, icon: 'x', rim: '#ff6b5a', size: 0.055 }],

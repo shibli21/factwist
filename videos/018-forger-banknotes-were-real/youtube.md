@@ -1,6 +1,6 @@
 # YouTube upload: 018-forger-banknotes-were-real
 
-Files: `out/final.mp4` (1080x1920, 30 fps, 59.2 s, burned-in captions; the full render is queued centrally), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 62.3 s, word captions drawn into the picture), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (31 characters)
 
@@ -29,8 +29,8 @@ the forger whose money was real, alves reis, artur alves reis, portuguese bank n
 ## Thumbnail
 
 - Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
-- If it is missing, pick the frame at about 0:42.5 in the frame selector (the Porto official gasping over the first matching pair). It is the thumbnail's own moment (frame 1275).
-- Text: TWO NOTES, / *ONE* NUMBER. Made with `node tools/thumbnail.mjs 018-forger-banknotes-were-real --frame 1275 --text "TWO NOTES,|*ONE* NUMBER"` (in `engine/`).
+- If it is missing, pick the frame at about 0:44 in the frame selector (the Porto official gasping over the first matching pair). It is the thumbnail's own moment (frame 1320).
+- Text: TWO NOTES, / *ONE* NUMBER. Made with `node tools/thumbnail.mjs 018-forger-banknotes-were-real --frame 1320 --text "TWO NOTES,|*ONE* NUMBER"` (in `engine/`).
 
 ## Settings
 
@@ -41,7 +41,6 @@ the forger whose money was real, alves reis, artur alves reis, portuguese bank n
 
 ## Known faults (checked on stills and one 3 s motion test; nobody has watched it in motion at full length or listened to it)
 
-- The narration runs at 234 wpm, above the 215 to 220 house pace. The transcript mishears "Artur Alves Reis" and three soft words; listen to the take once.
+- The transcript mishears "Artur Alves Reis" as "Rice", "in Lisbon" as "and Lisbon" and "were" as "or"; listen to the take once.
 - 11 place visits, above the 6 to 10 aimed at.
-- The palace-to-bank move in flight 7 is fast (about 7 m/s along the street for 1.6 s).
 - Pills sometimes sit close to the frame edge in the narrow 9:16 frame.

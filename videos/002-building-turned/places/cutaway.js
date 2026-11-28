@@ -58,10 +58,10 @@ export function buildCutaway() {
   });
 
   // an engineer in front, pointing the lines out
-  const eng = cast.add('eng', makeStickman({ costume: { kind: 'labcoat', shirt: '#8fb3d9', tie: '#3d4a66' }, hair: 'side', hairColor: '#4a3020', glasses: true }), { at: [2.3, 0, 4.9], yaw: -0.4, face: 'calm' });
+  const eng = cast.add('eng', makeStickman({ costume: { kind: 'labcoat', shirt: '#8fb3d9', tie: '#3d4a66' }, hair: 'side', hairColor: '#4a3020', glasses: true }), { at: [1.8, 0, 4.9], yaw: -0.4, face: 'calm' });
   eng.at(CUT.s8 - 1).lookAt([0.2, 0.5, 3.6]);
   eng.at(W.cables - 0.3).point([-0.2, 0.3, 3.5], { hand: 'R', hold: 1.6 }).says(1.3);
-  eng.at(W.flexible).lookAt([0, 0.4, 3.4], { dur: 0.8 }).after(0.8).lookAt([0.2, 2.4, 0.5], { dur: 2 }).face('smug');
+  eng.at(W.flexible).lookAt([0, 0.4, 3.4], { dur: 0.8 }).after(0.8).lookAt([0.2, 1.6, 6.5], { dur: 2 }).face('smug');
   eng.at(W.stretched).nod(2);
 
   function update(t) {
@@ -83,13 +83,13 @@ export function buildCutaway() {
   const shots = [
     { name: 'cutaway: longer and flexible, so they stretched', from: CUT.s8, to: CUT.s9, in: 'flash', mood: STAGE, shadow: 9, hazeD: 0.02,
       T: [CUT.s8, W.longer, W.flexible, W.stretched, CUT.s9],
-      pos: [[3.4, 2.6, 9.6], [2.8, 2.2, 8.6], [2.2, 2.3, 8.6], [4.6, 4.2, 12.2], [5.2, 4.6, 13.0]],
-      look: [[-0.2, 0.9, 2.6], [-0.3, 0.7, 2.8], [-0.3, 0.7, 2.8], [0, 2.0, 0.6], [0, 2.1, 0.4]],
-      fov: [42, 40, 40, 44, 44], focus: [7.6, 6.4, 6.3, 12.6, 13.5], K: 60, band: 0.05 },
+      pos: [[2.6, 2.75, 9.4], [2.2, 2.5, 8.4], [1.96, 2.35, 7.8], [2.84, 2.9, 10.0], [3.16, 3.1, 10.8]],
+      look: [[-0.2, 1.0, 2.4], [-0.2, 1.0, 2.4], [-0.2, 1.0, 2.4], [-0.2, 1.0, 2.4], [-0.2, 1.0, 2.4]],
+      fov: [42, 40, 40, 44, 44], focus: [7.0, 6.0, 5.4, 7.6, 8.4], K: 60, pace: 'push', band: 0.05 },
   ];
   const labels = [
     ['MADE LONGER', { at: [-1.3, 1.0, 3.4], from: W.longer, to: CUT.s9 - 0.05, size: 0.05 }],
-    ['FLEXIBLE', { at: [1.0, 0.75, 3.7], from: W.flexible, to: CUT.s9 - 0.05, size: 0.05, rim: '#5cff9a' }],
+    ['FLEXIBLE', { at: [-0.2, 0.55, 3.6], from: W.flexible, to: CUT.s9 - 0.05, size: 0.05, rim: '#5cff9a' }],
   ];
   return { g, cast, shots, labels, update };
 }

@@ -35,7 +35,7 @@ engine/                  ONE Remotion + three.js project for every video
   test/                  `bun test` (actor, camera, world, tools) and `python -m unittest discover -s test` (mix, captions, narrate)
   public/fonts/          Poppins ExtraBold (OFL) for captions, labels, thumbnails and the wordmark
   tools/                 new-video.mjs, narrate.py, stills.mjs, render.mjs, render-queue.mjs, captions.py, mix.py + mixlib.py, gym.mjs,
-                         thumbnail.mjs, regress.mjs + imgdiff.py (picture regression check), common.mjs (the video manifest)
+                         thumbnail.mjs, regress.mjs + imgdiff.py (picture regression check), qa.mjs + qa/ (the agy QA review), common.mjs (the video manifest)
   template/              the files a new video starts from (a working Glossy Toy starter)
 videos/<NNN-slug>/       one folder per video; its composition id is the slug without the number
   script.md  voiceover.txt  sentence_times.json
@@ -157,7 +157,10 @@ Run commands from the workspace root unless a step says `engine/`.
 - **Thumbnail:** `node tools/thumbnail.mjs NNN-slug --frame N --text "LINE ONE|LINE *TWO*"` (in `engine/`) writes `out/thumbnail.jpg` (1080x1920) from the one channel template (Poppins ExtraBold for a `look: 'toy'` video). Pick the frame like Ricks Clips: a character in trouble, mid-action, centre, beside the story's strange object; a hook of 2 to 4 words that raises the question the title answers, one key word in gold. Try two or three frames and keep the strongest.
 - **Publish file:** write `youtube.md` (title, description with the Kevin MacLeod credit, tags, thumbnail, settings, pinned source) like `videos/005-missing-bullet-holes/youtube.md`.
 - Delete `out/.build/`, test renders and still frames once `final.mp4` is checked; the user wants only the final video kept.
-- Mark the idea as made in `ideas.md`. Report as the rules above require.
+- Mark the idea as made in `ideas.md`, then run step 9.
+
+### 9. QA loop
+- Run the skill `factwist-qa` on the finished video: agy (Gemini Hydrogen) watches and hears `final.mp4` with frame sheets and returns every problem and an enhanced scene prompt per flight; you fix all of it at once, render, and repeat, at most 3 reviews (`engine/tools/qa.mjs`). It keeps `qa/report.md`. Report as the rules above require.
 
 ## Studying a competitor (how the formula was learned)
 
@@ -177,6 +180,9 @@ Limits to state every time: audience and revenue figures are not public; a befor
 
 - **agy CLI** (`agy -p "..." --model gemini-3.8-flash-high --dangerously-skip-permissions --print-timeout 560s`): watches local video files. It leaves scratch files (frames, audio, scripts) in the folder it runs in; `.gitignore` keeps them out of git.
 - **Gemini narration (the channel voice):** `engine/tools/narrate.py` with the presets in `engine/tools/voices.json`, through `.claude/skills/directing-stickman-videos/scripts/gemini-tts.mjs`. Keys are Windows user environment variables (`GEMINI_API_KEY`, optionally `GEMINI_API_KEY_1..3`); never print them. On 2026-11-26 only `GEMINI_API_KEY` was set, and the free tier allows **10 TTS requests a day** per key for `gemini-3.8-flash-tts` (it resets at 08:00 UTC, 14:00 here). Plan narration in batches of 10.
+- **OpenRouter narration fallback (2026-11-28, the user's choice):** when the Gemini client fails (all keys rate-limited, key 2's 401, quota), `narrate.py` sends the same request through OpenRouter (`engine/tools/openrouter-tts.mjs`, model `google/gemini-3.8-flash-tts`, provider google-ai-studio, paid per request). The key is `OPENROUTER_KEY` in the workspace `.env`; never print it. On 2026-11-28 Gemini key 1 failed after one request and 15 takes came through OpenRouter.
+- **Shared graphics card:** `stills.mjs`, `render.mjs` and `thumbnail.mjs` take a lock (`gpuLock` in `tools/common.mjs`, a folder in Temp) and wait for it; wrap anything else that draws in `node tools/gpu-run.mjs <command>`. Several builders can then work at once.
+- **Retiming and word checks:** `python engine/tools/retime.py NNN-slug --old <earlier sentence_times>` moves `W` and `CUT` onto a rebuilt narration (`--map t...` for literals); `python engine/tools/wordcheck.py NNN-slug` compares the take with the script. `docs/finish-brief.md` is the brief for bringing an older video up to the current pipeline.
 - **ElevenLabs CLI (`elevenlabs`) — sound effects:** signed in through the Windows credential store. `eleven_text_to_sound_v3` for custom sound effects. Narration with Alex (`yl2ZDV1MzN4HbQJbMihG`) only on request, as `--preset alex`.
 - **Transcription:** Python `faster_whisper` (model `base.en`, on the CPU), used by `narrate.py`.
 - **Remotion** (stills, thumbnails, regress, gym) and `gpurender.mjs` draw with WebGPU on the GTX 1660 (D3D12); Chrome is started with `--enable-unsafe-webgpu`. Node 24, bun, ffmpeg and yt-dlp are installed. On this PC `ffprobe -of csv` ends lines with a trailing comma and CR.
@@ -186,6 +192,7 @@ Limits to state every time: audience and revenue figures are not public; a befor
 
 - `reverse-engineer-channel`: the competitor study above. Rewritten on 2026-11-23 to run on free public reads (`yt-dlp`); do not add the paid TubeLab service or `.mcp.json` back.
 - `animated-3d-story-video`: a pointer to this file and `docs/house-style.md`.
+- `factwist-qa`: the QA loop of step 9 (agy reviews, Claude fixes, at most 3 reviews); the reviewer's prompt and answer shape are in `engine/tools/qa/`.
 - `ricks-camera`: how to stage and fly the camera like Ricks Clips (measured 2026-11-27), with the checks (`flightcheck.mjs`, `measure_pace.py`, `camera_study.py`, `flicker.py`).
 - `directing-stickman-videos` (upstream https://github.com/kaomei/stickman-video-director, MIT, commit in `UPSTREAM_COMMIT`): no longer how videos are made. It stays installed because the pipeline uses its fonts, its licensed sound library and the local narration script. Its local additions, the safe way to update it from upstream, its commands and its known test failures are in `docs/stickman-skill.md`.
 - `.gitattributes` sets `* -text` and the repo has `core.autocrlf=false`, so files are stored byte for byte and the skill's hash checks survive a checkout.

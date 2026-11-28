@@ -18,11 +18,12 @@ const { W, CUT } = timing;
 
 const SUN = sunAt(MOOD.GOLDEN, 82, 24);
 const SUN_LOW = sunAt(MOOD.GOLDEN, 96, 15);
-const ROW = -100, WEIGH = ROW - 16, RUN_Z = 30; // the weighbridge stands at the head of the row, so one flight covers both
-export const PLATE_T = [8.22, 8.46, 8.7, 8.93, 9.07, 9.19, 9.29]; // from "armour" to just after "too heavy"; a sound is placed on each
+const WEIGH = -116, ROW = WEIGH - 33.2, RUN_Z = 30; // the row and its chart lie 22 m behind the weighbridge along the camera's line (-x), so one push covers both
+const CZ = 3.2; // the chart's z: the camera line of flight 3 runs along z of about 3.5
+export const PLATE_T = [8.64, 8.9, 9.15, 9.39, 9.54, 9.66, 9.77]; // from "armour" to just after "too heavy"; a sound is placed on each
 const SAG_T = W.tooHeavy + 0.26; // the tail sags onto the deck
 const SLAP_T = [W.cover + 0.05, W.places + 0.12, W.bulletsLand + 0.1]; // steel over the clusters
-const CHART_T = 12.9; // the camera reaches the chart; the marker starts tapping dots on
+const CHART_T = 13.57; // the camera reaches the chart; the marker starts tapping dots on
 const between = (t, a, b) => t >= a && t < b;
 
 // ---- held props (these get the ink line, like the people) ----
@@ -74,6 +75,7 @@ export function buildAirfield() {
   const cast = makeCast(g);
   const add = (name, look, o) => cast.add(name, makeStickman(look), o);
   const timed = []; // (t) => void, for props driven by time
+  let sagK = 0; // how far the weighbridge bomber has sagged (the two mechanics on its wing root sink with it)
 
   // ---- ground ----
   g.add(M(new THREE.PlaneGeometry(1200, 900), mapped(grassTex(2, '#73894c', [300, 220]), 1), { rot: [-Math.PI / 2, 0, 0], at: [0, -0.03, 0], cast: false }));
@@ -102,12 +104,15 @@ export function buildAirfield() {
 
   // ---- the forest wall behind each spot (only the one in shot is drawn) ----
   const hills = [[-16, 3], [ROW - 8, 6]].map(([x, seed]) => { const h = forestHill({ w: 130, h: 62, d: 104, trees: 30000, seed, size: 0.21 }); at(h, x, -5, -73); g.add(h); return h; });
+  const wall = forestHill({ w: 130, h: 62, d: 104, trees: 30000, seed: 8, size: 0.21 }); // straight ahead of the push along the apron
+  at(wall, ROW - 70, -5, 6, Math.PI / 2);
+  g.add(wall);
 
   // ================= HERO =================
   const hero = makeBomber({ seed: 5, propTurn: () => 0 });
   g.add(hero);
   const stand = workStand(1.45, 1.5, 0.78);
-  at(stand, 4.75, 0, 1.75, Math.PI);
+  at(stand, 7.4, 0, 3.5, Math.PI);
   g.add(stand);
   for (const [c, x, z] of [['#c44140', 6.9, 5.6], ['#1981a0', 7.55, 5.95], ['#f0b83a', 7.1, 6.4]]) g.add(at(drum(c), x, 0, z, x));
   g.add(at(crate(0.7, 2), 0.3, 0, 6.2, 0.3), at(crate(0.5, 3), 0.4, 0.7, 6.15, -0.2), at(crate(0.6, 4), -0.7, 0, 6.6, 0.1));
@@ -119,7 +124,7 @@ export function buildAirfield() {
   g.add(at(makeBomber({ seed: 9, detail: false }), -21, 0, -7.5, 0.3));
 
   // Wald on the wing root, the mechanic on the stand, the officer on the ground
-  const wald = add('wald', WALD, { at: [1.2, 1.955, 1.52], yaw: 1.5, face: 'calm' });
+  const wald = add('wald', WALD, { at: [1.2, 2.015, 1.52], yaw: 1.5, face: 'calm' });
   const cb = clipboard(), pc = pencil();
   g.add(cb, pc);
   cast.attach(cb, -10, wald.actor.sockets.handR, CLIP_GRIP);
@@ -128,18 +133,18 @@ export function buildAirfield() {
   // three holes within his reach on the body beside him; a pencil tick is heard at each time
   const HOLES = [[1.72, 3.12, 0.98], [1.38, 2.82, 1.1], [1.86, 2.66, 1.14]];
   wald.at(0.05).lookAt(HOLES[0], { dur: 2.3 });
-  [0.45, 0.95, 1.45].forEach((tt, i) => wald.at(tt - 0.34).tap(HOLES[i], [tt], { hand: 'L', after: 0.14 }));
+  [0.47, 1.0, 1.52].forEach((tt, i) => wald.at(tt - 0.34).tap(HOLES[i], [tt], { hand: 'L', after: 0.14 }));
   const CLEAN = [3.75, 2.45, 3.3]; // the inner engine's cowl: not a mark on it
-  wald.at(2.28).turnTo(0.85, { dur: 0.3 });
-  wald.at(2.5).point(CLEAN, { hand: 'L', hold: 2.1 }).lookAt(CLEAN, { dur: 1.0 }).face('smug');
-  wald.at(3.45).lookAt([9, 3.5, 9], { dur: 1.4 });
-  wald.at(2.5).says(1.9);
-  const mech = add('mech', MECH, { at: [4.6, 1.45, 1.78], yaw: 0.5, face: 'calm' });
-  mech.at(0).lookAt(wald).after(3.2).laugh(1.4);
-  mech.at(2.6).point(wald, { hand: 'R', hold: 1.9 });
-  const officer = add('officer', OFFICER, { at: [4.0, 0, 5.05], yaw: 0.75, face: 'stern' });
-  officer.at(-1).handsOnHips().lookAt(wald);
-  officer.at(3.5).shakeHead(2);
+  wald.at(W.danger - 0.37).turnTo(0.85, { dur: 0.3 });
+  wald.at(W.danger - 0.15).point(CLEAN, { hand: 'L', hold: 2.1 }).lookAt(CLEAN, { dur: 1.0 }).face('smug');
+  wald.at(W.danger + 0.85).lookAt([13, 4.5, 6], { dur: 1.4 });
+  wald.at(W.danger - 0.15).says(1.9);
+  const mech = add('mech', MECH, { at: [7.4, 1.44, 3.5], yaw: 0.9, face: 'calm' });
+  mech.at(0).lookAt([13, 5, 6]).after(W.danger + 0.7).laugh(1.4); // faces the camera (the head turned to Wald would show the back of it)
+  mech.at(W.danger + 0.1).point(wald, { hand: 'R', hold: 1.9 });
+  const officer = add('officer', OFFICER, { at: [9.1, 0, 5.0], yaw: 1.0, face: 'stern' });
+  officer.at(-1).handsOnHips().lookAt([13, 5, 6]);
+  officer.at(W.danger + 1.0).shakeHead(2);
 
   // ================= WEIGH =================
   const wb = new THREE.Group();
@@ -168,7 +173,7 @@ export function buildAirfield() {
   plates[6] = cowlPlate;
   // dial tower beside the nose
   const dial = new THREE.Group();
-  at(dial, 7.6, 0, 4.6, -0.5);
+  at(dial, 7.2, 0, 4.1, 1.1);
   wb.add(dial);
   dial.add(M(rbox(0.5, 3.0, 0.4, 0.04), paint('#1981a0'), { at: [0, 1.5, 0] }), M(rbox(0.9, 0.2, 0.7, 0.04), steel(0.4), { at: [0, 0.1, 0] }));
   dial.add(M(cyl(1.0, 0.24, 40), paint('#e9e4d8', { roughness: 0.4 }), { at: [0, 3.6, 0], rot: [Math.PI / 2, 0, 0] }), M(new THREE.TorusGeometry(1.0, 0.07, 10, 48), brass(0.2), { at: [0, 3.6, 0.12] }));
@@ -197,6 +202,7 @@ export function buildAirfield() {
     needle.rotation.z = Math.PI * 0.7 - load(t) * Math.PI * 1.4;
     // the tail sags onto the deck and the tyres squash
     const s = t - SAG_T, sag = s < 0 ? 0 : Math.min(1, s / 0.1) * (1 + 0.25 * Math.sin(s * 22) * Math.exp(-s * 7));
+    sagK = sag;
     air.position.y = airY - 0.2 * sag;
     air.rotation.z = heavy.userData.pitch + 0.03 * sag;
   });
@@ -206,9 +212,9 @@ export function buildAirfield() {
   wb.add(at(lampPole(4.4, false), -6, 0, 6.8, Math.PI / 2));
   // crew: two hammering, one at the dial
   // two mechanics on the wing root, side-on to us, hammering plates onto the body beside them
-  const m1 = add('m1', MECH, { at: [WEIGH + 0.3, 2.12, 1.72], yaw: 1.25, face: 'stern' });
-  const m2 = add('m2', MECH2, { at: [WEIGH + 1.9, 2.3, 1.7], yaw: 1.4, face: 'stern' });
-  const chief = add('chief', OFFICER, { at: [WEIGH + 6.3, 0.14, 5.6], yaw: 0.5, face: 'stern' });
+  const m1 = add('m1', MECH, { at: [WEIGH + 0.3, 1.95, 1.72], yaw: 1.25, face: 'stern' });
+  const m2 = add('m2', MECH2, { at: [WEIGH + 1.9, 2.21, 1.7], yaw: 1.4, face: 'stern' });
+  const chief = add('chief', OFFICER, { at: [WEIGH + 10.2, 0, 2.2], yaw: 1.3, face: 'stern' });
   const h1 = hammer(), h2 = hammer();
   g.add(h1, h2);
   cast.attach(h1, -10, m1.actor.sockets.handL, HAMMER_GRIP);
@@ -217,18 +223,19 @@ export function buildAirfield() {
   m2.at(PLATE_T[4] - 0.65).hammer([WEIGH + 2.05, 3.2, 1.12], { times: PLATE_T.slice(4), hand: 'L', lift: 0.5 }).lookAt([WEIGH + 2.05, 3.2, 1.0]);
   m1.at(SAG_T - 0.02).flinch(0.9);
   m2.at(SAG_T + 0.02).gasp(1.0);
-  chief.at(CUT.s3 - 1).handsOnHips().lookAt([WEIGH + 7.6, 3.6, 4.6]);
+  chief.at(CUT.s3 - 1).handsOnHips().lookAt([WEIGH + 7.2, 3.6, 4.1]);
   chief.at(W.tooHeavy).gasp(1.3);
 
   // ================= ROW =================
   const row = new THREE.Group();
   row.position.x = ROW;
   g.add(row);
-  [[2, 13, true], [24, 17, false]].forEach(([x, seed, detail], i) => row.add(at(makeBomber({ seed, detail, propTurn: () => i * 0.7 }), x, 0, -4, 0.22)));
-  row.add(at(sandbags(6, 2, 5), 19.5, 0, 3.0, 0.2), at(drum('#1981a0'), 12.5, 0, 4.4), at(drum('#c44140'), 13.1, 0, 4.9), at(crate(0.7, 12), 14.2, 0, 4.2, 0.2), at(lampPole(4.4, false), 18.5, 0, 6.2, Math.PI / 2));
-  row.add(at(windsock(5.5), 30, 0, 2, 0.3), at(ladder(2.6), 5.4, 0, 2.6, 0.3));
+  // a returned bomber stands broadside behind the chart (the backdrop of the push), a second far to one side
+  row.add(at(makeBomber({ seed: 13, detail: true, propTurn: () => 0 }), 1.0, 0, CZ, Math.PI / 2), at(makeBomber({ seed: 17, detail: false, propTurn: () => 0.7 }), 30, 0, -10, 0.22));
+  row.add(at(sandbags(6, 2, 5), 20.5, 0, -1.0, 0.2), at(drum('#1981a0'), 14.8, 0, 0.4), at(drum('#c44140'), 15.4, 0, 0.9), at(crate(0.7, 12), 16.4, 0, 0.0, 0.2), at(lampPole(4.4, false), 18.5, 0, 8.6, Math.PI / 2));
+  row.add(at(windsock(5.5), 32, 0, 9, 0.3), at(ladder(2.6), 5.4, 0, -2.4, 0.3));
   const chart = makeChart({ w: 1.5, dots: 0 });
-  at(chart.g, 11.2, 0, 7.0, -0.08);
+  at(chart.g, 11.2, 0, CZ, Math.PI / 2); // faces +x, toward the camera
   row.add(chart.g);
   const N = chart.dots.length;
   // a dot every 0.25 s from "studied" while the officers walk; once the marker is at it, the rest by "most holes"
@@ -240,18 +247,16 @@ export function buildAirfield() {
     chart.setPlates([SLAP_T[0], SLAP_T[1], SLAP_T[2]].reduce((n, st) => n + Math.max(0, Math.min(1, (t - st + 0.07) / 0.07)), 0));
   });
   // two officers walk the row, counting; a third marks the chart
-  const o1 = add('o1', OFFICER, { at: [ROW + 7.1, 0, 8.6], yaw: 1.45, face: 'stern' });
-  const o2 = add('o2', OFFICER2, { at: [ROW + 7.9, 0, 9.7], yaw: 1.45, face: 'calm' });
-  const marker = add('marker', MECH2, { at: [ROW + 9.95, 0, 7.45], yaw: 0.5, face: 'calm' });
+  // they stand at the chart's sides, in profile to the camera that pushes in from +x
+  const o1 = add('o1', OFFICER, { at: [ROW + 11.8, 0, CZ + 1.3], yaw: Math.PI + 0.25, face: 'stern' });
+  const o2 = add('o2', OFFICER2, { at: [ROW + 12.9, 0, CZ + 1.9], yaw: Math.PI + 0.55, face: 'calm' });
+  const marker = add('marker', MECH2, { at: [ROW + 11.8, 0, CZ - 1.2], yaw: -0.2, face: 'calm' });
   const cb2 = clipboard();
   g.add(cb2);
   cast.attach(cb2, -10, o2.actor.sockets.handR, CLIP_GRIP);
   o2.at(-10).carry({ hand: 'R', carry: [0.42, -0.32, 0.5] });
-  // they walk past the returned bombers to the chart, in front of the easel, and are there when the camera arrives
-  o1.at(9.3).walkTo([ROW + 12.42, 0, 7.6], { speed: 1.5, yaw: -0.45 });
-  o2.at(9.3).walkTo([ROW + 13.35, 0, 8.3], { speed: 1.53, yaw: -1.0 });
-  o1.at(W.studied - 0.9).lookAt([ROW + 19, 3.0, -3.2], { dur: 2.0 }).after(0.5).point([ROW + 19, 2.8, -3.2], { hand: 'L', hold: 1.2 });
-  o2.at(W.studied - 0.6).lookAt([ROW + 19, 2.6, -3.2], { dur: 1.8 });
+  o1.at(W.studied - 0.9).lookAt([ROW + 3.5, 3.0, CZ], { dur: 2.0 }).after(0.5).point([ROW + 3.5, 2.8, CZ], { hand: 'L', hold: 1.2 });
+  o2.at(W.studied - 0.6).lookAt([ROW + 3.5, 2.6, CZ], { dur: 1.8 });
   // at the chart: the marker taps the dots on; the senior officer arrives and points at the thickest cluster
   [0.05, 0.32, 0.59, 0.86, 1.13].map((d) => CHART_T + d).forEach((tt, i) => marker.at(tt - 0.24).tap(() => chart.world([-0.4, -0.3, -0.42, -0.25, -0.38][i], [0.03, -0.02, 0.05, 0.02, 0.0][i]).toArray(), [tt], { hand: 'L', after: 0.1 }));
   marker.at(CHART_T - 0.5).lookAt(() => chart.world(0, 0).toArray());
@@ -259,14 +264,14 @@ export function buildAirfield() {
   o2.at(CHART_T).lookAt(() => chart.world(0, 0).toArray());
   o1.at(CHART_T).lookAt(() => chart.world(0, -0.1).toArray()).after(W.mostHoles - CHART_T - 0.35).point(() => chart.world(0.03, -0.12).toArray(), { hand: 'R', hold: 0.75 });
   // "It seemed obvious." He shrugs at us, then slaps steel over each cluster and nods.
-  o1.at(W.obvious - 0.25).lookAt([ROW + 13.5, 1.6, 14], { dur: 0.9 }).shrug(0.85);
+  o1.at(W.obvious - 0.25).lookAt([ROW + 20, 1.8, CZ + 0.4], { dur: 0.9 }).shrug(0.85);
   o1.at(W.obvious - 0.1).says(0.6);
   // steel over each cluster: the officer does the middle and his side, the marker does the far side
   o1.at(SLAP_T[0] - 0.26).tap(() => chart.world(0.05, -0.02).toArray(), [SLAP_T[0]], { hand: 'R', lift: 0.3, after: 0.1 });
   marker.at(SLAP_T[1] - 0.26).tap(() => chart.world(-0.36, 0.03).toArray(), [SLAP_T[1]], { hand: 'L', lift: 0.3, after: 0.1 });
   o1.at(SLAP_T[2] - 0.26).tap(() => chart.world(0.36, 0.03).toArray(), [SLAP_T[2]], { hand: 'R', lift: 0.3, after: 0.1 });
   o1.at(W.cover - 0.1).says(1.5).lookAt(() => chart.world(0.1, 0).toArray(), { dur: 1.3 });
-  o1.at(SLAP_T[2] + 0.14).lookAt([ROW + 13.5, 1.6, 14], { dur: 1 }).nod(1).face('smug');
+  o1.at(SLAP_T[2] + 0.14).lookAt([ROW + 20, 1.8, CZ + 0.4], { dur: 1 }).nod(1).face('smug');
   o2.at(SLAP_T[2] + 0.09).nod(1);
 
   // ================= RUNWAY =================
@@ -296,8 +301,8 @@ export function buildAirfield() {
     discs.forEach((d, i) => { d.g.visible = spin > 0.25; d.update(t); lander.userData.props[i].visible = spin <= 0.25; lander.userData.props[i].rotation.x = t * 6 * (0.3 + spin); });
   });
   // ground crew by the runway
-  const c1 = add('c1', MECH, { at: [-24, 0, RUN_Z - 9.8], yaw: 0.35, face: 'happy' });
-  const c2 = add('c2', MECH2, { at: [-22.3, 0, RUN_Z - 10.4], yaw: 0.2, face: 'happy' });
+  const c1 = add('c1', MECH, { at: [-9.5, -0.03, RUN_Z + 8.2], yaw: 2.46, face: 'happy' });
+  const c2 = add('c2', MECH2, { at: [-12, -0.03, RUN_Z + 9.0], yaw: 2.3, face: 'happy' });
   c1.at(CUT.s7).lookAt(lander).after(TD - CUT.s7 + 0.2).cheer(1.6);
   c2.at(CUT.s7).lookAt(lander).wave({ hand: 'L', dur: 1.5 }).after(TD - CUT.s7 + 0.5).cheer(1.4);
   g.add(at(windsock(6), 16, 0, RUN_Z + 12.5, 0.2), at(lampPole(4.4, false), -14, 0, RUN_Z + 10.5, 0), at(drum('#c44140'), 13.2, 0, RUN_Z + 12.6), at(crate(0.7, 30), 14.3, 0, RUN_Z + 12.2, 0.3));
@@ -320,7 +325,7 @@ export function buildAirfield() {
   const chimney = smoke({ at: [-40, 9.2, -22], rate: 5, life: 5, rise: 1.3, drift: [0.6, 0.2], size: [0.6, 3.4], color: ['#d8d2d6', '#b9b3bf'], opacity: 0.3, seed: 4 });
   g.add(chimney.g);
   const stars = glint([
-    { at: [4.15, 2.78, 3.86], size: 0.9, t0: 3.05 }, { at: [4.6, 2.34, 3.42], size: 0.6, t0: 3.95 },
+    { at: [4.15, 2.78, 3.86], size: 0.9, t0: 3.21 }, { at: [4.6, 2.34, 3.42], size: 0.6, t0: 4.15 },
     { at: [WEIGH + 7.2, 4.5, 4.9], size: 1.0, t0: W.tooHeavy + 0.14 }, { at: [WEIGH + 4.2, 2.9, 3.9], size: 0.7, t0: W.armor + 0.22 },
     { at: (t) => [landX(t) + 4.1, 2.75, RUN_Z + 3.86], size: 0.9, t0: TD + 1.8 }, { at: (t) => [landX(t) + 4.55, 2.33, RUN_Z + 3.42], size: 0.6, t0: TD + 2.6 },
   ]);
@@ -328,28 +333,35 @@ export function buildAirfield() {
   timed.push((t) => { dust.update(t); sp.update(t); chimney.update(t); stars.update(t); });
 
   // ---- cameras: positions in this place's own space ----
+  const XC = ROW + 11.2; // the chart's x
   const shots = [
-    // ONE flight: close on Wald counting, then out and round to the clean engine he points at
+    // ONE flight, a pull-back along one line (no swing): close on Wald counting, then back and up while the camera widens
+    // and takes in the clean engine he points at, the laughing mechanic on the stand and the officer
     { name: 'airfield: he counts the holes, and points where they are missing', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN, shadow: 24,
-      T: [CUT.s1, 2.0, 3.1, CUT.s2],
-      pos: [[8.4, 4.2, 2.9], [7.7, 4.4, 2.3], [10.4, 5.9, 9.6], [11.9, 6.5, 10.9]],
-      look: [[1.5, 2.9, 1.3], [1.5, 3.0, 1.3], [2.6, 2.1, 1.9], [2.45, 1.95, 1.7]],
-      fov: [24, 22, 28, 30], focus: [7.4, 6.7, 10.2, 11.9], K: [62, 62, 150, 190], band: 0.03 },
-    // ONE flight: hammering on the wing, the dial, along the apron with the officers, the chart, the steel
-    { name: 'airfield: too heavy, so they count the holes', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: SUN, shadow: 26,
-      T: [CUT.s3, PLATE_T[3] - 0.1, W.tooHeavy + 0.06, 10.4, W.studied + 0.3, CHART_T, W.mostHoles + 0.16, W.cover - 0.15, CUT.s4],
-      pos: [[WEIGH + 5.2, 4.6, 6.6], [WEIGH + 6.4, 4.6, 8.4], [WEIGH + 10.6, 5.0, 11.1], [WEIGH + 12.6, 5.2, 11.8], [ROW + 4.5, 2.3, 14.5], [ROW + 11.0, 2.3, 15.6], [ROW + 11.5, 2.1, 14.4], [ROW + 13.6, 1.9, 12.6], [ROW + 12.8, 1.8, 12.0]],
-      look: [[WEIGH + 1.1, 2.9, 1.3], [WEIGH + 1.8, 2.8, 1.6], [WEIGH + 5.4, 2.9, 3.3], [WEIGH + 5.9, 2.9, 3.6], [ROW + 8.6, 1.5, 8.6], [ROW + 11.25, 1.45, 7.4], [ROW + 11.25, 1.45, 7.4], [ROW + 11.8, 1.5, 7.4], [ROW + 11.7, 1.5, 7.4]],
-      fov: [30, 31, 34, 34, 36, 35, 33, 29, 27], focus: [6.9, 8.4, 9.0, 9.4, 7.3, 8.3, 7.1, 5.5, 4.75], K: [120, 120, 120, 120, 120, 90, 90, 70, 70], band: 0.04 },
+      T: [CUT.s1, W.danger - 0.3, W.missing, CUT.s2],
+      pos: [[9.6, 6.2, 3.6], [10.6, 6.3, 4.4], [12.6, 6.3, 5.8], [13.4, 6.3, 6.4]],
+      look: [[1.6, 3.0, 1.2], [2.0, 2.8, 1.5], [3.2, 2.5, 2.2], [3.5, 2.4, 2.5]],
+      fov: [18, 26, 34, 38], focus: [9.0, 9.8, 10.8, 11.4], K: [62, 80, 120, 150], band: 0.03, pace: 'push' },
+    // ONE flight along the apron, a push down one line (z about 3.5): in over the two mechanics hammering plates onto the bomber,
+    // over its fuselage to the chart that stands 22 m behind it, and on in to the officers and the steel
+    { name: 'airfield: too heavy, so they count the holes', from: CUT.s3, to: CUT.s4, in: 'cut', mood: SUN, shadow: 26,
+      T: [CUT.s3, W.tooHeavy + 0.9, W.studied + 0.4, CHART_T, W.mostHoles + 0.16, W.cover - 0.15, CUT.s4],
+      pos: [[WEIGH + 12, 5.9, 0.0], [WEIGH + 7.4, 5.9, 0.2], [WEIGH - 8, 5.0, 3.4], [XC + 9.2, 2.9, 3.7], [XC + 7.8, 2.4, 3.9], [XC + 7.2, 2.1, 3.9], [XC + 6.8, 2.0, 3.9]],
+      look: [[WEIGH + 0.9, 3.0, 1.2], [WEIGH - 6.0, 3.2, 1.6], [WEIGH - 19, 2.4, 2.4], [XC, 1.5, 3.2], [XC, 1.5, 3.2], [XC, 1.5, 3.2], [XC, 1.5, 3.2]],
+      fov: [34, 30, 38, 46, 50, 50, 48], focus: [11.5, 9.4, 11.5, 9.2, 7.8, 7.2, 6.8], K: [120, 120, 120, 110, 90, 70, 70], band: 0.04, pace: 'push', drift: 0.8 },
+    // ONE flight down the runway axis: the riddled bomber comes in head-on from far off, touches down and rolls up to the camera,
+    // which ends on its untouched engine
     { name: 'airfield: the riddled bomber comes home', from: CUT.s7, to: CUT.end, in: 'flash', mood: SUN_LOW, shadow: 26,
       T: [CUT.s7, TD - 0.1, TD + 1.3, CUT.end],
-      pos: [[-16, 1.4, RUN_Z + 15], [-9, 1.7, RUN_Z + 14], [2.6, 3.0, RUN_Z + 10.6], [4.4, 3.4, RUN_Z + 8.8]], look: [[-40, 3.2, RUN_Z], [-19, 2.2, RUN_Z], [-0.6, 2.25, RUN_Z + 2.8], [0.5, 2.3, RUN_Z + 3.3]], fov: [34, 26], focusOn: [0.6, 2.3, RUN_Z + 3.4], K: 110, band: 0.04 },
+      pos: [[14, 2.2, RUN_Z + 2.6], [11, 2.3, RUN_Z + 3.4], [9.4, 2.4, RUN_Z + 4.9], [8.8, 2.4, RUN_Z + 5.2]],
+      look: [[-40, 2.8, RUN_Z], [-18, 2.4, RUN_Z + 0.6], [0.8, 2.4, RUN_Z + 3.2], [0.8, 2.4, RUN_Z + 3.3]],
+      fov: [26, 28, 36, 38], focus: [54, 30, 10.3, 9.3], K: 110, band: 0.04, pace: 'push' },
   ];
 
   // pill labels, in this place's own space
   const labels = [
-    ['TOO HEAVY', { at: [WEIGH + 7.2, 5.3, 4.9], from: W.tooHeavy, to: W.tooHeavy + 1.62, rim: '#ff6b5a', icon: 'x', size: 0.052 }],
-    ['ARMOUR HERE', { at: [ROW + 11.62, 2.5, 7.1], from: SLAP_T[0] + 0.15, to: CUT.s4 - 0.05, icon: 'tick', size: 0.05 }],
+    ['TOO HEAVY', { at: [WEIGH + 0.4, 4.7, 1.3], from: W.tooHeavy - 0.4, to: W.tooHeavy + 0.7, rim: '#ff6b5a', icon: 'x', size: 0.075 }],
+    ['ARMOUR HERE', { at: [XC - 0.0, 2.55, CZ], from: SLAP_T[0] + 0.15, to: CUT.s4 - 0.05, icon: 'tick', size: 0.05 }],
   ];
 
   return {
@@ -358,11 +370,13 @@ export function buildAirfield() {
       // which spot is on screen: the hero bomber (opening and landing), or the weighbridge and the row
       const apron = between(t, CUT.s3, CUT.s4);
       hills.forEach((h, i) => { h.visible = i === (apron ? 1 : 0); });
+      wall.visible = apron;
       wb.visible = row.visible = apron;
       const show = { wald: t < CUT.s2, mech: t < CUT.s2, officer: t < CUT.s2, m1: apron, m2: apron, chief: apron, o1: apron, o2: apron, marker: apron, c1: t >= CUT.s7, c2: t >= CUT.s7 };
       for (const r of cast.roles) r.actor.g.visible = !!show[r.name];
       for (const f of timed) f(t);
       cast.update(t);
+      if (sagK) for (const r of [m1, m2]) r.actor.g.position.y -= 0.2 * sagK;
     },
     // footfalls and hits, for dust puffs (stage space = this place's space)
     events: () => cast.events(),

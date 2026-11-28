@@ -146,7 +146,7 @@ export function buildReveal() {
 
   const C = [0, BASE + 0.6, 0];
   const shots = [{
-    name: 'reveal: a machine, a tilted spindle, a worn pocket, one spin, thousands', from: CUT.s8, to: CUT.s9, in: 'flash', mood: SHOW, shadow: 12, hazeD: 0.008,
+    name: 'reveal: a machine, a tilted spindle, a worn pocket, one spin, thousands', from: CUT.s8, to: CUT.s9, in: 'cut', mood: SHOW, shadow: 12, hazeD: 0.008, pace: 'push',
     T: [CUT.s8, W.machine, W.spindle + 0.1, W.pocket + 0.1, W.sameWay, W.oneSpin + 0.3, W.thousands + 0.2, CUT.s9],
     pos: [[4.6, 5.2, 8.6], [3.4, 4.0, 7.2], [2.1, 2.5, 4.6], [1.4, 4.9, 3.9], [-0.6, 5.4, 4.9], [-2.4, 7.0, 7.4], [-1.2, 9.2, 8.6], [0.2, 9.8, 8.8]],
     look: [[0, 1.5, 0], [0.2, 1.7, 0.1], [0.05, 1.45, 0.1], [0, 1.85, 0], [0, 1.8, 0], [0, 1.3, 0], [0, 1.2, 0], [0, 1.2, 0]],

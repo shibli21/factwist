@@ -71,7 +71,7 @@ export function buildRitz() {
   const kb = G(M(rbox(1.4, 0.9, 0.06, 0.02), F.wood('#5a2a1a', 903), { at: [0, 0, 0] }));
   for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) kb.add(M(cyl(0.012, 0.08, 6), gilt, { at: [-0.55 + j * 0.22, 0.32 - i * 0.2, 0.06], rot: [Math.PI / 2, 0, 0] }), M(rbox(0.05, 0.1, 0.01, 0.005), gilt, { at: [-0.55 + j * 0.22, 0.25 - i * 0.2, 0.1] }));
   kb.position.set(2.8, 2.1, ZB + 0.05); g.add(kb);
-  for (let k = 0; k < 6; k++) g.add(M(rbox(2.4, 0.18, 0.4, 0.02), matte('#8a2a32', 0.8), { at: [-4.4 + 0.0, 0.09 + k * 0.18, ZB + 0.3 + (5 - k) * 0.4], cast: false }));
+  for (let k = 0; k < 6; k++) g.add(M(rbox(2.4, 0.18 * (k + 1), 0.4, 0.02), matte('#8a2a32', 0.8), { at: [-4.4 + 0.0, 0.09 * (k + 1), ZB + 0.3 + (5 - k) * 0.4], cast: false })); // solid steps
   // furniture: sofa group, palms, a luggage trolley, side tables with lamps, a vase of flowers
   const lowTable = G(M(rbox(1.1, 0.06, 0.7, 0.02), F.wood('#5a2a1a', 904, 0.25, 1), { at: [0, 0.42, 0] }));
   for (const x of [-0.48, 0.48]) for (const z of [-0.28, 0.28]) lowTable.add(M(cyl(0.025, 0.42, 8), gilt, { at: [x, 0.21, z] }));
@@ -101,21 +101,21 @@ export function buildRitz() {
   timed.push((t) => { nc.userData.lid.rotation.x = -1.95 * ease(clamp01((t - OPEN_T) / 0.45)); });
 
   // ---- the people ----
-  const cast = makeCast(g);
-  const marang = cast.add('marang', makeStickman(MARANG), { at: [0.95, 0, 0.55], yaw: -0.35, face: 'calm' });
+  const cast = makeCast(g, { ground: () => 0 }) // feet rest on the floor (ground.js);
+  const marang = cast.add('marang', makeStickman(MARANG), { at: [0.45, 0, 0.55], yaw: -0.35, face: 'calm' });
   const p1 = cast.add('p1', makeStickman(PORTER), { at: [-4.6, 0, -1.6], yaw: 0.87, face: 'calm' });
   const p2 = cast.add('p2', makeStickman(PORTER2), { at: [-5.4, 0, -0.6], yaw: 0.8, face: 'calm' });
   const c1 = F.suitcase({ tag: 'LISBOA', color: '#7a4a2c' }), c2 = F.suitcase({ tag: 'LISBOA', color: '#5a3a24' });
   g.add(c1, c2);
   for (const [p, c] of [[p1, c1], [p2, c2]]) { cast.attach(c, -10, p.actor.sockets.handR, CASE_GRIP); }
   const SET_T = W.handed - 0.15;
-  p1.at(CUT.s6 - 0.6).walkTo([-0.95, 0, 1.45], { speed: 1.5, yaw: 0.9 });
+  p1.at(CUT.s6 - 0.6).walkTo([-0.75, 0, 1.45], { speed: 1.5, yaw: 0.9 });
   p2.at(CUT.s6 - 0.3).walkTo([-0.75, 0, 2.45], { speed: 1.45, yaw: 0.6 });
   // set the suitcases down beside the table
   cast.attach(c1, SET_T + 0.25, null, { place: [-0.55, 0.0, 1.55], rot: [0, 0.4, 0] });
   cast.attach(c2, SET_T + 0.45, null, { place: [-0.35, 0.0, 2.35], rot: [0, 0.2, 0] });
-  p1.at(SET_T - 0.3).reach([-0.55, 0.3, 1.55], { hand: 'R', hold: 0.55 });
-  p2.at(SET_T - 0.1).reach([-0.35, 0.3, 2.35], { hand: 'R', hold: 0.55 });
+  p1.at(SET_T - 0.3).reach([-0.55, 0.55, 1.55], { hand: 'R', hold: 0.55 });
+  p2.at(SET_T - 0.1).reach([-0.35, 0.55, 2.35], { hand: 'R', hold: 0.55 });
   p1.at(SET_T + 0.5).lookAt(marang, { dur: 1 }).face('happy');
   p2.at(SET_T + 0.7).lookAt([0, 1.6, 6], { dur: 1 }).face('happy');
   marang.at(CUT.s6).lookAt(p1, { dur: 2 }).after(1.2).nod(1).face('happy');
@@ -131,12 +131,12 @@ export function buildRitz() {
   const shots = [{
     name: 'ritz: the suitcases handed over; real paper, real plates, real ink', from: CUT.s6, to: CUT.s7, in: 'whip', dir: 1, mood: LOBBY, shadow: 7, hazeD: 0.006,
     T: [CUT.s6, W.suitcases, W.handed + 0.2, W.ritz + 0.3, W.plates, CUT.s7],
-    pos: [[-3.4, 2.0, 7.4], [-2.4, 1.9, 7.0], [-0.6, 1.95, 6.2], [0.4, 2.3, 4.6], [0.5, 2.15, 4.0], [0.5, 2.1, 3.8]],
-    look: [[-2.0, 1.5, 0.0], [-1.6, 1.15, 1.4], [-0.2, 1.05, 1.4], [0.1, 0.85, 1.3], [0.1, 0.9, 1.3], [0.1, 0.9, 1.3]],
-    fov: [36, 34, 36, 36, 36, 36], focus: [7.0, 6.0, 5.0, 3.7, 3.0, 2.8], K: [50, 44, 44, 40, 40, 40], band: 0.05,
+    pos: [[-0.3, 2.4, 11.2], [-0.3, 2.2, 9.6], [-0.25, 2.05, 7.8], [-0.2, 1.95, 6.4], [-0.2, 1.9, 5.8], [-0.2, 1.9, 5.6]],
+    look: [[-0.3, 1.0, 1.3], [-0.3, 1.0, 1.3], [-0.3, 1.0, 1.3], [-0.25, 0.95, 1.3], [-0.2, 0.95, 1.3], [-0.2, 0.95, 1.3]],
+    fov: [42, 42, 44, 46, 46, 46], focus: [9.9, 8.4, 6.5, 5.2, 4.6, 4.4], K: [50, 44, 44, 40, 40, 40], pace: 'push', band: 0.05,
   }];
   const labels = [
-    ['FEB 1925', { at: [-2.0, 2.8, ZB + 0.2], from: W.february - 0.05, to: W.handed - 0.2, size: 0.065 }],
+    ['FEB 1925', { at: [0.0, 2.8, ZB + 0.2], from: W.february + 0.1, to: W.handed - 0.2, size: 0.065 }],
     ['REAL PAPER', { at: [TABLE[0], 1.62, TABLE[2] - 0.3], from: W.paper - 0.05, to: CUT.s7 - 0.05, icon: 'tick', size: 0.045 }],
     ['REAL PLATES', { at: [TABLE[0], 1.44, TABLE[2] - 0.3], from: W.plates - 0.05, to: CUT.s7 - 0.05, icon: 'tick', size: 0.045 }],
     ['REAL INK', { at: [TABLE[0], 1.26, TABLE[2] - 0.3], from: W.ink - 0.05, to: CUT.s7 - 0.05, icon: 'tick', size: 0.045 }],

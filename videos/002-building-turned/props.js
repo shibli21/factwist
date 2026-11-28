@@ -189,8 +189,8 @@ export function billboard() {
     c.fillStyle = gr; c.fillRect(0, 0, w, h);
     c.fillStyle = '#2a3a5a'; c.font = '800 92px Poppins, "Arial Black", sans-serif'; c.textAlign = 'center';
     c.fillText('INDIANA BELL', w * 0.36, 120);
-    c.fillStyle = '#b3262a'; c.font = '800 74px Poppins, "Arial Black", sans-serif';
-    c.fillText('NEW HEADQUARTERS', w * 0.36, 210);
+    c.fillStyle = '#b3262a'; c.font = '800 60px Poppins, "Arial Black", sans-serif';
+    c.fillText('NEW HEADQUARTERS', w * 0.35, 210);
     c.fillStyle = '#2a3a5a'; c.font = '800 54px Poppins, "Arial Black", sans-serif';
     c.fillText('ON THIS SITE', w * 0.36, 290);
     c.fillText('1930', w * 0.36, 360);

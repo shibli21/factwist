@@ -1,0 +1,1 @@
+Round 3 was the last review (3 reviews made); no further changes. Open: r3-1 (s1 pushes in by house style, does not pull back), r3-5/r3-6 (s4 pill and look-up already moved in rounds 1 and 2), r3-2/r3-3/r3-7 (edge-clip of a background face for 0.5 to 1.5 s, low), r3-4 (stray quote in the caption transcript).

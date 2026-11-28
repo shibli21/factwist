@@ -21,9 +21,10 @@ for a, b in ((CUT["s2"], CUT["s3"]), (CUT["s5"], CUT["s6"]), (CUT["s7"], CUT["s8
     m.place(STREET, a, -27, fade_in=0.2, fade_out=0.3, length=b - a, loop=True, note="street ambience")
 m.place(BIRDS, CUT["s7"], -29, fade_in=0.3, fade_out=0.4, length=W["whispered"] - CUT["s7"], loop=True, note="birds by the palace")
 
-# Whip pans where the place changes (the white flashes are left silent)
-for i, cut in enumerate(("s2", "s3", "s4", "s5", "s6", "s8")):
-    m.place(SWISH / f"swish-{(9, 4, 11, 2, 7, 13)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
+# Whip pans only where the picture jumps to a new city (s2 London to Lisbon, s6 Lisbon to the Ritz); the other joins are
+# hard cuts, and the one white flash (into the reveal, s9) is left silent
+for i, cut in enumerate(("s2", "s6")):
+    m.place(SWISH / f"swish-{(9, 7)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
 
 # Flight 1: the press thumps out a sheet every 1.3 s (props.js PERIOD), the contract rustles up
 for k in range(3):
@@ -34,8 +35,8 @@ m.place(RPG / "handleCoins.ogg", W["real0"] - 0.1, -11, note="real money")
 m.place(UI / "drop_003.ogg", W["real0"], -15, note="REAL MONEY label")
 
 # Flight 2: footsteps out of the jail gate (Reis walks from CUT s2 at 1.5 m/s for about 2.6 m)
-for k in range(5):
-    m.place(IMPACT / f"footstep_concrete_00{k % 5}.ogg", CUT["s2"] + 0.25 + k * 0.38, -16, note="Reis's footsteps on the calcada")
+for k in range(6):
+    m.place(IMPACT / f"footstep_concrete_00{k % 5}.ogg", CUT["s2"] + 0.25 + k * 0.42, -16, note="Reis's footsteps on the calcada")
 m.place(RPG / "metalLatch.ogg", CUT["s2"] + 0.05, -13, note="jail gate")
 m.place(UI / "drop_001.ogg", W["y1924"], -15, note="1924 label")
 m.place(UI / "drop_002.ogg", W["artur"], -16, note="name label")

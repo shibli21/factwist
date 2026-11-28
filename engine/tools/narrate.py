@@ -207,8 +207,14 @@ def main():
     else:
         request = audio / f"voiceover{sfx}.request.txt"
         request.write_text((p["direction"] + "\n\n" if p.get("direction") else "") + script_text + "\n", encoding="utf-8", newline="\n")
-        subprocess.run(["node", str(GEMINI_TTS), "--text", str(request), "--output", str(raw), "--model", p["model"],
-                        "--voice", p["voice"], "--allow-network"], check=True)
+        r = subprocess.run(["node", str(GEMINI_TTS), "--text", str(request), "--output", str(raw), "--model", p["model"],
+                            "--voice", p["voice"], "--allow-network"])
+        if r.returncode != 0 or not raw.exists():
+            # the Gemini keys could not be used (rate-limited, invalid, out of quota): the same request through
+            # OpenRouter (paid; the user's choice, 2026-11-28)
+            print("Gemini keys failed; sending the same request through OpenRouter")
+            subprocess.run(["node", str(ROOT / "engine/tools/openrouter-tts.mjs"), "--text", str(request), "--output", str(raw),
+                            "--model", p["model"], "--voice", p["voice"]], check=True, cwd=ROOT / "engine")
     if not preset_file.exists() and p["provider"] != "as-recorded":
         preset_file.write_text(json.dumps({"name": name, "preset": p}, indent=2) + "\n", encoding="utf-8", newline="\n")
 

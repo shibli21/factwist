@@ -4,6 +4,10 @@ Factwist video 010, remade on 2026-11-26 in the Glossy Toy look (the earlier Pai
 
 Status: script, narration and timing locked. The plan for this remake is `breakdown.md`.
 
+**Finish pass, 2026-11-28 (docs/finish-brief.md).** Narration rebuilt at the house pace (222 wpm cap): 59.46 s of speech, `frames` 1810 (60.33 s), every `W` and `CUT` moved by `retime.py`; the spin and cue literals in `places/casino.js` and `sounds.py` moved with `--map` (all under 0.1 s). The beat table below keeps the earlier times for orientation; the real ones are `sentence_times.json` and `timing.json`.
+Decisions: (1) every flight restaged as a push along the lens (`pace: 'push'`), `flightcheck.mjs` flags no shot; (2) joins: hard cuts into the first visit, the mill, the room, the win and the reveal; a whip into the six tables, the night swap and the last casino visit (library swishes in `sounds.py`); the one white flash is the jump to next morning (silent); (3) the mill board moved to x = 1.0 and the first spinning frame to x = -2.4 so the board, Jagger and the flywheel stand in one line of sight; (4) the manager at the win stands at (11.3, -1.55) beside the croupier; (5) the morning visit is one wide push along the row from the left (table 5 in front, table 6 behind), so the walk from table 6 to 5 comes toward the lens and the camera never swings; the scratch is shown by its pills and glints, not a close-up; (6) `spatialcheck.mjs` leaves four findings, all meant: the wall clock (7.6, 4.65, -3.69) hangs, the mill flywheel on its A-frame stands 22 cm over the floor by design, the porters carry a wheel (night), and Jagger's seated foot passes 9 cm into the chair base for one frame while he taps the sheets (22.4 s).
+Narration check (`wordcheck.py`, 98.6%): an extra "of" at word 9 ("every number of the roulette wheels"), "here is" heard as "here's", and "worn" heard as "warm" (word 175; the transcriber may be wrong, check by ear). Not retaken (no narration request in this pass).
+
 ## Beats (real times from `sentence_times.json`)
 
 | Beat | Time (s) | Line | Flight |
@@ -66,7 +70,21 @@ Checked on the web on 2026-11-26 (snopes.com answered 402 to the fetch, so its c
 - **The take.** The transcriber writes "every number **of** the roulette wheels landed on", "And **one** again" and "one **warm** pocket". The second and third are homophones of the script's "won" and "worn"; the first may be an extra "of" Gemini added. Nobody has listened to it; check by ear before upload.
 - Signs and pills on screen are set dressing: `YORKSHIRE MILL`, `CASINO DE MONTE-CARLO`, `CAISSE`, `TABLE 1` to `TABLE 6`, `BRADFORD` (suitcase tag), `6 CLERKS`, `6 TABLES`, `5 FAIR`, `TOO OFTEN`, `WON`, `A FORTUNE`, `SWAPPED`, `LOST`, `NO SCRATCH`, `HIS WHEEL`, `NEVER PERFECT`, `A MACHINE`, `TILTED SPINDLE`, `WORN POCKET`, `1 SPIN`, `THOUSANDS OF SPINS`, `REARRANGED NIGHTLY`. The tally sheets and the bar ring are our own drawings, not data.
 
-## Shot list (nine flights, one per place visit)
+## Camera plan (depth plan per visit, 2026-11-28)
+
+| # | Near / middle / far along the lens | Push |
+|---|---|---|
+| 1 casino, hook | wheel 6 (near), clerk 6 and his notebook (middle), Jagger (far): all on one line | in from 5.3 m to 4.2 m, aim barely moves |
+| 2 mill | spinning frame and Jagger (near), flywheel and the board on the back wall (far) | wide at 9 m, in to 3.9 m on the flywheel; Jagger crosses the frame on "machines" |
+| 3 six tables | tables 1 to 6 and their clerks one behind another along the row | from the left end, 14 m to 6 m, ends on the manager behind clerk 5 |
+| 4 room | sheets (near), Jagger behind the desk (far) | 5.2 m to 2.9 m |
+| 5 wins | felt and piles (near), wheel and croupier, manager (far) | 5 m to 3.3 m, then a slow pull and aim drift to the manager |
+| 6 night | porters cross each other in front of a still frame | slow push |
+| 7 morning | table 5 (near), table 6 (far); Jagger walks toward the lens | wide push along the row, aim drifts 8.8 to 7.2 over 8 s |
+| 8 reveal | wheel, cut open | as before, with `pace: 'push'` |
+| 9 later | Jagger enters from the left edge; wheel and maker behind | in from 7.8 m to 4 m |
+
+## Shot list (nine flights, one per place visit; the camera notes in the Camera plan above replace the older flight descriptions)
 
 | # | Place | From to (s) | Join in | What happens |
 |---|---|---|---|---|

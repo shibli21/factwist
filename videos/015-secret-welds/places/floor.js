@@ -144,13 +144,13 @@ export function buildFloor() {
   W1.at(-10).reach([JOINT[0] - 0.05, JOINT[1], JOINT[2] - 0.12], { hand: 'R', hold: 1e4, in: 0.01 });
   W1.at(-10).reach([JOINT[0] + 0.25, JOINT[1] + 0.1, JOINT[2] - 0.12], { hand: 'L', hold: 1e4, in: 0.01 });
   W1.at(-10).lookAt(JOINT);
-  const W2 = add('welder2', { costume: { kind: 'overalls', denim: '#7a4a2a', shirt: '#e9d9b8', kerchief: '#2f6fb0' }, hat: 'welder', hatOpt: { color: '#3a5a8a' }, hairColor: '#2b2420', moustache: true }, { at: [4.4, 0, 1.0], yaw: -Math.PI / 2, face: 'calm' });
+  const W2 = add('welder2', { costume: { kind: 'overalls', denim: '#7a4a2a', shirt: '#e9d9b8', kerchief: '#2f6fb0' }, hat: 'welder', hatOpt: { color: '#3a5a8a' }, hairColor: '#2b2420', moustache: true }, { at: [4.4, 0, 1.0], yaw: -Math.PI / 2, face: 'stern' });
   const tb = G(M(rbox(0.5, 0.22, 0.22, 0.02), paint('#c44140', { roughness: 0.35 })), M(rbox(0.3, 0.04, 0.04, 0.01), steel(0.3), { at: [0, 0.16, 0] }));
   g.add(tb);
   cast.attach(tb, -10, W2.actor.sockets.handR, { pos: [0, -0.14, 0] });
   W2.at(-10).carry({ hand: 'R', carry: [0.45, -0.85, 0.1] });
   W2.at(CUT.s5).walkTo([1.05, 0, -0.05], { speed: 1.5, yaw: 0.5 });
-  W2.at(W.climbed - 0.1).lookAt([-0.6, 1.6, 3.6], { dur: 1.3 }).face('happy');
+  W2.at(W.climbed - 0.1).lookAt([-0.6, 1.6, 3.6], { dur: 1.3 }).face('calm');
   W2.at(W.climbed).nod(2);
   const carp = add('carpenter', { costume: { kind: 'plain', color: '#2f8a4c', button: '#f4efe2' }, hat: 'cap', hatOpt: { color: '#e2a52c', band: '#8a5a2a' }, hairColor: '#7a4a2a' }, { at: [-2.85, 0, -1.25], yaw: -2.0, face: 'stern' });
   const ham = G(M(cyl(0.014, 0.3, 8), matte('#a8794a', 0.8), { at: [0, 0.1, 0] }), M(rbox(0.12, 0.06, 0.06, 0.012), steel(0.3), { at: [0, 0.26, 0] }));
@@ -190,27 +190,28 @@ export function buildFloor() {
     flare.visible = night && f > 0.25;
     flare.scale.setScalar(0.6 + f);
     sp.update(t); fume.update(t); stars.update(t);
+    sp.g.visible = fume.g.visible = stars.g.visible = night; // nothing of the night welding shows in the morning
   });
 
   return {
     g, cast,
     shots: [
       // ONE flight: across the dark floor between the empty desks, past the welder walking in, to the sparks in the box
-      { name: 'floor: every night, welders climbed inside the tower', from: CUT.s5, to: CUT.s6, in: 'flash', mood: NIGHT_ROOM, shadow: 7, hazeD: 0.016, band: 0.035,
+      { name: 'floor: every night, welders climbed inside the tower', from: CUT.s5, to: CUT.s6, in: 'flash', pace: 'push', mood: NIGHT_ROOM, shadow: 7, hazeD: 0.016, band: 0.035,
         T: [CUT.s5, W.offices, W.welders, W.climbed + 0.3, CUT.s6],
         pos: [[-2.6, 1.9, 4.6], [-1.6, 1.85, 4.0], [-0.3, 1.75, 3.6], [0.3, 1.72, 3.3], [0.45, 1.7, 3.2]],
         look: [[0.0, 1.35, -2.4], [0.2, 1.3, -2.2], [0.5, 1.25, -1.4], [0.6, 1.22, -1.2], [0.6, 1.2, -1.2]],
         fov: [40, 40, 40, 40, 40], focus: [7.4, 6.5, 5.2, 4.6, 4.5], K: 55 },
       // ONE flight: the morning, from the notice to the tenant who shrugs
-      { name: 'floor: tenants were told only that the bracing was being strengthened', from: CUT.s6, to: CUT.s7, in: 'cut', mood: DAY_ROOM, shadow: 7, hazeD: 0.01, band: 0.035,
+      { name: 'floor: tenants were told only that the bracing was being strengthened', from: CUT.s6, to: CUT.s7, in: 'cut', pace: 'push', mood: DAY_ROOM, shadow: 7, hazeD: 0.01, band: 0.035,
         T: [CUT.s6, W.only, W.bracing, W.strengthened, CUT.s7],
-        pos: [[0.6, 1.5, 0.9], [1.0, 1.55, 1.3], [1.6, 1.6, 1.9], [2.1, 1.6, 2.4], [2.3, 1.62, 2.6]],
-        look: [[0.25, 1.32, -1.85], [0.4, 1.3, -1.6], [0.8, 1.25, -1.0], [1.0, 1.2, -0.8], [1.05, 1.2, -0.75]],
-        fov: [36, 36, 38, 40, 40], focus: [2.85, 2.95, 3.3, 3.6, 3.7], K: 50 },
+        pos: [[0.5, 1.5, 1.7], [0.5, 1.5, 1.55], [0.5, 1.5, 1.25], [0.5, 1.52, 0.95], [0.5, 1.52, 0.85]],
+        look: [[0.35, 1.32, -1.85], [0.42, 1.3, -1.65], [0.55, 1.3, -1.4], [0.62, 1.3, -1.2], [0.62, 1.3, -1.15]],
+        fov: [38, 38, 42, 46, 46], focus: [3.6, 3.4, 3.0, 2.7, 2.6], K: 50 },
     ],
     labels: [
       ['8 PM TO 4 AM', { at: [-0.9, 2.45, -2.2], from: W.everyNight - 0.05, to: W.welders - 0.2, size: 0.045 }],
-      ['TOLD: "STRENGTHENING"', { at: [BOX.x + 0.2, 2.0, BOX.z + 0.6], from: W.only, to: CUT.s7 - 0.05, size: 0.04 }],
+      ['TOLD: "STRENGTHENING"', { at: [BOX.x + 0.2, 1.7, BOX.z + 0.6], from: W.only, to: CUT.s7 - 0.05, size: 0.04 }],
     ],
     update(t) {
       const night = t < CUT.s6;

@@ -93,14 +93,14 @@ export function buildPress() {
   for (const x of [-5.5, 2.4, 5.5]) { const p = F.pendant({ drop: 2.2, r: 0.26 }); p.position.set(x, 6.4, 1.2); g.add(p); }
   for (const x of [-5.5, 2.4, 5.5]) { const L = new THREE.PointLight('#ffdcae', 3.2, 9, 2); L.position.set(x, 3.9, 1.3); g.add(L); }
   // the big sign on the back wall
-  const sign = M(new THREE.PlaneGeometry(6.4, 1.3), mapped(signTex([{ t: 'WATERLOW & SONS LTD' }, { t: 'PRINTERS  ·  LONDON', size: 0.55 }], { w: 1024, h: 208, bg: '#1d3a5a', fg: '#f2d38a', border: '#f2d38a', pad: 0.1 }), 0.3), { at: [0, 4.5, ZB + 0.07], cast: false });
-  g.add(sign, M(rbox(6.6, 1.5, 0.08, 0.03), brass(0.25), { at: [0, 4.5, ZB + 0.0] }));
+  const sign = M(new THREE.PlaneGeometry(4.6, 0.95), mapped(signTex([{ t: 'WATERLOW & SONS LTD' }, { t: 'PRINTERS  ·  LONDON', size: 0.55 }], { w: 1024, h: 208, bg: '#1d3a5a', fg: '#f2d38a', border: '#f2d38a', pad: 0.1 }), 0.3), { at: [1.3, 4.5, ZB + 0.07], cast: false });
+  g.add(sign, M(rbox(4.8, 1.12, 0.08, 0.03), brass(0.25), { at: [1.3, 4.5, ZB + 0.0] }));
   // ---- the press ----
   const press = printingPress();
   g.add(press);
   timed.push((t) => press.userData.update(t));
   // ---- dressing: paper rolls, the Bank's crates, a trolley of bricks, a workbench, the guillotine, ink drums ----
-  for (const [x, z, y] of [[-6.6, -1.6, 0.32], [-6.6, -0.6, 0.32], [-6.6, -1.1, 0.92]]) g.add(at(paperRoll(), x, y, z));
+  for (const [x, z, y] of [[-6.6, -1.6, 0.32], [-6.6, -0.6, 0.32], [-6.6, -1.1, 0.8]]) g.add(at(paperRoll(), x, y, z));
   for (const [x, z, y, s] of [[5.6, -0.8, 0, 1], [6.3, -0.7, 0, 2], [5.9, -0.75, 0.48, 3], [6.8, 0.3, 0, 4], [4.9, 0.4, 0, 5]]) g.add(at(bankCrate(0.6, s), x, y, z, (s % 2) * 0.2 - 0.1));
   const trolley = new THREE.Group();
   trolley.add(M(rbox(1.2, 0.06, 0.7, 0.01), F.wood(F.OAK, 31), { at: [0, 0.6, 0] }), M(rbox(1.2, 0.04, 0.7, 0.01), F.wood(F.OAK, 32), { at: [0, 0.2, 0] }));
@@ -127,9 +127,9 @@ export function buildPress() {
   notices.position.set(-4.6, 2.4, ZB); g.add(notices);
   g.add(at(F.sideChair({ pad: '#3f5a4c' }), 2.6, 0, -3.8, 0.4), at(F.wasteBasket({ seed: 4 }), -3.2, 0, -3.9, 0));
   // ---- the people ----
-  const cast = makeCast(g);
-  const reis = cast.add('reis', makeStickman(REIS), { at: [-1.35, 0, 2.15], yaw: 0.2, face: 'smug' });
-  const printer = cast.add('printer', makeStickman(PRINTER), { at: [1.5, 0, -0.88], yaw: -0.15, face: 'calm' });
+  const cast = makeCast(g, { ground: () => 0 }) // feet rest on the floor (ground.js);
+  const reis = cast.add('reis', makeStickman(REIS), { at: [0.7, 0, 1.8], yaw: 0, face: 'smug' });
+  const printer = cast.add('printer', makeStickman(PRINTER), { at: [1.5, 0, -1.15], yaw: -0.15, face: 'calm' });
   const feeder = cast.add('feeder', makeStickman(FEEDER), { at: [-2.4, 0, -0.1], yaw: 1.0, face: 'calm' });
   const foreman = cast.add('foreman', makeStickman(FOREMAN), { at: [1.45, 0, 1.75], yaw: -0.25, face: 'think' });
   // Reis: the contract held up (flights 1 and 11)
@@ -137,8 +137,8 @@ export function buildPress() {
   g.add(con);
   cast.attach(con, -10, reis.actor.sockets.handR, CONTRACT_GRIP);
   reis.at(-10).carry({ hand: 'R', carry: [0.3, 0.12, 0.7] });
-  reis.at(0).lookAt([-1.2, 1.7, 6.5], { dur: 0.6 });
-  reis.at(W.fortune - 0.3).lookAt(press.userData.stackTop(W.fortune), { dur: 1.4 }).after(1.3).lookAt([0, 1.7, 7], { dur: 1 });
+  reis.at(0).lookAt([1.2, 1.9, 6.5], { dur: 0.6 });
+  reis.at(W.fortune - 0.3).nod(1); // (the stack is behind him: he thumbs back at it on "money" and keeps his face to us)
   reis.at(W.money0 - 0.2).point(press.userData.stackTop(W.money0), { hand: 'L', hold: 0.6 });
   reis.at(CUT.s11).lookAt([1.6, 1.5, 6], { dur: 1.2 }).face('smug');
   reis.at(W.paperwork - 0.35).turnTo(0.2, { dur: 0.3 }).lookAt([-0.4, 1.6, 7], { dur: 1.2 });
@@ -172,31 +172,33 @@ export function buildPress() {
 
   const top = press.userData.stackTop;
   const shots = [
-    // ONE flight: on Reis and the contract, then right along the running press to the stack of new notes
+    // ONE push down one line of sight (no pan, no cut): Reis and the contract near, the press and its stack of new notes
+    // behind him; the camera looks down over his hat, lands on the contract, then on the stack ("money"). Depth plan:
+    // near Reis (z 3.4), middle the printer, far the stack (z 0). REIS stands in the line of the lens, not beside it.
     { name: 'press: the forged contract, and real money pouring out', from: CUT.s1, to: CUT.s2, in: 'cut', mood: HALL, shadow: 7,
-      T: [CUT.s1, W.contract + 0.4, W.fortune, CUT.s2],
-      pos: [[-1.2, 1.9, 7.4], [-0.9, 2.1, 7.1], [0.6, 3.5, 5.8], [3.2, 2.7, 4.4]],
-      look: [[-1.4, 1.2, 1.6], [-1.2, 1.2, 1.5], [0.4, 1.3, 0.1], [1.35, 0.95, 0.0]],
-      fov: [34, 34, 36, 34], focus: [5.5, 5.4, 6.0, 5.6], K: [50, 50, 60, 55], band: 0.04 },
-    // ONE flight: the foreman with a printed sheet, then up to the sign
-    { name: 'press: 500-escudo notes, printed in London by Waterlow and Sons', from: CUT.s3, to: CUT.s4, in: 'whip', dir: 1, mood: HALL, shadow: 8,
+      T: [CUT.s1, W.contract + 0.4, W.money0 + 0.2, CUT.s2],
+      pos: [[1.0, 2.5, 9.6], [1.0, 2.3, 8.0], [1.0, 2.15, 6.6], [1.0, 2.1, 6.3]],
+      look: [[1.0, 1.4, 1.0], [1.0, 1.4, 1.0], [1.0, 1.4, 1.0], [1.0, 1.4, 1.0]],
+      fov: [38, 36, 36, 36], focus: [8.0, 6.4, 4.9, 4.6], K: [50, 50, 50, 50], pace: 'push', band: 0.05 },
+    // ONE push: the foreman with a printed sheet near, the WATERLOW sign far above him on the back wall
+    { name: 'press: 500-escudo notes, printed in London by Waterlow and Sons', from: CUT.s3, to: CUT.s4, in: 'cut', mood: HALL, shadow: 8,
       T: [CUT.s3, W.five + 0.3, W.printed, W.waterlow, CUT.s4],
-      pos: [[4.2, 1.8, 6.4], [3.4, 1.85, 6.0], [1.6, 2.6, 7.6], [-0.6, 3.2, 8.4], [-0.9, 3.3, 8.2]],
-      look: [[1.5, 1.25, 1.6], [1.4, 1.3, 1.6], [0.6, 2.2, -1.0], [-0.2, 3.9, -4.6], [-0.2, 4.0, -4.8]],
-      fov: [34, 32, 36, 38, 38], focus: [5.4, 4.8, 7.0, 12.6, 12.8], K: [50, 50, 60, 80, 80], band: 0.05 },
-    // ONE flight: from the stack of notes back to Reis and the contract
-    { name: 'press: the money was real, only the paperwork was fake', from: CUT.s11, to: CUT.end, in: 'flash', mood: HALL, shadow: 7,
+      pos: [[1.3, 1.8, 11.0], [1.3, 1.8, 10.2], [1.3, 1.85, 9.4], [1.3, 1.9, 8.4], [1.3, 1.9, 8.0]],
+      look: [[1.3, 2.7, -0.6], [1.3, 2.7, -0.6], [1.3, 2.7, -0.6], [1.3, 2.8, -0.6], [1.3, 2.8, -0.6]],
+      fov: [42, 42, 42, 42, 42], focus: [9.2, 8.4, 7.6, 13.4, 13.0], K: [50, 50, 55, 70, 70], pace: 'push', band: 0.05 },
+    // ONE push: the same line as the hook, the stack (REAL) behind Reis's contract (FAKE); focus racks near on "paperwork"
+    { name: 'press: the money was real, only the paperwork was fake', from: CUT.s11, to: CUT.end, in: 'cut', mood: HALL, shadow: 7,
       T: [CUT.s11, W.real3 + 0.3, W.paperwork, CUT.end],
-      pos: [[3.2, 2.7, 4.4], [3.0, 3.0, 4.9], [-0.6, 2.1, 7.2], [-1.0, 2.0, 7.4]],
-      look: [[1.35, 0.95, 0.0], [0.9, 1.1, 0.2], [-1.2, 1.2, 1.6], [-1.3, 1.2, 1.7]],
-      fov: [32, 34, 34, 33], focus: [4.8, 5.4, 5.6, 5.5], K: [55, 60, 50, 50], band: 0.04 },
+      pos: [[1.0, 2.4, 9.4], [1.0, 2.3, 8.2], [1.0, 2.15, 6.8], [1.0, 2.1, 6.5]],
+      look: [[1.0, 1.4, 1.0], [1.0, 1.4, 1.0], [1.0, 1.4, 1.0], [1.0, 1.4, 1.0]],
+      fov: [38, 36, 36, 36], focus: [9.0, 8.6, 5.0, 4.8], K: [50, 50, 50, 50], pace: 'push', band: 0.05 },
   ];
   const labels = [
     ['FORGED', { at: () => local(g, con, [0.5, 0.3, 0.1]), from: W.contract + 0.1, to: W.fortune - 0.2, icon: 'x', rim: '#ff6b5a', size: 0.05 }],
     ['REAL MONEY', { at: (t) => top(t).map((v, i) => v + [0, 0.5, 0][i]), from: W.real0 - 0.05, to: CUT.s2 - 0.05, icon: 'tick', size: 0.05 }],
     ['500 ESCUDOS', { at: [1.15, 2.0, 2.2], from: W.five, to: W.printed + 0.2, size: 0.055 }],
     ['REAL', { at: (t) => top(t).map((v, i) => v + [0, 0.5, 0][i]), from: W.real3 - 0.1, to: W.only, icon: 'tick', size: 0.06 }],
-    ['FAKE', { at: () => local(g, con, [0.5, 0.3, 0.1]), from: W.paperwork - 0.05, to: CUT.end, icon: 'x', rim: '#ff6b5a', size: 0.06 }],
+    ['FAKE', { at: () => local(g, con, [0.1, 0.55, 0.12]), from: W.paperwork - 0.05, to: CUT.end, icon: 'x', rim: '#ff6b5a', size: 0.06 }],
   ];
   return {
     g, cast, shots, labels,

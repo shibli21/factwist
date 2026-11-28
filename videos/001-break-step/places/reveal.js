@@ -1,7 +1,7 @@
 // 001 place: the REVEAL. A dark showroom with two toys that show the mechanism:
-//   37.12-43.4  a glowing x-ray model of the bridge sways at its own beat, kept by a metronome beside it; gold
+//   39.63-46.3  a glowing x-ray model of the bridge sways at its own beat, kept by a metronome beside it; gold
 //               boot prints land on the deck on each down-swing and the sway grows
-//   43.4-49.31  a swing: the young soldier gives a child four small pushes, each exactly as the seat comes back,
+//   46.3-52.65  a swing: the young soldier gives a child four small pushes, each exactly as the seat comes back,
 //               and the swing goes higher and higher
 // Everything is a pure function of t.
 import * as THREE from 'three';
@@ -24,15 +24,15 @@ const STAGE = {
   haze: '#0b1024', hazeD: 0.012, charTint: '#e6ecff', charShadow: [0.62, 0.64, 0.8],
   bloom: 0.95, exposure: 1.0, sat: 1.08,
 };
-const TB = 0.62, TB0 = 37.0; // the model's beat: one full sway every 0.62 s
+const TB = 0.62, TB0 = 39.51; // the model's beat: one full sway every 0.62 s
 const sway = (t) => Math.sin((2 * Math.PI * (t - TB0)) / TB);
 const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const ampB = (t) => 0.035 + 0.3 * smooth((t - W.steps) / 2.4);
 // down-swings from "steps" on: a boot print lands on each
 const LANDS = [];
-for (let k = 0; ; k++) { const tk = TB0 + TB * (k + 0.75); if (tk > 43.6) break; if (tk >= W.steps - 0.05) LANDS.push(tk); }
+for (let k = 0; ; k++) { const tk = TB0 + TB * (k + 0.75); if (tk > 46.56) break; if (tk >= W.steps - 0.05) LANDS.push(tk); }
 // the swing: four pushes, one each time the seat comes back to the pusher
-const TS = 1.6, PUSH = [43.9, 45.5, 47.1, 48.7], ROPE = 1.8, PIVOT = [8, 2.35, 0];
+const TS = 1.7, PUSH = [46.87, 48.57, 50.27, 51.97], ROPE = 1.8, PIVOT = [0, 2.35, -4.5]; // the swing stands behind the model, on the lens line
 const ampS = (t) => 0.06 + PUSH.reduce((a, p) => a + 0.1 * smooth((t - p) / 0.55), 0);
 export const swingAngle = (t) => -ampS(t) * Math.cos((2 * Math.PI * (t - PUSH[0])) / TS);
 
@@ -44,7 +44,7 @@ export function buildReveal() {
     c.fillStyle = '#1a2450'; c.fillRect(0, 0, w, h);
     c.strokeStyle = 'rgba(140,180,240,0.5)'; c.lineWidth = 3; c.strokeRect(0, 0, w, h);
   }, { repeat: [60, 30] }), roughness: 0.22, metalness: 0.35 }), { rot: [-Math.PI / 2, 0, 0], at: [4, 0, 0], cast: false }));
-  g.add(M(new THREE.PlaneGeometry(120, 30), matte('#0b1024', 1), { at: [4, 15, -9], cast: false }));
+  g.add(M(new THREE.PlaneGeometry(120, 30), matte('#0b1024', 1), { at: [0, 15, -13], cast: false }));
 
   // ================= the model bridge on its plinth =================
   const navy = paint('#22346a', { roughness: 0.2 });
@@ -108,7 +108,7 @@ export function buildReveal() {
 
   // ================= the metronome, keeping the bridge's beat =================
   const met = new THREE.Group();
-  at(met, -4.7, 0, 1.3, 0.35);
+  at(met, -0.35, 0, 5.8, 0.15); // in front of the model, on the lens line: the camera passes over it
   g.add(met);
   met.add(M(lathe([[0.42, 0], [0.42, 0.08], [0.36, 0.12], [0.16, 1.25], [0.07, 1.32], [0, 1.34]], 4), paint('#c23f37', { roughness: 0.25 }), { rot: [0, Math.PI / 4, 0], scale: [1, 1, 0.55] }));
   met.add(M(new THREE.PlaneGeometry(0.22, 0.85), mapped(canvasTex(64, 256, (c, w, h) => {
@@ -123,17 +123,17 @@ export function buildReveal() {
 
   // ================= the swing =================
   const red = paint('#c23f37', { roughness: 0.25 });
-  g.add(M(new THREE.CircleGeometry(2.6, 48), paint('#3f8a4a', { roughness: 0.35 }), { at: [PIVOT[0], 0.01, 0], rot: [-Math.PI / 2, 0, 0], cast: false }));
-  g.add(M(new THREE.TorusGeometry(2.6, 0.04, 8, 64), brass(0.2), { at: [PIVOT[0], 0.02, 0], rot: [-Math.PI / 2, 0, 0] }));
+  g.add(M(new THREE.CircleGeometry(2.6, 48), paint('#3f8a4a', { roughness: 0.35 }), { at: [PIVOT[0], 0.01, PIVOT[2]], rot: [-Math.PI / 2, 0, 0], cast: false }));
+  g.add(M(new THREE.TorusGeometry(2.6, 0.04, 8, 64), brass(0.2), { at: [PIVOT[0], 0.02, PIVOT[2]], rot: [-Math.PI / 2, 0, 0] }));
   // the swing now hangs from a top bar along x and swings toward the camera (+z); the A-frames stand left and right
   for (const x of [-1.05, 1.05]) for (const s of [-1, 1]) {
-    const a = [PIVOT[0] + x, 0, s * 1.0], b = [PIVOT[0] + x, PIVOT[1] + 0.05, 0];
+    const a = [PIVOT[0] + x, 0, PIVOT[2] + s * 1.0], b = [PIVOT[0] + x, PIVOT[1] + 0.05, PIVOT[2]];
     const m = M(cyl(0.06, 1, 10), red);
     setRod(m, a, b, 1); m.scale.set(1, Math.hypot(1.0, PIVOT[1] + 0.05), 1);
     g.add(m, M(new THREE.SphereGeometry(0.08, 10, 8), brass(0.2), { at: a }));
   }
-  g.add(M(cyl(0.065, 2.3, 12), red, { at: [PIVOT[0], PIVOT[1] + 0.05, 0], rot: [0, 0, Math.PI / 2] }));
-  for (const x of [-1.16, 1.16]) g.add(M(new THREE.SphereGeometry(0.09, 12, 8), brass(0.18), { at: [PIVOT[0] + x, PIVOT[1] + 0.05, 0] }));
+  g.add(M(cyl(0.065, 2.3, 12), red, { at: [PIVOT[0], PIVOT[1] + 0.05, PIVOT[2]], rot: [0, 0, Math.PI / 2] }));
+  for (const x of [-1.16, 1.16]) g.add(M(new THREE.SphereGeometry(0.09, 12, 8), brass(0.18), { at: [PIVOT[0] + x, PIVOT[1] + 0.05, PIVOT[2]] }));
   const swing = new THREE.Group();
   swing.position.set(...PIVOT);
   g.add(swing);
@@ -149,13 +149,13 @@ export function buildReveal() {
   const child = cast.add('child', childA, { at: [0, -ROPE + 0.03 - 0.28, 0], yaw: 0, face: 'happy' });
   child.at(-10).sit({ seat: 0.28, feet: 0.5 });
   child.at(-10).reach([0.26, -ROPE + 0.42, 0], { hand: 'L', in: 0.01 }).reach([-0.26, -ROPE + 0.42, 0], { hand: 'R', in: 0.01 });
-  child.at(46.6).face('laugh', 0.9);
-  child.at(48.9).face('laugh');
+  child.at(49.75).face('laugh', 0.9);
+  child.at(52.21).face('laugh');
   // the young soldier pushes, each time the seat comes back to him
-  const pusher = cast.add('pusher', makeStickman({ ...RIFLE, hairColor: '#6a4428' }), { at: [PIVOT[0] + 0.05, 0, -1.02], yaw: 0, face: 'calm' });
-  const seatBack = (t) => { const a = swingAngle(t); return [PIVOT[0], PIVOT[1] - ROPE * Math.cos(a) + 0.22, ROPE * Math.sin(a) - 0.17]; };
+  const pusher = cast.add('pusher', makeStickman({ ...RIFLE, hairColor: '#6a4428' }), { at: [PIVOT[0] + 0.05, 0, PIVOT[2] - 1.02], yaw: 0, face: 'calm' });
+  const seatBack = (t) => { const a = swingAngle(t); return [PIVOT[0], PIVOT[1] - ROPE * Math.cos(a) + 0.22, PIVOT[2] + ROPE * Math.sin(a) - 0.17]; };
   PUSH.forEach((p, i) => pusher.at(p - 0.36).tap(seatBack, [p], { hand: i % 2 ? 'L' : 'R', lift: 0.08, after: 0.18 }));
-  pusher.at(43.3).lookAt(childA.head, { dur: 6.5 });
+  pusher.at(46.23).lookAt(childA.head, { dur: 7.0 });
   pusher.at(W.tiny).face('smug', 1.2);
   pusher.at(W.added).face('happy');
   const stars = glint(PUSH.map((p) => ({ at: () => seatBack(p), size: 0.45, t0: p - 0.02, dur: 0.28, color: '#ffe2a6' })));
@@ -163,17 +163,19 @@ export function buildReveal() {
 
   const shots = [
     { name: 'reveal: the bridge has a beat; steps on the beat; pushing a swing', from: CUT.s4, to: CUT.s5, in: 'flash', mood: STAGE, shadow: 12, hazeD: 0.012,
-      T: [CUT.s4, W.beat, 40.2, 41.6, 42.9, 44.0, 45.6, 47.3, W.added, CUT.s5],
-      pos: [[-7.2, 3.2, 6.0], [-6.5, 2.0, 3.9], [-6.6, 2.6, 4.6], [-4.6, 2.4, 3.4], [-3.0, 2.6, 3.6], [9.4, 1.7, 4.6], [9.6, 1.55, 4.3], [9.5, 1.8, 4.5], [9.4, 2.4, 5.3], [9.3, 2.6, 5.6]],
-      look: [[0, 1.3, 0], [-4.6, 1.0, 1.3], [-1.0, 1.25, 0], [0, 1.1, 0], [1.0, 1.1, 0], [7.9, 1.1, 0], [7.8, 1.05, 0], [8.05, 1.1, 0.1], [8.1, 1.3, 0.1], [8.1, 1.4, 0.1]],
-      fov: [36, 32, 34, 33, 33, 33, 32, 32, 33, 34], focus: [9.7, 3.4, 7.0, 5.9, 5.4, 4.9, 4.9, 5.1, 5.8, 6.1], K: 55, band: 0.06 },
+      // one push down the lens line (z): the metronome near, the model in the middle, the swing far behind it; the camera
+      // lifts over the model (it is low in the middle) and goes on toward the swing, which it lands on with the pushes
+      T: [CUT.s4, W.beat, W.sway, W.steps, 46.34, W.tiny, W.exactly, W.added, CUT.s5],
+      pos: [[0.6, 2.4, 12.5], [0.2, 1.95, 8.6], [0.1, 1.9, 7.0], [0.0, 1.95, 5.2], [0.0, 2.5, 2.6], [4.6, 1.9, 0.6], [5.0, 1.75, 0.2], [5.2, 1.7, 0.0], [5.2, 1.7, -0.1]], // from 46.3 the camera swings out over the model's end to a three-quarter side view of the swing: the child and the pusher in profile, the arc readable
+      look: [[0, 1.2, 0.3], [-0.1, 1.1, 3.0], [0, 1.25, 0.3], [0, 1.35, 0.2], [0, 1.2, -3.5], [0, 1.15, -4.6], [0, 1.2, -4.6], [0, 1.3, -4.6], [0, 1.35, -4.6]],
+      fov: [34, 30, 30, 30, 32, 28, 28, 28, 28], focus: [12.7, 5.6, 7.0, 5.0, 7.0, 6.9, 6.8, 6.8, 6.8], K: 55, band: 0.06, pace: 'push' },
   ];
   const labels = [
-    ['ITS BEAT', { at: [-4.1, 1.75, 1.1], from: W.beat, to: 40.3, size: 0.06, icon: 'dot', rim: '#59d8ff' }],
-    ['STEPS ON THE BEAT', { at: [0.2, 2.45, 0.3], from: W.landed, to: 43.5, size: 0.05, rim: '#ffc34a' }],
-    ['TINY PUSH', { at: [7.75, 1.8, -0.4], from: W.tiny - 0.1, to: 46.9, size: 0.055, rim: '#ffc34a' }],
-    ['RIGHT MOMENT', { at: [8.0, 2.2, 0.0], from: W.exactly, to: 48.6, size: 0.055, icon: 'tick' }],
-    ['ALL ADDED UP', { at: [8.2, 2.45, 0.3], from: W.added, to: CUT.s5 - 0.05, size: 0.06, icon: 'tri', rim: '#ffc34a' }],
+    ['ITS BEAT', { at: [0.15, 1.75, 5.8], from: W.beat, to: 42.9, size: 0.06, icon: 'dot', rim: '#59d8ff' }],
+    ['STEPS ON THE BEAT', { at: [0.2, 2.45, 0.3], from: W.landed, to: 46.5, size: 0.05, rim: '#ffc34a' }],
+    ['TINY PUSH', { at: [-0.3, 1.85, -4.9], from: W.tiny - 0.1, to: 49.9, size: 0.055, rim: '#ffc34a' }],
+    ['RIGHT MOMENT', { at: [0.1, 2.3, -4.5], from: W.exactly, to: 51.7, size: 0.055, icon: 'tick' }],
+    ['ALL ADDED UP', { at: [0.3, 2.65, -4.2], from: W.added, to: CUT.s5 - 0.05, size: 0.06, icon: 'tri', rim: '#ffc34a' }],
   ];
   return {
     g, cast, shots, labels,

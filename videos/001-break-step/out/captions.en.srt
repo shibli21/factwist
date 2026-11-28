@@ -1,99 +1,99 @@
 1
-00:00:00,000 --> 00:00:04,310
+00:00:00,000 --> 00:00:04,410
 The British Army ordered its soldiers to stop marching in step, but only on bridges.
 
 2
-00:00:04,380 --> 00:00:08,450
+00:00:04,560 --> 00:00:09,210
 You see, in 1831, about seventy soldiers were marching back to their barracks near Manchester.
 
 3
-00:00:08,720 --> 00:00:13,210
+00:00:09,380 --> 00:00:14,370
 In front of them hung the Broughton Suspension Bridge, an iron chain bridge over the River Irwell.
 
 4
-00:00:12,960 --> 00:00:15,490
+00:00:14,120 --> 00:00:17,070
 They formed rows of four, and marched on in perfect step.
 
 5
-00:00:15,640 --> 00:00:17,670
+00:00:17,060 --> 00:00:19,250
 Halfway across, the deck began to bounce.
 
 6
-00:00:17,820 --> 00:00:19,890
+00:00:19,000 --> 00:00:21,350
 Up and down, in time with their boots.
 
 7
-00:00:20,120 --> 00:00:21,790
+00:00:21,560 --> 00:00:23,530
 A nervous young soldier wanted to break step.
 
 8
-00:00:21,860 --> 00:00:22,970
+00:00:23,600 --> 00:00:24,730
 The others laughed at him.
 
 9
-00:00:22,880 --> 00:00:24,210
+00:00:24,680 --> 00:00:25,990
 It's a bridge, they said.
 
 10
-00:00:24,140 --> 00:00:25,290
+00:00:26,120 --> 00:00:27,190
 It's built to hold us.
 
 11
-00:00:25,420 --> 00:00:27,530
+00:00:27,200 --> 00:00:29,250
 Some started whistling a tune to match the rhythm.
 
 12
-00:00:27,660 --> 00:00:28,590
+00:00:29,000 --> 00:00:30,270
 The bouncing grew.
 
 13
-00:00:28,340 --> 00:00:30,370
+00:00:30,460 --> 00:00:32,330
 With every step, the deck swung higher.
 
 14
-00:00:30,640 --> 00:00:31,870
+00:00:32,540 --> 00:00:34,050
 The young soldier grabbed the chain.
 
 15
-00:00:32,100 --> 00:00:34,550
+00:00:34,120 --> 00:00:36,990
 Then, with a loud crack, one iron bolt snapped.
 
 16
-00:00:34,740 --> 00:00:37,270
+00:00:37,160 --> 00:00:39,830
 The far end of the deck dropped into the river, men and all.
 
 17
-00:00:37,220 --> 00:00:37,990
+00:00:39,580 --> 00:00:40,330
 Here is why.
 
 18
-00:00:38,280 --> 00:00:40,890
+00:00:40,280 --> 00:00:43,250
 Every bridge has a beat, a speed it likes to sway at.
 
 19
-00:00:40,980 --> 00:00:44,770
+00:00:43,220 --> 00:00:47,790
 The soldiers' steps landed on that beat, again and again, like pushing a child on a swing.
 
 20
-00:00:45,020 --> 00:00:46,110
+00:00:47,820 --> 00:00:49,010
 Each push was tiny.
 
 21
-00:00:46,140 --> 00:00:49,470
+00:00:48,940 --> 00:00:52,670
 But every push arrived at exactly the right moment, so they all added up.
 
 22
-00:00:49,400 --> 00:00:50,590
+00:00:52,720 --> 00:00:53,930
 Amazingly, nobody died.
 
 23
-00:00:50,540 --> 00:00:51,890
+00:00:53,980 --> 00:00:55,370
 And the army made a new rule.
 
 24
-00:00:52,020 --> 00:00:53,570
+00:00:55,120 --> 00:00:57,150
 On a bridge, never march in step.
 
 25
-00:00:53,540 --> 00:00:55,170
+00:00:57,140 --> 00:00:58,930
 Walk badly, and the bridge stays up.

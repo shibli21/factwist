@@ -6,21 +6,21 @@ The folder is named `license-plate-null` after the backlog card; the script tell
 
 Status: narrated and retimed (W and CUT from the rebuilt take; "His" and the cut after it measured on the waveform, see `REAL_FIX` in `wordmap.py`). Narrated (Fenrir style, one request, made by the orchestrator): 51.3 s from first word to last, about 254 wpm, well above the 215 to 220 house pace; video 52.57 s (1577 frames; the orchestrator rebuilt voiceover.wav from the same raw take with an earlier cut, so every word is about 0.4 s later than in the first build). The picture was first built on estimated times (218 wpm) and retimed to the take with `python videos/016-license-plate-null/wordmap.py --real`, which aligns the script with the transcript in `sentence_times.json` (the transcriber writes "2 ,500" for "two thousand five hundred" and "take it at" for "ticketed"; those words are spread over the time of the tokens they stand against). The transcript otherwise matches the script except: "license" (spelling), "Barber" (Barbour, a transcriber spelling), "side" (sighed), and **"his new plate said" where the script has "plates"**: nobody has listened to check whether Gemini dropped the s.
 
-## Beats (real times from `sentence_times.json`)
+## Beats (real times from `sentence_times.json`, house-pace take, 58.8 s of speech, 59.3 s video)
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 3.64 | He asked California for a licence plate that said NO PLATE, and got it. | 1 house: close on the plate, out to Barbour |
-| Setup | 3.80 to 8.52 | You see, in the spring of 1979, Robert Barbour of Los Angeles wanted a special plate for his Datsun. | 2 DMV: he walks in |
-| The odd act | 8.78 to 14.14 | He asked for SAILING, or BOATING. No third choice, so he wrote, NO PLATE. And that is exactly what his new plates said. | 2 DMV: the form, the new plates |
-| False alarm | 14.34 to 21.86 | Four weeks later, a court in San Francisco wrote to him. An unpaid parking ticket. He had never parked there. Then dozens more arrived. Then hundreds, from all over the state. | 3 house: the mailbox |
-| Mockery | 22.10 to 24.08 | He wrote to the DMV. Their answer? Just change your plates. | 4 DMV: the clerk shrugs |
-| Doubling down | 24.32 to 29.18 | He refused. He liked them. A stranger in a crosswalk even pounded on his car. Either they're plates or they're not plates! | 5 street: the crosswalk |
-| Disaster / payoff | 29.18 to 35.96 | In six or seven months, about two thousand five hundred notices landed in his mailbox. For cars he had never seen. He answered every one with a form letter. | 6 house: the mountain of notices |
-| Reveal, part 1 | 36.22 to 40.30 | Here is why. When police ticketed a car with no plate, they wrote two words in the plate box. No plate. | 7 street: the officer and the ticket |
-| Reveal, part 2 | 40.46 to 44.56 | When the fine went unpaid, the computer searched for NO PLATE, and found exactly one car. His. | 8 reveal: the computer |
-| Aftermath | 44.62 to 49.68 | About two years in, the DMV told police to write NONE instead. A court official sighed. Let's hope nobody asks for NONE. | 9 court |
-| Last line | 49.98 to 51.76 | Barbour kept his plates. The DMV changed instead. | 10 house |
+| Hook | 0.00 to 4.12 | He asked California for a licence plate that said NO PLATE, and got it. | 1 house: close on the plate, out to Barbour |
+| Setup | 4.32 to 9.66 | You see, in the spring of 1979, Robert Barbour of Los Angeles wanted a special plate for his Datsun. | 2 DMV: he walks in |
+| The odd act | 9.92 to 16.02 | He asked for SAILING, or BOATING. No third choice, so he wrote, NO PLATE. And that is exactly what his new plates said. | 2 DMV: the form, the new plates |
+| False alarm | 16.24 to 24.76 | Four weeks later, a court in San Francisco wrote to him. An unpaid parking ticket. He had never parked there. Then dozens more arrived. Then hundreds, from all over the state. | 3 house: the mailbox |
+| Mockery | 25.00 to 27.30 | He wrote to the DMV. Their answer? Just change your plates. | 4 DMV: the clerk shrugs |
+| Doubling down | 27.56 to 33.06 | He refused. He liked them. A stranger in a crosswalk even pounded on his car. Either they're plates or they're not plates! | 5 street: the crosswalk |
+| Disaster / payoff | 33.46 to 40.74 | In six or seven months, about two thousand five hundred notices landed in his mailbox. For cars he had never seen. He answered every one with a form letter. | 6 house: the mountain of notices |
+| Reveal, part 1 | 41.02 to 45.68 | Here is why. When police ticketed a car with no plate, they wrote two words in the plate box. No plate. | 7 street: the officer and the ticket |
+| Reveal, part 2 | 45.84 to 50.06 | When the fine went unpaid, the computer searched for NO PLATE, and found exactly one car. His. | 8 reveal: the computer |
+| Aftermath | 50.26 to 56.30 | About two years in, the DMV told police to write NONE instead. A court official sighed. Let's hope nobody asks for NONE. | 9 court |
+| Last line | 56.30 to 58.78 | Barbour kept his plates. The DMV changed instead. | 10 house |
 
 ## Rulebook check
 
@@ -143,3 +143,18 @@ Checked 2026-11-26 (`facts.md`). The primary source is the Los Angeles Times int
 - **Dressing:** SAN FRANCISCO MUNICIPAL COURT / TRAFFIC DIVISION sign, corkboard with pinned notices, flag, clock, panelling, two sash windows over the city, pendant lamps, desk with lamp, phone, trays, paper stacks, stamp and cup, swivel chair, filing cabinets, a mail cart of sacks, a bench, coat stand, plant, rug, waste basket.
 - **Light:** low sun through the side windows (`COURT_MOOD`).
 - **Labels:** `2 YEARS IN`, `WRITE "NONE"`.
+
+
+## Finish pass (2026-11-28): the camera, joins and decisions
+
+- Every flight is now `pace: 'push'` with its look held on one heading (re-staged with the Ricks Clips rules); no CUT key and no cut inside any place visit (10 visits, 10 flights).
+- Joins: whip only where the place and time jump (s3 "four weeks later", s5 street, s10 last line); hard cuts at s2, s4, s6, s7, s9; ONE white flash, at s8 (the mechanism reveal). Swishes only on the three whips; the flash is silent.
+- DMV (flight 2): one push from behind the counter, Barbour now walks in down the lens line (starts at x 1.5), the form faces the camera, ends on him holding the plate.
+- Crosswalk (5): the Datsun crosses the still frame from the left, the camera pushes in on the stranger and bonnet.
+- Mountain (6): one push on the line mailbox, heap, porch table: crane up over the growing heap, down the same line to the typist. Flightcheck still says SLIDE/PAN (0.39) for this flight; deliberate, the crane's vertical travel.
+- Officer (7): one push down the sidewalk side onto the glass; no flag.
+- Reveal (8): the ticket stands left (x -1.2), the cars moved behind the cabinets (rows at z -3.2 to -5.5, the Datsun last, at the far end of the line); camera pushes, cranes over the computer, lands on the Datsun. Flagged TURN (peak at about 46.7 s, the ticket sliding into the computer) and SLIDE: deliberate, a short follow of the sliding ticket.
+- Court (9): one push down the room: bulletin, then the official behind it. Flagged PAN only because its small sideways drift is above the 0.1 median; the move is a straight push.
+- Spatialcheck: remaining findings are held or animated props (pen, stamp, ticket, hanging sign, letters in flight, the carrier's and clerk's few-cm foot offsets); none is a resting prop in the air.
+- Place cards above still describe the places; the flights are as listed here.
+- Narration problems from `wordcheck.py` (the take is locked, nothing remade): "Barbour" heard as "Barber" and "bar were" (spelling), "plates" heard as "plate" (word 54), "them" heard as "him" (word 102), "ticketed" as "take it at", "sighed" as "side". Nobody has listened to check any of them.

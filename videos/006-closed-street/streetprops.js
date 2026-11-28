@@ -225,7 +225,9 @@ export function stall(label = 'RECYCLE', color = '#2f8a4c', seed = 1) {
 }
 // A balloon on a string, tied at y = 0 (for a stall or a hand).
 export function balloon(color = '#e2622c', len = 1.4) {
-  return G(M(new THREE.SphereGeometry(0.22, 16, 12), paint(color, { roughness: 0.15 }), { at: [0, len + 0.24, 0], scale: [1, 1.15, 1] }), M(cyl(0.004, len, 4), matte('#e9e1cd', 0.5), { at: [0, len / 2, 0], cast: false }));
+  const b = G(M(new THREE.SphereGeometry(0.22, 16, 12), paint(color, { roughness: 0.15 }), { at: [0, len + 0.24, 0], scale: [1, 1.15, 1] }), M(cyl(0.004, len, 4), matte('#e9e1cd', 0.5), { at: [0, len / 2, 0], cast: false }));
+  b.userData.floats = true; // held up by its gas, on a string
+  return b;
 }
 // Rooftop water tower: a wooden tank with steel hoops and a cone roof on a steel stand.
 export function waterTower(r = 2.2, h = 4) {

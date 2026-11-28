@@ -1,0 +1,247 @@
+{
+  "video": "016-license-plate-null",
+  "round": 1,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 123,
+  "attempt": 1,
+  "audio_notes": "Lively, well-paced narration, but \"Barbour\" is mispronounced as \"Barber\"/\"Bar-wer\" at 6.0 s and 56.3 s. Suspense music bed stays audible throughout and fades at the end. SFX (screwdriver, pen, spills, pounding, typewriter, stamp, scan, sigh) land well.",
+  "flights": [
+    {
+      "enhancements": [
+        "Remove scattered grey rubble chunks from the concrete driveway so the toy-world surface reads cleanly.",
+        "Add a subtle metallic socket/screwdriver glint and a faint bird-chirp ambience to sell the sunny suburban morning."
+      ],
+      "flight": "s1",
+      "note": "Strong, readable hook on the NO PLATE plate and Barbour's three-turn screw action, though odd grey rubble chunks clutter the driveway.",
+      "scene_prompt": "Start tight on the rear of the orange Datsun in the sunny driveway, framing the DATSUN badge and yellow-on-black CALIFORNIA NO PLATE plate in the upper-middle third above the 69% caption zone. On 0.0-1.5 s, Barbour kneels on the left turning a red-handled screwdriver three times with metallic clicks; pull back and slightly up from 1.5 to 3.8 s as he stands, puts hands on hips, and nods on \"and got it.\" Stage lawn tufts, hedges, and the house facade behind in golden late sun on a clean concrete driveway without rubble chunks.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Bring the mustard-suit clerk into a clear two-shot over the counter so she points at the form and hands over the plate face-on.",
+        "Add a faint ambient DMV murmur and rubber-stamp thud in the background."
+      ],
+      "flight": "s2",
+      "note": "Good entrance and Datsun visible outside, but the handwritten form choices are unreadable, the clerk is only a back-of-head sliver, and captions cover the held plate.",
+      "scene_prompt": "Hard cut from s1 to inside the Los Angeles DMV behind the counter, looking toward the sunny glass doors with the orange Datsun parked outside. Barbour walks in (4.3-8.5 s); place SPRING 1979 and ROBERT BARBOUR pills cleanly below the LOS ANGELES FIELD OFFICE sign. From 9.8 to 13.8 s, dip the camera steep and close over the counter form so SAILING, BOATING, and NO PLATE write legibly in the upper half above captions, with NO 3RD CHOICE pill at top-right. Rise to a clean two-shot (13.8-16.1 s) as the clerk hands him the plate and Barbour holds it at 50% height above the caption line.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a smug raised-eyebrow grin on the mail carrier after tipping the sack on \"hundreds.\"",
+        "Include a subtle paper-flutter sound tail as envelopes settle on the lawn."
+      ],
+      "flight": "s3",
+      "note": "Clear mailbox beat and fun envelope spill, but the mail carrier's feet sink into the ground and the camera holds almost static for the second half.",
+      "scene_prompt": "Whip pan into the blue BARBOUR curbside mailbox. Barbour opens it, reads the notice (SAN FRANCISCO COURT at 17.5 s, UNPAID TICKET at 18.5 s), shakes his head, and breaks into a sweat drop at 20.0 s. As the mail carrier walks up from the left (20.5-24.8 s) with feet planted flush on the sidewalk, gently push/arc right while he tips his sack twice on \"dozens\" and \"hundreds,\" spilling envelopes onto the curb, then smirks toward the camera. Keep golden late-sun shadows and house porch in the background.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Hold the clerk's face sharp from the first frame of the cut and angle the letter slightly toward camera so \"To: DMV\" reads at a glance."
+      ],
+      "flight": "s4",
+      "note": "Quick, effective brush-off beat with a clear shrug, though the whip-pan blur lingers over the clerk's face and the letter at 25.0 s.",
+      "scene_prompt": "Whip pan onto the DMV window 3 counter from the customer side, landing sharp by 25.1 s on Barbour's letter (\"To: the DMV / Re: NO PLATE\") angled slightly up on the counter above the caption zone. The mustard-suit clerk looks down at it, then looks up into camera and shrugs with raised eyebrows on \"Just change your plates\" (26.5-27.4 s). Keep the DMV wall sign, rubber stamp, and window 3 marker crisp behind her.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a faint car brake squeak and tire roll as the Datsun stops at the crosswalk.",
+        "Have Barbour visibly lean forward and smile through the windscreen before the stranger pounds the bonnet."
+      ],
+      "flight": "s5",
+      "note": "The stranger's pounding and shout land well, but Barbour is invisible inside the car and the NO PLATE plate is cut off at the bottom-left during the pounding.",
+      "scene_prompt": "Whip pan to a low three-quarter front-left view of the crosswalk as the orange Datsun rolls to a stop (27.5-28.8 s), with clear windscreen glass so Barbour is clearly seen shaking his head and smiling at the wheel. As the red-shirted stranger steps into the crosswalk (28.8-33.0 s), widen and shift slightly left so both the front NO PLATE plate (with NO PLATE?! pill beside it) and the stranger's fist pounding the bonnet twice stay inside the frame, ending on his angry shouting face.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add soft key-clack and carriage-return bell SFX as Barbour types at the porch table.",
+        "Animate a slight breeze ruffling the top envelopes of the heap."
+      ],
+      "flight": "s6",
+      "note": "Great visual scale on the ticket mountain and smooth flight to the porch typewriter, but the pill labels clip the top/bottom edges and CARS HE NEVER SAW arrives late.",
+      "scene_prompt": "Single white flash into the jammed-open mailbox spilling into a roof-high mountain of parking notices (33.1-37.5 s). Anchor 6 OR 7 MONTHS (34.0 s) and 2,500 NOTICES (35.0 s) cleanly in the upper-middle third (25-35% down) instead of the top edge. As the camera climbs over giant wagon and van notices at 36.0-36.8 s, pop CARS HE NEVER SAW beside them, then sweep down onto Barbour's face and typing hands on the porch (37.5-40.9 s) as he types form letters.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Zoom slightly closer onto the ticket pad as the officer writes NO PLATE before he places it on the windscreen."
+      ],
+      "flight": "s7",
+      "note": "Clear street setup and officer action, but the officer's head is clipped on the left at 44.5-45.0 s and the white flash washes out the ticket at 45.5 s.",
+      "scene_prompt": "Whip pan to the plateless white sedan at an expired parking meter (41.0-42.0 s). The navy-uniformed officer walks up from the left, points at the empty front bracket (NO PLATE ON CAR pill at 43.0 s), and writes in his book while keeping camera 0.5 m further back so his full head and pad stay inside the frame (44.0-45.2 s). Arc smoothly over the bonnet onto the windscreen ticket showing LICENSE NO. NO PLATE (PLATE BOX pill) cleanly without white-flash washout before hard-cutting at 45.86 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a subtle rising synth swell in the music bed during the scan sweep from 47.5 to 49.5 s.",
+        "Keep the 1 MATCH pill 10% lower so it never touches the top edge at 49.5 s."
+      ],
+      "flight": "s8",
+      "note": "Strong, clever x-ray toy showroom reveal that explains the mechanism immediately; only minor label edge proximity and a fast turn at 46.7 s.",
+      "scene_prompt": "Hard cut from s7 into the dark navy showroom facing the giant parking ticket on its stand with NO PLATE glowing in the box; slam the red UNPAID stamp cleanly above the 69% caption zone (46.3 s). Smoothly arc right as the ticket feeds into the beige 1970s computer with spinning reels, then sweep over the 15 toy cars on brass stands as the cyan scan beam passes (SEARCH: NO PLATE bottom-right above captions). Land on the glowing gold ring around the orange Datsun with 1 MATCH clearly below the top edge and HIS beside the car.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Give the officer's bulletin slap a crisp paper-thump and add a subtle office clock tick under the sigh."
+      ],
+      "flight": "s9",
+      "note": "Great court office set and expressive sigh from the official, but the WRITE \"NONE\" pill covers his mouth and chin at 53.0-53.5 s.",
+      "scene_prompt": "Hard cut from s8 to the San Francisco Municipal Court traffic office under the SAN FRANCISCO MUNICIPAL COURT / TRAFFIC DIVISION sign (2 YEARS IN pill at 51.0 s). The officer walks in from the right and lays the DMV bulletin on the desk (51.5 s). Push toward the bald, moustached official and the desk, placing the WRITE \"NONE\" pill over the lower-right bulletin area (not over his face) at 53.0 s, then frame his close-up sigh and sweat-drop reaction cleanly through 56.5 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Clean up the driveway rubble chunks so the final pull-back looks crisp and polished."
+      ],
+      "flight": "s10",
+      "note": "Warm, tidy payoff with Barbour polishing the plate and waving, marred slightly by the driveway rubble and \"Barbour\" mispronunciation.",
+      "scene_prompt": "Whip pan to Barbour kneeling by the rear of his orange Datsun polishing the yellow-on-black NO PLATE plate (56.6-57.6 s) on a clean concrete driveway free of rubble chunks. He stands, beams, and waves as the camera rises smoothly over the driveway, lawn, and house in golden late sun while the music fades in the final second.",
+      "score": 4
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s8",
+      "idea": "Add a subtle rising synth swell in the music bed as the cyan beam scans the x-ray cars to heighten the reveal."
+    },
+    {
+      "flight": "s1",
+      "idea": "Add a tiny reflection of Barbour smiling in the chrome bumper as he finishes tightening the plate."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r1-1",
+      "category": "join",
+      "end_s": 50.8,
+      "fix": "Keep only one white flash (at 33.14 s for the 6-7 months time jump) and replace the white flashes at 4.22 s, 45.86 s, and 50.64 s with hard cuts.",
+      "flight": "all",
+      "previous_id": "",
+      "problem": "Four white flashes appear (at 4.22 s, 33.14 s, 45.86 s, and 50.64 s), exceeding the house limit of at most one white flash.",
+      "severity": "medium",
+      "time_s": 4.22
+    },
+    {
+      "id": "r1-2",
+      "category": "narration",
+      "end_s": 9.66,
+      "fix": "Re-generate the TTS lines at 4.32-9.66 s and 56.30-57.26 s with phonetic spelling so \"Barbour\" is pronounced consistently and clearly.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "\"Barbour\" is mispronounced as \"Barber\" at 6.0 s and swallowed as \"Bar-wer\" at 56.3 s.",
+      "severity": "medium",
+      "time_s": 6
+    },
+    {
+      "id": "r1-3",
+      "category": "story",
+      "end_s": 13.8,
+      "fix": "Dip the camera closer and steeper over the DMV form from 9.8 to 13.8 s so SAILING, BOATING, and NO PLATE fill the upper half above captions, and move NO 3RD CHOICE to top-right.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The handwritten form choices (SAILING, BOATING, NO PLATE) at 10.0-13.5 s are too small and shallow on the counter and are obscured by captions and the NO 3RD CHOICE pill.",
+      "severity": "medium",
+      "time_s": 10
+    },
+    {
+      "id": "r1-4",
+      "category": "captions",
+      "end_s": 15.8,
+      "fix": "Raise Barbour's held plate 15 cm higher (around 50% frame height) from 14.5 to 16.0 s so the yellow NO PLATE text sits above the 69% caption zone.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "Captions (\"what his\", \"said.\") sit directly on top of the yellow NO PLATE text when Barbour holds up the plate at 14.8-15.8 s.",
+      "severity": "low",
+      "time_s": 14.8
+    },
+    {
+      "id": "r1-5",
+      "category": "picture",
+      "end_s": 24.8,
+      "fix": "Raise the mail carrier's ground height by 12 cm from 20.5 to 24.96 s so his feet rest flush on the sidewalk surface.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "The mail carrier's feet sink ~12 cm into the ground/grass at 21.5-24.8 s.",
+      "severity": "medium",
+      "time_s": 21.5
+    },
+    {
+      "id": "r1-6",
+      "category": "story",
+      "end_s": 28.8,
+      "fix": "Start s5 slightly higher and three-quarter front-left (27.48-28.8 s) with reduced windscreen glare so Barbour is clearly visible shaking his head and smiling at the wheel.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "Barbour is not visible inside the Datsun at 27.5-28.8 s, missing his planned head-shake and smile at the wheel.",
+      "severity": "medium",
+      "time_s": 27.5
+    },
+    {
+      "id": "r1-7",
+      "category": "camera",
+      "end_s": 31,
+      "fix": "Widen and shift the framing 0.4 m left from 29.0 to 31.0 s so both the front NO PLATE plate and the stranger's fist pounding the bonnet stay inside the frame.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "The Datsun's front NO PLATE plate is cut off at the bottom-left edge while NO PLATE?! appears and the stranger pounds off-screen at 29.0-31.0 s.",
+      "severity": "medium",
+      "time_s": 29
+    },
+    {
+      "id": "r1-8",
+      "category": "labels",
+      "end_s": 38.5,
+      "fix": "Anchor 6 OR 7 MONTHS (34.0 s) and 2,500 NOTICES (35.0 s) 25-35% down from the top, and trigger CARS HE NEVER SAW at 36.2 s beside the big wagon/van notices.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "6 OR 7 MONTHS and 2,500 NOTICES sit against the top edge, and CARS HE NEVER SAW appears at the bottom edge at 38.0-38.5 s after the camera has passed the big notices.",
+      "severity": "medium",
+      "time_s": 34
+    },
+    {
+      "id": "r1-9",
+      "category": "picture",
+      "end_s": 45.8,
+      "fix": "Keep the camera 0.5 m further back/left from 44.0 to 45.2 s so the officer's full head stays in frame, and replace the 45.86 s white flash with a hard cut so the windscreen ticket stays crisp.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "The officer's head is clipped by the left frame edge at 44.5-45.0 s and the windscreen ticket at 45.5 s is washed out by the white flash.",
+      "severity": "medium",
+      "time_s": 44.5
+    },
+    {
+      "id": "r1-10",
+      "category": "labels",
+      "end_s": 53.8,
+      "fix": "Anchor the WRITE \"NONE\" pill over the lower-right desk bulletin (around 58% height) from 52.8 to 53.8 s so it does not cover the official's face.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "The WRITE \"NONE\" pill pops up directly over the court official's mouth, chin, and tie at 52.8-53.8 s.",
+      "severity": "medium",
+      "time_s": 52.8
+    },
+    {
+      "id": "r1-11",
+      "category": "picture",
+      "end_s": 4.2,
+      "fix": "Remove or flatten the scattered grey rubble chunks on the concrete driveway in house.js for s1 and s10.",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "Grey jagged rubble chunks are scattered across the concrete driveway in s1 (0.0-4.2 s) and s10 (56.6-59.5 s).",
+      "severity": "low",
+      "time_s": 0
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "He asked California for a license plate that said no plate, and got it.",
+    "last_sentence_heard": "The DMV changed instead.",
+    "sheet1_top_left_tile": "00:00:00.000 s1: close-up on the rear of the orange Datsun showing the DATSUN badge, yellow-on-black CALIFORNIA NO PLATE plate with a white glint, a red screwdriver handle on the left, the edge of Barbour's head top-left, and the caption 'He asked'."
+  },
+  "summary": "Clear, lively story with a strong x-ray reveal, held back by four white flashes, \"Barbour\" mispronunciation, unreadable DMV form writing, clipped officer/car framing, sunk carrier feet, and misplaced pill labels.",
+  "verdict": "fix"
+}

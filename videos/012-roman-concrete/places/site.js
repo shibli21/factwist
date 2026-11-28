@@ -20,7 +20,7 @@ const SUN_LOW = sunAt(MOOD.GOLDEN, 75, 16);
 const PIT = [0, 0, 0.3];
 const MIX_Y = 0.34; // the mortar's surface
 const WALL_Z = -3.6;
-const SCOOP = 16.71, POUR = 17.4, POUR_DUR = 1.4, TIP = POUR + 0.75; // the lime leaves the shovel at TIP
+const SCOOP = 17.22, POUR = 17.92, POUR_DUR = 1.4, TIP = POUR + 0.75; // the lime leaves the shovel at TIP
 const DROPS = [[-0.25, -0.05], [0.1, -0.2], [-0.05, 0.12], [0.3, -0.05], [-0.45, -0.18], [0.2, 0.2], [-0.15, -0.32]]; // where each lump lands, from the pit centre
 
 const WORKER = { costume: { kind: 'plain', color: '#c8a46a', button: '#c8a46a' }, hair: 'short', hairColor: '#2b2420', scarf: '#9a3a2a' };
@@ -134,7 +134,7 @@ export function buildSite() {
 
   // ================= the people =================
   const wk = add('worker', WORKER, { at: [-0.2, 0, -0.85], yaw: 0.15, face: 'happy' });
-  const fm = add('foreman', FOREMAN, { at: [1.35, 0, -0.8], yaw: -0.55, face: 'stern' });
+  const fm = add('foreman', FOREMAN, { at: [1.35, 0, -0.8], yaw: -0.1, face: 'stern' });
   const sh = shovel();
   g.add(sh);
   const GRIP = { pos: [0, -0.7, 0.08], rot: [0.9, 0, 0] };
@@ -160,26 +160,26 @@ export function buildSite() {
   wk.at(W.hisses - 0.05).flinch(0.6);
   wk.at(W.steams).lookAt([PIT[0], 1.8, PIT[2]], { dur: 0.9 }).face('happy');
   wk.at(W.doubter + 0.1).lookAt(fm, { dur: 2.6 }).face('calm');
-  wk.at(22.52).lookAt([PIT[0], MIX_Y, PIT[2]], { dur: 1.2 });
+  wk.at(23.16).lookAt([PIT[0], MIX_Y, PIT[2]], { dur: 1.2 });
   wk.at(W.heGets - 0.1).shrug(1.0).face('smug');
   fm.at(-1).handsOnHips().lookAt(wk);
   fm.at(W.scoffs - 0.08).laugh(0.75);
   fm.at(W.soak - 0.15).point([TUB[0], 0.6, TUB[2]], { hand: 'L', hold: 1.0 }).lookAt([TUB[0], 0.6, TUB[2]], { dur: 0.7 }).face('stern');
   fm.at(W.soak).says(1.85);
-  fm.at(22.42).point([PIT[0], MIX_Y, PIT[2]], { hand: 'R', hold: 0.8 }).lookAt(wk, { dur: 1.2 });
+  fm.at(23.06).point([PIT[0], MIX_Y, PIT[2]], { hand: 'R', hold: 0.8 }).lookAt(wk, { dur: 1.2 });
   fm.at(W.heGets).handsOnHips().nod(2).face('smug');
   // flight 9, later: by the low stretch of the new wall
   wk.at(CUT.s9).stand({ at: [-0.9, 0, WALL_Z + 0.5], yaw: 0.45 }).face('smug');
   wk.at(CUT.s9 + 0.1).lookAt([1.6, 1.6, 4.5], { dur: 0.8 });
   wk.at(W.never - 0.3).tap(PAT, [W.never - 0.05, W.mistake - 0.05], { hand: 'L', lift: 0.3 });
   wk.at(W.repair - 0.2).tap([PAT[0] + 0.3, PAT[1], PAT[2] + 0.1], [W.repair], { hand: 'L', lift: 0.3, after: 0.6 });
-  fm.at(CUT.s9).stand({ at: [0.55, 0, WALL_Z + 1.25], yaw: -0.35 }).face('think');
-  fm.at(CUT.s9 + 0.1).lookAt(() => [PAT[0], PAT[1], PAT[2]], { dur: 1.2 });
+  fm.at(CUT.s9).stand({ at: [0.55, 0, WALL_Z + 1.25], yaw: 0.05 }).face('think');
+  fm.at(CUT.s9 + 0.1).lookAt([1.2, 1.5, 4.5], { dur: 1.2 });
   fm.at(W.mistake).shrug(1.1).face('worried');
   fm.at(W.repair + 0.1).lookAt([1.6, 1.6, 4.5], { dur: 0.8 });
 
   // ---- effects: steam and hiss from the pit, dust, glints ----
-  const steamOp = (b) => (b < landT ? 0 : Math.min(0.42, 0.18 + 0.24 * ease((b - W.hisses + 0.3) / 0.6)) * (b > 23 ? 0.6 : 1));
+  const steamOp = (b) => (b < landT ? 0 : Math.min(0.22, 0.09 + 0.13 * ease((b - W.hisses + 0.3) / 0.6)) * (b > 23.6 ? 0.6 : 1));
   const steam = smoke({ at: (b) => [PIT[0] + Math.sin(b * 7.1) * 0.35, MIX_Y + 0.1, PIT[2] + Math.cos(b * 5.3) * 0.25], from: landT, to: CUT.s5 + 1, rate: 14, life: 2.4, rise: 1.0, drift: [0.15, -0.1], size: [0.3, 1.4], color: ['#ffffff', '#e8e4ea'], opacity: steamOp, spread: 0.4, soft: true, seed: 5 });
   g.add(steam.g);
   const steam2 = smoke({ at: [-0.6, 0.6, WALL_Z + 0.1], from: CUT.s9 - 1, rate: 3, life: 3, rise: 0.4, size: [0.3, 1.0], color: '#f2eee8', opacity: 0.12, soft: true, seed: 8 }); // a little haze by the wall
@@ -195,22 +195,25 @@ export function buildSite() {
 
   const shots = [
     // ONE flight: wide on the site, in to the scoop, the pour, up with the steam, across to the foreman, down to the lumps
+    // depth plan: the pit is near, the worker and foreman stand behind it, the wall is far; the heap (left) and the tub
+    // (right) are beside the line. One push in from a high wide view, down to the pit, lifting a little with the steam
+    // and widening for the two men on "soak", then in on the lumps in the mortar
     { name: 'site: quicklime straight into the mix, soak it first, he gets lumps', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: SUN, shadow: 12,
-      T: [CUT.s4, 17.08, 18.6, W.steams, W.soak, 23.16, CUT.s5],
-      pos: [[6.5, 5.0, 10.5], [0.2, 2.4, 5.8], [0.6, 2.6, 5.4], [0.9, 3.0, 5.8], [1.6, 2.3, 5.6], [0.9, 2.6, 5.4], [0.7, 2.4, 4.6]],
-      look: [[0.3, 1.0, -0.8], [-0.5, 0.9, -0.7], [-0.1, 0.8, -0.3], [0.2, 1.5, -0.3], [1.0, 1.1, -0.5], [0.1, 0.85, -0.1], [0.05, 0.8, 0.0]],
-      fov: [36, 32, 32, 34, 32, 31, 30], focus: [12.5, 6.6, 6.0, 6.4, 6.4, 5.4, 4.6], K: [100, 80, 80, 80, 80, 70, 60], band: 0.04 },
+      T: [CUT.s4, SCOOP + 0.35, W.mix, W.steams, W.soak, W.lumps2, CUT.s5],
+      pos: [[2.0, 4.4, 11.4], [1.0, 2.9, 8.0], [1.1, 2.6, 7.2], [1.0, 2.9, 6.8], [1.0, 2.5, 6.3], [0.6, 1.7, 4.2], [0.4, 1.5, 3.7]],
+      look: [[0.1, 1.0, -0.6], [-0.2, 0.9, -0.6], [0.3, 0.9, -0.4], [0.4, 1.5, -0.3], [0.6, 1.1, -0.5], [0.05, 0.7, 0.1], [0.05, 0.65, 0.2]],
+      fov: [38, 38, 40, 40, 46, 32, 30], focus: [12.5, 8.6, 7.4, 7.0, 6.6, 4.4, 3.8], K: [100, 80, 80, 80, 80, 70, 60], pace: 'push', band: 0.05 },
     // ONE flight: later, at the finished wall; the worker pats its lumps
-    { name: 'site: the lumps were the repair kit', from: CUT.s9, to: CUT.end, in: 'whip', dir: -1, mood: SUN_LOW, shadow: 10,
+    { name: 'site: the lumps were the repair kit', from: CUT.s9, to: CUT.end, in: 'cut', mood: SUN_LOW, shadow: 10,
       T: [CUT.s9, W.mistake, CUT.end],
       pos: [[2.6, 1.6, 3.4], [1.8, 1.8, 2.9], [1.3, 2.0, 2.5]],
       look: [[-0.5, 1.1, WALL_Z + 0.4], [-0.25, 1.15, WALL_Z + 0.4], [-0.25, 1.2, WALL_Z + 0.3]],
-      fov: [34, 32, 30], focus: [7.4, 6.6, 6.0], K: 80, band: 0.04 },
+      fov: [34, 32, 30], focus: [7.4, 6.6, 6.0], K: 80, pace: 'push', band: 0.04 },
   ];
   const labels = [
-    ['QUICKLIME', { at: [HEAP[0] + 0.55, 1.15, HEAP[2] + 0.3], from: W.quicklime, to: 19.18, rim: '#f6c35a', size: 0.048 }],
+    ['QUICKLIME', { at: [HEAP[0] + 0.55, 1.15, HEAP[2] + 0.3], from: W.quicklime, to: 19.73, rim: '#f6c35a', size: 0.048 }],
     ['HISS!', { at: [PIT[0] + 0.5, 1.6, PIT[2]], from: W.hisses, to: W.doubter - 0.1, rim: '#ff6b5a', size: 0.05 }],
-    ['SOAK IT FIRST!', { at: [1.0, 2.25, -0.5], from: W.soak, to: W.heGets - 0.1, rim: '#7fc4f0', size: 0.048 }],
+    ['SOAK IT FIRST!', { at: [0.5, 2.25, -0.5], from: W.soak, to: W.heGets - 0.1, rim: '#7fc4f0', size: 0.048 }],
     ['LUMPS', { at: [PIT[0] + 0.05, 0.85, PIT[2]], from: W.lumps2, to: CUT.s5 - 0.05, rim: '#ff6b5a', icon: 'dot', size: 0.05 }],
     ['NOT A MISTAKE', { at: [PAT[0] + 0.3, 2.35, PAT[2]], from: W.never, to: W.repair - 0.1, rim: '#49d67c', size: 0.046 }],
     ['REPAIR KIT', { at: [PAT[0] + 0.3, 2.35, PAT[2]], from: W.repair, to: CUT.end, rim: '#49d67c', icon: 'tick', size: 0.058 }],

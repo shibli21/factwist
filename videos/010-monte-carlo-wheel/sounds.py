@@ -48,9 +48,9 @@ m.place(HUM, CUT["s8"], -28, fade_in=0.3, fade_out=0.3, length=CUT["s9"] - CUT["
 for i, cut in enumerate(("s3", "s6", "s9")):
     m.place(SWISH / f"swish-{(9, 4, 6)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
 
-# Flight 1: the hook (casino.js spins: wheel 6 lands at W["number"] - 0.06, wheel 5 at 2.65); the clerk's pencil
+# Flight 1: the hook (casino.js spins: wheel 6 lands at W["number"] - 0.06, wheel 5 at 2.66); the clerk's pencil
 ball(W["number"] - 0.06, run=1.8)
-m.place(IMPACT / "impactPlate_light_004.ogg", 2.65, -18, note="wheel 5 ball drops, off to the side")
+m.place(IMPACT / "impactPlate_light_004.ogg", 2.66, -18, note="wheel 5 ball drops, off to the side")
 for at in (0.7, 0.87, 1.05, 2.25, 2.45):
     m.place(PAPER / f"Stationery_0{int(at * 10) % 9 + 1}.wav", at, -20, length=0.25, fade_out=0.08, note="pencil on notebook")
 
@@ -61,9 +61,9 @@ m.place(UI / "drop_002.ogg", W["perfect"] - 0.1, -13, note="NEVER PERFECT label"
 
 # Flight 3: the six tables: balls dropping along the row, pencils, the manager's laugh
 m.place(UI / "drop_001.ogg", W["sixTables"], -14, note="6 TABLES label")
-for land in (14.15, 14.85, 15.65, 15.95, 16.65, 17.85):
+for land in (14.18, 14.88, 15.68, 15.98, 16.68, 17.89):
     m.place(IMPACT / "impactPlate_light_001.ogg", land, -17, align="onset", note="a ball drops at another table")
-for at in (13.55, 13.85, 14.45, 15.15, 15.75, 16.25):
+for at in (13.58, 13.88, 14.48, 15.18, 15.78, 16.28):
     m.place(PAPER / f"Stationery_1{int(at * 10) % 8 + 1}.wav", at, -21, length=0.3, fade_out=0.1, note="clerks writing")
 
 # Flight 4: the hotel room: pages, five taps, the sixth list

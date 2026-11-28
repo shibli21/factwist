@@ -1,0 +1,239 @@
+{
+  "video": "014-bridge-elephants",
+  "round": 2,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 109,
+  "attempt": 1,
+  "audio_notes": "Clear, energetic narration matching the script; continuous suspense music bed well-balanced under the voice and fading cleanly at the end. SFX land well overall, though a distinct scream or gasp at 13.8 s is still missing.",
+  "flights": [
+    {
+      "enhancements": [
+        "Add subtle dust puffs and faint footstep thuds as the lead elephant steps onto the deck.",
+        "Add a gentle sway to the hanging bridge lamp globes in the night breeze."
+      ],
+      "flight": "s1",
+      "note": "Strong opening hook: Barnum is cleanly framed, his wave and upward point match the narration, and the 21 ELEPHANTS pill sits clearly above the lead elephant.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add gentle bow wake ripples behind the paddle-steamer ferry.",
+        "Have one or two background dockworkers on the far wharf turn toward the bridge."
+      ],
+      "flight": "s2",
+      "note": "Clean daylight establishing flight from the Manhattan tower down to the ferry bow; the three passengers' worried looks and shrugs read clearly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a distinct panicked gasp/scream SFX at 13.8 s on \"Someone screamed\".",
+        "Have two nearby stickmen reach out in alarm as the woman pitches forward at 12.5 s."
+      ],
+      "flight": "s3",
+      "note": "Well-paced stairs crush: the fall, shout, tumbling hats, worried crowd mood, and 12 DIED pull-back all read clearly, missing only a distinct scream/gasp SFX at 13.8 s.",
+      "scene_prompt": "Continuous flight up and back over the wooden Manhattan bridge stairs on Decoration Day (May 30, 1883). Camera starts low at the foot under the DECORATION DAY banner (MAY 30, 1883 pill), pushes up over the packed holiday crowd to the woman in the polka-dot skirt who pitches forward onto the steps on \"A woman fell\" (12.5 s, soft thud SFX). Camera holds on the man above her throwing his hands up and shouting on \"Someone screamed\" (13.8 s, IT'S FALLING! pill, add a distinct gasp/scream SFX over the crowd surge). As the crowd turns and shuffles downward with hats tumbling (15.5-17.5 s), camera rises smoothly to frame the 12 DIED pill in the upper-middle frame, then lifts past the worried faces at the top of the stairs (\"but the fear stayed\") toward the sunlit bridge tower (THE BRIDGE: FINE pill). Keep golden daylight and worried expressions on the far crowd.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Widen or pull back slightly during the 1883-1884 calendar flip (25.0-25.6 s) so neither character is sliced in half at the frame edges.",
+        "Add a crisp paper-flip SFX synced to the calendar page turning at 25.3 s."
+      ],
+      "flight": "s4",
+      "note": "NO/YES signs, the calendar, and Barnum's final cheer are fixed, but both the official and Barnum are sliced in half at the left and right edges during the 25.0-25.5 s calendar flip.",
+      "scene_prompt": "Continuous flight in the Bridge Trustees' office (1883 to 1884). Start in a medium two-shot (fov 44) with the official behind his desk on the left and Barnum in plum suit and top hat on the right by the Jumbo poster; Barnum sweeps his hat on \"Showman P. T. Barnum\" (P. T. BARNUM pill) and points at the poster on \"offered\". Push gently toward the official as he shakes his head and holds the NO card to his right (clear of his eyes) on \"turned down\" and laughs on \"circus stunt\". At 24.8-25.6 s, pull back slightly (fov 48) as the camera pans to the 1883-1884 wall calendar right of the curtain so the calendar flips cleanly without slicing the official on the left edge or Barnum on the right edge. Pull back to frame both as the official turns the card to YES (clear of his face) and Barnum cheers with hat raised, then execute the fast whip pan with swish SFX at 26.6 s into the night parade.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Separate the 21 ELEPHANTS and 17 CAMELS pill heights/timings so they never touch at 30.5 s.",
+        "Keep Barnum fully inside the right frame edge at 36.5 s during \"held its breath\".",
+        "Add subtle warm breath puffs from Jumbo and the elephants in the night air."
+      ],
+      "flight": "s5",
+      "note": "Great night parade staging inside the cables with Jumbo well-framed, but 17 CAMELS overlaps 21 ELEPHANTS at 30.5 s and Barnum is half-clipped on the right edge at 36.5 s.",
+      "scene_prompt": "Continuous moonlit night flight along the Brooklyn Bridge promenade on May 17, 1884, inside the cable planes (z = 3.2) so no diagonal cable crosses the foreground. Start high and wide over the line of 21 elephants and 17 camels flanked by cheering New Yorkers behind the railings (MAY 17, 1884 pill at 27.5 s). Glide forward down the line: show 21 ELEPHANTS at y = 7.4 (29.5-30.2 s) and fade/clear it before 17 CAMELS appears at y = 5.4 (30.5-31.3 s) so the pills never overlap, then FROM MANHATTAN above the red P. T. BARNUM'S GREATEST SHOW ON EARTH banner (31.5-33.0 s). Drop low in front of Jumbo (JUMBO pill) and frame both Jumbo and Barnum cleanly inside the right edge (widen fov to 44 or shift aim right at 36.0-36.8 s) as the crowd holds its breath. Dip to Jumbo's feet on \"Nothing broke\" (NOTHING BROKE pill), pull back past the cheering crowd and banner, and climb up the suspenders toward the glowing tower and cables.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Hold the 4 MAIN CABLES pill slightly higher so it does not drop to the bottom edge at 43.5 s.",
+        "Add subtle sparks or energy hum as the light pulses travel up the x-ray cables."
+      ],
+      "flight": "s6",
+      "note": "Smooth, clear reveal from the glowing x-ray bridge and toy elephant into the 19-strand cable cut-end and the 6x block stack.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Stage the inspector to the left of the supplier (not behind him) so both faces and the inspector's pointing gesture read clearly at 50.0 s.",
+        "Stagger or offset the 1878 and BAD WIRE pills so BAD WIRE does not cover 1878 at 50.5 s.",
+        "Make the ~140 red bad wires slightly brighter so they pop at 51.5 s before the +150 WIRES ring clicks in."
+      ],
+      "flight": "s7",
+      "note": "The wire reel no longer hides the cast, but the supplier now blocks the inspector behind him at 50.0-50.5 s and the BAD WIRE pill pops directly on top of the 1878 pill at 50.5 s.",
+      "scene_prompt": "Continuous flight in the reveal space (1878 time jump). At 49.5-50.8 s, frame a clear two-shot beside the 6x block stack and cable cut-end: place the supplier on the right rolling the x0.75 wire reel and the inspector clearly separated to the left (not directly behind the supplier's head) facing the camera, pointing and shaking his head as he catches him. Place the 1878 pill at the top center (49.6-50.4 s) and clear it before popping the BAD WIRE pill above the reel at 50.6 s so the two pills never overlap. Push straight into the cable cut-end at 51.0-51.8 s as ~140 bright-red wires flash in the upper strands (BAD WIRE pill), then hold centered at 52.0-55.0 s as the glowing ring of +150 bright wires clicks in around the perimeter (+150 WIRES pill at top).",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add faint distant ferry lights moving slowly on the dark river below."
+      ],
+      "flight": "s8",
+      "note": "Clean, atmospheric pull-away over the moonlit bridge tower and lit promenade with a smooth music fade-out.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s3",
+      "idea": "Add subtle camera shake (1-2 px) for 0.3 s on \"Someone screamed\" to heighten the panic without smearing the stairs."
+    },
+    {
+      "flight": "s6",
+      "idea": "Add a tiny floating paper blueprint icon next to the JOHN ROEBLING pill when the blue NEEDED block lands at 47.0 s."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r2-1",
+      "category": "labels",
+      "end_s": 31,
+      "fix": "Raise 21 ELEPHANTS to y = 7.4 and delay 17 CAMELS to 30.6 s at y = 5.4 (or fade out 21 ELEPHANTS by 30.3 s) so the two pills never overlap at 30.5 s.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "At 30.5 s, the 17 CAMELS pill label overlaps the top of the 21 ELEPHANTS pill label.",
+      "severity": "medium",
+      "time_s": 30.5
+    },
+    {
+      "id": "r2-2",
+      "category": "labels",
+      "end_s": 51,
+      "fix": "Clear the 1878 pill at 50.3 s before spawning BAD WIRE at 50.6 s, or offset BAD WIRE to y = 1.6 near the reel so it never overlaps 1878.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "At 50.5 s, the BAD WIRE pill pops up directly on top of the 1878 pill, covering it.",
+      "severity": "medium",
+      "time_s": 50.5
+    },
+    {
+      "id": "r2-3",
+      "category": "picture",
+      "end_s": 50.6,
+      "fix": "Shift the inspector ~0.8 m to the left (x - 0.8) or widen the camera angle at 49.8-50.6 s so the inspector stands beside the supplier, not hidden behind his head.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "From 50.0 to 50.5 s, the inspector stands directly behind the supplier along the camera line, hiding the inspector's face behind the supplier's head and hat.",
+      "severity": "medium",
+      "time_s": 50
+    },
+    {
+      "id": "r2-4",
+      "category": "picture",
+      "end_s": 25.6,
+      "fix": "Widen the office camera fov from 44 to 48 (or pull back 0.4 m) during 24.8-25.6 s while framing the 1883-1884 calendar so the official and Barnum are not sliced in half at the left and right edges.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "During the calendar flip at 25.0-25.5 s, the official's face/head is sliced at the left edge of the frame and Barnum's face is sliced at the right edge.",
+      "severity": "medium",
+      "time_s": 25
+    },
+    {
+      "id": "r2-5",
+      "category": "picture",
+      "end_s": 36.8,
+      "fix": "Shift the camera aim slightly right (+0.4 m) or widen fov from 40 to 43 during 36.2-36.8 s so Barnum's full face and top hat stay inside the right frame edge.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "At 36.5 s (\"held its breath\"), Barnum is half-clipped at the right edge of the frame.",
+      "severity": "medium",
+      "time_s": 36.5
+    },
+    {
+      "id": "r2-6",
+      "category": "labels",
+      "end_s": 43.6,
+      "fix": "Raise the 4 MAIN CABLES pill anchor by +1.2 m (or fade it out at 43.3 s) so it does not drop to the bottom edge of the frame during the glide to the cable end.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "At 43.5 s, the 4 MAIN CABLES pill drops to the very bottom edge of the frame below the caption zone.",
+      "severity": "low",
+      "time_s": 43.5
+    },
+    {
+      "id": "r2-7",
+      "category": "sfx",
+      "end_s": 14,
+      "fix": "Add a distinct female or crowd scream/gasp SFX at 13.8 s on \"Someone screamed\" (e.g., layer a sharp vocal gasp/scream at -12 dB over the crowd surge).",
+      "flight": "s3",
+      "previous_id": "r1-9",
+      "problem": "Missing distinct fall thud on \"A woman fell\" (12.5 s) and distinct scream/gasp on \"Someone screamed\" (13.8 s).",
+      "severity": "low",
+      "time_s": 12.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r1-1",
+      "note": "Barnum and his top hat now stay cleanly inside the frame while speaking and pointing at 20.0-22.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-2",
+      "note": "NO/YES signs sit clear of the official's eyes, the 1883-1884 calendar is fully visible right of the curtain, and Barnum cheers in frame at 26.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-3",
+      "note": "Flight 6 now glides smoothly from the x-ray bridge straight to the cable cut-end with no violent swing or blocked frame.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-4",
+      "note": "The 12 DIED pill now stays in the upper/middle frame at 16.5-17.5 s instead of dropping to the bottom edge.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-5",
+      "note": "The far crowd behind the two foreground figures now shows worried eyes, brows, and frowns at 18.5-19.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-6",
+      "note": "Flight 5 now stays inside the cable planes so no diagonal cable cuts across the marching parade.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-7",
+      "note": "The labels were moved up clear of the caption zone and the Barnum banner (though 17 CAMELS and 21 ELEPHANTS now overlap each other at 30.5 s, filed separately).",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-8",
+      "note": "The wire reel is smaller and no longer hides the supplier, and BAD WIRE no longer covers his face (though it now overlaps 1878 and the inspector stands behind the supplier, filed separately).",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-9",
+      "note": "A soft thud was added at 12.5 s, but a distinct scream/gasp SFX on \"Someone screamed\" (13.8 s) is still missing.",
+      "status": "still"
+    },
+    {
+      "id": "r1-10",
+      "note": "Jumbo's head and eyes remain cleanly inside the frame during \"The crowd held its breath\" (36.0-37.0 s).",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "He marched twenty-one elephants across the Brooklyn Bridge, to prove it would not fall.",
+    "last_sentence_heard": "The panic was.",
+    "sheet1_top_left_tile": "00:00:00.000 s1: P. T. Barnum in a plum suit and black top hat waves on the moonlit bridge promenade with an elephant behind him on the right and the caption \"He marched\" 69% down."
+  },
+  "summary": "Much cleaner second pass: Barnum, the NO/YES signs, the crowd mood, and the x-ray cable transition are fixed. Remaining medium issues are two label overlaps, the inspector hidden behind the supplier, and edge-clipped characters.",
+  "verdict": "fix"
+}

@@ -29,8 +29,8 @@ the railway that floats on a swamp, chat moss, floating railway, george stephens
 ## Thumbnail
 
 - Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing.
-- If it is missing, pick the frame at about 0:37.8 in the frame selector (Stephenson laughing on Rocket's footplate). It is the thumbnail's own moment (frame 1135).
-- Text: A RAILWAY ON / A *SWAMP*. Made with `node tools/thumbnail.mjs 004-chat-moss --frame 1135 --text "A RAILWAY ON|A *SWAMP*"` (in `engine/`). A second try at frame 425 (Dixon sinking) was weaker: the hook text covered his face.
+- If it is missing, pick the frame at about 0:39.8 in the frame selector (Stephenson laughing on Rocket's footplate). It is the thumbnail's own moment (frame 1195, remade 2026-11-28 after the camera was restaged).
+- Text: A RAILWAY ON / A *SWAMP*. Made with `node tools/thumbnail.mjs 004-chat-moss --frame 1195 --text "A RAILWAY ON|A *SWAMP*"` (in `engine/`). A second try at frame 425 (Dixon sinking) was weaker: the hook text covered his face.
 
 ## Settings
 

@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-27T22:27:07.499Z",
+  "request_id": "05753e43-88a3-4ef0-b10f-4aca9034b9b8",
+  "text_sha256": "236dbbc1bc63c102d1612eedab11131beb2013e9f9f329e54685fa518370c355",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY_1",
+      "fp": "d219f2e34f2c",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY_1",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 319,
+    "candidatesTokenCount": 1550,
+    "totalTokenCount": 1869,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 319
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1550
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\031-shipped-ice-to-tropics\\audio\\voiceover.raw.native.wav",
+  "output": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\031-shipped-ice-to-tropics\\audio\\voiceover.raw.wav",
+  "sha256": "51ff468ed3712507d0f31e6809415a1e70e99a7be0458c1efa6a31406012731e"
+}

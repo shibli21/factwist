@@ -30,8 +30,8 @@ m.place(HUM, CUT["s6"], -30, fade_in=0.05, fade_out=0.2, length=CUT["s7"] - CUT[
 m.place(RAIN, CUT["s7"], -27, fade_in=0.3, fade_out=0.4, length=CUT["s8"] - CUT["s7"], loop=True, note="rain on the storm room windows")
 
 # Whip pans where the place changes (flashes and cuts are left silent)
-for i, cut in enumerate(("s3", "s4", "s7")):
-    m.place(SWISH / f"swish-{(9, 4, 11)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
+for i, cut in enumerate(("s3", "s7")):
+    m.place(SWISH / f"swish-{(9, 11)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
 
 # Flight 1: the model rocks on "blow over" (boardroom.js), the bankers start
 m.place(IMPACT / "impactPlank_medium_001.ogg", W["blowOver"] + 0.05, -12, note="model rocks on its board")
@@ -61,7 +61,7 @@ m.place(IMPACT / "impactPlank_medium_002.ogg", W["bring"] + 0.55, -9, note="mode
 
 # Flight 4: footsteps to the head of the table, the folder put down (boardroom.js T_GO = instead + 0.02)
 for i in range(4):
-    m.place(IMPACT / f"footstep_wood_00{i}.ogg", W["instead"] + 0.3 + i * 0.3, -20, note="footstep")
+    m.place(IMPACT / f"footstep_wood_00{i}.ogg", W["instead"] - 0.1 + i * 0.25, -20, note="footstep")
 m.place(RPG / "bookPlace1.ogg", W["himself"] - 0.02, -9, note="folder down on the table")
 
 # Flight 5: the night floor: nails into plywood (floor.js NAIL_T), the second welder's tool box

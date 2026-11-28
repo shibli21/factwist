@@ -73,11 +73,11 @@ function facade(g) {
     g.add(M(new THREE.BoxGeometry(w + 0.3, 0.12, 0.2), matte(TRIM, 0.6), { at: [wx, y0 - 0.06, FZ + 0.1] }), M(new THREE.BoxGeometry(w + 0.2, 0.18, 0.1), matte(TRIM, 0.6), { at: [wx, y1 + 0.09, FZ + 0.05] }));
   }
   // the door with steps, lamps and the sign
-  g.add(M(rbox(1.4, 2.6, 0.12, 0.03), F.wood('#5a3420', 301), { at: [0, 1.3 + 0.36, FZ + 0.02] }));
+  g.add(M(rbox(1.4, 2.6, 0.12, 0.03), F.wood('#5a3420', 301), { at: [0, 1.3 + 0.36, FZ + 0.07] }));
   g.add(M(new THREE.BoxGeometry(1.8, 3.2, 0.16), matte(TRIM, 0.6), { at: [0, 1.6 + 0.3, FZ + 0.0] }));
   for (const [i, w] of [[0, 2.6], [1, 2.2], [2, 1.9]]) g.add(M(rbox(w, 0.12, 0.5 - i * 0.12, 0.02), matte('#b9b2a6', 0.7), { at: [0, 0.06 + i * 0.12, FZ + 0.3 - i * 0.06] }));
   g.add(M(cyl(0.03, 0.04, 12), brass(0.2), { at: [0.45, 1.5, FZ + 0.1], rot: [Math.PI / 2, 0, 0] }));
-  const sign = M(new THREE.PlaneGeometry(4.6, 0.6), mapped(signTex(['INSTITUT FOR TEORETISK FYSIK'], { w: 1536, h: 200, bg: '#2a3a52', fg: '#f2d89a', border: '#c9a24a' }), 0.5), { at: [0, 3.95 - 0.55, FZ + 0.1], cast: false });
+  const sign = M(new THREE.PlaneGeometry(4.6, 0.6), mapped(signTex(['INSTITUT FOR TEORETISK FYSIK'], { w: 1536, h: 200, bg: '#2a3a52', fg: '#f2d89a', border: '#c9a24a' }), 0.5), { at: [0, 3.95 - 0.55, FZ + 0.17], cast: false });
   g.add(sign);
   for (const s of [-1, 1]) g.add(at(G(M(cyl(0.02, 0.4, 8), steel(0.3), { at: [0, 0, 0.2], rot: [Math.PI / 2, 0, 0] }), M(lathe([[0.001, 0], [0.12, 0.05], [0.12, 0.3], [0.06, 0.36], [0.001, 0.37]], 16), new THREE.MeshPhysicalMaterial({ color: '#fff2c8', emissive: '#ffd890', emissiveIntensity: 0.7, roughness: 0.2 }), { at: [0, -0.18, 0.4] })), s * 1.2, 2.6, FZ));
 }
@@ -202,8 +202,8 @@ export function buildStreet() {
   const shots = [
     { name: 'street: April 1940, the institute; the two medals behind a window', from: CUT.s2, to: CUT.s3, in: 'whip', dir: 1, mood: SUN, shadow: 16, band: 0.03,
       T: [CUT.s2, W.y1940 + 0.2, W.physicists + 0.2, W.laue, W.franck + 0.3, W.institute - 0.3, CUT.s3],
-      pos: [[-4.5, 1.9, 9.5], [-2.0, 2.2, 7.0], [1.8, 1.6, -0.5], [RX, 1.42, -4.35], [RX + 0.05, 1.4, -4.5], [1.9, 2.0, 1.0], [1.0, 2.6, 6.0]],
-      look: [[0.0, 4.2, -6], [0.3, 3.8, -6], [RX, 1.1, -6.5], [RX, 0.9, RZ - 0.4], [RX, 0.9, RZ - 0.4], [0.4, 3.4, -6], [0.0, 3.8, -6]],
+      pos: [[-4.5, 1.9, 9.5], [-2.0, 2.2, 7.0], [1.8, 1.6, -0.5], [RX, 1.42, -4.35], [RX + 0.05, 1.4, -4.5], [RX, 2.0, 1.0], [1.0, 2.6, 6.0]],
+      look: [[0.0, 4.2, -6], [0.3, 3.8, -6], [RX, 1.1, -6.5], [RX, 0.9, RZ - 0.4], [RX, 0.9, RZ - 0.4], [RX * 0.5, 3.4, -6], [0.0, 3.8, -6]],
       fov: [36, 36, 33, 30, 30, 36, 38], focus: [16, 14, 6.5, 2.5, 2.4, 7.5, 12.2], K: [30, 30, 35, 45, 45, 30, 28] },
     { name: 'street: from the room with the medals, soldiers march past outside the window', from: CUT.s5, to: CUT.s6, in: 'whip', dir: -1, mood: SUN, shadow: 18, band: 0.03,
       T: [CUT.s5, CUT.s6],
@@ -213,8 +213,8 @@ export function buildStreet() {
   ];
   const labels = [
     ['APRIL 1940', { at: [-1.5, 6.2, -5.5], from: W.april, to: W.physicists + 0.4, size: 0.06, rim: '#f6c35a' }],
-    ['MAX VON LAUE', { at: [CASE_AT[0][0] + 0.05, CASE_AT[0][1] + 0.42, CASE_AT[0][2] + 0.4], from: W.laue - 0.05, to: W.institute - 0.4, size: 0.042 }],
-    ['JAMES FRANCK', { at: [CASE_AT[1][0] - 0.05, CASE_AT[1][1] + 0.3, CASE_AT[1][2] + 0.4], from: W.franck - 0.05, to: W.institute - 0.4, size: 0.042 }],
+    ['MAX VON LAUE', { at: [CASE_AT[0][0] + 0.05, CASE_AT[0][1] + 0.42, CASE_AT[0][2] + 0.4], from: W.laue - 0.05, to: W.left + 0.2, size: 0.042 }],
+    ['JAMES FRANCK', { at: [CASE_AT[1][0] - 0.05, CASE_AT[1][1] + 0.3, CASE_AT[1][2] + 0.4], from: W.franck - 0.05, to: W.left + 0.2, size: 0.042 }],
     ["BOHR'S INSTITUTE", { at: [0, 5.2, -5.5], from: W.institute - 0.1, to: CUT.s3 - 0.02, size: 0.055, rim: '#f6c35a' }],
   ];
   function update(t) {

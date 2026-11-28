@@ -104,6 +104,7 @@ export function buildLisbon() {
   jail.add(M(new THREE.BoxGeometry(2.8, 1.6, 0.9), stone, { at: [0, 4.6, -0.45] }));
   jail.add(M(new THREE.CylinderGeometry(1.4, 1.4, 0.9, 24, 1, false, Math.PI / 2, Math.PI), stone, { at: [0, 3.4, -0.45], rot: [Math.PI / 2, 0, 0] }));
   jail.add(M(new THREE.BoxGeometry(2.8, 3.6, 3.2), matte('#5a5260', 0.95), { at: [0, 1.6, -2.3] })); // the dark passage behind
+  jail.add(M(new THREE.PlaneGeometry(2.8, 3.8), matte('#6a6270', 0.9), { rot: [-Math.PI / 2, 0, 0], at: [0, 0.01, -1.7], cast: false })); // the passage floor
   jail.add(M(new THREE.PlaneGeometry(2.6, 3.4), glow('#e9dfc8', 0.55), { at: [0, 1.7, -3.85], cast: false })); // the yard beyond, lit
   for (const s of [-1, 1]) { const leaf = new THREE.Group(); for (let k = 0; k < 7; k++) leaf.add(M(cyl(0.025, 3.2, 6), iron(0.45), { at: [s * (0.1 + k * 0.18), 1.6, 0] })); leaf.add(M(new THREE.BoxGeometry(1.3, 0.08, 0.05), iron(0.45), { at: [s * 0.65, 0.4, 0] }), M(new THREE.BoxGeometry(1.3, 0.08, 0.05), iron(0.45), { at: [s * 0.65, 2.9, 0] })); leaf.position.set(s * 1.35, 0, 0.05); leaf.rotation.y = s * -1.35; jail.add(leaf); }
   jail.add(M(new THREE.BoxGeometry(14.4, 0.3, 1.1), matte('#7a7670', 0.9), { at: [0, 5.55, -0.45] }));
@@ -123,7 +124,7 @@ export function buildLisbon() {
   g.add(at(lisbonHill({ seed: 4, span: 160 }), 40, 0, 0));
   for (const x of [-11, -2.8, 10.5, 17.2, 28, 37.6, 44.2, 80.2, 86.2]) g.add(at(lampPost(4.2, false), x, 0, PV - 0.45));
   const pb = postBox(); pb.position.set(BOX[0], 0, BOX[2]); g.add(pb);
-  g.add(at(kiosk(), 7.2, 0, 2.8), at(bench(), 15.5, 0, 2.6, 0), at(bench(), 64.2, 0, 2.6, 0));
+  g.add(at(kiosk(), 7.2, 0, 2.8), at(bench(), 15.5, 0, 2.6, 0), at(bench(), 76, 0, 2.6, 0));
   for (const [x, s, c] of [[-8.5, 1, '#d9342c'], [10, 2, '#e88aa0'], [19.4, 3, '#f2c230'], [44.5, 4, '#d9342c'], [56.4, 5, '#e88aa0'], [78, 6, '#f2c230'], [84, 7, '#d9342c']]) g.add(at(flowerPot(s, c), x, 0, 0.6));
   for (const [x, z] of [[30.4, 2.3], [33.2, 2.6], [35.6, 2.2]]) { g.add(at(cafeTable(), x, 0, z)); g.add(at(ironChair('#2f5a4a'), x - 0.55, 0, z + 0.1, 1.3), at(ironChair('#7a2f3a'), x + 0.55, 0, z - 0.05, -1.4)); }
   const tr = tram({ number: '28' });
@@ -132,12 +133,12 @@ export function buildLisbon() {
   timed.push((t) => { const x = -9.5 - 1.2 * Math.max(0, t - CUT.s2); tr.position.set(x, ROAD + 0.04, RAIL_Z); tr.userData.roll(9.5 + x); });
 
   // ---- the people ----
-  const cast = makeCast(g);
+  const cast = makeCast(g, { ground: () => 0 }) // feet rest on the floor (ground.js);
   const add = (name, look, o) => cast.add(name, makeStickman(look), o);
   // flight 2: Reis walks out of the gate; the guard shakes his head
-  const reis = add('reis', REIS, { at: [JAIL, 0, -1.6], yaw: 0, face: 'calm' });
-  const guard = add('guard', GUARD, { at: [JAIL - 2.2, 0, 0.8], yaw: 0.35, face: 'stern' });
-  reis.at(CUT.s2).walkTo([JAIL + 0.5, 0, 2.3], { speed: 1.5, yaw: 0.05 }).then.lookAt([JAIL + 1.6, 1.7, 9], { dur: 0.8 }).face('smug');
+  const reis = add('reis', REIS, { at: [JAIL + 0.5, 0, -0.45], yaw: 0, face: 'calm' }); // starts just outside the passage block, not inside it
+  const guard = add('guard', GUARD, { at: [JAIL - 0.6, 0, 1.3], yaw: 0.5, face: 'stern' });
+  reis.at(CUT.s2).walkTo([JAIL + 0.5, 0, 2.3], { speed: 1.1, yaw: 0.05 }).then.lookAt([JAIL + 1.6, 1.7, 9], { dur: 0.8 }).face('smug');
   reis.at(W.conMan - 0.1).nod(1).face('smug');
   reis.at(W.jail - 0.4).point([JAIL, 2.2, -0.5], { hand: 'R', hold: 0.9 }).face('happy');
   guard.at(CUT.s2 - 1).handsOnHips().lookAt(reis);
@@ -162,8 +163,8 @@ export function buildLisbon() {
   romer.at(W.illegal - 0.3).says(0.75);
   romer.at(W.ignored + 0.05).facepalm(1.0).face('sad');
   // flight 7: Reis at his palace with the Bank shares piling up; the whisperers; the official with the note
-  const reis7 = add('reis7', REIS, { at: [PALACE + 3.2, 0, 3.1], yaw: -0.35, face: 'smug' });
-  const butler = add('butler', BUTLER, { at: [PALACE + 4.9, 0, 2.5], yaw: -0.25, face: 'deadpan' });
+  const reis7 = add('reis7', REIS, { at: [PALACE + 3.2, 0, 3.1], yaw: -0.75, face: 'smug' });
+  const butler = add('butler', BUTLER, { at: [PALACE + 4.9, 0, 2.5], yaw: -0.8, face: 'deadpan' });
   const SHARE_T = [0, 1, 2, 3, 4, 5].map((k) => W.buying - 0.1 + k * 0.2);
   const TABLE = [PALACE + 4.1, 0, 3.25];
   const shares = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 0.012, 0.2), [matte('#e9e0c4'), matte('#e9e0c4'), mapped(shareTex, 0.7), matte('#e9e0c4'), matte('#e9e0c4'), matte('#e9e0c4')], 40);
@@ -180,8 +181,8 @@ export function buildLisbon() {
   reis7.at(W.palace - 0.2).lookAt([PALACE + 2.4, 1.7, 11], { dur: 0.8 }).face('happy');
   reis7.at(SHARE_T[0] - 0.3).tap([TABLE[0], 0.95, TABLE[2]], SHARE_T, { hand: 'L', after: 0.15, lift: 0.15 }).lookAt([TABLE[0], 0.9, TABLE[2]], { dur: 1.4 }).face('smug');
   butler.at(CUT.s7 - 1).lookAt(reis7).after(W.buying - CUT.s7 + 1.3).nod(2);
-  const lady = add('lady', LADY, { at: [BANK - 5.4, 0, 2.7], yaw: 0.55, face: 'worried' });
-  const man = add('man', MAN, { at: [BANK - 4.4, 0, 2.9], yaw: -0.55, face: 'think' });
+  const lady = add('lady', LADY, { at: [PALACE + 8.6, 0, 2.55], yaw: -0.9, face: 'worried' });
+  const man = add('man', MAN, { at: [PALACE + 9.0, 0, 3.45], yaw: -1.05, face: 'think' });
   const n1 = note('2M 41708', { inked: true });
   g.add(n1);
   cast.attach(n1, -10, man.actor.sockets.handR, NOTE_GRIP);
@@ -189,8 +190,8 @@ export function buildLisbon() {
   lady.at(CUT.s7).lookAt(man, { dur: 1 });
   man.at(CUT.s7).lookAt(n1, { dur: 1 });
   lady.at(W.whispered - 0.1).says(0.9).lookAt(man, { dur: 1 }).face('worried');
-  man.at(W.fake).lookAt([BANK, 1.6, 2.8], { dur: 1.2 }).face('worried');
-  const official = add('official', OFFICIAL, { at: [BANK - 1.0, 0, 3.0], yaw: -0.25, face: 'think' });
+  man.at(W.fake).lookAt([PALACE + 9.5, 1.6, 2.8], { dur: 1.2 }).face('worried');
+  const official = add('official', OFFICIAL, { at: [PALACE + 12.0, 0, 3.0], yaw: -1.35, face: 'think' });
   const n2 = note('2M 41708', { inked: true }), mag = magnifier();
   g.add(n2, mag);
   cast.attach(n2, -10, official.actor.sockets.handR, NOTE_GRIP);
@@ -198,16 +199,16 @@ export function buildLisbon() {
   official.at(-10).carry({ hand: 'R', carry: [-0.25, -0.05, 0.62] });
   official.at(-10).carry({ hand: 'L', carry: [0.05, -0.02, 0.68] });
   official.at(W.checked - 0.3).lookAt(n2, { dur: 1.3 }).face('think');
-  official.at(W.nothingWrong - 0.1).lookAt([BANK - 0.2, 1.7, 9], { dur: 0.8 }).nod(1).face('calm');
+  official.at(W.nothingWrong - 0.1).lookAt([PALACE + 7.0, 1.7, 8], { dur: 0.8 }).nod(1).face('calm');
   official.at(W.nothingWrong - 0.15).says(0.8);
   official.at(W.nothingWas - 0.05).face('smug');
   // flight 10: December 1925. The notes are called in: a clerk at a table, a queue
-  const clerk = add('clerk', OFFICIAL2, { at: [BANK - 2.9, 0, 2.2], yaw: 0.7, face: 'stern' });
-  const Q = [[BANK - 1.4, 2.95, -1.15], [BANK - 0.4, 3.15, -1.0], [BANK + 0.6, 3.3, -0.9], [BANK + 1.6, 3.4, -0.85]];
+  const clerk = add('clerk', OFFICIAL2, { at: [BANK - 2.3, 0, 3.3], yaw: 0.7, face: 'stern' });
+  const Q = [[BANK - 0.9, 3.35, -1.15], [BANK - 0.1, 3.55, -1.0], [BANK + 0.7, 3.7, -0.9], [BANK + 1.4, 3.8, -0.85]];
   const qLooks = [LADY, MAN2, MAN, { ...LADY, costume: { kind: 'dress', color: '#2f63a8', print: '#f4efe2' }, hairColor: '#7a4a2a' }];
   const queue = Q.map(([x, z, yaw], i) => add('q' + i, qLooks[i], { at: [x, 0, z], yaw, face: i ? 'worried' : 'sad' }));
   const qn = queue.map((q) => { const n = note('2M 41708', { inked: true }); g.add(n); cast.attach(n, -10, q.actor.sockets.handR, NOTE_GRIP); q.at(-10).carry({ hand: 'R', carry: [-0.1, 0.1, 0.55] }); return n; });
-  const CRATE = [BANK - 2.6, 0.78, 3.05];
+  const CRATE = [BANK - 2.0, 0.78, 3.85];
   const table = G(M(rbox(1.6, 0.06, 0.8, 0.01), F.wood(F.OAK, 71), { at: [0, 0.75, 0] }));
   for (const x of [-0.72, 0.72]) for (const z of [-0.34, 0.34]) table.add(M(rbox(0.06, 0.75, 0.06, 0.01), F.wood(F.OAK, 72), { at: [x, 0.375, z] }));
   table.add(M(rbox(0.7, 0.32, 0.5, 0.02), F.wood('#8a6a42', 73), { at: [0.2, 0.94, 0] }));
@@ -234,38 +235,43 @@ export function buildLisbon() {
     c.fillStyle = '#2a2430'; c.textAlign = 'center'; c.font = `40px ${F.HEAVY}`; c.fillText('AVISO', w / 2, 60);
     c.font = `28px ${F.HEAVY}`; c.fillText('NOTAS DE', w / 2, 120); c.fillStyle = '#c2242a'; c.font = `64px ${F.HEAVY}`; c.fillText('500$', w / 2, 190);
     c.fillStyle = '#2a2430'; c.font = `22px ${F.HEAVY}`; c.fillText('RETIRADAS DE', w / 2, 250); c.fillText('CIRCULAÇÃO', w / 2, 280); c.font = `18px ${F.HEAVY}`; c.fillText('DEZEMBRO 1925', w / 2, 330);
-  }), 0.8), { at: [BANK - 4.4, 2.1, 0.04], cast: false });
+  }), 0.8), { at: [BANK - 3.2, 2.1, 0.04], cast: false });
   g.add(poster);
 
   // ---- effects ----
   const dust = puffs();
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], e.pos[1] + 0.03, e.pos[2]], { count: 3, size: 0.2, color: '#cfc4b0', life: 0.55, spread: 0.2, opacity: 0.3, seed: Math.round(e.t * 100) });
-  const stars = glint([{ at: [JAIL + 1.3, 3.0, 0.1], size: 0.5, t0: W.see }, { at: [BOX[0], 1.55, BOX[2] + 0.2], size: 0.5, t0: POST_T[1] + 0.1 }, { at: [PALACE, 5.6, 2.4], size: 0.7, t0: W.palace }, { at: [BANK - 1.0, 1.7, 3.4], size: 0.4, t0: W.nothingWrong + 0.2 }]);
+  const stars = glint([{ at: [JAIL + 1.3, 3.0, 0.1], size: 0.5, t0: W.see }, { at: [BOX[0], 1.55, BOX[2] + 0.2], size: 0.5, t0: POST_T[1] + 0.1 }, { at: [PALACE, 5.6, 2.4], size: 0.7, t0: W.palace }, { at: [PALACE + 12.0, 1.7, 3.4], size: 0.4, t0: W.nothingWrong + 0.2 }]);
   g.add(stars.g);
   timed.push((t) => { dust.update(t); stars.update(t); });
 
   const shots = [
+    // flight 2: one push down Reis's line (no pan): he walks out of the gate toward us, the jail wall behind him
     { name: 'lisbon: 1924, Reis walks out of jail', from: CUT.s2, to: CUT.s3, in: 'whip', dir: -1, mood: SUN, shadow: 9,
       T: [CUT.s2, W.artur, W.conMan, CUT.s3],
-      pos: [[JAIL + 2.6, 2.0, 10.2], [JAIL + 2.2, 1.9, 9.0], [JAIL + 1.6, 1.85, 7.9], [JAIL + 1.4, 1.85, 7.5]],
-      look: [[JAIL, 2.0, 0], [JAIL + 0.4, 1.35, 1.6], [JAIL + 0.5, 1.2, 2.3], [JAIL + 0.5, 1.2, 2.3]],
-      fov: [36, 34, 33, 33], focus: [10.4, 7.7, 5.7, 5.3], K: [60, 50, 44, 44], band: 0.05 },
-    { name: "lisbon: Waterlow's man posts letter after letter; ignored", from: CUT.s5, to: CUT.s6, in: 'whip', dir: 1, mood: SUN, shadow: 9,
+      pos: [[JAIL + 0.5, 2.3, 11.0], [JAIL + 0.5, 2.0, 9.6], [JAIL + 0.5, 1.85, 7.9], [JAIL + 0.5, 1.85, 7.4]],
+      look: [[JAIL + 0.3, 2.2, 1.2], [JAIL + 0.3, 2.0, 1.2], [JAIL + 0.3, 1.9, 1.2], [JAIL + 0.3, 1.9, 1.2]],
+      fov: [48, 46, 44, 44], focus: [10.0, 8.6, 6.0, 5.6], K: [60, 50, 44, 44], pace: 'push', band: 0.05 },
+    // flight 5: one push toward Romer at the post box, the WATERLOW plaque above and behind him
+    { name: "lisbon: Waterlow's man posts letter after letter; ignored", from: CUT.s5, to: CUT.s6, in: 'cut', mood: SUN, shadow: 9,
       T: [CUT.s5, W.rat, W.wrote + 0.3, W.illegal, CUT.s6],
-      pos: [[OFFICE - 1.6, 2.6, 9.6], [OFFICE - 0.2, 2.1, 9.0], [OFFICE + 0.8, 1.9, 8.2], [OFFICE + 1.3, 1.85, 7.7], [OFFICE + 1.5, 1.85, 7.4]],
-      look: [[OFFICE - 0.6, 3.2, 0], [OFFICE + 0.9, 1.6, 1.6], [BOX[0] - 0.4, 1.25, 2.3], [BOX[0] - 0.5, 1.25, 2.4], [BOX[0] - 0.5, 1.25, 2.4]],
-      fov: [36, 34, 33, 33, 33], focus: [9.6, 7.8, 6.0, 5.4, 5.1], K: [60, 50, 44, 44, 44], band: 0.05 },
-    { name: 'lisbon: the palace, the Bank shares, the whispers, GENUINE', from: CUT.s7, to: CUT.s8, in: 'flash', mood: SUN, shadow: 11,
+      pos: [[BOX[0] - 0.6, 2.7, 11.2], [BOX[0] - 0.6, 2.3, 9.8], [BOX[0] - 0.6, 2.0, 8.4], [BOX[0] - 0.6, 1.85, 7.4], [BOX[0] - 0.6, 1.85, 7.1]],
+      look: [[BOX[0] - 0.6, 2.3, 1.8], [BOX[0] - 0.6, 2.0, 1.8], [BOX[0] - 0.6, 1.5, 1.8], [BOX[0] - 0.6, 1.5, 1.8], [BOX[0] - 0.6, 1.5, 1.8]],
+      fov: [40, 38, 34, 34, 34], focus: [9.4, 8.0, 6.6, 5.6, 5.3], K: [60, 50, 44, 44, 44], pace: 'push', band: 0.05 },
+    // flight 7: one push along the pavement toward the people: Reis at his palace (near), the whisperers, the bank's
+    // official (far), all on one line of sight from the road; the camera stays on the road side and never passes them
+    { name: 'lisbon: the palace, the Bank shares, the whispers, GENUINE', from: CUT.s7, to: CUT.s8, in: 'cut', mood: SUN, shadow: 11,
       T: [CUT.s7, W.palace, W.buying + 0.4, W.whispered, W.nothingWrong, CUT.s8],
-      pos: [[PALACE - 2.0, 3.6, 15.0], [PALACE + 1.8, 2.3, 9.8], [PALACE + 3.6, 2.1, 9.6], [BANK - 6.2, 1.9, 8.8], [BANK - 2.6, 1.85, 8.2], [BANK - 1.9, 1.8, 7.5]],
-      look: [[PALACE, 3.8, 0], [PALACE + 3.2, 1.4, 3.0], [PALACE + 3.6, 1.15, 3.1], [BANK - 4.6, 1.3, 2.6], [BANK - 1.0, 1.35, 2.9], [BANK - 1.0, 1.4, 3.0]],
-      fov: [38, 36, 33, 33, 33, 32], focus: [15, 10.3, 5.9, 6.4, 5.5, 4.6], K: [70, 60, 44, 44, 44, 44], band: 0.05 },
-    { name: 'lisbon: December 1925, every note called in', from: CUT.s10, to: CUT.s11, in: 'flash', mood: WINTER, shadow: 9,
+      pos: [[PALACE - 14.0, 2.1, 11.2], [PALACE - 10.0, 2.0, 10.8], [PALACE - 5.5, 1.95, 10.0], [PALACE, 1.9, 8.8], [PALACE + 5.0, 1.85, 8.2], [PALACE + 6.0, 1.85, 8.1]],
+      look: [[PALACE + 6.0, 1.5, 3.0], [PALACE + 6.0, 1.5, 3.0], [PALACE + 7.0, 1.5, 3.0], [PALACE + 9.5, 1.5, 3.0], [PALACE + 11.0, 1.5, 3.0], [PALACE + 11.0, 1.5, 3.0]],
+      fov: [38, 36, 34, 33, 33, 32], focus: [19.5, 15.5, 12.7, 11.1, 8.7, 8.0], K: [70, 60, 50, 44, 44, 44], pace: 'push', band: 0.05 },
+    // flight 10: one push toward the clerk and the crate; the queue stands in the line behind
+    { name: 'lisbon: December 1925, every note called in', from: CUT.s10, to: CUT.s11, in: 'cut', mood: WINTER, shadow: 9,
       T: [CUT.s10, W.called, W.thousand, CUT.s11],
-      pos: [[BANK - 5.6, 2.4, 10.4], [BANK - 4.6, 2.2, 9.4], [BANK - 2.6, 2.1, 8.4], [BANK - 2.2, 2.05, 8.0]],
-      look: [[BANK - 2.4, 1.5, 1.6], [BANK - 2.0, 1.25, 2.7], [BANK - 1.8, 1.15, 2.9], [BANK - 1.7, 1.15, 2.9]],
-      fov: [36, 34, 34, 34], focus: [9.3, 7.5, 5.6, 5.2], K: [60, 50, 44, 44], band: 0.05 },
+      pos: [[BANK - 2.6, 2.3, 13.4], [BANK - 2.3, 2.05, 11.4], [BANK - 2.1, 1.9, 9.8], [BANK - 2.0, 1.88, 9.5]],
+      look: [[BANK - 0.8, 1.3, 3.4], [BANK - 0.8, 1.3, 3.4], [BANK - 0.8, 1.3, 3.4], [BANK - 0.8, 1.3, 3.4]],
+      fov: [52, 50, 50, 50], focus: [10.2, 8.2, 6.5, 6.2], K: [60, 50, 44, 44], pace: 'push', band: 0.05 },
   ];
   const labels = [
     ['1924', { at: [JAIL - 0.2, 3.3, 0.8], from: W.y1924 - 0.05, to: CUT.s3 - 0.05, size: 0.07 }],
@@ -273,8 +279,8 @@ export function buildLisbon() {
     ["WATERLOW'S MAN", { at: [BOX[0] - 0.75, 2.25, BOX[2] + 0.55], from: W.ownMan - 0.05, to: W.wrote, size: 0.05 }],
     ['IGNORED', { at: [BOX[0] - 0.2, 2.2, BOX[2] + 0.5], from: W.ignored, to: CUT.s6 - 0.03, icon: 'x', rim: '#ff6b5a', size: 0.06 }],
     ['BANK SHARES', { at: [TABLE[0] + 0.1, 1.75, TABLE[2]], from: W.bank2 - 0.1, to: W.whispered - 0.4, icon: 'tri', size: 0.05 }],
-    ['FAKE?', { at: [BANK - 4.9, 2.3, 2.8], from: W.fake - 0.1, to: W.checked - 0.1, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
-    ['GENUINE', { at: [BANK - 1.0, 2.3, 3.0], from: W.nothingWrong - 0.05, to: CUT.s8 - 0.05, icon: 'tick', size: 0.06 }],
+    ['FAKE?', { at: [PALACE + 8.8, 2.3, 2.9], from: W.fake - 0.1, to: W.checked - 0.1, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
+    ['GENUINE', { at: [PALACE + 12.0, 2.3, 3.0], from: W.nothingWrong - 0.05, to: CUT.s8 - 0.05, icon: 'tick', size: 0.06 }],
     ['CALLED IN', { at: [CRATE[0] + 0.9, 2.0, CRATE[2]], from: W.called - 0.1, to: W.over - 0.2, size: 0.055 }],
     ['200,000+ CAME BACK', { at: [CRATE[0] + 0.9, 2.0, CRATE[2]], from: W.over, to: CUT.s11 - 0.05, icon: 'tri', size: 0.05 }],
   ];

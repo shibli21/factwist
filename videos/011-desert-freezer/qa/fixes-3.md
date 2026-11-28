@@ -1,0 +1,1 @@
+Review 3 was the last allowed review. r3-1, r3-2, r3-3 (s3 framing: builder clipped at the pit and at the wall beat, merchant's arm clipped at the right edge on the ponds beat) and r3-4 (low, s8) are left open and reported.

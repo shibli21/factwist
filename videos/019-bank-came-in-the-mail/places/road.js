@@ -193,9 +193,9 @@ export function buildRoad() {
   driver.at(SNAP_T).face('shock').lookAt(local(-1.6, roadY(-1.6) + 0.5, 1.2), { dur: 0.9 }).after(0.9).lookAt([3, 0.8, 0.8], { dur: 0.6 });
   driver.at(PULL_T).pullLever(local(leverTop.x, leverTop.y, leverTop.z), { hand: 'R', dir: [-1, -0.2, 0], dist: 0.3, dur: 0.35, hold: 0.2 }).face('worried');
   // he jumps clear and runs up the road, then turns to watch
-  const HOP = local(0.9, roadY(0.9), 2.05), UP = local(4.6, roadY(4.6), 1.9);
+  const HOP = local(0.9, roadY(0.9), 2.05), UP = local(1.4, roadY(1.4), 1.4);
   driver.at(HOP_T).walkTo(HOP, { speed: 3.0 }).face('shock');
-  driver.at(HOP_T + 0.62).runTo(UP, { speed: 4.2, yaw: -0.35 });
+  driver.at(HOP_T + 0.62).runTo(UP, { speed: 4.2, yaw: 0.7 });
   driver.at(HOP_T + 1.65).lookAt(() => { const q = localAt(Math.min(W.over, TIP_T), new THREE.Vector3(-0.8, 1.2, 0)); return local(q.x, q.y, q.z); }, { dur: Infinity });
   driver.at(W.over + 0.05).gasp(0.8);
   driver.at(W.driver - 0.1).face('worried').after(0.3).shrug(0.9).face('happy');
@@ -218,9 +218,9 @@ export function buildRoad() {
   const exhaust = smoke({ at: (b) => localAt(Math.min(b, SNAP_T), new THREE.Vector3(-0.3, 0.45, -0.7)).toArray(), rate: 10, life: 1.8, rise: 0.5, drift: [-0.6, 0.2], size: [0.15, 1.0], color: ['#6a6670', '#a9a4ac'], opacity: 0.45, from: CUT.s6, to: SNAP_T, seed: 6 });
   const engine = localAt(FIRE_T, new THREE.Vector3(1.9, 1.0, 0));
   const bed = localAt(FIRE_T, new THREE.Vector3(-1.2, 1.4, 0));
-  const flame1 = fire({ at: engine.toArray(), size: 0.85, from: FIRE_T, drift: [0.4, -0.7], rise: 1.1, smokeSize: [0.5, 2.0], seed: 3 });
-  const flame2 = fire({ at: bed.toArray(), size: 1.1, from: FIRE_T + 0.22, drift: [0.4, -0.7], rise: 1.2, smokeSize: [0.5, 2.0], seed: 8 });
-  const flame3 = fire({ at: [bed.x - 1.0, bed.y - 0.2, bed.z + 0.3], size: 0.6, from: FIRE_T + 0.5, drift: [0.4, -0.7], rise: 0.8, seed: 11, smoke: false });
+  const flame1 = fire({ at: engine.toArray(), size: 1.3, from: FIRE_T, drift: [0.4, -0.7], rise: 1.1, smokeSize: [0.5, 2.0], seed: 3 });
+  const flame2 = fire({ at: bed.toArray(), size: 1.7, from: FIRE_T + 0.22, drift: [0.4, -0.7], rise: 1.2, smokeSize: [0.5, 2.0], seed: 8 });
+  const flame3 = fire({ at: [bed.x - 1.0, bed.y - 0.2, bed.z + 0.3], size: 1.0, from: FIRE_T + 0.5, drift: [0.4, -0.7], rise: 0.8, seed: 11, smoke: false });
   g.add(exhaust.g, flame1.g, flame2.g, flame3.g);
   const flicker = new THREE.PointLight('#ff8a3a', 0, 14, 2);
   flicker.position.copy(engine).add(new THREE.Vector3(0, 0.8, 1));
@@ -269,11 +269,11 @@ export function buildRoad() {
   // ---- the flight ----
   const DRV = new THREE.Vector3(...UP).add(C0);
   const shots = [
-    { name: 'road: the truck climbs, the chain snaps, it rolls back, turns over and burns; the driver is fine', from: CUT.s6, to: CUT.s7, in: 'flash', mood: SUN, shadow: 22,
+    { name: 'road: the truck climbs, the chain snaps, it rolls back, turns over and burns; the driver is fine', from: CUT.s6, to: CUT.s7, in: 'cut', mood: SUN, shadow: 22,
       T: [CUT.s6, W.truck, SNAP_T + 0.15, W.brakes + 0.1, W.backwards + 0.1, W.over + 0.2, W.fire + 0.3, W.driver + 0.2, W.most + 0.1, CUT.s7],
-      pos: [[9.0, 3.4, 13.5], [6.5, 2.8, 10.5], [0.6, 1.25, 4.6], [3.8, 2.2, 3.8], [3.6, 3.1, 10.0], [2.2, 3.4, 11.8], [1.6, 3.2, 11.4], [7.4, 2.0, 7.0], [5.4, 3.0, 10.6], [3.2, 3.4, 10.8]],
-      look: [[-8, 0.6, 0], [-3.5, 0.9, 0], [-1.05, 0.45, 0.8], [0.6, 1.75, 0.45], [-1.2, 1.2, 0.6], [-2.4, 0.8, 0.2], [-2.6, 1.0, 0.2], [3.6, 1.2, 1.8], [-2.4, 0.8, 0.6], [-3.6, 0.8, 0.6]],
-      fov: [36, 34, 32, 34, 38, 40, 40, 38, 40, 40], focus: [17, 11, 4.0, 4.9, 9.4, 11.5, 11.4, 6.4, 11.4, 11.2], K: [80, 80, 60, 70, 90, 100, 100, 80, 100, 100], band: 0.04 },
+      pos: [[13.5, 3.4, 7.4], [12.9, 3.3, 7.3], [12.2, 3.2, 7.2], [11.6, 3.1, 7.1], [11.1, 3.0, 7.0], [10.6, 2.9, 6.9], [10.2, 2.9, 6.8], [9.8, 2.8, 6.8], [9.5, 2.8, 6.7], [9.3, 2.8, 6.7]],
+      look: [[-1.5, 0.7, 0.8], [-1.5, 0.7, 0.8], [-1.5, 0.7, 0.8], [-1.5, 0.7, 0.8], [-1.5, 0.7, 0.8], [-1.6, 0.7, 0.9], [-1.7, 0.7, 0.9], [-1.7, 0.7, 0.9], [-1.7, 0.7, 0.9], [-1.7, 0.7, 0.9]],
+      fov: [32, 32, 32, 33, 34, 35, 35, 36, 36, 36], focus: [15.2, 14.5, 13.8, 13.2, 12.6, 12.2, 11.8, 11.5, 11.2, 11.0], K: 80, pace: 'push', band: 0.06 },
   ];
   const labels = [
     ['CHAIN SNAPS', { at: [sprocketW.x, sprocketW.y + 0.9, sprocketW.z + 0.3], from: SNAP_T + 0.05, to: W.brakes - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.05 }],

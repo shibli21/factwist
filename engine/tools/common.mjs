@@ -77,3 +77,29 @@ export function contactSheet(files, out, opts = {}) {
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...files.flatMap((f) => ['-i', f]), '-filter_complex', xstackFilter(files.length, { ...opts, cols }), '-q:v', '3', out]);
   return out;
 }
+
+// One graphics card, several builders: every tool that draws (stills, render, thumbnail, regress) takes this lock
+// first and holds it until its process exits. A lock whose owner process is gone is taken over.
+//   await gpuLock('stills 021-dissolved-nobel-medals')
+export async function gpuLock(what) {
+  const dir = path.join(os.tmpdir(), 'factwist-gpu.lock'), owner = path.join(dir, 'owner.json');
+  let said = false;
+  for (;;) {
+    try {
+      fs.mkdirSync(dir);
+      fs.writeFileSync(owner, JSON.stringify({ pid: process.pid, what, since: new Date().toISOString() }));
+      const release = () => { try { if (JSON.parse(fs.readFileSync(owner, 'utf8')).pid === process.pid) fs.rmSync(dir, { recursive: true, force: true }); } catch { /* gone */ } };
+      process.on('exit', release);
+      for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { release(); process.exit(130); });
+      return;
+    } catch {
+      let o = null;
+      try { o = JSON.parse(fs.readFileSync(owner, 'utf8')); } catch { /* being written */ }
+      let alive = true;
+      if (o) { try { process.kill(o.pid, 0); } catch { alive = false; } }
+      if (!alive) { fs.rmSync(dir, { recursive: true, force: true }); continue; }
+      if (!said) { console.log(`waiting for the graphics card (${o ? o.what : 'busy'})...`); said = true; }
+      await new Promise((r) => setTimeout(r, 5000));
+    }
+  }
+}

@@ -24,9 +24,9 @@ m.place(OUTSIDE, CUT["s7"], -28, fade_in=0.3, fade_out=0.4, length=CUT["s8"] - C
 for a, b in (("s2", "s3"), ("s5", "s6")):
     m.place(OUTSIDE, CUT[a], -31, fade_in=0.2, fade_out=0.3, length=CUT[b] - CUT[a], loop=True, note="the town through the balcony doors")
 
-# Whip pans where the place changes (the white flashes are left silent)
-for i, cut in enumerate(("s2", "s4", "s5", "s6", "s9")):
-    m.place(SWISH / f"swish-{(9, 4, 7, 11, 2)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
+# Whip pans (the two real jumps in space; the other joins are hard cuts, and the one white flash, into 1995, is silent)
+for i, cut in enumerate(("s2", "s9")):
+    m.place(SWISH / f"swish-{(9, 2)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
 
 # Flight 1 (street.js): the envelope changes hands on "every month"; he points up at her flat
 m.place(PAPER / "Stationery_04.wav", W["pay"] - 0.05, -14, note="envelope held out")
@@ -50,8 +50,8 @@ m.place(PAPER / "Stationery_15.wav", W["maths"] - 0.1, -14, length=1.6, fade_out
 m.place(UI / "confirmation_001.ogg", W["bargain"], -13, note="A BARGAIN label")
 
 # Flight 4 (street.js): the postman's steps and the letterbox; her bicycle
-for k in range(3):
-    m.place(STEPS[k], CUT["s4"] + 0.05 + k * 0.33, -20, note="postman's steps")
+for k in range(2):
+    m.place(STEPS[k], CUT["s4"] + 0.0 + k * 0.33, -20, note="postman's steps")
 m.place(RPG / "metalLatch.ogg", W["wentOut"] + 0.05, -11, note="envelope through the letterbox")
 m.place(LIB / "antum-bicycle-horn/bicycle-horn-1.wav", W["hundred"] + 0.3, -16, note="her bicycle horn")
 m.place(UI / "drop_004.ogg", W["hundred"], -15, note="100 label")
@@ -67,8 +67,8 @@ m.place(UI / "drop_003.ogg", W["h117"], -15, note="UNTIL 117 label")
 m.place(RPG / "bookPlace3.ogg", W["envelopes2"] + 0.05, -12, note="envelope on the tower")
 
 # Flight 7 (street.js): the widow's steps, the post box on "keep paying"
-for k in range(6):
-    m.place(STEPS[(k + 4) % 10], W["lawyerDied"] + 0.45 + k * 0.62, -22, note="the widow's steps")
+for k in range(5):
+    m.place(STEPS[(k + 4) % 10], CUT["s7"] + 1.0 + k * 0.6, -22, note="the widow's steps")
 m.place(UI / "drop_002.ogg", W["christmas"], -16, note="25 DEC 1995 label")
 m.place(RPG / "metalLatch.ogg", W["keepPaying"] + 0.1, -12, note="envelope into the post box")
 

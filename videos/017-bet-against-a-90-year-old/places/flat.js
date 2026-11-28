@@ -13,7 +13,6 @@ import { smoke, glint } from '@kit/toy/fx.js';
 import { makeStickman, makeCast } from '@kit/actor';
 import { armchair, sideboard, clothTable, rushChair, placeSetting, cake, cigarette, ashtray, photoFrame, wallCalendar, arlesSkyline, tometteTex, planter } from '../props.js';
 import { CALMENT } from '../cast.js';
-import { pullBack } from '../pull.js';
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
@@ -91,6 +90,7 @@ export function buildFlat() {
   }
   // lace curtains tied back either side, on a brass rod
   g.add(M(cyl(0.015, WIN.w + 1.1, 10), brass(0.2), { at: [WIN.x, WIN.h + 0.2, ZB + 0.12], rot: [0, 0, Math.PI / 2] }));
+  for (const s of [-1, 1]) g.add(M(rbox(0.05, 0.05, 0.16, 0.01), brass(0.2), { at: [WIN.x + s * (WIN.w + 1.1) / 2 - s * 0.06, WIN.h + 0.2, ZB + 0.07] })); // the rod's wall brackets
   const lace = canvasTex(128, 256, (c, w, h) => { c.fillStyle = '#f6f1e4'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(200,190,170,0.6)'; c.lineWidth = 2; for (let y = 0; y < h; y += 16) for (let x = 0; x < w; x += 16) { c.beginPath(); c.arc(x + 8, y + 8, 5, 0, TAU); c.stroke(); } });
   for (const s of [-1, 1]) {
     const geo = new THREE.PlaneGeometry(0.5, WIN.h + 0.1, 16, 6), p = geo.attributes.position;
@@ -114,13 +114,13 @@ export function buildFlat() {
   for (let i = 0; i < 8; i++) g.add(M(new THREE.IcosahedronGeometry(1.6, 1), new THREE.MeshStandardMaterial({ color: ['#6f9a48', '#86ad52'][i % 2], roughness: 0.95, flatShading: true }), { at: [WIN.x - 9 + i * 2.6, -2.2, ZB - 9 - (i % 3)], cast: false }));
 
   // ---- left: the armchair, the side table with the photographs, the sideboard, pictures ----
-  const ARM = { x: -1.5, z: -1.15, yaw: 0.42 };
+  const ARM = { x: -0.75, z: -1.1, yaw: 0.3 }; // in front of the balcony doors, so one push takes in calendar, Arles and her
   g.add(at(armchair({ fabric: '#9a5a6a', seat: 0.45 }), ARM.x, 0, ARM.z, ARM.yaw));
   const st = F.smallTable({ w: 0.6, d: 0.45, h: 0.62, base: F.WALNUT });
-  at(st, -2.45, 0, -0.55, 0.3);
+  at(st, -1.75, 0, -0.55, 0.3);
   g.add(st);
   const PH = [];
-  [['man', -2.62, -0.5, 0.5], ['woman', -2.42, -0.68, 0.42], ['man', -2.25, -0.46, 0.25]].forEach(([who, x, z, ry], i) => {
+  [['man', -1.92, -0.5, 0.5], ['woman', -1.72, -0.68, 0.42], ['man', -1.55, -0.46, 0.25]].forEach(([who, x, z, ry], i) => {
     const p = photoFrame(who, { seed: i });
     at(p, x, 0.62, z, ry);
     g.add(p);
@@ -128,7 +128,7 @@ export function buildFlat() {
   });
   // a table lamp with a pleated shade
   const tl = G(M(lathe([[0, 0], [0.07, 0], [0.05, 0.04], [0.03, 0.3], [0, 0.3]], 16), paint('#3f7a6a')), M(lathe([[0.17, 0.28], [0.1, 0.5], [0.0, 0.5]], 18), new THREE.MeshStandardMaterial({ color: '#f2e4c4', roughness: 0.9, emissive: new THREE.Color('#f2c88a'), emissiveIntensity: 0.35, side: THREE.DoubleSide })));
-  at(tl, -2.6, 0.62, -0.72);
+  at(tl, -1.9, 0.62, -0.72);
   g.add(tl);
   const sb = sideboard({ w: 1.6, h: 0.95, d: 0.48 });
   at(sb, -2.25, 0, ZB + 0.26);
@@ -195,7 +195,7 @@ export function buildFlat() {
   const fl = new THREE.PointLight('#ffe8c8', 1.8, 9, 2);
   fl.position.set(-0.8, 2.4, 2.4);
   const ll = new THREE.PointLight('#ffd9a0', 1.2, 3, 2);
-  ll.position.set(-2.6, 1.05, -0.72);
+  ll.position.set(-1.9, 1.05, -0.72);
   g.add(pl, fl, ll);
 
   // ---- the people ----
@@ -232,7 +232,7 @@ export function buildFlat() {
   const tray2 = smoke({ at: [CIG_REST[0] + 0.035, CIG_REST[1] + 0.005, CIG_REST[2]], rate: 4, life: 2.2, rise: 0.22, drift: [0.02, 0.01], size: [0.012, 0.09], color: '#e6e4ea', opacity: 0.3, from: T_DOWN + 0.4, seed: 53, soft: true });
   const all = [...wisps, puff, tray1, tray2];
   for (const s of all) g.add(s.g);
-  const stars = glint([{ at: [-2.42, 0.86, -0.66], size: 0.18, t0: W.jeanne + 0.3 }, { at: [ASH[0] - 0.05, ASH[1] + 0.03, ASH[2] + 0.04], size: 0.15, t0: W.meals }]);
+  const stars = glint([{ at: [-1.72, 0.86, -0.66], size: 0.18, t0: W.jeanne + 0.3 }, { at: [ASH[0] - 0.05, ASH[1] + 0.03, ASH[2] + 0.04], size: 0.15, t0: W.meals }]);
   g.add(stars.g);
   timed.push((t) => { for (const s of all) s.update(t); stars.update(t); });
 
@@ -253,21 +253,21 @@ export function buildFlat() {
   update(0);
 
   const shots = [
-    // ONE flight: the 1965 calendar, Arles through the balcony doors, then left to her in the armchair and the photographs
-    { name: 'flat: 1965, Arles, Jeanne Calment had no family left', from: CUT.s2, to: CUT.s3, in: 'whip', dir: -1, mood: FLAT_MOOD, shadow: 7, hazeD: 0.012, band: 0.03,
+    // ONE flight, a push straight at the back wall: the 1965 calendar (right), Arles through the balcony doors (middle) and
+    // her in the armchair in front of them (left) are all in the opening wide; the push lands on her and the photographs
+    { name: 'flat: 1965, Arles, Jeanne Calment had no family left', from: CUT.s2, to: CUT.s3, in: 'whip', dir: -1, mood: FLAT_MOOD, pace: 'push', shadow: 7, hazeD: 0.012, band: 0.05,
       T: [CUT.s2, W.y1965 + 0.1, W.arles + 0.25, W.jeanne + 0.15, W.family, CUT.s3],
-      pos: [[1.9, 1.55, 2.4], [1.75, 1.6, 1.9], [0.75, 1.7, 1.7], [-0.3, 1.45, 2.1], [-0.75, 1.3, 1.45], [-0.9, 1.25, 1.2]],
-      look: [[1.45, 1.6, ZB], [1.5, 1.65, ZB], [0.3, 1.9, -7], [-1.45, 0.95, -1.1], [-1.75, 0.9, -1.0], [-1.85, 0.9, -1.0]],
-      fov: [34, 32, 36, 36, 33, 32], focus: [4.6, 4.2, 6.0, 3.4, 2.5, 2.25], K: [40, 40, 30, 46, 50, 52] },
-    // ONE flight: on the cake, she blows the candles out; back to show the table laid for one; in to the cigarette
-    { name: 'flat: 109, still on her own; a cigarette after meals', from: CUT.s5, to: CUT.s6, in: 'whip', dir: 1, mood: FLAT_MOOD_84, shadow: 7, hazeD: 0.012, band: 0.03,
+      pos: [[0.15, 1.75, 5.4], [0.1, 1.7, 4.9], [-0.05, 1.6, 4.3], [-0.2, 1.45, 3.7], [-0.4, 1.3, 3.0], [-0.5, 1.25, 2.8]],
+      look: [[0.35, 1.7, -2.8], [0.25, 1.6, -2.6], [-0.1, 1.35, -2.0], [-0.55, 1.1, -1.3], [-0.75, 0.95, -1.1], [-0.8, 0.95, -1.1]],
+      fov: [46, 44, 40, 38, 34, 34], focus: [8.0, 7.4, 6.2, 4.8, 3.9, 3.7], K: [30, 30, 32, 40, 46, 48] },
+    // ONE flight, a push along the table's axis: the cake in front, she behind it; the push lands on the candles, then on her
+    // face and the cigarette (the table laid for one is in the wide opening)
+    { name: 'flat: 109, still on her own; a cigarette after meals', from: CUT.s5, to: CUT.s6, in: 'cut', mood: FLAT_MOOD_84, pace: 'push', shadow: 7, hazeD: 0.012, band: 0.05,
       T: [CUT.s5, W.nine, W.living + 0.1, W.own + 0.3, W.cigarette, W.h117, CUT.s6],
-      pos: [[1.75, 1.4, 1.4], [1.7, 1.38, 1.15], [0.9, 2.1, 3.1], [0.6, 2.0, 3.3], [1.95, 1.35, 1.2], [2.05, 1.3, 0.95], [2.1, 1.3, 0.85]],
-      look: [[1.5, 0.95, -1.05], [1.5, 0.98, -1.1], [1.5, 0.85, -1.1], [1.45, 0.85, -1.1], [1.55, 0.98, -1.5], [1.55, 0.98, -1.55], [1.55, 0.98, -1.55]],
-      fov: [34, 33, 38, 38, 32, 31, 31], focus: [2.6, 2.4, 4.4, 4.6, 2.85, 2.65, 2.6], K: [50, 50, 40, 40, 52, 54, 54] },
+      pos: [[1.6, 1.55, 3.6], [1.6, 1.5, 3.1], [1.62, 1.5, 2.85], [1.64, 1.48, 2.7], [1.68, 1.42, 2.5], [1.72, 1.4, 2.35], [1.74, 1.4, 2.3]],
+      look: [[1.55, 1.05, -1.0], [1.55, 1.0, -1.0], [1.55, 1.1, -1.1], [1.55, 1.15, -1.2], [1.6, 1.2, -1.4], [1.62, 1.2, -1.5], [1.62, 1.2, -1.5]],
+      fov: [40, 38, 36, 34, 32, 31, 31], focus: [4.6, 4.1, 3.95, 3.9, 3.9, 3.85, 3.8], K: [50, 50, 50, 50, 52, 54, 54] },
   ];
-  pullBack(shots[0], [1.35, 1.3, 1.0, 1.5, 1.6, 1.6]);
-  pullBack(shots[1], [1.6, 1.6, 1.15, 1.15, 1.55, 1.55, 1.55]);
   const labels = [
     ['1965', { at: [1.55, 2.45, ZB + 0.3], from: W.y1965, to: W.arles + 0.2, size: 0.06, rim: '#f6c35a' }],
     ['ARLES, FRANCE', { at: [0.3, 3.4, -9], from: W.arles, to: W.jeanne - 0.05, size: 0.05 }],

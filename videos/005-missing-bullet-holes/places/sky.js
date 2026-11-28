@@ -24,7 +24,7 @@ const AIR = 34;   // m/s the air streams back past the planes (smoke, contrails)
 const CLOUD = 42; // m/s the cloud decks slide back below them
 const T_HIT = W.losing; // flight 2: the hero is hit
 const T_FIRE = W.hitThere, T_FALL_A = T_FIRE + 0.2, T_FALL_B = T_FIRE + 0.5; // flight 5: the engine-hit pair
-const FLAK_T = [4.95, 5.45, 5.95, 6.44, 7.05, 7.55]; // a sound sits on each of these
+const FLAK_T = [5.21, 5.73, 6.26, 6.77, 7.41, 7.94]; // a sound sits on each of these
 
 // ---- light: cold and thin at altitude -------------------------------------------------
 // Modelled on MOOD.DAY, but deeper overhead and paler at the horizon, with a brighter, cooler sun and lilac-grey haze.
@@ -421,7 +421,7 @@ export function buildSky() {
   // ---- the two flights (positions relative to this place; the scene adds `origin`) ----
   const shots = [
     {
-      name: 'sky: 1943, losing planes', from: CUT.s2, to: CUT.s3, in: 'flash',
+      name: 'sky: 1943, losing planes', from: CUT.s2, to: CUT.s3, in: 'whip', dir: 1,
       pos: [F3(-80, 7, -9.5), F3(-72, 1.5, -8), F3(-65, -4, -6.2)],
       look: [F3(14, 0.2, 5.2), F3(13, -0.4, 4.6), F3(12, -1.2, 3.4)],
       // focus 95 m with a wide sharp zone: sharp from the hero to the last row, and the clouds go soft
@@ -430,7 +430,7 @@ export function buildSky() {
     {
       // ONE flight: ahead of the stack while the tracers land evenly, in close past A's holed engines, then up and
       // back as A and B burn and fall, ending on C flying on
-      name: 'sky: bullets do not aim, the engine hits never came back', from: CUT.s5, to: CUT.s6, in: 'whip', dir: 1,
+      name: 'sky: bullets do not aim, the engine hits never came back', from: CUT.s5, to: CUT.s6, in: 'cut',
       T: [CUT.s5, W.bullets, W.equally, W.engines, W.holes, T_FIRE + 0.1, W.neverBack - 0.6, CUT.s6],
       pos: [F5(-82, 8, 19), F5(-67, 6, 16), F5(-55, -2, 12), [14, 4.5, 16], [10, 3.0, 12.5], [22, 9, 24], [30, 22, 34], [12, 18, 16]],
       look: [F5(14, 0, 2), F5(10, 0, 1.6), F5(7, 0, 1.2), [2.0, -0.2, 4.6], [1.8, -0.3, 4.2], [-6, 0, -6], [-14, -2, -12], [-16, 1, -20]],

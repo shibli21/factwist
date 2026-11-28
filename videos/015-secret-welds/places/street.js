@@ -15,7 +15,15 @@ import { puffs, glint, smoke } from '@kit/toy/fx.js';
 import { makeCar } from '@kit/toy/vehicles.js';
 import { makeStickman, makeCast } from '@kit/actor';
 import { makeTower, graniteTex, T } from '../tower.js';
-import { buildCity, AVE, ST53, ST54, CURB } from '../city.js';
+import { buildCity, AVE, ST53, ST54, CURB, AVES, STS, AW, SW } from '../city.js';
+
+// the surface under a foot: the kerbed slab of a block, or the road between the blocks (the cast crosses 54th Street)
+const streetGround = (x, z) => {
+  for (let i = 0; i < AVES.length - 1; i++) for (let j = 0; j < STS.length - 1; j++) {
+    if (x >= AVES[i] + AW && x <= AVES[i + 1] - AW && z >= STS[j] + SW && z <= STS[j + 1] - SW) return CURB;
+  }
+  return 0;
+};
 import { lampPost, trafficLight, cornerSign, hydrant, mailbox, trashCan, bench, planter, flagPole, phoneBooth, newsStand, paperBundle, handset, notebook, textTex, coffeeCup } from '../props.js';
 import timing from '../timing.json';
 
@@ -59,7 +67,7 @@ function traffic(g, lanes, span = 220) {
 
 export function buildStreet() {
   const g = new THREE.Group();
-  const cast = makeCast(g);
+  const cast = makeCast(g, { ground: streetGround });
   const add = (name, look, o) => cast.add(name, makeStickman(look), o);
   const timed = [];
   const { g: city } = buildCity();
@@ -85,7 +93,7 @@ export function buildStreet() {
   for (const z of [-24, -8, 8, 24]) g.add(at(lampPost(), 45.4, CURB, z, -Math.PI / 2));
   g.add(at(trafficLight('green'), 30.4, CURB, 30.4, Math.PI / 2), at(trafficLight('red'), 45.6, CURB, 30.6, Math.PI), at(trafficLight('green'), 30.4, CURB, -30.4, Math.PI / 2), at(trafficLight('red'), 45.6, CURB, -30.6, 0));
   g.add(at(cornerSign('LEXINGTON AV', 'E 53 ST'), 30.2, CURB, 29.6, -Math.PI / 2), at(cornerSign('LEXINGTON AV', 'E 54 ST'), 30.2, CURB, -29.6, -Math.PI / 2));
-  g.add(at(hydrant(), 30.5, CURB, 18), at(hydrant('#e2b23a'), 45.5, CURB, -14), at(mailbox(), 30.3, CURB, 27, Math.PI / 2), at(trashCan(), 30.4, CURB, -19), at(trashCan(), 30.4, CURB, 21), at(trashCan(), 45.6, CURB, 4));
+  g.add(at(hydrant(), 30.5, CURB, 18), at(hydrant('#e2b23a'), 45.5, CURB, -14), at(mailbox(), 30.3, CURB, 27, Math.PI / 2), at(trashCan(), 30.4, CURB, -14.5), at(trashCan(), 30.4, CURB, 21), at(trashCan(), 45.6, CURB, 4));
   const booth = phoneBooth();
   at(booth, 29.75, CURB, -24.7, -Math.PI / 2 + 0.3);
   g.add(booth);
@@ -95,10 +103,10 @@ export function buildStreet() {
   for (const [z, s] of [[8.4, 1], [8.0, 2]]) g.add(at(paperBundle(s), 30.4, CURB, z));
   // a banner for the year on the corner lamp
   const banner = M(new THREE.PlaneGeometry(1.0, 2.0), new THREE.MeshStandardMaterial({ map: textTex(['NEW', 'YORK', { t: '1978', color: '#c44140' }], { w: 256, h: 512, bg: '#f4efe0', fg: '#2a2430', border: '#2f5f9e' }), roughness: 0.7, side: THREE.DoubleSide }), { at: [30.6, 5.2, 24.7], rot: [0, Math.PI / 2, 0], cast: false });
-  g.add(banner);
+  banner.userData.floats = true; g.add(banner); // hangs from the corner lamp
   // parked cars along the far kerb, and the traffic
-  for (const [z, col, kind] of [[-20, '#2f6fb0', 'sedan'], [-12, CAB, 'cab'], [0, '#c44140', 'sedan'], [14, '#e9e4d8', 'sedan'], [21, CAB, 'cab']]) g.add(at(makeCar({ color: col, kind }), AVE + 5.3, 0, z, -Math.PI / 2));
-  timed.push(traffic(g, [[-4.5, 9.5, 19], [-1.2, 8.4, 23], [2.1, 10.2, 21]]));
+  for (const [z, col, kind] of [[-20, '#2f6fb0', 'sedan'], [-12, CAB, 'cab'], [0, '#c44140', 'sedan'], [14, '#e9e4d8', 'sedan'], [21, CAB, 'cab']]) g.add(at(makeCar({ color: col, kind }), AVE + 5.9, 0, z, -Math.PI / 2));
+  timed.push(traffic(g, [[0.2, 9.5, 19], [2.2, 8.4, 23], [4.0, 10.2, 21]]));
   // cars along 53rd and 54th, toward -x, far from the corners
   const cross = [];
   for (const [z, v, x0] of [[ST53 + 2, 7, 0], [ST54 - 2, 8, 40]]) for (let k = 0; k < 6; k++) {
@@ -132,7 +140,7 @@ export function buildStreet() {
     return 'w' + i;
   });
   // the student at the corner of 54th, on the phone, his notebook open: he points back up at the tower
-  const STU = [29.75, CURB, -27.1], CAM_END = [32.7, 1.5, -31.2];
+  const STU = [29.75, CURB, -27.1], CAM_END = [34, 1.7, -19];
   const stu = add('student', STUDENT, { at: STU, yaw: Math.atan2(CAM_END[0] - STU[0], CAM_END[2] - STU[2]) + 0.25, face: 'think' });
   const hs = handset(), nb = notebook();
   g.add(hs, nb);
@@ -171,10 +179,10 @@ export function buildStreet() {
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], e.pos[1] + 0.04, e.pos[2]], { count: 2, size: 0.2, color: '#b9b0b4', life: 0.5, spread: 0.15, opacity: 0.2, seed: Math.round(e.t * 100) });
   const stars = glint([
-    { at: [20, 27.4, 20], size: 2.6, t0: 10.9 },
-    { at: [20.1, 60, -20.1], size: 3.0, t0: 12.6 },
-    { at: [20, 140, 20.2], size: 5, t0: 59.6 },
-    { at: [20.2, 26, 4], size: 1.6, t0: 7.9 },
+    { at: [20, 27.4, 20], size: 2.6, t0: 11.35 },
+    { at: [20.1, 60, -20.1], size: 3.0, t0: 13.12 },
+    { at: [20, 140, 20.2], size: 5, t0: 62.04 },
+    { at: [20.2, 26, 4], size: 1.6, t0: 8.22 },
   ]);
   g.add(stars.g);
   timed.push((t) => { dust.update(t); stars.update(t); });
@@ -183,24 +191,24 @@ export function buildStreet() {
   const shots = [
     // ONE flight: low by the plaza, up the east stilt, out over the corner of 53rd to see the corners hang, along
     // Lexington to the church under the north-east corner, and down to the student on the phone
-    { name: 'street: 1978, the Citicorp Center on its stilts; the church; a student calls', from: CUT.s2, to: CUT.s3, in: 'flash', mood: SUN, shadow: 60, hazeD: 0.0028,
+    { name: 'street: 1978, the Citicorp Center on its stilts; the church; a student calls', from: CUT.s2, to: CUT.s3, in: 'cut', pace: 'push', mood: SUN, shadow: 60, hazeD: 0.0028,
       T: [CUT.s2, W.citicorp, W.four, W.nine + 0.3, W.notCorners + 0.4, (W.notCorners + W.church) / 2 + 0.3, W.church + 0.2, W.corner + 0.4, W.student, CUT.s3],
-      pos: [[45, 2.2, 31], [50, 6, 40], [60, 12, 52], [64, 14, 57], [63, 15, 59], [50, 12, 36], [44.5, 3.5, 4], [43, 2.6, -8], [35, 2.1, -33.2], [32.7, 1.6, -31.2]],
-      look: [[21, 12, 9], [16, 20, 8], [8, 30, 6], [6, 32, 5], [7, 34, 3], [18, 20, -2], [16, 19, -15], [17, 17, -18], [28.5, 4.5, -24], [29.6, 1.85, -26.9]],
-      fov: [50, 50, 50, 50, 50, 50, 56, 56, 40, 36], focus: [27, 45, 70, 82, 82, 45, 33, 32, 8, 5.1], K: [40, 20, 10, 8, 8, 14, 22, 26, 50, 80], band: 0.03 },
+      pos: [[32, 3, 80], [32, 3, 70], [32, 3, 52], [32.5, 3, 42], [33, 3.5, 30], [34, 3, 16], [34.5, 3, 8], [35, 2.6, -2], [35, 2.0, -12], [34, 1.7, -19]],
+      look: [[19, 30, 0], [19, 35, 0], [19, 14, 2], [19, 15, 0], [20, 27, -18], [23, 12, -15], [26, 4, -14], [27, 3.5, -20], [29.7, 1.8, -27], [29.7, 1.8, -27]],
+      fov: [52, 52, 50, 50, 50, 50, 48, 44, 38, 36], focus: [95, 85, 62, 50, 55, 28, 22, 20, 15, 8], K: [30, 25, 20, 16, 14, 18, 20, 30, 50, 60], band: 0.03 },
     // ONE flight: the morning: the news-stand with no papers, then up the tower to its crown
-    { name: 'street: the newspapers were on strike; hidden for seventeen years', from: CUT.s9, to: CUT.end, in: 'flash', mood: MORNING, shadow: 40, hazeD: 0.0026,
-      T: [CUT.s9, W.strike + 0.3, W.full + 0.3, W.seventeen, CUT.end],
-      pos: [[37.2, 1.65, 13.6], [36.6, 1.65, 13.2], [38.0, 2.6, 15.5], [42.5, 5.5, 26], [43.5, 7.5, 30]],
-      look: [[30.6, 1.3, 10.7], [30.6, 1.35, 10.7], [27, 8, 6], [10, 70, 2], [8, 110, 0]],
-      fov: [38, 37, 42, 50, 52], focus: [7.2, 6.6, 12, 60, 100], K: [80, 80, 50, 12, 10], band: 0.03 },
+    { name: 'street: the newspapers were on strike; hidden for seventeen years', from: CUT.s9, to: CUT.end, in: 'cut', pace: 'push', mood: MORNING, shadow: 40, hazeD: 0.0026,
+      T: [CUT.s9, W.strike + 0.3, W.full + 0.5, W.seventeen + 0.3, CUT.end],
+      pos: [[36.0, 1.65, 13.0], [36.6, 1.65, 13.2], [40.0, 3.0, 14.5], [43.0, 8, 17], [44, 14, 19]],
+      look: [[30.6, 1.6, 10.7], [30.6, 1.6, 10.7], [29.5, 5, 10.2], [25, 17, 8], [18, 38, 4]],
+      fov: [38, 37, 42, 52, 54], focus: [7.4, 8.0, 14, 55, 90], K: [80, 80, 50, 14, 10], band: 0.03 },
   ];
   const labels = [
     ['NEW YORK 1978', { at: [30.6, 7.0, 24.7], from: W.y1978, to: W.stood, size: 0.05 }],
     ['9 STOREYS', { at: [21.2, 17, 3.6], from: W.nine, to: W.middle - 0.3, size: 0.05 }],
-    ['NOT THE CORNERS', { at: [20, 29, 20], from: W.notCorners, to: W.church - 0.4, icon: 'x', rim: '#ff6b5a', size: 0.048 }],
+    ['NOT THE CORNERS', { at: [20, 22, 20], from: W.notCorners, to: W.church - 0.4, icon: 'x', rim: '#ff6b5a', size: 0.048 }],
     ['ON STRIKE', { at: [30.3, 3.0, 10.4], from: W.strike, to: W.full + 0.2, icon: 'x', rim: '#ff6b5a', size: 0.055 }],
-    ['HIDDEN UNTIL 1995', { at: [20, 110, 20], from: W.seventeen - 0.05, to: CUT.end + 1, size: 0.05 }],
+    ['HIDDEN UNTIL 1995', { at: [20, 52, 20], from: W.seventeen - 0.05, to: CUT.end + 1, size: 0.05 }],
   ];
 
   return {

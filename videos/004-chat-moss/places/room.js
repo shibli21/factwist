@@ -213,7 +213,7 @@ export function buildRoom() {
   at(chand, 0, H - 1.0, TABLE.z);
   g.add(chand);
   const easel = easelBoard();
-  at(easel, 3.6, 0, -1.25, -0.75);
+  at(easel, 3.15, 0, -0.75, -0.75);
   g.add(easel);
   const lamp = new THREE.PointLight('#ffc27a', 2.2, 7, 2);
   lamp.position.set(0, H - 1.2, TABLE.z);
@@ -226,7 +226,7 @@ export function buildRoom() {
   // shot 2: Stephenson leans over the map from the far side; shot 4: he sits at the end and listens
   const steph = add('steph', STEPHENSON_IN, { at: [0, 0, -2.3], yaw: 0, face: 'calm' });
   steph.at(-1).reach([-0.25, TOP, -1.95], { hand: 'R' }).reach([0.25, TOP, -1.95], { hand: 'L' });
-  steph.at(3.3).lookAt([0, TOP, -0.3], { dur: 1.6 });
+  steph.at(3.36).lookAt([0, TOP, -0.3], { dur: 1.6 });
   steph.at(W.planned - 0.3).point(tipAt, { hand: 'R', hold: DRAW1 - W.planned + 0.4 }).lookAt(tipAt, { dur: DRAW1 - W.planned + 0.3 });
   steph.at(DRAW1 + 0.2).lookAt([0.05, 1.7, 1.6], { dur: 1 }).face('smug');
   steph.at(CUT.s4 - 0.1).sit({ at: [-2.85, 0, -0.8], yaw: Math.PI / 2, seat: 0.53, blend: 0 });
@@ -253,7 +253,7 @@ export function buildRoom() {
   giles.at(W.through - 0.3).point([0.07, TOP + 0.05, -0.75], { hand: 'R', hold: 1.0 });
   giles.at(W.dig - 0.6).turnTo(-0.15, { dur: 0.35 });
   const boardPt = (k) => { const b = easel.userData.board; b.updateWorldMatrix(true, false); const p = new THREE.Vector3(0, 0.38 - 0.62 * k, 0.03); b.localToWorld(p); g.updateWorldMatrix(true, false); g.worldToLocal(p); return p.toArray(); };
-  giles.at(W.dig - 0.3).tap(() => boardPt(0.2), [W.dig, 21.95, W.bottom], { hand: 'R' }).lookAt([1.2, 1.6, 3.6], { dur: 0.8 });
+  giles.at(W.dig - 0.3).point(() => boardPt(0.3), { hand: 'R', hold: 1.6 }).lookAt([1.2, 1.6, 3.6], { dur: 0.8 });
   giles.at(W.dig - 0.1).says(0.8);
 
   // a thin wisp off the candles, the fire
@@ -261,24 +261,24 @@ export function buildRoom() {
   wisps.forEach((w) => g.add(w.g));
   timed.push((t) => wisps.forEach((w) => w.update(t)));
 
-  const base = { mood: ROOM_MOOD, shadow: 7, hazeD: 0.016, band: 0.06 };
+  const base = { mood: ROOM_MOOD, shadow: 7, hazeD: 0.016, band: 0.06, pace: 'push' };
   const shots = [
     { ...base, name: 'room: the plan, Liverpool to Manchester, straight over Chat Moss', from: CUT.s2, to: CUT.s3, in: 'whip', dir: -1,
-      T: [CUT.s2, W.planned, W.liverpool, W.manchester + 0.1, CUT.s3],
-      pos: [[-0.25, 1.55, 1.25], [-0.05, 2.15, 2.1], [0.2, 2.55, 2.45], [0.25, 2.6, 2.3], [0.5, 1.95, 0.75]],
-      look: [[-0.12, TOP + 0.05, -0.1], [0.0, 1.15, -1.1], [0.0, 1.05, -1.25], [0.05, 1.05, -1.35], [0.1, TOP, -0.85]],
-      fov: [32, 32, 34, 33, 31], focus: [1.55, 2.6, 4.0, 4.0, 1.95], K: [150, 140, 100, 100, 150] },
-    { ...base, name: 'room: Giles mocks the plan; dig to the bottom', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1,
+      T: [CUT.s2, W.liverpool, W.manchester + 0.1, CUT.s3],
+      pos: [[-0.25, 1.55, 1.25], [0.2, 2.55, 2.45], [0.25, 2.6, 2.3], [0.3, 2.5, 2.1]],
+      look: [[-0.12, TOP + 0.05, -0.1], [0.0, 1.05, -1.25], [0.05, 1.05, -1.35], [0.05, 1.05, -1.3]],
+      fov: [32, 34, 33, 33], focus: [1.55, 4.0, 4.0, 3.9], K: [150, 100, 100, 100] },
+    { ...base, name: 'room: Giles mocks the plan; dig to the bottom', from: CUT.s4, to: CUT.s5, in: 'cut',
       T: [CUT.s4, W.giles, W.senses, W.through, W.dig, CUT.s5],
       // Giles stays in frame from his name to the end of his quote, the nearest member laughing beside him
-      pos: [[-0.6, 2.4, 6.4], [1.6, 1.9, 6.2], [1.8, 1.85, 6.0], [1.5, 1.95, 5.8], [1.3, 1.8, 5.2], [1.2, 1.75, 5.0]],
-      look: [[0.4, 1.2, -1.3], [2.3, 1.4, -0.6], [2.25, 1.3, -0.9], [2.2, 1.2, -1.0], [3.0, 1.3, -0.8], [3.1, 1.25, -0.9]],
-      fov: [36, 30, 31, 32, 31, 30], focus: [7.9, 6.5, 6.2, 6.1, 5.5, 5.4], K: [70, 100, 100, 100, 110, 110] },
+      pos: [[0.9, 2.3, 7.0], [1.6, 1.9, 6.4], [1.8, 1.85, 6.0], [1.5, 1.95, 5.8], [1.3, 1.8, 5.2], [1.2, 1.75, 5.0]],
+      look: [[1.0, 1.25, -1.0], [2.3, 1.4, -0.6], [2.25, 1.3, -0.9], [2.2, 1.2, -1.0], [2.7, 1.3, -0.8], [2.8, 1.25, -0.9]],
+      fov: [48, 30, 31, 42, 42, 42], focus: [7.6, 6.5, 6.2, 6.1, 5.5, 5.4], K: [70, 100, 100, 100, 110, 110] },
   ];
   const labels = [
     ['1825', { at: [0.05, TOP + 0.32, -0.32], from: W.y1825, to: W.planned + 0.4, size: 0.07 }],
     ['LIVERPOOL', { at: [L[0], TOP + 0.24, L[2]], from: W.liverpool, to: CUT.s3 - 0.05, size: 0.045, icon: 'dot' }],
-    ['MANCHESTER', { at: [Mn[0], TOP + 0.3, Mn[2]], from: W.manchester, to: CUT.s3 - 0.05, size: 0.045, icon: 'dot' }],
+    ['MANCHESTER', { at: [Mn[0], TOP + 0.8, Mn[2]], from: W.manchester, to: CUT.s3 - 0.05, size: 0.045, icon: 'dot' }],
     ['FRANCIS GILES', { at: [2.15, 2.35, -0.4], from: W.giles, to: W.senses - 0.1, size: 0.05 }],
     ['IMPOSSIBLE', { at: [1.9, 2.4, -1.0], from: W.senses, to: W.dig - 0.2, icon: 'x', rim: '#ff6b5a', size: 0.058 }],
     ['DIG TO THE BOTTOM', { at: [2.9, 2.0, -1.2], from: W.dig, to: CUT.s5 - 0.05, size: 0.048 }],

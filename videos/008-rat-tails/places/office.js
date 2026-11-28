@@ -1,8 +1,11 @@
 // 008 place: the RAT BOUNTY OFFICE in Hanoi, 1902. A lamp-lit colonial office with a long counter, the official
 // behind it, a basket of tails on the counter and a door to the bright street on the right.
-//   flight 1 (0.00-4.00)    hook: a tail on the counter, a cent paid, then rats run along the counter
-//   flight 4 (26.83-39.34)  the clever idea, the queue walks in, a tail laid down, the old rat catcher laughs and
-//                           speaks, a sack of tails is poured in, the official is delighted
+//   flight 1 (CUT.s1-s2)  hook: a tail on the counter, a cent paid, then rats run along the counter
+//   flight 4 (CUT.s4-s5)  the clever idea, the queue walks in, a tail laid down, the old rat catcher laughs and
+//                         speaks, a sack of tails is poured in, the official is delighted
+// Both flights are one push from the front of the room toward the counter (the camera on the line x = -1.3, looking
+// -z): the official behind the counter far, the basket and the tail near the counter's top, the people who come to the
+// counter in front of it, so everything of a flight sits in a column about 2 m wide and the camera only pushes.
 // Local space: floor y = 0, back wall z = -3.2, side walls x = -4.2 / +4.2, the fourth wall is missing (cameras at +z).
 // Everything is a pure function of t.
 import * as THREE from 'three';
@@ -32,7 +35,7 @@ const X0 = -4.2, X1 = 4.2, ZB = -3.2, ZF = 9, H = 3.8, WT = 0.24;
 const DOOR = { z0: 0.8, z1: 2.1, h: 2.6 };
 const CT = { x0: -3.0, x1: 1.4, z: -0.62, d: 0.62, h: 0.84 }; // the counter
 const TOP = CT.h;
-const BASKET = [-2.5, TOP, -0.66];
+const BASKET = [-2.2, TOP, -0.66];
 const OFF = { pos: [-1.55, 0, -1.12], yaw: 0 };
 const ON_COUNTER = [-1.25, TOP + 0.005, -0.42]; // where a tail is laid down
 
@@ -100,8 +103,12 @@ export function buildOffice() {
     const w = at(shutteredWindow(WW, WTOP - WS, { color: '#2f6a4e' }), wx, WS, ZB + 0.02);
     w.children[0].visible = false; // no dark opening: the yard shows through
     g.add(w);
-    g.add(M(new THREE.PlaneGeometry(WW + 0.6, WTOP - WS + 0.6), glow('#f6e4b8', 1.15), { at: [wx, (WS + WTOP) / 2, ZB - WT - 0.6], cast: false, receive: false }));
-    g.add(M(new THREE.PlaneGeometry(WW * 0.9, 1.2), new THREE.MeshBasicMaterial({ map: canvasTex(128, 128, (c, w, h) => { c.fillStyle = '#f6e4b8'; c.fillRect(0, 0, w, h); c.fillStyle = '#7fa060'; for (let i = 0; i < 8; i++) { c.beginPath(); c.arc(10 + i * 16, 90 - (i % 3) * 10, 22, 0, TAU); c.fill(); } c.fillStyle = '#5f8048'; c.fillRect(0, 100, w, 28); }), fog: false }), { at: [wx, WS + 0.6, ZB - WT - 0.5], cast: false, receive: false }));
+    const yardGlow = M(new THREE.PlaneGeometry(WW + 0.6, WTOP - WS + 0.6), glow('#f6e4b8', 1.15), { at: [wx, (WS + WTOP) / 2, ZB - WT - 0.6], cast: false, receive: false });
+    yardGlow.userData.floats = true; // the bright yard seen through the window (a backdrop)
+    g.add(yardGlow);
+    const yardTrees = M(new THREE.PlaneGeometry(WW * 0.9, 1.2), new THREE.MeshBasicMaterial({ map: canvasTex(128, 128, (c, w, h) => { c.fillStyle = '#f6e4b8'; c.fillRect(0, 0, w, h); c.fillStyle = '#7fa060'; for (let i = 0; i < 8; i++) { c.beginPath(); c.arc(10 + i * 16, 90 - (i % 3) * 10, 22, 0, TAU); c.fill(); } c.fillStyle = '#5f8048'; c.fillRect(0, 100, w, 28); }), fog: false }), { at: [wx, WS + 0.6, ZB - WT - 0.5], cast: false, receive: false });
+    yardTrees.userData.floats = true;
+    g.add(yardTrees);
   }
   // the door: an opening on the bright street, with the door leaf swung back against the wall
   g.add(M(new THREE.PlaneGeometry(3, 3.2), glow('#fbe7bf', 1.25), { at: [X1 + 1.6, 1.6, (DOOR.z0 + DOOR.z1) / 2], rot: [0, -Math.PI / 2, 0], cast: false, receive: false }));
@@ -162,7 +169,7 @@ export function buildOffice() {
   const heap = basketHeap(0.3, 0.36, 260, 7);
   at(heap, ...BASKET);
   g.add(heap);
-  const HEAP_T = [CUT.s4, 37.0, 38.5]; // empty-ish, the pour starts, the pour ends
+  const HEAP_T = [CUT.s4, W.poured, W.poured + 1.5]; // empty-ish, the pour starts, the pour ends
   const heapCount = (t) => (t < CUT.s4 - 1 ? 235 : t < W.tail ? 14 : t < HEAP_T[1] ? 18 : Math.round(18 + 200 * ease((t - HEAP_T[1]) / (HEAP_T[2] - HEAP_T[1]))));
   timed.push((t) => heap.userData.show(heapCount(t)));
   // a few tails lying loose on the counter by the basket
@@ -219,68 +226,70 @@ export function buildOffice() {
   g.add(pl, fill, dl);
 
   // ---- the people ----
-  const cast = makeCast(g);
+  const cast = makeCast(g, { ground: () => 0 }); // feet rest on the tiled floor (ground.js)
   const add = (name, look, o) => cast.add(name, makeStickman(look), o);
   const official = add('official', OFFICIAL, { at: OFF.pos, yaw: OFF.yaw, face: 'smug' });
   // hook: one hunter at the counter
-  const h0 = add('h0', HUNTER[0], { at: [-0.5, 0, 0.08], yaw: -1.15, face: 'calm' });
+  const h0 = add('h0', HUNTER[0], { at: [-1.0, 0, 0.12], yaw: -1.15, face: 'calm' });
   conicalHat(h0.actor);
   // the queue that walks in from the street on "let the whole city hunt"
   const IN = [X1 + 1.2, 0, 1.45];
   const h1 = add('h1', HUNTER[1], { at: IN, yaw: -Math.PI / 2, face: 'calm' });
-  const h2 = add('h2', HUNTER[2], { at: [-3.3, 0, -0.62], yaw: Math.PI / 2, face: 'happy' });
+  const h2 = add('h2', HUNTER[2], { at: [-2.75, 0, 0.1], yaw: 0.7, face: 'happy' });
   const h3 = add('h3', HUNTER[3], { at: [IN[0] + 1.8, 0, 1.5], yaw: -Math.PI / 2, face: 'calm' });
   const h4 = add('h4', HUNTER[4], { at: [IN[0] + 2.7, 0, 1.4], yaw: -Math.PI / 2, face: 'calm' });
   for (const r of [h1, h3]) conicalHat(r.actor);
   conicalHat(h4.actor, '#d4c08a');
   // the old rat catcher, at the far end of the counter with his trap
-  const old = add('old', OLD, { at: [1.85, 0, -0.05], yaw: -1.35, face: 'smug' });
+  const old = add('old', OLD, { at: [-0.4, 0, 0.1], yaw: -0.55, face: 'smug' });
   beard(old.actor);
   stoop(old, -10, 1.35);
 
   // props in hands
   const pay = coin(), tail0 = ratTail({ seed: 3, len: 0.27, ink: true });
   g.add(pay, tail0);
+  pay.userData.floats = tail0.userData.floats = true; // held, then laid on the counter
   const TAIL_GRIP = { pos: [0, 0.03, 0.02], rot: [Math.PI / 2, 0, 0] };
   tail0.position.set(...ON_COUNTER); // the hook's tail starts on the counter
   // hook: he takes a coin from the box, lays it by the tail on "cent"; then drops the tail in the basket on "tail"
   cast.attach(pay, -10, official.actor.sockets.handL, { pos: [0, 0.02, 0.02] });
   official.at(-1).lookAt(h0);
-  official.at(0.15).reach([-1.0, TOP + 0.12, -0.7], { hand: 'L', hold: 0.3 });
-  official.at(0.48).reach([-0.95, TOP + 0.08, -0.36], { hand: 'L', hold: 0.32 });
+  official.at(W.cent - 0.57).reach([-1.0, TOP + 0.12, -0.7], { hand: 'L', hold: 0.3 });
+  official.at(W.cent - 0.24).reach([-0.95, TOP + 0.08, -0.36], { hand: 'L', hold: 0.32 });
   cast.attach(pay, W.cent, null, { place: [-0.92, TOP + 0.004, -0.34] });
-  official.at(0.5).lookAt(() => [-0.95, TOP, -0.35], { dur: 0.8 });
+  official.at(W.cent - 0.22).lookAt(() => [-0.95, TOP, -0.35], { dur: 0.8 });
   h0.at(-1).lookAt([-2.6, 1.3, 3.2]);
-  h0.at(0.9).lookAt(() => [-0.92, TOP, -0.3], { dur: 0.6 });
-  h0.at(1.05).reach([-0.92, TOP + 0.02, -0.28], { hand: 'R', hold: 0.32 });
-  cast.attach(pay, 1.37, h0.actor.sockets.handR, { pos: [0, 0.02, 0.02] });
-  h0.at(1.45).carry({ hand: 'R', carry: [0.3, -0.25, 0.4] });
-  h0.at(1.6).face('happy');
-  official.at(1.4).pickUp(tail0, { hand: 'R', grip: TAIL_GRIP, dur: 0.3 });
-  official.at(1.75).putDown(tail0, [BASKET[0] + 0.05, BASKET[1] + 0.42, BASKET[2]], { hand: 'R', dur: 0.32 });
-  official.at(1.75).lookAt(() => [BASKET[0], TOP + 0.4, BASKET[2]], { dur: 0.9 });
-  official.at(2.65).lookAt([0.5, 1.3, 2.6], { dur: 0.6 }).face('smug');
+  h0.at(W.cent + 0.18).lookAt(() => [-0.92, TOP, -0.3], { dur: 0.6 });
+  h0.at(W.cent + 0.33).reach([-0.92, TOP + 0.02, -0.28], { hand: 'R', hold: 0.32 });
+  cast.attach(pay, W.cent + 0.65, h0.actor.sockets.handR, { pos: [0, 0.02, 0.02] });
+  h0.at(W.cent + 0.73).carry({ hand: 'R', carry: [0.3, -0.25, 0.4] });
+  h0.at(W.cent + 0.88).face('happy');
+  official.at(W.tail0 - 0.67).pickUp(tail0, { hand: 'R', grip: TAIL_GRIP, dur: 0.3 });
+  official.at(W.tail0 - 0.32).putDown(tail0, [BASKET[0] + 0.05, BASKET[1] + 0.42, BASKET[2]], { hand: 'R', dur: 0.32 });
+  official.at(W.tail0 - 0.32).lookAt(() => [BASKET[0], TOP + 0.4, BASKET[2]], { dur: 0.9 });
+  official.at(W.tail0 + 0.58).lookAt([0.5, 1.3, 2.6], { dur: 0.6 }).face('smug');
   // "ended up with more rats": rats run along the counter, he jumps back
-  official.at(3.3).flinch(0.7).lookAt(() => [0.0, TOP, -0.45], { dur: 0.7 });
-  h0.at(3.35).gasp(0.6);
+  official.at(W.moreRats).flinch(0.7).lookAt(() => [0.0, TOP, -0.45], { dur: 0.7 });
+  h0.at(W.moreRats + 0.05).gasp(0.6);
   // flight 4: the clever idea
   official.at(CUT.s4 - 0.5).lookAt([0.5, 1.6, 3], { dur: 0.6 });
   official.at(W.official).point([-1.3, 2.7, -0.9], { hand: 'L', hold: 0.9 }).face('smug');
-  official.at(28.45).point([X1, 1.5, 1.45], { hand: 'R', hold: 1.6 }).lookAt([X1, 1.5, 1.45], { dur: 1.7 });
+  official.at(W.hunt - 0.6).point([X1, 1.5, 1.45], { hand: 'R', hold: 1.6 }).lookAt([X1, 1.5, 1.45], { dur: 1.7 });
   official.at(W.bodies - 0.15).shakeHead(2).face('stern');
-  official.at(31.7).lookAt(() => [-1.2, TOP + 0.3, -0.4], { dur: 0.6 }).face('smug');
-  official.at(32.35).lookAt(h1, { dur: 0.8 });
+  official.at(W.tail - 0.65).lookAt(() => [-1.2, TOP + 0.3, -0.4], { dur: 0.6 }).face('smug');
+  official.at(W.tail).lookAt(h1, { dur: 0.8 });
   official.at(W.old).lookAt(old, { dur: 3.3 });
   official.at(W.rats + 0.2).shrug(0.9);
   official.at(W.poured - 0.1).lookAt(() => [BASKET[0], TOP + 0.4, BASKET[2]], { dur: 1.4 });
   official.at(W.delighted - 0.5).cheer(1.2).lookAt([0.2, 1.6, 3.4], { dur: 1.6 });
   // the queue walks in and lines up
-  h1.at(28.7).walkTo([-0.4, 0, 0.05], { speed: 2.0, yaw: -2.05 });
-  h1.at(33.6).turnTo(1.3);
-  h3.at(29.6).walkTo([2.75, 0, 0.95], { speed: 1.4, yaw: -2.2 });
-  h4.at(30.2).walkTo([3.4, 0, 1.65], { speed: 1.3, yaw: -2.4 });
+  h1.at(W.hunt - 0.34).walkTo([-0.9, 0, 0.06], { speed: 2.0, yaw: -1.5 });
+  h1.at(W.laughed).turnTo(-1.2);
+  h3.at(W.oneCent + 0.3).walkTo([-0.05, 0, 0.8], { speed: 1.4, yaw: -1.7 });
+  h4.at(W.oneCent + 0.9).walkTo([0.6, 0, 1.55], { speed: 1.3, yaw: -1.7 });
   const tail1 = ratTail({ seed: 9, len: 0.27, ink: true }), bag = sack();
   g.add(tail1, bag);
+  tail1.userData.floats = bag.userData.floats = true; // carried, laid down, poured
   cast.attach(tail1, -10, h1.actor.sockets.handL, TAIL_GRIP);
   h1.at(-10).carry({ hand: 'L', carry: [0.3, -0.3, 0.42] });
   h1.at(W.tail - 0.42).putDown(tail1, ON_COUNTER, { hand: 'L', dur: 0.4 });
@@ -293,6 +302,7 @@ export function buildOffice() {
   // the old man: laughs, then says his line to the official, pointing at the tail on the counter
   const stick = cane(0.4), trap = cage(0.3, 0.2, 0.22);
   g.add(stick, trap);
+  stick.userData.floats = trap.userData.floats = true; // held by the old rat catcher
   cast.attach(stick, -10, old.actor.sockets.handR, { pos: [0, 0.01, 0] });
   cast.attach(trap, -10, old.actor.sockets.handL, { pos: [0, 0.27, 0.0], rot: [Math.PI, 0, 0] });
   const trapRat = makeRat({ size: 0.16, seed: 4 });
@@ -308,7 +318,7 @@ export function buildOffice() {
   old.at(W.poured + 0.2).lookAt(() => [BASKET[0], TOP + 0.4, BASKET[2]], { dur: 2 }).face('deadpan');
 
   // tails pouring out of the sack: each falls from the sack's mouth into the basket (pure function of t)
-  const falling = Array.from({ length: 16 }, (_, i) => { const m = ratTail({ seed: 40 + i, len: 0.24 + (i % 3) * 0.02 }); g.add(m); return m; });
+  const falling = Array.from({ length: 16 }, (_, i) => { const m = ratTail({ seed: 40 + i, len: 0.24 + (i % 3) * 0.02 }); m.userData.floats = true; g.add(m); return m; });
   const _v = new THREE.Vector3();
   timed.push((t) => {
     const on = between(t, HEAP_T[1], HEAP_T[2] + 0.4);
@@ -329,9 +339,10 @@ export function buildOffice() {
   });
 
   // ---- rats: "ended up with more rats" (hook) ----
-  const RAT_PATH = [[2.3, 0, 0.5], [CT.x1 + 0.22, 0, -0.42], [CT.x1 + 0.12, TOP, -0.42], [0.4, TOP + 0.002, -0.36], [-0.2, TOP + 0.002, -0.32], [-1.9, TOP + 0.002, -0.33], [CT.x0 - 0.05, TOP, -0.36], [CT.x0 - 0.3, 0, -0.1], [-4.6, 0, 1.6]];
-  const rats = [0, 1, 2, 3].map((i) => { const r = makeRat({ size: 0.36, seed: 10 + i, fur: ['#7f7477', '#6e6468', '#8a7c76', '#76706e'][i] }); g.add(r.g); return r; });
-  const RAT_T = [2.3, 2.48, 2.64, 2.86];
+  // the rats come out of the dark at the left end and run along the counter across the frame, to the door
+  const RAT_PATH = [[-4.6, 0, 1.6], [CT.x0 - 0.3, 0, -0.1], [CT.x0 - 0.05, TOP, -0.36], [-1.9, TOP + 0.002, -0.33], [-0.2, TOP + 0.002, -0.32], [0.4, TOP + 0.002, -0.36], [CT.x1 + 0.12, TOP, -0.42], [CT.x1 + 0.22, 0, -0.42], [2.3, 0, 0.5]];
+  const rats = [0, 1, 2, 3].map((i) => { const r = makeRat({ size: 0.36, seed: 10 + i, fur: ['#7f7477', '#6e6468', '#8a7c76', '#76706e'][i] }); r.g.userData.floats = true; g.add(r.g); return r; });
+  const RAT_T = [W.moreRats - 1.2, W.moreRats - 1.02, W.moreRats - 0.86, W.moreRats - 0.64];
   timed.push((t) => rats.forEach((r, i) => {
     if (t > CUT.s2 + 1) { r.g.visible = false; return; }
     // a little sideways offset per rat, so they run in a ragged line
@@ -344,29 +355,33 @@ export function buildOffice() {
   const dust = puffs();
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], 0.04, e.pos[2]], { count: 2, size: 0.18, color: '#d9c4a0', life: 0.45, spread: 0.15, opacity: 0.22, seed: Math.round(e.t * 100) });
-  const stars = glint([{ at: [1.05, TOP + 0.44, -0.72], size: 0.35, t0: 0.9 }, { at: [-0.62, TOP + 0.05, -0.42], size: 0.25, t0: 29.5 }, { at: [1.05, TOP + 0.44, -0.72], size: 0.35, t0: 38.9 }]);
+  const stars = glint([{ at: [1.05, TOP + 0.44, -0.72], size: 0.35, t0: W.cent + 0.18 }, { at: [-0.62, TOP + 0.05, -0.42], size: 0.25, t0: W.oneCent + 0.2 }, { at: [1.05, TOP + 0.44, -0.72], size: 0.35, t0: W.delighted }]);
   g.add(stars.g);
   timed.push((t) => { dust.update(t); stars.update(t); fl.userData.update(t * 0.3); });
 
   // ---- flights ----
   const base = { mood: OFFICE_MOOD, shadow: 9, hazeD: 0.014, band: 0.035 };
   const shots = [
+    // flight 1: one push from the front of the room: a wide view of the counter, in to the coin on "cent", to the basket on
+    // "tail", and the rats cross the counter on "more rats" (they cross a still frame; the camera does not chase them)
     { ...base, name: 'office: a cent for a tail, then rats on the counter', from: CUT.s1, to: CUT.s2, in: 'cut',
-      T: [CUT.s1, 1.2, 2.3, 3.1, CUT.s2],
-      pos: [[-3.9, 1.6, 4.4], [-3.8, 1.6, 4.5], [-3.6, 1.75, 4.8], [-1.6, 1.95, 5.6], [-1.0, 1.95, 5.2]],
-      look: [[-0.95, 0.95, -0.5], [-0.95, 0.95, -0.5], [-1.6, 0.95, -0.55], [-0.6, 0.9, -0.45], [-0.55, 0.9, -0.45]],
-      fov: [34, 34, 34, 34, 36], focus: [5.9, 6.0, 5.9, 6.0, 5.6], K: [44, 44, 40, 38, 40] },
-    { ...base, name: 'office: the clever idea, the queue, the old rat catcher, tails pour in', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1,
-      T: [CUT.s4, 28.6, 29.8, 30.9, 32.3, 32.9, 33.6, 35.3, 36.6, 37.9, CUT.s5],
-      pos: [[-1.25, 1.7, 3.2], [-0.7, 1.8, 3.8], [0.2, 1.9, 5.6], [-2.3, 1.75, 4.8], [-2.6, 1.6, 4.1], [-2.5, 1.6, 4.0], [-2.3, 1.6, 3.4], [-2.25, 1.55, 3.2], [-1.0, 2.1, 6.2], [-1.0, 2.0, 5.8], [-1.35, 1.75, 3.9]],
-      look: [[-1.55, 1.2, -1.3], [-1.75, 1.2, -1.1], [3.6, 1.0, 1.4], [-1.35, 1.0, -0.6], [-1.4, 0.95, -0.6], [-1.3, 0.95, -0.55], [1.5, 0.95, -0.15], [1.65, 0.95, -0.1], [-2.45, 0.95, -0.7], [-2.2, 1.0, -0.8], [-1.6, 1.15, -1.2]],
-      fov: [30, 32, 36, 34, 30, 30, 30, 30, 36, 34, 30], focus: [4.6, 4.9, 6.2, 5.5, 4.9, 4.8, 5.2, 5.2, 7.0, 6.7, 5.1], K: [40, 40, 34, 36, 40, 40, 40, 40, 34, 34, 40] },
+      T: [CUT.s1, W.cent, W.tail0, W.moreRats, CUT.s2],
+      pos: [[-1.70, 1.95, 8.0], [-1.70, 1.85, 7.2], [-1.75, 1.8, 6.5], [-1.75, 1.78, 6.0], [-1.75, 1.78, 5.8]],
+      look: [[-1.80, 0.95, -0.5], [-1.75, 0.95, -0.45], [-2.00, 1.0, -0.6], [-1.85, 0.95, -0.5], [-1.80, 0.95, -0.5]],
+      fov: [36, 36, 35, 35, 35], focus: [8.5, 7.7, 7.1, 6.5, 6.3], K: 40, pace: 'push', band: 0.05 },
+    // flight 4: one push from the front of the room, the same line: the official far behind the counter, the queue and the
+    // old rat catcher at the counter's front; the camera is on the line x = -1.3 and slides about half a metre
+    { ...base, name: 'office: the clever idea, the queue, the old rat catcher, tails pour in', from: CUT.s4, to: CUT.s5, in: 'cut',
+      T: [CUT.s4, W.hunt, W.tail, W.old, W.notRats, W.poured, W.delighted, CUT.s5],
+      pos: [[-1.75, 1.9, 8.4], [-1.65, 1.85, 7.8], [-1.45, 1.8, 7.1], [-1.25, 1.78, 6.7], [-1.25, 1.75, 6.4], [-1.55, 1.75, 6.1], [-1.75, 1.72, 5.8], [-1.75, 1.72, 5.6]],
+      look: [[-1.80, 1.2, -0.9], [-1.65, 1.1, -0.6], [-1.45, 1.0, -0.4], [-1.15, 1.05, -0.2], [-1.15, 1.05, -0.2], [-1.75, 1.0, -0.5], [-1.90, 1.2, -0.8], [-1.90, 1.2, -0.8]],
+      fov: [36, 36, 36, 36, 36, 36, 36, 36], focus: [9.3, 8.4, 7.6, 7.0, 6.7, 6.3, 6.4, 6.2], K: 40, pace: 'push', band: 0.05 },
   ];
   const labels = [
-    ['1 CENT', { at: [-0.92, TOP + 0.35, -0.3], from: W.cent, to: 2.0, size: 0.05, rim: '#f6c35a' }],
-    ['MORE RATS', { at: [0.1, TOP + 0.55, -0.4], from: W.moreRats, to: CUT.s2 - 0.05, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
-    ['1 CENT A RAT', { at: [3.0, 2.0, 1.4], from: W.oneCent, to: 30.9, size: 0.055, rim: '#f6c35a' }],
-    ['JUST THE TAIL', { at: [-1.2, TOP + 0.4, -0.42], from: W.tail, to: 33.2, size: 0.05, icon: 'tick' }],
+    ['1 CENT', { at: [-0.92, TOP + 0.6, -0.3], from: W.cent, to: W.tail0 - 0.05, size: 0.05, rim: '#f6c35a' }],
+    ['MORE RATS', { at: [-1.5, 2.3, -1.1], from: W.moreRats, to: CUT.s2 - 0.05, size: 0.06, icon: 'x', rim: '#ff6b5a' }],
+    ['1 CENT A RAT', { at: [3.0, 2.0, 1.4], from: W.oneCent, to: W.bodies - 0.1, size: 0.055, rim: '#f6c35a' }],
+    ['JUST THE TAIL', { at: [-1.2, TOP + 0.4, -0.42], from: W.tail, to: W.old + 0.1, size: 0.05, icon: 'tick' }],
     ['THOUSANDS', { at: [BASKET[0] + 0.1, TOP + 0.95, BASKET[2]], from: W.thousand, to: CUT.s5 - 0.05, size: 0.06, icon: 'tri' }],
   ];
 
