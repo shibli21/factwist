@@ -119,6 +119,15 @@ class Timeline:
 
 
 # ---- ffmpeg: the only part that touches files ----------------------------------------------------------------
+def loop_seam(mix, sr=SR, out_s=0.015, in_s=0.005):
+    """A looping video's join: the last 15 ms fade out and the first 5 ms fade in, so the jump from the end back to the
+    start makes no click. The cue sheet keeps the music at the same level at both ends (see engine/template/sounds.py)."""
+    out = mix.copy()
+    n = min(len(out), int(out_s * sr)); out[len(out) - n:] *= np.linspace(1, 0, n, dtype=out.dtype)
+    n = min(len(out), int(in_s * sr)); out[:n] *= np.linspace(0, 1, n, dtype=out.dtype)
+    return out
+
+
 def decode(path, sr=SR):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"],
                          capture_output=True, check=True, stdin=subprocess.DEVNULL).stdout
@@ -174,14 +183,17 @@ def picture_of(vdir):
 class Mix(Timeline):
     """A Timeline for one video folder: sounds load through ffmpeg, m.sfx is its audio/sfx/ folder."""
 
-    def __init__(self, vdir, length):
+    def __init__(self, vdir, length, loop=False):
         super().__init__(length, decode)
         self.dir = Path(vdir).resolve()
         self.sfx = self.dir / "audio/sfx"
+        self.loop = loop  # timing.json "loop": true: the end joins the start when the Short replays
 
     def finish(self, voice="audio/voiceover.wav", target_lufs=-14, wav_only=False):
         """Add the narration, write audio/mix-log.txt and out/.build/mix.wav, and attach the mix as out/final.mp4."""
         mix, peak = self.mixdown(self.load(self.dir / voice))
+        if self.loop:
+            mix = loop_seam(mix, self.sr)
         build = self.dir / "out/.build"
         build.mkdir(parents=True, exist_ok=True)
         wav = build / "mix.wav"

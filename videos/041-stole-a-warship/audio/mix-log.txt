@@ -1,0 +1,44 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -16.0 dB  harbour-night.mp3  generated: harbour at night
+  1.42 s   -14.0 dB  cloth2.ogg  the hat goes on
+  2.14 s   -26.0 dB  paddle-churn.mp3  generated: she moves off
+  2.94 s   -15.0 dB  swish-9.wav  whip into s2
+  3.03 s   -27.0 dB  amb_outdoor1_loop.ogg  day at the wharf
+  8.14 s   -15.0 dB  swish-9.wav  whip into s2b
+  8.23 s   -16.0 dB  harbour-night.mp3  generated: harbour at night
+  8.32 s   -20.0 dB  sfx100v2_footstep_wood_01.ogg  officers' steps
+  8.81 s   -20.0 dB  sfx100v2_footstep_wood_02.ogg  officers' steps
+  9.39 s   -20.0 dB  sfx100v2_footstep_wood_03.ogg  officers' steps
+  9.92 s   -20.0 dB  sfx100v2_footstep_wood_04.ogg  officers' steps
+ 10.37 s   -20.0 dB  sfx100v2_footstep_wood_01.ogg  officers' steps
+ 10.52 s   -15.0 dB  swish-9.wav  whip into s3
+ 10.81 s   -22.0 dB  creak2.ogg  cabin creak
+ 14.64 s   -12.0 dB  cloth3.ogg  he grabs his arm
+ 17.10 s   -15.0 dB  swish-9.wav  whip into s4
+ 17.19 s   -16.0 dB  harbour-night.mp3  generated: harbour at night
+ 18.02 s   -18.0 dB  creak1.ogg  planks creak as the families step on
+ 18.07 s   -22.0 dB  sfx100v2_footstep_wood_02.ogg  families' steps
+ 18.38 s   -22.0 dB  sfx100v2_footstep_wood_03.ogg  families' steps
+ 18.64 s   -22.0 dB  sfx100v2_footstep_wood_04.ogg  families' steps
+ 18.94 s   -22.0 dB  sfx100v2_footstep_wood_01.ogg  families' steps
+ 19.27 s   -22.0 dB  sfx100v2_footstep_wood_02.ogg  families' steps
+ 19.59 s   -22.0 dB  sfx100v2_footstep_wood_03.ogg  families' steps
+ 22.63 s   -15.0 dB  swish-9.wav  whip into s5
+ 22.72 s   -21.0 dB  paddle-churn.mp3  generated: underway past the forts
+ 26.60 s   -15.0 dB  cloth1.ogg  brim pulled low
+ 31.32 s    -6.0 dB  steam-whistle.mp3  generated: the steam whistle
+ 36.73 s   -15.0 dB  swish-9.wav  whip into s6
+ 36.82 s   -31.0 dB  paddle-churn.mp3  generated: the Planter, far then near
+ 39.27 s    -6.0 dB  gun-run-out.mp3  generated: the gun runs out
+ 40.02 s   -14.0 dB  creak3.ogg  gun tackle creaks
+ 44.41 s   -12.0 dB  impactMetal_light_002.ogg  the guns hold
+ 46.67 s    -8.0 dB  cheer.mp3  generated: the families cheer
+ 51.82 s   -15.0 dB  glass_002.ogg  the line of sight locks on
+ 52.42 s   -13.0 dB  click_002.ogg  pill: strawHat2
+ 53.64 s   -13.0 dB  click_003.ogg  pill: folded2
+ 54.35 s   -15.0 dB  steam-whistle.mp3  generated: the model's whistle
+ 56.28 s   -13.0 dB  confirmation_001.ogg  pill: captain3
+ 57.64 s   -13.0 dB  confirmation_003.ogg  pill: waved2
+ 58.25 s   -15.0 dB  swish-9.wav  whip into s8
+ 58.34 s   -24.0 dB  applause-clapping-church-crowd-immersive.wav  the House
+ 60.88 s   -16.0 dB  harbour-night.mp3  generated: harbour at night

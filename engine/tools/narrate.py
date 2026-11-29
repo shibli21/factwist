@@ -103,19 +103,26 @@ def pace_factor(n_words, spoken, wpm=185, slack=0.05, max_wpm=0):
     return 1.0
 
 
-def frames_for(narration_s, fps=30, lead_out=0.5):
-    """Video length in frames: the narration plus half a second."""
+LEAD_OUT, LOOP_LEAD_OUT = 0.5, 0.1  # seconds after the last word; a looping video ends right after it
+
+
+def frames_for(narration_s, fps=30, lead_out=LEAD_OUT):
+    """Video length in frames: the narration plus the lead-out (half a second, or 0.1 s for a looping video)."""
     return round((narration_s + lead_out) * fps)
 
 
 def set_length(vdir, narration_s):
-    """Write fps and frames into timing.json, keeping its W and CUT (or starting them empty)."""
+    """Write fps and frames into timing.json, keeping its W, CUT and loop flag (or starting W and CUT empty).
+    "loop": true makes the video end 0.1 s after the last word, so the replay starts straight on the first."""
     f = vdir / "timing.json"
     t = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-    fps = t.get("fps", 30)
-    t = {"fps": fps, "frames": frames_for(narration_s, fps), "W": t.get("W", {}), "CUT": t.get("CUT", {})}
-    f.write_text(json.dumps(t, indent=2) + "\n", encoding="utf-8", newline="\n")
-    return t["frames"]
+    fps, loop = t.get("fps", 30), bool(t.get("loop"))
+    out = {"fps": fps, "frames": frames_for(narration_s, fps, LOOP_LEAD_OUT if loop else LEAD_OUT),
+           "W": t.get("W", {}), "CUT": t.get("CUT", {})}
+    if loop:
+        out["loop"] = True
+    f.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return out["frames"]
 
 
 def duration(wav):
@@ -258,7 +265,10 @@ def main():
 
     s = t["sentences"]
     end = duration(final)
-    cuts = [0.0] + [round(float(s[i]["end"] + s[i + 1]["start"]) / 2, 2) for i in range(len(s) - 1)] + [round(end + 0.5, 2)]
+    timing_file = vdir / "timing.json"
+    loop = timing_file.exists() and bool(json.loads(timing_file.read_text(encoding="utf-8")).get("loop"))
+    lead = LOOP_LEAD_OUT if loop else LEAD_OUT
+    cuts = [0.0] + [round(float(s[i]["end"] + s[i + 1]["start"]) / 2, 2) for i in range(len(s) - 1)] + [round(end + lead, 2)]
     print(f"\nPreset {name}. {n_words} words. Take pace {natural * 60:.0f} wpm; " +
           ("kept as generated." if factor == 1.0 else
            f"{'too slow, sped up' if factor > 1 else 'over max_wpm, slowed'} x{factor:.3f} to {natural * factor * 60:.0f} wpm."))
@@ -266,7 +276,8 @@ def main():
         print(f"Narration length {end:.2f} s (timing.json not changed for a --version run).\n")
     else:
         frames = set_length(vdir, end)
-        print(f"Narration length {end:.2f} s. Video length = narration + 0.5 s = {end + 0.5:.2f} s = {frames} frames (written to timing.json).\n")
+        print(f"Narration length {end:.2f} s. Video length = narration + {lead} s{' (loop)' if loop else ''} = "
+              f"{end + lead:.2f} s = {frames} frames (written to timing.json).\n")
     for x in s:
         print(f"{x['start']:6.2f} - {x['end']:6.2f}  {x['text']}")
     print("\nSuggested cut times, one per sentence gap (merge sentences that share a shot):")

@@ -35,7 +35,7 @@ the bet against a 90 year old, jeanne calment, oldest person ever, en viager, li
 
 - Audience: not made for kids. Altered content: no (stylised animation of real events).
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
-- Visibility: **scheduled** to go public 2026-11-30 11:00 PM Bangladesh time (12:00 PM US Eastern), https://youtube.com/shorts/SsE8q3dnv18 (uploaded 2026-11-29; copyright and guideline checks: no issues). AI use question: No. Paid promotion: No. Category Education. In the channel playlist.
+- Visibility: **not on the channel.** Uploaded and scheduled 2026-11-29, then deleted the same day before going public, at the user's request, to be edited and uploaded again (the old link SsE8q3dnv18 is dead). Last time: AI use No, paid promotion No, Category Education, channel playlist.
 - As uploaded, the description starts "Jeanne Calment: in 1965 a lawyer agreed to pay this 90-year-old woman", shortens the sources and adds `#jeannecalment`; tags are the channel defaults plus jeanne calment, oldest person ever, en viager, life annuity, french life sale, reverse mortgage, andre-francois raffray, arles, longevity, 122 years old, bad deal.
 - The pinned comment below is **still to post**, once the video is public.
 - Not checked by ear before scheduling: whether the narration says "flat" (an earlier transcript heard "flower").

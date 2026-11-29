@@ -36,7 +36,7 @@ the city that paid for dead rats, great hanoi rat hunt, hanoi rat massacre, hano
 
 - Audience: not made for kids. Altered content: no (stylised animation of real events).
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
-- Visibility: **scheduled** to go public 2026-11-29 11:00 PM Bangladesh time (12:00 PM US Eastern), https://youtube.com/shorts/s6DM_YBi6mY (uploaded 2026-11-29; copyright and guideline checks: no issues). AI use question: No. Paid promotion: No. In the channel playlist.
+- Visibility: **not on the channel.** Uploaded and scheduled 2026-11-29, then deleted the same day before going public, at the user's request, to be edited and uploaded again (the old link s6DM_YBi6mY is dead). Last time: AI use No, paid promotion No, channel playlist.
 - As uploaded, the description starts "The Great Hanoi Rat Hunt: in 1902 the city paid one cent for every rat tail", mentions the cobra effect and adds `#vietnam`; tags are the channel defaults plus great hanoi rat hunt, hanoi rat massacre, hanoi 1902, rat bounty, rat tails, cobra effect, perverse incentive, unintended consequences, french indochina, plague history.
 - Pinned comment: **still to post**, once the video is public (comments are off while it is private).
 - Pinned comment: source link https://en.wikipedia.org/wiki/Great_Hanoi_Rat_Massacre (with Michael Vann's paper and book in its references), or https://www.atlasobscura.com/articles/hanoi-rat-massacre-1902

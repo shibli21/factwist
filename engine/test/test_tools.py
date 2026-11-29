@@ -167,6 +167,13 @@ class NarrateTest(unittest.TestCase):
             t = json.loads((vdir / "timing.json").read_text())
             self.assertEqual(t, {"fps": 30, "frames": 300, "W": {"a": 1}, "CUT": {"a": 0}})
 
+    def test_a_looping_video_ends_just_after_the_last_word(self):
+        with tempfile.TemporaryDirectory() as d:
+            vdir = Path(d)
+            (vdir / "timing.json").write_text(json.dumps({"fps": 30, "frames": 300, "W": {}, "CUT": {}, "loop": True}))
+            self.assertEqual(narrate.set_length(vdir, 9.5), 288)
+            self.assertTrue(json.loads((vdir / "timing.json").read_text())["loop"])
+
 
 class TightenTest(unittest.TestCase):
     def test_long_pauses_shrink_to_keep_and_edges_go(self):
@@ -196,3 +203,24 @@ class CueSheetTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LoopSeamTest(unittest.TestCase):
+    def test_the_ends_fade_to_silence_and_the_middle_is_untouched(self):
+        from mixlib import loop_seam
+        x = np.ones(48000, dtype=np.float32)
+        y = loop_seam(x, 48000)
+        self.assertEqual(y[0], 0.0)
+        self.assertEqual(y[-1], 0.0)
+        self.assertTrue(np.all(y[1000:-1000] == 1.0))
+        self.assertTrue(np.all(x == 1.0))
+
+
+class SpeechEdgesTest(unittest.TestCase):
+    def test_finds_where_the_sound_starts_and_stops(self):
+        from speechedges import speech_edges
+        sr = 1000
+        x = np.concatenate([np.zeros(200), 0.5 * np.sin(np.arange(1000) * 0.3), np.zeros(300)])
+        a, b = speech_edges(x, sr)
+        self.assertAlmostEqual(a, 0.2, delta=0.011)
+        self.assertAlmostEqual(b, 1.2, delta=0.011)

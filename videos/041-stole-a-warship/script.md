@@ -1,5 +1,10 @@
 # The Steamer That Carried Sixteen to Freedom
 
+> **2026-11-29: rewritten for the loop.** The approved words are now in `voiceover.txt` (from `script.loop.md`, the
+> `writing-shorts-scripts` rewrite, approved as the loop pilot). `script.loop.md` holds the beat table, seam, audit and the
+> new facts with sources; the plan below is the earlier version and is kept for its fact map.
+
+
 Factwist video 041. Format: the mocked maker turned escape (an enslaved pilot who takes the ship he works on, a crewman's doubts, the danger from the side he is trying to reach). Hook formula: the baffling act ("An enslaved sailor put on a captain's hat and took a Confederate steamer."). 216 words (`voiceover.txt`, locked, approved, the corrected script from `facts.md`). Narration: the locked Fenrir style (preset `fenrir`), one request, **not made yet**. Title is 43 characters.
 
 **All times in this file and in `timing.json` are estimates** (phase 1 of the builder brief): 216 words at 218 words a minute from 0.0 s (`words.estimated.json`), so about 59.4 s of speech and `frames` = 1798 (59.93 s). Phase 2 puts the real word times from `sentence_times.json` into `W` and `CUT` (every key is named after its word), keeps the `frames` that `narrate.py` sets, and re-checks every beat. Time literals to re-check in phase 2: the Planter's arrival at the second wharf (`ARR` in `places/wharf.js`, tied to `CUT.s4`), her stop beside the Onward (`STOP` = 46.0 in `places/onward.js`, between "alongside" and "Smalls"), the harbour speed origin (28.5 in `places/harbour.js`), and the reveal's middle camera point (51.9 in `places/reveal.js`). Everything else is `W.x`, `CUT.x` or an offset from one.
@@ -137,3 +142,5 @@ Checked 2026-11-27 (see `facts.md`; pages fetched and read, including Du Pont's 
 
 - `engine/src/kit/toy/hull.js` (new file): `hullGeometry` and `bandTex`, the smooth ship hull and banded paint, lifted from 024's `ships.js` so any video can build a ship.
 - `engine/src/kit/actor/wardrobe.js`: a `straw` hat (wide woven brim, low crown, dark band) in `HATS`. Additive.
+
+**Narration changed (2026-11-29, the user's choice):** the Fenrir take was replaced by the ElevenLabs voice "Factwist Storyteller Bright" (`eleven_v4`, preset `el_bright`), picked from five ElevenLabs takes of this script (`audio/voice-samples/listen/`). Same words; W, CUT and the time literals in `places/` and `sounds.py` were moved onto it word by word (largest shift about 0.8 s). The Fenrir audio, sentence times and timing are kept in `audio/fenrir/`.

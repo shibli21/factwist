@@ -1,19 +1,18 @@
-// 041 place: the HARBOUR MOUTH and the open water beyond it. The Planter steams east (+x) at a steady speed; the
-// camera rides with her (each flight's `adjust` adds her position). Two visits:
-//   flight 5 (CUT.s5)  first light: Smalls at the wheel in the straw hat as Fort Sumter slides past behind him; a
-//                      sentry on the wall watches
-//   flight 7 (CUT.s7)  dawn, out at sea: the families and crew on the foredeck, Smalls above them at the wheel; the
-//                      danger still ahead. The camera stays low: the masthead is never in shot here.
+// 041 place: the HARBOUR MOUTH at first light. The Planter steams east (+x) at a steady speed; the camera rides with her
+// (the flight's `adjust` adds her position). One visit, flight 5 (CUT.s5 to CUT.s6), one continuous flight:
+//   the forts ahead; Smalls in the captain's coat and straw hat tugs the brim low and folds his arms like the captain;
+//   he pulls the whistle cord and steam jets from the whistle; a long look at the sentry on the fort wall, who waves them
+//   on; Fort Sumter slides past behind the pilothouse.
 // Everything is a pure function of t.
 import * as THREE from 'three';
 import { paint, matte, brass, iron, glow } from '@kit/toy/mat.js';
 import { M, G, at, rbox, cyl, rng } from '@kit/toy/parts.js';
 import { MOOD, sunAt, dir } from '@kit/toy/env.js';
-import { smoke, glint } from '@kit/toy/fx.js';
+import { smoke, glint, puffs } from '@kit/toy/fx.js';
 import { makeSea, wake, bob } from '@kit/toy/water.js';
 import { makeCast } from '@kit/actor';
 import { makePlanter, makeFort, HD } from '../ships.js';
-import { actor, SMALLS_HAT, CREW, WOMEN, KIDS, SOLDIER, lantern, LANTERN_GRIP } from '../people.js';
+import { actor, SMALLS, SMALLS_COAT, SOLDIER, lantern, LANTERN_GRIP, strawHat, HAT_ON_HEAD, HAT_IN_HAND, glide } from '../people.js';
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
@@ -25,12 +24,10 @@ const FIRST = {
   haze: '#5a5a8a', hazeD: 0.0045, charTint: '#f0dcf0', charShadow: [0.52, 0.52, 0.74],
   bloom: 0.8, exposure: 1.25, sat: 1.05,
 };
-const DAWN = { ...MOOD.GOLDEN, sun: '#ffc48a', sunI: 3.2, top: '#7a86b8', hor: '#f0c4a8', haze: '#c4a8b4', hazeD: 0.004, exposure: 1.05 };
 const S5 = sunAt(FIRST, 95, 8);
-const S7 = sunAt(DAWN, 92, 9);
 
 const V = 6; // m/s, about 12 knots
-export const shipX = (t) => V * (t - 28.5);
+export const shipX = (t) => V * (t - 35.87); // Fort Sumter is behind the pilothouse as 'Even Fort Sumter let them pass' is said
 const FORT_X = -26, FORT_Z = -46;
 
 export function buildHarbour() {
@@ -45,12 +42,17 @@ export function buildHarbour() {
   at(fort, FORT_X, 0, FORT_Z, 0.3);
   g.add(fort);
   const sentry = makeCast(fort);
-  const sen = sentry.add('sentry', actor(SOLDIER), { at: [8, fort.userData.top, fort.userData.R * 0.72], yaw: 0.2, face: 'stern' });
+  // he stands on a firing step behind the parapet, so the merlons hide only his legs
+  fort.add(M(rbox(1.1, 0.5, 0.9, 0.05), matte('#c9a48a', 0.85), { at: [8, fort.userData.top + 0.25, fort.userData.R * 0.72] }));
+  const sen = sentry.add('sentry', actor(SOLDIER), { at: [8, fort.userData.top + 0.5, fort.userData.R * 0.72], yaw: 0.2, face: 'stern' });
   const sl = lantern(); fort.add(sl);
   sentry.attach(sl, -10, sen.actor.sockets.handL, LANTERN_GRIP);
   sen.at(-10).carry({ hand: 'L', carry: [0.4, -0.3, 0.45] });
   const toFort = (x, y, z) => { const dx = x - FORT_X, dz = z - FORT_Z, c = Math.cos(0.3), s = Math.sin(0.3); return [dx * c - dz * s, y, dx * s + dz * c]; };
-  sen.at(CUT.s5).lookAt((t) => toFort(shipX(t) + 3, 5, 0), { dur: 3 });
+  sen.at(CUT.s5).lookAt((t) => toFort(shipX(t) + 3, 5, 0), { dur: CUT.s6 - CUT.s5 });
+  sen.at(W.waved - 0.15).wave({ hand: 'R', dur: 1.3, high: 0.9 });
+  // the sentry's head in place space, for the long look at him
+  const SENTRY = new THREE.Vector3(8, fort.userData.top + 1.75, fort.userData.R * 0.72).applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.3).add(new THREE.Vector3(FORT_X, 0, FORT_Z));
   // low far shores with trees, a second fort on the north shore, a lighthouse
   const shore = (z, len, seed, x0 = -300) => {
     const s = new THREE.Group(), rr = rng(seed);
@@ -81,35 +83,56 @@ export function buildHarbour() {
   U.setNight(0.6);
   const sc = makeCast(ship);
   const S = U.wheelSpot, HH = U.helmHands;
-  // flight 5: Smalls at the wheel
-  const s5 = sc.add('smalls5', actor(SMALLS_HAT), { at: [S[0], HD, 0], yaw: Math.PI / 2, face: 'deadpan' });
-  s5.at(CUT.s5 - 2).reach([HH[0], HH[1] + 0.3, 0.26], { hand: 'R' }).reach([HH[0], HH[1] + 0.3, -0.26], { hand: 'L' });
-  s5.at(CUT.s5).lookAt([20, HD + 1.4, 0], { dur: 0.9 }).after(0.9).lookAt((t) => [FORT_X - shipX(t), 10, FORT_Z], { dur: 0.9 });
-  s5.at(W.forts - 0.1).lookAt([30, HD + 1.4, 0], { dur: 1 });
-  // flight 7: Smalls at the wheel again (a separate role: the same man, later); the families and crew forward
-  const s7 = sc.add('smalls7', actor(SMALLS_HAT), { at: [S[0], HD, 0], yaw: Math.PI / 2, face: 'deadpan' });
-  s7.at(CUT.s7 - 2).reach([HH[0], HH[1] + 0.3, 0.26], { hand: 'R' }).reach([HH[0], HH[1] + 0.3, -0.26], { hand: 'L' });
-  s7.at(CUT.s7).lookAt([60, HD + 1.5, -6], { dur: 5 });
-  const deck = [
-    ['w0', WOMEN[0], [6.9, -1.1], 0.15], ['k0', KIDS[0], [7.5, -0.55], 0.0], ['w1', WOMEN[1], [5.8, 0.4], -0.2], ['k1', KIDS[1], [6.5, 0.9], 0.1],
-    ['w2', WOMEN[2], [8.3, 0.4], 0.3], ['w3', WOMEN[3], [5.5, -1.6], 0.35], ['k2', KIDS[2], [7.6, 1.5], -0.25], ['w4', WOMEN[4], [6.7, 2.0], -0.3],
-    ['cA', CREW[0], [8.8, -1.4], 0.25], ['cB', CREW[2], [9.0, 1.5], -0.2],
-  ];
-  const roles = {};
-  for (const [name, look, [x, z], yo] of deck) {
-    const ro = sc.add(name, actor(look), { at: [x, dy(x), z], yaw: Math.PI / 2 + yo, face: 'worried' });
-    ro.at(CUT.s7 - 1).lookAt([40, 3, z * 2], { dur: 2 });
-    roles[name] = ro;
+  // Smalls at the wheel in the captain's coat and straw hat: tugs the brim low, folds his arms, pulls the whistle cord
+  // he stands on a low step at the wheel, so his folded arms show above the pilothouse sill
+  const STEP = 0.32;
+  ship.add(M(rbox(0.7, STEP, 0.8, 0.03), matte('#6a4a30', 0.8), { at: [S[0], HD + STEP / 2, 0] }));
+  // "Smalls put on the captain's coat and straw hat": in his work shirt he lifts the captain's coat off the hook on the
+  // pilothouse post and swings it onto his shoulders (the coat-wearing Smalls takes over as it lands), then lifts the
+  // straw hat off the window ledge and settles it on his head
+  const SWAP = W.coat - 0.14;
+  const shirt = sc.add('smalls5s', actor(SMALLS), { at: [S[0], HD + STEP, 0], yaw: Math.PI / 2, face: 'deadpan' });
+  const s5 = sc.add('smalls5', actor(SMALLS_COAT), { at: [S[0], HD + STEP, 0], yaw: Math.PI / 2, face: 'deadpan' });
+  const fortRel = (t) => [FORT_X - shipX(t), 9, FORT_Z];
+  for (const ro of [shirt, s5]) {
+    ro.at(CUT.s5 - 2).reach([HH[0], HH[1] + 0.3, 0.26], { hand: 'R', hold: W.smallsPut - 0.2 - (CUT.s5 - 2) }).reach([HH[0], HH[1] + 0.3, -0.26], { hand: 'L', hold: W.arms - 0.3 - (CUT.s5 - 2) });
+    ro.at(CUT.s5).lookAt(fortRel, { dur: W.smallsPut - 0.3 - CUT.s5 });
   }
-  // "risking their lives": a mother's hand on her child; "still had to": they look at each other; "across the water":
-  // a crewman points ahead and everyone looks out
-  roles.w0.at(W.risking - 0.2).reach((t) => { const p = new THREE.Vector3(); roles.k0.headStage(t, p); return [p.x, p.y + 0.12, p.z]; }, { hand: 'L', hold: 4.6 });
-  roles.w4.at(W.lives - 0.3).reach((t) => { const p = new THREE.Vector3(); roles.k2.headStage(t, p); return [p.x, p.y + 0.12, p.z]; }, { hand: 'R', hold: 3.8 });
-  roles.k0.at(W.risking).lookAt(roles.w0, { dur: 1.6 });
-  roles.w1.at(W.still - 0.3).lookAt(roles.w3, { dur: 1.2 });
-  roles.w3.at(W.still - 0.2).lookAt(roles.w1, { dur: 1.2 });
-  roles.cA.at(W.understood - 0.25).point([70, 4, -8], { hand: 'R', hold: 1.6 }).face('stern');
-  for (const n of ['w0', 'w1', 'w2', 'w3', 'w4', 'k0', 'k1', 'k2', 'cB']) roles[n].at(W.understood + 0.1 + (n.charCodeAt(1) % 3) * 0.08).lookAt([70, 4, -8], { dur: 1.2 });
+  const navy = matte('#23304e', 0.7);
+  const coat = G(M(rbox(0.48, 0.66, 0.2, 0.06), navy, { at: [0, -0.33, 0] }), M(rbox(0.3, 0.08, 0.22, 0.03), navy, { at: [0, -0.02, 0] }), M(rbox(0.04, 0.5, 0.21, 0.01), matte('#c9a23a', 0.4), { at: [0.0, -0.36, 0.0] }));
+  const HOOK = [S[0] - 0.75, HD + 1.6, -0.6];
+  coat.position.set(...HOOK);
+  coat.rotation.set(0, Math.PI / 2, 0);
+  ship.add(coat);
+  const COAT_GRIP = { pos: [0, -0.02, 0.05], rot: [0, Math.PI / 2, 0] }, BACK = { pos: [0, -0.4, -0.06], rot: [0, 0, 0] };
+  const CG = [W.smallsPut + 0.45, SWAP - 0.04];
+  shirt.at(W.smallsPut - 0.3).lookAt(HOOK, { dur: 0.9 });
+  shirt.at(W.smallsPut - 0.1).pickUp(coat, { hand: 'R', dur: 0.35, grip: COAT_GRIP });
+  shirt.at(CG[0] - 0.1).reach([S[0] - 0.1, HD + STEP + 1.45, 0.3], { hand: 'R', hold: CG[1] - CG[0] - 0.05, in: 0.25 });
+  sc.attach(coat, CG[0], null, { place: HOOK });
+  sc.attach(coat, CG[1], shirt.actor.sockets.head, BACK);
+  const coatOn = glide(coat, ship, [shirt.actor.sockets.handR, COAT_GRIP], [shirt.actor.sockets.head, BACK], CG[0], CG[1]);
+  const hat = strawHat();
+  const LEDGE = [3.72, HD + 0.99, 0.82];
+  hat.position.set(LEDGE[0], LEDGE[1] + 0.01, LEDGE[2]);
+  hat.rotation.set(0, 0.4, 0);
+  ship.add(hat);
+  const BRIM = -0.484 * 0.6 * 0.34; // the hat group sits at a head centre: on the ledge its brim rests on the ledge
+  const ON = [SWAP + 0.38, W.strawHat + 0.42];
+  s5.at(SWAP - 0.05).lookAt(LEDGE, { dur: 0.8 });
+  s5.at(SWAP + 0.05).pickUp(hat, { hand: 'R', dur: 0.3, grip: HAT_IN_HAND });
+  s5.at(SWAP + 0.22).reach([S[0] + 0.2, HD + STEP + 1.72, 0.32], { hand: 'R', hold: ON[1] - (SWAP + 0.22) + 0.05, in: 0.3 });
+  sc.attach(hat, ON[0], null, { place: LEDGE });
+  sc.attach(hat, ON[1], s5.actor.sockets.head, HAT_ON_HEAD);
+  const hatOn = glide(hat, ship, [s5.actor.sockets.handR, HAT_IN_HAND], [s5.actor.sockets.head, HAT_ON_HEAD], ON[0], ON[1]);
+  timed.push((t) => { hat.children[0].position.y = t < ON[0] ? BRIM : 0; coat.visible = t < SWAP; });
+  s5.at(W.strawHat + 0.45).lookAt([20, HD + 1.2, 0], { dur: 2.0 }).face('stern');
+  s5.at(W.arms - 0.25).foldArms({ dur: W.blew - 0.45 - (W.arms - 0.25) });
+  s5.at(W.captain2 - 0.2).lookAt(fortRel, { dur: 1.6 });
+  const CORD = [S[0] + 0.15, HD + STEP + 2.05, 0.1];
+  s5.at(W.blew - 0.25).pullLever(CORD, { hand: 'R', dir: [0, -1, 0], dist: 0.32, dur: 0.35, hold: 0.55 });
+  s5.at(W.guards + 0.1).foldArms({ dur: CUT.s6 - W.guards });
+  s5.at(W.sentries - 0.2).lookAt(fortRel, { dur: CUT.s6 - W.sentries }).face('deadpan');
 
   // ---- motion, smoke, wake ----
   const ST = U.stackTops;
@@ -122,7 +145,11 @@ export function buildHarbour() {
     wake({ path: (b) => [shipX(b) - 3, 0, -5.2], len: 2.6, width: [0.9, 3], style: 'churn', refSpeed: 5, opacity: 0.7, tile: 6 }),
   ];
   wakes.forEach((w) => { g.add(w.g); timed.push((t) => w.update(t)); });
-  const stars = glint([{ at: (t) => [shipX(t) + 3.0, HD + 2.7, 0], size: 0.45, t0: W.understood + 0.5 }]);
+  const steam = puffs();
+  g.add(steam.g);
+  for (let k = 0; k < 9; k++) { const tb = W.blew + 0.05 + k * 0.09; steam.burst(tb, [shipX(tb) - 3.0, HD + 5.25, 0], { count: 4, size: 0.8 + k * 0.08, color: '#f4f2ee', life: 1.6, spread: 0.35, opacity: 0.85, seed: 70 + k }); }
+  timed.push((t) => steam.update(t));
+  const stars = glint([{ at: (t) => [shipX(t) + 3.3, HD + 1.9, 0.3], size: 0.45, t0: W.strawHat + 0.1 }]);
   g.add(stars.g);
   timed.push((t) => stars.update(t));
   timed.push((t) => {
@@ -130,37 +157,49 @@ export function buildHarbour() {
     ship.position.set(shipX(t), b.y * 0.6, 0);
     ship.rotation.set(b.roll * 0.5, 0, b.pitch * 0.5);
     U.wheels.forEach((w) => { w.rotation.z = -shipX(t) / 2.5; });
-    U.sheet.visible = false; // the masthead is never in this place's shots
+    U.sheet.visible = false; // the sheet goes up later
   });
 
   // ================= flights (in the ship's frame: adjust adds her position) =================
   const ride = (t, pos, look) => { const x = shipX(t); pos.x += x; look.x += x; };
-  const F5 = [CUT.s5, W.made, W.past + 0.2, W.forts, CUT.s6];
-  const F7 = [CUT.s7, W.lives, W.still, W.understood, W.water2, CUT.s8];
+  const _aim = new THREE.Vector3(), _o = new THREE.Vector3();
+  const F5 = [CUT.s5, W.smallsPut + 0.34, W.coat - 0.04, W.strawHat + 0.6, W.low, W.folded + 0.4, W.eachFort, W.whistle, W.waved + 0.15, W.sumter, CUT.s6];
+  // the long look at the sentry: the aim swings onto him and back, with a narrow lens (fov keyed on that point)
+  // from the sentries on: the aim holds on the fort (the sentry, then Fort Sumter as she passes it), rising over 1.2 s
+  const sentryLook = (t) => { const x = Math.min(1, Math.max(0, (t - (W.sentries - 1.2)) / 1.6)); return x * x * (3 - 2 * x); };
+  const FORTC = SENTRY.clone().add(new THREE.Vector3(0, -0.7, 0)); // after the wave: hold on the sentry, his wall under him
   const shots = [
-    { name: 'harbour: past Fort Sumter at first light, Smalls at the wheel', from: CUT.s5, to: CUT.s6, in: 'whip', dir: -1, mood: S5, shadow: 14, adjust: ride,
+    { name: 'harbour: the forts; coat, hat pulled low, arms folded; the whistle; the sentry waves; Fort Sumter', from: CUT.s5, to: CUT.s6, in: 'whip', dir: -1, mood: S5, shadow: 14, pace: 'push',
+      adjust: (t, pos, look) => {
+        ride(t, pos, look);
+        const k = sentryLook(t);
+        if (k > 0) look.lerp(_aim.copy(SENTRY).lerp(FORTC, Math.min(1, Math.max(0, (t - W.waved - 0.6) / 1.5))).add(_o.set(...(self.origin || [0, 0, 0]))), k); // world space: add the place origin
+      },
       T: F5,
-      pos: [[7.0, 5.4, 2.7], [6.7, 5.38, 2.5], [6.4, 5.36, 2.35], [6.3, 5.35, 2.3], [6.2, 5.35, 2.25]],
-      look: [[3.0, 5.2, -0.3], [3.0, 5.2, -0.35], [3.0, 5.2, -0.4], [3.0, 5.2, -0.4], [3.0, 5.2, -0.4]],
-      fov: [36, 34, 33, 32, 32], focus: [4.9, 4.6, 4.3, 4.2, 4.1], K: [60, 60, 60, 60, 60], band: 0.04 },
-    { name: 'harbour (out at sea, dawn): the families on the foredeck, the danger still ahead', from: CUT.s7, to: CUT.s8, in: 'whip', dir: 1, mood: S7, shadow: 14, adjust: ride,
-      T: F7,
-      pos: [[13.9, 3.35, -2.4], [13.6, 3.35, -2.25], [13.3, 3.4, -2.1], [13.0, 3.45, -1.95], [12.85, 3.45, -1.9], [12.8, 3.45, -1.85]],
-      look: [[7.0, 2.95, 0.2], [7.0, 2.95, 0.2], [6.8, 3.0, 0.2], [6.6, 3.05, 0.1], [6.5, 3.1, 0.1], [6.5, 3.1, 0.1]],
-      fov: [40, 39, 38, 37, 37, 37], focus: [7.4, 7.0, 6.8, 6.6, 6.5, 6.4], K: [60, 60, 60, 60, 60, 60], band: 0.035 },
+      // after the folded arms: round the front of the pilothouse to its starboard window (Smalls stays in view), up to the whistle as it
+      // blows (from forward of the starboard stack, so the stack does not hide it), then the aim turns to port onto the sentry
+      pos: [[5.5, 6.15, -4.0], [5.15, 6.0, -3.75], [5.0, 5.95, -3.62], [4.9, 5.85, -3.52], [4.7, 5.75, -3.45], [4.8, 5.7, -3.6], [5.5, 6.2, 3.3], [4.2, 8.4, 5.8], [2.8, 9.0, 5.0], [2.2, 9.0, 4.6], [1.8, 9.0, 4.3]],
+      look: [[3.2, 5.55, -0.1], [3.2, 5.55, -0.1], [3.2, 5.5, -0.1], [3.15, 5.45, -0.1], [3.1, 5.35, -0.1], [3.0, 5.15, -0.1], [3.0, 5.5, 0.0], [-3.0, 9.25, 0.0], [-6, 9.5, -8], [-8, 9.5, -14], [-10, 9.5, -20]],
+      fov: [38, 36, 33, 31, 30, 31, 32, 22, 14, 16, 18], focus: [4.6, 4.2, 4.0, 3.8, 3.6, 3.8, 4.1, 9.3, 48, 50, 52], K: [50, 55, 60, 60, 60, 60, 55, 45, 20, 25, 30], band: 0.04 },
   ];
   const labels = [
-    ['FORT SUMTER', { at: (t) => [shipX(t) + 2.3, 6.5, -1.0], from: W.made, to: CUT.s6 - 0.05, size: 0.05, rim: '#9aa0aa' }],
+    ["CAPTAIN'S COAT AND HAT", { at: (t) => [shipX(t) + 3.4, HD + 2.6, -0.6], from: W.coat - 0.05, to: W.pilothouse - 0.1, size: 0.046, rim: '#f6c35a' }],
+    ['ARMS FOLDED', { at: (t) => [shipX(t) + 3.5, HD + STEP + 0.55, -0.75], from: W.folded, to: W.captain2 + 0.4, size: 0.046, rim: '#f6c35a' }],
+    ['WHISTLE SIGNAL', { at: (t) => [shipX(t) - 3.0, HD + 6.6, 0], from: W.whistle - 0.05, to: W.guards + 0.3, size: 0.048, rim: '#f4f0e6' }],
+    ['FORT SUMTER', { at: [FORT_X, 19, FORT_Z], from: W.sumter - 0.1, to: CUT.s6 - 0.05, size: 0.05, rim: '#9aa0aa' }],
   ];
-  return {
+  const self = {
     g, cast: sc, shots, labels,
     update(t) {
-      const f5 = t < CUT.s6;
-      for (const ro of sc.roles) ro.actor.g.visible = f5 ? ro.name === 'smalls5' : ro.name !== 'smalls5';
       for (const f of timed) f(t);
+      shirt.actor.g.visible = t < SWAP;
+      s5.actor.g.visible = t >= SWAP;
       sc.update(t);
+      coatOn(t);
+      hatOn(t);
       sentry.update(t);
     },
   };
+  return self; // makeWorld writes self.origin, which the flight's adjust reads
 }
 void brass; void iron; void rbox;

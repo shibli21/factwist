@@ -45,6 +45,10 @@ export function buildMain() {
       look: [[-1.5, 1.2, 1.0], [0.7, 1.3, 0.9], [0.8, 1.4, 0.9]],
       fov: [32, 30, 27], focus: [8.6, 6.8, 5.4], K: 70, band: 0.04 },
   ];
+  // A looping video (timing.json "loop": true, the default) ends on frame 0's picture: the opening place adds
+  //   loopBack(shots[0], CUT.back, timing.frames / timing.fps)      (import { loopBack } from '@kit/stage/flight.js')
+  // as its last shot, and by then its update(t) has put every actor and prop back in its t = 0 pose.
+  // Check the seam with: node tools/loopcheck.mjs NNN-slug
   // pill labels: numbers and verdicts that pop up beside things on their word (positions in this place's space)
   const labels = [['LABEL', { at: [0, 2.6, 0], from: W.second, to: CUT.end - 0.1, size: 0.05 }]];
 

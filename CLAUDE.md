@@ -35,7 +35,7 @@ engine/                  ONE Remotion + three.js project for every video
   test/                  `bun test` (actor, camera, world, tools) and `python -m unittest discover -s test` (mix, captions, narrate)
   public/fonts/          Poppins ExtraBold (OFL) for captions, labels, thumbnails and the wordmark
   tools/                 new-video.mjs, narrate.py, stills.mjs, render.mjs, render-queue.mjs, captions.py, mix.py + mixlib.py, gym.mjs,
-                         thumbnail.mjs, regress.mjs + imgdiff.py (picture regression check), qa.mjs + qa/ (the agy QA review), common.mjs (the video manifest)
+                         thumbnail.mjs, regress.mjs + imgdiff.py (picture regression check), loopcheck.mjs (the loop seam), qa.mjs + qa/ (the agy QA review), common.mjs (the video manifest)
   template/              the files a new video starts from (a working Glossy Toy starter)
 videos/<NNN-slug>/       one folder per video; its composition id is the slug without the number
   script.md  voiceover.txt  sentence_times.json
@@ -59,6 +59,7 @@ videos/<NNN-slug>/       one folder per video; its composition id is the slug wi
 - **Match a look, never take the work.** The look is matched to Segment Zero's train Short as closely as our code can, rebuilt from scratch (user's decision, 2026-11-25). Never use a competitor's footage, audio, models, scripts, stories, logo or name; tell stories they have not told. Reference videos are for analysis only.
 - **Locked after approval:** the script's words, then the narration audio, then the timing. A changed word means new audio and new timing.
 - **No ink on the world; ink on the people.** The world is physically lit with no outline. Stickmen, their hats and the props they hold carry a near-black ink line `#130c10`, about 3% of head width. The rest is in `docs/house-style.md`.
+- **Every new video loops** (user's goal, 2026-11-29): `"loop": true` in `timing.json` (the template's default). The last line leads back into the first (skill `writing-shorts-scripts`), the final frame is one step before frame 0 (`loopBack()` in `flight.js`), the video ends 0.1 s after the last word, and the music holds one level at both ends. Videos made before this have no flag and keep the 0.5 s tail and the music fade.
 - **One long flight per place** (user's choice, 2026-11-26): the camera flies through a place without a cut; a join (`whip`, `flash` or `cut`) happens only when the place or the time changes. Nothing may pop into or out of view inside a flight.
 - **Everything is a pure function of time.** Frames render out of order in several tabs: no per-frame accumulation, no `Math.random` or clocks at update time.
 - **Say what was checked.** End every video with what you looked at (still frames, frames from the final video) and what nobody has done (watched it in motion, listened to it), plus a plain list of weak spots.
@@ -104,6 +105,7 @@ Run commands from the workspace root unless a step says `engine/`.
 ### 2. Write the script, then stop for approval
 - `node engine/tools/new-video.mjs NNN-slug` (run in `engine/`; next free number).
 - Write `videos/NNN-slug/script.md`: beat table (place, line, on screen), rulebook check against the numbers above, fact map with sources, "left out on purpose", "wording to watch". Use `videos/005-missing-bullet-holes/script.md` as the pattern.
+- Write and score the script with the skill `writing-shorts-scripts` (hook, but/therefore beats, committed doubters, retellable reveal, a loop seam where the last line and last frame lead into the first, swipe audit); the rules in this file win where they set something.
 - Simple words, one idea per sentence, concrete numbers and names. Group neighbouring sentences into places: each place is one flight.
 - Write `voiceover.txt`: the exact words only, one paragraph.
 - **Ask the user to approve the script** (AskUserQuestion, script in the preview). Make edits if asked and ask again. This is the one stop.
@@ -114,7 +116,7 @@ Run commands from the workspace root unless a step says `engine/`.
 - The key client `.claude/skills/directing-stickman-videos/scripts/gemini-tts.mjs` rotates the keys it finds (`GEMINI_API_KEY`, `GEMINI_API_KEY_1..3`) on HTTP 429 (`node <it> --status` shows which are blocked). It refuses a `--direction` flag, so the direction travels inside the text; that is why the cut is needed.
 - If the user supplies their own recording, save it as `audio/voiceover.raw.wav` first; the tool then makes no request.
 - The transcriber sometimes joins two sentences; use the word times in `sentence_times.json` to split them.
-- Video length = narration length + 0.5 s. Joins between places fall in the gaps between sentences.
+- Video length = narration length + 0.5 s, or + 0.1 s for a looping video (`narrate.py` reads `"loop"` from `timing.json`). Joins between places fall in the gaps between sentences.
 
 ### 4. Timing and the plan of places
 - Fill `timing.json`: `W` (the word times that on-screen events must hit) and `CUT` (the times the place changes). `frames` is already set by `narrate.py`. Places read it with `import timing from '../timing.json'; const { W, CUT } = timing;` and the cue sheet gets `W`, `CUT` and `LENGTH` from it.
@@ -125,7 +127,7 @@ Run commands from the workspace root unless a step says `engine/`.
 - **Set:** build with `engine/src/kit/toy/` (`mat.js`, `parts.js`, `fx.js`, `furniture.js`, `env.js`). The detail minimum is in `docs/house-style.md` (hero prop with 8+ kinds of small part, three depth layers, 12+ dressing props, ground scatter). If a prop or effect would serve a second video, add it to the kit, not to the video.
 - **Physics and space:** follow "Physics and space" in `docs/house-style.md`: props placed with `placeOn`/`stackOn` (`@kit/toy/anchors.js`), the cast given its `ground` (`@kit/actor/ground.js`), anything that falls or collides baked with `@kit/physics` (`bakePhysics`, `prepare: initPhysics`; example `engine/src/gym/physics-demo.video.js`). Run `bun tools/spatialcheck.mjs NNN-slug` (in `engine/`) until it says "no findings"; it also reports ZFIGHT (flat surfaces an animation brings into one plane, which flicker; `makeWorld` already separates those built that way). Hands and legs meet the set by themselves (the contact solver, `@kit/actor/contact.js`, 2026-11-29); what it cannot fix it reports as REACH (a prop out of the hand's reach), LIMB and INSIDE (a walk through a truck): fix those by staging.
 - **Acting:** `import { makeCast, makeStickman } from '@kit/actor'`, `makeCast(g)` (actors are put on the place's group), `cast.add(name, makeStickman({...}), { at, yaw })`, then one line per action timed to a word: `r.at(W.x).walkTo(...).then.pickUp(prop)`, `.point()`, `.tap(target, [times])`, `.face('smug')`, `.says(dur)`. Positions are in the place's own space. A missing action is added once to `kit/actor/actions.js`. `cast.events()` gives footfalls and strikes for dust, sparks and sound.
-- **Flight:** one entry in the place's `shots`: `pos` and `look` points, `T` (the time each is reached), `fov`, `focus` (or `focusOn`), `K`, `band`, `mood`, `pace: 'push'`, and `in` (`'cut'`, `'whip'`, `'push'` or `'flash'`: how the picture arrives; at most one flash a video). Stage and fly it with the skill `ricks-camera`, and run `bun tools/flightcheck.mjs NNN-slug` (in `engine/`) until no shot is flagged. Keep the caption zone (69% down, centre) clear of faces and key detail.
+- **Flight:** one entry in the place's `shots`: `pos` and `look` points, `T` (the time each is reached), `fov`, `focus` (or `focusOn`), `K`, `band`, `mood`, `pace: 'push'`, and `in` (`'cut'`, `'whip'`, `'push'` or `'flash'`: how the picture arrives; at most one flash a video). A looping video's opening place also gets the closing shot: `shots: [open, loopBack(open, CUT.back, LENGTH)]` (`import { loopBack } from '@kit/stage/flight.js'`), and its `update(t)` must have every actor and prop back in its t = 0 pose by then. Stage and fly it with the skill `ricks-camera`, and run `bun tools/flightcheck.mjs NNN-slug` (in `engine/`) until no shot is flagged. Keep the caption zone (69% down, centre) clear of faces and key detail.
 - **Labels:** a place returns them as `labels: [[text, { at, from, to, icon, size }], ...]`, with `at` in the place's own space (a point, or a function of t).
 - Tie events to words: a label appears on its number, a hammer lands on its sound.
 
@@ -133,6 +135,7 @@ Run commands from the workspace root unless a step says `engine/`.
 - In `engine/`: `node tools/stills.mjs NNN-slug <frames>` (add `--scale 0.5` for quick sheets, `--every 30` for a frame a second). It bundles only that video, once, and reuses one browser. For every flight, check stills at each beat and also between beats (the camera passes things on the way). Open `out/sheet.jpg`, and open single stills from `out/stills/` at full size where something looks off.
 - Fix what `docs/house-style.md` lists under "What goes wrong", then render the stills again. Repeat until clean.
 - Before the stills of every video: `bun tools/flightcheck.mjs NNN-slug` (camera) and `bun tools/spatialcheck.mjs NNN-slug` (physics and space) in `engine/`.
+- A looping video: `node tools/loopcheck.mjs NNN-slug` (in `engine/`) renders frame 0 and the last frame and compares them, and checks the voice runs from the first instant to the end. Repeat until both PASS.
 - After a change to the animation framework or the kit: `bun test` and `node tools/gym.mjs` in `engine/`.
 - Flicker: `python tools/flicker.py ../videos/NNN-slug/out/stills` on consecutive stills (lossless), or on `final.mp4`, finds one-frame pops (z-fighting surfaces, jerking actions).
 - After a change to the engine (kit, stage, tools): `node tools/regress.mjs check` in `engine/` renders fixed frames of every video and gym scene (plus the frames round every cut) and compares them with `out-regress/ref/`. Any change it reports must be one you meant; then `node tools/regress.mjs save <id>` takes the new picture as the reference. `python -m unittest discover -s test` covers the Python tools.
@@ -143,7 +146,7 @@ Run commands from the workspace root unless a step says `engine/`.
 - **Library first.** The stickman skill bundles 887 licensed sounds (`.claude/skills/directing-stickman-videos/assets/b-audio-library/`, searchable `catalog.json`): footsteps, water, impacts, ambience, music. Check each pick's licence there.
 - **Generate only what the story needs** and the library lacks: `elevenlabs text-to-sound-effects convert --text "..." --model-id eleven_text_to_sound_v3 --duration-seconds N --prompt-influence 0.6 --output videos/NNN-slug/audio/sfx/name.mp3`. The CLI is signed in.
 - **Joins:** a library swish (`artisticdude-swishes`, CC0) on each whip pan; white flashes are silent.
-- **Music:** a suspense bed from the library (`music/bgm-decisions.mp3` is the default) that is **always there, subtly, from the first second to the last** (like Ricks Clips): about -24 dB under the voice, rising to about -17 at the disaster, back to -24 under the reveal, and fading only in the final second. Light comedy tunes are the wrong mood.
+- **Music:** a suspense bed from the library (`music/bgm-decisions.mp3` is the default) that is **always there, subtly, from the first second to the last** (like Ricks Clips): about -24 dB under the voice, rising to about -17 at the disaster, back to -24 under the reveal, and fading only in the final second; a looping video (`LOOP` in the cue sheet) holds one level at both ends instead and `mixlib` smooths the join (see `engine/template/sounds.py`). Light comedy tunes are the wrong mood.
 - Narration is 0 dB; music about -24 rising to -17, never silent; one-shot hits -2 to -9; footsteps and wading -13 to -22; beds -27 to -29. The mix is normalised to -14 LUFS.
 - Write `audio/CREDITS.md`. Library music by Kevin MacLeod is CC BY 4.0: its credit line must go in the video description.
 

@@ -36,7 +36,7 @@ the man who memorised a game show, michael larson, press your luck, press your l
 
 - Audience: not made for kids. Altered content: no (stylised animation of real events).
 - Category: Entertainment. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
-- Visibility: **scheduled** to go public 2026-11-30 3:00 AM Bangladesh time (29 Nov, 4:00 PM US Eastern), https://youtube.com/shorts/2vEXUpSsdFU (uploaded 2026-11-29; copyright and guideline checks: no issues). AI use question: No. Paid promotion: No. Category Entertainment. In the channel playlist.
+- Visibility: **not on the channel.** Uploaded and scheduled 2026-11-29, then deleted the same day before going public, at the user's request, to be edited and uploaded again (the old link 2vEXUpSsdFU is dead). Last time: AI use No, paid promotion No, Category Entertainment, channel playlist.
 - As uploaded, the description starts "The Press Your Luck scandal", shortens the story and sources and adds `#gameshow`; tags are the channel defaults plus michael larson, press your luck, press your luck scandal, game show history, game show cheat, 1984 game show, man who memorized a game show, tv history, beat the system.
 - The pinned comment below is **still to post**, once the video is public.
 - Pinned comment: source link https://www.museumofplay.org/blog/luckiest-man-in-game-shows/ (Nedeff: the twelve-pattern request, the warning, the reply, "He's done it").

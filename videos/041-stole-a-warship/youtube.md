@@ -1,6 +1,6 @@
 # YouTube upload: 041-stole-a-warship
 
-Files: `out/final.mp4` (1080x1920, 30 fps, about 60 s, burned-in captions; not rendered yet: the narration is made later and the full render is queued centrally), `out/thumbnail.jpg` (1080x1920, made in phase 2), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 61.3 s, burned-in captions; **loops**: the last frame leads straight back into the first), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (43 characters)
 
@@ -8,19 +8,19 @@ The Steamer That Carried Sixteen to Freedom
 
 ## Description
 
-In the early hours of 13 May 1862, an enslaved pilot put on a straw hat like the captain's and took a Confederate steamer out of Charleston Harbour. 🚢
+Robert Smalls: in 1862 an enslaved sailor put on his captain's straw hat and took a Confederate steamer past the forts of Charleston Harbour. 🚢
 
-Robert Smalls worked aboard the Planter, a side-wheel steamer the Confederacy used as a transport. He and his fellow crew members were enslaved. With the white officers ashore, they set out, picked up their families at a second wharf and steamed past the harbour forts, sixteen people in all, including children. At the Union blockade the USS Onward readied her guns at what looked like an enemy ship, until her crew made out a white bedsheet on the Planter's mast. The ships came alongside, Smalls handed the Planter over, and everyone aboard was free. Thirteen years later, in 1875, Robert Smalls took his seat in the US House of Representatives.
+Smalls steered the Planter, a side-wheel steamer working for the Confederacy. In the early hours of 13 May 1862, with her white officers ashore, the crew picked up their families at a second wharf: sixteen people, including children. Smalls wore the captain's coat and wide straw hat, stood with his arms folded the way the captain stood, and gave the steam-whistle signal the forts expected. They let the ship pass, even Fort Sumter. At the Union blockade the USS Onward readied her guns, until a crewman spotted a white bedsheet on the mast. Smalls handed the ship over, and everyone aboard was free. Thirteen years later he sat in the US House of Representatives.
 
-Based on real events. The crewman's questions are dramatised; the danger was real. Sources differ on when the sheet went up and on how many crew there were, so the video does not show either; the meeting in the cabin and the chart are illustrations.
+Based on real events. The dialogue is dramatised; the danger was real.
 
-Sources: National Park Service, "The Planter" and "Robert Smalls"; Flag Officer S. F. Du Pont's dispatch of 14 May 1862 (American Battlefield Trust); NPS, "The Planter: A Strike for Freedom" (House Report No. 120); US House of Representatives, History, Art & Archives, "Robert Smalls".
+Sources: National Park Service, "The Planter" and "Robert Smalls"; American Battlefield Trust, "Robert Smalls and the Planter"; Navy Times, "Meet the unstoppable Mr. Smalls" (2019); US House of Representatives, History, Art & Archives.
 
 Music: "Decisions" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
 
-#shorts #truestory #history
+#shorts #truestory #history #robertsmalls
 
 ## Tags
 
@@ -35,5 +35,6 @@ the steamer that carried sixteen to freedom, robert smalls, the planter, planter
 
 - Audience: not made for kids. Altered content: no (stylised animation of real events).
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
-- Visibility: not uploaded yet.
-- Pinned comment: source link https://home.nps.gov/articles/000/the-planter.htm (the National Park Service's account of the escape) and https://history.house.gov/People/Detail/21764 (his House biography).
+- Visibility: **public**, published 2026-11-29 (about 10:55 PM Bangladesh), https://youtube.com/shorts/pR5kDLu2AAQ (render of 22:36, 62.0 s; copyright and guideline checks: no issues). AI use question: No. Paid promotion: No. Category Education. In the channel playlist; custom thumbnail and captions uploaded. An earlier draft of the 21:48 render was deleted unpublished.
+- Tags as uploaded: the channel defaults plus robert smalls, planter steamer, civil war history, american civil war, charleston harbor 1862, uss onward, fort sumter, escape from slavery, black history, escape to freedom.
+- Pinned comment (**still to post**): source link https://home.nps.gov/articles/000/the-planter.htm (the National Park Service's account of the escape) and https://history.house.gov/People/Detail/21764 (his House biography).

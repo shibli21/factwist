@@ -67,6 +67,25 @@ export const keyed = (a, u) => {
   return a[i] + (a[i + 1] - a[i]) * (x - i);
 };
 
+// The closing shot of a looping video (timing.json "loop": true): it flies into the opening shot's first pose from a
+// little behind it, along the opening's own direction of travel, and reaches that pose at `to` (the video's length).
+// So the last frame is one step before frame 0, moving the same way: the replay joins with no visible jump.
+// Put it in the opening place's `shots`, after its opening shot: shots: [open, loopBack(open, CUT.back, LENGTH)].
+// `lead` is how far behind (a share of the opening's first leg) the closing shot starts.
+const first = (v) => (Array.isArray(v) ? v[0] : v);
+export function loopBack(open, from, to, { lead = 0.5, name } = {}) {
+  const back = (a) => {
+    const [p0, p1 = p0] = a;
+    return [p0.map((x, k) => x + (x - p1[k]) * lead), p0];
+  };
+  const { T, adjust, ...rest } = open;
+  return {
+    ...rest, name: name ?? `${open.name ?? 'open'}-loop`, from, to, T: [from, to],
+    pos: back(open.pos), look: back(open.look),
+    fov: first(open.fov), focus: first(open.focus), K: first(open.K), in: 'cut',
+  };
+}
+
 const _Y = new THREE.Vector3(0, 1, 0);
 
 export function makeFlight(shots, { look = 'toy', joins = [] } = {}) {

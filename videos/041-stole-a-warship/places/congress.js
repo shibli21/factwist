@@ -1,4 +1,4 @@
-// 041 place: the HOUSE OF REPRESENTATIVES, 1875 (flight 10, CUT.s10). The chamber: rows of desks facing the Speaker's
+// 041 place: the HOUSE OF REPRESENTATIVES, 1875 (flight 8, CUT.s8). The chamber: rows of desks facing the Speaker's
 // rostrum (at -z), columns, a gallery rail, tall windows, a chandelier, the flag. Robert Smalls sits at his desk in
 // the front row among other members. One short push in on him.
 // Everything is a pure function of t.
@@ -83,25 +83,25 @@ export function buildCongress() {
     roles[name] = ro;
   }
   const sm = roles.smalls;
-  sm.at(CUT.s10 - 0.5).lookAt([0, 1.9, -5.6], { dur: 1.2 });
+  sm.at(CUT.s8 - 0.5).lookAt([0, 1.9, -5.6], { dur: 1.2 });
   sm.at(W.smalls4 - 0.15).lookAt([-1.6, 1.8, -3.4], { dur: 1.6 }).face('happy');
   sm.at(W.sat).nod(1);
-  roles.m0.at(CUT.s10).lookAt([0, 2.0, -5.6], { dur: 3 });
-  roles.m1.at(CUT.s10).lookAt(sm, { dur: 3 });
-  roles.m2.at(CUT.s10).lookAt([0, 2.0, -5.6], { dur: 3 });
-  roles.m3.at(CUT.s10 + 0.3).lookAt(sm, { dur: 3 });
-  roles.m4.at(CUT.s10).lookAt([0, 2.0, -5.6], { dur: 3 });
+  roles.m0.at(CUT.s8).lookAt([0, 2.0, -5.6], { dur: 3 });
+  roles.m1.at(CUT.s8).lookAt(sm, { dur: 3 });
+  roles.m2.at(CUT.s8).lookAt([0, 2.0, -5.6], { dur: 3 });
+  roles.m3.at(CUT.s8 + 0.3).lookAt(sm, { dur: 3 });
+  roles.m4.at(CUT.s8).lookAt([0, 2.0, -5.6], { dur: 3 });
 
-  const F10 = [CUT.s10, W.smalls4, CUT.end];
+  const F10 = [CUT.s8, W.smalls4, CUT.s9];
   const shots = [
-    { name: 'congress, 1875: Smalls at his desk in the House', from: CUT.s10, to: CUT.end, in: 'flash', mood: HALL, shadow: 9, hazeD: 0.003,
+    { name: 'congress, 1875: Smalls at his desk in the House', from: CUT.s8, to: CUT.s9, in: 'whip', dir: 1, mood: HALL, shadow: 9, hazeD: 0.003,
       T: F10,
       pos: [[-1.4, 2.6, -3.6], [-0.9, 2.2, -3.1], [-0.6, 2.0, -2.7]],
       look: [[1.1, 1.05, -0.4], [1.2, 1.05, -0.5], [1.25, 1.05, -0.55]],
       fov: [36, 33, 31], focus: [4.0, 3.2, 2.7], K: [60, 60, 60], band: 0.04 },
   ];
   const labels = [
-    ['U.S. CONGRESS, 1875', { at: [0.1, 2.05, -1.5], from: W.thirteen + 0.05, to: CUT.end, size: 0.046, rim: '#f6c35a' }],
+    ['U.S. CONGRESS, 1875', { at: [0.1, 2.05, -1.5], from: W.thirteen + 0.05, to: CUT.s9, size: 0.046, rim: '#f6c35a' }],
   ];
   return {
     g, cast, shots, labels,

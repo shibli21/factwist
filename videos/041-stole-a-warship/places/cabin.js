@@ -145,7 +145,7 @@ export function buildCabin() {
     g.add(m);
     dashes.push([m, k]);
   }
-  const SLIDE = [W.reach - 0.1, W.fleet + 0.25]; // the token slides out to the fleet
+  const SLIDE = [W.run - 0.1, W.fleet + 0.25]; // the token slides out to the fleet
   const tokenAt = (t) => { const k = Math.min(1, Math.max(0, (t - SLIDE[0]) / (SLIDE[1] - SLIDE[0]))), e = k * k * (3 - 2 * k); return cp(...routeAt(e)); };
   timed.push((t) => {
     const p = tokenAt(t), q = cp(...routeAt(Math.min(1, Math.max(0, (t - SLIDE[0]) / (SLIDE[1] - SLIDE[0])) + 0.03)));
@@ -153,7 +153,7 @@ export function buildCabin() {
     planter.rotation.y = -Math.atan2(q[2] - p[2], q[0] - p[0] + 1e-6);
     const drawn = Math.min(1, Math.max(0, (t - SLIDE[0] + 0.1) / (SLIDE[1] - SLIDE[0])));
     for (const [m, k] of dashes) m.visible = k <= drawn;
-    const ring = Math.min(1, Math.max(0, (t - W.both) / 0.25));
+    const ring = Math.min(1, Math.max(0, (t - W.killed) / 0.25)); // the forts light up on 'killed'
     ringM.opacity = ring * (0.75 + 0.25 * Math.sin(t * 9));
     rings.forEach((m) => m.scale.setScalar(1 + 0.15 * Math.sin(t * 6)));
   });
@@ -178,51 +178,39 @@ export function buildCabin() {
   const c0 = cast.add('c0', actor(CREW[0]), { at: [-0.8, 0, -0.25], yaw: 1.1, face: 'calm' });
   const c3 = cast.add('c3', actor(CREW[3]), { at: [-0.5, 0, -0.98], yaw: 0.4, face: 'calm' });
   // Smalls: the plan on the chart
+  // the plan: the wharf, then the token slides out to the fleet; then the crewman grabs Smalls's arm and says his lines
+  const ARM = [0.31, 0.86, -0.58]; // Smalls's left forearm, hanging at his side (the crewman stands on that side)
   smalls.at(CUT.s3 - 1).lookAt(up(cp(...P.wharf)), { dur: 2.6 });
-  smalls.at(W.families - 0.3).tap(cp(...P.wharf), [W.families, W.aboard], { hand: 'R', after: 0.2 });
-  smalls.at(W.reach - 0.35).reach((t) => { const p = tokenAt(t); return [p[0], p[1] + 0.03, p[2]]; }, { hand: 'R', hold: SLIDE[1] - SLIDE[0] + 0.5, in: 0.25 }).lookAt((t) => up(tokenAt(t)), { dur: 1.6 });
-  smalls.at(W.free - 0.2).lookAt([0.2, 1.5, 2.5], { dur: 1.0 }).face('happy');
-  smalls.at(W.free).says(0.01);
-  smalls.at(W.crewman).lookAt(doubt, { dur: 3.6 }).face('calm');
-  // the crewman's two questions
-  doubt.at(CUT.s3).lookAt(up(cp(...P.sumter)), { dur: 4.2 });
-  doubt.at(W.free - 0.2).nod(1);
-  doubt.at(W.crewman - 0.1).lookAt([-0.1, 1.3, 0.7], { dur: 1.6 }).face('worried');
-  doubt.at(W.asked + 0.15).says(W.what2 - W.asked - 0.2);
-  doubt.at(W.recognises - 0.3).point(smalls, { hand: 'R', hold: 0.9 });
-  doubt.at(W.what2 - 0.05).says(W.men - W.what2 - 0.15).lookAt(up(cp(...P.sumter), 0.6), { dur: 1.1 }).face('shock');
-  doubt.at(W.shoots - 0.35).point(cp(...P.sumter), { hand: 'R', hold: 0.9 });
-  doubt.at(W.men + 0.2).lookAt((t) => up(cp(...routeAt(Math.min(1, (t - W.men) / 1.6)))), { dur: 1.7 }).face('worried');
-  doubt.at(W.both + 0.05).lookAt([0.2, 1.4, 2.5], { dur: 1.0 });
-  // the other two listen, nod at "free", look at each other at the questions
-  c0.at(CUT.s3).lookAt(up(cp(...P.wharf)), { dur: 2.2 }).after(2.3).lookAt((t) => up(tokenAt(t)), { dur: 1.6 });
-  c0.at(W.free - 0.1).nod(1).face('happy');
-  c0.at(W.crewman + 0.3).lookAt(doubt, { dur: 3 }).face('worried');
-  c0.at(W.men).lookAt(smalls, { dur: 1.3 }).face('calm');
-  c0.at(W.both + 0.1).lookAt(up(cp(...P.sumter)), { dur: 1 }).face('worried');
-  c3.at(CUT.s3).lookAt(smalls, { dur: 2.2 }).after(2.4).lookAt((t) => up(tokenAt(t)), { dur: 1.4 });
-  c3.at(W.free).nod(1).face('happy');
-  c3.at(W.recognises).lookAt(doubt, { dur: 2.2 }).face('worried');
-  c3.at(W.both + 0.2).lookAt(up(cp(...P.fleet[0])), { dur: 1 });
-  // "The men knew the water": Smalls traces the channel, steady
-  const TRACE = [0.2, 0.45, 0.7, 0.95].map((k) => W.knew + 0.05 + k * 1.1);
-  smalls.at(W.men - 0.2).lookAt(up(cp(...P.sumter), 0.55), { dur: 1.6 }).face('calm');
-  TRACE.forEach((tt, i) => smalls.at(tt - 0.25).tap(cp(...routeAt(0.15 + i * 0.25)), [tt], { hand: 'L', after: 0.08 }));
-  smalls.at(W.both + 0.05).lookAt(up(cp(...P.fleet[0]), 0.55), { dur: 1.1 }).face('think');
+  smalls.at(W.families - 0.3).tap(cp(...P.wharf), [W.families, W.families + 0.4], { hand: 'R', after: 0.2 });
+  smalls.at(W.run - 0.35).reach((t) => { const p = tokenAt(t); return [p[0], p[1] + 0.03, p[2]]; }, { hand: 'R', hold: SLIDE[1] - SLIDE[0] + 0.3, in: 0.25 }).lookAt((t) => up(tokenAt(t)), { dur: 1.4 });
+  smalls.at(W.run + 0.25).nod(1).face('stern');
+  smalls.at(W.grabbed + 0.1).lookAt(doubt, { dur: 2.2 }).face('calm');
+  smalls.at(W.killed + 0.45).lookAt(up(cp(...P.fleet[0]), 0.55), { dur: 1.0 }).face('think');
 
-  // ================= the flight: round the table =================
-  const F3 = [CUT.s3, W.families + 0.2, W.reach, W.fleet + 0.2, W.free, W.crewman + 0.3, W.recognises, W.shoots, W.knew + 0.2, W.both, CUT.s4];
+  doubt.at(CUT.s3).lookAt(up(cp(...P.sumter)), { dur: W.crewman - CUT.s3 });
+  doubt.at(W.crewman + 0.05).reach(ARM, { hand: 'L', hold: 2.0, in: 0.25 }).lookAt([0.05, 1.45, -0.62], { dur: 2.4 }).face('worried');
+  doubt.at(W.theyll - 0.05).says(0.55).face('worried');
+  doubt.at(W.killed - 0.05).says(0.6).face('shock').lookAt(up(cp(...P.sumter), 0.6), { dur: 0.8 });
+  doubt.at(W.killed + 0.05).point(cp(...P.sumter), { hand: 'R', hold: 0.6 });
+
+  c0.at(CUT.s3).lookAt(up(cp(...P.wharf)), { dur: 1.6 }).after(1.7).lookAt((t) => up(tokenAt(t)), { dur: 1.2 });
+  c0.at(W.grabbed).lookAt(doubt, { dur: 1.8 }).face('worried');
+  c0.at(W.killed + 0.1).lookAt(up(cp(...P.sumter)), { dur: 0.8 }).face('worried');
+  c3.at(CUT.s3).lookAt(smalls, { dur: 1.6 }).after(1.7).lookAt((t) => up(tokenAt(t)), { dur: 1.2 });
+  c3.at(W.theyll).lookAt(smalls, { dur: 1.2 }).face('worried');
+  c3.at(W.killed + 0.2).lookAt(up(cp(...P.fleet[0])), { dur: 0.7 });
+
+  const F3 = [CUT.s3, W.run, W.fleet, W.crewman + 0.45, W.theyll + 0.2, W.killed + 0.2, CUT.s4];
   const shots = [
-    { name: 'cabin: the plan on the chart; the crewman\'s questions; both sides had guns', from: CUT.s3, to: CUT.s4, in: 'flash', mood: LAMP, shadow: 5, hazeD: 0.002,
+    { name: 'cabin: the plan on the chart; the crewman grabs his arm: they will see it is you', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: LAMP, shadow: 5, hazeD: 0.002,
       T: F3,
-      pos: [[-0.85, 1.6, 1.85], [-0.65, 1.6, 1.8], [-0.2, 1.6, 1.75], [0.35, 1.62, 1.8], [0.2, 1.6, 2.5], [-0.05, 1.55, 2.35], [0.05, 1.5, 2.15], [0.2, 1.6, 1.95], [-0.15, 1.65, 1.95], [0.05, 2.0, 1.65], [0.05, 2.05, 1.6]],
-      look: [[-0.15, 0.95, -0.25], [-0.1, 0.95, -0.25], [0.05, 0.95, -0.15], [0.25, 0.95, -0.1], [0.15, 1.15, -0.5], [0.45, 1.2, -0.45], [0.5, 1.22, -0.45], [0.45, 1.0, -0.35], [-0.05, 1.0, -0.4], [0.05, 0.85, -0.1], [0.05, 0.85, -0.1]],
-      fov: [42, 42, 42, 42, 40, 36, 34, 36, 38, 44, 44], focus: [2.2, 2.1, 2.0, 2.0, 3.0, 2.95, 2.7, 2.5, 2.5, 2.1, 2.05], K: 50, band: 0.05 },
+      pos: [[-0.5, 1.62, 1.95], [-0.3, 1.62, 1.9], [-0.05, 1.62, 1.88], [1.05, 1.5, 1.75], [1.1, 1.5, 1.85], [1.0, 1.55, 1.8], [0.95, 1.6, 1.75]],
+      look: [[-0.12, 0.95, -0.22], [0.0, 0.95, -0.15], [0.2, 0.97, -0.12], [0.35, 1.12, -0.55], [0.36, 1.12, -0.55], [0.34, 1.05, -0.5], [0.32, 1.0, -0.45]],
+      fov: [42, 42, 42, 48, 48, 46, 46], focus: [2.2, 2.0, 2.0, 2.5, 2.6, 2.5, 2.4], K: 45, band: 0.05 },
   ];
   const labels = [
-    ['UNION FLEET', { at: [cp(...P.fleet[0])[0], TH + 0.16, cp(...P.fleet[0])[2] - 0.05], from: W.union, to: W.free - 0.1, size: 0.048, rim: '#7fc4f0' }],
-    ['FREEDOM', { at: [0.35, TH + 1.05, -0.4], from: W.free - 0.05, to: W.crewman, size: 0.055, rim: '#f6c35a', icon: 'tick' }],
-    ['GUNS ON BOTH SIDES', { at: [0.1, TH + 0.2, 0.12], from: W.both, to: CUT.s4 - 0.05, size: 0.044, rim: '#ff6b5a', icon: 'x' }],
+    ['UNION FLEET', { at: [cp(...P.fleet[0])[0], TH + 0.16, cp(...P.fleet[0])[2] - 0.05], from: W.union, to: W.crewman - 0.1, size: 0.048, rim: '#7fc4f0' }],
+    ['THE FORTS', { at: [cp(...P.sumter)[0], TH + 0.55, cp(...P.sumter)[2] - 0.1], from: W.killed + 0.1, to: CUT.s4 - 0.05, size: 0.046, rim: '#ff6b5a', icon: 'x' }],
   ];
   return {
     g, cast, shots, labels,

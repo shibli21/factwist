@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-29T08:56:44.872Z",
+  "request_id": "46e6ed97-fd01-4d35-baf2-d82180373511",
+  "text_sha256": "1360a514b40ff4c85bb6c61080411aab4e14d2bf349ffe9345006ee4e124de55",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY_1",
+      "fp": "d219f2e34f2c",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY_1",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 361,
+    "candidatesTokenCount": 2076,
+    "totalTokenCount": 2437,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 361
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2076
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\041-stole-a-warship\\audio\\voiceover.raw.native.wav",
+  "output": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\041-stole-a-warship\\audio\\voiceover.raw.wav",
+  "sha256": "dc257d736211762ab6663b4a5250b856b53877a9815430d076b90b1b8dc89164"
+}

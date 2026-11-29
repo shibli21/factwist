@@ -2,7 +2,7 @@
 // measurements (leg length, arm length, shoulder height), so it works on every skin.
 //
 // Movement   stand  walkTo  runTo  turnTo  sit  kneel  climbTo  fall
-// Hands      point  wave  pickUp  carry  putDown  pour  pullLever  hammer  write   (+ hold, tap, handsOnHips, reach, strokeChin)
+// Hands      point  wave  pickUp  carry  putDown  pour  pullLever  hammer  write   (+ hold, tap, handsOnHips, foldArms, reach, strokeChin)
 // Reactions  laugh  shrug  flinch  facepalm  cheer  nod  shakeHead  gasp
 // Head/face  lookAt  face(name)  says(dur)       (face and says live on the cursor itself, in timeline.js)
 //
@@ -575,6 +575,20 @@ defineAction('handsOnHips', (cur, o = {}) => {
       for (const s of ['L', 'R']) {
         hand(P, ctx.spec, s, [sgn(s) * m.sx * 1.32, ctx.spec.hipY + P.hip + m.arm * 0.08, m.arm * 0.08], w);
         P['pole' + s] = [sgn(s), 0, -0.3];
+      }
+    },
+  });
+});
+
+// foldArms({ dur })   arms crossed over the chest, each hand tucked toward the other elbow, elbows out (a stern stance)
+defineAction('foldArms', (cur, o = {}) => {
+  cur.over({
+    dur: o.dur ?? Infinity, ch: ['armL', 'armR'], in: 0.3,
+    fn(P, w, lt, ctx) {
+      const m = M(ctx.spec);
+      for (const s of ['L', 'R']) {
+        hand(P, ctx.spec, s, [-sgn(s) * m.sx * 0.7, m.shY + P.hip - m.arm * (s === 'L' ? 0.34 : 0.4), m.arm * (s === 'L' ? 0.3 : 0.36)], w);
+        P['pole' + s] = [sgn(s), -0.4, 0.5];
       }
     },
   });

@@ -1,5 +1,6 @@
 """Compare two folders of PNG stills with the same names. Prints one line per frame; FAIL marks a changed frame.
     python tools/imgdiff.py <ref dir> <new dir>
+    python tools/imgdiff.py <a.png> <b.png>      (two images: prints the mean difference and the share of pixels off)
 Thresholds match tools/regress.mjs: mean difference under 0.25, and no more than 0.05% of pixels off by more than 24."""
 import sys
 from pathlib import Path
@@ -19,6 +20,10 @@ def diff(a, b):
 
 if __name__ == "__main__":
     ref, new = Path(sys.argv[1]), Path(sys.argv[2])
+    if ref.is_file() and new.is_file():  # two single images (tools/loopcheck.mjs): just the numbers
+        mean, big = diff(ref, new)
+        print("size changed" if mean is None else f"mean {mean:.3f}, {big * 100:.3f}% pixels off")
+        sys.exit(0)
     for r in sorted(ref.glob("*.png")):
         n = new / r.name
         if not n.exists():

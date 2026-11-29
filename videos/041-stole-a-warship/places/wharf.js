@@ -3,7 +3,10 @@
 //   flight 1 (CUT.s1)  night, spot A (x = 0): Smalls takes the captain's straw hat, puts it on, and the steamer moves off
 //   flight 2 (CUT.s2)  day, spot A: Smalls at the wheel, the name on the paddle box, soldiers' cargo, the crew at work
 //                      (an earlier time than flight 1: the join is a whip)
+//   flight 2b (CUT.s2b) night, spot A: the three white officers walk down the gangway and off along the wharf
 //   flight 4 (CUT.s4)  night, spot B (x = XB): the Planter comes in to a second wharf; the families walk aboard
+//   loop (CUT.s9)      the video loops (timing.json "loop": true): the last line cuts back here, the camera flies into
+//                      flight 1's first pose (loopBack) and the place plays at t - LENGTH, its state just before frame 0
 // The people aboard are in the ship's own cast (they move with her); the captain and the families are on the wharf.
 // Everything is a pure function of t.
 import * as THREE from 'three';
@@ -13,11 +16,14 @@ import { MOOD, sunAt, dir } from '@kit/toy/env.js';
 import { smoke, puffs, glint } from '@kit/toy/fx.js';
 import { makeSea, wake, bob } from '@kit/toy/water.js';
 import { makeCast } from '@kit/actor';
+import { loopBack } from '@kit/stage/flight.js';
 import { makePlanter, HD } from '../ships.js';
 import { actor, SMALLS, SMALLS_COAT, SMALLS_HAT, CAPTAIN, CREW, WOMEN, KIDS, SOLDIER, SOLDIER2, strawHat, HAT_ON_HEAD, HAT_IN_HAND, lantern, LANTERN_GRIP, smallCrate, CRATE_GRIP, glide } from '../people.js';
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
+const END = timing.frames / timing.fps;
+const OFFICER = (cap, hair, m) => ({ ...CAPTAIN, hat: 'peaked', hatOpt: { color: cap, band: '#1d1c22' }, hairColor: hair, moustache: m, wrinkles: false });
 
 // moonlit early hours: a cool blue key from the camera side, lamps doing the rest; and a clear golden day
 export const NIGHT = {
@@ -36,9 +42,9 @@ const between = (t, a, b) => t >= a && t < b;
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 
 // where the Planter is: moored at A (moving off at the end of flight 1), then coming in to B in flight 4
-const ARR = { t0: 20.8, T: 23.3, D: 12 };
+const ARR = { t0: 15.35, T: 17.95, D: 12 };
 export function shipX(t) {
-  if (t < CUT.s2) return t > 2.35 ? 0.55 * (t - 2.35) ** 2 : 0;
+  if (t < CUT.s2) return t > 2.18 ? 0.55 * (t - 2.18) ** 2 : 0;
   if (t < CUT.s4 - 0.5) return 0;
   const u = clamp01((t - ARR.t0) / (ARR.T - ARR.t0));
   return XB - ARR.D * (1 - u) ** 2;
@@ -195,14 +201,14 @@ export function buildWharf() {
   s1.at(1.6).lookAt([HH[0] + 3, HD + 1.6, 0], { dur: 3 });
   s1.at(2.15).reach([HH[0], HH[1] + 0.3, 0.3], { hand: 'R', hold: 2, in: 0.3 }).reach([HH[0], HH[1] + 0.3, -0.3], { hand: 'L', hold: 2, in: 0.3 });
   s1.at(W.steamer - 0.3).face('think');
-  timed.push((t) => { hat.children[0].position.y = t < W.hat - 0.08 && t < 0.85 ? -0.484 * 0.6 * 0.34 : 0; });
+  timed.push((t) => { hat.children[0].position.y = t < W.hat - 0.08 && t < 0.79 ? -0.484 * 0.6 * 0.34 : 0; });
 
   // --- flight 2 (day, A): Smalls at the wheel; the cargo and the soldiers; the crew at work ---
   const s2 = sc.add('smalls2', actor(SMALLS), { at: [S[0], HD, 0], yaw: Math.PI / 2, face: 'calm' });
   s2.at(CUT.s2 - 1).reach([HH[0], HH[1] + 0.3, 0.3], { hand: 'R' }).reach([HH[0], HH[1] + 0.3, -0.3], { hand: 'L' });
   s2.at(CUT.s2).lookAt([12, 3.5, 5], { dur: 1.8 });
   s2.at(W.smalls - 0.1).lookAt([9, 5.6, 9], { dur: 2.2 }).face('calm');
-  s2.at(W.enslaved2 - 1.4).lookAt([14, 2.8, 0.5], { dur: 3 });
+  s2.at(W.charleston - 1.4).lookAt([14, 2.8, 0.5], { dur: 3 });
   // the captain beside the pilothouse, in the straw hat Smalls will later wear
   const capt = sc.add('capt', actor(CAPTAIN), { at: [1.2, HD, 1.9], yaw: 0.75, face: 'stern' });
   capt.at(-5).handsOnHips().lookAt([8, 2.4, 2]);
@@ -214,10 +220,10 @@ export function buildWharf() {
   const sol1 = sc.add('sol1', actor(SOLDIER), { at: [8.7, dy(8.7), 2.2], yaw: 0.25, face: 'stern' });
   const sol2 = sc.add('sol2', actor(SOLDIER2), { at: [9.9, dy(9.9), 2.75], yaw: -0.35, face: 'deadpan' });
   sol1.at(-5).handsOnHips().lookAt([STACK[0], 1.8, STACK[1]]);
-  sol1.at(W.confederacy - 0.2).lookAt([10, 3.4, 9], { dur: 1.4 });
-  sol1.at(W.used + 0.25).point([STACK[0], dy(13) + 0.9, STACK[1]], { hand: 'R', hold: 1.3 });
+  sol1.at(W.confederate - 0.2).lookAt([10, 3.4, 9], { dur: 1.4 });
+  sol1.at(W.steamer2 + 0.1).point([STACK[0], dy(13) + 0.9, STACK[1]], { hand: 'R', hold: 1.3 });
   sol2.at(-5).lookAt([10.8, 2.0, 2.7]);
-  sol2.at(W.used - 0.1).lookAt([10, 3.4, 9], { dur: 1.2 }).after(0.4).nod(2);
+  sol2.at(W.steamer2 - 0.1).lookAt([10, 3.4, 9], { dur: 1.2 }).after(0.4).nod(2);
   // the crew: two carry crates forward to the stack, one coils a line at the bow, one hauls on the halyard
   const crewCarry = (name, look, from, to, put, tw, look2) => {
     const ro = sc.add(name, actor(look), { at: from, yaw: Math.PI / 2, face: 'calm' });
@@ -226,17 +232,31 @@ export function buildWharf() {
     sc.attach(cr, -10, ro.actor.sockets.handR, CRATE_GRIP);
     ro.at(-10).carry({ hand: 'R', carry: [0.25, -0.42, 0.6] });
     ro.at(tw).walkTo(to, { speed: 1.2, yaw: Math.PI / 2 });
-    ro.at(W.enslaved2 - 0.1).lookAt(look2, { dur: 1.5 });
+    ro.at(W.charleston - 0.1).lookAt(look2, { dur: 1.5 });
     return [ro, cr];
   };
-  const [c0, crate0] = crewCarry('c0', CREW[0], [7.6, dy(7.6), -1.4], [11.8, dy(11.8), -1.3], null, W.crew - 2.4, [17, 4, -2]);
-  const [c3, crate3] = crewCarry('c3', CREW[3], [6.6, dy(6.6), -0.2], [10.9, dy(10.9), -0.3], null, W.crew - 2.0, [17, 4, -2]);
+  const [c0, crate0] = crewCarry('c0', CREW[0], [7.6, dy(7.6), -1.4], [11.8, dy(11.8), -1.3], null, W.charleston - 2.4, [17, 4, -2]);
+  const [c3, crate3] = crewCarry('c3', CREW[3], [6.6, dy(6.6), -0.2], [10.9, dy(10.9), -0.3], null, W.charleston - 2.0, [17, 4, -2]);
   const c1 = sc.add('c1', actor(CREW[1]), { at: [14.7, dy(14.7), 0.5], yaw: Math.PI / 2 - 0.5, face: 'calm' });
   c1.at(-5).kneel();
-  c1.at(W.enslaved2 - 0.3).lookAt([17, 4, -2], { dur: 1.5 });
+  c1.at(W.charleston - 0.3).lookAt([17, 4, -2], { dur: 1.5 });
   const c2 = sc.add('c2', actor(CREW[2]), { at: [9.6, dy(9.6), -0.75], yaw: Math.PI / 2 - 0.4, face: 'calm' });
-  [0, 1.1, 2.2, 3.3, 4.4].forEach((k) => c2.at(W.confederacy - 0.2 + k).pullLever([10.1, dy(10.1) + 1.75, -0.2], { hand: 'R', dir: [0, -1, 0], dist: 0.45, dur: 0.4, hold: 0.3 }));
+  [0, 1.1, 2.2, 3.3, 4.4].forEach((k) => c2.at(W.confederate - 0.2 + k).pullLever([10.1, dy(10.1) + 1.75, -0.2], { hand: 'R', dir: [0, -1, 0], dist: 0.45, dur: 0.4, hold: 0.3 }));
   void c0; void c3;
+
+  // --- flight 2b (night, A): the three white officers go ashore down the gangway; Smalls watches from the pilothouse ---
+  const sO = sc.add('smallsO', actor(SMALLS), { at: [S[0] + 0.1, HD, 0.4], yaw: Math.PI / 2 + 0.5, face: 'deadpan' });
+  sO.at(CUT.s2b - 1).lookAt((t) => [7.6, 2.2, 3.5 + Math.max(0, t - CUT.s2b) * 1.3], { dur: 4 });
+  sO.at(W.ashore).face('think');
+  const officers = [['offA', OFFICER('#2a2a34', '#8a7a6a', true), 0], ['offB', OFFICER('#3a3430', '#4a3a2a', false), 0.45], ['offC', OFFICER('#30343c', '#6a5040', true), 0.9]].map(([name, look, d], i) => {
+    // single file down the gangway, then abreast along the wharf toward the camera, all three in frame
+    const lane = 7.6 + (i - 1) * 0.3; // staggered across the plank
+    const ro = cast.add(name, actor(look), { at: [lane, dy(7.6), 2.4 - i * 0.7], yaw: 0, face: i === 0 ? 'smug' : 'calm' });
+    ro.at(CUT.s2b - 1.4 + d).walkTo([lane, dy(7.6), WZ - 2.4], { speed: 1.6 }).then.walkTo([lane, WY, WZ + 0.6], { speed: 1.6 }).then.walkTo([6.8 + i * 0.9, WY, WZ + 5.4], { speed: 1.5 });
+    ro.at(W.three + 0.2 + d * 0.3).lookAt([8.5 - i * 0.4, 2.4, 12], { dur: 2 });
+    return ro;
+  });
+  void officers;
 
   // --- flight 4 (night, B): the Planter comes in; the families walk aboard ---
   const s4 = sc.add('smalls4', actor(SMALLS_HAT), { at: [S[0], HD, 0], yaw: Math.PI / 2, face: 'stern' });
@@ -260,7 +280,7 @@ export function buildWharf() {
     const ro = cast.add('fam' + i, actor(look), { at: [XB + wx, WY, 6.25 + (i % 2) * 0.35], yaw: Math.PI + (pk ? 0.25 : -0.2), face: 'worried' });
     const tc = ARR.T + 0.05 + q * 0.3 + pk * 0.15;
     ro.at(CUT.s4 - 1).lookAt((t) => [shipX(t) + 3, 4.8, 0], { dur: Math.max(0.5, tc - CUT.s4 + 0.6) });
-    ro.at(tc).walkTo([px, WY, 5.8], { speed: 2.0 }).then.walkTo([px, 1.57, pk ? 4.6 : 3.3], { speed: 1.9 }).then.walkTo([XB + fx, 1.57 + Math.max(0, fx - 5) * 0.015, fz], { speed: 1.6, yaw: 1.25 + (i % 3 - 1) * 0.2 });
+    ro.at(tc).walkTo([px, WY, 5.8], { speed: 2.0 }).then.walkTo([px, 1.57, pk ? 4.6 : 3.3], { speed: 1.9 }).then.walkTo([XB + fx, dy(fx), fz], { speed: 1.6, yaw: 1.25 + (i % 3 - 1) * 0.2 });
     ro.at(W.sixteen + 0.3 + (i % 3) * 0.12).face('calm').lookAt([XB + 10.5, 5.2, 4.6], { dur: 2 });
     return ro;
   });
@@ -271,7 +291,7 @@ export function buildWharf() {
 
   // ---- effects: funnel smoke, paddle wheels, the wake, footfalls ----
   const ST = U.stackTops;
-  const smokeOp = (b) => (b < CUT.s2 ? (b > 2.2 ? 0.55 : 0.32) : b < CUT.s4 ? 0.22 : 0.5);
+  const smokeOp = (b) => (b < CUT.s2 ? (b > 2.2 ? 0.55 : 0.32) : b < CUT.s4 ? 0.22 : 0.5); // (b < 0: the loop, as before frame 0)
   const stacks = ST.map((p, i) => smoke({ at: (b) => [shipX(b) + p[0], p[1], p[2]], rate: 9, life: 4.5, rise: 1.4, drift: [-1.4, -0.6], size: [0.8, 4.4], color: ['#3a3640', '#8a8694'], opacity: smokeOp, seed: 11 + i }));
   stacks.forEach((s) => { g.add(s.g); timed.push((t) => s.update(t)); });
   const wakeB = wake({ path: (b) => [shipX(b) + 16, 0, 0], len: 3.5, width: (a, sp) => 1.4 + 0.3 * sp * a, style: 'arms', refSpeed: 6, opacity: 0.75, from: CUT.s4 - 1 });
@@ -280,6 +300,10 @@ export function buildWharf() {
   const dust = puffs();
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], e.pos[1] + 0.03, e.pos[2]], { count: 2, size: 0.18, color: '#8a7a68', life: 0.5, spread: 0.15, opacity: 0.25, seed: Math.round(e.t * 100) });
+  const steam = puffs();
+  g.add(steam.g);
+  for (let k = 0; k < 6; k++) { const tb = 2.2 + k * 0.12; steam.burst(tb, [shipX(tb) - 3.0, HD + 5.25, 0], { count: 2, size: 0.45 + k * 0.05, color: '#f4f2ee', life: 1.4, spread: 0.25, opacity: 0.6, seed: 120 + k }); }
+  timed.push((t) => steam.update(t));
   const stars = glint([{ at: (t) => [shipX(t) + 3.0, HD + 2.7, 0], size: 0.5, t0: 3.0 }, { at: [-3, 4.2, 5.2], size: 0.7, t0: W.planter + 0.1 }]);
   g.add(stars.g);
   timed.push((t) => { dust.update(t); stars.update(t); });
@@ -287,54 +311,62 @@ export function buildWharf() {
     const x = shipX(t), b = bob(t, 3, t < CUT.s4 ? 0.12 : 0.25);
     ship.position.set(x, b.y * 0.4, 0);
     ship.rotation.set(b.roll * 0.3, 0, b.pitch * 0.3);
-    const spin = t < CUT.s2 ? Math.max(0, t - 2.3) ** 2 * 0.9 : t < CUT.s4 ? 0 : (shipX(t) - XB) / 2.5;
+    const spin = t < CUT.s2 ? Math.max(0, t - 2.14) ** 2 * 0.9 : t < CUT.s4 ? 0 : (shipX(t) - XB) / 2.5;
     U.wheels.forEach((w) => { w.rotation.z = -spin; });
-    U.setNight(t < CUT.s2 || t >= CUT.s4 ? 1 : 0);
+    U.setNight(t < CUT.s2 || t >= CUT.s2b ? 1 : 0);
   });
 
   // ================= flights (place space) =================
   const F1 = [CUT.s1, 0.9, W.hat, 2.75, CUT.s2];
-  const F2 = [CUT.s2, W.smalls, W.planter, 6.75, W.used + 0.4, W.war + 0.2, W.crew + 0.2, CUT.s3];
-  const F4 = [CUT.s4, W.setOut, W.picked + 0.3, W.families2, W.sixteen + 0.4, W.children, CUT.s5];
+  const F2 = [CUT.s2, 5.0, 7.0, CUT.s2b];
+  const F4 = [CUT.s4, W.slipped, W.picked + 0.3, W.wharf2, W.sixteen + 0.4, W.children, CUT.s5];
+  const F2b = [CUT.s2b, W.three, W.officers + 0.3, W.ashore + 0.2, CUT.s3];
   const shots = [
     { name: 'wharf: he puts on the captain hat and takes the steamer', from: CUT.s1, to: CUT.s2, in: 'cut', mood: N1, shadow: 14,
       T: F1,
       pos: [[6.4, 5.6, 2.1], [6.25, 5.62, 2.0], [6.3, 5.75, 2.3], [9.8, 7.2, 7.6], [14, 8.8, 12.5]],
       look: [[3.25, 5.15, 0.35], [3.2, 5.25, 0.3], [3.2, 5.35, 0.2], [2.6, 5.2, 0], [1.4, 5.4, 0]],
       fov: [31, 30, 30, 33, 36], focus: [3.5, 3.4, 3.5, 9.9, 16.5], K: [70, 70, 70, 90, 100], band: 0.04 },
-    { name: 'wharf (day, earlier): Smalls at the wheel; the Planter; Confederate cargo; the enslaved crew', from: CUT.s2, to: CUT.s3, in: 'whip', dir: -1, mood: DAY, shadow: 22,
+    { name: 'wharf (day, earlier): Smalls at the wheel; the Planter; Confederate cargo; the enslaved crew', from: CUT.s2, to: CUT.s2b, in: 'whip', dir: -1, mood: DAY, shadow: 22,
       T: F2,
-      pos: [[7.0, 5.85, 2.3], [6.8, 5.8, 2.2], [1.2, 3.6, 13.2], [3.6, 5.4, 7.6], [9.6, 3.6, 8.4], [14.0, 5.2, 4.6], [16.6, 4.1, -3.6], [16.4, 4.0, -3.4]],
-      look: [[3.1, 5.2, 0.2], [3.1, 5.25, 0.2], [-3.0, 3.3, 4.6], [1.3, 5.2, 1.9], [9.4, 2.4, 2.4], [9.8, 2.5, -0.6], [11.1, 2.5, -0.9], [11.0, 2.5, -0.9]],
-      fov: [30, 28, 32, 32, 32, 32, 31, 30], focus: [4.6, 4.1, 9.7, 6.1, 6.0, 6.0, 6.4, 6.2], K: [70, 70, 80, 80, 80, 80, 80, 80], band: 0.04 },
+      pos: [[7.0, 5.85, 2.3], [6.8, 5.8, 2.25], [8.5, 6.4, 13.5], [10.0, 4.2, 10.5]],
+      look: [[3.1, 5.2, 0.2], [3.1, 5.25, 0.2], [0.5, 3.6, 2.0], [8.6, 2.6, 2.2]],
+      fov: [30, 28, 40, 34], focus: [4.6, 4.1, 14.0, 8.4], K: [70, 70, 60, 80], band: 0.04 },
     { name: 'wharf (night, second wharf): she comes in and the families walk aboard; sixteen people', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: N4, shadow: 18,
       T: F4,
-      pos: [[XB + 7.6, 4.3, -2.8], [XB + 7.2, 4.2, -2.6], [XB + 7.0, 4.3, -2.2], [XB + 8.5, 4.8, 1.5], [XB + 10.2, 5.2, 4.2], [XB + 10.5, 5.2, 4.6], [XB + 10.6, 5.2, 4.7]],
+      pos: [[XB + 7.6, 4.3, -2.8], [XB + 7.2, 4.2, -2.6], [XB + 7.0, 4.3, -2.2], [XB + 8.5, 4.8, 1.5], [XB + 10.6, 5.4, 4.6], [XB + 11.2, 5.6, 5.1], [XB + 11.3, 5.6, 5.2]],
       look: [[XB + 3.6, 2.4, 7.0], [XB + 3.6, 2.4, 6.6], [XB + 3.6, 2.2, 4.8], [XB + 3.8, 2.0, 3.8], [XB + 3.6, 2.1, 3.3], [XB + 3.6, 2.1, 3.2], [XB + 3.6, 2.1, 3.2]],
-      fov: [32, 32, 33, 34, 34, 33, 33], focus: [10.6, 10.0, 7.8, 5.3, 7.1, 7.4, 7.5], K: [70, 70, 70, 80, 80, 80, 80], band: 0.04 },
+      fov: [32, 32, 33, 34, 35, 36, 36], focus: [10.6, 10.0, 7.8, 5.3, 7.6, 8.2, 8.3], K: [70, 70, 70, 80, 80, 80, 80], band: 0.04 },
+    { name: 'wharf (night): the three white officers go ashore', from: CUT.s2b, to: CUT.s3, in: 'whip', dir: 1, mood: N1, shadow: 16,
+      T: [CUT.s2b, W.three + 0.3, W.ashore, CUT.s3],
+      pos: [[10.6, 2.75, 10.6], [10.5, 2.7, 11.4], [10.4, 2.65, 12.1], [10.3, 2.65, 12.5]],
+      look: [[7.9, 2.3, 4.4], [8.0, 2.2, 5.6], [8.1, 2.1, 6.7], [8.1, 2.1, 7.2]],
+      fov: [36, 36, 36, 36], focus: [7.0, 6.4, 6.0, 5.9], K: [70, 70, 70, 70], band: 0.04 },
   ];
+  shots.push(loopBack(shots[0], CUT.s9, CUT.end, { lead: 1.0, name: 'loop: back into the pilothouse, frame 0' }));
 
   const labels = [
     ['CAPTAIN\'S HAT', { at: (t) => [shipX(t) + 3.4, HD + 2.35, 0.5], from: W.hat + 0.05, to: W.steamer - 0.05, size: 0.048, rim: '#f6c35a' }],
-    ['ROBERT SMALLS', { at: [3.1, HD + 2.55, 0.2], from: W.smalls - 0.05, to: W.planter - 0.4, size: 0.05 }],
-    ['CHARLESTON, 1862', { at: [3.1, HD + 3.2, 0.2], from: W.y1862 - 0.05, to: W.planter - 0.4, size: 0.042, rim: '#f6c35a' }],
+    ['ROBERT SMALLS', { at: [3.4, HD + 1.0, 0.9], from: W.smalls - 0.05, to: W.steered - 0.1, size: 0.05 }],
+    ['CHARLESTON, 1862', { at: [3.1, HD + 3.2, 0.2], from: W.y1862 - 0.05, to: W.robert - 0.1, size: 0.042, rim: '#f6c35a' }],
     ['THE PLANTER', { at: [-3, 5.4, 4.6], from: W.planter, to: 7.3, size: 0.052, rim: '#f6c35a' }],
-    ['CONFEDERATE TRANSPORT', { at: [9.4, 3.75, 2.4], from: W.used - 0.05, to: W.smalls2 - 0.1, size: 0.042, rim: '#9aa0aa' }],
-    ['ENSLAVED CREW', { at: [11.2, 3.55, -1.0], from: W.crew, to: CUT.s3 - 0.05, size: 0.048, rim: '#e0a060' }],
+    ['CONFEDERATE STEAMER', { at: [9.4, 3.75, 2.4], from: W.confederate - 0.05, to: CUT.s2b - 0.1, size: 0.042, rim: '#9aa0aa' }],
+    ['3 OFFICERS ASHORE', { at: [7.8, 4.1, 5.8], from: W.officers, to: CUT.s3 - 0.05, size: 0.048, rim: '#f6c35a' }],
     ['16 PEOPLE ABOARD', { at: [XB + 4.0, 3.9, 3.2], from: W.sixteen + 0.05, to: CUT.s5 - 0.05, size: 0.05, rim: '#f6c35a' }],
   ];
 
-  const ON1 = ['smalls1'], ON2 = ['smalls2', 'sol1', 'sol2', 'capt', 'c0', 'c1', 'c2', 'c3'], ON4 = ['smalls4', 'helper', 'deckhand', ...fam.map((_, i) => 'fam' + i)];
+  const ON1 = ['smalls1'], ON2 = ['smalls2', 'sol1', 'sol2', 'capt', 'c0', 'c1', 'c2', 'c3'], ON3 = ['smallsO', 'offA', 'offB', 'offC'], ON4 = ['smalls4', 'helper', 'deckhand', ...fam.map((_, i) => 'fam' + i)];
   return {
     g, cast, shots, labels,
-    update(t) {
-      const k = t < CUT.s2 ? 1 : t < CUT.s4 ? 2 : 4;
-      const on = k === 1 ? ON1 : k === 2 ? ON2 : ON4;
+    update(gt) {
+      const t = gt >= CUT.s9 ? gt - END : gt; // the loop: the closing shot shows this place just before frame 0
+      const k = t < CUT.s2 ? 1 : t < CUT.s2b ? 2 : t < CUT.s4 ? 3 : 4;
+      const on = k === 1 ? ON1 : k === 2 ? ON2 : k === 3 ? ON3 : ON4;
       for (const ro of [...cast.roles, ...sc.roles]) ro.actor.g.visible = on.includes(ro.name);
       hat.visible = k === 1;
       crate0.visible = crate3.visible = k === 2;
       lamp.visible = k === 4;
-      plankA.visible = k === 2;
+      plankA.visible = k === 2 || k === 3;
       plankB.visible = k === 4;
       for (const f of timed) f(t);
       cast.update(t);

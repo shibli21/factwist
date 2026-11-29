@@ -1,7 +1,8 @@
 // Tests for the camera (flight.js), the World (world.js) and the tools' manifest (tools/common.mjs). Run: bun test
 import { test, expect, describe } from 'bun:test';
 import * as THREE from 'three';
-import { warp, warpPush, keyed, makeFlight, PROFILE } from '../src/kit/stage/flight.js';
+import { warp, warpPush, keyed, makeFlight, loopBack, PROFILE } from '../src/kit/stage/flight.js';
+import { voiceSeam } from '../tools/loopcheck.mjs';
 import { makeWorld, SPACING } from '../src/kit/stage/world.js';
 import { xstackFilter, remotionArgs, idOf, lookOf } from '../tools/common.mjs';
 
@@ -118,5 +119,23 @@ describe('tools manifest', () => {
     const f = xstackFilter(3, { cols: 2, w: 10, h: 20 });
     expect(f).toContain('xstack=inputs=3:layout=0_0|10_0|0_20');
     expect(() => xstackFilter(1)).toThrow();
+  });
+});
+
+describe('loop seam', () => {
+  test('loopBack lands on the opening pose at the end, moving the way the opening moves', () => {
+    const open = shot(0, 4, { fov: [30, 40] });
+    const f = makeFlight([open, shot(4, 8, { origin: [1500, 0, 0] }), loopBack(open, 8, 10)]);
+    const start = f.cameraAt(0), end = f.cameraAt(10), before = f.cameraAt(10 - 1 / 30);
+    expect(end.pos.distanceTo(start.pos)).toBeLessThan(1e-9);
+    expect(end.look.distanceTo(start.look)).toBeLessThan(1e-9);
+    expect(end.fov).toBe(start.fov);
+    expect(before.pos.x).toBeLessThan(start.pos.x); // the opening flies toward +x, so the frame before is behind it
+    expect(f.cameraAt(1 / 30).pos.x).toBeGreaterThan(start.pos.x);
+  });
+  test('voiceSeam wants the voice from the first instant to just before the end', () => {
+    expect(voiceSeam([{ s: 0.05, e: 1 }, { s: 1, e: 59.9 }], 60).ok).toBe(true);
+    expect(voiceSeam([{ s: 0.05, e: 1 }, { s: 1, e: 59.5 }], 60).ok).toBe(false);
+    expect(voiceSeam([{ s: 0.4, e: 1 }, { s: 1, e: 59.9 }], 60).ok).toBe(false);
   });
 });

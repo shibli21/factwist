@@ -1,20 +1,16 @@
 {
-  "name": "fenrir",
+  "name": "el_bright",
   "preset": {
-    "role": "channel default (user's choice, 2026-11-26)",
-    "provider": "gemini",
-    "model": "gemini-3.8-flash-tts",
-    "voice": "Fenrir",
-    "direction": "Read this aloud as a fast, high-energy young American YouTube Shorts storyteller: bright, punchy and playful, with big expressive pitch swings and no pauses between sentences. Use a gruff, amused old-man voice for any old character's line. Say only the story:",
-    "pitch": 1.06,
+    "role": "candidate, 2026-11-29: ElevenLabs Voice Design from a written description of the Ricks Clips sound (no cloning), saved as 'Factwist Storyteller Bright'. 041 sample: 220 wpm, 211 Hz median, 252 Hz spread (Ricks Clips 186-205 Hz)",
+    "voice": "Ex4Kn9ci7BFQoMq1Chgk",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
     "max_wpm": 222,
     "tighten": {
       "keep": 0.06,
       "db": -42,
       "edge": 0.02
-    },
-    "measured": "008 v2: 189 Hz median, 179 Hz spread, 217 wpm, 62.3 s for 224 words",
-    "reference": "videos/008-rat-tails/audio/voiceover.v2.raw.wav",
-    "reference_direction": "Read this aloud as a fast, high-energy young American YouTube Shorts storyteller: bright, punchy and playful, with big expressive pitch swings and no pauses between sentences. Use a gruff, amused old-man voice for the rat catcher's line. Say only the story:"
-  }
+    }
+  },
+  "note": "take made 2026-11-29 with eleven_v4 for the voice comparison (audio/voice-samples/6-bright-v4.mp3); the user chose it for 041"
 }

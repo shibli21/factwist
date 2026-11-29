@@ -104,6 +104,30 @@
         "db": -42,
         "edge": 0.02
       }
+    },
+    "el_bright": {
+      "role": "candidate, 2026-11-29: ElevenLabs Voice Design from a written description of the Ricks Clips sound (no cloning), saved as 'Factwist Storyteller Bright'. 041 sample: 220 wpm, 211 Hz median, 252 Hz spread (Ricks Clips 186-205 Hz)",
+      "voice": "Ex4Kn9ci7BFQoMq1Chgk",
+      "provider": "elevenlabs",
+      "model": "eleven_v4",
+      "max_wpm": 222,
+      "tighten": {
+        "keep": 0.06,
+        "db": -42,
+        "edge": 0.02
+      }
+    },
+    "el_tenor": {
+      "role": "candidate, 2026-11-29: same description, saved as 'Factwist Storyteller Tenor'. 041 sample: 212 wpm, 170 Hz median, 176 Hz spread",
+      "voice": "NdSifWx8oRh2i3r78siV",
+      "provider": "elevenlabs",
+      "model": "eleven_v4",
+      "max_wpm": 222,
+      "tighten": {
+        "keep": 0.06,
+        "db": -42,
+        "edge": 0.02
+      }
     }
   }
 }

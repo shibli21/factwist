@@ -1,19 +1,20 @@
-// 041 place: the REVEAL (flight 9, CUT.s9). A dark showroom. Near side: a Union officer at a big brass telescope on a
-// tripod. Far side: a glossy model of the Planter on a round tile of water on a plinth, turning slowly.
-//   "looked like an enemy vessel"  a red x-ray glow rises over the model: to the lookout she is only a Confederate steamer
-//   "that ordinary sheet"          the sheet on her mast lights up, and a line of sight runs from the lens to it
-//   "told a different story"       the glow turns from red to green: hold fire
-// One flight: from behind the officer's shoulder, round to his face, in to the sheet, back out over both.
+// 041 place: the REVEAL (flight 7, CUT.s7). A dark showroom. Near side: a Confederate sentry at a big brass telescope
+// on a tripod, behind a stretch of fort wall. Far side: a glossy model of the Planter on a round tile of water on a
+// plinth, turning slowly, with a tiny Smalls in the pilothouse in the captain's straw hat, arms folded.
+//   "straw hat" / "folded arms"   a line of sight runs from the lens to the pilothouse; each sign gets its pill
+//   "right whistle"               a jet of steam from the model's whistle
+//   "every sign said captain"     a gold x-ray glow rises over the steamer; "waved him through" turns it green
+// One flight: from behind the sentry's shoulder, in to the pilothouse and the whistle, back out over both.
 // Everything is a pure function of t.
 import * as THREE from 'three';
 import { paint, matte, brass, glow, glass, canvasTex, ink } from '@kit/toy/mat.js';
 import { M, G, at, rbox, cyl, lathe, band, rivets, pipe } from '@kit/toy/parts.js';
 import { dir } from '@kit/toy/env.js';
 import { xrayMat } from '@kit/toy/labels.js';
-import { glint } from '@kit/toy/fx.js';
+import { glint, puffs } from '@kit/toy/fx.js';
 import { makeCast } from '@kit/actor';
-import { makePlanter, sheetTex } from '../ships.js';
-import { actor, UNION_OFF } from '../people.js';
+import { makePlanter, HD } from '../ships.js';
+import { actor, SOLDIER, SMALLS_HAT } from '../people.js';
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
@@ -27,6 +28,8 @@ const STAGE = {
 const MS = 0.12; // the model's scale
 const MY = 1.25; // the water tile's top
 const SCOPE = [0.15, 0, 6.2]; // the tripod's foot centre
+// the model holds still through the close-ups, and turns slowly once every sign has been checked
+const turnAng = (t) => -0.55 + 0.09 * Math.max(0, t - W.every);
 const smooth = (x) => { const u = Math.min(1, Math.max(0, x)); return u * u * (3 - 2 * u); };
 
 // a big brass telescope on a wooden tripod, pointing along -z from its pivot. userData: { pivot, lens, eye }
@@ -78,7 +81,7 @@ export function buildReveal() {
   const turn = new THREE.Group();
   turn.position.y = MY;
   g.add(turn);
-  const model = makePlanter({ seed: 2, sheet: true, detail: true });
+  const model = makePlanter({ seed: 2, sheet: false, detail: true });
   model.scale.setScalar(MS);
   turn.add(model);
   // the red / green glow over her: an x-ray copy just over the model
@@ -87,22 +90,19 @@ export function buildReveal() {
   const xm = xrayMat('#ff4a3a', { gain: 1.1, fill: 0.05 });
   ghost.traverse((o) => { if (o.isInstancedMesh) { o.visible = false; return; } if (o.isMesh) { o.material = xm; o.castShadow = o.receiveShadow = false; } });
   turn.add(ghost);
-  // the sheet lights up: a glowing copy of the cloth over the real one
-  const sheet = model.userData.sheet;
-  const sheetGlow = sheet.clone();
-  sheetGlow.material = new THREE.MeshBasicMaterial({ map: sheetTex(), color: new THREE.Color('#ffffff').multiplyScalar(2.2), side: THREE.DoubleSide, transparent: true, opacity: 0, depthWrite: false, fog: false });
-  sheetGlow.scale.setScalar(1.04);
-  sheet.parent.add(sheetGlow);
-  const RED = new THREE.Color('#ff4a3a'), GREEN = new THREE.Color('#49d67c');
+  // the tiny Smalls in the model's pilothouse: the captain's straw hat, arms folded
+  const mc = makeCast(model);
+  model.add(M(rbox(0.7, 0.32, 0.8, 0.03), matte('#6a4a30', 0.8), { at: [3.3, HD + 0.16, 0.3] })); // a low step: his folded arms clear the sill
+  const fig = mc.add('fig', actor(SMALLS_HAT), { at: [3.3, HD + 0.32, 0.3], yaw: Math.PI / 2, face: 'stern' }); // by the side window, beside the wheel
+  fig.at(-10).foldArms();
+  timed.push((t) => mc.update(t));
+  const GOLD = new THREE.Color('#f6c35a'), GREEN = new THREE.Color('#49d67c');
   timed.push((t) => {
-    turn.rotation.y = -0.55 + 0.09 * (t - CUT.s9);
-    sheet.userData.update(t, 0.8);
-    sheetGlow.geometry = sheet.geometry;
-    const red = smooth((t - W.enemy + 0.15) / 0.35), green = smooth((t - W.different + 0.1) / 0.4);
-    xm.uniforms.uOpacity.value = red;
-    xm.uniforms.uColor.value.copy(RED).lerp(GREEN, green);
-    xm.uniforms.uGain.value = 1.1 + 0.6 * Math.exp(-Math.max(0, t - W.enemy) * 3) * (red > 0 ? 1 : 0) + 0.5 * Math.exp(-Math.max(0, t - W.different) * 3) * (green > 0 ? 1 : 0);
-    sheetGlow.material.opacity = smooth((t - W.sheet + 0.1) / 0.3) * (0.75 + 0.25 * Math.sin(t * 7));
+    turn.rotation.y = turnAng(t);
+    const on = smooth((t - W.every + 0.15) / 0.35), green = smooth((t - W.waved2 + 0.1) / 0.4);
+    xm.uniforms.uOpacity.value = on;
+    xm.uniforms.uColor.value.copy(GOLD).lerp(GREEN, green);
+    xm.uniforms.uGain.value = 1.1 + 0.6 * Math.exp(-Math.max(0, t - W.every) * 3) * (on > 0 ? 1 : 0) + 0.5 * Math.exp(-Math.max(0, t - W.waved2) * 3) * (green > 0 ? 1 : 0);
   });
 
   // ================= the telescope and the officer =================
@@ -111,10 +111,12 @@ export function buildReveal() {
   g.add(scope);
   const SU = scope.userData;
   // aim at the sheet (pure function of t: the model turns slowly)
-  const sheetWorld = (t) => {
-    const a = -0.55 + 0.09 * (t - CUT.s9), lx = 8.6 * MS, ly = MY + 13.9 * MS, lz = 0;
-    return [lx * Math.cos(a) + lz * Math.sin(a), ly, -lx * Math.sin(a) + lz * Math.cos(a)];
+  const onModel = (t, [lx, ly, lz]) => {
+    const a = turnAng(t), x = lx * MS, y = MY + ly * MS, z = lz * MS;
+    return [x * Math.cos(a) + z * Math.sin(a), y, -x * Math.sin(a) + z * Math.cos(a)];
   };
+  const sheetWorld = (t) => onModel(t, [3.0, HD + 1.5, 0]); // (the telescope's aim: the pilothouse)
+  const hatW = (t) => onModel(t, [3.3, HD + 2.37, 0.3]), whistleW = (t) => onModel(t, [-3.0, HD + 5.25, 0]);
   const pivotW = new THREE.Vector3(SCOPE[0], 1.54, SCOPE[2]);
   timed.push((t) => {
     const s = sheetWorld(t), d = new THREE.Vector3(s[0], s[1], s[2]).sub(pivotW);
@@ -125,7 +127,7 @@ export function buildReveal() {
   g.add(beam);
   const lensW = new THREE.Vector3();
   timed.push((t) => {
-    const k = smooth((t - W.first + 0.2) / 0.5);
+    const k = smooth((t - W.saw + 0.2) / 0.5);
     beam.visible = k > 0.01;
     if (!beam.visible) return;
     scope.updateWorldMatrix(true, true);
@@ -136,35 +138,63 @@ export function buildReveal() {
     beam.position.copy(lensW).addScaledVector(dd.normalize(), L / 2);
     beam.scale.set(1, L, 1);
     beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dd);
-    beam.material.opacity = 0.85;
+    // the beam steps aside for the close-ups of the tiny Smalls (it would cross his face), and comes back for the wide
+    const close = smooth((t - W.strawHat2 + 0.35) / 0.3) * (1 - smooth((t - W.every + 0.3) / 0.3));
+    beam.material.opacity = 0.85 * (1 - close);
   });
   const cast = makeCast(g);
-  const off = cast.add('officer', actor(UNION_OFF), { at: [SCOPE[0] + 0.75, 0, SCOPE[2] + 0.75], yaw: Math.PI + 0.13, face: 'deadpan' });
-  off.at(CUT.s9 - 1).lookAt((t) => sheetWorld(t), { dur: 4 });
-  off.at(W.union4 - 0.3).lookAt([2.0, 1.8, 4.9], { dur: 1.4 });
-  off.at(W.enemy - 0.15).lookAt((t) => sheetWorld(t), { dur: 2.6 }).face('stern');
-  off.at(W.sheet + 0.05).point((t) => sheetWorld(t), { hand: 'R', hold: 1.8 }).face('wide');
-  off.at(W.different - 0.1).nod(2).face('happy');
+  const off = cast.add('sentry', actor(SOLDIER), { at: [SCOPE[0] + 0.75, 0, SCOPE[2] + 0.75], yaw: Math.PI + 0.13, face: 'deadpan' });
+  off.at(CUT.s7 - 1).lookAt((t) => sheetWorld(t), { dur: W.captain3 - CUT.s7 + 1 });
+  off.at(W.saw).face('stern');
+  off.at(W.captain3).nod(1).face('calm');
+  off.at(W.waved2 - 0.15).wave({ hand: 'R', dur: 1.3, high: 0.9 });
   // decor: two brass stanchions with a rope round the plinth, and two small lamps
+  const brick = matte('#9a6a52', 0.85);
+  const wall = G(M(rbox(3.4, 0.95, 0.55, 0.04), brick, { at: [0, 0.475, 0] }));
+  for (const x of [-1.35, -0.45, 0.45, 1.35]) wall.add(M(rbox(0.5, 0.32, 0.55, 0.03), brick, { at: [x, 1.11, 0] }));
+  at(wall, SCOPE[0] + 0.3, 0, SCOPE[2] + 1.55, 0.05);
+  g.add(wall);
+  // three miniature forts on the water tile, each with a tiny sentry who waves as the beam turns green
+  const minis = [];
+  for (const [k, ang] of [[0, 0.35], [1, 0.95], [2, 1.55]]) {
+    const f = new THREE.Group(), R = 2.7;
+    f.add(M(rbox(0.5, 0.22, 0.5, 0.02), brick, { at: [0, 0.11, 0] }));
+    for (const [x, z] of [[-0.19, -0.19], [0.19, -0.19], [-0.19, 0.19], [0.19, 0.19]]) f.add(M(rbox(0.1, 0.07, 0.1, 0.01), brick, { at: [x, 0.255, z] }));
+    at(f, Math.cos(ang) * R, MY, Math.sin(ang) * R, -ang);
+    g.add(f);
+    const sg = new THREE.Group(); sg.scale.setScalar(MS); sg.position.set(0, 0.22, 0); f.add(sg);
+    const mc2 = makeCast(sg);
+    const sen = mc2.add('mini' + k, actor(SOLDIER), { at: [0, 0, 0], yaw: Math.PI / 2, face: 'stern' });
+    sen.at(W.waved2 - 0.1 + k * 0.15).wave({ hand: 'R', dur: 1.4, high: 0.9 }).face('calm');
+    minis.push(mc2);
+  }
+  timed.push((t) => minis.forEach((mc2) => mc2.update(t)));
+  // the whistle's jet of steam and a sparkle on the hat
+  const steam = puffs();
+  g.add(steam.g);
+  for (let k = 0; k < 7; k++) { const tb = W.whistle2 - 0.05 + k * 0.08; steam.burst(tb, whistleW(tb), { count: 4, size: 0.16 + k * 0.015, color: '#f4f2ee', life: 1.2, spread: 0.035, opacity: 0.9, seed: 90 + k }); }
+  timed.push((t) => steam.update(t));
   for (const [x, z] of [[-3.8, 3.4], [3.8, 3.4], [-4.5, -0.5], [4.5, -0.5]]) g.add(G(M(cyl(0.05, 1.0, 10), brass(0.2), { at: [0, 0.5, 0] }), M(new THREE.SphereGeometry(0.08, 10, 8), brass(0.15), { at: [0, 1.04, 0] }), M(cyl(0.18, 0.05, 16), brass(0.2), { at: [0, 0.025, 0] })).translateX(x).translateZ(z));
   for (const [a, b] of [[[-3.8, 3.4], [3.8, 3.4]], [[-4.5, -0.5], [-3.8, 3.4]], [[4.5, -0.5], [3.8, 3.4]]]) g.add(M(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new THREE.Vector3(a[0], 0.95, a[1]), new THREE.Vector3((a[0] + b[0]) / 2, 0.7, (a[1] + b[1]) / 2), new THREE.Vector3(b[0], 0.95, b[1])), 20, 0.03, 6), matte('#8a1f2c', 0.7)));
-  const stars = glint([{ at: [SCOPE[0], 1.66, SCOPE[2] - 0.6], size: 0.5, t0: W.here + 0.2 }, { at: [3.2, 1.2, 0.4], size: 0.6, t0: W.looked }]);
+  const stars = glint([{ at: [SCOPE[0], 1.66, SCOPE[2] - 0.6], size: 0.5, t0: W.fortWall }, { at: hatW, size: 0.05, t0: W.strawHat2 + 0.05 }]);
   g.add(stars.g);
   timed.push((t) => stars.update(t));
 
   // ================= the flight =================
-  const F9 = [CUT.s9, W.mattered, W.union4, 51.9, W.enemy, W.sheet, W.first, W.see, W.different, CUT.s10];
+  const F7 = [CUT.s7, W.hatQ, W.fortWall, W.sentry + 0.3, W.strawHat2, W.folded2 + 0.5, W.heard + 0.25, W.every, W.waved2, CUT.s8];
   const shots = [
-    { name: 'reveal: to the lookout she was an enemy; the sheet was the first sign she was not', from: CUT.s9, to: CUT.s10, in: 'flash', mood: STAGE, shadow: 12, hazeD: 0.004,
-      T: F9,
-      pos: [[2.8, 1.95, 4.4], [2.6, 1.9, 4.6], [2.3, 1.85, 4.9], [3.6, 3.4, 7.8], [3.4, 3.0, 4.2], [3.0, 3.0, 3.6], [2.4, 3.1, 2.9], [2.1, 3.1, 2.7], [4.2, 3.8, 6.6], [4.6, 4.0, 7.2]],
-      look: [[0.6, 1.5, 6.6], [0.7, 1.45, 6.8], [0.85, 1.4, 6.9], [0.4, 1.8, 2.5], [0.6, 2.0, 0.6], [0.8, 2.5, 0.2], [0.8, 2.7, 0.0], [0.7, 2.7, 0.0], [0.6, 2.0, 2.2], [0.6, 2.0, 2.4]],
-      fov: [38, 36, 34, 40, 36, 32, 30, 30, 38, 40], focus: [3.3, 3.0, 2.6, 6.6, 4.6, 4.5, 3.4, 3.1, 6.7, 7.4], K: [70, 70, 70, 50, 60, 60, 60, 60, 60, 60], band: 0.04 },
+    { name: 'reveal: from a fort wall, a sentry sees the captain hat and folded arms and hears the right whistle', from: CUT.s7, to: CUT.s8, in: 'flash', mood: STAGE, shadow: 12, hazeD: 0.004,
+      T: F7,
+      pos: [[2.5, 1.95, 8.2], [2.3, 1.95, 8.0], [1.4, 2.0, 8.3], onModel(W.sentry + 0.3, [5.5, HD + 4.0, 14]), onModel(W.strawHat2, [4.7, HD + 3.6, 7.9]), onModel(W.folded2, [4.6, HD + 3.4, 7.7]), onModel(W.heard + 0.2, [3.6, HD + 6.6, 6.2]), [1.5, 2.6, 1.6], [3.8, 3.6, 5.2], [4.0, 3.7, 5.4]],
+      look: [[0.7, 1.5, 6.8], [0.7, 1.55, 6.7], [0.4, 1.7, 4.0], [0.33, 1.83, 0.4], onModel(W.strawHat2, [3.05, HD + 2.0, 0.3]), onModel(W.folded2, [3.05, HD + 1.4, 0.3]), onModel(W.heard + 0.2, [-3.0, HD + 5.05, 0]), [0.1, 1.9, 0.0], [0.8, 1.35, 1.6], [0.8, 1.35, 1.7]],
+      fov: [38, 37, 36, 34, 24, 22, 20, 34, 40, 40], focus: [2.3, 2.1, 4.5, 3.6, 0.92, 0.86, 1.0, 3.1, 4.4, 4.5], K: [35, 35, 30, 50, 30, 30, 40, 60, 60, 60], band: 0.04 },
   ];
   const labels = [
-    ['ENEMY VESSEL?', { at: [0.6, 3.2, 0.5], from: W.enemy - 0.05, to: W.sheet - 0.15, size: 0.05, rim: '#ff6b5a', icon: 'x' }],
-    ['WHITE SHEET', { at: (t) => { const s = sheetWorld(t); return [s[0], s[1] - 0.5, s[2] + 0.3]; }, from: W.sheet, to: W.see + 0.4, size: 0.05, rim: '#f4f0e6' }],
-    ['HOLD FIRE', { at: [0.3, 2.9, 0.9], from: W.different, to: CUT.s10 - 0.05, size: 0.055, rim: '#49d67c', icon: 'tick' }],
+    ['STRAW HAT', { at: (t) => { const p = hatW(t); return [p[0] + 0.05, p[1] + 0.22, p[2] + 0.1]; }, from: W.strawHat2, to: W.folded2 - 0.1, size: 0.05, rim: '#f6c35a' }],
+    ['ARMS FOLDED', { at: (t) => { const p = hatW(t); return [p[0] + 0.12, p[1] - 0.3, p[2] + 0.16]; }, from: W.folded2, to: W.heard - 0.05, size: 0.05, rim: '#f6c35a' }],
+    ['RIGHT WHISTLE', { at: (t) => { const p = whistleW(t); return [p[0], p[1] + 0.3, p[2]]; }, from: W.whistle2 - 0.1, to: W.every - 0.05, size: 0.05, rim: '#f4f0e6' }],
+    ['CAPTAIN', { at: [0.3, 2.9, 0.9], from: W.captain3 - 0.05, to: W.waved2 - 0.1, size: 0.058, rim: '#f6c35a' }],
+    ['WAVED THROUGH', { at: [0.3, 2.9, 0.9], from: W.waved2, to: CUT.s8 - 0.05, size: 0.055, rim: '#49d67c', icon: 'tick' }],
   ];
   return {
     g, cast, shots, labels,

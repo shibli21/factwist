@@ -1,0 +1,178 @@
+{
+  "video": "041-stole-a-warship",
+  "round": 3,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 82,
+  "attempt": 1,
+  "audio_notes": "Lively, clear narration matches the script with no clipping or leftover instructions. Suspense music bed stays audible under the voice, swelling at the Union warship. Steam whistle, cannon run-out, and whip swishes land cleanly in a balanced mix.",
+  "flights": [
+    {
+      "enhancements": [
+        "Faint harbour lapping water and distant creak of wood as the wheel turns",
+        "Subtle warm oil-lamp glow inside the pilothouse illuminating Smalls's face as he puts on the hat"
+      ],
+      "flight": "s1",
+      "note": "Strong night hook: clear hat pickup, wheel grip, running lights, and clean whip out.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a second Confederate soldier beside the crates checking a clipboard so the cargo beat feels busier",
+        "Soft chimney smoke rising from the twin stacks and gentle harbour ripple reflections",
+        "Brief glance up from the kneeling bow crewman toward the camera on 'Charleston Harbour'"
+      ],
+      "flight": "s2",
+      "note": "Clear daytime setup of Smalls, the captain, and the Planter, though the mid-shot slide/pan past the lamp post at 7.0 s is slightly brisk.",
+      "scene_prompt": "Continuous daytime flight along the Planter at Charleston wharf. Start 0.0-1.5 s inside/front of the pilothouse on Smalls in a work shirt at the wheel ('You see, in 1862, Robert Smalls'). Smoothly pull back and track right 1.5-3.5 s past the hurricane deck showing the white captain in the straw hat and dark coat ('steered the Planter'), keeping the lamp post clear of the captain's silhouette. Continue down and forward 3.5-5.6 s onto the sunlit plank wharf beside crates and barrels where two grey-coated Confederate soldiers inspect cargo ('a Confederate steamer in Charleston Harbour'). Keep golden daylight, glossy painted hull, stacked firewood, and warehouse backdrop; end with a whip pan right into s2b.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Slight lantern swing in the background and distant night harbour bell as the officers step ashore"
+      ],
+      "flight": "s2b",
+      "note": "All three white officers are now clearly separated in three lanes on the gangplank and wharf with no edge clipping.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Subtle warm flicker on the hanging lantern casting shifting shadows across the harbour chart",
+        "Small finger-tap on the red Fort Sumter token when 'the forts' is mentioned"
+      ],
+      "flight": "s3",
+      "note": "Good lantern-lit cabin mood and clear chart route, though the green-shirted crewman's cap overlaps Smalls's lower face at 14.5-15.0 s.",
+      "scene_prompt": "Continuous night cabin flight over the chart table. Start 0.0-2.5 s looking down-angle across the lantern and mugs onto the hand-drawn Charleston harbour chart as Smalls traces the red dashed route with his pointer toward the blue Union fleet tokens ('So the crew made a plan. Pick up their families. Run for the Union fleet.'). At 2.5-5.8 s push slightly wider and step 15 degrees right so the green-shirted crewman stands in clean three-quarter profile without his cap overlapping Smalls's face as he grabs Smalls's arm ('A crewman grabbed his arm. They'll see it's you. We'll all be killed.'). Pop 'THE FORTS' pill clear of both heads at 4.9 s, then whip out.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Gentle bobbing of the lantern carried by the lead woman as she steps across the plank",
+        "Soft steam wisp from the Planter's stacks in the background night air"
+      ],
+      "flight": "s4",
+      "note": "Families and children crossing the plank and gathering on the foredeck read clearly with good night lighting.",
+      "scene_prompt": "Continuous night flight at North Wharf. Open 0.0-2.0 s looking across the gangplank at the waiting women and children, one holding a warm lantern ('At three in the morning, they slipped away.'). Track smoothly up and right 2.0-5.5 s as they cross the planks onto the Planter's foredeck and gather beside Smalls's deckhand ('They picked up their families at another wharf: sixteen people, including children.'). Keep all faces inside the frame and clear of the '16 PEOPLE ABOARD' pill at 4.1 s; whip out at 5.5 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Visible white steam puff from the brass whistle on the forward stack synced to the whistle blast at 31.5 s",
+        "Keep the Planter's bow and silhouette in the lower foreground while looking up at the fort sentry so the ship's passage is always visible",
+        "Warm torchlight flicker along the fort parapet beside the waving sentry"
+      ],
+      "flight": "s5",
+      "note": "Smalls putting on the coat and hat at 25.0-26.5 s is fixed, but 30.5-33.0 s shows empty water and a bare brick wall, and 35.0-35.5 s clips the Fort Sumter sentry at the top edge.",
+      "scene_prompt": "Continuous dawn harbour flight. Open 0.0-2.2 s outside the port-front pilothouse window in three-quarter on Smalls in his work shirt ('But the forts stood between them and the fleet.'). At 2.2-4.4 s Smalls swings on the dark coat and straw hat ('Smalls put on the captain's coat and straw hat.')—keep the hat swing compact so it does not fill the lens. At 4.4-8.0 s hold steady three-quarter framing on Smalls at the wheel, hat pulled low, arms folded ('He stood in the pilothouse, hat pulled low, arms folded like the captain.'). At 8.0-11.0 s push smoothly diagonally forward-left past the stacks (no empty sky/water gap) to frame the Planter's steaming stacks and whistle puff in the lower third with the brick fort and waving sentry clearly visible in the upper-middle third ('At each fort, he blew the whistle signal the guards expected. The sentries waved them on.'). At 11.0-13.9 s keep the Fort Sumter sentry and parapet centered in the upper half with the 'FORT SUMTER' pill placed cleanly below the sentry's feet ('Even Fort Sumter let them pass.') before whipping into s6.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Subtle muzzle/breech rope tension and deckhand brace as the cannon rolls out at 39.5 s",
+        "Gentle wave spray at the Planter's bow as she closes the distance"
+      ],
+      "flight": "s6",
+      "note": "Strong tension and payoff: Onward gun run-out, white bedsheet reveal, handover with officer in foreground, and cheering families all read clearly.",
+      "scene_prompt": "Continuous dawn sea flight from USS Onward. Open 0.0-3.5 s over the Onward's rail past two sailors toward the approaching Planter ('But a Union warship saw a Confederate steamer racing toward it, and ran out its guns.'). Push in on the cannon running out at 3.5 s ('READY TO FIRE' pill clear of the caption zone), then smoothly tilt up the Planter's foremast 4.2-7.2 s to reveal the white bedsheet fluttering ('A Union sailor spotted something on the mast: a white bedsheet.'). Glide back smoothly—avoiding mid-swing blur—to hold the cannon still at 7.4-8.0 s ('The guns held.'), then frame over the Union officer's shoulder to Smalls removing his hat at the rail at 8.3-9.6 s ('Smalls handed over the Planter'), ending on the cheering families on the foredeck at 9.7-11.3 s ('and sixteen people were free.') into a single white flash.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Subtle brass gear sheen or compass-ring glow on the turntable rim as the Planter shifts from yellow to green",
+        "Thin glowing dashed sound-wave arcs pulsing from the Planter's whistle toward the fort sentry at 54.0 s"
+      ],
+      "flight": "s7",
+      "note": "Turntable fort and green glow at 56-57 s improved, but Smalls's face still clips left at 52.5 s and 53.5-54.0 s pans over empty dark sky and smokestacks.",
+      "scene_prompt": "Continuous mechanism-reveal flight over the glossy blue turntable model. Open 0.0-3.2 s behind the foreground sentry/officer looking across the turntable toward the fort token and the Planter model ('So how did a hat beat the forts? From a fort wall, a sentry'). Push smoothly along the white sightline beam 3.2-6.5 s to a centered three-quarter framing of the model pilothouse so Smalls's straw hat and folded arms stay well inside the left and right margins ('saw the captain's straw hat and the captain's folded arms.'). At 6.0-7.2 s keep the pilothouse and brass whistle on the forward stack framed in the center-left—never panning up into empty sky—as a glowing pulse/steam puff leaves the whistle ('He heard the right whistle.'). Pull smoothly up and back 7.2-10.0 s to show the glowing yellow Planter turning green beside the fort token with the sentry waving ('Every sign said captain, so every fort waved him through.') before whipping into Congress.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Gentle dust motes in the warm chamber light rays above Smalls's desk"
+      ],
+      "flight": "s8",
+      "note": "Warm, dignified framing of Smalls in Congress with clear pill and expression.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Seamless match on lighting and pilothouse wheel position into frame 0"
+      ],
+      "flight": "s9",
+      "note": "Clean, seamless loop back into the night pilothouse opening.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s5",
+      "idea": "Add a brief silhouette of a second fort passing in the background haze before Fort Sumter to reinforce 'At each fort'."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r3-1",
+      "category": "camera",
+      "end_s": 35.8,
+      "fix": "In s5 (places/harbour.js), shorten the transition after 30.0 s so the camera stays on the Planter's stacks/whistle puff at 30.5-31.5 s while tilting toward the fort parapet, keep the sentry and parapet in the upper-middle frame at 31.5-35.5 s, and place the FORT SUMTER pill below the sentry rather than over the parapet top.",
+      "flight": "s5",
+      "previous_id": "r2-2",
+      "problem": "Camera swings wildly across empty water and rigging at 23.5-24.5 s and 33.0 s, and pans past the Fort Sumter sentry leaving a flat brick wall behind the pill at 35.0-35.5 s.",
+      "severity": "medium",
+      "time_s": 30.5
+    },
+    {
+      "id": "r3-2",
+      "category": "camera",
+      "end_s": 54.3,
+      "fix": "In s7 (places/reveal.js), shift the pilothouse camera point 0.25 m right/back at 52.0-53.0 s so Smalls's hat and face stay centered with margin on the left, and lower the aim point at 53.5-54.2 s onto the forward stack's brass whistle and pilothouse roof instead of tilting up into empty dark sky.",
+      "flight": "s7",
+      "previous_id": "r2-5",
+      "problem": "Smalls's face clips left at 52.5 s and is hidden behind a smokestack at 53.5 s, and at 56.0-57.3 s (\"every fort waved him through\") the camera pans over empty blue platform with no fort in view.",
+      "severity": "medium",
+      "time_s": 52.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r2-1",
+      "note": "All three white officers are now clearly visible walking in separate lanes on the gangplank and wharf with no left-edge clipping.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-2",
+      "note": "23.5-24.5 s is steady, but 30.5-33.0 s still shows empty water/sky and a bare brick wall, and 35.0-35.5 s still clips the Fort Sumter sentry at the top edge leaving a flat brick wall.",
+      "status": "still"
+    },
+    {
+      "id": "r2-3",
+      "note": "Smalls now starts s5 in his work shirt at 25.0 s and puts on the coat and straw hat during 25.5-26.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-4",
+      "note": "Gun crew holds cleanly at 43.5-44.0 s, Smalls and the Union officer's shoulder appear at 44.5-45.5 s, and the families cheer at 46.0-47.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-5",
+      "note": "The fort token is now in view at 56.0-57.0 s, but Smalls's face still clips left at 52.5 s and 53.5-54.0 s still pans into empty dark sky and smokestacks.",
+      "status": "still"
+    },
+    {
+      "id": "r2-6",
+      "note": "ROBERT SMALLS pill now ends before 5.5 s and no longer overlaps the white captain.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "An enslaved sailor put on his captain's hat and stole the ship.",
+    "last_sentence_heard": "It started the night...",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1; shows Robert Smalls in a dark blue coat inside the night pilothouse looking down toward the straw hat beside the wheel, with caption 'An enslaved' 69% down."
+  },
+  "summary": "Round 3 fixes 4 of 6 prior issues (officers, coat/hat timing, handover, label). Two medium camera issues remain: empty water/brick wall and clipped Fort Sumter sentry in s5, and left-clipped Smalls plus empty sky in s7.",
+  "verdict": "fix"
+}
