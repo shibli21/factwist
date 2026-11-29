@@ -4,21 +4,21 @@ Factwist video 046, the channel's first riddle video. Format: mocked maker (the 
 
 Status: approved by the user 2026-11-29; words locked.
 
-## Beats (estimated at 222 wpm; real times come from `sentence_times.json`)
+## Beats (real times from `sentence_times.json`; the flights as built)
 
-| Beat | Time (s, est.) | Place | Line | On screen |
-|---|---|---|---|---|
-| Hook | 0 to 6 | 1 street, night | In 1840s Vienna, pregnant women begged not to be sent to one hospital ward. Some gave birth in the street instead, and they were safer. | A cobbled Vienna street by the hospital gate, gas lamps; a mother on a handcart under a blanket, a bundled baby in her arms, a midwife and a crowd; pill `SAFER?` |
-| Setup | 6 to 14 | 2 hospital courtyard | You see, Vienna's great hospital had two maternity wards, side by side. In the first, about one mother in ten died of fever. In the second, fewer than one in twenty-five. | Two doors, `WARD 1` and `WARD 2`; pills `1 IN 10` (red) and `1 IN 25` (green) on the numbers |
-| Stakes | 14 to 19 | 3 ward 1 | Same hospital, same methods. A young doctor, Ignaz Semmelweis, couldn't let it go. | Long ward of beds; Semmelweis at a ledger, pill `1846`; some beds empty with folded sheets (the dead are never shown) |
-| Clue | 19 to 25 | 1 street, day | And his strangest clue was the street. Mothers who gave birth on the way in almost never caught the fever. | Back on the street: the mother and baby are well, smiling; pill `NO FEVER` |
-| Turn | 25 to 32 | 4 autopsy room | Then his friend Jakob was cut by a student's scalpel during an autopsy, and died of the very same fever. | A sheeted table, a student slips, Jakob grips his finger; candle goes out (no gore) |
-| Riddle | 32 to 37 | 5 riddle stage | So here's the riddle. What did the first ward have, that the street didn't? | The street and the ward side by side on a toy stage, a big gold `?` between them; a beat held |
-| Answer | 37 to 46 | 6 corridor | Doctors. The first ward trained medical students. They cut open the dead, then walked straight over to examine mothers, with the smell of the dead still on their hands. | One flight along the corridor from the autopsy room door to ward 1: the students walk it, their hands glow green (x-ray pill `ON THEIR HANDS`) |
-| Contrast | 46 to 49 | 6 corridor, ward 2 | The second ward trained midwives, who never touched the dead. | The flight ends in ward 2: midwives with clean hands, pill `NEVER TOUCHED THE DEAD` |
-| Fix | 49 to 58 | 7 wash basin | So Semmelweis made every doctor scrub in chlorine. In April, eighteen mothers in a hundred had died. By July, about one. The next spring, a whole month passed with no deaths at all. | Chlorine basin at the ward door; students scrub, the glow washes off; a chart drops `18 IN 100` to `1 IN 100` to `0` |
-| Mockery | 58 to 62 | 8 hospital gate | The doctors were insulted. They mocked him, and Vienna let him go. | Senior doctors laugh; Semmelweis leaves through the gate with his bag, pill `1849` |
-| Last line | 62 to 65 | 9 modern sink | Today, every doctor in the world starts with the thing they laughed at. Washing their hands. | A modern scrub sink, a doctor washes; push in on the water |
+| # | Flight | From to (s) | Join in | Line | On screen |
+|---|---|---|---|---|---|
+| 1 | Street, dusk (HOOK) | 0.00 to 7.49 | (start) | In 1840s Vienna, pregnant women begged not to be sent to one hospital ward. Some gave birth in the street instead, and they were safer. | A woman begs the porter at the hospital gateway (`VIENNA, 1840s`); he points inside. The camera pulls back and up over a handcart where a mother sits with her newborn under a gas lamp, a neighbour beside her (`SAFER`). |
+| 2 | Hospital corridor | 7.49 to 18.18 | cut | You see, Vienna's great hospital had two maternity wards, side by side. In the first ... one in ten died of fever. In the second, fewer than one in twenty-five, same hospital, same methods. | One straight push down the vaulted corridor: a student leads a worried mother to WARD 1 (`1 IN 10 DIED`); a midwife and a mother at WARD 2 (`UNDER 1 IN 25`). The ANATOMY door is on the left wall, opposite WARD 1. |
+| 3 | Ward 1, 1846 | 18.18 to 20.93 | cut | A young doctor, Ignaz Semmelweis, couldn't let it go. | Push in on Semmelweis writing in the register (`1846`); he looks down the ward, then up at us. Half the beds empty. |
+| 4 | Street, day (CLUE) | 20.93 to 25.86 | whip | And his strangest clue was the street. Mothers who gave birth on the way in almost never caught the fever. | He walks up to a street birth on a cart; mother and baby are well (`NO FEVER`). |
+| 5 | Post-mortem room | 25.86 to 31.68 | cut | Then his friend Jakob was cut by a student's scalpel during an autopsy and died of the very same fever. | Behind a sheeted table (nothing shown under it) the student's scalpel slips on "cut"; Jakob jerks back and clutches his hand; Semmelweis in shock (`SAME FEVER`). |
+| 6 | Riddle stage | 31.68 to 35.20 | push | So here's the riddle. What did the first ward have, that the street didn't? | A dark showroom: two toy dioramas on plinths, the street (near) and ward 1 (far), a gold question mark turning above (`WARD 1`, `STREET`). |
+| 7 | Post-mortem room to WARD 1 | 35.20 to 43.06 | cut | Doctors. The first ward trained medical students. They cut open the dead, then walked straight over to examine mothers, with the smell of the dead still on their hands. | A professor and two students at the table (`DOCTORS`); a green glow on their hands; they walk out of the door, straight across the corridor to WARD 1, and turn with their hands up (`ON THEIR HANDS`). The camera follows in one push. |
+| 7b | Ward 2 | 43.06 to 45.96 | cut | The second ward trained midwives, who never touched the dead. | A midwife beside a mother with her baby (`MIDWIVES`, then `NEVER TOUCHED THE DEAD`). |
+| 8 | Ward 1, 1847 | 45.96 to 56.22 | cut | So Semmelweis made every doctor scrub in chlorine. In April, eighteen mothers in a hundred had died. By July, about one. The next spring, a whole month passed with no deaths at all. The doctors were insulted. | A student scrubs at the chlorine basin at the door, Semmelweis points (`CHLORINE`); the camera rises over the basin and pushes down the aisle past mothers holding babies (`APRIL: 18 IN 100 DIED`, `JULY: ABOUT 1`, `A MONTH WITH NO DEATHS`) to two professors at the far end, angry. |
+| 9 | Street, grey, 1849 (GATE) | 56.22 to 58.23 | cut | They mocked him and Vienna let him go. | He walks out of the gateway with his bag; two professors laugh and point behind him (`1849`). |
+| 10 | Today | 58.23 to 62.63 | flash (the one in the video) | Today, every doctor in the world starts with the thing they laughed at, washing their hands. | A modern scrub sink; a surgeon washes under the tap (`TODAY`), looks up and smiles (`WASHING HANDS`). |
 
 ## Rulebook check
 
@@ -27,8 +27,8 @@ Status: approved by the user 2026-11-29; words locked.
 - Mockery comes late (58 s) because the riddle needs the clue first; the doubter is the whole Vienna faculty.
 - Mechanism reveal: the corridor from the dead to the mothers (37 to 49 s), in the world.
 - Last line: 12 words, a fact, no call to action. The riddle is asked once, mid-video; nothing asks the viewer to comment.
-- 223 words (target 210 to 230), about 60 to 65 s at 222 wpm.
-- 9 places, 10 place visits (the street twice), about 10 joins.
+- 223 words (target 210 to 230), 62.63 s (narration 62.14 s at 216 wpm, under the 222 maximum).
+- 11 flights over 5 place files (street, hospital, ward, riddle, today), 10 joins: 8 cuts, 1 whip, 1 push, 1 flash.
 - Title: "Why the Street Was Safer Than the Hospital", 42 characters.
 
 ## Fact map

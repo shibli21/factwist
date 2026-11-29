@@ -79,9 +79,15 @@ export function makeChart(o = {}) {
   // an order that fills the picture evenly
   const order = spots.map((s, i) => [r(), i]).sort((a, b) => a[0] - b[0]).map((x) => spots[x[1]]);
   const dotGeo = new THREE.CircleGeometry(w * 0.012, 16), dotMat = new THREE.MeshBasicMaterial({ color: '#d9342c' });
-  const dots = order.map(([u, v]) => {
+  const layers = [];
+  const dots = order.map(([u, v], i) => {
     const m = new THREE.Mesh(dotGeo, dotMat);
-    m.position.copy(at(u, v));
+    // a dot that overlaps earlier ones takes the first free depth (0.8 mm apart): one plane would flicker
+    const near = order.slice(0, i).map(([a, b], j) => (Math.hypot((u - a) * w, (v - b) * h) < w * 0.04 ? layers[j] : -1));
+    let k = 0;
+    while (near.includes(k)) k++;
+    layers.push(k);
+    m.position.copy(at(u, v, 0.009 + k * 0.0008));
     board.add(m);
     return m;
   });

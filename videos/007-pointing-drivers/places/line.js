@@ -201,7 +201,7 @@ export function buildLine() {
   const cabRed = new THREE.PointLight('#ff3a2a', 0, 8, 1.4);
   cabRed.position.set(0.5, FLOOR + 2.0, -0.2);
   train.add(cabRed);
-  timed.push((t) => { cabRed.intensity = t >= W.but + 0.05 && t < CUT.s6 ? 40 * ease((t - W.but - 0.05) / 0.2) : 0; });
+  timed.push((t) => { cabRed.intensity = t >= W.but + 0.05 && t < CUT.s6 ? 70 * ease((t - W.but - 0.05) / 0.2) : 0; });
   const postM = matte('#d9d3c4', 0.8), bandM = paint('#d9342c', { roughness: 0.4 });
   for (let x = X5 - 30; x < X5 + 190; x += 9) for (const z of [-3.5, 3.4]) g.add(at(G(M(rbox(0.16, 0.9, 0.16, 0.03), postM, { at: [0, 0.45, 0] }), M(rbox(0.17, 0.12, 0.17, 0.02), bandM, { at: [0, 0.7, 0], cast: false })), x + (z < 0 ? 0 : 4), 0, z));
   timed.push((t) => { for (const f of fingers) f.mesh.visible = f.on.some(([a, b]) => t >= a && t < b); });

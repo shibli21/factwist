@@ -162,6 +162,19 @@ Flight scores: s1 5, s2 4, s3 4, s4 3, s5 3, s6 5, s7 2, s8 3, s9 4
 - **s9** (4): Continuous slow push in on the Midori station platform, 54.48-56.63 s. The station master (left, shoes planted flush at y=0.00 on the yellow tactile strip) and new driver (right) face the camera, with the green-jacketed visitor holding a phone in the background between them. On 'It looks silly' (54.7 s), the station master shrugs; on 'That's the whole point' (55.1 s), both railwaymen point straight at the lens while the visitor behind them copies their pose and points too.
   - Snap the station master's shoes flush to y=0.00 on the platform surface.
 
+### Fixes after round 3
+
+Review 3 verdict: fix (medium 4, low 3). Fixed after it, without a 4th review (the limit is 3). Checked on stills and the two checks only.
+Narration retake: one request made. Word check 94.1% against 96.1% for the old take: "pointed", "talked", "glove" and "and calls" lost. The old take was restored (no new request), so timing is unchanged. Still in the take: "speedometer" heard as "speed of the speed" and "has seen" as "is seeing". Fixing these needs a wording change, which the user decides; not made.
+r3-1: skipped. The trainer's face is covered by the rookie's head from this camera at 22 s; the fix is a seat move that changes the blocking. The level crossing stays out of frame to keep the push on the faces (as r1-3).
+r3-2: partly. The cab's red light is stronger (intensity 40 to 70, line.js). The brake slam, screech and bogie sparks already exist (T_EB, 32.8 s), but the sparks sit below the frame; not made visible (needs a camera change).
+r3-3: skipped. A closer dawn camera (tried, 5.6 to 2.6 m) made a cab part hide the aim point (spatialcheck BLOCK); reverted. The static stretch from 26 to 31 s remains.
+r3-4: partly. At 46.5 s the official's glasses and moustache are visible after the tap (gaze to the lens). The POINTING: LATER pill moved below the 1913 pill, clear of the cap. At 48.5 s he writes with his head down: not fixed. The rule book's text is still unreadable: not changed.
+r3-5: fixed. The lab camera pulls back and widens from 49 s to 54 s (fov 39 to 47, two workers in frame). The left worker is still clipped at the left edge at 50 s.
+r3-6: skipped. Lowering the station master's root 3 cm pushed his legs through the platform (LIMB), reverted. The 3 cm float at 55 s remains (spatialcheck FEET; r2-5 tolerance).
+r3-7: skipped. A tilt of the speedometer dial did not show it from the veteran's camera; reverted. The dial stays behind the dashboard and the cap brim still covers his eyes at 12.5 s.
+Spatialcheck after the fixes: 14 findings, all REACH, BLOCK (shots 1, 4, 5) or FEET present before this round; no LIMB. The shot-4 BLOCK findings were there with the dawn camera reverted.
+
 ## Still open after the last review
 
 - r3-1 (low) 22 s s4 picture: At 22.0-23.0 s, the new driver tilts back awkwardly and partially hides the trainer's face behind him, and the level crossing with waiting car is out of frame.

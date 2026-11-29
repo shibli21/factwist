@@ -254,7 +254,7 @@ export function buildPuzzle() {
   timed.push((t) => { arm.rotation.x = 0.5 - 1.0 * back((t - (W.add - 0.05)) / 0.4) });
   const gate = barricade(2.4, { sign: true });
   gate.scale.setScalar(0.34);
-  at(gate, -5.2, BY, 2.8, 0.4);
+  at(gate, -4.9, BY, 2.2, 0.4);
   g.add(gate);
   // acting
   br.at(CUT.s6).lookAt([-2.6, 3.0, 6.6], { dur: 1.2 }).face('smug');

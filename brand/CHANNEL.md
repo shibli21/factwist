@@ -45,6 +45,17 @@ Factwist, true stories, true story animated, animated history, history facts, hi
 - **Pinned comment:** one source link for the main fact.
 - **Altered content:** the stories are stylised animation of real events, so YouTube's altered-content label is not required for the cartoon itself; tick it only if a video shows a realistic scene that did not happen.
 
+## Posting slots (chosen 2026-11-29)
+
+Two Shorts a day, for the US and Europe. Schedule each new one into the next free slot.
+
+| Slot | US Eastern | US Pacific | UK | Central Europe | Bangladesh |
+|---|---|---|---|---|---|
+| 1 | 12:00 PM | 9:00 AM | 5:00 PM | 6:00 PM | 11:00 PM |
+| 2 | 4:00 PM | 1:00 PM | 9:00 PM | 10:00 PM | 3:00 AM, next day |
+
+The Bangladesh times hold in winter; recompute when US clocks change in March. Compare the two slots in analytics after about two weeks.
+
 ## Posting plan for the first month
 
 1. Publish three Shorts before judging anything; the studied channel's hits came from volume in one format.

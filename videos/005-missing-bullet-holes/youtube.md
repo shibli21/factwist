@@ -36,7 +36,10 @@ the bullet holes that weren't there, abraham wald, survivorship bias, survivor b
 
 - Audience: not made for kids. Altered content: no (stylised animation of real events).
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
-- Visibility: not uploaded yet.
+- Visibility: **scheduled** to go public 2026-12-01 3:00 AM Bangladesh time (30 Nov, 4:00 PM US Eastern), https://youtube.com/shorts/f9WL9SRsu94 (uploaded 2026-11-29; copyright and guideline checks: no issues). AI use question: No. Paid promotion: No. Category Education. In the channel playlist.
+- As uploaded, the description starts "Survivorship bias", shortens the sources and adds `#ww2`; tags are the channel defaults plus abraham wald, survivorship bias, survivor bias, missing bullet holes, ww2 bombers, bomber armour, statistical research group, world war 2 history, statistics explained, maths history.
+- Re-rendered 2026-11-29 with the contact solver, after staging fixes (the wing plate clear of a mechanic's feet, the chart crew beside the board and tapping their own sides, the runway crew on the tarmac, chart dots and office props); thumbnail made again. `spatialcheck.mjs` leaves 4 findings, kept on purpose: the sky shot frames through an engine (2 BLOCK), and the runway crew's cheer hops (2 FEET). `flightcheck.mjs` flags the reveal flight as a pan (camera not changed).
+- The pinned comment below is **still to post**, once the video is public.
 - Pinned comment: source link https://www.ams.org/samplings/feature-column/fc-2016-06 (Casselman, "The Legend of Abraham Wald": what is documented and what is legend).
 
 ## Known faults (checked on stills, one 3 s motion test and a contact sheet of the final file; nobody has watched it in motion at full length or listened to it)

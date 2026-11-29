@@ -8,10 +8,10 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 |---|---|---|---|---|
 | 1 | The Building That Turned Around | Mocked maker | Baffling act | Made (63 s): `videos/002-building-turned/` |
 | 2 | Why Armies Break Step on Bridges | Mocked maker | Baffling act | Made as a 34 s clip: `videos/001-break-step/`; published 2026-11-24 (https://youtube.com/shorts/LtUmwm42eUA), deleted from the channel 2026-11-29 |
-| 3 | He Armoured the Wrong Part of the Plane | Mocked maker | Baffling act | Made (66.5 s) as "The Bullet Holes That Weren't There": `videos/005-missing-bullet-holes/` (title and hook changed after the fact check: Wald never armoured a plane) |
+| 3 | He Armoured the Wrong Part of the Plane | Mocked maker | Baffling act | Made (66.5 s) as "The Bullet Holes That Weren't There": `videos/005-missing-bullet-holes/` (title and hook changed after the fact check: Wald never armoured a plane); re-rendered and scheduled for 2026-12-01 3:00 AM Bangladesh, https://youtube.com/shorts/f9WL9SRsu94 |
 | 4 | Why Closing a Road Makes Traffic Faster | Hidden system | Paradox | Made (63.1 s): `videos/006-closed-street/` (story moved to New York's 42nd Street, 1990; Seoul's figures disagree between sources) |
 | 5 | Why Japanese Train Drivers Point at Nothing | Hidden system | Paradox | Made (64.8 s): `videos/007-pointing-drivers/` |
-| 6 | The City That Paid for Dead Rats | Hidden system | Baffling act | Made (64.3 s): `videos/008-rat-tails/` |
+| 6 | The City That Paid for Dead Rats | Hidden system | Baffling act | Made (64.3 s): `videos/008-rat-tails/`; scheduled for 2026-11-29 11:00 PM Bangladesh, https://youtube.com/shorts/s6DM_YBi6mY |
 | 7 | The Glass a Hammer Can't Break | Your brain / physics | If you, then this | Made (65.3 s): `videos/009-glass-drop/` |
 | 8 | The Wheel That Broke Monte Carlo | Mocked maker | Baffling act | Made (59.6 s): `videos/010-monte-carlo-wheel/` (184-word script, to fit the last ElevenLabs credits) |
 | 9 | The Freezer Built in a Desert | Mocked maker | Baffling act | Made (68.8 s): `videos/011-desert-freezer/` (the king and the "400 BC" date were dropped: no evidence for either) |
@@ -94,6 +94,7 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 - 011 to 015 are narrated with the Gemini voice Puck, not Alex (user's choice on 2026-11-25, when ElevenLabs had no credits).
 - `videos/003-elevator-rope/`: The Man Who Cut His Own Elevator Rope.
 - `videos/004-chat-moss/`: The Railway That Floats on a Swamp.
+- `videos/046-street-safer-than-hospital/`: Why the Street Was Safer Than the Hospital (62.6 s), the channel's first riddle video (Semmelweis, Vienna, 1846 to 1849); made 2026-11-29 from a riddle research round, not from this list.
 
 ## Remade and made on 2026-11-26/27 (all in the Glossy Toy look of 005)
 - 001 to 004 and 006 to 015 were rebuilt from scratch in 005's style, each with its `voiceover.v2.txt` script (now `voiceover.txt`) narrated in the Fenrir style. 005 was retimed to its v2 script and Fenrir narration, with one flight per place.
@@ -102,13 +103,13 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 | Video | Backlog | Title idea |
 |---|---|---|
 | 016-license-plate-null | 04 | The licence plate that said NO PLATE |
-| 017-bet-against-a-90-year-old | 08 | The lawyer who bet against a 90-year-old |
+| 017-bet-against-a-90-year-old | 08 | The lawyer who bet against a 90-year-old (scheduled for 2026-11-30 11:00 PM Bangladesh, https://youtube.com/shorts/SsE8q3dnv18) |
 | 018-forger-banknotes-were-real | 12 | The forger whose money was real |
 | 019-bank-came-in-the-mail | 16 | The bank that came in the mail |
 | 020-brick-beat-alcohol-ban | 20 | The grape brick that beat Prohibition |
 | 021-dissolved-nobel-medals | 26 | The Nobel medals hidden in acid |
 | 022-rocket-sled-seat-belts | 27 | The doctor who rode a rocket sled |
-| 023-memorised-a-game-show | 28 | The man who memorised a game show |
+| 023-memorised-a-game-show | 28 | The man who memorised a game show (scheduled for 2026-11-30 3:00 AM Bangladesh, https://youtube.com/shorts/2vEXUpSsdFU) |
 | 024-boat-gatecrashed-navy | 29 | The little boat faster than the navy |
 | 025-polka-jammed-mines | 30 | The polka that jammed the mines |
 | 026-pilots-cant-trust-ears | 31 | Why pilots can't trust their ears |

@@ -581,6 +581,7 @@ export function buildOffice() {
   cl.position.set(X0 - 1.0, 2.5, 1.3);
   g.add(pl, ll, cl);
   g.add(M(new THREE.SphereGeometry(0.11, 14, 10), glow('#ffe2ae', 1.8), { at: [X0 - 1.0, 2.75, 1.3], cast: false }));
+  g.add(M(cyl(0.008, H - 2.84, 6), brass(0.3), { at: [X0 - 1.0, (H + 2.84) / 2, 1.3], cast: false })); // its cord to the ceiling
 
   // ---- the people ----
   const wald = makeStickman({ costume: { kind: 'suit', jacket: '#3f5488', tie: '#c44140' }, hair: 'side', hairColor: '#4a3020', glasses: true });
@@ -727,6 +728,7 @@ export function buildOffice() {
     }
     wald.setPose(p);
     pointerAt(t, aim);
+    ptr.userData.floats = t >= T_GRAB; // (in Wald's hand)
     penAt(t);
     // the official: at the desk with the stamp, then the timeline walks him back to watch
     official.g.visible = t >= T_OFF_IN;
@@ -778,7 +780,7 @@ export function buildOffice() {
     stamp.scale.set(1, s.squash, 1);
     mark.visible = t >= STAMP_T;
     // sheets
-    for (let i = 0; i < sheets.length; i++) sheetAt(i, t, sheets[i]);
+    for (let i = 0; i < sheets.length; i++) { const phase = sheetAt(i, t, sheets[i]); sheets[i].userData.floats = phase === 'held' || phase === 'fly'; }
     // small life: clock, fan
     const mins = 4 * 60 + 38 + t / 60, hands = clock.userData.hands;
     hands.s.rotation.z = -((t % 60) / 60) * TAU;

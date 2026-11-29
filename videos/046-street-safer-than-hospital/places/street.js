@@ -11,7 +11,7 @@ import { MOOD, sunAt } from '@kit/toy/env.js';
 import { puffs, smoke } from '@kit/toy/fx.js';
 import * as F from '@kit/toy/furniture.js';
 import { makeCast, makeStickman, makeCrowd, groundMax, boxGround } from '@kit/actor';
-import { SEMMEL, MOTHERS, PORTER, PROFS, cobbleTex, plasterTex, houseFront, gasLamp, handcart, baby } from '../props.js';
+import { SEMMEL, MOTHERS, PORTER, PROFS, cobbleTex, plasterTex, houseFront, gasLamp, handcart, baby, cradle } from '../props.js';
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
@@ -50,7 +50,7 @@ function gateway(sign) {
 
 export function buildStreet() {
   const g = new THREE.Group(), timed = [];
-  const ground = groundMax(() => 0, boxGround({ x: 0, z: (FZ - 2) / 2 + 0.0, w: 200, d: Math.abs(FZ + 2), top: PV }));
+  const ground = groundMax(() => 0, boxGround({ x: 0, z: (-9 - 1.89) / 2, w: 200, d: 9 - 1.89, top: PV }));
   const cast = makeCast(g, { ground });
   const add = (name, look, o) => cast.add(name, makeStickman(look), o);
 
@@ -59,7 +59,7 @@ export function buildStreet() {
   g.add(M(new THREE.PlaneGeometry(200, 30), new THREE.MeshPhysicalMaterial({ map: cob, roughness: 0.55, clearcoat: 0.3 }), { rot: [-Math.PI / 2, 0, 0], at: [0, 0, 11], cast: false }));
   const flag = plasterTex('#a8a29a', 6); flag.repeat.set(60, 1);
   g.add(M(new THREE.BoxGeometry(200, PV, Math.abs(FZ + 2)), mapped(flag, 0.8), { at: [0, PV / 2, (FZ - 2) / 2] }));
-  g.add(M(rbox(200, PV + 0.02, 0.22, 0.03), matte('#8a8480', 0.8), { at: [0, PV / 2, -2.0] }));
+  g.add(M(rbox(200, PV, 0.22, 0.03), matte('#8a8480', 0.8), { at: [0, PV / 2, -2.0] }));
   g.add(pebbles([-90, -1.6, 90, 9], 3000, 7, ['#6b6672', '#7d7884', '#8a7a6a', '#a89a7a']));
   // straw and puddles on the cobbles
   const r = rng(5);
@@ -97,7 +97,9 @@ export function buildStreet() {
   const lightGate = new THREE.PointLight('#ffcf8a', 14, 9, 2); lightGate.position.set(0, 3.2, -2.0); g.add(lightGate);
   const lightCart = new THREE.PointLight('#ffcf8a', 10, 7, 2); lightCart.position.set(3.0, 3.4, 1.4); g.add(lightCart);
   const lampGlow = M(new THREE.SphereGeometry(0.1, 12, 8), glow('#ffcf80', 3), { at: [0, 4.15, FZ + 0.9], cast: false });
-  g.add(lampGlow, M(cyl(0.02, 0.6, 6).rotateX(Math.PI / 2), iron(), { at: [0, 4.3, FZ + 0.65] }));
+  const rod = M(cyl(0.02, 0.6, 6).rotateX(Math.PI / 2), iron(), { at: [0, 4.3, FZ + 0.65] });
+  lampGlow.userData.floats = rod.userData.floats = true;
+  g.add(lampGlow, rod);
   // chimney smoke over the roofs
   const smokes = [[-6, 14.5], [8, 14.5], [CLUE - 3, 14.5], [GATE + 4, 14.5]].map(([x, h], i) => { const s = smoke({ at: [x, h, FZ - 2], rate: 2, life: 6, rise: 0.9, drift: [0.5, 0.1], size: [0.6, 3], color: ['#d8d2d6', '#a9a3af'], opacity: 0.3, seed: 3 + i }); g.add(s.g); return s; });
   timed.push((t) => smokes.forEach((s) => s.update(t)));
@@ -114,14 +116,12 @@ export function buildStreet() {
   porter.at(-2).lookAt(woman, { dur: 10 });
   // the cart: a mother sits on it with her newborn, a neighbour stands by under the lamp
   const CART = [0.95, 0, 2.7];
-  const cart1 = at(handcart(2), CART[0], 0, CART[2], 0.2);
+  const cart1 = at(handcart(2, { open: true }), CART[0], 0, CART[2], 0.2);
   g.add(cart1);
-  const mom = add('mom', MOTHERS[1], { at: [CART[0] - 0.2, 0, CART[2] + 0.1], yaw: 0.2, face: 'happy' });
-  mom.at(-5).sit({ seat: 0.82, feet: 0.55 });
-  const b1 = baby(); b1.rotation.y = 0.2 + 0.3; g.add(b1);
-  const B1 = [CART[0] - 0.12, 1.02, CART[2] + 0.42];
-  b1.position.set(...B1);
-  mom.at(-5).reach([B1[0] - 0.08, B1[1] + 0.02, B1[2] + 0.04], { hand: 'R' }).reach([B1[0] + 0.1, B1[1] - 0.04, B1[2] - 0.02], { hand: 'L' });
+  const mom = add('mom', MOTHERS[1], { at: [CART[0] - 0.1 + 0.06, 0, CART[2] + 0.28], yaw: 0.2, face: 'happy' });
+  mom.at(-5).sit({ seat: 0.82, feet: 0.5, feetY: 0.36 });
+  const b1 = baby(); g.add(b1);
+  cradle(mom, b1);
   mom.at(-5).lookAt(b1, { dur: 9.6 });
   mom.at(W.safer - 0.3).lookAt([1.5, 2.2, 7], { dur: 1.2 }).face('happy');
   const neigh = add('neighbour', { ...MOTHERS[3], wrinkles: true, hair: 'bun', hairColor: '#9a9490' }, { at: [2.2, 0, 2.3], yaw: -0.7, face: 'happy' });
@@ -130,20 +130,18 @@ export function buildStreet() {
 
   // ================= CLUE: Semmelweis and a street birth, in daylight =================
   const CART2 = [CLUE + 0.4, 0, 0.9];
-  const cart2 = at(handcart(5), CART2[0], 0, CART2[2], -0.35);
+  const cart2 = at(handcart(5, { open: true }), CART2[0], 0, CART2[2], -0.35);
   g.add(cart2);
-  const mom2 = add('mom2', MOTHERS[2], { at: [CART2[0] + 0.05, 0, CART2[2] + 0.15], yaw: -0.25, face: 'happy' });
-  mom2.at(-5).sit({ seat: 0.82, feet: 0.55 });
-  const b2 = baby(); b2.rotation.y = -0.25 + 0.3; g.add(b2);
-  const B2 = [CART2[0] + 0.0, 1.02, CART2[2] + 0.48];
-  b2.position.set(...B2);
-  mom2.at(-5).reach([B2[0] - 0.08, B2[1] + 0.02, B2[2] + 0.03], { hand: 'R' }).reach([B2[0] + 0.1, B2[1] - 0.04, B2[2] - 0.03], { hand: 'L' });
+  const mom2 = add('mom2', MOTHERS[2], { at: [CART2[0] + 0.16, 0, CART2[2] + 0.4], yaw: -0.35, face: 'happy' });
+  mom2.at(-5).sit({ seat: 0.82, feet: 0.5, feetY: 0.36 });
+  const b2 = baby(); g.add(b2);
+  cradle(mom2, b2);
   mom2.at(-5).lookAt(b2, { dur: 25 });
-  const semm2 = add('semm2', SEMMEL, { at: [CLUE - 2.6, 0, 3.2], yaw: 1.2, face: 'think' });
-  semm2.at(CUT.s4 - 0.6).walkTo([CLUE - 0.85, 0, 2.05], { speed: 1.2, yaw: 0.95 });
+  const semm2 = add('semm2', SEMMEL, { at: [CLUE - 2.7, 0, 0.6], yaw: 1.2, face: 'think' });
+  semm2.at(CUT.s4 - 0.6).walkTo([CLUE - 0.75, 0, -0.35], { speed: 1.2, yaw: 0.75 });
   semm2.at(CUT.s4).lookAt(b2, { dur: 3.2 });
   semm2.at(W.mothers + 0.4).lookAt(mom2, { dur: 1.6 }).face('think');
-  semm2.at(W.never + 0.2).lookAt([CLUE + 0.2, 2.2, 6.5], { dur: 1.4 }).face('wide');
+  semm2.at(W.never + 0.2).lookAt([CLUE + 0.4, 2.0, 6.5], { dur: 1.4 }).face('wide');
   mom2.at(W.mothers - 0.2).lookAt(semm2, { dur: 1.2 }).face('happy');
   mom2.at(W.never).lookAt(b2, { dur: 4 });
   // a midwife's bag and a shawl on the cart; passers-by on the pavement behind
@@ -177,19 +175,19 @@ export function buildStreet() {
     // sits with her newborn under the lamp ("Some gave birth in the street instead")
     { name: 'street: women begged not to be sent to the ward; some gave birth in the street', from: CUT.s1, to: CUT.s2, in: 'cut', mood: DUSKY, shadow: 18, pace: 'push',
       T: [CUT.s1, W.ward, W.street + 0.3, CUT.s2],
-      pos: [[0.4, 1.75, 0.6], [0.45, 1.85, 1.2], [0.75, 2.9, 6.6], [0.8, 3.0, 7.2]],
-      look: [[0.1, 1.5, -2.9], [0.15, 1.55, -3.1], [0.7, 0.85, 1.3], [0.75, 0.85, 1.4]],
-      fov: [36, 36, 40, 40], focus: [3.6, 4.4, 5.4, 5.8], K: 70, band: 0.04 },
+      pos: [[0.35, 1.8, 1.6], [0.4, 1.9, 2.1], [0.75, 3.2, 7.4], [0.8, 3.3, 7.8]],
+      look: [[0.1, 1.5, -2.9], [0.15, 1.55, -3.1], [0.6, 1.05, -0.2], [0.6, 1.05, -0.1]],
+      fov: [42, 42, 42, 42], focus: [4.6, 5.3, 5.4, 5.8], K: 70, band: 0.04 },
     // daylight: Semmelweis walks up to a street birth; the camera pushes in on the mother and her baby
     { name: 'street: his strangest clue was the street', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: SUN, shadow: 20, pace: 'push',
       T: [CUT.s4, W.street2, W.way, W.fever],
-      pos: [[CLUE + 1.2, 2.4, 8.0], [CLUE + 1.0, 2.1, 6.4], [CLUE + 0.8, 1.8, 4.7], [CLUE + 0.7, 1.7, 4.2]],
-      look: [[CLUE - 0.2, 1.2, 0.8], [CLUE - 0.15, 1.2, 1.0], [CLUE + 0.0, 1.15, 1.1], [CLUE + 0.05, 1.15, 1.15]],
-      fov: [36, 34, 34, 33], focusOn: [CLUE - 0.2, 1.2, 1.4], K: 70, band: 0.04 },
+      pos: [[CLUE + 0.6, 2.5, 9.2], [CLUE + 0.5, 2.3, 8.0], [CLUE + 0.4, 2.05, 6.6], [CLUE + 0.38, 2.0, 6.3]],
+      look: [[CLUE - 0.25, 1.2, 0.6], [CLUE - 0.25, 1.2, 0.7], [CLUE - 0.2, 1.2, 0.8], [CLUE - 0.2, 1.2, 0.8]],
+      fov: [40, 40, 38, 38], focusOn: [CLUE - 0.2, 1.2, 1.4], K: 70, band: 0.04 },
     // grey, 1849: he walks out of the gateway toward us with his bag; the two professors laugh behind him
     { name: 'street: they mocked him, and Vienna let him go', from: CUT.s9, to: CUT.s10, in: 'cut', mood: GREY, shadow: 16, pace: 'push',
       T: [CUT.s9, W.letgo, CUT.s10],
-      pos: [[GATE + 0.8, 1.9, 3.9], [GATE + 0.85, 1.85, 4.8], [GATE + 0.9, 1.85, 5.2]],
+      pos: [[GATE + 0.7, 1.85, 3.3], [GATE + 0.75, 1.8, 4.1], [GATE + 0.8, 1.8, 4.4]],
       look: [[GATE + 0.2, 1.5, -1.6], [GATE + 0.3, 1.45, -1.2], [GATE + 0.3, 1.45, -1.0]],
       fov: [40, 40, 40], focus: [4.6, 4.6, 4.8], K: 60, band: 0.04 },
   ];

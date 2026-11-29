@@ -199,7 +199,7 @@ export function buildArchive() {
   off.at(-10).sit({ seat: 0.55 });
   off.at(CUT.s7 - 1).write([-0.1, TOP + 0.05, -0.62], { dur: 1.1, hand: 'R' });
   off.at(CUT.s7 + 0.1).lookAt([0.9, 1.3, 2.4], { dur: W.rules - CUT.s7 - 0.4 });
-  off.at(W.rules - 0.3).tap([0.25, TOP + 0.06, -0.62], [W.rules], { hand: 'R', after: 0.3 }).lookAt([0.2, TOP, -0.6], { dur: 0.6 });
+  off.at(W.rules - 0.3).tap([0.25, TOP + 0.06, -0.62], [W.rules], { hand: 'R', after: 0.3 }).lookAt([0.9, 1.3, 2.4], { dur: 0.6 });
   off.at(W.y1913 + 0.05).lookAt([0.9, 1.3, 2.4], { dur: 0.6 }).face('smug', 0.7).nod(1);
   off.at(T_WRITE).write(PEN_AT, { dur: 1.2, hand: 'R' }).face('think');
   off.at(T_WRITE + 0.15).lookAt([0.9, 1.3, 2.4], { dur: 1.3 }); // writes with his eyes up at us, so the cap does not hide his face
@@ -220,7 +220,7 @@ export function buildArchive() {
   }];
   const labels = [
     ['1913', { at: [0.45, 2.15, ZB + 0.2], from: W.y1913 - 0.05, to: CUT.s8 - 0.05, size: 0.07 }],
-    ['POINTING: LATER', { at: [0.95, TOP + 0.6, -0.5], from: W.pointing3 - 0.05, to: CUT.s8 - 0.05, icon: 'tick', rim: '#ffd27a', size: 0.045 }],
+    ['POINTING: LATER', { at: [1.2, TOP + 0.5, -0.5], from: W.pointing3 - 0.05, to: CUT.s8 - 0.05, icon: 'tick', rim: '#ffd27a', size: 0.045 }],
   ];
   return { g, cast, shots, labels, update(t) { for (const f of timed) f(t); cast.update(t); } };
 }

@@ -131,7 +131,7 @@ export function buildAirfield() {
   cast.attach(pc, -10, wald.actor.sockets.handL, { pos: [0, 0.06, 0] });
   wald.at(-10).carry({ hand: 'R', carry: [0.42, -0.32, 0.5] });
   // three holes within his reach on the body beside him; a pencil tick is heard at each time
-  const HOLES = [[1.72, 3.12, 0.98], [1.38, 2.82, 1.1], [1.86, 2.66, 1.14]];
+  const HOLES = [[1.72, 3.12, 0.98], [1.38, 2.82, 1.1], [1.78, 2.7, 1.16]];
   wald.at(0.05).lookAt(HOLES[0], { dur: 2.3 });
   [0.47, 1.0, 1.52].forEach((tt, i) => wald.at(tt - 0.34).tap(HOLES[i], [tt], { hand: 'L', after: 0.14 }));
   const CLEAN = [3.75, 2.45, 3.3]; // the inner engine's cowl: not a mark on it
@@ -161,7 +161,7 @@ export function buildAirfield() {
   // seven plates: body, body, wing, engine, body, wing, engine
   const plates = [
     bodyPlate(1.0, 2.6, 0.64, 0.84), bodyPlate(-1.4, 0.4, 0.62, 0.82), bodyPlate(2.9, 4.2, 0.6, 0.82), bodyPlate(-3.6, -1.8, 0.62, 0.84),
-    M(rbox(1.5, 0.05, 1.7, 0.02), steel(0.34), { at: [1.3, -0.1, 2.0], rot: [0.07, 0, 0] }),
+    M(rbox(1.5, 0.05, 1.1, 0.02), steel(0.34), { at: [1.3, -0.13, 2.45], rot: [0.07, 0, 0] }), // (stops short of the mechanics' feet)
     bodyPlate(0.2, 3.0, 0.42, 0.6),
     M(rbox(1.3, 0.05, 1.5, 0.02), steel(0.34), { at: [0.9, 0.1, 5.2], rot: [0.07, 0, 0] }),
   ];
@@ -214,7 +214,7 @@ export function buildAirfield() {
   // two mechanics on the wing root, side-on to us, hammering plates onto the body beside them
   const m1 = add('m1', MECH, { at: [WEIGH + 0.3, 1.95, 1.72], yaw: 1.25, face: 'stern' });
   const m2 = add('m2', MECH2, { at: [WEIGH + 1.9, 2.21, 1.7], yaw: 1.4, face: 'stern' });
-  const chief = add('chief', OFFICER, { at: [WEIGH + 10.2, 0, 2.2], yaw: 1.3, face: 'stern' });
+  const chief = add('chief', OFFICER, { at: [WEIGH + 10.2, -0.012, 2.2], yaw: 1.3, face: 'stern' });
   const h1 = hammer(), h2 = hammer();
   g.add(h1, h2);
   cast.attach(h1, -10, m1.actor.sockets.handL, HAMMER_GRIP);
@@ -248,9 +248,9 @@ export function buildAirfield() {
   });
   // two officers walk the row, counting; a third marks the chart
   // they stand at the chart's sides, in profile to the camera that pushes in from +x
-  const o1 = add('o1', OFFICER, { at: [ROW + 11.8, 0, CZ + 1.3], yaw: Math.PI + 0.25, face: 'stern' });
+  const o1 = add('o1', OFFICER, { at: [ROW + 11.42, -0.012, CZ + 1.12], yaw: Math.PI + 0.25, face: 'stern' });
   const o2 = add('o2', OFFICER2, { at: [ROW + 12.9, 0, CZ + 1.9], yaw: Math.PI + 0.55, face: 'calm' });
-  const marker = add('marker', MECH2, { at: [ROW + 11.8, 0, CZ - 1.2], yaw: -0.2, face: 'calm' });
+  const marker = add('marker', MECH2, { at: [ROW + 11.38, 0, CZ - 1.02], yaw: -0.2, face: 'calm' });
   const cb2 = clipboard();
   g.add(cb2);
   cast.attach(cb2, -10, o2.actor.sockets.handR, CLIP_GRIP);
@@ -258,7 +258,7 @@ export function buildAirfield() {
   o1.at(W.studied - 0.9).lookAt([ROW + 3.5, 3.0, CZ], { dur: 2.0 }).after(0.5).point([ROW + 3.5, 2.8, CZ], { hand: 'L', hold: 1.2 });
   o2.at(W.studied - 0.6).lookAt([ROW + 3.5, 2.6, CZ], { dur: 1.8 });
   // at the chart: the marker taps the dots on; the senior officer arrives and points at the thickest cluster
-  [0.05, 0.32, 0.59, 0.86, 1.13].map((d) => CHART_T + d).forEach((tt, i) => marker.at(tt - 0.24).tap(() => chart.world([-0.4, -0.3, -0.42, -0.25, -0.38][i], [0.03, -0.02, 0.05, 0.02, 0.0][i]).toArray(), [tt], { hand: 'L', after: 0.1 }));
+  [0.05, 0.32, 0.59, 0.86, 1.13].map((d) => CHART_T + d).forEach((tt, i) => marker.at(tt - 0.24).tap(() => chart.world([0.4, 0.3, 0.42, 0.25, 0.38][i], [-0.14, -0.19, -0.12, -0.18, -0.15][i]).toArray(), [tt], { hand: 'L', after: 0.1 }));
   marker.at(CHART_T - 0.5).lookAt(() => chart.world(0, 0).toArray());
   marker.at(W.mostHoles - 0.2).lookAt(o1, { dur: 1.2 });
   o2.at(CHART_T).lookAt(() => chart.world(0, 0).toArray());
@@ -267,9 +267,9 @@ export function buildAirfield() {
   o1.at(W.obvious - 0.25).lookAt([ROW + 20, 1.8, CZ + 0.4], { dur: 0.9 }).shrug(0.85);
   o1.at(W.obvious - 0.1).says(0.6);
   // steel over each cluster: the officer does the middle and his side, the marker does the far side
-  o1.at(SLAP_T[0] - 0.26).tap(() => chart.world(0.05, -0.02).toArray(), [SLAP_T[0]], { hand: 'R', lift: 0.3, after: 0.1 });
-  marker.at(SLAP_T[1] - 0.26).tap(() => chart.world(-0.36, 0.03).toArray(), [SLAP_T[1]], { hand: 'L', lift: 0.3, after: 0.1 });
-  o1.at(SLAP_T[2] - 0.26).tap(() => chart.world(0.36, 0.03).toArray(), [SLAP_T[2]], { hand: 'R', lift: 0.3, after: 0.1 });
+  o1.at(SLAP_T[0] - 0.26).tap(() => chart.world(-0.22, -0.1).toArray(), [SLAP_T[0]], { hand: 'R', lift: 0.3, after: 0.1 });
+  o1.at(SLAP_T[1] - 0.26).tap(() => chart.world(-0.38, -0.08).toArray(), [SLAP_T[1]], { hand: 'R', lift: 0.3, after: 0.1 });
+  marker.at(SLAP_T[2] - 0.26).tap(() => chart.world(0.38, -0.08).toArray(), [SLAP_T[2]], { hand: 'L', lift: 0.3, after: 0.1 });
   o1.at(W.cover - 0.1).says(1.5).lookAt(() => chart.world(0.1, 0).toArray(), { dur: 1.3 });
   o1.at(SLAP_T[2] + 0.14).lookAt([ROW + 20, 1.8, CZ + 0.4], { dur: 1 }).nod(1).face('smug');
   o2.at(SLAP_T[2] + 0.09).nod(1);
@@ -301,8 +301,8 @@ export function buildAirfield() {
     discs.forEach((d, i) => { d.g.visible = spin > 0.25; d.update(t); lander.userData.props[i].visible = spin <= 0.25; lander.userData.props[i].rotation.x = t * 6 * (0.3 + spin); });
   });
   // ground crew by the runway
-  const c1 = add('c1', MECH, { at: [-9.5, -0.03, RUN_Z + 8.2], yaw: 2.46, face: 'happy' });
-  const c2 = add('c2', MECH2, { at: [-12, -0.03, RUN_Z + 9.0], yaw: 2.3, face: 'happy' });
+  const c1 = add('c1', MECH, { at: [-9.5, 0.004, RUN_Z + 8.2], yaw: 2.46, face: 'happy' });
+  const c2 = add('c2', MECH2, { at: [-12, 0.004, RUN_Z + 8.7], yaw: 2.3, face: 'happy' });
   c1.at(CUT.s7).lookAt(lander).after(TD - CUT.s7 + 0.2).cheer(1.6);
   c2.at(CUT.s7).lookAt(lander).wave({ hand: 'L', dur: 1.5 }).after(TD - CUT.s7 + 0.5).cheer(1.4);
   g.add(at(windsock(6), 16, 0, RUN_Z + 12.5, 0.2), at(lampPole(4.4, false), -14, 0, RUN_Z + 10.5, 0), at(drum('#c44140'), 13.2, 0, RUN_Z + 12.6), at(crate(0.7, 30), 14.3, 0, RUN_Z + 12.2, 0.3));
@@ -376,7 +376,7 @@ export function buildAirfield() {
       for (const r of cast.roles) r.actor.g.visible = !!show[r.name];
       for (const f of timed) f(t);
       cast.update(t);
-      if (sagK) for (const r of [m1, m2]) r.actor.g.position.y -= 0.2 * sagK;
+      if (sagK) for (const [r, drop] of [[m1, 0.2], [m2, 0.145]]) r.actor.g.position.y -= drop * sagK;
     },
     // footfalls and hits, for dust puffs (stage space = this place's space)
     events: () => cast.events(),

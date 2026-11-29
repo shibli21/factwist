@@ -28,7 +28,12 @@ export const PROFS = [
   { costume: { kind: 'suit', jacket: '#1f2230', tie: '#f4efe2' }, hair: 'balding', hairColor: '#9a9490', beard: 'full', beardColor: '#9a9490', wrinkles: true, glasses: true },
   { costume: { kind: 'suit', jacket: '#3a2a2a', tie: '#c9a24a' }, hair: 'side', hairColor: '#cfc8c0', moustache: { style: 'handlebar', color: '#cfc8c0' }, wrinkles: true },
 ];
-export const SURGEON = { costume: { kind: 'plain', color: '#3f9a92', button: '#3f9a92' }, hat: 'cap', hatOpt: { color: '#3f9a92' }, hair: 'short', hairColor: '#26201c', sleeves: true };
+export const SURGEON = { costume: { kind: 'plain', color: '#3f9a92', button: '#3f9a92' }, hair: 'short', hairColor: '#26201c' };
+
+// a seated mother cradles a baby: it sits in one hand (held, so it moves with her) and the other hand supports it
+export function cradle(role, b, t0 = -5, side = 'R') {
+  role.at(t0).hold(b, { hand: side, grip: { pos: [side === 'R' ? 0.1 : -0.1, 0.03, 0.02], rot: [0, side === 'R' ? 0.4 : -0.4, 0] }, carry: [0.12, -0.55, 0.5] });
+}
 
 // ---------------- textures ----------------
 export function cobbleTex(seed = 1, base = '#8a8078') {
@@ -113,11 +118,11 @@ export function gasLamp(lit = true) {
 }
 
 // A two-wheeled handcart with a straw mattress, a blanket and a basket
-export function handcart(seed = 1) {
+export function handcart(seed = 1, { open = false } = {}) {
   const g = new THREE.Group();
   const wood = mapped(boardsTex('#9a6a42', seed), 0.7);
   g.add(M(rbox(1.7, 0.1, 1.0, 0.02), wood, { at: [0, 0.6, 0] }));
-  for (const s of [-1, 1]) g.add(M(rbox(1.7, 0.22, 0.06, 0.02), wood, { at: [0, 0.74, s * 0.5] }));
+  for (const s of open ? [-1] : [-1, 1]) g.add(M(rbox(1.7, 0.22, 0.06, 0.02), wood, { at: [0, 0.74, s * 0.5] }));
   g.add(M(rbox(0.06, 0.22, 1.0, 0.02), wood, { at: [-0.84, 0.74, 0] }));
   for (const s of [-1, 1]) {
     g.add(M(new THREE.TorusGeometry(0.42, 0.05, 8, 22), paint('#5a3a26', { roughness: 0.5 }), { at: [0.1, 0.42, s * 0.6] }));

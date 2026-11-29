@@ -203,8 +203,9 @@ export function buildStreet() {
   me.at(W.wasnt - 0.2).lookAt([3, 1.25, -1.6], { dur: 1.0 });
   me.at(23.25).face('worried');
   me.at(23.25).lookAt([6, 1.1, 0], { dur: 2 });
-  const path = route([[18.2, -3.4], [13.6, -3.4], [9.6, -3.4], [7.4, -4.4], [6.2, -6.6], [6.0, -9.5], [6.0, -200]]);
-  const STOP = 18.2 - 13.6, T0 = CUT.s4, T1 = 21.39, GO = 22.3;
+  // the cab starts 1.8 m nearer the lens (16.4, was 18.2) so it is already in the frame at the s4 cut (18.6 s); the stop stays at 13.6
+  const path = route([[16.4, -3.4], [13.6, -3.4], [9.6, -3.4], [7.4, -4.4], [6.2, -6.6], [6.0, -9.5], [6.0, -200]]);
+  const STOP = 16.4 - 13.6, T0 = CUT.s4, T1 = 21.39, GO = 22.3;
   const dist = (t) => {
     if (t < T0) return 0;
     if (t < T1) return STOP * (1 - Math.pow(1 - (t - T0) / (T1 - T0), 1.6));
