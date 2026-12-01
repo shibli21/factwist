@@ -1,20 +1,15 @@
 {
-  "name": "fenrir",
+  "name": "el_bright2",
   "preset": {
-    "role": "channel default (user's choice, 2026-11-26)",
-    "provider": "gemini",
-    "model": "gemini-3.8-flash-tts",
-    "voice": "Fenrir",
-    "direction": "Read this aloud as a fast, high-energy young American YouTube Shorts storyteller: bright, punchy and playful, with big expressive pitch swings and no pauses between sentences. Use a gruff, amused old-man voice for any old character's line. Say only the story:",
-    "pitch": 1.06,
+    "role": "2026-11-30: 'Factwist Storyteller Bright 2', a re-design of el_bright in the free ElevenLabs account the user signed in to (the original Bright lives only in the paid account). Same Voice Design description and settings; the closest of six previews to 041's Bright take (timbre distance 2.89, median 176 Hz against 203 Hz). Used for 046.",
+    "voice": "dYgy33S1ge7Kv5doLfYU",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
     "max_wpm": 222,
     "tighten": {
       "keep": 0.06,
       "db": -42,
       "edge": 0.02
-    },
-    "measured": "008 v2: 189 Hz median, 179 Hz spread, 217 wpm, 62.3 s for 224 words",
-    "reference": "videos/008-rat-tails/audio/voiceover.v2.raw.wav",
-    "reference_direction": "Read this aloud as a fast, high-energy young American YouTube Shorts storyteller: bright, punchy and playful, with big expressive pitch swings and no pauses between sentences. Use a gruff, amused old-man voice for the rat catcher's line. Say only the story:"
+    }
   }
 }

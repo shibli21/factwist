@@ -1,0 +1,289 @@
+{
+  "video": "045-tunnel-copied-from-worm",
+  "round": 1,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 117,
+  "attempt": 1,
+  "audio_notes": "Lively, accurate narration matching the script word-for-word. Suspense music stays well balanced under the voice and rises cleanly at the 1828 flood. Whip swishes and train SFX land cleanly.",
+  "flights": [
+    {
+      "enhancements": [
+        "Keep Brunel on the left third and the brig on the right until the cut at 6.83 s so the camera never drifts into empty water.",
+        "Add gentle bobbing to the two brigs and subtle water ripples in the background Thames.",
+        "Add a soft gull call and rigging creak to the riverside quay ambience."
+      ],
+      "flight": "s1",
+      "note": "Good hook pose and worm emergence at 1.0 s, but the camera pans off Brunel and the ship into empty water by 6.5 s, shrinking the THE THAMES pill into the distance.",
+      "scene_prompt": "Riverside quay at golden hour, low sun from camera-left. Camera starts on a medium close-up of Marc Brunel (dark suit, tall black top hat) holding a worm-bored ship timber block at chest height, the River Thames and two tall-masted brigs behind him. At 1.0 s on 'worm', a pink shipworm with a white two-valve shell head pokes out of a hole in the timber. On 'You see, in the 1820s' (3.0 s), the camera smoothly pushes back and slightly left (no sideways pan off-subject) so Brunel stands in the left third pointing right toward the Thames and the brig. Pop pills '1820s' (3.5 s) and 'MARC BRUNEL' (4.5 s) above/right of Brunel, and 'THE THAMES' (5.8 s) over the river on the right third, keeping Brunel, the brig, and all pills cleanly inside the frame until the cut at 6.83 s. Audio: quay water lapping, soft rigging creak, subtle worm rasp at 1.0 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Turn the 1807 miner into a three-quarter front profile so his face and pickaxe strike are visible instead of the back of his head.",
+        "Ground the miner's feet firmly on the tunnel floor during the flood reaction and move him 9 cm closer so his pick reaches the wall.",
+        "Trigger two distinct water bursts sequentially (left then right) to visually sell 'flooded twice'."
+      ],
+      "flight": "s2",
+      "note": "Miner shows the back of his head for 2 s, his feet sink into the floor at 10.1 s, SOFT GROUND pill sits below the caption zone, and camera is flagged SLIDE,PAN.",
+      "scene_prompt": "Cross-section cutaway of the 1807 timbered driftway under layers of dark sand and the green-blue River Thames with a brig hull above. Camera starts inside the timber driftway at 6.83 s, facing a miner in a flat cap in three-quarter profile (face visible, not back of head) swinging a pickaxe into the soft face; '1807' pill pops top-left. At 8.9 s on 'flooded twice', two separate muddy water jets burst sequentially from the ceiling timbers as the miner scrambles back with feet planted cleanly on the wooden floor (`placeOn`). Camera pushes smoothly upward/back in depth (avoiding sideways SLIDE,PAN) through the timber tunnel ('FLOODED TWICE' at 9.8 s, 'ABANDONED' at 10.6 s) into the wet speckled sand layer ('SOFT GROUND' pill placed in the upper-middle frame at 11.5 s, clear of the 69% caption zone) and up to the river surface and brig hull ('THE RIVER ABOVE' pill at 12.6 s, below top safe margin). Audio: pickaxe thuds, rushing water burst, distant river slosh.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Offset the SHIPWORM and HARD SHELLS pill anchors above/beside the timber so they never overlap Brunel's mouth or chin.",
+        "Keep the dockworker off-frame until the camera pulls back at 19.8 s so his head is not clipped on the right edge at 19.5 s.",
+        "Add subtle rasping jaw motion on the shipworm's white shell valves on 'hard shells'."
+      ],
+      "flight": "s3",
+      "note": "Strong dockworker acting and timing on 'head', but SHIPWORM and HARD SHELLS pills cover Brunel's chin/mouth and the dockworker's head clips on the right edge at 19.5 s.",
+      "scene_prompt": "Riverside quay at golden hour. Camera starts at 13.86 s on a medium close-up of Brunel holding the worm-bored timber, tapping it at 16.5 s as the shipworm pokes out with its two white shell valves rasping slightly. Pop 'SHIPWORM' (17.5 s) and 'HARD SHELLS' (19.0 s) pills to the upper-left/right of the timber, clear of Brunel's face and hat. At 19.8 s on 'A dock worker laughed', push back cleanly into a two-shot revealing the dockworker (flat cap, mustache, plaid shirt, suspenders) on the right without clipping his head during the transition. He laughs, points at the worm, sweeps an arm toward the river, and claps both hands onto his head on 'on your head' (23.1 s), followed by a fast whip pan with swish SFX at 23.5 s into s4.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Lower the 1825 and 1828 FLOOD pill anchors by 15% so they sit cleanly inside the top safe margin.",
+        "Remove or move the foreground dirt cart blocking the lower frame during the 28-30 s flood.",
+        "Add flying water droplets and mist as the river bursts through the top of the shield."
+      ],
+      "flight": "s4",
+      "note": "Good shield scale and flood drama, but 1828 FLOOD and 1825 pills clip off the top edge, and a blurry dirt cart and clipped miner head clutter the bottom at 28-30 s.",
+      "scene_prompt": "Inside the 1825 Thames Tunnel behind the red-and-timber tunnelling shield. Camera pushes along the lantern-lit tunnel floor toward Brunel in the right foreground and miners working in the iron cells behind him; '1825' pill pops cleanly inside the upper-middle safe zone at 24.5 s. At 26.38 s on 'Then the river broke in', muddy water jets and mist burst down from the top arch of the shield. Miners climb down and run forward past the camera with feet grounded on the plank floor, keeping the lower foreground clear of dirt carts or clipped heads. Pop '1828 FLOOD' pill cleanly inside the upper-middle safe zone from 28.0 to 30.5 s. End at 31.0-31.33 s with the single bright white flash bloom on 'badly hurt'. Audio: digging clanks, roaring water crash, shouting/footsteps, rising suspense music.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Stage the WORKS STOPPED sign and dockworker in depth so the camera pushes/pulls cleanly instead of panning sideways.",
+        "Add subtle wind-blown dust or drifting mist over the grey brickwork to enrich the flat grey puddles."
+      ],
+      "flight": "s5",
+      "note": "Moody desaturated palette sells the stoppage well, but the sideways SLIDE,PAN clips the dockworker at 33.5 s and the ground puddles look flat.",
+      "scene_prompt": "Desaturated, overcast riverside shaft entrance at 31.33 s (emerging from the white flash). Stage the brick shaft wall and 'THAMES TUNNEL WORKS STOPPED' sign in the middle-left depth and the dockworker standing by the timber fence in the right foreground-middle depth. Camera pushes gently forward/right in depth (no sideways SLIDE,PAN) from the sign ('WORK STOPPED' pill above the sign at 31.8 s) onto a clean medium framing of the dockworker at 33.2 s without clipping him at the edge. He shrugs, gestures back at the idle shaft, and delivers 'Told you. Rivers beat worms.' before a fast whip pan with swish SFX at 36.1 s into s6.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Lower the 1834 and GOVERNMENT LOAN pill anchors by 15-20% so they are completely visible inside the frame.",
+        "Add a visible Treasury loan ledger or sealed pouch in Brunel's hand or on a foreground crate to distinguish 1834 from 1825.",
+        "Increase lantern warmth and active hammering/sawing motion among the cell miners."
+      ],
+      "flight": "s6",
+      "note": "Both 1834 and GOVERNMENT LOAN pills are clipped off the top edge and unreadable, and the shot looks nearly identical to the start of s4.",
+      "scene_prompt": "Inside the Thames Tunnel at 36.38 s as work resumes. Warm lantern light fills the red iron shield where miners are actively hammering and turning screws in the cells. Brunel stands in the foreground-left holding a rolled Treasury ledger/loan document with a red wax seal. Camera pushes steadily toward the active shield; pop '1834' pill at 36.5 s and 'GOVERNMENT LOAN' pill at 38.0 s well inside the upper-middle safe zone (15-20% lower than current top-edge position) so both pills are 100% readable. Cut cleanly at 40.42 s. Audio: upbeat metallic clinks, digging rhythm, music lifting.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "End the camera push inside the open central archway at 43.73 s so it never clips into the brown brick wall.",
+        "Add subtle gas-lamp flicker and echoing footsteps under the brick vault."
+      ],
+      "flight": "s7",
+      "note": "Nice warm gas-lit Victorian tunnel atmosphere, but at 43.5 s the camera clips into a brown brick wall, filling the frame with solid brown.",
+      "scene_prompt": "Gas-lit brick-arched Thames Tunnel at 40.42 s ('1843' pill centered in upper-middle frame). Three Victorian visitors (a boy in a red jacket, a man in a straw boater, and a gentleman in a green coat and top hat) walk cheerfully along the wooden walkway toward the camera under glowing wall lanterns. Camera pushes smoothly backward/along the center axis of the brick arch, staying strictly inside the open archway and ending cleanly at 43.73 s without approaching or clipping the side brick wall. Audio: echoing footsteps, light crowd murmur.",
+      "score": 2
+    },
+    {
+      "enhancements": [],
+      "flight": "s8",
+      "note": "Clean, punchy 1.6 s shot of the modern train rushing through the brick arch with TODAY pill and green signal.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Open the front/side cutaway of the iron shield cells and show miniature miners visibly digging inside them at 51.5-55.5 s.",
+        "Lower SPLIT INTO CELLS and HOLDS BACK THE GROUND pill anchors by 15% and center them so they never clip the top-right edge.",
+        "Keep the camera path 1.0 m clear of the shield wall at 55.8-56.2 s so no dark slab blocks the lens.",
+        "Stage the shipworm plank and iron shield model side-by-side in depth to eliminate the 48.3 s TURN,SLIDE,PAN swing through empty void.",
+        "Animate the shipworm's white shell valves rasping wood with tiny wood-chip particles at 46.1-48.2 s."
+      ],
+      "flight": "s9",
+      "note": "Payoff reveal has severe issues: 48.3 s swings through empty void, pills clip off top-right, no miners are visible in the cells, and a dark slab blocks the lens at 56.0 s.",
+      "scene_prompt": "Dark blue x-ray/blueprint diagram void at 45.33 s. Camera starts close on the pink shipworm on a wooden plank; its two white shell valves visibly rasp back and forth into a groove, kicking up tiny wood-chip particles ('HARD SHELL' pill cleanly inside upper-left at 47.2 s). Stage the brick tunnel cutaway and glowing cyan-outlined iron shield immediately adjacent in depth behind/right of the plank so the camera pushes smoothly forward-right from the worm head onto the shield at 48.2-49.8 s without swinging across empty void. Pop 'IRON SHIELD' (49.8 s) and 'SPLIT INTO CELLS' (51.0 s) inside the upper-middle safe zone. Cut away the outer face/frames of the shield cells so miniature miners are clearly visible digging inside the lit cells at 51.5-55.0 s while glowing orange ground-pressure arrows press against the top and front and stop ('HOLDS BACK THE GROUND' pill centered inside upper safe zone at 53.8-55.5 s). Keep the camera 1.0 m clear of the shield edge as the shield creeps forward at 55.5-56.5 s (no dark slab blocking the lens), revealing bricklayers lining the fresh brick arch behind it ('BRICK LINING' pill at 57.0 s). Audio: wood rasping, metallic iron clank, steady earth pressure hum, trowel/brick clicks.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Add the dockworker standing at the right edge, cap in hand, as the one changed detail from frame 1.",
+        "Add a subtle drift-in settle for the first 0.3 s before holding still on the loop pose."
+      ],
+      "flight": "back",
+      "note": "Cleanly framed return to Brunel and the shipworm on 'worm.', matching frame 0 for the loop, though the planned dockworker at the right edge (cap in hand) is missing.",
+      "scene_prompt": "Riverside quay at golden hour, 58.69 to 60.70 s, returning to the exact opening framing of Brunel holding the worm-bored timber at his chest with the Thames and two brigs behind him. Add the dockworker standing quietly at the right edge, cap in hand, looking on (absent in frame 1). The shipworm pokes out of its hole on 'worm.' (59.6 s) and withdraws by 60.6 s while Brunel gives a smug look to camera, holding still for the final 0.4 s to loop seamlessly into frame 0. Audio: quay water lapping, soft worm rasp on 'worm.', music cutting cleanly on a bar line.",
+      "score": 4
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s9",
+      "idea": "Show two miniature bricklayers actively placing glowing-accent bricks into a fresh arch ring behind the advancing shield instead of one stickman waving."
+    },
+    {
+      "flight": "s4",
+      "idea": "Add subtle water splash droplets and mist drifting toward the lens when the river breaks through the top of the shield."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r1-1",
+      "category": "camera",
+      "end_s": 6.83,
+      "fix": "End s1's camera push at 6.3-6.83 s with Brunel on the left third pointing toward the brig and river on the right, keeping both Brunel and the THE THAMES pill inside the frame until the cut at 6.83 s.",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "At 6.3-6.8 s ('London's river.'), the camera pans right past Brunel and the ship into empty grey-brown water and sky, leaving Brunel out of frame and shrinking the THE THAMES pill into the upper-right distance.",
+      "severity": "medium",
+      "time_s": 6.3
+    },
+    {
+      "id": "r1-2",
+      "category": "acting",
+      "end_s": 8.8,
+      "fix": "Rotate the 1807 miner 60-70 degrees toward the camera (three-quarter profile) at 6.83-8.8 s so his face and pickaxe strike are visible, and move him 9 cm closer to the face so his hand/pick reaches the timber.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "From 6.83 to 8.8 s ('Miners had tried it in 1807.'), the miner stands with his back turned to the camera while hacking the tunnel wall, and his right hand stops 9 cm short of the wall (REACH at 7.85 s).",
+      "severity": "medium",
+      "time_s": 7
+    },
+    {
+      "id": "r1-3",
+      "category": "picture",
+      "end_s": 12.5,
+      "fix": "Ground the miner's feet on the tunnel floor (placeOn) at 9.5-10.5 s, stage the 1807 cutaway in depth so the camera pushes up/forward without a sideways SLIDE,PAN, and raise the SOFT GROUND pill anchor 25% higher so it sits in the upper-middle frame on the sand layer at 11.5-12.5 s.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "At 10.1 s, the miner's feet sink 7 cm into the tunnel floor during the flood; at 11.5-12.5 s, the SOFT GROUND pill sits at the bottom-left below the caption zone; and flightcheck flags s2 for SLIDE,PAN at 10.23 s.",
+      "severity": "medium",
+      "time_s": 10.1
+    },
+    {
+      "id": "r1-4",
+      "category": "labels",
+      "end_s": 19.7,
+      "fix": "Offset the SHIPWORM (17.5 s) and HARD SHELLS (19.0 s) pill anchors upward and to the left/right of the timber block so they clear Brunel's face, and keep the dockworker off-screen until the camera widens at 19.8 s.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "From 17.5 to 19.7 s, the SHIPWORM and HARD SHELLS pills overlap Brunel's mouth and chin, and at 19.5 s the dockworker's head is clipped on the right edge of the frame before he is framed.",
+      "severity": "medium",
+      "time_s": 17.5
+    },
+    {
+      "id": "r1-5",
+      "category": "labels",
+      "end_s": 30.5,
+      "fix": "Lower the 1825 pill anchor at 24.5-26.5 s and the 1828 FLOOD pill anchor at 28.0-30.5 s by 15% of frame height so both pills sit cleanly inside the upper-middle safe zone.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "The 1825 pill is clipped at the top edge at 25.0-25.5 s, and the 1828 FLOOD pill is clipped off the top-right edge from 28.0 to 30.0 s (only 'OD' is visible until 30.5 s).",
+      "severity": "high",
+      "time_s": 28
+    },
+    {
+      "id": "r1-6",
+      "category": "picture",
+      "end_s": 30.5,
+      "fix": "Move or remove the foreground dirt cart from the camera path in s4 at 28.0-30.5 s and keep the fleeing miners framed above the caption zone.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "During the flood (28.0-30.5 s), a large blurry dirt cart/mound blocks the lower frame and a fleeing miner's head is clipped in the bottom-left corner at 29.5-30.0 s.",
+      "severity": "medium",
+      "time_s": 28.5
+    },
+    {
+      "id": "r1-7",
+      "category": "camera",
+      "end_s": 36,
+      "fix": "Stage the WORKS STOPPED sign in the foreground-left and the dockworker in the middle-right in depth, then push forward/pull back from 31.33 to 36.38 s so the dockworker is framed cleanly without a sideways pan.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "Flagged SLIDE,PAN at 34.30 s; the camera pans sideways from the WORKS STOPPED sign across the brick wall to the dockworker, clipping his head at the right edge at 33.5 s.",
+      "severity": "medium",
+      "time_s": 33.5
+    },
+    {
+      "id": "r1-8",
+      "category": "labels",
+      "end_s": 40,
+      "fix": "Lower the 1834 (36.5 s) and GOVERNMENT LOAN (38.0 s) pill anchors by 15-20% of frame height so they are fully inside the frame, and add a visible Treasury ledger or sealed pouch prop in Brunel's hand to distinguish the 1834 restart from 1825.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "Both the 1834 pill (36.5-37.5 s) and the GOVERNMENT LOAN pill (38.0-39.5 s) are clipped off the top/top-right edge of the frame and unreadable, leaving s6 visually indistinguishable from the start of s4.",
+      "severity": "high",
+      "time_s": 36.5
+    },
+    {
+      "id": "r1-9",
+      "category": "picture",
+      "end_s": 43.73,
+      "fix": "End s7's camera path at 43.73 s inside the open central archway clear of the brick side wall and pillars.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "At 43.4-43.7 s ('the Thames.'), the camera clips into a brown brick wall, filling the entire frame with solid brown before the cut to s8.",
+      "severity": "high",
+      "time_s": 43.5
+    },
+    {
+      "id": "r1-10",
+      "category": "camera",
+      "end_s": 49,
+      "fix": "Animate the shipworm's two shell valves rasping back and forth into a wood groove with small wood-chip particles from 46.1 to 48.2 s, and stage the shipworm plank and iron-shield tunnel model side-by-side in depth so the camera pushes smoothly onto the shield at 48.2-49.5 s without swinging through empty void.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "From 45.33 to 48.0 s, the shipworm sits still on top of the plank instead of visibly rasping wood; then at 48.30 s (flagged TURN,SLIDE,PAN), the camera swings sharply across empty dark-blue void (mostly blank frame at 48.5 s) to reach the tunnel model.",
+      "severity": "medium",
+      "time_s": 48.3
+    },
+    {
+      "id": "r1-11",
+      "category": "labels",
+      "end_s": 55.5,
+      "fix": "Lower the SPLIT INTO CELLS (51.0-53.5 s) and HOLDS BACK THE GROUND (54.0-55.5 s) pill anchors by 15% of frame height and shift them toward center so they stay fully inside the frame.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "Both SPLIT INTO CELLS (51.0-51.5 s) and HOLDS BACK THE GROUND (54.0-55.5 s) pills are clipped off the top-right edge of the frame during key moments.",
+      "severity": "high",
+      "time_s": 51
+    },
+    {
+      "id": "r1-12",
+      "category": "story",
+      "end_s": 55.5,
+      "fix": "Open the front/side cutaway of the shield cells in s9 (51.5-55.5 s) and place visible miniature miners digging inside the lit cells so the viewer sees them working behind the iron face while the glowing arrows press from the front/top.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "On 'Each miner dug in his cell while the shield held back the ground' (51.5-55.5 s), no miners are visible in the cells—the camera faces a closed-looking brown grid wall.",
+      "severity": "high",
+      "time_s": 52
+    },
+    {
+      "id": "r1-13",
+      "category": "picture",
+      "end_s": 56.2,
+      "fix": "Offset the camera path 1.0 m outward/away from the shield wall from 55.5 to 56.5 s (BLOCK at 55.85 s) so the advancing shield edge stays on the right third and never blocks the lens.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "At 56.0 s ('forward,'), the camera passes right behind/into a dark vertical slab of the shield, blocking almost the entire frame in black.",
+      "severity": "high",
+      "time_s": 56
+    },
+    {
+      "id": "r1-14",
+      "category": "story",
+      "end_s": 60.7,
+      "fix": "Add the dockworker standing at the right edge of the quay, cap in hand, from 58.69 to 60.70 s while keeping Brunel and the shipworm in their exact frame-0 pose.",
+      "flight": "back",
+      "previous_id": "",
+      "problem": "The planned one changed detail for the loop (the dockworker standing at the right edge, cap in hand) is missing from back.",
+      "severity": "low",
+      "time_s": 59
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "An engineer copied a worm to tunnel under the River Thames.",
+    "last_sentence_heard": "And it all started with a worm.",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1; shows Marc Brunel in a dark suit and tall black top hat holding a perforated wooden timber block at chest height on a cobblestone quay by the River Thames, with the caption 'An engineer' 69% down the frame."
+  },
+  "summary": "Strong narration, music, and loop structure, but several pills clip off-screen, s7 and s9 clip into walls, s9 hides the miners inside the shield cells, and s1, s2, s5, s9 have camera framing/pan faults.",
+  "verdict": "fix"
+}

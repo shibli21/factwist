@@ -1,15 +1,17 @@
 // 045 place: the SECTION. The Thames cut open like a cake, in the world: the river in a glass-faced channel between
-// its two banks, a brig moored on it, and under the riverbed layers of gravel, soft wet sand and clay. A miner digs a
-// heading out from a shaft on the left bank; the soft roof falls in round him and he runs. Then the camera rises to the
-// water overhead. ONE flight (CUT.s2).
+// its two banks, a brig moored on it, and under the riverbed layers of gravel, soft wet sand and clay. 1807: a miner
+// digs a heading (the driftway) out from a shaft on the left bank; the soft roof gives way and muddy river water bursts
+// in, twice ("flooded twice"); the heading fills and they run, leaving it. Then the camera rises through the soft ground
+// to the whole river on top. ONE flight (CUT.s2).
 // Space: the cut face is the plane z = 0, facing +z (the camera side). River surface y = 7, riverbed y = 0.5.
 import * as THREE from 'three';
 import { paint, matte, mapped, steel, iron, glow, ink } from '@kit/toy/mat.js';
 import { M, G, at, rbox, cyl, pebbles, tufts, forestHill, grassTex, plankTex, rng } from '@kit/toy/parts.js';
 import { MOOD, sunAt } from '@kit/toy/env.js';
 import { puffs } from '@kit/toy/fx.js';
+import { waterJet } from '@kit/toy/jet.js';
 import { makeSea, bob } from '@kit/toy/water.js';
-import { makeCast, makeStickman } from '@kit/actor';
+import { makeCast, makeStickman, ease } from '@kit/actor';
 import { MINERS, earthTex, brig, warehouse, lantern } from '../props.js';
 import timing from '../timing.json';
 
@@ -17,7 +19,7 @@ const { W, CUT } = timing;
 const SUN = sunAt(MOOD.GOLDEN, 24, 30);
 const SURF = 7, BED = 0.5, BANK = 8, RW = 16; // river surface, riverbed, bank top, river half-width
 const HX0 = -37.5, HX1 = -3, HY0 = -6.6, HY1 = -3.8, HD = 3; // the heading: x range, floor, roof, depth into the face
-const FALL = W.come - 0.05;
+const FALL = W.flooded - 0.15, FALL2 = W.twice - 0.05; // the two floods
 
 // a flat face of the cut, from a polygon [[x, y], ...] in the z = 0 plane, with its own soil texture
 function face(pts, tex, rough = 0.9) {
@@ -116,18 +118,19 @@ export function buildSection() {
 
   // ---- the miner and his mate ----
   const cast = makeCast(g);
-  const miner = cast.add('miner', makeStickman(MINERS[0]), { at: [HX1 - 2.0, HY0, -1.4], yaw: 0.72, face: 'stern' });
+  const miner = cast.add('miner', makeStickman(MINERS[0]), { at: [HX1 - 0.5, HY0, -1.3], yaw: 0.67, face: 'stern' });
   const mate = cast.add('mate', makeStickman(MINERS[1]), { at: [HX0 + 8.2, HY0, -1.2], yaw: 1.3, face: 'calm' });
   const pick = G(ink(M(cyl(0.016, 0.62, 8), paint('#a8794a', { roughness: 0.5 }), { at: [0, 0.2, 0] }), 0.01), ink(M(new THREE.TorusGeometry(0.2, 0.025, 6, 14, Math.PI * 0.8), steel(0.3), { at: [0, 0.5, 0], rot: [0, Math.PI / 2, -Math.PI * 0.4 + Math.PI / 2] }), 0.01));
   g.add(pick);
   cast.attach(pick, -10, miner.actor.sockets.handR, { pos: [0, 0, 0.02], rot: [1.3, 0, 0] });
-  const FACE = [HX1 - 0.15, HY0 + 1.4, -1.5];
-  miner.at(CUT.s2 - 0.6).hammer(FACE, { times: [7.62, 8.02, 8.42, 8.82, 9.22], hand: 'R', lift: 0.6 }).lookAt(FACE, { dur: 2.2 });
+  const FACE = [HX1 - 0.12, HY0 + 1.4, -0.95]; // (QA r1-2: he faces the wall and the camera, three-quarter)
+  miner.at(CUT.s2 - 0.6).hammer(FACE, { times: [7.05, 7.45, 7.85, 8.25, 8.65], hand: 'R', lift: 0.6 }).lookAt(FACE, { dur: 2.2 });
   miner.at(FALL - 0.05).flinch(0.6).lookAt([HX1 - 1.2, HY1, -1.2], { dur: 0.4 }).face('shock');
   miner.at(FALL + 0.45).runTo([HX0 + 14, HY0, -0.9], { speed: 4.2 });
   mate.at(CUT.s2 - 1).lookAt(miner, { dur: 6 });
   mate.at(FALL + 0.1).gasp(1.0);
-  mate.at(FALL + 1.1).wave({ hand: 'R', dur: 1.0, high: 0.9 });
+  mate.at(FALL2 + 0.2).wave({ hand: 'R', dur: 0.8, high: 0.9 });
+  mate.at(W.gave - 0.1).runTo([HX0 + 2.6, HY0, -1.3], { speed: 3.6 });
 
   // ---- the roof comes down: lumps fall from the soft roof at the face, a heap grows, dust rolls out ----
   const lumps = [], lr = rng(9);
@@ -141,6 +144,19 @@ export function buildSection() {
   g.add(heap);
   const sag = M(new THREE.SphereGeometry(1.6, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mats.sand, { at: [HX1 - 1.6, HY1 + 0.02, -1.5], scale: [1.2, 0.01, 0.9], cast: false });
   g.add(sag);
+  // the water: a jet of muddy river through the fallen roof, then a second one further back; the heading fills
+  const JET0 = [FALL + 0.15, FALL2];
+  const jets = [[HX1 - 1.6, JET0[0], -1.6], [HX1 - 6.4, JET0[1], -1.2]].map(([x, t0, z], i) => {
+    const j = waterJet({ from: [x, HY1 - 0.05, z], to: [x - 1.4 - i * 0.6, HY0 + 0.1, z + 0.5], arc: 0.25, r: [0.16, 0.34], on: [t0, Infinity], speed: 7, color: '#6e5c36', mist: 0.8, drops: 1.2, seed: 21 + i });
+    j.g.userData.floats = true; // a jet of water (an effect)
+    g.add(j.g);
+    return j;
+  });
+  const lump2 = M(new THREE.SphereGeometry(0.9, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mats.sand, { at: [HX1 - 6.4, HY1 + 0.02, -1.3], scale: [1.1, 0.01, 0.8], cast: false });
+  g.add(lump2);
+  const pool = M(new THREE.PlaneGeometry(HX1 - HX0 - 4.6, HD - 0.1), new THREE.MeshPhysicalMaterial({ color: '#7f6f4a', roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.08, transparent: true, opacity: 0.9 }), { rot: [-Math.PI / 2, 0, 0], cast: false });
+  g.add(pool);
+  const level = (t) => HY0 + 0.03 + 0.55 * ease((t - FALL - 0.3) / 1.4) + 0.75 * ease((t - FALL2 - 0.2) / 2.2);
   const dust = puffs();
   g.add(dust.g);
   for (let k = 0; k < 6; k++) dust.burst(FALL + 0.1 + k * 0.12, [HX1 - 1.0 - k * 0.45, HY0 + 0.3, -1.4], { count: 6, size: 0.9, color: '#c9a46a', life: 1.6, spread: 1.1, rise: 0.3, opacity: 0.55, seed: 30 + k });
@@ -152,11 +168,16 @@ export function buildSection() {
       if (s > 0) { const fall = HY1 - 4.9 * s * s; y = Math.max(o.y1, fall); rot = s * o.spin; }
       o.m.position.set(o.x, y, o.z);
       o.m.rotation.set(rot, rot * 0.7, 0);
-      o.m.visible = true;
+      o.m.visible = false; // (the loop rewrite tells the flood with water; the sand lumps are not shown)
     }
     const k = Math.min(1, Math.max(0, (t - FALL) / 0.9));
     heap.scale.y = 0.01 + 0.55 * k;
+    heap.visible = false;
     sag.scale.y = 0.01 + 0.4 * k; // the roof bellies down where the lumps came from
+    lump2.scale.y = 0.01 + 0.35 * Math.min(1, Math.max(0, (t - FALL2 + 0.1) / 0.4));
+    jets.forEach((j, i) => { j.g.visible = t > JET0[i] - 0.05; j.update(t); });
+    pool.visible = t > FALL + 0.35;
+    pool.position.set((HX0 + 4.5 + HX1) / 2, level(t), -HD / 2);
     dust.update(t);
     sea.update(t);
     const b = bob(t, 6, 0.6);
@@ -166,15 +187,18 @@ export function buildSection() {
   });
 
   const shots = [
-    { name: 'section: soft ground comes down, the water overhead', from: CUT.s2, to: CUT.s3, in: 'whip', dir: 1, mood: SUN, shadow: 40,
-      T: [CUT.s2, W.soft, W.come, W.then, W.water, CUT.s3],
-      pos: [[-1.6, -4.2, 6.6], [-2.4, -4.5, 6.2], [-3.4, -4.6, 6.0], [-2.6, -1.0, 11], [0.5, 5.2, 20], [1.2, 6.4, 22]],
-      look: [[-5.2, -5.4, -1.4], [-5.0, -5.4, -1.4], [-5.2, -5.3, -1.4], [-3.0, -2.0, -2], [-0.5, 3.6, -4], [0, 4.6, -5]],
+    { name: 'section: 1807, the driftway floods twice; soft ground, the river on top', from: CUT.s2, to: CUT.s3, in: 'cut', mood: SUN, shadow: 40,
+      T: [CUT.s2, W.y1807, W.flooded, W.gave, W.whole, CUT.s3],
+      pos: [[-5.4, -4.2, 6.6], [-5.6, -4.5, 6.2], [-6.0, -4.6, 6.0], [-3.0, -3.2, 10.5], [-0.8, 2.2, 22], [-0.2, 3.0, 24.5]],
+      look: [[-3.5, -5.4, -1.4], [-3.5, -5.4, -1.4], [-3.9, -5.3, -1.4], [-4.0, -3.6, -2], [-0.8, 2.4, -4], [-0.2, 3.2, -5]],
       fov: [30, 30, 32, 36, 38, 38], focus: [8.2, 7.8, 7.6, 13, 21, 23], K: [70, 70, 70, 90, 110, 110], band: 0.04 },
   ];
   const labels = [
-    ['SOFT GROUND', { at: [-8.5, -2.6, 0.4], from: W.soft, to: W.then - 0.05, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
-    ['THE RIVER ABOVE', { at: [0, 8.6, 0], from: W.water - 0.1, to: CUT.s3 - 0.05, size: 0.05 }],
+    ['1807', { at: [-5.4, -2.6, 0.4], from: W.y1807 - 0.05, to: W.flooded - 0.1, size: 0.06 }],
+    ['FLOODED TWICE', { at: [-5.4, -2.6, 0.4], from: W.flooded - 0.05, to: W.gave - 0.1, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
+    ['ABANDONED', { at: [-5.4, -2.6, 0.4], from: W.gave - 0.05, to: W.soft - 0.1, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
+    ['SOFT GROUND', { at: [-4.5, -0.9, 0.4], from: W.soft, to: W.whole - 0.1, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
+    ['THE RIVER ABOVE', { at: [0, 8.6, 0], from: W.whole - 0.05, to: CUT.s3 - 0.05, size: 0.05 }],
   ];
   return {
     g, cast, shots, labels,

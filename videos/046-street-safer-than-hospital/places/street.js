@@ -1,6 +1,8 @@
 // 046 place: the STREET outside Vienna's General Hospital, 1840s. A cobbled street along x, a raised pavement at the
 // back (z -4.4 to -2), the hospital's long ochre front at z = -4.4 with arched gateways, gas lamps. Three spots:
-//   HOOK  x = 0    flight 1 (CUT.s1), dusk: a woman begs the porter at the gate; a mother with her newborn on a cart
+//   HOOK  x = 0    flight 1 (CUT.s1), dusk: a mother with her newborn on a cart; behind her a woman begs the porter at the gate
+//   loop  x = 0    the last line (CUT.back) cuts back here and the camera flies into frame 0's pose (loopBack); the place
+//                  plays at t - END there, so everything is in its state just before frame 0 (timing.json "loop": true)
 //   CLUE  x = 40   flight 4 (CUT.s4), day: Semmelweis looks at a street birth; the mother and baby are well
 //   GATE  x = -40  flight 9 (CUT.s9), grey, 1849: he walks out of the gate with his bag; two professors laugh
 // Everything is a pure function of t.
@@ -12,9 +14,11 @@ import { puffs, smoke } from '@kit/toy/fx.js';
 import * as F from '@kit/toy/furniture.js';
 import { makeCast, makeStickman, makeCrowd, groundMax, boxGround } from '@kit/actor';
 import { SEMMEL, MOTHERS, PORTER, PROFS, cobbleTex, plasterTex, houseFront, gasLamp, handcart, baby, cradle } from '../props.js';
+import { loopBack } from '@kit/stage/flight.js';
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
+const END = timing.frames / timing.fps;
 const CLUE = 40, GATE = -40;
 const PV = 0.15, FZ = -4.4; // pavement height, the hospital front
 const DUSKY = { ...sunAt(MOOD.DUSK, 70, 14), sunI: 2.2, exposure: 1.12, envI: 0.95 };
@@ -108,11 +112,11 @@ export function buildStreet() {
   const porter = add('porter', PORTER, { at: [0.75, PV, -3.05], yaw: -0.9, face: 'stern' });
   const woman = add('woman', MOTHERS[0], { at: [-0.55, PV, -2.65], yaw: 1.05, face: 'worried' });
   woman.at(-5).reach([-0.2, 1.3, -2.45], { hand: 'R', hold: 8 }).reach([-0.22, 1.32, -2.4], { hand: 'L', hold: 8 });
-  woman.at(W.begged - 0.2).shakeHead(3).face('worried');
+  woman.at(W.rather - 0.2).shakeHead(3).face('worried');
   woman.at(W.ward + 0.2).lookAt([1.2, 1.6, -5.5], { dur: 2.5 });
   woman.at(0.4).says(3.2);
   porter.at(-5).handsOnHips({ dur: 7.4 });
-  porter.at(W.sent - 0.1).point([0.2, 1.6, -7], { hand: 'R', hold: 1.8 }).face('stern');
+  porter.at(W.enter - 0.1).point([0.2, 1.6, -7], { hand: 'R', hold: 1.8 }).face('stern');
   porter.at(-2).lookAt(woman, { dur: 10 });
   // the cart: a mother sits on it with her newborn, a neighbour stands by under the lamp
   const CART = [0.95, 0, 2.7];
@@ -124,7 +128,7 @@ export function buildStreet() {
   cradle(mom, b1);
   mom.at(-5).lookAt(b1, { dur: 9.6 });
   mom.at(W.safer - 0.3).lookAt([1.5, 2.2, 7], { dur: 1.2 }).face('happy');
-  const neigh = add('neighbour', { ...MOTHERS[3], wrinkles: true, hair: 'bun', hairColor: '#9a9490' }, { at: [2.2, 0, 2.3], yaw: -0.7, face: 'happy' });
+  const neigh = add('neighbour', { ...MOTHERS[3], wrinkles: true, hair: 'bun', hairColor: '#9a9490' }, { at: [1.85, 0, 2.05], yaw: -0.7, face: 'happy' });
   neigh.at(-5).lookAt(b1, { dur: 20 });
   neigh.at(W.safer - 0.1).nod(2);
 
@@ -142,7 +146,7 @@ export function buildStreet() {
   semm2.at(CUT.s4).lookAt(b2, { dur: 3.2 });
   semm2.at(W.mothers + 0.4).lookAt(mom2, { dur: 1.6 }).face('think');
   semm2.at(W.never + 0.2).lookAt([CLUE + 0.4, 2.0, 6.5], { dur: 1.4 }).face('wide');
-  mom2.at(W.mothers - 0.2).lookAt(semm2, { dur: 1.2 }).face('happy');
+  mom2.at(W.mothers - 0.2).lookAt([CLUE - 1.2, 1.5, 2.6], { dur: 1.2 }).face('happy');
   mom2.at(W.never).lookAt(b2, { dur: 4 });
   // a midwife's bag and a shawl on the cart; passers-by on the pavement behind
   const crowd = makeCrowd(g, { count: 4, area: [CLUE - 3.2, CLUE + 3.4, -3.8, -2.6], lookAt: [CLUE, 1.2, 1.2], ground, seed: 7, D: 0.58, costumes: [{ kind: 'suit', jacket: '#4d5870' }, { kind: 'dress', color: '#7a5a8a' }, { kind: 'waistcoat', vest: '#635344' }, { kind: 'dress', color: '#3f6a5a' }], hats: ['topper', 'none', 'bowler', 'none'], hairStyles: ['side', 'bun', 'balding', 'long'] });
@@ -154,8 +158,8 @@ export function buildStreet() {
   semm3.at(-5).hold(bag, { hand: 'R', grip: { pos: [0, -0.5, 0], rot: [0, Math.PI / 2, 0] }, carry: [0.5, -0.98, 0.05] });
   semm3.at(CUT.s9 - 1.6).walkTo([GATE + 0.45, 0, 0.6], { speed: 1.1, yaw: 0.1 });
   semm3.at(CUT.s9).lookAt([GATE + 0.6, 1.7, 6], { dur: 4 }).face('sad');
-  const prof1 = add('prof1', { ...PROFS[0], hat: 'topper' }, { at: [GATE - 1.0, PV, -3.2], yaw: 0.55, face: 'laugh' });
-  const prof2 = add('prof2', { ...PROFS[1], hat: 'bowler' }, { at: [GATE + 1.25, PV, -3.3], yaw: -0.55, face: 'smug' });
+  const prof1 = add('prof1', { ...PROFS[0], hat: 'topper' }, { at: [GATE - 0.7, PV, -3.2], yaw: 0.55, face: 'laugh' });
+  const prof2 = add('prof2', { ...PROFS[1], hat: 'bowler' }, { at: [GATE + 0.95, PV, -3.3], yaw: -0.55, face: 'smug' });
   prof1.at(CUT.s9 - 0.3).laugh(1.6).face('laugh');
   prof1.at(CUT.s9 - 1).lookAt(semm3, { dur: 5 });
   prof2.at(W.mocked - 0.1).point(semm3, { hand: 'L', hold: 1.3 }).face('smug');
@@ -171,13 +175,13 @@ export function buildStreet() {
 
   // ---- the flights ----
   const shots = [
-    // close on the woman begging the porter at the gate; the camera pulls back and up over the cart, where a mother
-    // sits with her newborn under the lamp ("Some gave birth in the street instead")
-    { name: 'street: women begged not to be sent to the ward; some gave birth in the street', from: CUT.s1, to: CUT.s2, in: 'cut', mood: DUSKY, shadow: 18, pace: 'push',
-      T: [CUT.s1, W.ward, W.street + 0.3, CUT.s2],
-      pos: [[0.35, 1.8, 1.6], [0.4, 1.9, 2.1], [0.75, 3.2, 7.4], [0.8, 3.3, 7.8]],
-      look: [[0.1, 1.5, -2.9], [0.15, 1.55, -3.1], [0.6, 1.05, -0.2], [0.6, 1.05, -0.1]],
-      fov: [42, 42, 42, 42], focus: [4.6, 5.3, 5.4, 5.8], K: 70, band: 0.04 },
+    // frame 0: the mother with her newborn on the cart under the lamp, the gate behind, where a woman begs the porter;
+    // a slow push toward both. The closing shot (loopBack, below) flies into this same pose.
+    { name: 'street: pregnant women gave birth in the street, rather than enter one ward', from: CUT.s1, to: CUT.s2, in: 'cut', mood: DUSKY, shadow: 18, pace: 'push',
+      T: [CUT.s1, W.ward, CUT.s2],
+      pos: [[1.45, 3.75, 8.4], [1.25, 3.45, 7.2], [1.2, 3.38, 6.9]],
+      look: [[0.6, 0.45, -0.6], [0.55, 0.5, -1.0], [0.55, 0.5, -1.1]], // low, so the mother sits above the caption band
+      fov: [42, 42, 42], focus: [6.2, 5.0, 4.6], K: 70, band: 0.04 },
     // daylight: Semmelweis walks up to a street birth; the camera pushes in on the mother and her baby
     { name: 'street: his strangest clue was the street', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: SUN, shadow: 20, pace: 'push',
       T: [CUT.s4, W.street2, W.way, W.fever],
@@ -189,10 +193,11 @@ export function buildStreet() {
       T: [CUT.s9, W.letgo, CUT.s10],
       pos: [[GATE + 0.7, 1.85, 3.3], [GATE + 0.75, 1.8, 4.1], [GATE + 0.8, 1.8, 4.4]],
       look: [[GATE + 0.2, 1.5, -1.6], [GATE + 0.3, 1.45, -1.2], [GATE + 0.3, 1.45, -1.0]],
-      fov: [40, 40, 40], focus: [4.6, 4.6, 4.8], K: 60, band: 0.04 },
+      fov: [45, 45, 45], focus: [4.6, 4.6, 4.8], K: 60, band: 0.04 },
   ];
+  shots.push(loopBack(shots[0], CUT.back, END, { lead: 1.0, name: 'loop: back to the street, frame 0' }));
   const labels = [
-    ['VIENNA, 1840s', { at: [0.3, 3.3, -3.6], from: W.vienna, to: W.ward + 0.4, size: 0.05 }],
+    ['VIENNA, 1840s', { at: [0.3, 3.3, -3.6], from: W.vienna - 0.1, to: CUT.s2 - 0.05, size: 0.05 }],
     ['SAFER', { at: [1.0, 2.0, 2.6], from: W.safer, to: CUT.s2 - 0.05, size: 0.06, icon: 'tick', rim: '#49d67c' }],
     ['NO FEVER', { at: [CLUE + 0.2, 1.75, 1.3], from: W.never, to: CUT.s5 - 0.05, size: 0.055, icon: 'tick', rim: '#49d67c' }],
     ['1849', { at: [GATE + 0.5, 2.45, 0.2], from: CUT.s9 + 0.15, to: CUT.s10 - 0.05, size: 0.06 }],
@@ -200,8 +205,9 @@ export function buildStreet() {
 
   return {
     g, cast, shots, labels,
-    update(t) {
-      const hook = t < CUT.s2, clue = between(t, CUT.s4, CUT.s5), gate = t >= CUT.s9;
+    update(gt) {
+      const t = gt >= CUT.back ? gt - END : gt; // the loop: the closing shot shows this place just before frame 0
+      const hook = t < CUT.s2, clue = between(t, CUT.s4, CUT.s5), gate = between(t, CUT.s9, CUT.s10);
       const show = { porter: hook, woman: hook, mom: hook, neighbour: hook, mom2: clue, semm2: clue, semm3: gate, prof1: gate, prof2: gate };
       for (const ro of cast.roles) ro.actor.g.visible = !!show[ro.name];
       for (const ro of crowd.cast ? crowd.cast.roles : []) ro.actor.g.visible = clue;

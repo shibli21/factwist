@@ -145,6 +145,7 @@ export function baby() {
   g.add(M(new THREE.CapsuleGeometry(0.07, 0.16, 6, 12).rotateZ(Math.PI / 2), matte('#f4efe6', 0.8), { at: [0, 0, 0] }));
   g.add(M(new THREE.SphereGeometry(0.058, 14, 10), paint('#f2c0a8', { roughness: 0.5 }), { at: [0.13, 0.02, 0.02] }));
   g.add(M(new THREE.TorusGeometry(0.065, 0.02, 6, 14), matte('#e9a4b4', 0.8), { at: [0.1, 0.02, 0], rot: [0, Math.PI / 2, 0] }));
+  g.scale.setScalar(1.7); // toy scale beside the big-headed stickmen, so the baby reads in a wide shot
   return g;
 }
 

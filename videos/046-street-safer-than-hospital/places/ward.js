@@ -1,7 +1,7 @@
 // 046 place: the WARDS. A long maternity ward along z (x -3.3 to 3.3, z 6 to -16), iron beds head to the walls down both
 // sides, tall windows high in the walls, the door at the near end (+z). Built twice:
 //   WARD 1  x = 0    flight 3 (CUT.s3)  1846: Semmelweis at the register, beds left empty; "couldn't let it go"
-//                    flight 8 (CUT.s8)  1847: the chlorine basin at the door; the mothers live; the professors fume
+//                    flight 8 (CUT.s8, before the riddle)  1847: the chlorine basin; the mothers live; a professor scoffs
 //   WARD 2  x = 60   flight 7b         the midwives' ward (inside CUT.s7's second half: see scene.js)
 // Everything is a pure function of t.
 import * as THREE from 'three';
@@ -90,6 +90,10 @@ export function buildWard() {
     g.add(b);
     cradle(r, b, CUT.s8 - 2);
     r.at(CUT.s8 - 2).lookAt(b, { dur: 40 }).face('happy');
+    const up = W.april + 0.5 + Math.max(0, -z) * 0.32; // as the push reaches each bed
+    r.at(up).lookAt([0, 1.9, z + 3], { dur: 1.4 }).face('happy');
+    r.at(up + 0.2).nod(1);
+    r.at(up + 1.4).lookAt(b, { dur: 40 });
     return b;
   });
   // 1846: the beds left empty after a death, sheets folded on them (they share the beds that are empty in 1847 too)
@@ -99,11 +103,12 @@ export function buildWard() {
   const LEC = [0.05, 0, 1.0];
   const lec = lectern();
   at(lec, LEC[0], 0, LEC[2], Math.PI);
+  lec.scale.y = 0.9; // lower, so his mouth shows over it (QA r2-2)
   g.add(lec);
   const semm = add('semm', SEMMEL, { at: [LEC[0], 0, LEC[2] - 0.55], yaw: 0, face: 'worried' });
-  semm.at(-3).write([LEC[0] - 0.02, 1.16, LEC[2] - 0.06], { hand: 'R', dur: W.young + 1.0 + 3 });
-  semm.at(-3).lookAt([LEC[0], 1.12, LEC[2]], { dur: W.young + 3 });
-  semm.at(W.young + 0.2).lookAt([1.6, 1.3, -6], { dur: 0.8 }).face('worried');
+  semm.at(-3).write([LEC[0] - 0.02, 1.05, LEC[2] - 0.06], { hand: 'R', dur: W.young + 1.0 + 3 });
+  semm.at(-3).lookAt([LEC[0], 1.3, LEC[2] + 0.4], { dur: W.young + 3 });
+  semm.at(W.young + 0.2).lookAt([0.9, 1.45, 3.4], { dur: 0.8 }).face('worried'); // a glance at the empty beds beside him, face to the camera (QA r2-2)
   semm.at(W.ignaz + 0.1).lookAt([0.3, 1.65, 3.6], { dur: 3 }).face('stern');
   semm.at(W.couldnt - 0.1).nod(1);
 
@@ -113,13 +118,13 @@ export function buildWard() {
   at(bas, BAS[0], 0, BAS[2], 0);
   g.add(bas);
   const BOWL = [BAS[0] + 0.0, 1.13, BAS[2] - 0.08];
-  const stu = add('stu', STUDENTS[1], { at: [BAS[0] + 0.05, 0, BAS[2] - 0.5], yaw: 0, face: 'deadpan' });
+  const stu = add('stu', STUDENTS[1], { at: [BAS[0] + 0.05, 0, BAS[2] - 0.4], yaw: 0, face: 'deadpan' });
   const scrub = (dx, ph) => (t) => [BOWL[0] - 0.08 + dx + 0.05 * Math.sin(t * 5.2 + ph), BOWL[1] + 0.03 * Math.abs(Math.sin(t * 3.1 + ph)), BOWL[2] + 0.04 * Math.cos(t * 4.4 + ph)];
   stu.at(CUT.s8 - 1).reach(scrub(0, 0), { hand: 'L', hold: 4.5 }).reach(scrub(0.02, 1.7), { hand: 'R', hold: 4.5 });
   stu.at(CUT.s8 - 1).lookAt(BOWL, { dur: 1.0 });
-  stu.at(CUT.s8 + 0.1).lookAt([-0.9, 1.6, 2.85], { dur: W.chlorine - CUT.s8 + 0.2 });
-  stu.at(W.chlorine + 0.4).lookAt([BAS[0] - 0.9, 1.7, BAS[2] + 0.1], { dur: 1.0 }).face('stern');
-  const semm2 = add('semm2', SEMMEL, { at: [-0.9, 0, 2.85], yaw: 0.55, face: 'stern' });
+  stu.at(CUT.s8 + 0.1).lookAt([-0.62, 1.6, 2.95], { dur: W.chlorine - CUT.s8 + 0.2 });
+  stu.at(W.chlorine + 0.4).lookAt([BAS[0] - 0.62, 1.7, BAS[2] + 0.1], { dur: 1.0 }).face('stern');
+  const semm2 = add('semm2', SEMMEL, { at: [-0.62, 0, 2.95], yaw: 0.55, face: 'stern' });
   semm2.at(CUT.s8 - 1).lookAt([0.2, 1.8, 6.5], { dur: W.made - CUT.s8 + 0.9 });
   semm2.at(W.made - 0.15).point(BOWL, { hand: 'L', hold: 1.6 }).says(1.3).face('stern');
   semm2.at(W.chlorine).lookAt([0.3, 1.8, 7.0], { dur: 1.4 }).face('smug');
@@ -132,9 +137,12 @@ export function buildWard() {
   p2.at(W.doctors2 - 0.4).shakeHead(2).face('angry');
   p1.at(W.insulted - 0.2).face('angry');
   p1.at(W.insulted - 0.1).says(0.8);
+  // "One professor scoffed. 'A doctor's hands can't kill.'": he holds up his hands and says it
+  p1.at(W.scoffed - 0.1).face('smug');
+  p1.at(W.scoffed + 0.35).handsUp(1.6, { face: 'smug', high: 0.3 }).says(W.kill - W.scoffed + 0.2);
 
   // ================= WARD 2: the midwives =================
-  const mid1 = add('mid1', MIDWIVES[0], { at: [W2 - 1.25, 0, -1.2], yaw: -Math.PI / 2 + 0.6, face: 'happy' });
+  const mid1 = add('mid1', MIDWIVES[0], { at: [W2 - 0.85, 0, -1.2], yaw: -Math.PI / 2 + 1.0, face: 'happy' });
   const mid2 = add('mid2', MIDWIVES[1], { at: [W2 + 0.9, 0, -3.0], yaw: Math.PI / 2 - 0.5, face: 'calm' });
   const wm1 = add('wm1', MOTHERS[3], { at: [W2 - 2.25, 0, -1.05], yaw: Math.PI / 2, face: 'happy' });
   wm1.at(-5).sit({ seat: 0.74, feetY: 0.74, feet: 1.0 });
@@ -144,7 +152,7 @@ export function buildWard() {
   const wm2 = add('wm2', MOTHERS[1], { at: [W2 + 2.25, 0, -3.65], yaw: -Math.PI / 2, face: 'happy' });
   wm2.at(-5).sit({ seat: 0.74, feetY: 0.74, feet: 1.0 });
   wm2.at(-5).lookAt(mid2, { dur: 100 });
-  mid1.at(-5).lookAt(wm1, { dur: W.never2 - 0.3 + 5 });
+  mid1.at(-5).lookAt([W2 - 1.8, 1.3, 0.9], { dur: W.never2 - 0.3 + 5 }); // toward the mother and the camera
   mid1.at(W.never2).lookAt([W2 - 0.6, 1.7, 5], { dur: 1.6 }).face('happy');
   mid1.at(W.never2 + 0.05).handsUp(1.0, { face: 'happy', high: 0.3 });
   mid2.at(-5).lookAt(wm2, { dur: 100 });
@@ -158,14 +166,14 @@ export function buildWard() {
       look: [[0.0, 1.35, -0.5], [0.0, 1.45, 0.3], [0.02, 1.5, 0.45], [0.02, 1.5, 0.45]],
       fov: [40, 38, 34, 34], focusOn: [0.05, 1.5, 0.45], K: 60, band: 0.04 },
     // 1847: the basin and the scrub; down the aisle past the mothers who live; on to the professors, insulted
-    { name: 'ward: scrub in chlorine; 18 in 100, then 1, then none; the doctors were insulted', from: CUT.s8, to: CUT.s9, in: 'cut', mood: WARDL, shadow: 18, hazeD: 0.006, pace: 'push',
-      T: [CUT.s8, W.chlorine + 0.2, W.died3, W.aboutone + 0.6, W.nodeaths, W.insulted, CUT.s9],
-      pos: [[0.15, 1.95, 6.6], [0.1, 2.0, 5.8], [0.05, 2.6, 1.4], [0.0, 2.3, -1.8], [0.0, 2.1, -6.2], [0.0, 1.9, -9.6], [0.0, 1.88, -10.1]],
-      look: [[-0.4, 1.4, 2.4], [-0.3, 1.4, 1.0], [0.05, 1.35, Z0 + 1.7], [0.05, 1.4, Z0 + 1.7], [0.05, 1.45, Z0 + 1.7], [0.05, 1.5, Z0 + 1.7], [0.05, 1.5, Z0 + 1.7]],
+    { name: 'ward: scrub in chlorine; 18 in 100, then 1; the doctors were insulted; a professor scoffs', from: CUT.s8, to: CUT.s6, in: 'cut', mood: WARDL, shadow: 18, hazeD: 0.006, pace: 'push',
+      T: [CUT.s8, W.chlorine + 0.2, W.april + 2.0, W.july + 0.6, W.insulted, W.scoffed + 0.4, CUT.s6],
+      pos: [[0.15, 1.95, 6.6], [0.1, 2.0, 5.8], [0.05, 2.6, 1.4], [0.0, 2.3, -2.5], [0.0, 2.1, -6.4], [0.0, 1.9, -9.4], [0.0, 1.88, -10.3]],
+      look: [[-0.62, 1.4, 2.4], [-0.5, 1.4, 1.0], [0.05, 1.35, Z0 + 1.7], [0.05, 1.4, Z0 + 1.7], [0.05, 1.45, Z0 + 1.7], [0.05, 1.5, Z0 + 1.7], [0.05, 1.5, Z0 + 1.7]],
       fov: [46, 42, 44, 44, 42, 38, 38], focus: [4.1, 3.2, 5.6, 4.8, 4.4, 4.4, 3.9], K: 55, band: 0.04 },
     // WARD 2: the midwives, who never touched the dead
-    { name: 'ward 2: the second ward trained midwives', from: CUT.s7b, to: CUT.s8, in: 'cut', mood: WARDL, shadow: 16, hazeD: 0.006, pace: 'push',
-      T: [CUT.s7b, W.never2 + 0.4, CUT.s8],
+    { name: 'ward 2: the second ward trained midwives', from: CUT.s7b, to: CUT.s9, in: 'cut', mood: WARDL, shadow: 16, hazeD: 0.006, pace: 'push',
+      T: [CUT.s7b, W.never2 + 0.4, CUT.s9],
       pos: [[W2 - 0.3, 2.2, 3.8], [W2 - 0.45, 1.9, 2.4], [W2 - 0.48, 1.88, 2.2]],
       look: [[W2 - 0.6, 1.3, -1.8], [W2 - 0.8, 1.4, -1.4], [W2 - 0.8, 1.4, -1.4]],
       fov: [40, 38, 38], focusOn: [W2 - 1.2, 1.4, -1.2], K: 55, band: 0.04 },
@@ -173,17 +181,16 @@ export function buildWard() {
   const labels = [
     ['1846', { at: [0.9, 2.35, 0.2], from: W.young, to: CUT.s4 - 0.05, size: 0.055 }],
     ['CHLORINE', { at: [BAS[0] + 0.1, 1.7, BAS[2]], from: W.chlorine, to: W.april + 0.3, size: 0.05, icon: 'tick', rim: '#49d67c' }],
-    ['APRIL: 18 IN 100 DIED', { at: [0.0, 2.6, -2.2], from: W.april, to: W.july - 0.05, size: 0.045, icon: 'x', rim: '#ff6b5a' }],
-    ['JULY: ABOUT 1', { at: [0.0, 2.6, -5.8], from: W.july, to: W.spring - 0.05, size: 0.05, icon: 'tick', rim: '#49d67c' }],
-    ['A MONTH WITH NO DEATHS', { at: [0.0, 2.55, -9.6], from: W.spring + 0.1, to: W.doctors2 - 0.1, size: 0.045, icon: 'tick', rim: '#49d67c' }],
-    ['MIDWIVES', { at: [W2 - 1.0, 2.35, -1.2], from: CUT.s7b + 0.25, to: W.never2 - 0.1, size: 0.055 }],
-    ['NEVER TOUCHED THE DEAD', { at: [W2 - 1.0, 2.35, -1.2], from: W.never2, to: CUT.s8 - 0.05, size: 0.045, icon: 'tick', rim: '#49d67c' }],
+    ['APRIL: 18 IN 100 DIED', { at: [0.0, 2.3, -2.2], from: W.april, to: W.july - 0.05, size: 0.045, icon: 'x', rim: '#ff6b5a' }],
+    ['JULY: ABOUT 1', { at: [0.0, 2.2, -5.8], from: W.july, to: W.insulted - 0.1, size: 0.05, icon: 'tick', rim: '#49d67c' }],
+    ['MIDWIVES', { at: [W2 - 0.9, 2.1, -1.2], from: CUT.s7b + 0.25, to: W.never2 - 0.1, size: 0.055 }],
+    ['NEVER TOUCHED THE DEAD', { at: [W2 - 0.9, 2.05, -1.2], from: W.never2, to: CUT.s9 - 0.05, size: 0.045, icon: 'tick', rim: '#49d67c' }],
   ];
 
   return {
     g, cast, shots, labels,
     update(t) {
-      const y46 = between(t, CUT.s3, CUT.s4), y47 = t >= CUT.s8, w2 = between(t, CUT.s7b, CUT.s8);
+      const y46 = between(t, CUT.s3, CUT.s4), y47 = between(t, CUT.s8, CUT.s6), w2 = between(t, CUT.s7b, CUT.s9);
       const show = { semm: y46, stu: y47, semm2: y47, stu2: y47, p1: y47, p2: y47, mid1: w2, mid2: w2, wm1: w2, wm2: w2 };
       // in 1846 only half the beds have a mother (the others are empty); in 1847 every listed mother is there, with a baby
       for (const ro of cast.roles) {

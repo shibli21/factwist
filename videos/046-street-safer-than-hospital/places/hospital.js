@@ -3,7 +3,7 @@
 // POST-MORTEM ROOM (x -8.6 to -1.8, z -6.8 to 0.2). Three flights:
 //   flight 2 (CUT.s2)  the corridor: two maternity wards, side by side; 1 in 10 and fewer than 1 in 25
 //   flight 5 (CUT.s5)  the post-mortem room: Jakob is cut by a student's scalpel
-//   flight 7 (CUT.s7)  the post-mortem room to WARD 1: the students cut open the dead, then walk straight over to the
+//   flight 7 (CUT.s7, after the riddle)  the post-mortem room to WARD 1: the students cut open the dead, then walk straight over to the
 //                      mothers, the dead still on their hands (a green glow); they show their hands at the ward door
 // The post-mortem table stands on the line x (z = -3.3), so the camera in the room looks +x, through the room's door,
 // across the corridor, into WARD 1's door: one push carries the students' walk. Everything is a pure function of t.
@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { paint, matte, mapped, brass, steel, iron, glass, glow, canvasTex } from '@kit/toy/mat.js';
 import { M, G, at, rbox, cyl, rng, signTex } from '@kit/toy/parts.js';
 import { MOOD, dir } from '@kit/toy/env.js';
-import { puffs } from '@kit/toy/fx.js';
+import { puffs, glint } from '@kit/toy/fx.js';
 import * as F from '@kit/toy/furniture.js';
 import { makeCast, makeStickman, ease } from '@kit/actor';
 import { SEMMEL, JAKOB, STUDENTS, MIDWIVES, MOTHERS, PROFS, plasterTex, tileTex, bed, autopsyTable, jarShelf, baby } from '../props.js';
@@ -26,6 +26,7 @@ const TBL = [-4.7, 0, -3.3]; // the table's centre (long side along z)
 const HALL = { ...MOOD.ROOM, sunDir: dir(-70, 34), sun: '#fff0d6', sunI: 2.4, top: '#a8a898', hor: '#efe4c8', gnd: '#5a5248', glow: 0.8, envI: 1.05, haze: '#d8ccb0', hazeD: 0.008, charTint: '#fffaf0', charShadow: [0.68, 0.66, 0.72], bloom: 0.5, exposure: 1.05, sat: 1.06 };
 const ROOM = { ...HALL, sunDir: dir(-20, 40), sun: '#fff2dc', sunI: 2.5, exposure: 1.08 };
 const between = (t, a, b) => t >= a && t < b;
+const SMELL = W.still - 0.55; // "with the dead still on their hands": the glow brightens on "with"
 
 export function buildHospital() {
   const g = new THREE.Group(), timed = [];
@@ -141,14 +142,14 @@ export function buildHospital() {
   // a student leads a mother into WARD 1; a midwife waits at WARD 2 with another
   const stuA = add('stuA', STUDENTS[0], { at: [0.4, 0, -8.6], yaw: 0, face: 'calm' });
   const momA = add('momA', MOTHERS[0], { at: [-0.3, 0, -8.2], yaw: 0, face: 'worried' });
-  stuA.at(CUT.s2 - 0.5).walkTo([1.05, 0, D1 - 0.3], { speed: 0.9, yaw: 0.9 });
-  momA.at(CUT.s2 - 0.3).walkTo([0.3, 0, D1 + 0.35], { speed: 0.85, yaw: 0.6 });
+  stuA.at(CUT.s2 - 0.5).walkTo([0.55, 0, D1 - 1.3], { speed: 0.9 }).then.walkTo([1.35, 0, D1 - 0.25], { speed: 0.9, yaw: 0.9 }); // round the cabinet
+  momA.at(CUT.s2 - 0.3).walkTo([1.15, 0, D1 + 0.45], { speed: 0.85, yaw: 0.6 });
   momA.at(W.ten - 0.2).lookAt([0.2, 1.8, 5], { dur: 2.0 }).face('worried');
   stuA.at(W.died).point([CX1 + 2, 1.2, D1], { hand: 'L', hold: 1.4 });
-  const midA = add('midA', MIDWIVES[0], { at: [1.15, 0, D2 + 0.9], yaw: -0.4, face: 'calm' });
-  const momB = add('momB', MOTHERS[2], { at: [0.4, 0, D2 + 1.5], yaw: 2.4, face: 'calm' });
-  midA.at(-2).lookAt(momB, { dur: 30 });
-  momB.at(-2).lookAt(midA, { dur: 30 });
+  const midA = add('midA', MIDWIVES[0], { at: [1.3, 0, D2 + 0.9], yaw: -0.3, face: 'calm' });
+  const momB = add('momB', MOTHERS[2], { at: [0.5, 0, D2 + 0.7], yaw: 0.3, face: 'calm' });
+  midA.at(-2).lookAt([0.2, 1.4, D2 + 3.5], { dur: 40 }); // 3/4 to the camera, toward the mother
+  momB.at(-2).lookAt([1.6, 1.4, D2 + 3.5], { dur: 40 });
   midA.at(W.twentyfive).nod(2);
 
   // ================= flight 5: Jakob is cut =================
@@ -156,7 +157,8 @@ export function buildHospital() {
   const jakob = add('jakob', JAKOB, { at: [TBL[0] + 0.78, 0, TBL[2] - 0.12], yaw: -Math.PI / 2, face: 'calm' });
   const stuJ = add('stuJ', STUDENTS[1], { at: [TBL[0] + 0.72, 0, TBL[2] + 0.55], yaw: -Math.PI / 2 + 0.4, face: 'calm' });
   const semm = add('semm', SEMMEL, { at: [TBL[0] + 0.62, 0, TBL[2] - 0.78], yaw: -Math.PI / 2 - 0.5, face: 'calm' });
-  const scalpel = G(M(rbox(0.012, 0.012, 0.12, 0.003), paint('#2a2228')), M(rbox(0.006, 0.014, 0.07, 0.002), steel(0.1), { at: [0, 0, 0.09] }));
+  const scalpel = G(M(rbox(0.012, 0.012, 0.12, 0.003), paint('#2a2228')), M(rbox(0.006, 0.014, 0.07, 0.002), steel(0.04), { at: [0, 0, 0.09] }));
+  scalpel.scale.setScalar(2.4); // toy scale, so the blade reads in the shot
   g.add(scalpel);
   stuJ.at(-5).hold(scalpel, { hand: 'R', grip: 'pen', carry: [0.4, -0.3, 0.6] });
   const SHEET = [TBL[0] + 0.25, 1.0, TBL[2] + 0.15];
@@ -167,6 +169,10 @@ export function buildHospital() {
   stuJ.at(W.students - 0.5).tap([TBL[0] + 0.3, 1.0, TBL[2] + 0.22], [W.cut - 0.05, W.scalpel], { hand: 'R' });
   // the slip: Jakob pulls his hand back and clutches it
   const CLUTCH = [TBL[0] + 0.5, 1.02, TBL[2] - 0.1];
+  // the nick reads even with the hands low behind the sheet: the blade flashes as it rises and as it slips (QA r1-3)
+  const flash = glint([{ at: [TBL[0] + 0.32, 1.16, TBL[2] + 0.2], size: 0.4, t0: W.students - 0.1 }, { at: [TBL[0] + 0.3, 1.12, TBL[2] + 0.05], size: 0.6, t0: W.cut - 0.04 }]);
+  g.add(flash.g);
+  timed.push((t) => { flash.g.visible = between(t, CUT.s5, CUT.s8); flash.update(t); });
   jakob.at(W.cut).flinch(0.6).face('shock');
   jakob.at(W.cut + 0.05).reach(CLUTCH, { hand: 'L', hold: 4.2 }).reach([CLUTCH[0] - 0.04, CLUTCH[1] + 0.02, CLUTCH[2] - 0.08], { hand: 'R', hold: 4.2 });
   jakob.at(W.cut + 0.1).lookAt(CLUTCH, { dur: 1.2 });
@@ -185,16 +191,19 @@ export function buildHospital() {
   prof.at(CUT.s7 - 1).lookAt(SHEET, { dur: 3 });
   prof.at(W.doctors - 0.1).point(SHEET, { hand: 'R', hold: 1.6 }).says(1.0);
   for (const [s, dz, delay] of [[s1, -0.15, 0], [s2, 0.3, 0.25]]) {
-    s.at(-5).reach([TBL[0] + 0.32, 1.0, TBL[2] + dz], { hand: 'R', hold: W.walked - 0.4 + 5 });
-    s.at(-5).reach([TBL[0] + 0.3, 1.0, TBL[2] + dz + 0.2], { hand: 'L', hold: W.walked - 0.4 + 5 });
+    s.at(-5).reach([TBL[0] + 0.32, 1.0, TBL[2] + dz], { hand: 'R', hold: W.walked - 0.55 + 5 });
+    s.at(-5).reach([TBL[0] + 0.3, 1.0, TBL[2] + dz + 0.2], { hand: 'L', hold: W.walked - 0.55 + 5 });
     s.at(CUT.s7 - 1).lookAt([TBL[0] + 0.3, 1.0, TBL[2] + dz], { dur: W.dead - CUT.s7 + 1 });
     s.at(W.dead + 0.1 + delay).lookAt([TBL[0] - 2.4, 1.6, TBL[2]], { dur: 0.6 }).face('smug');
   }
   // the walk: round the table's end, out of the door, straight across the corridor, to WARD 1's door
-  const OUT = W.walked - 0.35;
-  s1.at(OUT).walkTo([CX0 - 0.3, 0, DA - 0.25], { speed: 1.8 }).then.walkTo([CX1 - 0.55, 0, D1 - 0.3], { speed: 1.8, yaw: -Math.PI / 2 - 0.25 });
-  s2.at(OUT + 0.3).walkTo([CX0 - 0.3, 0, DA + 0.3], { speed: 1.8 }).then.walkTo([CX1 - 0.6, 0, D1 + 0.38], { speed: 1.8, yaw: -Math.PI / 2 + 0.25 });
-  const HANDS = W.smell + 0.75;
+  const OUT = W.walked - 0.5, V = 2.0;
+  s1.at(OUT).walkTo([CX0 - 0.3, 0, DA - 0.25], { speed: V }).then.walkTo([CX1 - 0.55, 0, D1 - 0.3], { speed: V, yaw: -Math.PI / 2 - 0.25 });
+  s2.at(OUT + 0.3).walkTo([CX0 - 0.3, 0, DA + 0.3], { speed: V }).then.walkTo([CX1 - 0.6, 0, D1 + 0.38], { speed: V, yaw: -Math.PI / 2 + 0.25 });
+  for (const s of [s1, s2]) s.at(OUT + 0.7).lookAt([TBL[0] - 1.5, 1.7, TBL[2]], { dur: 1.0 }).face('smug');
+  const momW = add('momW', MOTHERS[1], { at: [CX1 + 0.5, 0, D1 + 0.04], yaw: -Math.PI / 2, face: 'worried' });
+  momW.at(-2).lookAt([CX1 - 0.6, 1.3, D1], { dur: 80 });
+  const HANDS = SMELL + 0.75;
   for (const s of [s1, s2]) {
     s.at(HANDS).handsUp(1.2, { face: 'smug', high: 0.4 });
     s.at(HANDS - 0.4).lookAt([TBL[0] - 1.5, 1.7, TBL[2]], { dur: 1.6 }).face('smug');
@@ -214,7 +223,7 @@ export function buildHospital() {
   };
   const wisps = [s1, s2].flatMap((s, i) => [wisp(s.actor.sockets.handL, i * 2), wisp(s.actor.sockets.handR, i * 2 + 1)]);
   timed.push((t) => {
-    const k = ease((t - (W.cutopen - 0.3)) / 0.6) * (0.55 + 0.45 * ease((t - W.smell) / 0.5));
+    const k = ease((t - (W.cutopen - 0.3)) / 0.6) * (0.55 + 0.45 * ease((t - SMELL) / 0.5));
     for (const m of glowMats) m.opacity = 0.75 * k;
   });
 
@@ -229,36 +238,37 @@ export function buildHospital() {
     // down the corridor: wide on the two doors; in on WARD 1 (1 in 10); on to WARD 2 (fewer than 1 in 25); back a little
     { name: 'hospital: two maternity wards, side by side', from: CUT.s2, to: CUT.s3, in: 'cut', mood: HALL, shadow: 18, hazeD: 0.008, pace: 'push',
       T: [CUT.s2, W.wards + 0.3, W.ten, W.methods, CUT.s3],
-      pos: [[-0.6, 2.3, 6.0], [-0.48, 2.29, 4.8], [-0.34, 2.27, 3.4], [0.2, 2.22, -2.0], [0.23, 2.22, -2.3]],
+      pos: [[-0.6, 2.3, 6.0], [-0.48, 2.29, 4.8], [-0.34, 2.27, 3.4], [0.0, 2.25, 1.3], [0.0, 2.25, 1.1]], // stops short of the pair at WARD 1
       look: [[0.6, 1.5, -0.5], [0.72, 1.49, -1.7], [0.86, 1.47, -3.1], [1.4, 1.42, -8.5], [1.43, 1.42, -8.8]],
       fov: [44, 44, 42, 42, 42], focus: [8.2, 7.4, 6.9, 6.9, 6.9], K: 55, band: 0.04 },
     // the post-mortem room: the camera pushes in over the sheet to the three faces, then to Jakob as he clutches his hand
-    { name: 'hospital: Jakob is cut by a student\'s scalpel', from: CUT.s5, to: CUT.s6, in: 'cut', mood: ROOM, shadow: 12, hazeD: 0.008, pace: 'push',
-      T: [CUT.s5, W.cut, W.autopsy + 0.2, W.same2, CUT.s6],
-      pos: [[TBL[0] - 3.2, 2.9, TBL[2] - 0.2], [TBL[0] - 2.5, 2.75, TBL[2] - 0.05], [TBL[0] - 2.1, 2.55, TBL[2] - 0.1], [TBL[0] - 1.75, 2.35, TBL[2] - 0.15], [TBL[0] - 1.65, 2.32, TBL[2] - 0.15]],
+    { name: 'hospital: Jakob is cut by a student\'s scalpel', from: CUT.s5, to: CUT.s8, in: 'cut', mood: ROOM, shadow: 12, hazeD: 0.008, pace: 'push',
+      T: [CUT.s5, W.cut, W.autopsy + 0.2, W.same2, CUT.s8],
+      pos: [[TBL[0] - 3.4, 3.35, TBL[2] - 0.2], [TBL[0] - 2.75, 3.2, TBL[2] - 0.15], [TBL[0] - 2.6, 3.05, TBL[2] - 0.15], [TBL[0] - 2.5, 2.95, TBL[2] - 0.15], [TBL[0] - 2.45, 2.92, TBL[2] - 0.15]], // high, over the sheet, so the scalpel and the hands show
       look: [[TBL[0] + 0.9, 1.25, TBL[2] - 0.2], [TBL[0] + 0.9, 1.2, TBL[2] - 0.05], [TBL[0] + 1.0, 1.3, TBL[2] - 0.15], [TBL[0] + 1.0, 1.45, TBL[2] - 0.2], [TBL[0] + 1.0, 1.47, TBL[2] - 0.2]],
-      fov: [44, 42, 38, 36, 36], focusOn: [TBL[0] + 0.85, 1.4, TBL[2] - 0.15], K: 60, band: 0.05 },
+      fov: [48, 48, 46, 46, 46], focusOn: [TBL[0] + 0.85, 1.4, TBL[2] - 0.15], K: 60, band: 0.05 },
     // from the post-mortem room: the students at the table; they walk out of the door and straight across to WARD 1;
     // the camera follows to the door and lands on their glowing hands
     { name: 'hospital: they cut open the dead, then walked straight over to the mothers', from: CUT.s7, to: CUT.s7b, in: 'cut', mood: ROOM, shadow: 14, hazeD: 0.008, pace: 'push', foreground: true,
-      T: [CUT.s7, W.dead, W.examine, W.smell + 0.6, W.hands + 0.1, CUT.s7b],
+      T: [CUT.s7, W.dead, W.examine, HANDS - 0.15, W.hands + 0.1, CUT.s7b],
       pos: [[TBL[0] - 3.2, 2.9, TBL[2] - 0.1], [TBL[0] - 2.4, 2.7, TBL[2] - 0.1], [TBL[0] - 1.0, 1.9, TBL[2] - 0.05], [CX0 - 1.25, 1.75, DA - 0.05], [CX0 - 0.95, 1.72, DA - 0.05], [CX0 - 0.95, 1.72, DA - 0.05]],
       look: [[TBL[0] + 1.0, 1.25, TBL[2] - 0.1], [TBL[0] + 1.0, 1.3, TBL[2]], [CX1 - 0.4, 1.35, D1], [CX1 - 0.6, 1.4, D1], [CX1 - 0.6, 1.4, D1], [CX1 - 0.6, 1.4, D1]],
       fov: [40, 38, 36, 32, 30, 30], focus: [4.1, 3.4, 4.2, 3.4, 3.1, 3.1], K: 60, band: 0.05 },
   ];
   const labels = [
-    ['1 IN 10 DIED', { at: [CX1 - 0.3, 2.95, D1 + 0.6], from: W.ten, to: CUT.s3 - 0.05, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
-    ['UNDER 1 IN 25', { at: [CX1 - 0.3, 2.95, D2 + 0.6], from: W.twentyfive, to: CUT.s3 - 0.05, size: 0.05, icon: 'tick', rim: '#49d67c' }],
-    ['SAME FEVER', { at: [TBL[0] + 0.9, 2.15, TBL[2] - 0.5], from: W.same2 - 0.1, to: CUT.s6 - 0.05, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
+    ['1 IN 10 DIED', { at: [CX1 - 0.75, 2.5, D1 + 0.6], from: W.ten, to: CUT.s3 - 0.05, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
+    ['UNDER 1 IN 25', { at: [CX1 - 0.7, 2.55, D2 + 0.6], from: W.twentyfive, to: CUT.s3 - 0.05, size: 0.05, icon: 'tick', rim: '#49d67c' }],
+    ['SCALPEL', { at: [TBL[0] + 0.35, 1.55, TBL[2] + 0.35], from: W.students, to: W.autopsy, size: 0.045, icon: 'x', rim: '#ff6b5a' }],
+    ['SAME FEVER', { at: [TBL[0] + 0.9, 1.95, TBL[2] - 0.15], from: W.same2 - 0.1, to: CUT.s8 - 0.05, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
     ['DOCTORS', { at: [TBL[0] + 0.5, 2.2, TBL[2] - 0.2], from: W.doctors, to: W.dead + 0.3, size: 0.055 }],
-    ['ON THEIR HANDS', { at: [CX1 - 0.4, 2.35, D1], from: W.smell + 0.2, to: CUT.s7b - 0.05, size: 0.05, icon: 'dot', rim: '#7dff6a' }],
+    ['ON THEIR HANDS', { at: [CX1 - 0.5, 1.95, D1], from: HANDS - 0.1, to: CUT.s7b - 0.05, size: 0.05, icon: 'dot', rim: '#7dff6a' }],
   ];
 
   return {
     g, cast, shots, labels,
     update(t) {
-      const hall = between(t, CUT.s2, CUT.s3), jak = between(t, CUT.s5, CUT.s6), walk = between(t, CUT.s7, CUT.s7b);
-      const show = { stuA: hall, momA: hall, midA: hall, momB: hall, jakob: jak, stuJ: jak, semm: jak, prof: walk, s1: walk, s2: walk };
+      const hall = between(t, CUT.s2, CUT.s3), jak = between(t, CUT.s5, CUT.s8), walk = between(t, CUT.s7, CUT.s7b);
+      const show = { stuA: hall, momA: hall, midA: hall, momB: hall, jakob: jak, stuJ: jak, semm: jak, prof: walk, s1: walk, s2: walk, momW: walk };
       for (const ro of cast.roles) ro.actor.g.visible = !!show[ro.name];
       scalpel.visible = jak;
       for (const w of wisps) w.visible = walk;

@@ -128,6 +128,18 @@
         "db": -42,
         "edge": 0.02
       }
+    },
+    "el_bright2": {
+      "role": "2026-11-30: 'Factwist Storyteller Bright 2', a re-design of el_bright in the free ElevenLabs account the user signed in to (the original Bright lives only in the paid account). Same Voice Design description and settings; the closest of six previews to 041's Bright take (timbre distance 2.89, median 176 Hz against 203 Hz). Used for 046.",
+      "voice": "dYgy33S1ge7Kv5doLfYU",
+      "provider": "elevenlabs",
+      "model": "eleven_v4",
+      "max_wpm": 222,
+      "tighten": {
+        "keep": 0.06,
+        "db": -42,
+        "edge": 0.02
+      }
     }
   }
 }

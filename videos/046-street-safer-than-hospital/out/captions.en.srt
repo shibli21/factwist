@@ -1,95 +1,103 @@
 1
-00:00:00,000 --> 00:00:04,470
-In 1840s Vienna, pregnant women begged not to be sent to one hospital ward.
+00:00:00,000 --> 00:00:03,730
+Pregnant women gave birth in the street, rather than enter one hospital ward.
 
 2
-00:00:04,520 --> 00:00:07,450
-Some gave birth in the street instead, and they were safer.
+00:00:03,660 --> 00:00:06,110
+And in 1840s Vienna, the street was safer.
 
 3
-00:00:07,780 --> 00:00:11,770
+00:00:06,160 --> 00:00:09,850
 You see, Vienna's great hospital had two maternity wards, side by side.
 
 4
-00:00:11,820 --> 00:00:14,450
+00:00:09,800 --> 00:00:12,490
 In the first, about one mother in ten died of fever.
 
 5
-00:00:14,620 --> 00:00:16,950
+00:00:12,540 --> 00:00:15,190
 In the second, fewer than one in twenty-five.
 
 6
-00:00:16,700 --> 00:00:18,190
+00:00:14,940 --> 00:00:16,490
 Same hospital, same methods.
 
 7
-00:00:18,420 --> 00:00:20,990
+00:00:16,600 --> 00:00:19,310
 A young doctor, Ignaz Semmelweis, couldn't let it go.
 
 8
-00:00:21,120 --> 00:00:22,950
-And his strangest clue was the street.
+00:00:19,220 --> 00:00:21,170
+But his strangest clue was the street.
 
 9
-00:00:22,980 --> 00:00:26,150
+00:00:21,180 --> 00:00:24,250
 Mothers who gave birth on the way in almost never caught the fever.
 
 10
-00:00:25,900 --> 00:00:31,690
-Then his friend Jakob was cut by a student's scalpel during an autopsy, and died of the very same fever.
+00:00:24,260 --> 00:00:27,770
+But then his friend Jakob was nicked by a student's scalpel during an autopsy.
 
 11
-00:00:31,920 --> 00:00:32,970
-So here's the riddle.
+00:00:27,940 --> 00:00:29,850
+He died of the very same fever.
 
 12
-00:00:32,940 --> 00:00:35,410
-What did the first ward have, that the street didn't?
+00:00:29,600 --> 00:00:33,090
+So Semmelweis made every doctor scrub their hands in chlorine.
 
 13
-00:00:35,240 --> 00:00:35,750
-Doctors.
+00:00:33,220 --> 00:00:36,730
+In April 1847, eighteen mothers in a hundred had died.
 
 14
-00:00:35,700 --> 00:00:37,510
-The first ward trained medical students.
-
-15
-00:00:37,560 --> 00:00:43,090
-They cut open the dead, then walked straight over to examine mothers, with the smell of the dead still on their hands.
-
-16
-00:00:43,280 --> 00:00:45,990
-The second ward trained midwives, who never touched the dead.
-
-17
-00:00:46,180 --> 00:00:48,590
-So Semmelweis made every doctor scrub in chlorine.
-
-18
-00:00:48,860 --> 00:00:51,090
-In April, eighteen mothers in a hundred had died.
-
-19
-00:00:51,040 --> 00:00:52,170
+00:00:36,680 --> 00:00:38,010
 By July, about one.
 
-20
-00:00:52,160 --> 00:00:55,010
-The next spring, a whole month passed with no deaths at all.
-
-21
-00:00:54,760 --> 00:00:56,190
+15
+00:00:37,980 --> 00:00:39,330
 The doctors were insulted.
 
+16
+00:00:39,460 --> 00:00:40,810
+One professor scoffed.
+
+17
+00:00:40,660 --> 00:00:43,410
+"A doctor's hands can't kill." So here's the riddle.
+
+18
+00:00:43,420 --> 00:00:45,710
+What did the first ward have, that the street didn't?
+
+19
+00:00:45,540 --> 00:00:46,070
+Doctors.
+
+20
+00:00:46,160 --> 00:00:48,870
+Every morning, its medical students cut open the dead.
+
+21
+00:00:48,860 --> 00:00:52,810
+Then they walked straight over to examine mothers, with the dead still on their hands.
+
 22
-00:00:56,500 --> 00:00:58,330
-They mocked him, and Vienna let him go.
+00:00:52,920 --> 00:00:55,810
+The second ward trained midwives, who never touched the dead.
 
 23
-00:00:58,380 --> 00:01:01,430
-Today, every doctor in the world starts with the thing they laughed at.
+00:00:55,800 --> 00:00:57,670
+They mocked him, and Vienna let him go.
 
 24
-00:01:01,280 --> 00:01:02,190
+00:00:57,420 --> 00:01:00,450
+Today, every doctor starts with the thing they laughed at.
+
+25
+00:01:00,340 --> 00:01:01,390
 Washing their hands.
+
+26
+00:01:01,420 --> 00:01:03,610
+Before that, a mother was safer in the street.

@@ -94,7 +94,7 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 - 011 to 015 are narrated with the Gemini voice Puck, not Alex (user's choice on 2026-11-25, when ElevenLabs had no credits).
 - `videos/003-elevator-rope/`: The Man Who Cut His Own Elevator Rope.
 - `videos/004-chat-moss/`: The Railway That Floats on a Swamp.
-- `videos/046-street-safer-than-hospital/`: Why the Street Was Safer Than the Hospital (62.6 s), the channel's first riddle video (Semmelweis, Vienna, 1846 to 1849); made 2026-11-29 from a riddle research round, not from this list.
+- `videos/046-street-safer-than-hospital/`: Why the Street Was Safer Than the Hospital (62.6 s), the channel's first riddle video (Semmelweis, Vienna, 1846 to 1849); made 2026-11-29 from a riddle research round, not from this list. Rewritten 2026-11-29/30 to pass `writing-shorts-scripts` and loop (63.7 s), narrated with ElevenLabs "Bright 2" (`el_bright2`, a re-design of 041's Bright in the free account), three QA rounds (`qa/report.md`).
 
 ## Remade and made on 2026-11-26/27 (all in the Glossy Toy look of 005)
 - 001 to 004 and 006 to 015 were rebuilt from scratch in 005's style, each with its `voiceover.v2.txt` script (now `voiceover.txt`) narrated in the Fenrir style. 005 was retimed to its v2 script and Fenrir narration, with one flight per place.
@@ -109,7 +109,7 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 | 020-brick-beat-alcohol-ban | 20 | The grape brick that beat Prohibition |
 | 021-dissolved-nobel-medals | 26 | The Nobel medals hidden in acid |
 | 022-rocket-sled-seat-belts | 27 | The doctor who rode a rocket sled |
-| 023-memorised-a-game-show | 28 | The man who memorised a game show (scheduled 2026-11-29, then deleted before going public; to be edited and uploaded again) |
+| 023-memorised-a-game-show | 28 | The man who memorised a game show (published 2026-11-30, https://youtube.com/shorts/qxMRlXaN31g) |
 | 024-boat-gatecrashed-navy | 29 | The little boat faster than the navy |
 | 025-polka-jammed-mines | 30 | The polka that jammed the mines |
 | 026-pilots-cant-trust-ears | 31 | Why pilots can't trust their ears |
@@ -136,7 +136,7 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 | 042-falling-cat-broke-physics | 47 | The falling cat that baffled physicists |
 | 043-fining-late-parents | 48 | Why fining late parents made them later |
 | 044-flame-into-explosive-gas | 49 | The lamp that faced explosive gas |
-| 045-tunnel-copied-from-worm | 50 | The tunnel copied from a shipworm |
+| 045-tunnel-copied-from-worm | 50 | The tunnel copied from a shipworm (looping rewrite; made 2026-12-01, ElevenLabs Bright 2 voice; published 2026-12-01, youtube.com/shorts/1O5fuHnUYcw) |
 
 Backlog scripts not used yet (20, each with `voiceover.txt` of 205 to 229 words and a `breakdown.md`): 01, 02, 03, 05, 06, 07, 09, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25. Re-check their facts on the web before narrating (the checks of 016 to 030 and 031 to 045 corrected 20 of 30 scripts).
 

@@ -1,0 +1,140 @@
+{
+  "video": "045-tunnel-copied-from-worm",
+  "round": 3,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 73,
+  "attempt": 1,
+  "audio_notes": "Narration is crisp, lively, and matches script.md word for word. Suspense music bed stays audible under the voice, builds at the flood and reveal, and loops cleanly. SFX (pickaxe, water, laugh, swishes, train, rasp) are well-balanced at -14.2 LUFS.",
+  "flights": [
+    {
+      "enhancements": [],
+      "flight": "s1",
+      "note": "Strong hook, clear worm reveal on 'worm', and r2-1 framing fix holds Brunel and THE THAMES cleanly to the cut.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a faint dust puff on each pickaxe strike at 7.5-8.5 s to sell the impact.",
+        "Keep the miner's feet grounded on the driftway planks during the 10.1 s run."
+      ],
+      "flight": "s2",
+      "note": "Clear cutaway of the 1807 driftway flooding twice and craning up to the river and ship above, with minor slide/pan on the crane.",
+      "scene_prompt": "Start inside the timber-lined 1807 driftway (6.83 s) with a miner in brown cap and suspenders striking the dirt face with a pickaxe (1807 pill top-left). At 9.0 s, two water jets burst through the ceiling and wall as the miner drops his pick and scrambles back (FLOODED TWICE pill, then ABANDONED pill). Pull smoothly back and crane straight up without lateral swing through the orange-brown soil and grey gravel layers (SOFT GROUND pill at 11.5 s) up into the green-grey Thames water with reeds and a brig's hull overhead (THE RIVER ABOVE pill at 12.5 s). Keep pickaxe hits at 7.5-8.5 s and rushing water SFX at 9.0-11.0 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s3",
+      "note": "Crisp close-up on the shipworm's shells, great comic timing from the dock worker, and clean whip pan into s4.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s4",
+      "note": "Dynamic 1825 shield work, dramatic 1828 flood jets with fleeing miners, and clean single white flash at 31.3 s.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s5",
+      "note": "Grey quay, WORKS STOPPED sign, and dock worker's smug shrug land cleanly on the beat.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s6",
+      "note": "Clear 1834 restart with Brunel holding the Treasury loan scroll while miners resume digging in the shield cells.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s7",
+      "note": "Warm gas-lit 1843 brick arch with three period visitors walking cheerfully toward the camera.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s8",
+      "note": "Modern white-and-yellow train rushing toward camera with headlights and green signal reads cleanly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Lower the SPLIT INTO CELLS and HOLDS BACK THE GROUND pill anchors so both pills remain 100% inside the frame.",
+        "Add subtle glowing force arrows pressing against the iron shield face on 'held back the ground' (53.5-55.0 s)."
+      ],
+      "flight": "s9",
+      "note": "Good worm-to-shield comparison and brick lining, but SPLIT INTO CELLS and HOLDS BACK THE GROUND pills are clipped at the top edge.",
+      "scene_prompt": "Start at 45.33 s on a tight close-up of the cut-open wooden timber with the shipworm inside, its white shell head rasping wood with sawdust flecks (HARD SHELL pill in upper-right at 47.5 s, rasping SFX). On 'Brunel built that head in iron' (48.7 s), glide smoothly right along the cutaway model from the timber to the brick tunnel and the blue-grey cast-iron shield divided into cells (IRON SHIELD pill at 50.0 s). Place the SPLIT INTO CELLS pill (51.5-53.5 s) and HOLDS BACK THE GROUND pill (54.0-55.5 s) at mid-upper height well below the top frame edge so they never clip. Show miners digging inside the cells while the shield steps forward (55.0 s, mechanical creak SFX) and two bricklayers on the foreground ledge gesture as new brick rings appear behind the shield (BRICK LINING pill at 57.0 s).",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add the dockworker standing at the far right edge, cap in hand, if permitted by the loop-match check."
+      ],
+      "flight": "back",
+      "note": "Matches frame 0 cleanly for the echo loop, though the planned dockworker detail at the right edge remains omitted.",
+      "scene_prompt": "Medium close-up on the golden-lit riverside quay matching frame 0 (58.69-60.70 s): Brunel in his top hat and navy coat holds the worm-bored timber at his chest with the Thames and brigs behind. The shipworm pokes out of its hole on 'worm' (59.5 s) and withdraws by 60.6 s as Brunel smiles smugly. Optionally place the dockworker at the far right edge with his cap in hand.",
+      "score": 4
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s7",
+      "idea": "Add a subtle warm flicker to the gas lanterns along the 1843 brick arch for extra period atmosphere."
+    },
+    {
+      "flight": "s9",
+      "idea": "Add faint glowing ground-pressure arrows pushing against the outer face of the iron shield on 'held back the ground' (53.5-55.0 s) to visualize the opposing force."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r3-1",
+      "category": "labels",
+      "end_s": 55.5,
+      "fix": "Lower the 3D world Y-anchors of the SPLIT INTO CELLS pill (51.5-53.5 s) and HOLDS BACK THE GROUND pill (54.0-55.5 s) in s9 by about 1.2 m (or clamp them inside the top safe margin) so the entire pill sits cleanly below the top edge of the frame.",
+      "flight": "s9",
+      "problem": "The SPLIT INTO CELLS (51.5-53.5 s) and HOLDS BACK THE GROUND (54.0-55.5 s) pill labels are clipped at the top edge of the frame, leaving only the bottom letters visible.",
+      "severity": "medium",
+      "time_s": 51.5
+    },
+    {
+      "id": "r3-2",
+      "category": "story",
+      "end_s": 60.7,
+      "fix": "Either add the dockworker standing at the right edge, cap in hand, in back (58.69-60.70 s) as planned, or confirm the loop-match override if keeping frame 0 identical.",
+      "flight": "back",
+      "previous_id": "r2-2",
+      "problem": "The planned one changed detail for the loop (the dockworker standing at the right edge, cap in hand) is missing from back.",
+      "severity": "low",
+      "time_s": 59
+    }
+  ],
+  "previous": [
+    {
+      "id": "r2-1",
+      "note": "Brunel and THE THAMES pill stay well-framed until the hard cut to s2 at 6.83 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-2",
+      "note": "The dockworker at the right edge is still absent in back (intentionally omitted by the fixer for loopcheck).",
+      "status": "still"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "An engineer copied a worm to tunnel under the River Thames.",
+    "last_sentence_heard": "And it all started with a worm.",
+    "sheet1_top_left_tile": "00:00:00.000 s1: Medium close-up of Brunel in a black top hat and navy coat holding a worm-bored wooden timber at his chest, cobblestone quay, grey-blue Thames water and a sailing ship behind, caption 'An engineer' at 69% down."
+  },
+  "summary": "Strong, clear, well-paced video with accurate narration, good audio mix, and r2-1 fixed. One medium label clipping issue in s9 (SPLIT INTO CELLS and HOLDS BACK THE GROUND clipped at the top edge) and r2-2 still open.",
+  "verdict": "fix"
+}

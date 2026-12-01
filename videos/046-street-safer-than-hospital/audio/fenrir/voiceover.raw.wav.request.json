@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-11-29T17:35:07.868Z",
+  "request_id": "76ea544c-58c7-4b28-b778-b048d3b85e9e",
+  "text_sha256": "b2c86dc4f0a264298459f648feb390d4b9f3107da1e48b2c67432be78663e506",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY_1",
+      "fp": "d219f2e34f2c",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY_1",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 361,
+    "candidatesTokenCount": 1898,
+    "totalTokenCount": 2259,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 361
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1898
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\046-street-safer-than-hospital\\audio\\voiceover.raw.native.wav",
+  "output": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\046-street-safer-than-hospital\\audio\\voiceover.raw.wav",
+  "sha256": "59ca05298e21be1ee9ab380e62a959e31428549fb291b02ed8e535f5a4e7b1b6"
+}

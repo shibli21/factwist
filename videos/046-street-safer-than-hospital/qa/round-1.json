@@ -1,0 +1,300 @@
+{
+  "video": "046-street-safer-than-hospital",
+  "round": 1,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 123,
+  "attempt": 1,
+  "audio_notes": "Narration is clear at -14.3 LUFS with a steady suspense bed, but the stand-in voice says 'stopped' instead of 'scoffed' at 39.6 s, and Jakob's scalpel nick at 26.5 s lacks a sharp metallic SFX.",
+  "flights": [
+    {
+      "enhancements": [
+        "Slide the older woman 0.4 m left so her full face stays inside the right border.",
+        "Add a subtle warm breath-mist or lantern flicker and a gentle newborn cry SFX at 1.0 s."
+      ],
+      "flight": "s1",
+      "note": "Strong hook framing the mother on the handcart and gate behind, but the older woman on the right is clipped in half.",
+      "scene_prompt": "Dusk cobblestone street outside Vienna General Hospital's iron gate, lit by a warm gas streetlamp. Camera starts on a medium shot of a mother in a dark cardigan and polka-dot dress holding a swaddled newborn on a wooden handcart in the foreground, with an older woman standing 0.4 m closer to center-right so her full face is inside the frame. Behind them in mid-ground, a worried pregnant woman begs a uniformed porter at the open gate. Slow push in (`pace: 'push'`) from 0.00 to 6.46 s, landing closer on the mother as she looks down with a relieved smile on 'the street was safer'. Pop `VIENNA, 1840s` top-center at 4.5 s and `SAFER` above her at 5.6 s. Gentle street ambience and soft baby cooing.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Anchor `1 IN 10 DIED` and `UNDER 1 IN 25` to camera-safe top-center positions so neither clips during the push.",
+        "Stage the Ward 2 midwife and mother facing 3/4 toward the camera on 'Same hospital, same methods.' instead of showing the back of a head."
+      ],
+      "flight": "s2",
+      "note": "`1 IN 10 DIED` pill clips off the top-right edge, foreground faces clip at 14 s, and the final 2 seconds show the back of a woman's head.",
+      "scene_prompt": "Bright cream-and-sage hospital corridor with arched ribs and hanging brass lamps. Camera pushes smoothly down the center aisle from 6.46 to 17.11 s (`pace: 'push'`). In the foreground-mid, a doctor in a brown suit escorts a worried pregnant woman toward the right doorway labeled `WARD 1`, stepping slightly aside at 12.5 s so the camera glides past without clipping their faces. Pop `1 IN 10 DIED` safely inside the upper-right frame at 11.8 s. Ahead by the green filing cabinet (`WARD 2`), a midwife in blue polka dots and a mother stand turned 3/4 toward the camera so both faces are visible on 'Same hospital, same methods.' at 15.5-17.0 s, with `UNDER 1 IN 25` centered above them. Quiet corridor footsteps and distant ward murmur.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Raise Semmelweis's head angle by 15 degrees at 17.2 s so his worried eyes and brow are visible from the start of the flight."
+      ],
+      "flight": "s3",
+      "note": "Clear 1846 lectern beat, though Semmelweis's head is bowed too low for the first second.",
+      "scene_prompt": "Ward 1 interior, 1846: rows of neat iron hospital beds with folded white sheets, warm pendant lamps overhead. Camera pushes toward Semmelweis standing behind a dark wood lectern in the center aisle from 17.11 to 19.69 s (`pace: 'push'`). Pop `1846` pill top-right at 17.3 s. Semmelweis starts looking down at the open register with his face angled 15 degrees higher so his worried eyes show immediately, then snaps his head up with determined narrowed brows on 'couldn't let it go' at 18.5 s before whipping right into the street. Page-turn rustle and tense low strings.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Keep the street mother turned 3/4 toward Semmelweis and the camera throughout so she never shows the back of her head.",
+        "Give the three background top-hat gentlemen subtle head turns and murmuring reactions."
+      ],
+      "flight": "s4",
+      "note": "Clear daylight street clue, though the mother briefly turns the back of her head and background onlookers are frozen.",
+      "scene_prompt": "Daylight cobblestone street outside the hospital wall. Whip pan lands at 19.69 s on Semmelweis walking up from the left to a smiling mother seated on a wooden handcart on the right, holding a healthy newborn. Keep the mother turned 3/4 toward Semmelweis and the camera the entire flight (no back-of-head turn at 22 s). Three gentlemen in top hats stand in the mid-background, turning their heads subtly to watch. Slow push in (`pace: 'push'`) until 24.77 s, popping `NO FEVER` above the mother at 23.4 s. Whip-pan swish at 19.69 s and daytime street chatter.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Put a gleaming silver scalpel in the student's right hand that visibly nicks Jakob's left hand at 26.5 s with a crisp metallic/gasp SFX.",
+        "Widen FOV to 48 and stop the push earlier so Semmelweis and the student remain fully inside the left and right edges."
+      ],
+      "flight": "s5",
+      "note": "No scalpel is visible on the nick, flanking faces are clipped in half, `SAME FEVER` pill clips top-left, and scalpel SFX is missing.",
+      "scene_prompt": "Post-mortem room with a white-sheeted table across the foreground and a Ward 1 doorway in the background. Frame at FOV 48 so Semmelweis (left), Jakob in round glasses (center), and a medical student (right) all stay fully inside the frame from 24.77 to 30.28 s (`pace: 'push'`, stopping at medium close-up). At 26.2 s, the student's silver scalpel visibly slips and nicks Jakob's hand; Jakob jerks back, clutches his bleeding hand, and sweats profusely as he slumps on 'He died of the very same fever.' Pop `SAME FEVER` centered above Jakob at 29.3 s, well clear of the top-left border. Add a sharp metallic scalpel nick and quick intake of breath at 26.5 s.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Re-record 'scoffed' cleanly at 39.6 s so narration matches the caption.",
+        "Add animated reactions from mothers and doctors along the beds during the 34-38 s aisle push, and frame `JULY: ABOUT 1` lower from the top edge."
+      ],
+      "flight": "s8",
+      "note": "Narration says 'stopped' for 'scoffed', Semmelweis clips left at 33 s, `JULY: ABOUT 1` clips top edge, and the 4 s aisle push is dull.",
+      "scene_prompt": "Ward 1, 1847: red carpet aisle lined with beds. From 30.28 to 33.4 s, frame Semmelweis (left, fully inside border) directing a doctor to scrub in a ceramic basin on a `WASH HANDS` table beside a green `CHLORINE` bottle (`CHLORINE` pill above basin). From 33.4 to 38.2 s, push briskly down the aisle as mothers sit up holding healthy babies and wave, while `APRIL: 18 IN 100 DIED` swaps to `JULY: ABOUT 1` (anchored 12% below the top edge). Land at 38.2 s on two stern grey-haired professors; at 39.5 s the left professor raises his clean hands and scoffs 'A doctor's hands can't kill.' (clean narration saying 'scoffed') before a crash-push between them at 41.5 s. Water splashing and murmured protests.",
+      "score": 3
+    },
+    {
+      "enhancements": [],
+      "flight": "s6",
+      "note": "Clean, atmospheric riddle stage with readable `WARD 1` and `STREET` dioramas and strong gold question mark.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Pull back and angle the final beat at 50-51.5 s inside Ward 1 so mothers in beds are visible behind the students as they examine them.",
+        "Anchor `ON THEIR HANDS` centered above the two students, clear of the top-left edge."
+      ],
+      "flight": "s7",
+      "note": "Students show the backs of their heads for 1.5 s, no mothers are visible when they examine them, and `ON THEIR HANDS` clips top-left.",
+      "scene_prompt": "Start at 45.15 s in the post-mortem room (`DOCTORS` pill above two students in brown and purple vests); bright green particles glow on their hands as they dissect over the white sheet. At 48.0 s, track alongside them at a 3/4 front-side angle rather than directly behind their heads as they walk through the `WARD 1` doorway into the bright maternity ward. By 50.0 s, frame them in the foreground beside a Ward 1 bed with a worried mother visible behind them as they raise their glowing green hands toward the camera, popping `ON THEIR HANDS` centered cleanly at 50.3 s. Sharp cut at 51.55 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Start the midwife inside the left margin facing 3/4 forward so her expression is visible from frame 1 of the flight.",
+        "Lower the `NEVER TOUCHED THE DEAD` pill 10% so it never touches the top edge."
+      ],
+      "flight": "s7b",
+      "note": "Midwife is clipped on the left edge facing away for the first 1.2 s, and `NEVER TOUCHED THE DEAD` clips the top edge.",
+      "scene_prompt": "Ward 2, bright and calm with red carpet and tidy beds. Cut in at 51.55 s on a smiling midwife in a blue polka-dot dress already inside the left-third of the frame, facing 3/4 toward the camera as she walks beside a mother's bed (`MIDWIVES` pill above her at 52.0 s). Keep a smooth push (`pace: 'push'`) until 54.05 s, popping `NEVER TOUCHED THE DEAD` 12% below the top edge at 52.8 s while she gestures toward the clean ward. Warm chime and soft footsteps.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Widen framing slightly so both laughing professors in top hats stay completely inside the left and right borders."
+      ],
+      "flight": "s9",
+      "note": "Both mocking professors are clipped on the left and right frame edges.",
+      "scene_prompt": "Grey, overcast street outside the hospital gate, 1849. Cut in at 54.05 s with FOV 48: Semmelweis walks slowly out of the dark archway carrying a leather suitcase (`1849` pill above him), head bowed. Flanking him on left and right—positioned 0.3 m closer to center so their top hats and faces are completely unclipped—two professors point and laugh mockingly. White flash transition at 55.56 s. Cold wind and mocking laughter SFX.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Lower or angle the scrub sink faucet so it sits below the surgeon's chin, leaving her face completely unobstructed.",
+        "Anchor `WASHING HANDS` centered above her head, clear of the top-right edge."
+      ],
+      "flight": "s10",
+      "note": "The sink faucet blocks the surgeon's face/mouth for the entire shot, and `WASHING HANDS` clips off the top-right edge.",
+      "scene_prompt": "Bright modern hospital scrub room. White flash lands at 55.56 s on a surgeon in teal scrubs with a high bun washing her hands at a stainless steel sink (`TODAY` pill top-left). Position the camera slightly higher and angle the faucet spout lower so the tap and water stream stay below her chin, keeping her focused eyes and relieved smile completely unobstructed from 55.6 to 59.15 s. Push gently in (`pace: 'push'`) and pop `WASHING HANDS` centered above her head at 57.6 s, well clear of the top-right border. Crisp running water and soap-lather SFX.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Shift the older woman 0.4 m left to match `s1` so her face is not clipped on the right border."
+      ],
+      "flight": "back",
+      "note": "Smooth loop back into frame 0, inheriting `s1`'s right-edge clipping of the older woman.",
+      "scene_prompt": "Match `s1`'s dusk cobblestone street outside the hospital gate, with the older woman shifted 0.4 m left so her full face is inside the right border. Cut in at 59.15 s from slightly wider than frame 0 and glide smoothly (`loopBack`) into the exact pose of frame 0 by 61.43 s as the mother cradles her newborn on the handcart. Seamlessly continue street ambience and music bed into frame 0.",
+      "score": 4
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s6",
+      "idea": "Add a faint pulsing spotlight rim on each diorama pedestal as its label (`WARD 1`, `STREET`) pops in."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r1-1",
+      "category": "narration",
+      "end_s": 40,
+      "fix": "Swap in the ElevenLabs Bright voiceover or re-record 39.26-40.0 s so the narrator clearly says 'One professor scoffed' to match the caption 'scoffed.'.",
+      "flight": "s8",
+      "problem": "At 39.6 s the narrator says 'One professor stopped' instead of 'One professor scoffed', contradicting the on-screen caption 'scoffed.'.",
+      "severity": "high",
+      "time_s": 39.6
+    },
+    {
+      "id": "r1-2",
+      "category": "labels",
+      "end_s": 16.8,
+      "fix": "Re-anchor the `1 IN 10 DIED` pill in screen-safe top-right space (or lower its 3D anchor by 0.4 m) from 11.8 to 16.8 s so the entire pill stays inside the frame as the camera pushes past Ward 1.",
+      "flight": "s2",
+      "problem": "The `1 IN 10 DIED` pill is clipped in half at the top-right edge of the frame from 13.5 to 16.5 s.",
+      "severity": "high",
+      "time_s": 13.5
+    },
+    {
+      "id": "r1-3",
+      "category": "story",
+      "end_s": 27.5,
+      "fix": "Place a gleaming silver scalpel in the student's right hand and animate it slipping onto Jakob's left hand at 26.2-26.6 s so the viewer sees the nick.",
+      "flight": "s5",
+      "problem": "No scalpel is visible in the student's hand or on the table when the narrator says 'nicked by a student's scalpel', making the injury beat unclear.",
+      "severity": "high",
+      "time_s": 26.5
+    },
+    {
+      "id": "r1-4",
+      "category": "picture",
+      "end_s": 59,
+      "fix": "Raise the camera 0.25 m and lower the scrub sink faucet spout by 0.2 m in `s10` (55.56-59.15 s) so the tap sits below the surgeon's chin and never blocks her face.",
+      "flight": "s10",
+      "problem": "The stainless steel faucet spout cuts directly across the surgeon's nose and mouth for the entire shot, obstructing her face.",
+      "severity": "high",
+      "time_s": 56
+    },
+    {
+      "id": "r1-5",
+      "category": "picture",
+      "end_s": 6.46,
+      "fix": "Move the older woman on the right 0.4 m left in `s1` (0.00-6.46 s) and `back` (59.15-61.43 s) so her full face stays inside the right edge.",
+      "flight": "s1",
+      "problem": "The older woman on the right edge has half her head and face clipped by the right border throughout the flight.",
+      "severity": "medium",
+      "time_s": 0
+    },
+    {
+      "id": "r1-6",
+      "category": "picture",
+      "end_s": 17.1,
+      "fix": "Step the brown-suit doctor and worried mother slightly aside at 12.5 s so their heads do not clip at the bottom edge, and turn the Ward 2 mother 3/4 toward the camera from 15.0 to 17.1 s instead of showing the back of her head.",
+      "flight": "s2",
+      "problem": "Foreground faces clip off the bottom edge at 14.0-14.5 s, and from 15.0 to 17.0 s the Ward 2 mother shows only the back of her head.",
+      "severity": "medium",
+      "time_s": 14
+    },
+    {
+      "id": "r1-7",
+      "category": "picture",
+      "end_s": 30.28,
+      "fix": "Widen `s5` to FOV 48 and stop the push earlier at 26.5 s so Semmelweis and the student stay inside the frame, and move the `SAME FEVER` pill anchor 0.35 m right and 0.25 m down at 29.3 s.",
+      "flight": "s5",
+      "problem": "Pushing in on Jakob clips both Semmelweis's face (left) and the student's face (right) in half from 26.5 to 30.0 s, and the `SAME FEVER` pill clips off the top-left edge at 29.5 s.",
+      "severity": "medium",
+      "time_s": 26.5
+    },
+    {
+      "id": "r1-8",
+      "category": "sfx",
+      "end_s": 27,
+      "fix": "Add a sharp metallic scalpel clink and quick gasp SFX at 26.5 s when Jakob is nicked.",
+      "flight": "s5",
+      "problem": "Missing scalpel nick and gasp sound effect at 26.5 s when Jakob is cut.",
+      "severity": "medium",
+      "time_s": 26.5
+    },
+    {
+      "id": "r1-9",
+      "category": "picture",
+      "end_s": 38.2,
+      "fix": "Shift Semmelweis 0.3 m right at 30.3-33.4 s so his face is unclipped, and lower the `JULY: ABOUT 1` pill anchor 12% below the top edge from 37.0 to 38.2 s.",
+      "flight": "s8",
+      "problem": "Semmelweis's face is clipped in half on the left edge at 33.0 s, and the `JULY: ABOUT 1` pill clips at the top edge at 37.5-38.0 s.",
+      "severity": "medium",
+      "time_s": 33
+    },
+    {
+      "id": "r1-10",
+      "category": "camera",
+      "end_s": 38.2,
+      "fix": "Animate mothers sitting up with babies along the Ward 1 beds and speed up the aisle push between 33.5 and 38.0 s so the two professors grow into frame sooner.",
+      "flight": "s8",
+      "problem": "From 34.0 to 38.0 s the camera pushes down the aisle for 4 seconds with static background characters and nothing new in view besides two swapping pills.",
+      "severity": "medium",
+      "time_s": 34
+    },
+    {
+      "id": "r1-11",
+      "category": "picture",
+      "end_s": 51.5,
+      "fix": "Track the students at a 3/4 front-side angle from 48.0 to 50.0 s, frame a Ward 1 bed with a mother behind them at 50.3 s, and center `ON THEIR HANDS` inside the top margin.",
+      "flight": "s7",
+      "problem": "Both students show the backs of their heads for 1.5 s (48.5-50.0 s), no mothers are visible when they arrive to examine them, and `ON THEIR HANDS` clips at the top-left at 51.0 s.",
+      "severity": "medium",
+      "time_s": 48.5
+    },
+    {
+      "id": "r1-12",
+      "category": "picture",
+      "end_s": 53.8,
+      "fix": "Place the midwife 0.4 m further right facing 3/4 forward at 51.55 s, and lower the `NEVER TOUCHED THE DEAD` pill 10% below the top edge at 52.8-53.8 s.",
+      "flight": "s7b",
+      "problem": "The midwife is clipped on the left edge facing away for the first 1.2 s, and `NEVER TOUCHED THE DEAD` clips at the top edge at 53.0-53.5 s.",
+      "severity": "medium",
+      "time_s": 51.8
+    },
+    {
+      "id": "r1-13",
+      "category": "picture",
+      "end_s": 55.56,
+      "fix": "Widen `s9` to FOV 48 or move both laughing professors 0.3 m inward toward Semmelweis so their hats and faces stay inside the frame.",
+      "flight": "s9",
+      "problem": "Both mocking professors on the left and right edges have their hats and faces clipped by the frame borders throughout `s9`.",
+      "severity": "medium",
+      "time_s": 54.5
+    },
+    {
+      "id": "r1-14",
+      "category": "labels",
+      "end_s": 59,
+      "fix": "Center the `WASHING HANDS` pill above the surgeon's head at 57.6-59.0 s so it does not clip off the top-right edge.",
+      "flight": "s10",
+      "problem": "The `WASHING HANDS` pill is clipped off the top-right edge of the frame at 58.0-58.5 s.",
+      "severity": "medium",
+      "time_s": 58
+    },
+    {
+      "id": "r1-15",
+      "category": "acting",
+      "end_s": 23,
+      "fix": "Keep the street mother turned 3/4 toward Semmelweis and the camera from 21.8 to 23.2 s so she never shows the back of her head.",
+      "flight": "s4",
+      "problem": "The mother on the street handcart turns the back of her head to the camera from 22.0 to 23.0 s.",
+      "severity": "low",
+      "time_s": 22
+    },
+    {
+      "id": "r1-16",
+      "category": "acting",
+      "end_s": 18.3,
+      "fix": "Raise Semmelweis's initial head tilt by 15 degrees from 17.1 to 18.3 s so his eyes and brow are visible behind the lectern.",
+      "flight": "s3",
+      "problem": "Semmelweis's head is bowed so low from 17.1 to 18.2 s that only the top of his head is visible behind the lectern.",
+      "severity": "low",
+      "time_s": 17.5
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "Pregnant women gave birth in the street, rather than enter one hospital ward.",
+    "last_sentence_heard": "Before that, a mother was safer in the street.",
+    "sheet1_top_left_tile": "00:00:00.000 s1: a mother in a dark cardigan and polka-dot dress holding a swaddled baby on a wooden handcart under a warm streetlamp, with a clipped older woman on the right and a pregnant woman begging a porter at the hospital gate behind; caption 'Pregnant women gave'."
+  },
+  "summary": "Strong riddle structure and seamless loop, but needs fixes for a narration slip ('stopped' for 'scoffed'), a missing scalpel on Jakob's nick, the sink faucet blocking the surgeon's face, and several clipped faces and pill labels.",
+  "verdict": "fix"
+}

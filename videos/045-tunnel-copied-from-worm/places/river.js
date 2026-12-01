@@ -1,8 +1,12 @@
 // 045 place: the RIVERSIDE at Rotherhithe, on the Thames. A paved quay with bollards, casks and a hand crane, brick
 // warehouses behind, the river with moored brigs, the far bank (Wapping) across the water. Three spots, three visits:
-//   HOOK  x = 0     flight 1 (CUT.s1)  Brunel looks at a worm-bored timber, then points out over the river (1820s)
-//   TALK  x = -36   flight 3 (CUT.s3)  he shows the holes and the shipworm; an onlooker laughs at him
-//   SHAFT x = 44    flight 5 (CUT.s5)  years later, overcast: the works are shut; the onlooker strolls past and shrugs
+//   HOOK  x = 0     flight 1 (CUT.s1)  Brunel holds a worm-bored timber (the worm noses out on "worm"), then points out
+//                                      over the river (1820s)
+//   TALK  x = -36   flight 3 (CUT.s3)  years before: he shows the holes and the shipworm's two shells; a dock worker laughs
+//   SHAFT x = 44    flight 5 (CUT.s5)  overcast: the works are shut for years; the dock worker shrugs, "Told you."
+//   loop  x = 0     CUT.back           the video loops (timing.json "loop": true): the last line cuts back to the hook and
+//                                      flies into flight 1's first pose (loopBack); the place plays at t - LENGTH, its
+//                                      state just before frame 0 (the worm inside its hole, Brunel smug at us)
 // Space: the river is at z < -2 (water at y = 0), the quay top at y = 1.6. Everything is a pure function of t.
 import * as THREE from 'three';
 import { paint, matte, mapped, brass, iron, glow } from '@kit/toy/mat.js';
@@ -11,7 +15,8 @@ import { MOOD, sunAt } from '@kit/toy/env.js';
 import { puffs, smoke } from '@kit/toy/fx.js';
 import { makeSea, bob } from '@kit/toy/water.js';
 import { makeCast, makeStickman, ease } from '@kit/actor';
-import { BRUNEL, ONLOOKER, MINERS, brickTex, pavingTex, boredTimber, brig, warehouse, bollard, barrel, ropeCoil, derrick } from '../props.js';
+import { loopBack } from '@kit/stage/flight.js';
+import { BRUNEL, DOCKER, MINERS, brickTex, pavingTex, boredTimber, brig, warehouse, bollard, barrel, ropeCoil, derrick } from '../props.js';
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
@@ -138,87 +143,92 @@ export function buildRiver() {
   const B1 = [0, Q, 1.2], B1Y = 1.0;
   const brunel = add('brunel', BRUNEL, { at: B1, yaw: B1Y, face: 'think' });
   const tim1 = boredTimber();
+  tim1.userData.floats = true; // held in his hands
   g.add(tim1);
   const fwd = (yaw, d) => [Math.sin(yaw) * d, Math.cos(yaw) * d];
   // the timber in front of his chest, then lowered to his side when he points
   const tim1At = (t) => {
-    const low = ease((t - 2.55) / 0.5), [fx, fz] = fwd(B1Y, 0.4 - 0.16 * low), [sx, sz] = fwd(B1Y - Math.PI / 2, 0.14 + 0.06 * low);
+    const low = ease((t - (W.wanted - 0.55)) / 0.5), [fx, fz] = fwd(B1Y, 0.4 - 0.16 * low), [sx, sz] = fwd(B1Y - Math.PI / 2, 0.14 + 0.06 * low);
     return [B1[0] + fx + sx, Q + 0.88 - 0.16 * low, B1[2] + fz + sz];
   };
-  const tipL = (t) => { const p = tim1At(t), [sx, sz] = fwd(B1Y + Math.PI / 2, 0.2); return [p[0] + sx, p[1], p[2] + sz]; };
-  const tipR = (t) => { const p = tim1At(t), [sx, sz] = fwd(B1Y - Math.PI / 2, 0.2); return [p[0] + sx, p[1], p[2] + sz]; };
+  const tipL = (t) => { const p = tim1At(t), [sx, sz] = fwd(B1Y + Math.PI / 2, 0.25); return [p[0] + sx, p[1], p[2] + sz]; };
+  const tipR = (t) => { const p = tim1At(t), [sx, sz] = fwd(B1Y - Math.PI / 2, 0.25); return [p[0] + sx, p[1], p[2] + sz]; };
   brunel.at(-10).reach(tipR, { hand: 'R' });
   brunel.at(-10).reach(tipL, { hand: 'L', hold: 12.6 });
   brunel.at(-1).lookAt([1.6, 2.9, 2.4], { dur: 1.6 }).face('smug');
-  brunel.at(W.shipworm - 0.3).lookAt(() => tim1At(W.shipworm), { dur: 0.9 }).face('calm');
-  brunel.at(2.4).lookAt([3.0, 3.3, 5.4], { dur: 2.2 }).face('calm');
+  brunel.at(W.worm - 0.35).lookAt(() => tim1At(W.worm), { dur: 1.2 }).face('calm');
+  brunel.at(W.thames - 0.2).lookAt([3.0, 3.3, 5.4], { dur: 1.6 }).face('smug');
   // "a tunnel under London's river": he points out over the water
   const ACROSS = [26, 3.5, -46];
-  brunel.at(W.wanted + 0.1).point(ACROSS, { hand: 'L', hold: 2.0 }).lookAt([4.5, 3.4, 3.0], { dur: 1.0 }).face('smug');
+  brunel.at(W.wanted + 0.1).point(ACROSS, { hand: 'L', hold: 1.4 }).lookAt([4.5, 3.4, 3.0], { dur: 1.0 }).face('smug');
   brunel.at(W.londons + 0.1).lookAt([1.8, 3.6, 8.2], { dur: 1.2 });
   timed.push((t) => {
     const p = tim1At(t);
     tim1.position.set(...p);
-    tim1.rotation.set(0, B1Y, 0.06 * ease((t - 2.55) / 0.5));
-    const out = ease((t - 1.2) / 0.9); // the worm noses out of its hole on "shipworm"
+    tim1.rotation.set(0, B1Y, 0.06 * ease((t - (W.wanted - 0.55)) / 0.5));
+    // the worm noses out of its hole on "worm" and back in by "you see" (inside at frame 0 and in the loop shot)
+    const out = ease((t - (W.worm - 0.35)) / 0.5) * (1 - ease((t - (W.yousee - 0.4)) / 0.6));
     tim1.userData.holder.position.z = tim1.userData.d / 2 - 0.15 + 0.1 * out;
     tim1.userData.worm.userData.rasp(0.35 * Math.sin(t * 9) * out);
   });
 
-  // ================= TALK: the holes, and the onlooker =================
+  // ================= TALK: the holes, the two shells, and the dock worker =================
   const B2 = [TALK - 0.55, Q, 0.4], B2Y = 0.3, O2 = [TALK + 0.6, Q, 0.75];
   const brunel2 = add('brunel2', BRUNEL, { at: B2, yaw: B2Y, face: 'calm' });
-  const onl = add('onlooker', ONLOOKER, { at: [TALK + 3.6, Q, 1.0], yaw: -1.4, face: 'calm' });
+  const onl = add('onlooker', DOCKER, { at: [TALK + 6.5, Q, 1.0], yaw: -1.4, face: 'calm' }); // (off-frame until the camera widens: QA r1-4)
   const tim2 = boredTimber();
+  tim2.userData.floats = true; // held in his hands
   g.add(tim2);
   // he lifts the timber up to show it (toward us), taps the holes, then holds it out to the onlooker
   const tim2At = (t) => {
-    const up = ease((t - (CUT.s3 - 0.3)) / 0.4), give = ease((t - (W.onlooker - 0.1)) / 0.5);
+    const up = ease((t - (CUT.s3 - 0.3)) / 0.4), give = ease((t - (W.dock - 0.1)) / 0.5);
     const [fx, fz] = fwd(B2Y + 0.25 * give, 0.4 + 0.1 * give);
     return [B2[0] + fx + 0.12 * give, Q + 0.8 + 0.1 * up - 0.04 * give, B2[2] + fz];
   };
-  const t2L = (t) => { const p = tim2At(t), [sx, sz] = fwd(B2Y + Math.PI / 2, 0.2); return [p[0] + sx, p[1], p[2] + sz]; };
-  const t2R = (t) => { const p = tim2At(t), [sx, sz] = fwd(B2Y - Math.PI / 2, 0.2); return [p[0] + sx, p[1], p[2] + sz]; };
+  const t2L = (t) => { const p = tim2At(t), [sx, sz] = fwd(B2Y + Math.PI / 2, 0.25); return [p[0] + sx, p[1], p[2] + sz]; };
+  const t2R = (t) => { const p = tim2At(t), [sx, sz] = fwd(B2Y - Math.PI / 2, 0.25); return [p[0] + sx, p[1], p[2] + sz]; };
   brunel2.at(-10).reach(t2L, { hand: 'L' });
   brunel2.at(-10).reach(t2R, { hand: 'R' });
   brunel2.at(CUT.s3 - 1).lookAt(() => tim2At(W.holes), { dur: 3.0 });
   // the right hand taps the holes (it lets go of the timber for it)
   const HOLE = (t) => { const p = tim2At(t), [fx, fz] = fwd(B2Y, 0.08), [sx, sz] = fwd(B2Y - Math.PI / 2, 0.02); return [p[0] + fx + sx, p[1] + 0.03, p[2] + fz + sz]; };
   brunel2.at(W.holes - 0.35).tap(HOLE, [W.holes, W.holes + 0.32, W.holes + 0.64], { hand: 'R', after: 0.2 });
-  brunel2.at(W.creature - 0.1).lookAt([TALK + 1.2, 3.0, 5.5], { dur: 1.4 }).face('smug');
-  brunel2.at(W.onlooker).lookAt(onl, { dur: 4.4 }).face('calm');
-  brunel2.at(W.worm + 0.3).face('stern');
-  brunel2.at(W.hold).lookAt([TALK + 1.4, 3.0, 5.8], { dur: 1.2 });
+  brunel2.at(W.shipworm - 0.1).lookAt([TALK + 1.2, 3.0, 5.5], { dur: 1.4 }).face('smug');
+  brunel2.at(W.dock).lookAt(onl, { dur: 3.2 }).face('calm');
+  brunel2.at(W.worm2 + 0.3).face('stern');
+  brunel2.at(W.head2).lookAt([TALK + 1.4, 3.0, 5.8], { dur: 1.2 });
   // the onlooker strolls up, laughs, points at the worm, then "holds up a river"
-  onl.at(W.seen).walkTo(O2, { speed: 1.35, yaw: -0.25 });
-  onl.at(W.seen + 0.4).lookAt(() => tim2At(W.seen), { dur: 2.6 });
-  onl.at(W.onlooker - 0.1).laugh(1.25).face('laugh');
-  onl.at(W.worm - 0.12).point(() => tim2At(W.worm), { hand: 'R', hold: 1.25 }).lookAt([TALK + 1.4, 3.0, 5.8], { dur: 1.3 }).face('smug');
-  onl.at(W.worm - 0.1).says(1.4);
-  onl.at(W.youve + 0.1).point([TALK + 7, 2.2, -14], { hand: 'L', hold: 0.95 }).lookAt(brunel2, { dur: 0.9 });
-  onl.at(W.hold - 0.12).handsUp(1.0, { face: 'smug', high: 1 }).lookAt([TALK + 1.4, 3.0, 5.8], { dur: 0.9 });
-  onl.at(W.youve).says(1.8);
+  onl.at(W.dock - 3.3).walkTo(O2, { speed: 1.8, yaw: -0.25 });
+  onl.at(W.dock - 2.1).lookAt(() => tim2At(W.dock), { dur: 2.0 });
+  onl.at(W.dock - 0.1).laugh(1.0).face('laugh');
+  onl.at(W.worm2 - 0.12).point(() => tim2At(W.worm2), { hand: 'R', hold: 0.95 }).lookAt([TALK + 1.4, 3.0, 5.8], { dur: 1.0 }).face('smug');
+  onl.at(W.worm2 - 0.1).says(1.0);
+  onl.at(W.youve + 0.05).point([TALK + 7, 2.2, -14], { hand: 'L', hold: 0.7 }).lookAt(brunel2, { dur: 0.7 });
+  onl.at(W.head2 - 0.15).handsUp(0.9, { face: 'smug', high: 1 }).lookAt([TALK + 1.4, 3.0, 5.8], { dur: 0.8 });
+  onl.at(W.youve).says(1.3);
   timed.push((t) => {
     const p = tim2At(t);
     tim2.position.set(...p);
-    tim2.rotation.set(0, B2Y + 0.25 * ease((t - (W.onlooker - 0.1)) / 0.5), 0);
-    const out = ease((t - (W.creature - 0.4)) / 0.6) * (1 - 0.6 * ease((t - (W.onlooker + 0.6)) / 0.6));
+    tim2.rotation.set(0, B2Y + 0.25 * ease((t - (W.dock - 0.1)) / 0.5), 0);
+    const out = ease((t - (W.shipworm - 0.4)) / 0.6) * (1 - 0.6 * ease((t - (W.dock + 0.6)) / 0.6));
     tim2.userData.holder.position.z = tim2.userData.d / 2 - 0.15 + 0.1 * out;
     tim2.userData.worm.userData.rasp(0.4 * Math.sin(t * 10) * out);
     tim2.userData.worm.rotation.z = 0.2 * Math.sin(t * 4) * out;
   });
 
   // ================= SHAFT: the works stopped =================
-  const onl3 = add('onlooker3', ONLOOKER, { at: [SHAFT - 9.5, Q, 1.4], yaw: Math.PI / 2, face: 'smug' });
+  const onl3 = add('onlooker3', DOCKER, { at: [SHAFT - 7.5, Q, 1.4], yaw: Math.PI / 2, face: 'smug' });
   const guard = add('guard', MINERS[2], { at: [SHAFT + 1.2, Q, 3.6], yaw: Math.PI + 0.35, face: 'sad' });
   onl3.at(CUT.s5 - 0.8).walkTo([SHAFT - 4.6, Q, 1.2], { speed: 1.6, yaw: Math.PI - 0.35 });
   onl3.at(W.stopped + 0.2).lookAt([SHAFT - 2.4, Q + 1.6, 4.6], { dur: 1.1 });
-  onl3.at(W.onlooker2 - 0.1).lookAt([SHAFT - 4.0, 3.2, -5.0], { dur: 3 }).face('smug');
-  onl3.at(W.reason - 0.1).shrug(1.1);
-  onl3.at(W.think + 0.1).laugh(1.1).face('laugh');
+  onl3.at(W.dock2 - 0.1).lookAt([SHAFT - 4.0, 3.2, -5.0], { dur: 3 }).face('smug');
+  onl3.at(W.shrugged - 0.1).shrug(1.1);
+  onl3.at(W.told).says(1.3);
+  onl3.at(W.rivers - 0.1).point([SHAFT - 2.4, Q + 2.4, 4.6], { hand: 'R', hold: 0.6 });
+  onl3.at(W.worms).laugh(0.9).face('laugh');
   guard.at(-10).handsOnHips();
   guard.at(CUT.s5).lookAt(onl3, { dur: 6 });
-  guard.at(W.think + 0.3).shakeHead(2);
+  guard.at(W.worms + 0.1).shakeHead(1.2);
 
   // ---- effects: footfall dust ----
   const dust = puffs();
@@ -229,34 +239,40 @@ export function buildRiver() {
   // ---- the flights ----
   const shots = [
     // the worm in the timber and Brunel's face, then back and round as he points out over the Thames
-    { name: 'river: the shipworm, and the river to tunnel under', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN, shadow: 22,
-      T: [CUT.s1, W.tunnel, W.y1820s, W.londons, CUT.s2],
+    { name: 'river: the engineer and the worm, and the river to tunnel under', from: CUT.s1, to: CUT.s2, in: 'cut', mood: SUN, shadow: 22,
+      T: [CUT.s1, W.thames, W.brunel, W.londons, CUT.s2],
       pos: [[2.52, 2.95, 2.81], [3.2, 3.1, 4.6], [2.2, 3.3, 7.0], [1.8, 3.6, 8.2], [1.7, 3.7, 8.6]],
-      look: [[0.25, 2.8, 1.35], [0.5, 2.7, 0.9], [-0.2, 2.5, -3.0], [0.1, 2.4, -5], [0.2, 2.4, -6]],
+      look: [[0.25, 2.8, 1.35], [0.3, 2.7, 0.9], [-1.0, 2.5, -3.0], [-0.9, 2.4, -5], [-0.9, 2.4, -5.4]],
       fov: [30, 30, 32, 34, 34], focusOn: [0.2, 2.7, 1.3], K: [55, 60, 80, 90, 90], band: 0.04 },
     // the holes and the worm, close; then out to the onlooker laughing; then the river behind them
-    { name: 'river: the holes, and the onlooker laughs', from: CUT.s3, to: CUT.s4, in: 'cut', mood: SUN2, shadow: 22,
-      T: [CUT.s3, W.holes + 0.3, W.wood, W.laughed, W.hole, W.river2, CUT.s4],
+    { name: 'river: the holes and the shells, and the dock worker laughs', from: CUT.s3, to: CUT.s4, in: 'cut', mood: SUN2, shadow: 22,
+      T: [CUT.s3, W.holes + 0.3, W.shells, W.laughed, W.plank, W.thames2, CUT.s4],
       pos: [[TALK + 0.15, 2.85, 4.8], [TALK + 0.2, 2.83, 4.4], [TALK + 0.2, 3.0, 5.4], [TALK + 0.3, 3.0, 7.6], [TALK + 0.45, 3.05, 7.9], [TALK + 0.6, 3.15, 8.2], [TALK + 0.7, 3.2, 8.4]],
       look: [[TALK - 0.42, 2.62, 0.75], [TALK - 0.42, 2.62, 0.75], [TALK - 0.1, 2.6, 0.6], [TALK + 0.05, 2.55, 0.6], [TALK + 0.05, 2.55, 0.6], [TALK, 2.5, -1], [TALK - 0.1, 2.5, -2]],
       fov: [28, 26, 28, 32, 32, 33, 33], focusOn: [TALK, 2.6, 0.7], K: [50, 50, 70, 90, 90, 100, 100], band: 0.04 },
     // years later, a grey day: the boarded shaft; the onlooker walks up and shrugs
     { name: 'river: the works stopped for years', from: CUT.s5, to: CUT.s6, in: 'flash', mood: GREY, shadow: 30,
-      T: [CUT.s5, W.years, W.reason - 0.5, CUT.s6],
-      pos: [[SHAFT - 1.6, 3.7, -5.6], [SHAFT - 2.4, 3.5, -5.5], [SHAFT - 3.8, 3.2, -5.2], [SHAFT - 4.2, 3.1, -5.0]],
-      look: [[SHAFT - 2.4, 3.1, 4.6], [SHAFT - 3.0, 2.9, 3.6], [SHAFT - 4.3, 2.6, 1.4], [SHAFT - 4.4, 2.6, 1.2]],
-      fov: [32, 32, 32, 32], focusOn: [SHAFT - 3.2, 2.6, 1.0], K: 80, band: 0.04 },
+      T: [CUT.s5, W.dock2, W.told, CUT.s6],
+      // (QA r1-7: the sign in the back left and the dock worker in the middle right stay in one frame; the camera pushes)
+      pos: [[SHAFT - 3.5, 3.5, -7.8], [SHAFT - 3.5, 3.3, -6.6], [SHAFT - 3.6, 3.1, -5.4], [SHAFT - 3.6, 3.05, -5.0]],
+      look: [[SHAFT - 3.4, 2.8, 2.6], [SHAFT - 3.5, 2.75, 2.2], [SHAFT - 3.7, 2.7, 1.8], [SHAFT - 3.7, 2.7, 1.7]],
+      fov: [40, 38, 36, 36], focusOn: [SHAFT - 3.2, 2.6, 1.0], K: 80, band: 0.04 },
   ];
+  // the loop: the last line cuts back here and flies into flight 1's first pose, frame 0's picture
+  shots.push(loopBack(shots[0], CUT.back, CUT.end - 1 / 30, { lead: 0.15, name: 'loop: back to the engineer and the worm, frame 0' }));
   const labels = [
-    ['1820s', { at: [0.9, 4.0, 0.2], from: W.y1820s, to: CUT.s2 - 0.05, size: 0.06 }],
+    ['1820s', { at: [0.9, 4.0, 0.2], from: W.y1820s, to: W.londons - 0.1, size: 0.06 }],
     ['THE THAMES', { at: [6, 4.5, -14], from: W.londons - 0.2, to: CUT.s2 - 0.05, size: 0.05 }],
-    ['SHIPWORM', { at: (t) => { const p = tim2At(t); return [p[0] - 0.1, p[1] + 0.24, p[2] + 0.1]; }, from: W.creature, to: W.wood + 0.35, size: 0.05, icon: 'dot' }],
-    ['WORK STOPPED', { at: [SHAFT - 2.4, 3.95, 4.4], from: W.stopped, to: W.onlooker2 + 0.6, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
+    ['MARC BRUNEL', { at: [-0.9, 3.9, 0.6], from: W.brunel - 0.1, to: W.wanted + 0.9, size: 0.05 }],
+    ['SHIPWORM', { at: (t) => { const p = tim2At(t); return [p[0] + 0.55, p[1] + 0.12, p[2] + 0.1]; }, from: W.shipworm, to: W.shells - 0.05, size: 0.05, icon: 'dot' }],
+    ['HARD SHELLS', { at: (t) => { const p = tim2At(t); return [p[0] + 0.55, p[1] + 0.12, p[2] + 0.1]; }, from: W.shells, to: W.dock - 0.05, size: 0.05, icon: 'dot' }],
+    ['WORK STOPPED', { at: [SHAFT - 2.4, 3.95, 4.4], from: W.stopped, to: W.dock2 + 0.6, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
   ];
 
   return {
     g, cast, shots, labels,
-    update(t) {
+    update(gt) {
+      const t = gt >= CUT.back ? gt - CUT.end : gt; // the loop shot shows this place just before frame 0
       const hook = t < CUT.s2, talk = between(t, CUT.s3, CUT.s4), late = t >= CUT.s5;
       shaft.visible = late;
       tim1.visible = hook;

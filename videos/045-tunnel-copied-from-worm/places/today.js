@@ -36,19 +36,20 @@ export function buildToday() {
   const sig = new THREE.Group();
   sig.add(M(rbox(0.3, 0.7, 0.2, 0.04), matte('#1c1c22', 0.5), { at: [0, 0, 0] }), M(new THREE.CircleGeometry(0.08, 14), glow('#3aff7a', 4), { at: [0, 0.15, 0.11], cast: false }), M(new THREE.CircleGeometry(0.08, 14), matte('#3a1a1a', 0.5), { at: [0, -0.12, 0.11], cast: false }));
   at(sig, L + 1.55, 2.2, -4);
+  sig.userData.floats = true; // fixed to the tunnel wall
   g.add(sig);
   const train = modernTrain({ cars: 2 });
   g.add(train);
   const beam = new THREE.SpotLight('#fff6dc', 0, 40, 0.5, 0.6, 1.5);
   g.add(beam, beam.target);
   const shots = [
-    { name: 'today: a train runs through the tunnel', from: CUT.s8, to: CUT.s9, in: 'whip', dir: -1, mood: LIT, shadow: 20, hazeD: 0.016,
+    { name: 'today: a train runs through the tunnel', from: CUT.s8, to: CUT.s9, in: 'cut', mood: LIT, shadow: 20, hazeD: 0.016,
       T: [CUT.s8, CUT.s9],
       pos: [[L + 1.45, 1.6, 9.0], [L + 1.5, 1.5, 6.6]],
       look: [[L - 0.1, 1.9, -20], [L - 0.2, 1.9, -20]],
       fov: [34, 36], focus: [16, 6], K: 50, band: 0.05 },
   ];
-  const labels = [['TODAY', { at: [L + 0.4, WH + 0.5, -8], from: W.today + 0.1, to: CUT.s9 - 0.05, size: 0.065 }]];
+  const labels = [['TODAY', { at: [L + 0.4, WH + 0.5, -8], from: W.trains + 0.15, to: CUT.s9 - 0.05, size: 0.065 }]];
   return {
     g, shots, labels,
     update(t) {

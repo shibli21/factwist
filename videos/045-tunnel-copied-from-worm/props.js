@@ -13,6 +13,8 @@ const TAU = Math.PI * 2;
 // ---- people ---------------------------------------------------------------------------------------------------
 export const BRUNEL = { costume: { kind: 'suit', jacket: '#2c3a5c', tie: '#f0e6cf', shirt: '#f4efe2' }, hat: 'topper', hatOpt: { color: '#1d1b22', band: '#3a2a30' }, hairColor: '#d4cdc4', wrinkles: true };
 export const ONLOOKER = { costume: { kind: 'suit', jacket: '#8a5432', tie: '#2f6a4e', shirt: '#f1e6cc' }, hat: 'topper', hatOpt: { color: '#5b4636', band: '#2b2420' }, hairColor: '#3a2a20', moustache: true };
+// the dock worker (the loop rewrite's doubter): a working shirt with braces and short rolled sleeves, a flat cap
+export const DOCKER = { costume: { kind: 'worker', shirt: '#b8784a', braces: '#3a2a22', check: '#9a5a36' }, hat: 'cap', hatOpt: { color: '#3f4a5a', band: '#1e2430' }, hairColor: '#5a3a22', moustache: true };
 export const MINERS = [
   { costume: { kind: 'overalls', denim: '#6d5a44', shirt: '#e9d9b8', kerchief: '#c44140' }, hat: 'cap', hatOpt: { color: '#4a3a2e', band: '#2a201a' }, hairColor: '#3a2a20' },
   { costume: { kind: 'overalls', denim: '#4f6a86', shirt: '#efe2c4', kerchief: '#f0b53a' }, hat: 'cap', hatOpt: { color: '#5e4a36', band: '#2a201a' }, hairColor: '#6a4a2a' },

@@ -1,0 +1,80 @@
+  0.00 s   -25.0 dB  amb_outdoor1_loop.ogg  quay ambience
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -29.0 dB  birds-isaiah658_0.ogg  gulls and birds
+  0.00 s   -31.0 dB  loop_water_01.ogg  the river lapping at the quay
+  0.56 s   -22.0 dB  sfx100v2_wood_01.ogg  the worm rasps in the timber
+  7.05 s   -15.0 dB  impactMining_001.ogg  pick at the face
+  7.45 s   -15.0 dB  impactMining_001.ogg  pick at the face
+  7.85 s   -15.0 dB  impactMining_001.ogg  pick at the face
+  8.25 s   -15.0 dB  impactMining_001.ogg  pick at the face
+  8.65 s   -15.0 dB  impactMining_001.ogg  pick at the face
+  9.15 s    -7.0 dB  splash_03.ogg  the first flood bursts in
+  9.20 s   -15.0 dB  loop_water_02.ogg  water pouring into the driftway
+  9.54 s    -8.0 dB  splash_07.ogg  the second flood
+ 13.86 s   -25.0 dB  amb_outdoor1_loop.ogg  quay ambience
+ 13.86 s   -29.0 dB  birds-isaiah658_0.ogg  gulls and birds
+ 13.86 s   -31.0 dB  loop_water_01.ogg  the river lapping at the quay
+ 16.80 s   -17.0 dB  impactWood_light_002.ogg  tap on the bored timber
+ 17.12 s   -17.0 dB  impactWood_light_002.ogg  tap on the bored timber
+ 17.44 s   -17.0 dB  impactWood_light_002.ogg  tap on the bored timber
+ 17.87 s   -22.0 dB  footstep_concrete_000.ogg  dock worker's steps
+ 18.32 s   -22.0 dB  footstep_concrete_001.ogg  dock worker's steps
+ 18.77 s   -22.0 dB  footstep_concrete_002.ogg  dock worker's steps
+ 19.22 s   -22.0 dB  footstep_concrete_003.ogg  dock worker's steps
+ 19.67 s   -22.0 dB  footstep_concrete_004.ogg  dock worker's steps
+ 23.59 s   -15.0 dB  swish-9.wav  whip into s4
+ 23.78 s   -19.0 dB  impactMining_002.ogg  miners at the poling boards
+ 24.18 s   -19.0 dB  impactWood_light_000.ogg  bricklayer sets a piece of the ring
+ 24.23 s   -19.0 dB  impactMining_002.ogg  miners at the poling boards
+ 24.68 s   -19.0 dB  impactMining_002.ogg  miners at the poling boards
+ 24.98 s   -19.0 dB  impactWood_light_000.ogg  bricklayer sets a piece of the ring
+ 25.13 s   -19.0 dB  impactMining_002.ogg  miners at the poling boards
+ 25.58 s   -19.0 dB  impactMining_002.ogg  miners at the poling boards
+ 25.78 s   -19.0 dB  impactWood_light_000.ogg  bricklayer sets a piece of the ring
+ 26.03 s   -19.0 dB  impactMining_002.ogg  miners at the poling boards
+ 26.48 s   -19.0 dB  impactMining_002.ogg  miners at the poling boards
+ 26.90 s   -11.0 dB  sfx100v2_thunder_01.ogg  the river breaks in (rumble)
+ 26.95 s    -6.0 dB  splash_10.ogg  the burst
+ 27.00 s   -12.0 dB  loop_water_03.ogg  the flood racing up the passage
+ 27.60 s   -18.0 dB  sfx100v2_footstep_wet_01.ogg  running through the water
+ 27.85 s   -18.0 dB  sfx100v2_footstep_wet_02.ogg  running through the water
+ 28.10 s   -18.0 dB  sfx100v2_footstep_wet_03.ogg  running through the water
+ 28.35 s   -18.0 dB  sfx100v2_footstep_wet_01.ogg  running through the water
+ 28.60 s   -18.0 dB  sfx100v2_footstep_wet_02.ogg  running through the water
+ 28.85 s   -18.0 dB  sfx100v2_footstep_wet_03.ogg  running through the water
+ 31.33 s   -27.0 dB  amb_outdoor1_loop.ogg  grey day by the shaft
+ 31.73 s   -20.0 dB  creak1.ogg  the idle headframe creaks
+ 36.18 s   -20.0 dB  impactMining_000.ogg  digging again
+ 36.29 s   -15.0 dB  swish-9.wav  whip into s6
+ 36.68 s   -20.0 dB  impactMining_000.ogg  digging again
+ 36.98 s   -20.0 dB  impactWood_light_001.ogg  a ring of bricks laid
+ 37.18 s   -20.0 dB  impactMining_000.ogg  digging again
+ 37.68 s   -20.0 dB  impactMining_000.ogg  digging again
+ 37.88 s   -20.0 dB  impactWood_light_001.ogg  a ring of bricks laid
+ 38.18 s   -20.0 dB  impactMining_000.ogg  digging again
+ 38.68 s   -20.0 dB  impactMining_000.ogg  digging again
+ 38.78 s   -20.0 dB  impactWood_light_001.ogg  a ring of bricks laid
+ 39.18 s   -20.0 dB  impactMining_000.ogg  digging again
+ 39.68 s   -20.0 dB  impactMining_000.ogg  digging again
+ 40.62 s   -25.0 dB  footstep_concrete_002.ogg  visitors' steps
+ 41.12 s   -25.0 dB  footstep_concrete_003.ogg  visitors' steps
+ 41.62 s   -25.0 dB  footstep_concrete_004.ogg  visitors' steps
+ 42.12 s   -25.0 dB  footstep_concrete_000.ogg  visitors' steps
+ 42.62 s   -25.0 dB  footstep_concrete_001.ogg  visitors' steps
+ 43.12 s   -25.0 dB  footstep_concrete_002.ogg  visitors' steps
+ 43.73 s   -14.0 dB  sfx100v2_loop_machine_01.ogg  the train's rumble growing
+ 44.98 s   -10.0 dB  swish-3.wav  the train rushes past
+ 46.52 s   -19.0 dB  sfx100v2_wood_02.ogg  the worm's shells rasping
+ 47.70 s   -14.0 dB  click_002.ogg  pill: shell
+ 49.82 s   -14.0 dB  click_003.ogg  pill: iron
+ 51.42 s   -14.0 dB  click_002.ogg  pill: cells
+ 53.96 s   -14.0 dB  confirmation_001.ogg  pill: held
+ 54.06 s   -12.0 dB  impactSoft_medium_001.ogg  the ground presses on the shield and stops
+ 57.30 s   -14.0 dB  confirmation_003.ogg  pill: lined
+ 57.30 s   -20.0 dB  impactWood_light_003.ogg  bricks tapped into the new ring
+ 57.75 s   -20.0 dB  impactWood_light_003.ogg  bricks tapped into the new ring
+ 57.86 s   -20.0 dB  impactWood_light_003.ogg  bricks tapped into the new ring
+ 58.31 s   -20.0 dB  impactWood_light_003.ogg  bricks tapped into the new ring
+ 58.69 s   -25.0 dB  amb_outdoor1_loop.ogg  quay ambience
+ 58.69 s   -29.0 dB  birds-isaiah658_0.ogg  gulls and birds
+ 58.69 s   -31.0 dB  loop_water_01.ogg  the river lapping at the quay

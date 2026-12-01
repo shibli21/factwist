@@ -1,6 +1,6 @@
 // 046 place: TODAY. A modern scrub room: white tiles, a steel trough sink with long-handled taps, soap dispensers, a
 // boxed glove rack, a round window into a bright theatre. A surgeon in teal scrubs washes her hands under the tap.
-// ONE flight (CUT.s10), a push from the room onto the hands, then up to the face.
+// ONE flight (CUT.s10 to CUT.back), a push from the room onto the hands, then up to the face.
 import * as THREE from 'three';
 import { paint, matte, mapped, steel, glass, glow, canvasTex } from '@kit/toy/mat.js';
 import { M, G, at, rbox, cyl, signTex } from '@kit/toy/parts.js';
@@ -64,15 +64,15 @@ export function buildToday() {
   doc.at(W.laughed).lookAt([SINK[0] + 0.4, 1.5, SINK[2] + 2.5], { dur: 4 }).face('happy');
   // the surgeon faces the wall; the camera looks from the side so her face shows at the end
   const shots = [
-    { name: 'today: every doctor starts with washing their hands', from: CUT.s10, to: CUT.end, in: 'flash', mood: CLINIC, shadow: 8, hazeD: 0.006, pace: 'push',
-      T: [CUT.s10, W.world, W.washing, CUT.end],
-      pos: [[0.9, 1.9, 2.9], [0.6, 1.65, 1.8], [0.35, 1.5, 0.95], [0.32, 1.5, 0.85]],
-      look: [[0.0, 1.1, -0.9], [0.0, 1.05, -0.85], [0.0, 1.15, -0.95], [0.0, 1.2, -1.0]],
+    { name: 'today: every doctor starts with washing their hands', from: CUT.s10, to: CUT.back, in: 'flash', mood: CLINIC, shadow: 8, hazeD: 0.006, pace: 'push',
+      T: [CUT.s10, W.starts, W.washing, CUT.back],
+      pos: [[0.9, 2.65, 2.9], [0.6, 2.42, 1.8], [0.38, 1.92, 1.0], [0.36, 1.92, 0.9]],
+      look: [[0.0, 1.1, -0.9], [0.0, 1.15, -0.95], [0.0, 1.38, -1.1], [0.0, 1.42, -1.15]],
       fov: [40, 38, 36, 36], focusOn: [0.0, 1.25, -0.4], K: 60, band: 0.05 },
   ];
   const labels = [
     ['TODAY', { at: [-0.3, 2.3, -1.3], from: W.today, to: W.laughed - 0.1, size: 0.06 }],
-    ['WASHING HANDS', { at: [0.1, 1.85, -0.9], from: W.washing - 0.1, to: CUT.end, size: 0.05, icon: 'tick', rim: '#49d67c' }],
+    ['WASHING HANDS', { at: [-0.05, 1.78, -1.15], from: W.washing - 0.1, to: CUT.back - 0.05, size: 0.05, icon: 'tick', rim: '#49d67c' }],
   ];
   return {
     g, cast, shots, labels,
