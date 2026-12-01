@@ -1,0 +1,125 @@
+{
+  "video": "044-flame-into-explosive-gas",
+  "round": 3,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 83,
+  "attempt": 1,
+  "audio_notes": "Crisp, lively narration matches the script word for word. The suspense music bed stays audible under the voice, swells nicely at the trial and reveal, and SFX (whips, engine, gas hiss, flame puff) sit cleanly in the -14.1 LUFS mix.",
+  "flights": [
+    {
+      "enhancements": [
+        "Visible upper-right roof crack with drifting pale green firedamp wisps from 0.00 s.",
+        "Stephenson raising the lit lamp toward the gas stream between 1.40 and 3.00 s.",
+        "Subtle gas hiss SFX swelling as he lifts the lamp toward the crack."
+      ],
+      "flight": "s1",
+      "note": "Clean framing and acting, but misses the crack and leaking gas named in the opening hook.",
+      "scene_prompt": "Start at 0.00 s in the timbered foul gallery matching the end loop frame: George Stephenson in his green coat and brown top hat stands center-left in front of the open doorway, holding his lit brass lamp, with the DANGER FOUL AIR sign on the right wall, a coal tub on the left, puddles on the floor, and a jagged crack in the upper-right roof timber/wall leaking faint pale green firedamp wisps. From 0.00 to 1.40 s the camera slowly pushes in as he speaks \"He held a burning lamp\". From 1.40 to 3.00 s on \"to a crack leaking explosive gas\", Stephenson steps slightly forward, raises the lit lamp up toward the upper-right green gas stream, and looks up intently at it while the EXPLOSIVE GAS pill pops above the crack and the camera tips slightly upward before whipping right at 3.16 s. Keep the warm key light, lamp glow, and subtle gas hiss.",
+      "score": 3
+    },
+    {
+      "enhancements": [],
+      "flight": "s2",
+      "note": "Clear staging of the two candle miners, crisp pills, and strong reaction to the creeping firedamp.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s3",
+      "note": "Smooth flight from the winding engine oil cup to the workbench lamp with expressive acting.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s4",
+      "note": "All three characters are cleanly framed; the sniff and warning read clearly under the green gas ceiling.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s5",
+      "note": "Strong pacing and visual payoff as the companions retreat and the flame swells, flickers, and dies.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s6",
+      "note": "The three copper air tubes, better flame, and miners choosing between the lamps read clearly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s7",
+      "note": "Crisp x-ray diagram clearly showing air and gas entering the narrow tubes, burning, and using up air.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s8",
+      "note": "Clear cut-open metal tube reveal; heat sparks into the walls and the flame dying before the gas box read immediately.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "back",
+      "note": "Clean loop back to frame 0 on the closing question.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s6",
+      "idea": "Have the left miner step 5 cm further left behind the table at 44.0 s so his eyes never pass directly behind the glowing lamp chimney."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r3-1",
+      "category": "story",
+      "end_s": 3.16,
+      "fix": "In s1 (places/gallery.js), keep the upper-right roof crack and pale green firedamp wisps visible in the gallery from 0.00 to 3.34 s, and have Stephenson raise the lit lamp up toward the gas stream from 1.40 to 3.00 s on \"to a crack leaking explosive gas\" while the camera pushes slightly closer and tips up toward the crack.",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "The opening hook says he held a burning lamp to a crack leaking explosive gas, but no crack or green gas is visible in s1 and Stephenson keeps the lamp down at waist level.",
+      "severity": "medium",
+      "time_s": 1.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r2-1",
+      "note": "The foreground hewer was removed; both candle miners face forward and stay inside the frame throughout s2.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-2",
+      "note": "The background colliery board was removed; the 1815 and Killingworth pills read cleanly above the miners' caps.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-3",
+      "note": "All three characters remain inside the frame in s4 with clear faces and expressions.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-4",
+      "note": "The hidden lampman was removed from s6; Stephenson and the two miners read clearly.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "He held a burning lamp to a crack leaking explosive gas.",
+    "last_sentence_heard": "So where do you test a lamp like that?",
+    "sheet1_top_left_tile": "00:00:00.000 s1: George Stephenson in a green coat and brown top hat stands in front of a mine gallery doorway holding a lit brass lamp, beside a DANGER FOUL AIR sign, with the caption \"He held\"."
+  },
+  "summary": "All four round-2 issues are fixed and flights s2 through back are clean and well-paced. Only s1 still needs the roof crack and green gas wisps visible in frame as Stephenson raises his lamp during the opening hook.",
+  "verdict": "fix"
+}

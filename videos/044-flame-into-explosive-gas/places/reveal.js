@@ -1,9 +1,11 @@
-// 044 place: the REVEAL (one flight, CUT.s9). A showroom stage with
-//   an x-ray of Stephenson's better lamp turning on a plinth, its three narrow air tubes glowing copper; and
+// 044 places: the REVEAL, one showroom stage built twice as two places (two flights joined by a cut on "Fire"):
+//   buildReveal('lamp') CUT.s7 to s8, buildReveal('tube') CUT.s8 to back. The stage holds
+//   an x-ray of Stephenson's better lamp on a plinth, its three narrow air tubes glowing copper: air (blue beads) comes
+//   in only through the tubes; then gas (green beads) too; the flame flares inside the glass, then shrinks and goes out
+//   as the air is used up; and
 //   a giant cut-open model of one narrow metal tube between a glass box "inside the lamp" (left) and a box of mine gas
-//   (right). A flame front spreads through the box, its heat running ahead of it; it enters the tube; the metal walls
-//   draw the heat out of it (orange beads flow into the walls, the walls glow); the flame shrinks and dies before it
-//   gets through. The mine gas on the far side stays dark.
+//   (right). Fire trying to get back out spreads across the box and squeezes into the tube; the metal walls soak up its
+//   heat (orange beads flow into the walls, the walls glow); the flame dies before it gets through. The gas stays dark.
 // Only wall cooling is shown: nothing about air speed. Local space: floor y = 0, cameras at +z look toward -z.
 import * as THREE from 'three';
 import { paint, matte, brass, copper, steel, glass, glow, canvasTex } from '@kit/toy/mat.js';
@@ -25,17 +27,29 @@ const R = 0.32, WALL = 0.07; // inner radius and wall thickness of the giant tub
 const X0 = 0.6, X1 = 4.6; // the tube runs from X0 to X1 along x
 const BOX0 = [-1.5, X0], BOX1 = [X1, X1 + 2.0]; // the two glass boxes
 // the flame front: across the box toward the tube, into it, slowing as the walls take its heat, dying before X1
+const FA = W.fire - 0.1, FB = W.squeeze, FC = W.reaches - 0.2; // into the box; into the tube; dead
 const FX = (t) => {
-  const a = W.flame4 - 0.2, b = W.narrow, c = W.through - 0.25;
-  if (t < a) return BOX0[0] + 0.25;
-  if (t < b) return BOX0[0] + 0.25 + (X0 + 0.15 - BOX0[0] - 0.25) * sm((t - a) / (b - a));
+  const a = FA, b = FB, c = FC;
+  const F0 = X0 - 0.75; // where the fire starts in the lamp box: in the part of it the camera sees
+  if (t < a) return F0;
+  if (t < b) return F0 + (X0 + 0.15 - F0) * sm((t - a) / (b - a));
   const u = Math.min(1, (t - b) / (c - b));
   return X0 + 0.15 + (2.1) * (1 - (1 - u) * (1 - u));
 };
-const STRENGTH = (t) => 1 - sm((t - W.walls) / (W.through - 0.25 - W.walls)); // 1 = a full flame, 0 = out
+const STRENGTH = (t) => 1 - sm((t - W.walls) / (FC - W.walls)); // 1 = a full flame, 0 = out
 const INSIDE = (t) => FX(t) > X0; // the front is in the tube
+// the x-ray lamp's flame: steady; flares when the gas comes in and burns; shrinks and dies as the air is used up
+const XFLAME = (t) => {
+  if (t < W.burned2 - 0.1) return 1;
+  if (t < W.used) return 1 + 0.85 * sm((t - W.burned2 + 0.1) / 0.4);
+  return 1.85 * (1 - sm((t - W.used) / (W.fire - W.used)));
+};
+// air and gas into the lamp: beads that come in from outside, through the three tubes, up to the flame (lamp space)
+const TUBE_A = [0, 1, 2].map((i) => (i / 3) * TAU + 1.0);
+const tubePath = (a) => [[Math.cos(a) * 0.17, -0.6, Math.sin(a) * 0.17], [Math.cos(a) * 0.09, -0.53, Math.sin(a) * 0.09], [Math.cos(a) * 0.1, -0.49, Math.sin(a) * 0.1], [Math.cos(a) * 0.06, -0.455, Math.sin(a) * 0.06], [Math.cos(a) * 0.015, -0.43, Math.sin(a) * 0.015]];
+const AIR0 = W.air2 - 0.5, AIR1 = W.used + 0.2, GAS0 = W.gas5 - 0.15, GAS1 = W.used + 0.4, BLIFE = 1.0;
 
-export function buildReveal() {
+export function buildReveal(part = 'lamp') {
   const g = new THREE.Group(), timed = [];
   // dark glossy floor with a grid, a back wall with a soft lit panel
   const floor = M(new THREE.PlaneGeometry(80, 40), new THREE.MeshStandardMaterial({ map: canvasTex(256, 256, (c, w, h) => {
@@ -69,6 +83,32 @@ export function buildReveal() {
   const fl = flameMesh(0.075);
   fl.position.set(0, -0.415, 0);
   xl.add(fl);
+  const NB = 70, BRATE = NB / BLIFE / 1.6;
+  const airMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#8fd0ff').multiplyScalar(2.2), transparent: true, depthWrite: false });
+  const gasMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#8fe0a8').multiplyScalar(2.2), transparent: true, depthWrite: false });
+  const airB = new THREE.InstancedMesh(new THREE.SphereGeometry(0.009, 8, 6), airMat, NB), gasB = new THREE.InstancedMesh(new THREE.SphereGeometry(0.011, 8, 6), gasMat, NB);
+  airB.frustumCulled = gasB.frustumCulled = false;
+  xl.add(airB, gasB);
+  const paths = TUBE_A.map(tubePath);
+  const along = (P, u) => { const n = P.length - 1, x = Math.min(n - 1e-6, Math.max(0, u * n)), i = Math.floor(x), k = x - i; return [0, 1, 2].map((j) => P[i][j] + (P[i + 1][j] - P[i][j]) * k); };
+  const xm = new THREE.Matrix4(), xq = new THREE.Quaternion(), xs = new THREE.Vector3(), xp = new THREE.Vector3();
+  const beadsIn = (t) => {
+    let na = 0, ng = 0;
+    const i0 = Math.ceil((t - BLIFE) * BRATE), i1 = Math.floor(t * BRATE);
+    for (let i = i0; i <= i1; i++) {
+      const b = i / BRATE, u = (t - b) / BLIFE, gasy = hash(i + 11) < 0.45;
+      const [t0, t1] = gasy ? [GAS0, GAS1] : [AIR0, AIR1];
+      if (b < t0 || b > t1) continue;
+      const q = along(paths[((i % 3) + 3) % 3], u);
+      xp.set(q[0], q[1], q[2]);
+      const z = Math.sin(Math.PI * Math.min(1, u * 1.15)) * (u > 0.92 ? (1 - u) / 0.08 : 1);
+      xs.setScalar(Math.max(0.001, z));
+      xm.compose(xp, xq, xs);
+      if (gasy) { if (ng < NB) gasB.setMatrixAt(ng++, xm); } else if (na < NB) airB.setMatrixAt(na++, xm);
+    }
+    airB.count = na; gasB.count = ng;
+    airB.instanceMatrix.needsUpdate = gasB.instanceMatrix.needsUpdate = true;
+  };
   const xLight = new THREE.PointLight('#ffb060', 4, 6, 2);
   xLight.position.set(0, 0.9 + 2.6, 0.6);
   plinth.add(xLight);
@@ -126,7 +166,7 @@ export function buildReveal() {
   front.add(slab, core);
   // sprites keep their size whatever the group's scale, so the flames get smaller in three steps: in the box, entering
   // the tube, and dying in it (each particle lives 0.38 s, so the steps blend)
-  const SIZES = [[0.55, W.flame4 - 0.4, W.narrow + 0.2], [0.3, W.narrow, W.walls + 0.7], [0.15, W.walls + 0.5, W.through - 0.35]];
+  const SIZES = [[0.55, FA - 0.2, FB + 0.2], [0.3, FB, W.walls + 0.7], [0.15, W.walls + 0.5, FC - 0.1]];
   const flames = [];
   [[0, 0], [0.55, 0.3], [-0.5, 0.35], [0.25, -0.5], [-0.3, -0.45], [0.7, -0.2], [-0.7, 0.0]].forEach(([dy, dz], i) => SIZES.forEach(([size, from, to], j) => {
     const f = fire({ at: [0.05, dy, dz], size, smoke: false, seed: 40 + i * 3 + j, rate: 36, life: 0.38, from, to });
@@ -151,9 +191,13 @@ export function buildReveal() {
 
   timed.push((t) => {
     // the x-ray lamp turns slowly; its tubes pulse
-    spin.rotation.y = 0.4 + 0.22 * (t - CUT.s9);
-    fl.scale.set(1, flicker(t, 3, 0.1), 1);
-    tubeMat.uniforms.uGain.value = 1.4 + 0.8 * Math.max(0, Math.sin((t - W.narrow) * 5)) * (t > W.narrow - 0.3 && t < W.walls + 1.0 ? 1 : 0);
+    spin.rotation.y = 0.4 + 0.16 * (t - CUT.s7);
+    const xf = XFLAME(t);
+    fl.visible = xf > 0.02;
+    fl.scale.set(Math.max(0.01, 0.75 + 0.25 * Math.min(xf, 1.4)), Math.max(0.01, xf * flicker(t, 3, 0.1)), Math.max(0.01, 0.75 + 0.25 * Math.min(xf, 1.4)));
+    xLight.intensity = 4 * Math.min(1.6, xf);
+    beadsIn(t);
+    tubeMat.uniforms.uGain.value = 1.4 + 0.8 * Math.max(0, Math.sin((t - W.narrow) * 5)) * (t > W.narrow - 0.3 && t < W.burned2 ? 1 : 0);
     const x = FX(t), k = STRENGTH(t), inT = INSIDE(t);
     const r = inT ? R * 0.95 : 0.72; // the front fills the box, then the bore
     front.position.set(x, Y, 0);
@@ -164,22 +208,22 @@ export function buildReveal() {
     for (const f of flames) f.update(t);
     // burnt gas behind the front (only in the box)
     const bx0 = BOX0[0] + 0.05, bx1 = Math.min(x, X0) - 0.02, bw = Math.max(0.001, bx1 - bx0);
-    burnt.visible = bw > 0.05 && t > W.flame4 - 0.2;
+    burnt.visible = bw > 0.05 && t > FA;
     burnt.scale.set(bw, 1, 1); burnt.position.set(bx0 + bw / 2, Y, 0);
-    burnt.material.opacity = 0.22 * (1 - 0.5 * seg(t, W.walls, W.through));
+    burnt.material.opacity = 0.22 * (1 - 0.5 * seg(t, W.walls, FC));
     // the hot walls: a band round the front that trails behind it and cools after the flame is out
     const hk = inT ? (0.4 + 0.6 * seg(t, W.walls - 0.5, W.walls + 0.3)) : 0;
-    const cool = 1 - seg(t, W.through - 0.2, W.through + 1.0);
+    const cool = 1 - seg(t, FC, FC + 1.2);
     const hx0 = X0 + 0.02, hx1 = Math.max(hx0 + 0.01, x);
     hot.scale.set(hx1 - hx0, 1, 1);
     hot.position.set((hx0 + hx1) / 2, Y, 0);
-    hot.material.opacity = 0.75 * Math.max(hk * Math.max(k, 0.5), (t > W.through - 0.2 ? cool * 0.5 : 0));
+    hot.material.opacity = 0.75 * Math.max(hk * Math.max(k, 0.5), (t > FC ? cool * 0.5 : 0));
     // heat beads
     const i0 = Math.ceil((t - LIFE) * RATE), i1 = Math.floor(t * RATE);
     let n = 0;
     for (let i = i0; i <= i1 && n < N; i++) {
       const b = i / RATE, age = t - b, u = age / LIFE;
-      if (b < W.flame4 - 0.3 || b > W.through - 0.15) continue;
+      if (b < FA - 0.1 || b > FC + 0.1) continue;
       const kb = STRENGTH(b), xb = FX(b), inside = INSIDE(b);
       if (kb < 0.05) continue;
       const a = hash(i) * TAU, rr = (inside ? R * 0.8 : 0.6) * Math.sqrt(hash(i + 7));
@@ -194,29 +238,40 @@ export function buildReveal() {
     beads.count = n;
     beads.instanceMatrix.needsUpdate = true;
     flameLight.position.set(x + 0.2, Y, 0.6);
-    flameLight.intensity = 5 * k * flicker(t, 2, 0.15) * (t > W.flame4 - 0.3 ? 1 : 0);
+    flameLight.intensity = 5 * k * flicker(t, 2, 0.15) * (t > FA - 0.1 ? 1 : 0);
     gas.update(t);
   });
 
-  const shots = [
-    // ONE flight: round the x-ray lamp (its tubes glow), across to the box as the flame front spreads, low along the cut
-    // tube while the walls take its heat, and back out as it dies before the far end
-    { name: 'reveal: the walls take the heat', from: CUT.s9, to: CUT.s10, in: 'flash', mood: STAGE, shadow: 12, hazeD: 0.01,
-      T: [CUT.s9, W.flame4 + 0.3, W.narrow, W.walls + 0.4, W.flame5, CUT.s10],
-      pos: [[LAMP_X + 0.9, 3.2, 7.6], [-0.6, 2.4, 7.0], [1.0, 1.9, 5.6], [2.0, 1.6, 4.0], [2.7, 1.55, 3.9], [4.2, 2.1, 7.4]],
-      look: [[LAMP_X + 0.2, 2.4, 0], [-0.3, 1.35, 0], [1.2, 1.25, 0], [2.0, 1.2, 0], [2.7, 1.2, 0], [4.4, 1.2, 0]],
-      fov: [33, 33, 32, 30, 30, 34], focus: [8.6, 7.2, 5.6, 4.0, 3.9, 7.5], K: 50, band: 0.06 },
+  const L = LAMP_X;
+  const shots = part === 'lamp' ? [
+    // the x-ray lamp: in on its tubes as the air comes in, then the gas; close on the flare; ease back as it starves
+    { name: 'reveal: air and gas in through the tubes; it burns inside', from: CUT.s7, to: CUT.s8, in: 'cut', mood: STAGE, shadow: 12, hazeD: 0.01,
+      T: [CUT.s7, W.narrow, W.burned2, CUT.s8],
+      pos: [[L + 0.9, 2.5, 7.2], [L + 0.55, 1.6, 3.7], [L + 0.35, 1.8, 3.4], [L + 0.45, 1.75, 3.9]],
+      look: [[L + 0.1, 2.0, 0], [L, 1.42, 0], [L, 1.62, 0], [L + 0.05, 1.6, 0]],
+      fov: [33, 30, 30, 31], focus: [7.3, 3.7, 3.4, 3.9], K: 50, band: 0.06, pace: 'push' },
+  ] : [
+    // the cut-open tube: the fire in the lamp box, into the tube, low along it while the walls take its heat, and out
+    // past the gas box, still dark
+    { name: 'reveal: the walls soak up the heat; the flame dies', from: CUT.s8, to: CUT.back, in: 'cut', mood: STAGE, shadow: 12, hazeD: 0.01,
+      T: [CUT.s8, W.squeeze, W.walls, W.dies, CUT.back],
+      pos: [[-2.6, 2.05, 3.9], [-2.1, 1.9, 3.1], [-1.4, 1.72, 2.35], [-0.9, 1.62, 2.15], [-0.6, 1.7, 2.4]],
+      look: [[1.5, 1.2, 0], [2.1, 1.2, 0], [2.6, 1.2, 0], [3.0, 1.2, 0], [3.4, 1.2, 0]],
+      fov: [33, 32, 31, 30, 31], focus: [3.3, 3.6, 3.9, 3.9, 4.0], K: 50, band: 0.06, pace: 'push' },
   ];
   const fxAt = (dy) => (t) => [Math.min(FX(t), X1 - 0.3), Y + dy, 0];
-  const labels = [
-    ["STEPHENSON'S LAMP", { at: [LAMP_X + 0.3, 3.85, 0], from: CUT.s9 + 0.1, to: W.trick, size: 0.046, rim: '#f6c35a' }],
-    ['NARROW TUBES', { at: [LAMP_X + 0.5, 1.5, 0.6], from: W.here + 0.3, to: W.flame4 - 0.3, size: 0.046, rim: '#ff9a4a' }],
-    ['INSIDE THE LAMP', { at: [-0.1, Y + 1.05, 0], from: W.flame4, to: W.narrow - 0.1, size: 0.042 }],
-    ['HEAT', { at: fxAt(0.6), from: W.heat, to: W.narrow - 0.1, size: 0.055, icon: 'dot', rim: '#ff9a4a' }],
-    ['NARROW METAL TUBE', { at: [1.5, Y + 0.65, 0], from: W.narrow, to: W.walls - 0.1, size: 0.046, rim: '#ff9a4a' }],
-    ['WALLS TAKE THE HEAT', { at: fxAt(0.6), from: W.walls, to: W.before - 0.1, size: 0.046, icon: 'tri', rim: '#ff9a4a' }],
-    ['MINE GAS', { at: [(BOX1[0] + BOX1[1]) / 2, Y + 1.05, 0], from: W.before - 0.2, to: CUT.s10 - 0.05, size: 0.045, rim: '#8fe0a8' }],
-    ['FLAME STOPS', { at: [3.0, Y + 0.65, 0], from: W.through - 0.1, to: CUT.s10 - 0.05, size: 0.05, icon: 'tick', rim: '#49d67c' }],
+  const labels = part === 'lamp' ? [
+    ["STEPHENSON'S LAMP", { at: [L + 0.95, 2.45, 0], from: CUT.s7 + 0.1, to: W.air2 - 0.1, size: 0.046, rim: '#f6c35a' }],
+    ['AIR IN: NARROW TUBES', { at: [L + 0.75, 1.15, 0.5], from: W.air2, to: W.gas5 - 0.1, size: 0.044, rim: '#8fd0ff' }],
+    ['GAS GETS IN TOO', { at: [L + 0.75, 1.15, 0.5], from: W.gas5, to: W.burned2 - 0.1, size: 0.046, rim: '#8fe0a8' }],
+    ['BURNS INSIDE', { at: [L + 0.75, 2.05, 0.5], from: W.burned2, to: W.used - 0.1, size: 0.05, icon: 'dot', rim: '#ff9a4a' }],
+    ['AIR USED UP', { at: [L + 0.75, 2.05, 0.5], from: W.used, to: CUT.s8 - 0.05, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
+  ] : [
+    ['INSIDE THE LAMP', { at: [-0.45, Y + 0.8, 0], from: CUT.s8 + 0.2, to: W.squeeze - 0.15, size: 0.042 }],
+    ['NARROW METAL TUBE', { at: [1.5, Y + 0.65, 0], from: W.squeeze, to: W.walls - 0.1, size: 0.046, rim: '#ff9a4a' }],
+    ['WALLS SOAK UP HEAT', { at: fxAt(0.6), from: W.walls, to: W.dies - 0.15, size: 0.046, icon: 'tri', rim: '#ff9a4a' }],
+    ['FLAME DIES', { at: [3.0, Y + 0.65, 0], from: W.dies - 0.1, to: W.reaches - 0.15, size: 0.05, icon: 'tick', rim: '#49d67c' }],
+    ['MINE GAS', { at: [(BOX1[0] + BOX1[1]) / 2, Y + 1.05, 0], from: W.reaches - 0.1, to: CUT.back - 0.05, size: 0.045, rim: '#8fe0a8' }],
   ];
   return {
     g, shots, labels,

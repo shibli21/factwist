@@ -25,6 +25,7 @@ export const TOP = 0.92; // bench top height
 export const MARSHALL = { costume: { kind: 'labcoat', shirt: '#9fc3e6', tie: '#2f4a6a' }, hair: 'side', hairColor: '#3a2a20' };
 export const WARREN = { costume: { kind: 'labcoat', coat: '#ece6d6', shirt: '#d9c27a', tie: '#6a2e2e' }, hair: 'short', hairColor: '#a29c96', glasses: true, wrinkles: true };
 export const SCEPTIC = { costume: { kind: 'suit', jacket: '#4a4f5c', tie: '#b5342c' }, hair: 'tuft', hairColor: '#cfcac2', glasses: true, moustache: true, wrinkles: true };
+export const CRITIC = { costume: { kind: 'suit', jacket: '#5c4636', tie: '#2f4a6a' }, hair: 'short', hairColor: '#7a7068', wrinkles: true };
 export const SCOPIST = { costume: { kind: 'plain', color: '#4f9e9a', button: '#e8f4f2' }, hat: 'cap', hatOpt: { color: '#4f9e9a', band: '#3d7e7a' }, hairColor: '#5b3a26', glasses: true };
 export const GP = { costume: { kind: 'labcoat', shirt: '#e6c3c3', tie: '#3f5488' }, hair: 'side', hairColor: '#6a4a30', moustache: true };
 export const PATIENT = { costume: { kind: 'suit', jacket: '#7a5a3c', tie: '#2e7d4f' }, hair: 'short', hairColor: '#2b2420' };

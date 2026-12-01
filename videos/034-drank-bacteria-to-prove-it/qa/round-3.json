@@ -1,0 +1,191 @@
+{
+  "video": "034-drank-bacteria-to-prove-it",
+  "round": 3,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 84,
+  "attempt": 1,
+  "audio_notes": "Lively, clear Fenrir narration matching the script; suspense music bed stays audible under the voice without fading at the loop seam; swishes, gulps, stamps and splashes land on beat; mix is balanced at -14.3 LUFS.",
+  "flights": [
+    {
+      "enhancements": [
+        "Add subtle rising steam or condensation on the chilled broth beaker to sell the live culture."
+      ],
+      "flight": "s1",
+      "note": "Strong 3-second hook with clean framing, clear labels, and smooth whip pan out.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Hold the ACID pill label for a full 1.2 s so it reads effortlessly.",
+        "Turn the doctor slightly more toward camera (three-quarter front) when he speaks on 'Stress, and too much acid.'"
+      ],
+      "flight": "s2",
+      "note": "Businessman's face is now clearly visible and expressive; hospital sign crane-down works well, though the ACID label is very brief (0.5 s).",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy-world shot outside Royal Perth Hospital in 1982. Camera cranes down from the ROYAL PERTH HOSPITAL entrance sign (1982 pill at 4.0 s) toward two stickmen on the patterned plaza: a doctor in a white coat on the left and a stressed businessman with a briefcase and sweat drop on the right. Keep the doctor angled three-quarter toward camera as he gestures to the businessman's head (STRESS pill at 6.5 s) and holds out an antacid bottle (ACID pill held from 7.4 to 8.6 s). Businessman drinks the antacid and smiles (ULCER HEALED at 8.5 s), then clutches his stomach (CAME BACK at 9.5 s). Add a gentle pill-bottle rattle and sigh SFX.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a subtle green glow or scanline shimmer on the microscope monitor when the spirals appear."
+      ],
+      "flight": "s3",
+      "note": "Clean pathology lab flight from Warren at the microscope to the spiral monitor and Marshall entering to point.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add gentle rising bubbles inside the glowing green glass stomach model as the senior doctor taps it."
+      ],
+      "flight": "s4",
+      "note": "Punchy senior doctor reaction with readable glass stomach prop and bold NOTHING LIVES IN ACID label.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Stage Marshall slightly further left beside the desk so he stays fully inside the frame until the camera sweeps past him.",
+        "Keep the REJECTED pill anchored above the stamped papers on the desk rather than over Marshall's chin."
+      ],
+      "flight": "s5",
+      "note": "Piglet trough action and INFECTED? X sign now read clearly, but Marshall's face is clipped in half at the right edge at 22.5 s during the pan left.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy-world shot in the animal room. Start framed on Barry Marshall standing behind a small wooden desk on the right, holding a paper stamped REJECTED in front of a corkboard reading JOURNALS SAY NO, with stamped REJECTED letters on the desk. Keep Marshall's full head inside the frame (positioned slightly further left, or delay the pan left until 22.7 s) and anchor the REJECTED pill above the desk papers from 21.8 to 22.6 s. Camera then pushes smoothly left to the metal piglet pen (PEN 3 PIGLETS sign, INFECTED? red X card on the front rail, INFECT PIGLETS pill at 23.5 s). Inside the straw-lined pen, a piglet lowers its snout to the grey trough of broth, sniffs, and turns away on 'It didn't work' (DIDN'T WORK pill at 24.5 s). Add a crisp paper-stamp thud at 22.0 s and soft piglet snort at 23.6 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Step the senior doctor slightly to the right of the flip chart so the word BACTERIA stays fully legible throughout the beat.",
+        "Have the senior doctor turn three-quarter toward the chart when tapping DAMAGE FIRST? instead of pointing behind his head."
+      ],
+      "flight": "s6",
+      "note": "Critics' double-down beat reads, though the senior doctor partially blocks BACTERIA on the chart and points awkwardly behind his head at 27.5 s.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy-world shot in the meeting room. Two stern stickmen critics in dark suits sit/stand beside a wooden easel flip chart reading DAMAGE -> ? -> BACTERIA (THE CRITICS pill at 25.5 s). Position the senior doctor slightly further right of the easel so BACTERIA remains uncovered, and have him turn three-quarter toward the chart as he taps DAMAGE with a wooden pointer on 'move in after the damage' (DAMAGE FIRST? pill at 27.5 s) while the second critic crosses his arms and scowls. Add a sharp pointer-tap SFX at 27.3 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a soft monitor beep when the healthy stomach image appears on the endoscope screen."
+      ],
+      "flight": "s7",
+      "note": "Smooth 1984 lab beat: chest tap, colleague with scope and healthy stomach monitor, clean gulp, and single white flash out.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add hurried footstep SFX as Marshall dashes toward the bathroom door."
+      ],
+      "flight": "s8",
+      "note": "Clear sick-stomach acting and fast run toward the bathroom door.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Slightly adjust Marshall's starting leg pose at 37.89 s so his shins sit cleanly in front of the exam bed rather than grazing it."
+      ],
+      "flight": "s9",
+      "note": "Great BEFORE/AFTER comparison, TEEMING WITH SPIRALS spelled correctly, and crisp whip pan into the reveal.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add tiny sizzling/fizzing micro-particles where the yellow acid droplets hit the top of the green mucus layer."
+      ],
+      "flight": "s10",
+      "note": "Standout 3D cross-section reveal: stomach x-ray, mucus shield, corkscrew spirals, bouncing acid drops, and ulcer heal/relapse.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a subtle warm spotlight shimmer on the Nobel medals as Marshall and Warren raise them."
+      ],
+      "flight": "s11",
+      "note": "Clean, celebratory Nobel Prize beat with both doctors clearly framed.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Keep the smooth push-in matching frame 1's exact focal length and beaker height."
+      ],
+      "flight": "back",
+      "note": "Seamless loop return: TODAY: ANTIBIOTICS clears before 58.5 s and Marshall lands on his frame-1 pose on 'All because'.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s10",
+      "idea": "Add a subtle fizzing sound and tiny splash ring each time a yellow acid drop bounces off the mucus layer."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r3-1",
+      "category": "picture",
+      "end_s": 22.8,
+      "fix": "In s5 (animal room), delay the pan left by 0.3 s (start moving after 22.6 s) or shift Marshall 0.25 m left so his head is not clipped by the right frame edge at 22.5 s, and place the REJECTED pill above the desk papers instead of over his chin.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "Marshall's face is clipped in half by the right edge of the frame at 22.5 s during the pan left toward the piglet pen, with the REJECTED pill overlapping his chin.",
+      "severity": "medium",
+      "time_s": 22.5
+    },
+    {
+      "id": "r3-2",
+      "category": "labels",
+      "end_s": 8.1,
+      "fix": "In s2, start the ACID pill at 7.3 s and hold it until 8.4 s (about 1.1 s total) before ULCER HEALED appears at 8.5 s.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The ACID pill label at 7.5 s disappears before 8.0 s, leaving it on screen for only ~0.5 s.",
+      "severity": "low",
+      "time_s": 7.5
+    },
+    {
+      "id": "r3-3",
+      "category": "acting",
+      "end_s": 27.8,
+      "fix": "In s6, move the senior doctor 0.2 m right so he does not block the word BACTERIA on the flip chart, and rotate him 30 degrees toward the chart when he taps it at 27.3 s.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "The senior doctor's body covers the word BACTERIA on the flip chart at 26.5-27.0 s, and he points awkwardly behind his own head at 27.5 s.",
+      "severity": "low",
+      "time_s": 26.8
+    }
+  ],
+  "previous": [
+    {
+      "id": "r2-1",
+      "note": "Businessman's full face is now clearly visible from 6.5 to 8.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-2",
+      "note": "The pill at 40.5-41.5 s reads 'TEEMING WITH SPIRALS'.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-3",
+      "note": "INFECTED? red X sign and piglet nosing the trough and turning away are clearly visible.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-4",
+      "note": "Marshall's face is crisp at 32.5 s with no motion-blur ghosting.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "A doctor drank a brew of living stomach bacteria, on purpose.",
+    "last_sentence_heard": "Today, most ulcers are cured with a short course of antibiotics. All because",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1: stickman doctor Marshall in a white lab coat behind a lab counter with a JULY 1984 calendar and framed spiral-bacteria picture on the pale green wall, holding a beaker of brown broth under his chin, with caption 'A doctor'."
+  },
+  "summary": "All four round-2 issues are fixed and the audio, loop seam, and mucus reveal are strong, but s5 clips Marshall's face in half at 22.5 s during the pan to the piglets.",
+  "verdict": "fix"
+}

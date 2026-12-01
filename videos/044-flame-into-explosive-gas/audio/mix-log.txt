@@ -1,0 +1,75 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -26.0 dB  sfx100v2_air_01.ogg  firedamp hissing from the blower
+  0.30 s   -22.0 dB  footstep_concrete_000.ogg  his steps up the gallery
+  0.90 s   -22.0 dB  footstep_concrete_001.ogg  his steps up the gallery
+  1.50 s   -22.0 dB  footstep_concrete_002.ogg  his steps up the gallery
+  3.25 s   -15.0 dB  swish-9.wav  whip into 1815
+  3.74 s   -24.0 dB  footstep_concrete_000.ogg  miners' steps
+  3.74 s   -16.0 dB  impactMining_000.ogg  pick at the coal face
+  4.24 s   -24.0 dB  footstep_concrete_001.ogg  miners' steps
+  4.36 s   -16.0 dB  impactMining_001.ogg  pick at the coal face
+  4.74 s   -24.0 dB  footstep_concrete_002.ogg  miners' steps
+  4.98 s   -16.0 dB  impactMining_002.ogg  pick at the coal face
+  5.24 s   -24.0 dB  footstep_concrete_003.ogg  miners' steps
+  5.60 s   -16.0 dB  impactMining_003.ogg  pick at the coal face
+  5.74 s   -24.0 dB  footstep_concrete_004.ogg  miners' steps
+  6.22 s   -16.0 dB  impactMining_004.ogg  pick at the coal face
+  6.24 s   -24.0 dB  footstep_concrete_000.ogg  miners' steps
+  6.74 s   -24.0 dB  footstep_concrete_001.ogg  miners' steps
+  6.84 s   -16.0 dB  impactMining_000.ogg  pick at the coal face
+  7.46 s   -16.0 dB  impactMining_001.ogg  pick at the coal face
+  8.08 s   -16.0 dB  impactMining_002.ogg  pick at the coal face
+  8.12 s   -29.0 dB  sfx100v2_air_01.ogg  firedamp creeping out
+ 11.02 s   -12.0 dB  impactSoft_heavy_000.ogg  the flinch at 'set off'
+ 11.67 s   -24.0 dB  sfx100v2_loop_machine_02.ogg  the winding engine
+ 13.66 s   -15.0 dB  impactMetal_light_000.ogg  the oil can set down on the pillar
+ 14.61 s   -16.0 dB  impactMetal_light_002.ogg  he picks up his lamp
+ 16.42 s   -23.0 dB  sfx100v2_air_01.ogg  gas hissing inside the doorway
+ 16.72 s   -23.0 dB  footstep_concrete_002.ogg  three men walking up
+ 17.27 s   -23.0 dB  footstep_concrete_003.ogg  three men walking up
+ 17.82 s   -23.0 dB  footstep_concrete_004.ogg  three men walking up
+ 18.37 s   -23.0 dB  footstep_concrete_000.ogg  three men walking up
+ 18.92 s   -23.0 dB  footstep_concrete_001.ogg  three men walking up
+ 19.47 s   -23.0 dB  footstep_concrete_002.ogg  three men walking up
+ 20.02 s   -23.0 dB  footstep_concrete_003.ogg  three men walking up
+ 25.13 s   -17.0 dB  sfx100v2_thunder_01.ogg  'explodes': a low rumble
+ 26.03 s   -22.0 dB  sfx100v2_air_01.ogg  firedamp hissing from the blower
+ 26.88 s   -24.0 dB  footstep_concrete_000.ogg  the men go out through the doorway
+ 27.28 s   -26.0 dB  footstep_concrete_001.ogg  the men go out through the doorway
+ 27.68 s   -28.0 dB  footstep_concrete_002.ogg  the men go out through the doorway
+ 28.08 s   -30.0 dB  footstep_concrete_003.ogg  the men go out through the doorway
+ 28.69 s   -21.0 dB  footstep_concrete_003.ogg  he walks on alone
+ 29.19 s   -21.0 dB  footstep_concrete_004.ogg  he walks on alone
+ 29.69 s   -21.0 dB  footstep_concrete_000.ogg  he walks on alone
+ 30.16 s   -19.0 dB  impactMetal_light_001.ogg  the lamp lifted into the gas
+ 32.06 s   -13.0 dB  fire-1.wav  the flame swells in the gas
+ 33.42 s   -12.0 dB  sfx100v2_air_03.ogg  the flame flickers
+ 33.72 s   -14.0 dB  sfx100v2_air_03.ogg  the flame flickers again
+ 34.39 s    -9.0 dB  sfx100v2_air_02.ogg  the flame goes out: a poof
+ 38.38 s   -26.0 dB  amb_outdoor1_loop.ogg  pithead ambience
+ 38.38 s   -30.0 dB  birds-isaiah658_0.ogg  evening birds
+ 39.38 s   -24.0 dB  footstep_grass_000.ogg  miners walk to the table
+ 39.83 s   -24.0 dB  footstep_grass_001.ogg  miners walk to the table
+ 40.28 s   -24.0 dB  footstep_grass_002.ogg  miners walk to the table
+ 40.73 s   -24.0 dB  footstep_grass_003.ogg  miners walk to the table
+ 41.18 s   -24.0 dB  footstep_grass_004.ogg  miners walk to the table
+ 41.63 s   -24.0 dB  footstep_grass_000.ogg  miners walk to the table
+ 43.64 s   -16.0 dB  impactMetal_light_003.ogg  a lamp picked up
+ 43.94 s   -17.0 dB  impactMetal_light_004.ogg  a second lamp picked up
+ 46.08 s   -27.0 dB  sfx100v2_air_01.ogg  air drawn in through the tubes
+ 47.46 s   -15.0 dB  click_002.ogg  pill: narrow
+ 48.78 s   -15.0 dB  click_003.ogg  pill: gas5
+ 49.77 s   -14.0 dB  fire-1.wav  the gas burns inside the lamp
+ 49.92 s   -15.0 dB  click_002.ogg  pill: burned2
+ 51.48 s   -15.0 dB  click_003.ogg  pill: used
+ 51.78 s   -20.0 dB  sfx100v2_air_02.ogg  the flame starves
+ 52.40 s   -15.0 dB  fire-1.wav  the fire front in the tube
+ 54.04 s   -15.0 dB  click_002.ogg  pill: squeeze
+ 55.80 s   -15.0 dB  click_003.ogg  pill: walls
+ 57.52 s   -15.0 dB  confirmation_001.ogg  pill: dies
+ 57.72 s   -16.0 dB  impactSoft_medium_001.ogg  the flame dies
+ 59.00 s   -26.0 dB  sfx100v2_air_01.ogg  firedamp hissing from the blower
+ 59.27 s   -22.0 dB  footstep_concrete_001.ogg  his steps up the gallery
+ 59.87 s   -22.0 dB  footstep_concrete_002.ogg  his steps up the gallery
+ 60.47 s   -22.0 dB  footstep_concrete_003.ogg  his steps up the gallery
+ 61.07 s   -22.0 dB  footstep_concrete_004.ogg  his steps up the gallery

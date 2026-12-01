@@ -1,0 +1,247 @@
+{
+  "video": "034-drank-bacteria-to-prove-it",
+  "round": 1,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 101,
+  "attempt": 1,
+  "audio_notes": "Lively, clear narration matches the script word-for-word with no clipping. Suspense music bed stays audible under the voice throughout and carries cleanly into the loop seam. SFX and whip swishes land on beats.",
+  "flights": [
+    {
+      "enhancements": [
+        "Show the ON PURPOSE pill 0.4 s earlier (2.5 s) so it is fully read before the 3.0 s whip pan.",
+        "Add a subtle condensation/liquid slosh inside the brown broth beaker as Marshall raises it."
+      ],
+      "flight": "s1",
+      "note": "Strong opening hook and clear lab staging; ON PURPOSE pill is slightly rushed right into the 3.0 s whip pan.",
+      "scene_prompt": "Continuous slow push across a glossy toy-world lab bench toward Barry Marshall (white lab coat, tie) standing behind the counter, holding a glass beaker of brown broth just under his chin at t=0.00 s. Foreground: petri dishes and a labeled BROTH bottle on the grey counter. Midground: Marshall lifts and drinks from the beaker on 'drank a brew' (0.5-1.5 s), lowers it by 2.2 s, with LIVING BACTERIA pill at 1.4 s and ON PURPOSE pill at 2.5 s before a fast whip pan right at 3.05 s with a swish SFX. Background: two shelves of colourful reagent bottles, a framed stomach-lining histology print, and a JULY 1984 calendar on the pale green wall. Bright overhead lab lighting, crisp ink outlines.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Keep the businessman's head angled at least 45 degrees toward camera during 6.5-8.2 s so his stressed expression stays visible.",
+        "Swap the liquid bottle for a small pill bottle/tablet prop on 'Pills could heal' at 7.8 s."
+      ],
+      "flight": "s2",
+      "note": "Good hospital exterior push and ulcer beat, but the businessman's hair hides his face completely from 6.5 to 8.0 s.",
+      "scene_prompt": "Continuous downward push from the ROYAL PERTH HOSPITAL facade (columns, windows, tiled plaza) onto a doctor in a white coat and a stressed businessman in a brown suit holding a briefcase (3.38-10.08 s). Pill 1982 sits at 18% from top at 4.0-4.8 s. Doctor points toward businessman's temple on 'Stress' (5.8 s, STRESS pill) and holds out an antacid/pill bottle on 'too much acid' (7.2 s, ACID pill), keeping businessman's head pitched no more than 15 degrees so his worried face stays visible. Businessman swallows a pill on 'Pills could heal' (8.0 s), smiles with ULCER HEALED pill (8.5 s), then clutches his stomach in pain with CAME BACK pill (9.4 s). Daylight plaza shadows, swallow gulp and pop SFX.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Keep camera slightly wider (fov 47) from 14.0 to 16.5 s so Robin Warren's face is never clipped on the left edge.",
+        "Slow Warren's arm gesture at 12.8-13.3 s to remove the grey motion-blur smear over the microscope."
+      ],
+      "flight": "s3",
+      "note": "Good Pathology lab staging and monitor reveal, but Warren's fast arm swing smears at 13.0 s and his face is clipped on the left from 14.5 to 16.5 s.",
+      "scene_prompt": "Continuous push and gentle right drift across the Royal Perth Hospital Pathology lab bench (10.08-18.53 s). Foreground: microscope slides, staining bottles, and trash bin. Midground: pathologist Robin Warren (grey hair, glasses, white coat) peers into a microscope at 10.5-12.5 s (ROBIN WARREN pill), then gestures smoothly without fast arm whips toward the CRT monitor showing pink inflamed stomach lining and spirals (SPIRALS pill at 13.0 s, INFLAMED STOMACHS pill at 14.5 s). Keep framing wide enough (fov 47) that Warren remains fully inside the left edge as young doctor Barry Marshall walks in from the right at 15.5 s (BARRY MARSHALL pill) and points at the monitor on 'doing the damage' (17.5 s, DOING THE DAMAGE? pill). Background: PATHOLOGY sign, wall clock, histology print. Warm lab light, microscope click and monitor hum SFX.",
+      "score": 3
+    },
+    {
+      "enhancements": [],
+      "flight": "s4",
+      "note": "Clean, expressive senior doctor, clear glowing glass stomach of acid, readable pill and acting.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Keep REJECTED pill anchored lower and further left over the desk papers so it is never clipped at the top-right edge.",
+        "Add a syringe or feed bowl prop and a clipboard with a red cross in the pigpen beat so the failed infection attempt reads visually."
+      ],
+      "flight": "s5",
+      "note": "Clear desk-to-pigpen push, but REJECTED pill is clipped at the top-right (22.5-23.0 s), Marshall's head blocks the frame at 23.0 s, and piglets lack an active attempt prop.",
+      "scene_prompt": "Continuous push from Marshall's desk past him into the animal room pigpen (21.48-25.13 s). Foreground/Midground: Marshall stands behind a wooden desk holding a letter titled THE EDITOR as REJECTED papers lie on the desk; REJECTED pill pops cleanly inside the upper-left/center safe zone (22.0-22.8 s) before the camera glides past Marshall's left shoulder (23.0 s, avoiding blocking half the frame) toward PEN 3 PIGLETS behind metal bars on yellow straw. A gloved hand holds a sample vial/clipboard with a red cross near the trough on 'infect piglets' (23.4 s, INFECT PIGLETS pill), then DIDN'T WORK pill pops at 24.4 s as the piglets sniff unharmed. Background: corkboard JOURNALS SAY NO, hanging red barn lamps. Stamp thud and soft piglet grunt SFX.",
+      "score": 3
+    },
+    {
+      "enhancements": [],
+      "flight": "s6",
+      "note": "Clear flip-chart confrontation with senior doctor pointing to DAMAGE and BACTERIA and angry seated critic.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Show an endoscope cable/monitor or scope tube beside Marshall on 'a camera down his throat' (31.5-33.5 s) instead of only a clipboard.",
+        "Angle the green-capped colleague 35 degrees toward the camera so their face is visible rather than the back of their cap."
+      ],
+      "flight": "s7",
+      "note": "Missing the endoscope visual on 'a camera down his throat', and the colleague mostly shows the back of their head.",
+      "scene_prompt": "Continuous push along the 1984 lab counter toward Marshall (28.22-35.36 s). Background: JULY 1984 calendar, shelves of bottles, histology print. Marshall taps his chest on 'test animal' (30.2 s, 1984 pill at 29.0 s, TEST ANIMAL pill at 31.0 s). At 31.5 s, a colleague in a green surgical cap stands on the left angled 35 degrees toward camera (face visible) holding a flexible endoscope tube near Marshall and a SCOPE CHECK / HEALTHY clipboard (HEALTHY STOMACH pill at 33.0 s). On 'drank the brew in one gulp' (33.8 s, ONE GULP pill), Marshall raises the beaker of brown broth and drinks it down before a 0.3 s white flash at 35.1 s. Gulp and clipboard click SFX.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a visible bathroom door on the right/back wall and keep Marshall in frame running toward it from 36.2 to 37.6 s with feet grounded on the floor."
+      ],
+      "flight": "s8",
+      "note": "Good sick hunched pose after the flash, but Marshall runs off-screen leaving 1.5 s of empty lab counter (and feet 3 cm above floor).",
+      "scene_prompt": "After the 0.3 s white flash (DAYS LATER pill at 35.5 s), camera tracks backward slightly as Marshall stands in the lab hunched over, clutching his stomach with a nauseated expression (35.5-36.2 s). Behind him on the back-right wall is a labeled BATHROOM door. On 'ran to the bathroom to throw up' (36.3-37.7 s), Marshall stays in frame with feet firmly on the tiled floor, sprinting toward and pushing open the bathroom door as the camera pushes after him into a hard cut at 37.87 s. Footsteps and door swing SFX.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Separate Marshall and the step-stool/exam table by 0.25 m so his legs do not intersect the box at 37.89 s.",
+        "Give Marshall an uncomfortable/wincing expression at 41.5-42.5 s instead of a happy smile."
+      ],
+      "flight": "s9",
+      "note": "BEFORE/AFTER monitors read clearly, but Marshall's legs clip into the stool/box at 37.89 s and he smiles happily at 42.0 s.",
+      "scene_prompt": "Continuous push into the endoscopy room toward a rolling cart with BEFORE and AFTER monitors (37.87-42.86 s). On the left, Marshall sits on the exam table with his legs clearly in front of the step-stool (0.25 m clearance) looking queasy and uncomfortable. Green-capped doctor stands beside the cart holding the endoscope control (SECOND LOOK pill at 38.2 s). Camera pushes onto the twin monitors: BEFORE shows pale pink lining; AFTER glows red and inflamed at 39.5 s (RED, INFLAMED pill), then zooms/switches to a microscope view teeming with green spirals at 40.5 s (TEEMING WITH SPIRALS pill). Pull slightly back/left at 42.0 s for GERM CAME FIRST pill before a push/whip into the reveal at 42.86 s. Monitor beep SFX.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Keep the ACID CAN'T REACH pill anchored in the upper-center safe zone so it is never clipped at the top-right edge (47.3-48.2 s).",
+        "Lower the STOMACH pill slightly at 43.0-43.5 s so it does not touch the top frame edge."
+      ],
+      "flight": "s10",
+      "note": "Excellent 3D cutaway stomach wall, mucus, and spiral animation; only marred by the clipped ACID CAN'T REACH pill at 47.5-48.0 s.",
+      "scene_prompt": "Continuous push into the glowing 3D cutaway stomach model and cross-section wall block (42.86-52.48 s). Top: glowing yellow-green cutaway stomach (STOMACH pill at 15% from top at 43.0 s). Bottom/Middle: brown muscle base, pink epithelial cell layer, translucent blue-green mucus blanket, and falling yellow acid drops. Camera pushes onto the mucus layer at 45.2 s (MUCUS pill), then closer onto green corkscrew spirals wriggling beneath the mucus at 46.0 s (SPIRALS HIDE HERE pill). Keep ACID CAN'T REACH pill centered in the upper-middle safe zone (47.3-48.3 s) as acid drops splash harmlessly off the top of the mucus. On 'acid pills healed ulcers' (48.8 s), acid drops thin and the red patch heals pink (ULCER HEALED pill at 49.5 s), spirals remain beneath (GERMS STAYED pill at 50.5 s), then the lining reddens again (CAME BACK pill at 52.0 s). Bubble, sizzle, and heal chime SFX.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s11",
+      "note": "Strong, joyful Nobel Prize stage shot with both doctors holding medals and spiral projection behind.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "back",
+      "note": "Smooth loop return to the lab; TODAY: ANTIBIOTICS clears before the final 0.5 s and lines up cleanly with frame 0.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Add a tiny thought-bubble or steaming coffee cup next to the stressed businessman to reinforce 'Stress' visually."
+    },
+    {
+      "flight": "s11",
+      "idea": "Add subtle camera-flash pops in the dark auditorium foreground during the Nobel Prize applause."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r1-1",
+      "category": "story",
+      "end_s": 33.56,
+      "fix": "In s7 (31.5-33.5 s), add a flexible endoscope tube/monitor beside Marshall so the camera down his throat is shown, and angle the green-capped colleague 35 degrees toward camera so their face is visible instead of the back of their cap.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "Missing story beat: on 'a camera down his throat showed a healthy stomach', no endoscope is shown (only a clipboard), and the colleague shows the back of their head from 32.0 to 35.0 s.",
+      "severity": "high",
+      "time_s": 31.5
+    },
+    {
+      "id": "r1-2",
+      "category": "story",
+      "end_s": 37.8,
+      "fix": "In s8, add a bathroom door on the back-right lab wall and keep Marshall in frame running toward and through it from 36.2 to 37.6 s with feet grounded at y=0.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "Marshall exits left by 36.3 s, leaving an empty lab counter for 1.5 s during 'ran to the bathroom to throw up' (and spatialcheck reports his feet 3 cm above the floor at 37.13 s).",
+      "severity": "medium",
+      "time_s": 36.3
+    },
+    {
+      "id": "r1-3",
+      "category": "labels",
+      "end_s": 48.2,
+      "fix": "In s10 (47.0-48.5 s), anchor the ACID CAN'T REACH pill in the upper-center safe zone (x=0.5, y=0.25) so the full text stays inside the frame.",
+      "flight": "s10",
+      "previous_id": "",
+      "problem": "The ACID CAN'T REACH pill label is clipped off the top-right edge of the frame at 47.5-48.0 s, leaving only 'T REACH' visible.",
+      "severity": "medium",
+      "time_s": 47.3
+    },
+    {
+      "id": "r1-4",
+      "category": "labels",
+      "end_s": 23.1,
+      "fix": "In s5, move the REJECTED pill anchor lower and left over the desk papers (22.0-22.8 s) and delay or widen the camera push past Marshall at 23.0 s so his head does not block half the frame.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "The REJECTED pill label is clipped off the top-right edge at 22.5-23.0 s ('EJECTED'), and Marshall's blurred head blocks the right half of the frame at 23.0 s.",
+      "severity": "medium",
+      "time_s": 22.4
+    },
+    {
+      "id": "r1-5",
+      "category": "acting",
+      "end_s": 8.1,
+      "fix": "In s2 (6.3-8.2 s), limit the businessman's head pitch/yaw so he stays angled at least 45 degrees toward the camera and his face remains visible.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The businessman turns/tilts his head down and away from 6.5 to 8.0 s so only the top/back of his hair is visible and his face is hidden.",
+      "severity": "medium",
+      "time_s": 6.5
+    },
+    {
+      "id": "r1-6",
+      "category": "camera",
+      "end_s": 16.5,
+      "fix": "In s3, slow Warren's arm gesture at 12.8-13.3 s to remove the blur smear, and widen fov to 47 (or pull back 0.4 m) from 14.0 to 16.5 s so Warren stays inside the left frame edge.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "Robin Warren's fast arm swing creates a grey motion-blur smear at 13.0 s, and the camera pan right clips half of Warren's face on the left edge from 14.5 to 16.5 s.",
+      "severity": "medium",
+      "time_s": 13
+    },
+    {
+      "id": "r1-7",
+      "category": "picture",
+      "end_s": 42.5,
+      "fix": "In s9, move Marshall or the step-stool 0.25 m apart at 37.89 s so his legs clear the box, and set Marshall's expression to queasy/wincing at 41.5-42.5 s.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "Marshall's legs intersect the step-stool/roundedbox at 37.89 s (flagged by spatialcheck), and he is smiling happily on the exam bed at 42.0 s right after vomiting.",
+      "severity": "medium",
+      "time_s": 37.9
+    },
+    {
+      "id": "r1-8",
+      "category": "labels",
+      "end_s": 3.3,
+      "fix": "Show the ON PURPOSE pill 0.4 s earlier (2.5 s) in s1 so it is read before the 3.0 s whip pan.",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "ON PURPOSE pill appears at 2.8 s and is caught in the s1-to-s2 whip pan blur at 3.0 s.",
+      "severity": "low",
+      "time_s": 2.8
+    },
+    {
+      "id": "r1-9",
+      "category": "labels",
+      "end_s": 43.6,
+      "fix": "Lower the 1982 pill in s2 (4.0-5.0 s) and the STOMACH pill in s10 (43.0-43.5 s) by ~5% of frame height so they clear the top edge.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "1982 pill (4.0-5.0 s) and STOMACH pill (43.0-43.5 s) sit very close to the top frame edge.",
+      "severity": "low",
+      "time_s": 4.5
+    },
+    {
+      "id": "r1-10",
+      "category": "story",
+      "end_s": 25,
+      "fix": "Add a gloved hand with a sample vial/feed bowl or a clipboard with a red cross in s5 at 23.4-24.8 s to visually show the failed piglet infection attempt.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "Piglets in s5 (23.4-25.0 s) just stand in the pen without any visible infection attempt action or prop.",
+      "severity": "low",
+      "time_s": 23.4
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "A doctor drank a brew of living stomach bacteria, on purpose.",
+    "last_sentence_heard": "Today, most ulcers are cured with a short course of antibiotics. All because",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1; stickman doctor in white lab coat behind a grey-topped counter holding a beaker of brown broth under his chin, shelves of bottles, histology print, and JULY 1984 calendar behind him, caption 'A doctor' at 69% down."
+  },
+  "summary": "Strong story, narration, and 3D mucus-reveal diagram, but needs fixes for a missing endoscope beat (s7), empty bathroom-run frame (s8), two clipped pill labels (s5, s10), hidden/clipped faces (s2, s3), and stool intersection (s9).",
+  "verdict": "fix"
+}

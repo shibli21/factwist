@@ -1,0 +1,103 @@
+1
+00:00:00,000 --> 00:00:03,410
+He held a burning lamp to a crack leaking explosive gas.
+
+2
+00:00:03,520 --> 00:00:08,270
+You see, in 1815, miners at Killingworth in northern England worked by candlelight.
+
+3
+00:00:08,160 --> 00:00:11,810
+But the coal gave off firedamp, a gas one flame could set off.
+
+4
+00:00:11,780 --> 00:00:13,970
+George Stephenson looked after the mine's engines.
+
+5
+00:00:14,000 --> 00:00:16,510
+He built a lamp whose flame couldn't get out to the gas.
+
+6
+00:00:16,580 --> 00:00:20,110
+In October, he carried it to a gallery where gas hissed from the roof.
+
+7
+00:00:20,140 --> 00:00:21,270
+Two men went with him.
+
+8
+00:00:21,180 --> 00:00:23,530
+The one who knew firedamp best sniffed the air.
+
+9
+00:00:23,540 --> 00:00:28,530
+"Bring a light in here, and this whole gallery explodes." Then both men backed away, out of sight.
+
+10
+00:00:28,280 --> 00:00:29,850
+Stephenson walked on alone.
+
+11
+00:00:29,600 --> 00:00:31,990
+He held the lamp right in the stream of gas.
+
+12
+00:00:32,080 --> 00:00:33,230
+The flame grew bigger.
+
+13
+00:00:33,280 --> 00:00:34,030
+Then it flickered.
+
+14
+00:00:34,000 --> 00:00:35,050
+Then it went out.
+
+15
+00:00:35,020 --> 00:00:36,370
+The gas never exploded.
+
+16
+00:00:36,520 --> 00:00:38,370
+But a dead lamp is useless underground.
+
+17
+00:00:38,640 --> 00:00:42,150
+So in November he brought a better one, with three narrow air tubes.
+
+18
+00:00:42,260 --> 00:00:45,530
+It burned better, and some miners chose it over Humphry Davy's lamp.
+
+19
+00:00:45,520 --> 00:00:46,150
+Here's the trick.
+
+20
+00:00:46,280 --> 00:00:48,610
+Air could only get in through narrow metal tubes.
+
+21
+00:00:48,720 --> 00:00:49,830
+The gas came in too.
+
+22
+00:00:49,840 --> 00:00:52,530
+It burned inside the lamp, then used up the air.
+
+23
+00:00:52,500 --> 00:00:55,450
+Fire trying to get back out has to squeeze down those tubes.
+
+24
+00:00:55,540 --> 00:00:57,250
+The metal walls soak up its heat.
+
+25
+00:00:57,200 --> 00:00:59,270
+The flame dies before it reaches the gas.
+
+26
+00:00:59,020 --> 00:01:01,330
+So where do you test a lamp like that?

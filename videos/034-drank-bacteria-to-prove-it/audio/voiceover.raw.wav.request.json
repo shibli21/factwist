@@ -1,10 +1,39 @@
 {
   "kind": "speech",
-  "via": "openrouter",
-  "model": "google/gemini-3.8-flash-tts",
+  "model": "gemini-3.8-flash-tts",
   "voice": "Fenrir",
-  "requested_at": "2026-11-27T22:31:27.096Z",
-  "text_sha256": "2f202febc7921b9d3a08542ddf90c30f8a833d30d082e89e915b2ec1258f66a6",
+  "requested_at": "2026-12-01T20:06:13.992Z",
+  "request_id": "96d6b862-1944-4623-8617-42e57e951406",
+  "text_sha256": "0dfc96ab455f39da11d540b413d063b6028fb5ad1b45951725facc999de44e37",
   "status": "complete",
-  "seconds": 76.87
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY_1",
+      "fp": "d219f2e34f2c",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY_1",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 338,
+    "candidatesTokenCount": 2192,
+    "totalTokenCount": 2530,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 338
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2192
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\034-drank-bacteria-to-prove-it\\audio\\voiceover.raw.native.wav",
+  "output": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\034-drank-bacteria-to-prove-it\\audio\\voiceover.raw.wav",
+  "sha256": "3be87a4d1b6100632b42738af9076a95501d1b2aee588078fa052c3620cbd30f"
 }

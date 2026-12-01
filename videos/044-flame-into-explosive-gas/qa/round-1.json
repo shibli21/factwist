@@ -1,0 +1,249 @@
+{
+  "video": "044-flame-into-explosive-gas",
+  "round": 1,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 101,
+  "attempt": 1,
+  "audio_notes": "Fast, clear Fenrir narration matches exact script with no mispronunciations or clipping. Suspense music bed stays audible under voice throughout. Gas hiss and flame-out SFX at 18-19.8 s and 30-34.8 s are too faint.",
+  "flights": [
+    {
+      "enhancements": [
+        "Visible jagged roof crack with pale-green gas wisps streaming along the timber ceiling",
+        "Soft pressurized gas hiss SFX rising from 1.8 s to 3.0 s",
+        "Subtle dust motes drifting in the warm lamp light"
+      ],
+      "flight": "s1",
+      "note": "Lamp and hand cover Stephenson's left eye at 2.0-2.6 s, and no roof crack is visible for the gas leak.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy mine gallery. Camera starts medium-full in front of Stephenson in the open wooden doorway at 0.00 s and pushes slowly in while tilting slightly up toward a visible jagged crack in the upper-right timber roof leaking pale-green wisps of firedamp by 2.00 s. Depth: puddles, loose coal, and timber wedge in foreground; Stephenson centered in green coat and top hat; DANGER FOUL AIR sign and coal tub in middle; dark doorway behind. Stephenson walks two steps forward holding his brass-and-glass oil lamp 15 cm to his left (camera-right) so his face and both eyes stay completely clear, then looks up toward the roof crack on 'explosive gas' (2.00-2.80 s). Pill: EXPLOSIVE GAS upper-right at 2.00 s. Warm lamp key light, cool green gas tint above, gentle gas hiss SFX at 1.80-3.00 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Pickaxe sparks on the coal seam from the foreground hewer before he reacts",
+        "Faint creak of timber and distant pickaxe clinks under the narration",
+        "Clearer green firedamp creep along the ceiling timbers"
+      ],
+      "flight": "s2",
+      "note": "Left foreground miner is clipped at 6.5 s and turns his back to the camera from 9.0 to 11.3 s; KILLINGWORTH COLLIERY sign is hidden behind hats.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy mine roadway. Camera starts near the pit bottom and pushes steadily back along the timbered tunnel ahead of two miners carrying clay-held tallow candles (3.34-7.00 s), then settles on a three-shot with the third miner (hewer in green overalls) staged 0.35 m right of the left edge and angled 45 degrees toward camera so his face stays visible in three-quarter profile. Raise the KILLINGWORTH COLLIERY / HIGH PIT sign 0.45 m higher on the back wall so it reads cleanly above the miners' hats. On 'firedamp' (8.80 s), pale-green gas creeps from an upper-left seam; the two background miners gasp with sweat drops while the foreground miner looks up in alarm without turning his back, raising his candle cautiously. Pills: 1815 (4.0 s), KILLINGWORTH, N. ENGLAND (5.5 s), CANDLELIGHT (7.5 s), FIREDAMP (9.0 s), ONE FLAME SETS IT OFF (10.5 s). Warm candlelight, cool daylight shaft behind.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Thin steam puffs from the copper steam pipe and valve chest",
+        "Gentle mechanical chug and oil-can clink SFX"
+      ],
+      "flight": "s3",
+      "note": "Energetic engine room beat, but Stephenson's hand and lamp cap cover his mouth and right eye at 15.0-15.7 s.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy engine room. Camera glides from right across the green-and-brass winding engine with turning flywheel (11.67-13.50 s) and pushes into a medium shot of Stephenson at his wooden workbench (13.50-16.42 s). Keep GEORGE STEPHENSON and ENGINEWRIGHT pills clear above his top hat. Stephenson pours oil into the brass cup on 'engines', turns to the bench on 'built a lamp', and lifts his prototype lamp 15 cm to his left (camera-right) between 14.80 s and 16.00 s so the glowing flame sits beside his cheek while both eyes and mouth remain unobstructed. Pill: KEEP THE FLAME IN above his hat at 15.00 s. Warm daylight shafts from tall brick-wall windows, firebox glow, light engine chug SFX.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Faint gas hiss growing louder as the three men approach the foul gallery",
+        "Lantern light glinting off wet coal chunks on the floor"
+      ],
+      "flight": "s4",
+      "note": "Stephenson stands directly in front of both companions from 21.5 to 25.8 s, partially hiding the firedamp expert's face during his sniff and warning.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy mine roadway leading into the foul gallery. Camera pushes back ahead of Stephenson and two companions walking through the timber doorway (16.42-21.00 s), then holds a wide-enough three-shot (fov 48) from 21.00 s to 26.03 s with the three men spaced 0.45 m apart horizontally: the firedamp expert in brown cap and overalls unobstructed on the left, Stephenson slightly right of center holding the lit lamp low, and the suited man clear on the right. On 'sniffed the air' (22.00 s), the expert tilts his nose up toward the green roof gas; on 'Bring a light in here, and this whole gallery explodes' (23.54-25.72 s), he gestures urgently with both hands while his full face and worried expression remain visible. Pills: OCTOBER 1815 (16.5 s), FOUL GALLERY (19.0 s), FIREDAMP EXPERT (21.5 s).",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Crisper gas hiss at 30.2-32.5 s and a subtle flame sputter/poof at 33.3-34.8 s",
+        "Warm-to-dim lighting shift on Stephenson's face as the lamp dies at 34.5 s"
+      ],
+      "flight": "s5",
+      "note": "Strong acting and flame swell/flicker/out beat, but Stephenson's fist and lamp cap overlap his nose and eye at 31.0-34.5 s.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy foul gallery. Camera starts wide as the two companions back out through the doorway (26.03-28.50 s), then pushes in to a close-up as Stephenson walks forward alone and raises the lamp into the green gas stream (29.60-34.80 s). Extend Stephenson's arm 15 cm further forward (camera-right) so his hand and the lamp's brass cap clear his nose and eyes in profile while he watches the flame swell (32.08 s), flicker (33.28 s), and die (34.00-34.80 s). Pull slightly back as he beams in relief on 'never exploded' (35.02 s), then lowers the dark lamp and frowns on 'useless underground' (36.52 s), keeping USELESS IN THE DARK pill 8% below the top edge. Add gas hiss SFX at 30.2-32.5 s and flame-out poof at 34.0 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Clear view of the three copper air tubes at the base of Stephenson's lamp above the caption zone",
+        "Distinct wire-gauze cylinder on Davy's lamp on the right side of the trestle table"
+      ],
+      "flight": "s6",
+      "note": "NOVEMBER 1815 pill covers Stephenson's eyes at 39.0-39.8 s; air tubes hidden by captions; Stephenson sliced at left edge at 42.5 s; DAVY'S LAMP pill over identical-looking lamp.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy pithead lamp cabin in November. Camera starts on Stephenson holding his improved lamp on the left (38.38-42.00 s), then slides right to two miners at a trestle table of lamps with the lampman visible between/beside them (42.30-45.40 s). Place NOVEMBER 1815 pill 0.45 m higher above Stephenson's hat at 38.80 s. Have Stephenson hold the lamp 15 cm to his left and slightly higher (above the 69% caption line) so his face is clear and the three copper air tubes at the lamp's base are clearly visible on 'three narrow air tubes' (40.64 s). Complete the slide right before 42.30 s so Stephenson is cleanly out of frame rather than half-clipped. On the table, stage Stephenson's three-tube lamps on the left (picked up by the two smiling miners on 'some miners chose it') and a distinct wire-gauze Davy lamp on the right under the DAVY'S LAMP pill (44.50 s), with the lampman shifted 0.4 m left so his face is unobstructed.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Subtle warm-amber glow pulsing inside the X-ray glass chimney as the gas burns at 50.0 s"
+      ],
+      "flight": "s7",
+      "note": "Clean, readable, well-synced X-ray diagram showing air and gas entering the three narrow tubes and burning until air is used up.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Subtle thermal shimmer along the copper walls as the orange heat beads absorb into the metal"
+      ],
+      "flight": "s8",
+      "note": "Clear cut-open metal tube reveal; only fault is the INSIDE THE LAMP pill clipped at the top-left corner at 53.0 s.",
+      "scene_prompt": "Vertical 9:16 glossy 3D blueprint reveal. Keep the existing continuous push along the cut-open copper tube between the glass box (INSIDE THE LAMP) on the left and the MINE GAS box on the far right (52.40-59.00 s), with the orange flame front squeezing in, heat beads transferring into the metal walls, and the flame dying before reaching the gas. Lower the INSIDE THE LAMP pill anchor by 0.25 m (about 8% down from the top edge) from 52.40 s to 53.80 s so it is never clipped by the top frame border.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "back",
+      "note": "Clean loop back to the gallery doorway matching frame 0 with crisp delivery of the closing question.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s7",
+      "idea": "Add a faint blueprint scale ruler or subtle depth grid pulse when the flame extinguishes at 52.0 s to emphasize the air running out."
+    },
+    {
+      "flight": "s3",
+      "idea": "Have a framed chalk sketch of the three-tube lamp visible on the back wall behind the workbench as foreshadowing."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r1-1",
+      "category": "picture",
+      "end_s": 2.6,
+      "fix": "In s1 (places/gallery.js), offset Stephenson's lamp-holding hand 15 cm to camera-right and forward from 1.80 s to 2.70 s so the lamp cap clears his face and both eyes stay visible.",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "Stephenson's hand and the brass lamp cap sit directly over his left eye when he raises the lamp.",
+      "severity": "medium",
+      "time_s": 2
+    },
+    {
+      "id": "r1-2",
+      "category": "story",
+      "end_s": 3,
+      "fix": "In s1 (places/gallery.js), frame a visible jagged crack in the upper-right roof leaking pale-green gas wisps by 2.00 s and aim Stephenson's lookAt up toward it from 1.90 s to 2.70 s.",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "The hook says 'to a crack leaking explosive gas', but no crack is visible in frame and Stephenson does not look up at the gas.",
+      "severity": "medium",
+      "time_s": 2
+    },
+    {
+      "id": "r1-3",
+      "category": "picture",
+      "end_s": 11.3,
+      "fix": "In s2 (places/roadway.js), shift the left foreground miner 0.35 m right toward center and angle him 45 degrees toward the camera from 6.50 s to 11.50 s so his face stays visible instead of the back of his head.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The left foreground miner is clipped at the left edge at 6.5 s and turns away from the camera from 9.0 to 11.3 s, showing the back of his head.",
+      "severity": "medium",
+      "time_s": 9
+    },
+    {
+      "id": "r1-4",
+      "category": "labels",
+      "end_s": 5.5,
+      "fix": "In s2 (places/roadway.js), raise the KILLINGWORTH COLLIERY / HIGH PIT wall sign by 0.45 m or shift it 0.5 m right so it reads clearly above the miners' hats from 3.50 s to 5.50 s.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The KILLINGWORTH COLLIERY wall sign in the background is mostly hidden behind the two miners' hats.",
+      "severity": "low",
+      "time_s": 4.5
+    },
+    {
+      "id": "r1-5",
+      "category": "picture",
+      "end_s": 15.7,
+      "fix": "In s3 (places/engine.js), offset Stephenson's lamp-holding hand 15 cm to camera-right between 14.80 s and 16.00 s so the lamp sits beside his face rather than in front of his mouth and right eye.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "Stephenson's hand and lamp cap cover his mouth and right eye when he holds up his lamp.",
+      "severity": "medium",
+      "time_s": 15
+    },
+    {
+      "id": "r1-6",
+      "category": "picture",
+      "end_s": 25.8,
+      "fix": "In s4 (places/roadway.js), widen the three-shot spacing by 0.45 m per actor from 21.00 s to 25.80 s so the firedamp expert on the left is unobstructed when sniffing at 22.0 s and warning at 23.5-25.7 s.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "Stephenson stands directly in front of both companions, partially hiding the firedamp expert's face behind Stephenson's shoulder and hat brim during his sniff and warning.",
+      "severity": "medium",
+      "time_s": 23.5
+    },
+    {
+      "id": "r1-7",
+      "category": "picture",
+      "end_s": 34.5,
+      "fix": "In s5 (places/gallery.js), extend Stephenson's lamp-holding arm 15 cm further forward (camera-right) from 30.50 s to 34.80 s so his fist and lamp cap clear his nose and eye in profile.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "Stephenson's fist and lamp cap overlap his nose and eye during the close-up gas test.",
+      "severity": "medium",
+      "time_s": 32
+    },
+    {
+      "id": "r1-8",
+      "category": "sfx",
+      "end_s": 34.8,
+      "fix": "Raise the pressurized gas hiss SFX by +4 dB at 18.00-19.80 s and 30.20-32.50 s, and add a crisp flame flicker-and-out poof SFX at 33.30-34.80 s.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "Gas hissing and the flame flickering/going out lack clear, audible sound effects.",
+      "severity": "low",
+      "time_s": 31
+    },
+    {
+      "id": "r1-9",
+      "category": "labels",
+      "end_s": 39.8,
+      "fix": "In s6 (places/pithead.js), raise the NOVEMBER 1815 pill anchor 0.45 m above Stephenson's top hat (or to the upper-right empty space) from 38.80 s to 40.00 s.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "The NOVEMBER 1815 pill label spawns directly over Stephenson's eyes and nose, hiding his face.",
+      "severity": "high",
+      "time_s": 39
+    },
+    {
+      "id": "r1-10",
+      "category": "picture",
+      "end_s": 42.8,
+      "fix": "In s6 (places/pithead.js), hold the better lamp 15 cm to camera-right and higher above the 69% caption zone at 40.6-42.0 s so the three copper tubes and his face are clear, and finish the camera slide right before 42.30 s so he is not clipped on the left edge.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "Stephenson's hand blocks his left eye at 41.0-42.0 s, the three air tubes are hidden behind captions, and Stephenson is cut in half by the left frame edge at 42.5 s.",
+      "severity": "medium",
+      "time_s": 42.5
+    },
+    {
+      "id": "r1-11",
+      "category": "story",
+      "end_s": 45.2,
+      "fix": "In s6 (places/pithead.js), place a distinct wire-gauze Davy lamp prop on the right side of the table under the DAVY'S LAMP pill while the miners lift Stephenson's three-tube lamp on the left, and shift the lampman 0.4 m left so his face is visible.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "The DAVY'S LAMP pill appears over a miner holding an identical-looking lamp, making the comparison unclear, and the lampman is hidden behind the miners.",
+      "severity": "medium",
+      "time_s": 44.5
+    },
+    {
+      "id": "r1-12",
+      "category": "labels",
+      "end_s": 53.5,
+      "fix": "In s8 (reveal), lower the INSIDE THE LAMP pill anchor by 0.25 m (about 8% down from the top edge) from 52.40 s to 53.80 s so the full pill stays inside the frame.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "The INSIDE THE LAMP pill label is partially clipped by the top edge of the frame.",
+      "severity": "medium",
+      "time_s": 53
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "He held a burning lamp to a crack leaking explosive gas.",
+    "last_sentence_heard": "So where do you test a lamp like that?",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1, showing George Stephenson in green coat and top hat holding a lit oil lamp in front of a wooden mine doorway with a DANGER FOUL AIR sign on the right and caption 'He held'."
+  },
+  "summary": "Clear narration and strong X-ray reveal (s7-s8), but needs fixes for NOVEMBER 1815 pill covering Stephenson's face (s6), lamp/hand blocking faces (s1, s3, s5, s6), obscured companions/miner back-of-head (s2, s4), and clipped label (s8).",
+  "verdict": "fix"
+}

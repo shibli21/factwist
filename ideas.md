@@ -125,7 +125,7 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 | 031-shipped-ice-to-tropics | 33 | The ship that carried winter to India |
 | 032-hood-into-poison-gas | 37 | The hood that went into the gas tunnel |
 | 033-water-cannon-sand-wall | 38 | The water that broke a wall of sand |
-| 034-drank-bacteria-to-prove-it | 39 | The doctor who drank the evidence |
+| 034-drank-bacteria-to-prove-it | 39 | The doctor who drank the evidence (looping rewrite; made 2026-12-02, Fenrir voice, 59.4 s, 3 QA rounds; ready to upload, not uploaded) |
 | 035-free-flights-sank-hoover | 40 | The free flights that swamped Hoover (never "sank") |
 | 036-bridge-too-flat | 41 | The bridge too flat to stand |
 | 037-balloon-over-border | 42 | The balloon that carried two families |
@@ -135,7 +135,7 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 | 041-stole-a-warship | 46 | The steamer that carried sixteen to freedom (looping rewrite; published 2026-11-29, https://youtube.com/shorts/pR5kDLu2AAQ) |
 | 042-falling-cat-broke-physics | 47 | The falling cat that baffled physicists |
 | 043-fining-late-parents | 48 | Why fining late parents made them later |
-| 044-flame-into-explosive-gas | 49 | The lamp that faced explosive gas |
+| 044-flame-into-explosive-gas | 49 | The lamp that faced explosive gas (looping rewrite; made 2026-12-02, ElevenLabs Bright 2 voice; not uploaded yet) |
 | 045-tunnel-copied-from-worm | 50 | The tunnel copied from a shipworm (looping rewrite; made 2026-12-01, ElevenLabs Bright 2 voice; published 2026-12-01, youtube.com/shorts/1O5fuHnUYcw) |
 
 Backlog scripts not used yet (20, each with `voiceover.txt` of 205 to 229 words and a `breakdown.md`): 01, 02, 03, 05, 06, 07, 09, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25. Re-check their facts on the web before narrating (the checks of 016 to 030 and 031 to 045 corrected 20 of 30 scripts).

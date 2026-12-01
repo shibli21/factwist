@@ -1,6 +1,6 @@
 // 034 place: the MEETING ROOM. A sceptical doctor (a composite, his lines dramatised) taps a glass model of a stomach
-// full of acid, laughs at the idea that anything lives there, then turns to his flip chart: damage first, bacteria
-// after? Marshall and Warren stand at the side. ONE flight (CUT.s4).
+// full of acid and laughs at the idea that anything lives there (visit 1, CUT.s4); later, at his flip chart with a second
+// critic, he doubles down: damage first, bacteria after (visit 2, CUT.s6). Marshall and Warren stand at the side.
 // Local space: floor y = 0, back wall z = BACK, cameras at +z.
 import * as THREE from 'three';
 import { paint, matte, mapped, steel, brass, glass, glow, canvasTex } from '@kit/toy/mat.js';
@@ -9,7 +9,7 @@ import { MOOD, dir } from '@kit/toy/env.js';
 import { glint } from '@kit/toy/fx.js';
 import { makeCast, makeStickman } from '@kit/actor';
 import {
-  M, G, at, rbox, cyl, lathe, pipe, F, TAU, FONT, SCEPTIC, MARSHALL, WARREN, roomShell, cityView, sweepGeo, STOMACH, FUNDUS,
+  M, G, at, rbox, cyl, lathe, pipe, F, TAU, FONT, SCEPTIC, CRITIC, MARSHALL, WARREN, roomShell, cityView, sweepGeo, STOMACH, FUNDUS,
   plant, poster, micrographTex, upright,
 } from '../props.js';
 import timing from '../timing.json';
@@ -21,9 +21,10 @@ const ROOMM = {
   haze: '#d8c4a8', hazeD: 0.006, charTint: '#fff4e2', charShadow: [0.76, 0.72, 0.76], bloom: 0.55, exposure: 0.82, sat: 1.1,
 };
 const BACK = -3.0, TBL = 0.75;
-const SCE = [-0.55, 0, -1.6], SCE2 = [-1.5, 0, -1.7]; // the sceptic, at the model, then at the chart
+const SCE = [-0.55, 0, -1.6], SCE2 = [-1.38, 0, -1.3]; // (QA r3-3: clear of BACTERIA on the chart) // the sceptic, at the model, then at the chart
 const MAR = [1.05, 0, -1.65], WAR = [1.75, 0, -1.4];
-const MODEL = [-0.6, TBL, -0.85]; // the glass stomach's base
+const CRIT = [-0.75, 0, -2.25]; // the second critic, behind the table, seen only on the second visit
+const MODEL = [-1.0, TBL, -1.15]; // at his right hand, beside him in frame, never in front of his face // the glass stomach's base
 const EASEL = [-2.0, 0, -1.25];
 const S = 0.46; // the model's scale (low enough that it never hides his face from the camera)
 
@@ -129,47 +130,66 @@ export function buildSeminar() {
   const sce = cast.add('sceptic', makeStickman(SCEPTIC), { at: SCE, yaw: 0.15, face: 'smug' });
   const mar = cast.add('marshall', makeStickman(MARSHALL), { at: MAR, yaw: -0.45, face: 'calm' });
   const war = cast.add('warren', makeStickman(WARREN), { at: WAR, yaw: -0.55, face: 'calm' });
+  const crit = cast.add('critic', makeStickman(CRITIC), { at: CRIT, yaw: 0.35, face: 'stern' });
   // Warren holds a print of the spirals
   const print = G(M(rbox(0.36, 0.28, 0.012, 0.005), matte('#f6f1e2', 0.7)), M(new THREE.PlaneGeometry(0.32, 0.24), mapped(micrographTex(), 0.7), { at: [0, 0, 0.008], cast: false }));
   g.add(print);
   cast.attach(print, -10, war.actor.sockets.handR, { spin: upright(war.actor, [0.02, 0.12, 0.05], -0.2) });
   war.at(-10).carry({ hand: 'R', carry: [0.3, -0.25, 0.6] });
   const glassTop = [MODEL[0] + 0.12, MODEL[1] + 0.3, MODEL[2] + 0.12];
-  sce.at(CUT.s4).lookAt(glassTop, { dur: W.said - CUT.s4 });
-  sce.at(W.sceptical).face('smug');
-  sce.at(W.said - 0.1).lookAt([0.3, 1.5, 4], { dur: 1.0 }).says(W.there + 0.4 - W.said);
-  sce.at(W.full - 0.35).tap(glassTop, [W.full, W.acid2], { hand: 'R' }).lookAt(glassTop, { dur: 0.9 });
-  sce.at(W.what).laugh(1.0).lookAt([1.0, 1.5, 3], { dur: 1.6 });
-  sce.at(W.live).shrug(1.0, { face: 'smug' });
-  sce.at(W.even - 0.1).lookAt(war, { dur: 1.6 }).point(war, { hand: 'L', hold: 1.3 }).says(1.8);
-  sce.at(W.bacteria2 - 0.2).walkTo(SCE2, { speed: 1.2, yaw: 0.75 });
+  // visit 1 (CUT.s4): "A senior doctor laughed. Nothing lives in stomach acid." He laughs, then taps the glass stomach
+  sce.at(CUT.s4).lookAt(glassTop, { dur: W.laughed - CUT.s4 - 0.1 });
+  sce.at(W.senior).face('smug');
+  sce.at(W.laughed - 0.1).laugh(0.9).lookAt([1.0, 1.5, 3], { dur: 0.9 });
+  sce.at(W.nothing - 0.1).lookAt([0.3, 1.5, 4], { dur: 1.0 }).says(W.acid2 + 0.3 - W.nothing);
+  sce.at(W.stomach2 - 0.35).tap(glassTop, [W.stomach2, W.acid2], { hand: 'R' });
+  sce.at(W.acid2 + 0.15).shrug(0.9, { face: 'smug' });
+  // visit 2 (CUT.s6): "Then the critics doubled down. The germs just move in after the damage." Now at his flip chart,
+  // with a second critic beside him, arms folded
   const D1 = [-1.92, 1.6, -1.1], D2 = [-1.92, 0.97, -1.1]; // DAMAGE, BACTERIA on the chart
-  sce.at(W.only).lookAt(D1, { dur: 1.2 });
-  sce.at(W.after - 0.3).tap(D1, [W.after], { hand: 'R' }).after(0.55).tap(D2, [W.damage2 + 0.25], { hand: 'R' });
-  sce.at(W.damage2 + 0.6).lookAt([0.5, 1.5, 4], { dur: 2 }).says(0.8).face('smug');
-  // Marshall and Warren: listening; Marshall frowns at the laugh, Warren lifts his print at "Warren was right"
+  sce.at(CUT.s6).stand({ at: SCE2, yaw: -0.35 }).lookAt([0.2, 1.5, 4], { dur: 100 }).face('smug');
+  sce.at(W.doubled - 0.1).says(0.7);
+  sce.at(W.germs - 0.3).tap(D2, [W.germs + 0.05], { hand: 'R' }).after(0.45).tap(D1, [W.after + 0.1], { hand: 'R' });
+  sce.at(W.damage2).lookAt([0.5, 1.5, 4], { dur: 2 }).says(0.6).face('smug');
+  crit.at(CUT.s6).foldArms(CUT.s7 - CUT.s6 + 0.5).lookAt([0.3, 1.5, 4], { dur: 1.5 }).face('stern');
+  crit.at(W.down - 0.1).nod(2);
+  // Marshall and Warren: listening; Marshall frowns at the laugh, Warren lifts his print of the spirals as the answer
   mar.at(CUT.s4).lookAt(sce, { dur: 100 });
-  mar.at(W.what + 0.2).face('stern');
-  mar.at(W.maybe).face('think');
+  mar.at(W.laughed + 0.2).face('stern');
+  mar.at(CUT.s6).face('think');
   war.at(CUT.s4).lookAt(sce, { dur: 100 });
-  war.at(W.warren2 - 0.2).carry({ hand: 'R', carry: [0.35, 0.0, 0.8] }).face('calm');
-  war.at(W.maybe + 0.3).carry({ hand: 'R', carry: [0.3, -0.25, 0.6] }).face('think');
+  war.at(W.lives).carry({ hand: 'R', carry: [0.35, 0.0, 0.8] }).face('calm');
+  war.at(W.acid2 + 0.3).carry({ hand: 'R', carry: [0.3, -0.25, 0.6] }).face('think');
 
-  const stars = glint([{ at: [MODEL[0] + 0.1, MODEL[1] + 0.45, MODEL[2] + 0.12], size: 0.16, t0: W.full + 0.05, dur: 0.35 }]);
+  const stars = glint([{ at: [MODEL[0] + 0.1, MODEL[1] + 0.45, MODEL[2] + 0.12], size: 0.16, t0: W.stomach2 + 0.05, dur: 0.35 }]);
   g.add(stars.g);
   timed.push((t) => stars.update(t));
 
-  const shots = [{
-    name: 'meeting room: the sceptic and his glass stomach of acid', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: ROOMM, shadow: 9,
-    T: [CUT.s4, W.full, W.there, W.warren2 + 0.4, W.after, CUT.s5],
-    pos: [[0.2, 2.5, 4.2], [-0.4, 2.3, 3.7], [0.4, 2.4, 4.8], [0.85, 2.4, 5.4], [-0.9, 2.2, 3.9], [-1.0, 2.15, 3.7]],
-    look: [[-0.75, 1.2, -1.3], [-0.85, 1.15, -1.25], [0.0, 1.25, -1.4], [0.7, 1.3, -1.5], [-1.5, 1.35, -1.25], [-1.55, 1.35, -1.25]],
-    fov: [32, 31, 35, 38, 32, 31], focusOn: [-0.2, 1.25, -1.4], K: 50, band: 0.05,
-  }];
-  const labels = [
-    ['A SCEPTIC', { at: [SCE[0] - 0.2, 2.12, SCE[2]], from: W.sceptical, to: W.full - 0.2, size: 0.05 }],
-    ['FULL OF ACID', { at: [MODEL[0] - 0.45, MODEL[1] + 0.42, MODEL[2] + 0.1], from: W.full, to: W.even - 0.1, size: 0.052, rim: '#c6e85a' }],
-    ['DAMAGE FIRST?', { at: [-1.6, 2.35, -1.2], from: W.damage2, to: CUT.s5 - 0.05, size: 0.055, rim: '#ff6b5a' }],
+  const shots = [
+    { name: 'meeting room: the sceptic laughs at his glass stomach of acid', from: CUT.s4, to: CUT.s5, in: 'cut', mood: ROOMM, shadow: 9, pace: 'push',
+      T: [CUT.s4, W.nothing, CUT.s5],
+      pos: [[0.15, 2.45, 4.6], [-0.25, 2.3, 3.75], [-0.35, 2.26, 3.5]],
+      look: [[-0.6, 1.25, -1.35], [-0.7, 1.2, -1.3], [-0.72, 1.18, -1.28]],
+      fov: [34, 32, 31.5], focusOn: [-0.6, 1.25, -1.4], K: 50, band: 0.05 },
+    { name: 'meeting room: the critics double down at the flip chart', from: CUT.s6, to: CUT.s7, in: 'cut', mood: ROOMM, shadow: 9, pace: 'push',
+      T: [CUT.s6, W.germs, CUT.s7],
+      pos: [[-0.1, 2.35, 4.6], [-0.5, 2.22, 3.8], [-0.62, 2.18, 3.55]],
+      look: [[-1.25, 1.38, -1.4], [-1.32, 1.35, -1.3], [-1.35, 1.34, -1.28]],
+      fov: [38, 36, 35.5], focusOn: [-1.5, 1.35, -1.4], K: 50, band: 0.05 },
   ];
-  return { g, cast, shots, labels, update(t) { for (const f of timed) f(t); cast.update(t); } };
+  const labels = [
+    ['A SENIOR DOCTOR', { at: [SCE[0] - 0.2, 2.12, SCE[2]], from: W.senior, to: W.nothing - 0.1, size: 0.05 }],
+    ['NOTHING LIVES IN ACID', { at: [MODEL[0] - 0.3, MODEL[1] + 0.42, MODEL[2] + 0.1], from: W.nothing, to: CUT.s5 - 0.05, size: 0.048, rim: '#c6e85a' }],
+    ['THE CRITICS', { at: [-1.4, 2.25, -1.6], from: W.critics, to: W.germs - 0.1, size: 0.05 }],
+    ['DAMAGE FIRST?', { at: [-1.6, 2.35, -1.2], from: W.after - 0.1, to: CUT.s7 - 0.05, size: 0.055, rim: '#ff6b5a' }],
+  ];
+  return {
+    g, cast, shots, labels,
+    update(t) {
+      crit.actor.g.visible = t >= CUT.s6;
+      model.visible = t < CUT.s6; // gone by the second visit, so it never covers his face at the chart
+      for (const f of timed) f(t);
+      cast.update(t);
+    },
+  };
 }

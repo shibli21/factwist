@@ -1,6 +1,6 @@
 # YouTube upload: 044-flame-into-explosive-gas
 
-Files: `out/final.mp4` (1080x1920, 30 fps, about 58 s, burned-in captions; not rendered yet: the narration is made later and the full render is queued centrally), `out/thumbnail.jpg` (1080x1920, made in phase 2), `out/captions.en.srt`.
+Files: `out/final.mp4` (1080x1920, 30 fps, 61.37 s, burned-in captions; **loops**: the last frame leads straight back into the first), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
 ## Title (33 characters)
 
@@ -8,32 +8,35 @@ The Lamp That Faced Explosive Gas
 
 ## Description
 
-In October 1815 George Stephenson carried a burning lamp to a crack in a mine roof that was pouring out explosive gas. 🔥
+In October 1815 George Stephenson held a burning lamp right in a stream of explosive gas, alone, in the foulest gallery of the mine. 🔥⛏️
 
-Miners at Killingworth in northern England worked by candlelight, and firedamp, a gas that seeps out of coal seams, could turn a light into an explosion. Stephenson, the colliery's enginewright, wanted a flame that could not spread outside its lamp. At his first trial the flame swelled, flickered and went out, but the gas did not explode. That lamp gave poor light, so he came back in November with a better one, fed through narrow tubes, and some miners went on to choose it. Humphry Davy was working on the same danger, and miners soon had two different safety lamps. The trick: a flame needs heat to keep spreading, and in a narrow metal passage the walls draw the heat out of it before it can get through.
+Coal miners at Killingworth in northern England worked by candlelight, and firedamp, a gas that seeps out of coal, could be set off by a single flame. Stephenson looked after the colliery's engines and built a lamp whose flame couldn't get out to the gas. He carried it to a gallery where gas hissed out of the roof. The man with him who knew firedamp best warned that a light would blow the place up, and both men went back out of sight. Stephenson walked on alone and held the lamp in the gas: the flame grew, flickered and went out, and the gas never exploded. A dead lamp is no use underground, so in November he brought a better one with three narrow air tubes. It burned better, and some miners chose it over Humphry Davy's lamp. The trick: air, and gas, could only get in through narrow metal tubes, and fire trying to get back out has its heat soaked up by the metal walls, so it dies before it reaches the gas.
 
-Based on real events. The pitman and his lines are dramatised (at the real trial a colliery man warned of an explosion and stood back). Firedamp is invisible; the green wisps stand for it. The cut-open tube is a model many times life size.
+Based on real events. The warning's words are dramatised from Samuel Smiles's account (the colliery's firedamp expert, Moodie, warned of an explosion; he and the head viewer, Nicholas Wood, stood back out of sight). Firedamp is invisible; the green wisps stand for it. The x-ray lamp and the cut-open tube are models, not to scale.
 
-Sources: Lancaster University, "Letters and the Lamp: Stephenson's work on the lamp"; Samuel Smiles, Lives of George and Robert Stephenson, part 2, chapter 6 (Grace's Guide); Royal Institution, "Humphry Davy's miners' safety lamp"; Wikipedia, "Safety lamp" and "Geordie lamp".
+Sources: Samuel Smiles, Lives of George and Robert Stephenson, part 2, chapter 6 (Grace's Guide); Lancaster University, "Letters and the Lamp: Stephenson's work on the lamp"; Wikipedia, "Geordie lamp" and "Safety lamp".
 
 Music: "Decisions" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
+Voice: ElevenLabs (elevenlabs.io)
 
-#shorts #truestory #history
+#shorts #history #engineering
 
 ## Tags
 
-the lamp that faced explosive gas, george stephenson, geordie lamp, safety lamp, humphry davy, davy lamp, firedamp, coal mining history, killingworth, mine explosion, flame arrestor, how it works, industrial revolution, engineering history, history facts, true story, animated history, Factwist
+george stephenson, geordie lamp, safety lamp, firedamp, humphry davy, davy lamp, coal mining history, killingworth, mine explosion, flame arrestor, how it works, industrial revolution, engineering history, history facts, true story, animated history, weird history, history shorts, Factwist
 
 ## Thumbnail
 
-- Made in phase 2 with `node tools/thumbnail.mjs 044-flame-into-explosive-gas --frame N --text "LINE ONE|LINE *TWO*"` (in `engine/`); the exact command goes here then. Candidate: Stephenson lifting the lamp toward the hissing crack, worried, with the pitman covering his ears behind (flight 5, around frame 975), text along the lines of "FIRE INTO *GAS*".
-- Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. Custom Shorts thumbnails need a verified channel and are still rolling out, so the option may be missing; if so, pick the same moment in the frame selector.
+- `node tools/thumbnail.mjs 044-flame-into-explosive-gas --frame 755 --text "FIRE INTO|EXPLOSIVE *GAS*"` (in `engine/`): the firedamp expert throwing his hands up on "explodes" beside Stephenson and his lit lamp, gas over their heads (25.2 s). Also tried: the hook with the lamp raised (frame 80, a pill in the way) and the trial close-up (frame 985, his face under the hat brim); the warning reads best as "the mocked maker".
+- Upload `out/thumbnail.jpg` in YouTube Studio on a computer: Content, open the Short, Thumbnail, Upload. If the custom thumbnail option is missing, pick the same moment in the frame selector.
 
 ## Settings
 
 - Audience: not made for kids. Altered content: no (stylised animation of real events).
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
-- Visibility: not uploaded yet.
-- Pinned comment: source link https://wp.lancs.ac.uk/lettersandthelamp/sections/stephensons-work-on-the-lamp/ (the trial dates and what each lamp did).
+- **Voice:** ElevenLabs "Factwist Storyteller Bright 2" (preset `el_bright2`), the free ElevenLabs account, as 045 and 046. The free plan has no commercial licence: the description carries "Voice: ElevenLabs" for that; before monetising, re-narrate in the paid account with `el_bright`.
+- Playlist: "True Stories With a Twist | Animated History Shorts".
+- Visibility: not uploaded yet. Next free posting slot per the channel's schedule (11:00 PM or 3:00 AM Bangladesh); scheduling or publishing needs the user's yes.
+- Pinned comment: source link https://www.gracesguide.co.uk/Lives_of_George_and_Robert_Stephenson_by_Samuel_Smiles:_Part_2:_Chapter_6 (the October trial: the warning, the men standing back, the flame that grew, flickered and went out) and https://wp.lancs.ac.uk/lettersandthelamp/sections/stephensons-work-on-the-lamp/

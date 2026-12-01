@@ -24,7 +24,7 @@ const PATH = {
 const BACK = -3.0, DESK = 0.75;
 const WAR = [-0.55, 0, -1.92], SCOPE = [-0.55, DESK, -1.38];
 const MON = [0.32, DESK + 0.16, -1.5];
-const MAR_IN = [3.6, 0, -2.1], MAR_AT = [0.95, 0, -2.0];
+const MAR_IN = [3.6, 0, -1.6], MAR_AT = [1.05, 0, -2.05];
 const TRAY = [-1.15, DESK, -1.15];
 
 // a tray of glass slides with pink smears and a slide box
@@ -108,7 +108,7 @@ export function buildPathology() {
   g.add(at(F.filingCabinet({ color: '#7a8a6a', seed: 2 }), 3.75, 0, BACK + 0.35), at(F.filingCabinet({ color: '#7a8a6a', seed: 3, h: 1.1 }), -3.85, 0, -0.4, Math.PI / 2));
   g.add(at(bench(1.8, 0.65, '#3a4a52', '#cfc6b0'), 2.6, 0, BACK + 0.38), at(testTubeRack(6, 9), 2.2, 0.92, BACK + 0.35), at(beaker(0.14, 0.05, '#e48aa6', 0.4), 2.65, 0.92, BACK + 0.4), at(reagent('XYLENE', '#f0ecd8', { h: 0.22 }), 3.0, 0.92, BACK + 0.35));
   g.add(at(F.bookcase({ w: 1.2, h: 2.1, d: 0.34, seed: 8 }), -3.95, 0, -1.9, Math.PI / 2), at(F.coatStand({ coat: '#f4f1ea', scarf: '#c9733a', hat: '#5a4a3c' }), 3.8, 0, 0.6));
-  g.add(at(stool('#2f6d8a'), 2.1, 0, -1.6), at(plant(5, 1.0), -3.7, 0, 1.4), at(F.wasteBasket({ color: '#7a8a6a', seed: 7 }), 1.5, 0, -1.0));
+  g.add(at(stool('#2f6d8a'), 1.9, 0, -2.4), at(plant(5, 1.0), -3.7, 0, 1.4), at(F.wasteBasket({ color: '#7a8a6a', seed: 7 }), 1.5, 0, -1.0));
   // foreground: a trolley of slide boxes at the front right, soft in the foreground
   const trolley = G(M(rbox(0.8, 0.04, 0.5, 0.01), steel(0.3), { at: [0, 0.8, 0] }), M(rbox(0.8, 0.04, 0.5, 0.01), steel(0.3), { at: [0, 0.3, 0] }));
   for (const x of [-0.37, 0.37]) for (const z of [-0.22, 0.22]) trolley.add(M(cyl(0.015, 0.8, 8), steel(0.25), { at: [x, 0.4, z] }), M(new THREE.SphereGeometry(0.04, 8, 6), matte('#22232a', 0.6), { at: [x, 0.04, z] }));
@@ -123,36 +123,36 @@ export function buildPathology() {
   const eyes = scope.userData.eyes.clone().add(new THREE.Vector3(...SCOPE));
   const screen = [MON[0], MON[1] + 0.22, MON[2] + 0.02];
   war.at(-1).sit({ seat: 0.6, lean: 0.12 });
-  war.at(-1).reach([SCOPE[0] - 0.12, DESK + 0.2, SCOPE[2] - 0.12], { hand: 'R', hold: W.spirals - 0.3 }).reach([SCOPE[0] + 0.12, DESK + 0.2, SCOPE[2] - 0.12], { hand: 'L', hold: W.spirals - 0.6 });
+  war.at(-1).reach([SCOPE[0] - 0.12, DESK + 0.2, SCOPE[2] - 0.12], { hand: 'R', hold: W.spiral - 0.3 }).reach([SCOPE[0] + 0.12, DESK + 0.2, SCOPE[2] - 0.12], { hand: 'L', hold: W.spiral - 0.6 });
   war.at(-1).lookAt(eyes, { dur: W.kept + 1 });
-  war.at(W.spirals - 0.3).lookAt([-1.6, 1.5, 3.5], { dur: 1.4 }).point(screen, { hand: 'L', hold: 1.0 }).face('think');
-  war.at(W.samples - 0.3).lookAt(TRAY, { dur: 0.9 }).tap([TRAY[0], TRAY[1] + 0.03, TRAY[2]], [W.samples, W.inflamed], { hand: 'R' });
+  war.at(W.spiral - 0.3).lookAt(screen, { dur: 1.4 }).face('think'); // (QA r1-6: no fast arm swing)
+  war.at(W.bacteria2 - 0.3).lookAt(TRAY, { dur: 0.9 }).tap([TRAY[0], TRAY[1] + 0.03, TRAY[2]], [W.bacteria2, W.inflamed], { hand: 'R' });
   war.at(W.inflamed + 0.35).lookAt([0.3, 1.4, 3.5], { dur: 1.2 }).face('think');
   const T_IN = W.inflamed - 0.9;
   mar.at(T_IN).walkTo(MAR_AT, { speed: 1.9, yaw: -0.35 });
   mar.at(W.barry - 0.1).lookAt(screen, { dur: 1.4 });
-  mar.at(W.spirals2 - 0.2).point(screen, { hand: 'R', hold: 1.1 }).face('think');
-  mar.at(W.something - 0.2).lookAt(war, { dur: 2 }).says(1.2).face('smug');
+  mar.at(W.spirals - 0.2).point(screen, { hand: 'R', hold: 1.1 }).face('think');
+  mar.at(W.doing - 0.2).lookAt(war, { dur: 2 }).says(1.2).face('smug');
   war.at(W.thought).lookAt(screen, { dur: 1.2 });
-  war.at(W.something + 0.1).lookAt(mar, { dur: 3 }).face('calm').after(0.6).nod(2);
+  war.at(W.doing + 0.1).lookAt(mar, { dur: 3 }).face('calm').after(0.6).nod(2);
 
   const stars = glint([{ at: [SCOPE[0] + 0.06, DESK + 0.43, SCOPE[2] + 0.12], size: 0.12, t0: W.warren, dur: 0.35 }]);
   g.add(stars.g);
   timed.push((t) => stars.update(t));
 
   const shots = [{
-    name: 'pathology: Warren sees the spirals, Marshall joins him', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: PATH, shadow: 9,
-    T: [CUT.s3, W.robin, W.spirals, W.inflamed, W.barry + 0.3, CUT.s4],
-    pos: [[-3.4, 2.4, 3.8], [-3.0, 2.0, 2.6], [-1.6, 1.95, 3.6], [-0.6, 2.0, 4.4], [0.3, 2.05, 4.8], [0.35, 2.0, 4.6]],
-    look: [[-0.8, 1.75, -2.2], [-0.5, 1.3, -1.8], [-0.1, 1.2, -1.6], [0.1, 1.22, -1.7], [0.25, 1.3, -1.8], [0.25, 1.3, -1.8]],
-    fov: [32, 30, 31, 33, 35, 34], focusOn: [-0.1, 1.25, -1.85], K: 55, band: 0.05,
+    name: 'pathology: Warren sees the spirals, Marshall joins him', from: CUT.s3, to: CUT.s4, in: 'cut', mood: PATH, shadow: 9, pace: 'push',
+    T: [CUT.s3, W.robin, W.spiral, W.inflamed, W.barry + 0.3, CUT.s4],
+    pos: [[-3.4, 2.4, 3.8], [-3.0, 2.0, 2.6], [-1.6, 1.95, 3.6], [-0.6, 2.0, 4.4], [0.42, 2.05, 4.8], [0.48, 2.0, 4.6]],
+    look: [[-0.8, 1.75, -2.2], [-0.5, 1.3, -1.8], [-0.1, 1.2, -1.6], [0.1, 1.22, -1.7], [0.4, 1.3, -1.8], [0.45, 1.3, -1.8]],
+    fov: [32, 30, 33, 40, 44, 43], focusOn: [-0.1, 1.25, -1.85], K: 55, band: 0.05,
   }];
   const labels = [
-    ['ROBIN WARREN', { at: [WAR[0] - 0.1, 2.12, WAR[2]], from: W.robin, to: W.spirals - 0.1, size: 0.05 }],
-    ['SPIRALS', { at: [MON[0] + 0.1, DESK + 0.82, MON[2]], from: W.spirals, to: W.barry - 0.2, size: 0.055, icon: 'dot', rim: '#59c46a' }],
+    ['ROBIN WARREN', { at: [WAR[0] - 0.1, 2.12, WAR[2]], from: W.robin, to: W.spiral - 0.1, size: 0.05 }],
+    ['SPIRALS', { at: [MON[0] + 0.1, DESK + 0.82, MON[2]], from: W.spiral, to: W.barry - 0.2, size: 0.055, icon: 'dot', rim: '#59c46a' }],
     ['INFLAMED STOMACHS', { at: [TRAY[0] + 0.75, DESK + 0.3, TRAY[2] + 0.2], from: W.inflamed, to: W.barry + 0.4, size: 0.045, rim: '#ff6b5a' }],
-    ['BARRY MARSHALL', { at: [MAR_AT[0], 2.12, MAR_AT[2]], from: W.barry, to: W.something - 0.2, size: 0.05 }],
-    ['LINKED?', { at: [0.2, 2.2, -1.9], from: W.something, to: CUT.s4 - 0.05, size: 0.06, rim: '#f6c35a' }],
+    ['BARRY MARSHALL', { at: [MAR_AT[0], 2.12, MAR_AT[2]], from: W.barry, to: W.doing - 0.2, size: 0.05 }],
+    ['DOING THE DAMAGE?', { at: [0.2, 2.2, -1.9], from: W.doing - 0.1, to: CUT.s4 - 0.05, size: 0.055, rim: '#f6c35a' }],
   ];
   return { g, cast, shots, labels, update(t) { for (const f of timed) f(t); cast.update(t); } };
 }

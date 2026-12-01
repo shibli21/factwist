@@ -1,5 +1,6 @@
 // 034 place: PERTH, early 1980s. Outside Royal Perth Hospital on a bright day: a doctor tells a businessman with an
-// ulcer that it is stress and acid. ONE flight (CUT.s2): down from the hospital's sign to the two of them.
+// ulcer that it is stress and acid, then hands him the antacid: a pill, he feels better, then the pain comes back.
+// ONE flight (CUT.s2): down from the hospital's sign to the two of them.
 // Local space: ground y = 0, the building's front at z = FRONT, the road at z = ROAD, cameras at +z.
 import * as THREE from 'three';
 import { paint, matte, mapped, steel, glass, glow, canvasTex } from '@kit/toy/mat.js';
@@ -14,7 +15,7 @@ import timing from '../timing.json';
 const { W, CUT } = timing;
 const SUN = sunAt(MOOD.DAY, 38, 48);
 const FRONT = -11, ROAD = 7.5;
-const DOC = [-0.45, 0, 0.1], PAT = [0.45, 0, 0.3];
+const DOC = [-0.4, 0, 0.1], PAT = [0.4, 0, 0.28];
 
 // a palm: a ringed, gently curved trunk and a crown of drooping fronds
 function palm(h = 6, seed = 1) {
@@ -113,8 +114,8 @@ export function buildPerth() {
 
   // ---- the people: a doctor and a businessman with a stomach ulcer ----
   const cast = makeCast(g);
-  const doc = cast.add('doctor', makeStickman(GP), { at: DOC, yaw: 0.45, face: 'calm' });
-  const pat = cast.add('patient', makeStickman(PATIENT), { at: PAT, yaw: -0.45, face: 'worried' });
+  const doc = cast.add('doctor', makeStickman(GP), { at: DOC, yaw: 0.3, face: 'calm' });
+  const pat = cast.add('patient', makeStickman(PATIENT), { at: PAT, yaw: -0.2, face: 'worried' });
   const bag = G(M(rbox(0.42, 0.3, 0.1, 0.03), paint('#5a3a22', { roughness: 0.4 }), { at: [0, -0.18, 0] }), M(new THREE.TorusGeometry(0.06, 0.012, 6, 14, Math.PI), steel(0.2), { at: [0, -0.02, 0] }));
   g.add(bag);
   cast.attach(bag, -10, pat.actor.sockets.handR, { spin: upright(pat.actor, [0, -0.02, 0], 0, Math.PI / 2) });
@@ -122,28 +123,42 @@ export function buildPerth() {
   g.add(bottle);
   cast.attach(bottle, -10, doc.actor.sockets.handL, { spin: upright(doc.actor, [0, -0.1, 0.02]) });
   doc.at(-10).carry({ hand: 'L', carry: [0.35, -0.35, 0.45] });
-  pat.at(W.blamed - 0.2).clutchBelly(1.9, { face: 'sad' });
-  pat.at(W.ulcers).says(0.8);
+  pat.at(W.ulcers - 0.45).clutchBelly(0.9, { face: 'sad' });
+  pat.at(W.ulcers).says(0.6);
   doc.at(CUT.s2).lookAt(pat, { dur: 100 });
   doc.at(W.stress - 0.35).point(() => { pat.rootAt(W.stress); return [PAT[0], 1.6, PAT[2]]; }, { hand: 'R', hold: 0.75 }).says(0.9).face('smug');
   doc.at(W.acid - 0.3).carry({ hand: 'L', carry: [0.15, 0.05, 0.95] });
-  pat.at(W.stress + 0.1).lookAt(doc, { dur: 100 });
+  const TOWARD = [DOC[0] + 0.1, 1.6, 2.6]; // between the doctor and the camera: his face stays to the lens (QA r2-1)
+  pat.at(W.stress + 0.1).lookAt(TOWARD, { dur: W.pills - W.stress - 0.3 });
+  // "Pills could heal an ulcer": he takes the bottle, swallows a pill and brightens; "but it often came back"
+  const GIVE = [0.0, 1.02, 0.42]; // where the bottle changes hands
+  doc.at(W.pills - 0.45).reach(GIVE, { hand: 'L', hold: 0.5 });
+  pat.at(W.pills - 0.3).lookAt(TOWARD, { dur: 0.9 }).reach([GIVE[0] + 0.03, GIVE[1], GIVE[2]], { hand: 'L', hold: 0.25 });
+  cast.attach(bottle, W.pills, pat.actor.sockets.handL, { spin: upright(pat.actor, [0, -0.1, 0.02]) });
+  pat.at(W.pills + 0.02).carry({ hand: 'L', carry: [0.35, -0.15, 0.6] });
+  doc.at(W.pills + 0.4).carry({ hand: 'L', carry: [0.3, -0.45, 0.3] });
+  pat.at(W.pills + 0.2).drink(bottle, { hand: 'L', dur: 0.6, tilt: -1.2 });
+  pat.at(W.heal).face('happy').lookAt([0.3, 1.6, 6], { dur: 0.8 });
+  pat.at(W.came - 0.25).clutchBelly(CUT.s3 - W.came + 0.6, { face: 'sad' });
+  doc.at(W.came).face('worried');
 
-  const stars = glint([{ at: [-8.5, 10.05, FRONT + 5], size: 0.6, t0: CUT.s2 + 0.3, dur: 0.4 }, { at: [-6.5, 1.3, ROAD - 0.2], size: 0.5, t0: W.y1980s, dur: 0.35 }]);
+  const stars = glint([{ at: [-8.5, 10.05, FRONT + 5], size: 0.6, t0: CUT.s2 + 0.3, dur: 0.4 }, { at: [-6.5, 1.3, ROAD - 0.2], size: 0.5, t0: W.y1982, dur: 0.35 }]);
   g.add(stars.g);
   timed.push((t) => stars.update(t));
 
   const shots = [{
     name: 'Perth: down from the hospital sign to the doctor and his patient', from: CUT.s2, to: CUT.s3, in: 'whip', dir: 1, mood: SUN, shadow: 22,
-    T: [CUT.s2, W.doctors, W.ulcers, CUT.s3],
-    pos: [[2.5, 6.2, 14.5], [1.8, 3.2, 11], [0.9, 2.1, 8.0], [0.5, 1.95, 7.0]],
-    look: [[0, 5.0, FRONT + 3], [0.1, 2.2, -2], [0.05, 1.25, 0.2], [0.05, 1.22, 0.2]],
+    T: [CUT.s2, W.doctors, W.stress, CUT.s3], pace: 'push',
+    pos: [[0.85, 4.4, 13.6], [0.8, 3.2, 11], [0.6, 2.1, 8.0], [0.5, 1.95, 7.0]],
+    look: [[0.1, 3.7, FRONT + 3], [0.1, 2.2, -2], [0.05, 1.25, 0.2], [0.05, 1.22, 0.2]],
     fov: [34, 32, 30, 30], focus: [26, 13, 7.9, 6.85], K: [90, 80, 60, 55], band: 0.04,
   }];
   const labels = [
-    ['PERTH, EARLY 1980s', { at: [0, 5.6, FRONT + 4], from: W.perth, to: W.blamed, size: 0.05 }],
-    ['STRESS', { at: [PAT[0] + 0.3, 2.15, PAT[2]], from: W.stress, to: CUT.s3 - 0.05, size: 0.055, rim: '#ff6b5a' }],
-    ['ACID', { at: [DOC[0] - 0.2, 2.15, DOC[2]], from: W.acid, to: CUT.s3 - 0.05, size: 0.055, rim: '#f6c35a' }],
+    ['1982', { at: [0, 4.6, FRONT + 4], from: W.y1982, to: W.ulcers - 0.3, size: 0.07, rim: '#f6c35a' }],
+    ['STRESS', { at: [PAT[0] + 0.3, 2.15, PAT[2]], from: W.stress, to: W.pills + 0.2, size: 0.055, rim: '#ff6b5a' }],
+    ['ACID', { at: [DOC[0] - 0.2, 2.15, DOC[2]], from: W.acid - 0.2, to: W.heal - 0.05, size: 0.055, rim: '#f6c35a' }],
+    ['ULCER HEALED', { at: [PAT[0] + 0.1, 2.15, PAT[2]], from: W.heal, to: W.came - 0.1, size: 0.05, icon: 'tick', rim: '#49d67c' }],
+    ['CAME BACK', { at: [PAT[0] + 0.1, 2.15, PAT[2]], from: W.came, to: CUT.s3 - 0.05, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
   ];
   return { g, cast, shots, labels, update(t) { for (const f of timed) f(t); cast.update(t); } };
 }

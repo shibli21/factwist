@@ -1,0 +1,219 @@
+{
+  "video": "044-flame-into-explosive-gas",
+  "round": 2,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 85,
+  "attempt": 1,
+  "audio_notes": "Lively, clear Fenrir narration matches script word-for-word at -14.1 LUFS. Suspense music bed sits cleanly under the voice throughout and fades smoothly at the end. Gas hiss, flame flicker/poof, and whip swishes land on cue.",
+  "flights": [
+    {
+      "enhancements": [
+        "Tip the camera up 4 degrees by 2.2 s so the roof fissure and green gas plume fill the upper third cleanly before the whip pan.",
+        "Add subtle drifting coal-dust motes caught in the warm lamp light."
+      ],
+      "flight": "s1",
+      "note": "Strong hook with clear face and unobstructed lamp; roof crack is slightly tight at the upper-right edge at 2.5 s.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy mine gallery doorway. Foreground/midground: George Stephenson in a green coat and brown top hat walks steadily toward the camera holding a lit brass-and-glass safety lamp out to his right (viewer's right, clear of his face). Background: timber doorway, coal tub on the left, DANGER FOUL AIR sign on the right wall, dark fissure in the roof timbers at upper right leaking pale green wisps of firedamp. Camera starts medium on Stephenson at 0.0 s, retreats smoothly ahead of him, and tips up 4 degrees from 1.7 to 2.6 s onto the roof crack as he looks up at the gas on 'leaking explosive gas', before whip-panning right at 2.9 s with a crisp swish. Warm key light, lamp glow, audible gas hiss from 1.8 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Shift the hewer 0.35 m right or widen fov to 50 so he is never clipped at the left edge at 6.5-7.5 s.",
+        "Raise the KILLINGWORTH COLLIERY sign above the miners' hats on the back timber wall.",
+        "Add a faint pickaxe clink and tiny coal sparks when the hewer strikes the seam at 7.5-8.5 s."
+      ],
+      "flight": "s2",
+      "note": "The miners and shocked reactions at 9.5-11 s read well, but the left foreground hewer is clipped in half at 6.5 s and the back wall sign is hidden.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy mine roadway. Background: pit bottom with daylight shaft beam, corf, and KILLINGWORTH COLLIERY / HIGH PIT sign mounted high on the back timber wall above hat level. Middle: two miners in flat caps and overalls walk forward carrying lit tallow candles ('1815', 'KILLINGWORTH, N. ENGLAND'). Foreground left: a kneeling/standing hewer swings a pickaxe at the coal seam by candlelight ('CANDLELIGHT'), staged 0.35 m inward from the left wall with camera fov 50 so his entire body stays inside the frame as the camera pushes past at 6.5-7.5 s. At 9.0 s ('firedamp'), pale green gas drifts down from the roof; the hewer turns to face the camera alongside the two miners, all three showing wide-eyed shock ('FIREDAMP', 'ONE FLAME SETS IT OFF') before a whip pan at 11.4 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a small puff of white steam from the winding engine's copper pipe at 12.5 s."
+      ],
+      "flight": "s3",
+      "note": "Clean engine room staging, readable hero winding engine, and unobstructed face while presenting the lamp.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Pull the camera back 0.4 m (or widen fov to 48) from 21.5 to 25.8 s so the right-hand companion is not clipped in half at the right edge."
+      ],
+      "flight": "s4",
+      "note": "The firedamp expert's sniff and warning read clearly now, but the third companion on the right is sliced in half at the frame edge from 22.0 to 25.5 s.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy mine roadway at the doorway to the foul gallery. Three stickmen walk toward the camera through the timber doorway ('OCTOBER 1815', 'FOUL GALLERY'): the mustached firedamp expert on the left, Stephenson with his lit lamp in the center, and the second companion on the right. Pale green gas hisses visibly from the roof beam above them. From 21.5 to 25.8 s, pull the camera back 0.4 m (fov 48) and tuck the right companion 0.25 m inward so all three faces and shoulders stay inside the frame while the expert ('FIREDAMP EXPERT') sniffs the air and warns Stephenson with wide eyes and raised hand, Stephenson scowling slightly before the cut at 26.0 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add subtle heat shimmer above the lamp chimney as the flame swells at 32.0-33.5 s."
+      ],
+      "flight": "s5",
+      "note": "Excellent close-up acting, clear flame swell/flicker/extinction, unobstructed face, and crisp sound effects.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Move the lampman 0.4 m further left behind the counter (or right toward the center gap) so Stephenson's top hat does not hide him at 43.5-45.0 s."
+      ],
+      "flight": "s6",
+      "note": "Stephenson's face, the three copper air tubes, and the Davy's lamp comparison on the table are all clear; only the lampman is tucked behind Stephenson's hat.",
+      "scene_prompt": "Vertical 9:16 glossy 3D toy pithead lamp cabin exterior. Stephenson stands left-center in front of a wooden counter and LAMP CABIN sign, holding up his better lamp with three visible copper air tubes out to his right ('NOVEMBER 1815', 'BETTER LAMP', '3 NARROW AIR TUBES', 'BURNS BETTER'). At 42.5 s, the camera eases back to a wide shot showing a trestle table with three Stephenson lamps on the left and a taller, distinct gauze Davy's lamp alone on the right ('DAVY'S LAMP'). Two miners step up behind Stephenson's lamps and pick them up happily ('SOME MINERS CHOSE IT'), while the lampman stands behind the counter 0.4 m further left, clearly visible beside Stephenson rather than behind his top hat.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a faint metallic chime/hum as the air and gas particles enter the copper tubes."
+      ],
+      "flight": "s7",
+      "note": "Crisp x-ray holographic lamp, clear blue air and green gas particles, well-placed pills, and smooth flame shrink.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add tiny orange heat-absorption sparkles along the inner copper tube wall as the fireball dies."
+      ],
+      "flight": "s8",
+      "note": "Very clear cut-open tube mechanism, well-positioned pills (INSIDE THE LAMP no longer clipped), and strong visual payoff.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Keep the seamless match to frame 0 of s1."
+      ],
+      "flight": "back",
+      "note": "Clean loop back to the gallery doorway matching frame 0.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Add subtle floating coal dust motes in the shaft daylight beam and a soft pickaxe clink on the coal seam at 7.5-8.5 s."
+    },
+    {
+      "flight": "s3",
+      "idea": "Add a small rhythmic puff of white steam from the winding engine's brass valve chest while Stephenson oils the pillar."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r2-1",
+      "category": "picture",
+      "end_s": 7.5,
+      "fix": "Widen the s2 camera fov from 46 to 50 or shift the hewer 0.35 m right (away from the left coal wall) so his body is not clipped by the left frame edge at 6.5-7.5 s.",
+      "flight": "s2",
+      "previous_id": "r1-3",
+      "problem": "The left foreground miner is clipped at the left edge at 6.5 s and turns away from the camera from 9.0 to 11.3 s, showing the back of his head.",
+      "severity": "medium",
+      "time_s": 6.5
+    },
+    {
+      "id": "r2-2",
+      "category": "labels",
+      "end_s": 6,
+      "fix": "Move the KILLINGWORTH COLLIERY wall sign 0.5 m higher and 0.4 m left on the back timber wall in s2 so it sits cleanly above the miners' hats between 3.5 and 6.0 s.",
+      "flight": "s2",
+      "previous_id": "r1-4",
+      "problem": "The KILLINGWORTH COLLIERY wall sign in the background is mostly hidden behind the two miners' hats.",
+      "severity": "low",
+      "time_s": 4.5
+    },
+    {
+      "id": "r2-3",
+      "category": "picture",
+      "end_s": 25.5,
+      "fix": "Pull the s4 camera back 0.4 m (or widen fov to 48) and shift the right-hand companion 0.25 m left/back from 21.5 to 25.8 s so all three faces sit comfortably inside the frame.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "The right-hand companion in the brown suit is clipped in half by the right frame edge and partially hidden behind Stephenson's shoulder from 22.0 to 25.5 s.",
+      "severity": "medium",
+      "time_s": 22
+    },
+    {
+      "id": "r2-4",
+      "category": "picture",
+      "end_s": 45,
+      "fix": "Move the lampman 0.4 m further left behind the counter (or 0.5 m right between the miners and Davy's lamp) from 43.0 to 45.4 s so his face is unobstructed.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "The lampman behind the cabin counter is mostly hidden behind Stephenson's top hat during the wide shot from 43.5 to 45.0 s.",
+      "severity": "low",
+      "time_s": 43.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r1-1",
+      "note": "Lamp is now held out to the side, clear of his face and eyes.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-2",
+      "note": "Stephenson looks up at the gas and the roof crack/gas plume is visible at upper right by 2.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-3",
+      "note": "He now faces the camera from 9.5 s onward, but he is still clipped in half by the left frame edge at 6.5 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-4",
+      "note": "The KILLINGWORTH COLLIERY wall sign is still not readable in the background behind the miners and pills.",
+      "status": "still"
+    },
+    {
+      "id": "r1-5",
+      "note": "Lamp is held out to his right, completely clear of his face.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-6",
+      "note": "Firedamp expert on the left is completely unobstructed during his sniff and warning.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-7",
+      "note": "Lamp is held out to the side under the gas, leaving Stephenson's face and eyes clear.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-8",
+      "note": "Gas hiss, flame flicker, and flame-out poof are all clearly audible.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-9",
+      "note": "NOVEMBER 1815 pill is positioned high above his hat, clear of his face.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-10",
+      "note": "Hand/lamp are clear of his eye, three air tubes are visible above captions, and Stephenson stays inside the frame.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-11",
+      "note": "Davy's larger gauze lamp sits separately on the right under its pill, making the comparison clear.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-12",
+      "note": "INSIDE THE LAMP pill is lowered cleanly into frame.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "He held a burning lamp to a crack leaking explosive gas.",
+    "last_sentence_heard": "So where do you test a lamp like that?",
+    "sheet1_top_left_tile": "00:00:00.000 s1: George Stephenson in a green coat and top hat stands in the mine gallery doorway holding a lit brass lamp in front of him, with a DANGER FOUL AIR sign on the right, a coal tub on the left, and the caption 'He held'."
+  },
+  "summary": "Strong round-2 fixes: faces are clear of lamps and pills, the trial flame and x-ray reveals read cleanly, and narration/mix are sharp. Two medium framing clips remain in s2 (6.5 s) and s4 (22-25.5 s), plus minor sign/lampman placement.",
+  "verdict": "fix"
+}

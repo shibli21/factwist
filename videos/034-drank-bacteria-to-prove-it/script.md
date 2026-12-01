@@ -1,146 +1,131 @@
 # The Doctor Who Drank the Evidence
 
-Factwist video 034. Format: the mocked maker (a young doctor whose idea is doubted, who tests it on himself). Hook formula: the baffling act ("A doctor swallowed living bacteria to show his own stomach could get infected."). 205 words (`voiceover.txt`, locked, approved). Narration: the locked Fenrir style (preset `fenrir`), one request, **not made yet**. Title is 34 characters.
+Factwist 034, the looping rewrite (written 2026-11-29 with the `writing-shorts-scripts` skill; approved by the user on 2026-12-02, narrated in the Fenrir style). `voiceover.txt` holds these words and is locked. The first version (Fenrir, not looping) and its script are kept in `audio/v0/`.
 
-**All times in this file and in `timing.json` are estimates** (phase 1 of the builder brief): 205 words at 218 words a minute from 0.0 s (`words.estimated.json`), so 56.42 s of speech and `frames` = 1708 (56.93 s). Phase 2 puts the real word times from `sentence_times.json` into `W` and `CUT` (the key names are tied to words), keeps the `frames` that `narrate.py` sets, adjusts the few time literals in the places (none are hard-coded; every time is `W.x`, `CUT.x` or an offset from one), and re-checks every beat.
+**Promise:** why a doctor drank a brew of living stomach bacteria (and why ulcers kept coming back).
+**Payoff:** the germ hides under the stomach's mucus, where acid can't reach it, so acid pills healed ulcers but left the germ, and the ulcers came back; today antibiotics cure most of them.
 
-Status: phase 1 (picture built on estimated times, no sound yet, no thumbnail).
+## 1. Voiceover
 
-## Beats (estimated times)
+A doctor drank a brew of living stomach bacteria, on purpose. You see, in 1982, doctors knew what caused stomach ulcers. Stress, and too much acid. Pills could heal an ulcer, but it often came back. In Perth, pathologist Robin Warren kept finding tiny spiral bacteria in inflamed stomachs. A young doctor, Barry Marshall, thought the spirals were doing the damage. A senior doctor laughed. Nothing lives in stomach acid. Most of Marshall's papers were rejected. He tried to infect piglets. It didn't work. Then the critics doubled down. The germs just move in after the damage. So in 1984, Marshall made himself the test animal. First, a camera down his throat showed a healthy stomach. Now he drank the brew in one gulp. Days later, he woke up and ran to the bathroom to throw up. A second look found his stomach lining red and inflamed, and teeming with spirals. The germ had come first. Here's the trick. The stomach coats its wall in a layer of mucus. The spirals hide under it, where the acid can't reach them. So acid pills healed ulcers, but the germ stayed, and the ulcers came back. In 2005, Marshall and Warren won the Nobel Prize. Today, most ulcers are cured with a short course of antibiotics. All because
 
-| Beat | Time (s) | Line | Flight |
+**216 words. Estimated length 60.0 s:** 216 ÷ (222 ÷ 60) = 58.4 s of speech, plus 25 gaps × 0.06 s = 1.5 s, plus the 0.1 s tail. The paragraph ends without a full stop on purpose (see Seam).
+
+## 2. Beat table
+
+Times are estimates at 222 wpm with 0.06 s gaps.
+
+| Time (s) | Line | On screen | Join | Open loop |
+|---|---|---|---|---|
+| 0.0–3.0 | A doctor drank a brew of living stomach bacteria, on purpose. | Lab: Marshall lifts the beaker of brown broth and drinks it (opening pose: beaker just under his chin, camera pushing in across the bench) | (hook) | Opens Q1: why would he drink it? |
+| 3.0–7.1 | You see, in 1982, doctors knew what caused stomach ulcers. Stress, and too much acid. | Perth, outside Royal Perth Hospital: the doctor points at the businessman's head (STRESS), holds out the antacid (ACID) | because | Q1 open |
+| 7.2–9.9 | Pills could heal an ulcer, but it often came back. | The patient swallows a pill; a red ulcer spot on an x-ray stomach shrinks, then comes back | but | Opens Q2: why does it come back? |
+| 10.0–16.8 | In Perth, pathologist Robin Warren kept finding tiny spiral bacteria in inflamed stomachs. A young doctor, Barry Marshall, thought the spirals were doing the damage. | Pathology lab: Warren at the microscope, spirals on the monitor; Marshall walks in, points | therefore | Opens Q3: are the spirals the cause? |
+| 16.8–19.3 | A senior doctor laughed. Nothing lives in stomach acid. | Meeting room: the sceptic taps the glass stomach of acid and laughs | but | Q3 open, now contested |
+| 19.4–23.3 | Most of Marshall's papers were rejected. He tried to infect piglets. It didn't work. | Papers stamped REJECTED; a pen of piglets, a clipboard with a cross | therefore / but | Q3 open; Marshall is losing |
+| 23.4–26.9 | Then the critics doubled down. The germs just move in after the damage. | The sceptic at the flip chart taps DAMAGE, then BACTERIA (DAMAGE FIRST?) | but (re-hook, 39–45%) | Q3 sharpened: which came first? |
+| 27.0–34.4 | So in 1984, Marshall made himself the test animal. First, a camera down his throat showed a healthy stomach. Now he drank the brew in one gulp. | Lab, 1984: Marshall taps his chest; colleague with NORMAL STOMACH report; the drink | therefore | Q1 starts to close (this is why he drank); Q3 open |
+| 34.5–38.0 | Days later, he woke up and ran to the bathroom to throw up. | Flash, DAYS LATER: Marshall hunched, hands on stomach, running for the door | therefore | Opens Q4: is it the germ? |
+| 38.0–43.2 | A second look found his stomach lining red and inflamed, and teeming with spirals. The germ had come first. | Endoscopy room: BEFORE (pink) and AFTER (red, spirals) monitors; INFECTION FIRST | therefore | Closes Q3 and Q4; Q2 still open |
+| 43.3–49.9 | Here's the trick. The stomach coats its wall in a layer of mucus. The spirals hide under it, where the acid can't reach them. | Reveal: the cut-away stomach wall, blue mucus layer, acid drops splashing on it, spirals corkscrewing beneath (72%) | because | Closes "Nothing lives in acid" |
+| 50.0–53.8 | So acid pills healed ulcers, but the germ stayed, and the ulcers came back. | Same block: acid layer thins (pills), lining heals, spirals still under the mucus, lining reddens again | therefore | Closes Q2 |
+| 53.8–56.2 | In 2005, Marshall and Warren won the Nobel Prize. | Prize stage: the two hold up medals | therefore | — |
+| 56.3–59.9 | Today, most ulcers are cured with a short course of antibiotics. All because | Cut back to the lab (seam shot, below): camera pushes in across the bench to the opening pose; pill TODAY: ANTIBIOTICS leaves before the last 0.5 s | therefore + seam | Bridge into the hook |
+
+## 3. Seam
+
+- **Seam line:** "All because" → "A doctor drank a brew of living stomach bacteria, on purpose." Read across the join: "Today, most ulcers are cured with a short course of antibiotics. All because a doctor drank a brew of living stomach bacteria, on purpose."
+- **Loop type:** sentence bridge. The payoff has fully landed in the sentence before; the tag is 2 words and carries no new information.
+- **Shot note (frame seam):** the final line cuts back to the opening place, the lab (flight 1). The closing shot starts further back on the same line as the opening push (across the near bench toward Marshall) and pushes in at the opening speed, arriving at the opening pose (position, target, fov) on the last frame, so frame 1's push continues it. Marshall is in his frame-1 pose: standing behind the culture bench, beaker of brown broth raised just under his chin, broth level full. The world matches frame 1: beaker full, calendar JULY 1984, same light (`LAB`). No changed detail. Every pill is gone before the last 0.5 s; the caption on the last frame is "because", the next is "A doctor".
+- **Sound note:** first word at 0.0 s; the last word ends 0.1 s before the cut (the loop decision). Music bed (`bgm-decisions.mp3`) runs to the end with no fade: cut its end on a bar line whose next bar is the bed's opening bar, at the same level as the start (about -24 dB). The lab room tone at the end matches its level at 0.0 s. No sting, no reverb tail; at most a 10 ms ramp at the last sample to avoid a click.
+- **Clashes with channel rules (keep the rule until the user decides):**
+  1. CLAUDE.md "video length = narration + 0.5 s", and `narrate.py` sets `frames` that way. The loop needs narration + 0.1 s. Smallest change: set `frames` in `timing.json` by hand after narration (last word end + 0.1 s), or add a `--tail 0.1` option to `narrate.py`.
+  2. CLAUDE.md music "fading only in the final second". The loop needs no fade and an end on a bar line. Smallest change: drop the fade in `sounds.py` for looped videos and trim the bed's start offset so the video's end falls on a bar line.
+  3. The bridge tag needs the voice still rising on "because". The Fenrir delivery is locked and may close the paragraph with a falling full stop. Smallest change: keep the text ending without a full stop (as written), check the take's last 0.5 s by ear and pitch track; if it falls, use echo alternate ending "Today, most ulcers are cured with a short course of antibiotics." with no tag (ending stands alone) and accept a softer seam.
+  4. `narrate.py`'s word check may flag the unpunctuated end; it compares words, so it should pass.
+
+## 4. Hook alternates (A/B, same body)
+
+1. **Paradox:** "Pills could heal a stomach ulcer. Yet it kept coming back." (11 words; payoff: the germ stayed under the mucus.)
+2. **If you, then this:** "If you had a stomach ulcer in 1982, doctors blamed your stress." (12 words; payoff: it was a germ.)
+
+## 5. Audit
+
+```
+Script: 034 loop    Words: 216    Est. length: 60.0 s    Verdict: PASS
+```
+
+| Check | Result | Line | Fix |
 |---|---|---|---|
-| Hook | 0.00 to 3.52 | A doctor swallowed living bacteria to show his own stomach could get infected. | 1 lab: he drinks the brew, pats his stomach |
-| Setup | 3.58 to 8.75 | You see, in Perth in the early 1980s, doctors commonly blamed stomach ulcers on things like stress and acid. | 2 outside Royal Perth Hospital: a doctor and a businessman with an ulcer |
-| The clue | 8.81 to 16.73 | At the hospital, Robin Warren kept seeing little spirals in samples from inflamed stomachs. He and Barry Marshall thought the spirals might have something to do with the damage. | 3 pathology lab: microscope, the spirals on the monitor, Marshall joins |
-| Mockery (doubt) | 16.79 to 26.64 | A sceptical doctor could have said, the stomach is full of acid. What could possibly live in there? Even if Warren was right about the bacteria, maybe they only showed up after the damage was done. | 4 meeting room: the glass stomach of acid, the laugh, the flip chart |
-| Escalation | 26.70 to 31.87 | So in 1984 Marshall made himself the test. His stomach had been checked first. Then he swallowed the bacteria. | 5 lab, 1984: the normal report, the drink |
-| Disaster | 31.93 to 33.24 | Days later he felt sick. | 6 lab, days later (flash): holding his stomach |
-| Payoff | 33.30 to 42.33 | The sceptic's objection was about to meet a second look inside the same stomach. This time the lining was inflamed, and the bacteria were there. The experiment showed the infection could come first. | 7 endoscopy room: BEFORE and AFTER monitors |
-| Mechanism reveal | 42.39 to 51.41 | Here is the trick. The stomach has a layer of mucus. The spiral bacteria can live close to the lining, where they're protected from the harshest acid. The infection can inflame that lining. | 8 reveal: x-ray stomach, the cut-away wall block |
-| Last line | 51.47 to 56.42 | Marshall and Warren went on to share the 2005 Nobel Prize. The spirals were worth a second look. | 9 the prize: the two with medals, the spirals on the screen |
+| H1 | pass | First word "A" at 0.0 s, no intro | |
+| H2 | pass | "A doctor" | |
+| H3 | pass | drinking living bacteria, on purpose: filmable and wrong | |
+| H4 | pass | Q: why drink it? Answered: to prove the germ comes first, which explains why ulcers came back | |
+| H5 | pass | 11 words; word captions burned in | |
+| C1 | pass | every join is because / but / therefore (table column); the old "Here is the trick" signpost kept as the channel's reveal cue | |
+| C2 | pass | longest sentence 3.8 s; new image at each row | |
+| C3 | pass | Q1 to Q4 stacked; Q2 stays open until 53.8 s | |
+| C4 | pass | "Then the critics doubled down" at 39–45% | |
+| C5 | pass | goal: Marshall; against him: the senior doctor ("Nothing lives in stomach acid.") and the critics ("The germs just move in after the damage."), both spoken in scene | |
+| L1 | pass | every sentence has a person, object or act; "doctors knew what caused stomach ulcers" is shown as the doctor pointing at STRESS and ACID | |
+| L2 | pass | all ≤14 words, most ≤12 | |
+| L3 | pass | no repeats; "Here's the trick" is the only signpost (channel habit, opens the reveal) | |
+| L4 | pass | 1982, Perth, Robin Warren, Barry Marshall, 1984, piglets, 2005, Nobel | |
+| P1 | pass | reveal starts at 43.3 s of 60.0 (72%) | |
+| P2 | pass | "The spirals hide under it, where the acid can't reach them. So acid pills healed ulcers, but the germ stayed, and the ulcers came back." | |
+| P3 | pass | answers why he drank and why ulcers returned | |
+| P4 | pass | ends on the seam tag; no outro | |
+| P5 | pass | bridge reads as one sentence; ending complete without it | |
+| P6 | pass | shot note, sound note and four clashes above | |
+| N1 | pass | 60.0 s (55–70) | |
+| N2 | pass | 216 words (210–230) | |
 
-## Rulebook check
+Biggest single fix (from the old script): the doubter is now committed and in scene, and the reveal states the cause plainly (mucus shield, so the germ survived acid pills).
 
-- Hook: 13 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," opens the setup at about 3.6 s; the stakes (a disease blamed on stress) by 9 s.
-- Mockery: the documented doubts (acid; bacteria only after the damage) in one dramatised composite sceptic, 17 to 27 s.
-- Escalation and disaster: the self-test (27 to 32 s) and the sickness (32 to 33 s); payoff at the second look (33 to 42 s).
-- Mechanism reveal in the last quarter (from 42.4 s of 56.9): an in-world cut-away of the stomach wall with moving bacteria, falling acid and the lining reddening.
-- Last line: 7 words, ends about 0.5 s before the video does. No outro, no call to action.
-- 205 words (target 210 to 230: a little short); about 56.9 s (target 55 to 70) at the estimated pace. A real Fenrir take (often about 230 wpm) may land near 54 s.
-- 9 place visits (target 6 to 10), 8 joins (target 8 to 12): cut, whip, whip, whip, flash, flash, whip, flash, whip.
-- Title: "The Doctor Who Drank the Evidence", 34 characters.
+## 6. As built (2026-12-02): places on the real word times
 
-## Fact map
+Fenrir take: 216 words, 59.31 s of speech, 219 wpm; video 59.40 s (1,782 frames), `"loop": true`. Joins: whip into s2, s5 and s10; one white flash into s8 (days later); hard cuts elsewhere.
 
-Checked 2026-11-27 (see `facts.md`; pages fetched and read).
+| Flight | Time (s) | Place (`places/`) | What happens | Labels |
+|---|---|---|---|---|
+| s1 | 0.00-3.38 | lab.js | push in on Marshall: beaker under his chin (frame 0), he drinks, pats his stomach, smug | LIVING BACTERIA, ON PURPOSE |
+| s2 | 3.38-10.08 | perth.js | down from the ROYAL PERTH HOSPITAL sign to a doctor and a businessman; stress, acid; he takes the antacid, brightens, then clutches his stomach again | 1982, STRESS, ACID, ULCER HEALED, CAME BACK |
+| s3 | 10.08-18.53 | pathology.js | Warren at the microscope, spirals on the monitor; Marshall walks in and points | ROBIN WARREN, SPIRALS, INFLAMED STOMACHS, BARRY MARSHALL, DOING THE DAMAGE? |
+| s4 | 18.53-21.48 | seminar.js (visit 1) | the senior doctor laughs, taps the glass stomach of acid | A SENIOR DOCTOR, NOTHING LIVES IN ACID |
+| s5 | 21.48-25.13 | piggery.js (new) | Marshall with a REJECTED letter; push past him to the piglet pen, a piglet noses the brew and turns away; INFECTED? card with a red cross | REJECTED, INFECT PIGLETS, DIDN'T WORK |
+| s6 | 25.13-28.22 | seminar.js (visit 2) | at the flip chart DAMAGE -> BACTERIA, with a second critic, arms folded | THE CRITICS, DAMAGE FIRST? |
+| s7 | 28.22-35.36 | lab.js | 1984: he taps his chest; the colleague brings the scope and the SCOPE CHECK clipboard, the monitor shows the healthy stomach; one gulp | 1984, TEST ANIMAL, HEALTHY STOMACH, ONE GULP |
+| s8 | 35.36-37.87 | lab.js | (flash) days later: sick at the bench, he runs to the BATHROOM door, it swings open | DAYS LATER |
+| s9 | 37.87-42.86 | endo.js | endoscopy: BEFORE healthy, AFTER red, then the biopsy teeming with spirals; Marshall queasy | SECOND LOOK, RED, INFLAMED, TEEMING WITH SPIRALS, GERM CAME FIRST |
+| s10 | 42.86-52.48 | reveal.js | the x-ray stomach behind a giant cut of the stomach wall: mucus, spirals under it, acid drops stopping on it; acid thins (pills), lining heals, spirals stay, lining reddens again | STOMACH, MUCUS, SPIRALS HIDE HERE, ACID CAN'T REACH, ACID PILLS, ULCER HEALED, GERMS STAYED, CAME BACK |
+| s11 | 52.48-55.28 | nobel.js | the prize: the two with their medals, the spirals on the screen | 2005, MARSHALL & WARREN, NOBEL PRIZE |
+| back | 55.28-59.40 | lab.js | the loop: cut back to the lab, the place plays at t - LENGTH, the camera pushes into frame 0's pose (`loopBack`) | TODAY: ANTIBIOTICS |
 
-| Claim in the script | Status | Sources |
-|---|---|---|
-| A doctor swallowed living bacteria to show his own stomach could get infected | confirmed | [Marshall, Nobel lecture (PDF)](https://www.nobelprize.org/uploads/2018/06/marshall-lecture.pdf); [Marshall & Adams, Can J Gastroenterol 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2661189/) |
-| Perth, early 1980s: ulcers blamed on stress and acid | confirmed | Nobel lecture; [Nobel press release, 2005](https://www.nobelprize.org/prizes/medicine/2005/press-release/) |
-| At the hospital (Royal Perth Hospital), Robin Warren kept seeing spirals in samples from inflamed stomachs | confirmed | [Marshall, Nobel biography](https://www.nobelprize.org/prizes/medicine/2005/marshall/biographical/); 1983 Lancet letter ([Wikipedia, Barry Marshall](https://en.wikipedia.org/wiki/Barry_Marshall)) |
-| He and Marshall thought the spirals might be linked to the damage | confirmed | Nobel biography; press release |
-| Sceptic: the stomach is full of acid; what could live there? | dramatised; the doubt is documented | Nobel biography; Wikipedia (Academy of Achievement interview) |
-| Sceptic: maybe they only showed up after the damage | dramatised; the objection is documented | Nobel lecture ("merely infected people who already had ulcers"); Marshall & Adams |
-| So in 1984 Marshall made himself the test | confirmed | Nobel biography; Marshall & Adams |
-| His stomach had been checked first | confirmed | Marshall & Adams (endoscopy, early July 1984); [MJA 1985 abstract](https://pubmed.ncbi.nlm.nih.gov/3982345/) ("histologically normal gastric mucosa") |
-| Then he swallowed the bacteria; days later he felt sick | confirmed | Nobel lecture (sick from about day 5 to 8); Marshall & Adams |
-| A second look inside the same stomach: lining inflamed, bacteria there | confirmed | Nobel lecture; MJA 1985 (gastritis) |
-| The experiment showed the infection could come first | confirmed (for gastritis) | MJA 1985; Nobel lecture; Marshall & Adams |
-| Mucus layer; the spirals live close to the lining, protected from the harshest acid | confirmed | Nobel lecture ("hiding under the mucus layer where the pH is neutral") |
-| The infection can inflame the lining | confirmed | press release ("inflammation in the stomach (gastritis)") |
-| Marshall and Warren shared the 2005 Nobel Prize | confirmed | press release |
+Checks: `flightcheck.mjs` no shot flagged; `spatialcheck.mjs` three findings left, all meant: the INFECTED? card hangs on the pen rail (FLOAT), the run's stride lift (FEET 3 cm), Marshall's seated legs against the couch front at the first sample of s9 (INSIDE; stills show them clear); the sceptic's chart taps stop about 18 cm short (read as pointing); `loopcheck.mjs` PASS (picture and voice).
 
-## Left out on purpose
+Narration notes: the take says "the germs stayed" where the script has "the germ stayed" (the s of "stayed" runs into "germ"; both transcribers hear "germs"); kept, same meaning. The "All because" tag was spoken without a falling full stop.
 
-- **The day of the second endoscopy** (day 10 in the lecture and the paper, day 8 on Wikipedia). The screens say only BEFORE and AFTER; no day count anywhere.
-- **Where the self-test was done** (Fremantle Hospital). The lab in flights 1, 5 and 6 has no name or sign; only the pathology lab and the hospital front carry "Royal Perth Hospital".
-- **The third endoscopy, the cimetidine, the piglets, the ethics committee, the "bottom 10%" rejection.** Outside the story.
-- **Ulcers in Marshall's stomach.** The self-test caused gastritis. The AFTER screen and the reveal show a red, swollen lining with no crater, and the pills say GASTRITIS and INFLAMED.
-- **The bacterium's name** (then Campylobacter pyloridis, now Helicobacter pylori). The picture says SPIRALS and SPIRAL BACTERIA.
+## New facts and sources
+
+All checked 2026-11-29; the rest of the facts are as in `script.md` / `facts.md`.
+
+| New claim | Source |
+|---|---|
+| In 1982 the cause of ulcers was "already known": excess acid from stress, personality, smoking (wording "doctors knew") | [Marshall, Nobel lecture (PDF)](https://www.nobelprize.org/uploads/2018/06/marshall-lecture.pdf), already in `facts.md` |
+| Acid-blocking pills could heal ulcers but they frequently relapsed, because the bacteria and inflammation remained | [Nobel press release, 3 Oct 2005](https://www.nobelprize.org/prizes/medicine/2005/press-release/) |
+| Most of Marshall's work was rejected for publication (1984) | [Marshall, Nobel biography](https://www.nobelprize.org/prizes/medicine/2005/marshall/biographical/): "most of my work was rejected for publication" |
+| He tried to infect piglets and it failed | [Wikipedia, Barry Marshall](https://en.wikipedia.org/wiki/Barry_Marshall); [Penn State profile](https://www.psu.edu/news/research/story/gut-instincts-profile-nobel-laureate-barry-marshall) ("it had gotten nowhere"); Nobel biography ("unsuccessfully attempting to infect an animal model") |
+| He drank it "in one gulp"; about day 5 to 8 he woke nauseated and ran to the bathroom to vomit | Nobel lecture (quoted in `facts.md`) |
+| Today ulcers are cured by a short course of antibiotics (with acid inhibitors); H. pylori causes over 90% of duodenal and up to 80% of gastric ulcers ("most ulcers") | Nobel press release |
+
+Left out: the year of the piglet work (1984 in most accounts, 1994 in one transcript), the ethics committee and his wife not being told, the bottom-10% abstract ranking (not re-checked).
 
 ## Wording to watch
 
-- The sceptic is a composite (pill: A SCEPTIC); both objections are on record, his exact lines are not.
-- "to show his own stomach could get infected" simplifies his aim (to show the bacteria could infect a healthy stomach and cause disease).
-- "This time the lining was inflamed" must never be shown as an ulcer: no crater in the picture, the pill says GASTRITIS.
-- "The experiment showed the infection could come first" holds for gastritis in one person; the ulcer link came later from treatment trials. The pill says INFECTION FIRST, nothing about ulcers.
-- "NORMAL STOMACH" on the first check follows the MJA abstract ("histologically normal gastric mucosa").
-- The reveal's colours are a model: the mucus, acid and bacteria are shown many times life size; the falling drops of acid stand for its contact with the mucus.
-- The Perth doctor and patient are illustrative (no named people); the calendar in the lab says JULY 1984 (the first check was early July 1984; the drink about three weeks later, so late July). The prize hall and the medals are our own design, not the real ceremony.
-
-## Places (cards)
-
-### Place: Marshall's lab (flights 1, 5, 6) — `places/lab.js`
-- **Purpose:** the hook (he drinks), the self-test in 1984, the sickness days later.
-- **Hero prop:** the culture bench: an incubator (glass door, shelves of dishes, a dial, a 37 °C display, a lamp), stacks of Petri dishes with colonies, an open dish, a tray with loop and spreader, BROTH and SALINE bottles, a test-tube rack, a Bunsen burner, a notebook; the beaker of brown broth (spout, marks, a draining level).
-- **People:** Marshall (lab coat, dark hair) behind the bench. Flight 1: drinks on "swallowed" (the beaker tips toward his face, the level drops), lowers it, puts a hand on his stomach on "own stomach", a knowing look at us. Flight 5: taps his chest on "himself"; the colleague (teal scrubs and cap) walks in from the left on "1984" with the BIOPSY NORMAL clipboard, holds it up on "his stomach", nods on "checked"; Marshall smiles at it, picks up the beaker on "first" and drinks on "swallowed". Flight 6: in front of the bench, hunched, both hands on his stomach, a sad face; he mutters on "sick".
-- **Flight:** 1: a slow push in on him across the bench. 5: from wide on the room and the calendar, in to the two of them and the report, close on the drink. 6: a slow drift round him in front of the bench.
-- **Dressing:** shelves of bottles and binders, a micrograph print, a stomach poster, a JULY 1984 calendar, a clock, two windows on low city blocks, a fridge (CULTURES / KEEP SHUT), a sink unit, a fume hood with bottles, a side bench with a centrifuge and a second incubator, a filing cabinet, a coat stand, three stools, a plant, a bin, a near bench in the soft foreground.
-- **Light:** `LAB`, a bright cool room light from the camera side.
-- **Labels:** LIVING BACTERIA ("living"), 1984 ("1984"), NORMAL STOMACH with a tick ("checked"), DAYS LATER (at the flash).
-
-### Place: Perth (flight 2) — `places/perth.js`
-- **Purpose:** where and when, and the old belief.
-- **Hero prop:** the hospital front: a long block with window bands, plant rooms on the roof, a glass entrance with doors, a blue canopy on four columns with the ROYAL PERTH HOSPITAL fascia, steps, planters of red flowers, a flagpole.
-- **People:** a doctor (lab coat, moustache) with an ANTACID bottle; a businessman (brown suit, briefcase) holds his stomach on "blamed stomach ulcers"; the doctor points at the man's head on "stress" and talks, and holds the antacid out on "acid".
-- **Flight:** a crane down from the sign to the two of them on the forecourt.
-- **Dressing:** palms, trees, a low city in the distance, a lawn with tufts, paving, footpath, kerb, the road with parked cars and one driving past, street lamps, a bench, a bin, a bus stop.
-- **Light:** `MOOD.DAY`, sun turned to the camera side.
-- **Labels:** PERTH, EARLY 1980s ("Perth"), STRESS ("stress"), ACID ("acid").
-
-### Place: the pathology lab (flight 3) — `places/pathology.js`
-- **Purpose:** Warren's clue and the partnership.
-- **Hero prop:** the microscope (base, lamp, arm, stage with clips and a slide, focus knobs, turret, three objectives, head, eyepieces, cable) with a camera unit feeding a beige 1980s monitor (bezel, knobs, power light, vents, badge) on its control box, showing a round stained field with dark spirals along the lining's surface.
-- **People:** Warren (lab coat, grey hair, glasses) perched on a stool with his eyes at the eyepieces; on "spirals" he sits back, looks out, points at the monitor; taps the slide tray on "samples" and "inflamed". Marshall walks in from the right on "inflamed stomachs", looks at the monitor, points at it on "spirals", turns to Warren and speaks on "something to do"; Warren turns to him and nods.
-- **Flight:** from high on the PATHOLOGY / ROYAL PERTH HOSPITAL sign, down to Warren in three-quarter view past the microscope, across to the monitor and out to the two of them.
-- **Dressing:** a tray of slides with pink smears, a rack of staining jars, a microtome, a lamp, papers, a telephone, a cup, a wash bottle, a shelf of formalin jars, micrograph prints, a clock, a chart, filing cabinets, a side bench with tubes and bottles, a bookcase, a coat stand, a stool, a plant, a bin, a trolley of slide boxes in the foreground, a window.
-- **Light:** `PATH`, a warm-white room light.
-- **Labels:** ROBIN WARREN ("Robin"), SPIRALS ("spirals"), INFLAMED STOMACHS ("inflamed"), BARRY MARSHALL ("Barry"), LINKED? ("something").
-
-### Place: the meeting room (flight 4) — `places/seminar.js`
-- **Purpose:** the doubt, dramatised.
-- **Hero prop:** a glass model of a stomach full of glowing acid on a walnut base: glass skin, the acid inside, the bulge of the fundus, brass collars, red stoppers, brass rods, rising bubbles, a STOMACH ACID plate.
-- **People:** the sceptic (grey suit, tuft, glasses, moustache) behind the table: smug on "sceptical", talks from "said", taps the glass on "full of acid", laughs on "What could", shrugs on "live", points at Warren on "Even if", walks to the flip chart and taps DAMAGE on "after" and BACTERIA on "damage", then a smug look at us. Marshall (stern at the laugh) and Warren (lifts his print of the spirals on "Warren was right") stand at the side.
-- **Flight:** on the sceptic and his model, out wide to include Marshall and Warren, across to the flip chart.
-- **Dressing:** the table with papers, a water jug and glasses, five chairs, the flip chart on its easel, a pull-down screen, a slide projector on a trolley, a noticeboard with pinned notes, a micrograph print, a clock, a bookcase, a plant, a coat stand, a radiator, a bin, a window.
-- **Light:** `ROOMM`, warm.
-- **Labels:** A SCEPTIC ("sceptical"), FULL OF ACID ("full"), DAMAGE FIRST? ("damage").
-
-### Place: the endoscopy room (flight 7) — `places/endo.js`
-- **Purpose:** the second look and the result.
-- **Hero prop:** the scope trolley: four castors, three shelves, a LIGHT source and a VIDEO unit with knobs, lamps and tags, two monitors with BEFORE (green) and AFTER (red) plates, a hook with the coiled scope. BEFORE shows a pale pink lining; AFTER is blank (READY), then a red, blotchy, swollen lining on "look", then the biopsy field with the spirals on "bacteria".
-- **People:** Marshall (a blue gown) sits on the couch holding his stomach, sad; the endoscopist (scrubs, cap, glasses) holds the scope's control head, talks on "objection", points at AFTER on "second look". Marshall looks: worried, shocked on "inflamed", smug on "bacteria", points at the screen on "showed" and speaks, then a happy look at us; the endoscopist nods.
-- **Flight:** from the two of them, across and in to the monitors, back out to the whole scene.
-- **Dressing:** the couch (pad, raised head, paper sheet and roll, step), a sink with towels, a supplies cabinet, a drip stand, an oxygen cylinder, a lightbox with films, a curtain on a rail, a sharps bin, a clock, an instrument trolley, a stool, a plant, a bin, a glove box, a window.
-- **Light:** `CLINIC`, cool white.
-- **Labels:** SECOND LOOK ("second"), GASTRITIS ("inflamed"), BACTERIA THERE with a tick ("bacteria"), INFECTION FIRST with a tick ("infection").
-
-### Place: the reveal (flight 8) — `places/reveal.js`
-- **Purpose:** the mechanism.
-- **Hero prop:** an x-ray stomach (pink skin, glowing acid inside) turning gently on a brass-ringed plinth; a beam from a marked spot on its wall to a giant cut-away block of the stomach wall in a brass-cornered tank: muscle, the folded lining with its glands on the cut face, a clear blue mucus layer, a glowing acid layer. Eleven spiral bacteria corkscrew in the mucus close to the lining; acid drops fall and flatten on the mucus with a splash; from "inflame" the lining turns red, glows and swells, with raised red patches (no crater).
-- **Flight:** wide on the x-ray stomach, across to the block, low along the cut face among the bacteria, up to the drops, back to see the whole reddening lining.
-- **Dressing:** a dark glossy floor with a grid, a row of glowing posts, the back wall, a lit panel behind the tank.
-- **Light:** `STAGE`, a dark showroom with a cool key.
-- **Labels:** STOMACH ACID (start), MUCUS ("mucus"), SPIRAL BACTERIA ("bacteria"), LINING ("lining"), SHIELDED FROM ACID with a tick ("protected"), INFLAMED ("inflame").
-
-### Place: the prize (flight 9) — `places/nobel.js`
-- **Purpose:** the outcome and the last line.
-- **Hero prop:** the big screen with the spirals in a brass frame under a 2005 banner; two open blue medal cases with gold medals of our own design.
-- **People:** Marshall and Warren in dinner suits hold up their medals, smile at us; Marshall laughs on "share", Warren nods on "Warren".
-- **Flight:** from a two-shot of them up to the screen with the spirals, the two still in the bottom of the frame.
-- **Dressing:** a blue carpeted stage edged with flowers, pillars, a lectern, a table with diploma folders, urns of flowers, chairs, a row of lights.
-- **Light:** `HALL`, warm on a blue room.
-- **Labels:** MARSHALL & WARREN ("Marshall"), 2005 NOBEL PRIZE ("2005").
-
-## Kit additions
-
-- `engine/src/kit/actor/actions.js`: `clutchBelly(dur, { face })` (both hands on the stomach, hunched) and `drink(prop, { hand, dur, grip, tilt })` (to the mouth, the prop tipped toward the face in the actor's own frame, head back). Additive; `bun test` passes.
-
-## Checks (phase 1, 2026-11-27)
-
-- Still frames at half size: one a second over the whole video, plus stills at and between the beats of every flight, re-rendered after each round of fixes (framing, faces hidden by props, pills off the frame edge, the people looking away in the last shot).
-- One 3 s motion test (frames 870 to 959, flight 5: the nod, the pick-up and the drink), six frames looked at.
-- Nobody has watched it in motion at full length; there is no sound yet.
-- Weak spots: in the hook the beaker is hard to see before and after the drink (it sits low behind the bench); Warren's face is hidden by the microscope head for about a second; the sceptic shows the back of his head for about a second while he walks to the chart; the reveal's camera passes empty floor for about a second between the stomach and the block, and the beam from the stomach reads as a pale patch; the acid layer is a flat lime colour; the Perth doctor and patient are seen mostly in profile as they face each other; people in the prize shot are small at the end.
+- "doctors knew" is ironic (Marshall's own scare quotes). If the take reads it flat, it still works because the next lines overturn it.
+- "A senior doctor laughed. Nothing lives in stomach acid." and "The germs just move in after the damage." are dramatised lines for documented objections; the sceptic is a composite (pill: A SCEPTIC).
+- "Pills could heal an ulcer" means acid-blocking pills; show an antacid / acid-blocker bottle, not antibiotics.
+- "The germ had come first" holds for gastritis in one person. The AFTER screen shows inflammation, never an ulcer crater.
+- "most ulcers are cured with a short course of antibiotics": the treatment also includes acid inhibitors; "most" follows the press release figures.
+- "a camera down his throat" is the endoscope; show the scope, not a swallowed camera pill.
+- The final "All because" must not end with a full stop in `voiceover.txt`.

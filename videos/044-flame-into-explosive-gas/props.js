@@ -20,6 +20,8 @@ export const PITMAN = { costume: { kind: 'overalls', denim: '#6a5a4a', shirt: '#
 export const MINER1 = { costume: { kind: 'overalls', denim: '#4f6a8a', shirt: '#e9dcc0', kerchief: '#f0b53a' }, hat: 'cap', hatOpt: { color: '#3a3a44', band: '#2a2420' }, hairColor: '#2b2420' };
 export const MINER2 = { costume: { kind: 'overalls', denim: '#7a5a3a', shirt: '#efe6cf', kerchief: '#3f8a6a' }, hat: 'cap', hatOpt: { color: '#5a4636', band: '#2a2420' }, hairColor: '#8a5a2a' };
 export const MINER3 = { costume: { kind: 'overalls', denim: '#5a6a4a', shirt: '#e6d6b8', kerchief: '#1981a0' }, hat: 'cap', hatOpt: { color: '#3c3430' }, hairColor: '#4a3020', moustache: true };
+// Nicholas Wood, the head viewer (the colliery's manager): a brown suit and a bowler
+export const VIEWER = { costume: { kind: 'suit', jacket: '#6a4a32', shirt: '#f1ead8', tie: '#2a3a5a', square: '#e9d9a8' }, hat: 'bowler', hatOpt: { color: '#2a2228' }, hair: 'short', hairColor: '#8a5a2a', moustache: true };
 export const DAVY = { costume: { kind: 'suit', jacket: '#2c3f6e', shirt: '#f6f3ec', tie: '#f6f3ec', square: '#c44140' }, hair: 'side', hairColor: '#5a3a24' };
 
 // A held lamp hangs straight down from the hand, whatever the hand's own turn, with a slow small sway.

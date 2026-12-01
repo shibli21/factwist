@@ -1,5 +1,5 @@
 // 044 place: the ENGINE ROOM at Killingworth (one flight, CUT.s3). Stephenson, the enginewright, oils a bearing of the
-// winding engine; then he turns to his bench, picks up his lamp and holds the flame up to look at it.
+// winding engine; then he turns to his bench, picks up the lamp he built and holds the flame up to look at it.
 // Local space: floor y = 0, back wall z = BACK, cameras at +z look toward -z. Everything is a pure function of t.
 import * as THREE from 'three';
 import { paint, matte, mapped, brass, steel, iron, copper, glow, canvasTex } from '@kit/toy/mat.js';
@@ -21,10 +21,10 @@ const ENGINE = {
   haze: '#b89c7c', hazeD: 0.008, charTint: '#fff0d8', charShadow: [0.66, 0.62, 0.66], bloom: 0.6, exposure: 1.15, sat: 1.04,
 };
 const BACK = -3.6;
-const ST = [-0.35, 0, -0.75]; // where Stephenson stands
+const ST = [-0.27, 0, -0.73]; // where Stephenson stands
 const CUP = [0.45, 1.2, -0.5]; // the oil cup on the bearing pillar in front of him
 const BENCH = [-1.55, 0, 0.35]; // his bench, to his right
-const LAMP_AT = [-1.2, 0.9 + 0.545, 0.2]; // the lamp stands on it (its origin is the top of the ring)
+const LAMP_AT = [-1.02, 0.9 + 0.545, 0.01]; // the lamp stands on it (its origin is the top of the ring)
 
 function barrel(seed = 1) {
   const g = new THREE.Group();
@@ -112,19 +112,18 @@ export function buildEngine() {
   g.add(can, lamp);
   const CAN_GRIP = { pos: [0, 0, 0.02], rot: [0, 0, 0] };
   st.at(-10).hold(can, { hand: 'R', grip: CAN_GRIP, carry: [0.42, -0.2, 0.6] });
-  st.at(CUT.s3).lookAt(CUP, { dur: W.looking - CUT.s3 });
-  st.at(W.looking).lookAt([3.0, 1.5, 6.5], { dur: W.engines - W.looking + 0.1 }).face('smug');
-  st.at(W.looking - 0.5).pour(can, CUP, { hand: 'R', dur: 1.3, tilt: 0.9, grip: CAN_GRIP });
-  st.at(W.stephenson2 + 0.1).face('calm');
+  st.at(CUT.s3).lookAt(CUP, { dur: W.george + 0.6 - CUT.s3 });
+  st.at(CUT.s3 + 0.15).pour(can, CUP, { hand: 'R', dur: 1.2, tilt: 0.9, grip: CAN_GRIP });
+  st.at(W.george + 0.6).lookAt([3.0, 1.5, 6.5], { dur: W.engines - W.george - 0.5 }).face('smug');
   // he sets the can down on the pillar, turns to the bench and picks up his lamp
-  st.at(W.engines + 0.1).putDown(can, [CUP[0] + 0.12, 1.15, CUP[2] + 0.06], { hand: 'R', dur: 0.3 });
-  st.at(W.wanted - 0.05).turnTo(-0.75, { dur: 0.45 }).lookAt(LAMP_AT, { dur: 1.0 });
-  st.at(W.carry - 0.3).pickUp(lamp, { hand: 'R', grip: { spin: hang(0, 0.5) }, dur: 0.35 });
-  st.at(W.flame2 - 0.35).turnTo(0.1, { dur: 0.4 });
-  st.at(W.flame2 - 0.25).carry({ hand: 'R', carry: [0.62, 0.4, 0.6], in: 0.45 }).lookAt(() => lamp, { dur: W.lamp2 - W.flame2 + 0.1 }).face('smug');
-  st.at(W.lamp2 + 0.05).lookAt([0.6, 1.5, 6], { dur: 1.0 });
+  st.at(W.engines - 0.05).putDown(can, [CUP[0] - 0.18, 1.15, CUP[2] - 0.14], { hand: 'R', dur: 0.3 }).face('calm');
+  st.at(W.engines + 0.28).walkTo([-0.7, 0, -0.14], { speed: 1.1, yaw: -0.7 }).lookAt(LAMP_AT, { dur: 0.9 });
+  st.at(W.lamp2 - 0.02).pickUp(lamp, { hand: 'R', grip: { spin: hang(0, 0.5) }, dur: 0.35 });
+  st.at(W.flame2 + 0.02).turnTo(0.1, { dur: 0.4 });
+  st.at(W.flame2 + 0.1).carry({ hand: 'R', carry: [0.82, 0.32, 0.5], in: 0.45 }).lookAt([0.4, 1.5, 6], { dur: W.gas3 - W.flame2 - 0.1 }).face('smug'); // presents it to us
+  st.at(W.gas3).lookAt([0.6, 1.5, 6], { dur: 1.0 });
 
-  const stars = glint([{ at: [0.4 - 0.4, 2.0, -1.9 + 0.42], size: 0.22, t0: CUT.s3 + 0.5, dur: 0.35 }, { at: [CUP[0], 1.15, CUP[2]], size: 0.15, t0: W.engines - 0.2, dur: 0.3 }]);
+  const stars = glint([{ at: [0.4 - 0.4, 2.0, -1.9 + 0.42], size: 0.22, t0: CUT.s3 + 0.5, dur: 0.35 }, { at: [CUP[0], 1.15, CUP[2]], size: 0.15, t0: W.engines - 0.3, dur: 0.3 }]);
   g.add(stars.g);
   const chimneyWisp = smoke({ at: [-3.9, 1.5, -1.2], rate: 3, life: 3, rise: 0.4, drift: [0.15, 0.05], size: [0.2, 0.8], color: '#c8bcb0', opacity: 0.12, seed: 4, soft: true });
   g.add(chimneyWisp.g);
@@ -136,16 +135,17 @@ export function buildEngine() {
   });
 
   const shots = [
-    { name: 'engine room: the enginewright and his lamp', from: CUT.s3, to: CUT.s4, in: 'whip', dir: -1, mood: ENGINE, shadow: 9, hazeD: 0.008,
-      T: [CUT.s3, W.engines, W.flame2, CUT.s4],
+    { name: 'engine room: the enginewright and his lamp', from: CUT.s3, to: CUT.s4, in: 'cut', mood: ENGINE, shadow: 9, hazeD: 0.008,
+      T: [CUT.s3, W.engines, W.flame2 + 0.2, CUT.s4], pace: 'push',
       pos: [[3.4, 1.6, 6.8], [2.6, 1.5, 6.5], [0.5, 1.55, 6.6], [0.0, 1.55, 6.2]],
       look: [[0.3, 1.4, -1.0], [0.0, 1.25, -0.6], [-0.55, 1.3, -0.5], [-0.55, 1.35, -0.5]],
       fov: [32, 32, 31, 30], focusOn: [-0.35, 1.3, -0.75], K: 55, band: 0.05 },
   ];
   const lampAt = () => { const v = new THREE.Vector3(); lamp.getWorldPosition(v); g.worldToLocal(v); return [v.x, v.y + 0.15, v.z]; };
   const labels = [
-    ['ENGINEWRIGHT', { at: [ST[0], 2.25, ST[2]], from: W.stephenson2 + 0.15, to: W.wanted - 0.1, size: 0.05, rim: '#f6c35a' }],
-    ['KEEP THE FLAME IN', { at: [ST[0] - 0.25, 2.4, ST[2]], from: W.spread - 0.05, to: CUT.s4 - 0.05, size: 0.05, icon: 'dot', rim: '#f6c35a' }],
+    ['GEORGE STEPHENSON', { at: [ST[0], 2.25, ST[2]], from: W.george, to: W.engines - 0.1, size: 0.048, rim: '#f6c35a' }],
+    ['ENGINEWRIGHT', { at: [ST[0], 2.25, ST[2]], from: W.engines, to: W.built - 0.1, size: 0.05, rim: '#f6c35a' }],
+    ['KEEP THE FLAME IN', { at: [ST[0] - 0.25, 2.4, ST[2]], from: W.flame2, to: CUT.s4 - 0.05, size: 0.05, icon: 'dot', rim: '#f6c35a' }],
   ];
   return {
     g, cast, shots, labels,

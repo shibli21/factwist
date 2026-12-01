@@ -1,6 +1,6 @@
 // 034 place: the ENDOSCOPY ROOM. Marshall, sick, sits on the couch; the endoscopist takes a second look inside the same
 // stomach. Two monitors on the scope's trolley: BEFORE (the first check, normal) and AFTER (blank, then inflamed, then the
-// biopsy with the spirals). ONE flight (CUT.s7). No ulcer is shown: the lining is red and swollen (gastritis), no crater.
+// biopsy with the spirals). ONE flight (CUT.s9). No ulcer is shown: the lining is red and swollen (gastritis), no crater.
 // Local space: floor y = 0, back wall z = BACK, cameras at +z.
 import * as THREE from 'three';
 import { paint, matte, mapped, steel, brass, glass, glow, canvasTex, ink } from '@kit/toy/mat.js';
@@ -21,10 +21,10 @@ const CLINIC = {
   haze: '#e0e8e8', hazeD: 0.006, charTint: '#f8fbff', charShadow: [0.78, 0.8, 0.86], bloom: 0.5, exposure: 0.82, sat: 1.12,
 };
 const BACK = -3.0;
-const COUCH = [-0.5, 0, -1.55], SEAT = 0.62;
-const MAR = [-0.4, 0, -1.2], SCO = [0.5, 0, -1.55];
+const COUCH = [-0.25, 0, -1.55], SEAT = 0.62;
+const MAR = [-0.12, 0, -1.3], SCO = [0.62, 0, -1.08];
 const TOWER = [1.35, 0, -1.75], MON_Y = 1.12;
-const T_ON = W.look, T_RED = W.inflamed2 - 0.05, T_BUGS = W.bacteria4 - 0.05;
+const T_ON = W.look, T_RED = W.red - 0.1, T_BUGS = W.teeming - 0.05;
 
 function couch() {
   const g = new THREE.Group(), base = paint('#e8e6de', { roughness: 0.4 }), pad = new THREE.MeshPhysicalMaterial({ color: '#2f7f86', roughness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.2 });
@@ -36,7 +36,7 @@ function couch() {
   g.add(M(new THREE.PlaneGeometry(1.4, 0.6), matte('#fbfaf4', 0.8), { at: [0.2, SEAT + 0.002, 0], rot: [-Math.PI / 2, 0, 0], cast: false })); // paper sheet
   g.add(M(cyl(0.07, 0.62, 18), matte('#fbfaf4', 0.8), { at: [0.98, SEAT - 0.1, 0], rot: [Math.PI / 2, 0, 0] })); // paper roll
   const step = G(M(rbox(0.5, 0.2, 0.3, 0.02), paint('#c9cfd2', { roughness: 0.4 }), { at: [0, 0.1, 0] }), M(rbox(0.46, 0.02, 0.26, 0.01), matte('#2a2a30', 0.9), { at: [0, 0.205, 0] }));
-  g.add(at(step, 0.55, 0, 0.55));
+  g.add(at(step, -0.8, 0, 0.55)); // (QA r1-7: clear of Marshall's legs and the scopist)
   return g;
 }
 // the scope trolley: castors, three shelves, a light source and a processor with knobs, the two monitors with their
@@ -63,7 +63,7 @@ function tower(mats) {
   return g;
 }
 // the scope's control head with a length of its black tube, held in the hand
-function scopeHead() {
+export function scopeHead() {
   const g = new THREE.Group(), dark = paint('#2a2a30', { roughness: 0.35 });
   g.add(ink(M(rbox(0.07, 0.2, 0.06, 0.02), dark, { at: [0, 0.05, 0] }), 0.008));
   g.add(M(cyl(0.03, 0.02, 14), paint('#c9cfd2'), { at: [0.045, 0.1, 0], rot: [0, 0, Math.PI / 2] }), M(cyl(0.022, 0.02, 14), paint('#c44140'), { at: [0.06, 0.1, 0], rot: [0, 0, Math.PI / 2] }));
@@ -119,34 +119,32 @@ export function buildEndo() {
   cast.attach(head, -10, sco.actor.sockets.handL, { spin: upright(sco.actor, [0, 0.02, 0.02], 0.2) });
   sco.at(-10).carry({ hand: 'L', carry: [0.35, -0.15, 0.6] });
   mar.at(-1).sit({ seat: SEAT, lean: 0.12 });
-  mar.at(CUT.s7).clutchBelly(W.second - CUT.s7, { face: 'sad' });
+  mar.at(CUT.s9).clutchBelly(W.second - CUT.s9, { face: 'sad' });
   const scr = (i) => [TOWER[0] + (i ? 0.2 : -0.3), MON_Y + 0.2, TOWER[2] + 0.1];
-  sco.at(CUT.s7).lookAt(mar, { dur: W.second - CUT.s7 });
-  sco.at(W.objection).says(1.0);
+  sco.at(CUT.s9).lookAt(mar, { dur: W.second - CUT.s9 });
   sco.at(W.second - 0.2).lookAt(scr(1), { dur: 100 }).point(scr(1), { hand: 'R', hold: 1.2 });
   mar.at(W.second + 0.1).lookAt(scr(1), { dur: 100 }).face('worried');
-  mar.at(W.inflamed2).face('shock');
-  mar.at(W.bacteria4 + 0.1).face('smug');
-  mar.at(W.showed - 0.3).point(scr(1), { hand: 'L', hold: 1.6 }).says(1.2);
-  mar.at(W.infection).lookAt([0.3, 1.5, 4], { dur: 1.6 }).face('happy');
-  sco.at(W.infection + 0.2).nod(2);
+  mar.at(W.red).face('shock');
+  mar.at(W.spirals4 - 0.4).point(scr(1), { hand: 'L', hold: 0.9 }).face('smug');
+  mar.at(W.germ - 0.1).lookAt([0.3, 1.5, 4], { dur: 1.2 }).face('worried').says(0.6); // queasy, not happy (QA r1-7)
+  sco.at(W.germ + 0.1).nod(2);
 
   const stars = glint([{ at: [TOWER[0] + 0.32, MON_Y + 0.38, TOWER[2] + 0.12], size: 0.14, t0: T_BUGS + 0.05, dur: 0.35 }]);
   g.add(stars.g);
   timed.push((t) => stars.update(t));
 
   const shots = [{
-    name: 'endoscopy: a second look inside the same stomach', from: CUT.s7, to: CUT.s8, in: 'whip', dir: -1, mood: CLINIC, shadow: 9,
-    T: [CUT.s7, W.second, W.inflamed2, W.there2, W.infection, CUT.s8],
-    pos: [[-0.5, 2.1, 4.7], [0.4, 2.0, 4.0], [1.05, 1.75, 2.0], [1.05, 1.75, 2.0], [0.15, 2.2, 5.2], [0.15, 2.2, 5.35]],
-    look: [[-0.25, 1.2, -1.4], [0.5, 1.25, -1.5], [1.25, 1.25, -1.7], [1.27, 1.27, -1.7], [0.15, 1.2, -1.5], [0.15, 1.2, -1.5]],
-    fov: [34, 33, 29, 28, 38, 38], focusOn: [0.6, 1.2, -1.6], K: 50, band: 0.05,
+    name: 'endoscopy: a second look inside the same stomach', from: CUT.s9, to: CUT.s10, in: 'cut', mood: CLINIC, shadow: 9, pace: 'push',
+    T: [CUT.s9, W.inflamed2, W.spirals4, CUT.s10],
+    pos: [[0.6, 2.1, 4.7], [1.0, 1.8, 2.3], [1.05, 1.75, 2.0], [0.75, 2.1, 4.9]],
+    look: [[0.55, 1.2, -1.55], [1.22, 1.25, -1.7], [1.27, 1.27, -1.7], [0.52, 1.22, -1.52]],
+    fov: [46, 30, 28, 54], focusOn: [0.6, 1.2, -1.6], K: 50, band: 0.05,
   }];
   const labels = [
-    ['SECOND LOOK', { at: [TOWER[0] - 0.6, 1.95, TOWER[2]], from: W.second, to: W.inflamed2 - 0.1, size: 0.05 }],
-    ['GASTRITIS', { at: [TOWER[0] + 0.25, 1.78, TOWER[2] + 0.2], from: W.inflamed2, to: W.bacteria4 - 0.05, size: 0.06, rim: '#ff6b5a' }],
-    ['BACTERIA THERE', { at: [TOWER[0] + 0.15, 1.78, TOWER[2] + 0.2], from: W.bacteria4, to: W.experiment - 0.05, size: 0.05, icon: 'tick', rim: '#49d67c' }],
-    ['INFECTION FIRST', { at: [-0.3, 2.1, -1.4], from: W.infection, to: CUT.s8 - 0.05, size: 0.055, icon: 'tick', rim: '#49d67c' }],
+    ['SECOND LOOK', { at: [TOWER[0] - 0.6, 1.95, TOWER[2]], from: W.second, to: W.red - 0.1, size: 0.05 }],
+    ['RED, INFLAMED', { at: [TOWER[0] + 0.25, 1.78, TOWER[2] + 0.2], from: W.red, to: W.teeming - 0.05, size: 0.055, rim: '#ff6b5a' }],
+    ['TEEMING WITH SPIRALS', { at: [TOWER[0] + 0.15, 1.78, TOWER[2] + 0.2], from: W.teeming, to: W.germ - 0.05, size: 0.048, icon: 'dot', rim: '#59c46a' }],
+    ['GERM CAME FIRST', { at: [-0.3, 2.1, -1.4], from: W.germ, to: CUT.s10 - 0.05, size: 0.055, icon: 'tick', rim: '#49d67c' }],
   ];
   return { g, cast, shots, labels, update(t) { for (const f of timed) f(t); cast.update(t); } };
 }
