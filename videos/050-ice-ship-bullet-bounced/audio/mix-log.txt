@@ -1,0 +1,56 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  office room tone
+  3.56 s   -21.0 dB  loop_water_03.ogg  the Atlantic swell
+  3.56 s   -27.0 dB  sfx100v2_air_01.ogg  wind over the sea
+  5.11 s    -7.0 dB  torpedo-hit.mp3  generated: the torpedo hits a ship
+  5.70 s   -13.0 dB  plane-flyby.mp3  generated: the patrol plane drones out and banks away
+  5.79 s   -14.0 dB  splash_06.ogg  spray falls back
+  9.25 s   -15.0 dB  swish-9.wav  whip into the lab
+  9.34 s   -29.0 dB  sfx100v2_loop_machine_01.ogg  the cold store's compressor
+ 13.15 s    -5.0 dB  ice-shatter.mp3  generated: the plain ice shatters
+ 13.70 s   -12.0 dB  impactGlass_light_001.ogg  hammer on the ice
+ 15.52 s   -22.0 dB  slime_02.ogg  pulp stirred in
+ 16.16 s   -22.0 dB  slime_03.ogg  pulp stirred in
+ 16.62 s   -22.0 dB  slime_04.ogg  pulp stirred in
+ 17.30 s   -22.0 dB  slime_05.ogg  pulp stirred in
+ 17.34 s   -21.0 dB  footstep_concrete_000.ogg  the officers step in
+ 17.74 s   -21.0 dB  footstep_concrete_001.ogg  the officers step in
+ 17.74 s   -18.0 dB  splash_02.ogg  the cloudy block lifted out of the tray
+ 18.14 s   -21.0 dB  footstep_concrete_002.ogg  the officers step in
+ 18.54 s   -21.0 dB  footstep_concrete_003.ogg  the officers step in
+ 19.05 s   -21.0 dB  ogalaughter_2.ogg  an officer laughs
+ 22.00 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  conference room tone
+ 23.10 s   -28.0 dB  sfx100v2_loop_machine_03.ogg  trolley wheels on the parquet
+ 23.30 s   -22.0 dB  footstep_wood_000.ogg  the aides wheel the trolleys in
+ 23.80 s   -22.0 dB  footstep_wood_001.ogg  the aides wheel the trolleys in
+ 24.30 s   -22.0 dB  footstep_wood_002.ogg  the aides wheel the trolleys in
+ 24.80 s   -22.0 dB  footstep_wood_003.ogg  the aides wheel the trolleys in
+ 25.30 s   -22.0 dB  footstep_wood_004.ogg  the aides wheel the trolleys in
+ 25.80 s   -22.0 dB  footstep_wood_000.ogg  the aides wheel the trolleys in
+ 29.25 s    -6.0 dB  axe-bounce.mp3  generated: the axe bounces off the pykrete
+ 32.10 s    -5.0 dB  ice-shatter.mp3  generated: the ice bursts
+ 32.62 s    -3.0 dB  pistol-shot.mp3  generated: the shot at the ice
+ 34.83 s    -6.0 dB  ricochet.mp3  generated: the ricochet whines out
+ 34.90 s    -3.0 dB  pistol-shot.mp3  generated: the shot at the pykrete
+ 34.97 s    -9.0 dB  impactMetal_light_002.ogg  the bullet strikes the pykrete
+ 36.85 s   -11.0 dB  ricochet.mp3  generated: it buzzes round their legs
+ 38.51 s   -12.0 dB  impactWood_light_002.ogg  the bullet thuds into the skirting
+ 38.71 s   -19.0 dB  ogalaughter_2.ogg  the chiefs laugh
+ 39.10 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  planning office room tone
+ 41.68 s   -16.0 dB  sfx100v2_wood_02.ogg  the model creaks as it sags
+ 43.39 s   -13.0 dB  impactMetal_heavy_001.ogg  a freezer unit set down on the deck
+ 43.67 s   -13.0 dB  impactMetal_heavy_001.ogg  a freezer unit set down on the deck
+ 43.95 s   -13.0 dB  impactMetal_heavy_001.ogg  a freezer unit set down on the deck
+ 46.89 s   -12.0 dB  bookFlip1.ogg  the cost board turns over
+ 47.31 s   -15.0 dB  metalClick.ogg  the board clicks home
+ 50.38 s    -7.0 dB  impactWood_medium_001.ogg  the stamp: DROPPED
+ 52.28 s   -16.0 dB  click_002.ogg  pill: brittle
+ 52.79 s   -14.0 dB  sfx100v2_glass_02.ogg  the crack runs through the plain ice
+ 53.95 s    -6.0 dB  ice-shatter.mp3  generated: the plain block splits
+ 56.24 s   -16.0 dB  click_003.ogg  pill: wood
+ 58.58 s   -16.0 dB  click_002.ogg  pill: tougher
+ 59.17 s   -17.0 dB  sfx100v2_glass_04.ogg  a crack starts at the dent
+ 59.50 s   -13.0 dB  impactGlass_light_003.ogg  the crack meets a fibre
+ 61.54 s   -13.0 dB  impactGlass_light_003.ogg  the crack meets a fibre
+ 61.84 s   -15.0 dB  confirmation_001.ogg  pill: crack stopped
+ 62.90 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  office room tone (the loop)

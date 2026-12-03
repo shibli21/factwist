@@ -1,0 +1,13 @@
+# 039 fixes after review round 1
+
+- r1-1: the jet is nearer and bigger (x 40 to -50 at y 26, z -60, scale 0.9) and crosses the upper sky from 1.6 s; the hook is pitched up (look +0.6 m, fov 36) so the sky shows above the roof; David points at the jet but looks up toward the lens (face stays visible). The jet waits off the right edge before 1.6 s, so the loop seam is unchanged. Jet whoosh raised to -17 dB and started 0.3 s earlier.
+- r1-2: HEALTHY CHOICE DEAL anchored above David's head, centred; 10 BARCODES = 500 MILES moved above his head, off his face and the flyer.
+- r1-3: on the barcode taps he looks between the carton and the lens (no back of head); on "Mail them in" he turns 43 degrees and points his right hand up at the calendar, then looks back at the lens on "doubled".
+- r1-4: he no longer turns to look at the shelf cup; he holds the cup higher and nearer the lens (carry 0.55, 0.22, 0.78); the push ends 0.35 m closer.
+- r1-5: David now walks in from the back left of the garage three-quarters toward the camera with the case, then sets it down. Not built: the wall growing during "store after store" (cases would have to appear in view or come through the ceiling; the house style forbids pop-ins inside a flight).
+- r1-6: the flight now opens on the MAY calendar above the two of them, then tilts down to the peeling; both look up toward the lens between peels (faces, not hair). REACH skipped: the hands meet the lids on stills; the residual is measured to the cup's grip point.
+- r1-7: hall framing widened to fov 46, aim 0.35 m left, pulled back 0.4 m; all three volunteers and the DONATIONS sign in frame (stills 40.5, 42.5).
+- r1-8: statement held at chest height to his side (face clear); Cindy runs to his left (1.05, 3.7) instead of behind the mailbox; David looks at the lens on "enough"; camera aim moved 0.35 m left. FEET 3 cm is mid-run (contact solver), not changed.
+- r1-9: PAID PER BARCODE anchored on scale A's pivot (inside the frame at 51.5 s).
+- r1-10: the camera holds back on scale A (fov 44, 6 m) from "same" to "miles" so both pans and both tokens show; scale B moved behind and right of A (2.3, -2.6) so the push to it passes clear of A's pans; the label strip is twice the size and lands tilted to the lens. The SLIDE/PAN flag on that intended move remains.
+- Flights s1-s9 (scored 2-4): rebuilt to their scene prompts as above. Enhancements built: the jet across the sky with a whoosh; David pointing at the calendar; the cup pushed closer; scale creak and coin chimes on the tokens. Not built: neighbour with a dog (no dog model), mug steam, shopper's glance, garage wall growing, a fourth box in the hall, clock ticking.

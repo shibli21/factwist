@@ -1,0 +1,60 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -22.0 dB  front-ambience.mp3  front ambience: wind, far guns
+  0.15 s   -24.0 dB  creak2.ogg  the stick slides up the groove
+  5.07 s   -17.0 dB  rifle-shot.mp3  a far sniper's shot
+  6.54 s   -30.0 dB  fire-1.wav  the dugout stove
+ 13.56 s   -22.0 dB  front-ambience.mp3  front ambience: wind, far guns
+ 14.47 s   -15.0 dB  rifle-shot.mp3  a far rifle crack
+ 14.65 s    -8.0 dB  impactSoft_heavy_001.ogg  bullet into a sandbag
+ 14.96 s   -15.0 dB  rifle-shot.mp3  a far rifle crack
+ 15.14 s    -8.0 dB  impactSoft_heavy_001.ogg  bullet into a sandbag
+ 15.24 s   -18.0 dB  sfx100v2_footstep_wood_02.ogg  the watcher ducks on the duckboards
+ 15.89 s   -15.0 dB  swish-9.wav  whip into s5
+ 15.98 s   -32.0 dB  sfx100v2_loop_ambient_01.ogg  the shop's room tone
+ 19.58 s   -18.0 dB  impactWood_light_001.ogg  the head lifted off its stand
+ 20.50 s   -20.0 dB  impactBell_heavy_004.ogg  the counter bell
+ 21.57 s   -15.0 dB  swish-9.wav  whip into s6
+ 21.66 s   -30.0 dB  fire-1.wav  the dugout stove
+ 22.31 s   -18.0 dB  impactWood_light_002.ogg  the head lifted off the table
+ 25.54 s   -22.0 dB  front-ambience.mp3  front ambience: wind, far guns
+ 25.55 s   -14.0 dB  impactWood_medium_001.ogg  the head set down on the table
+ 26.47 s   -18.0 dB  creak1.ogg  the stick slides up the groove
+ 27.95 s   -14.0 dB  impactWood_light_000.ogg  the stick knocks on its stop peg
+ 28.84 s   -26.0 dB  sfx100v2_air_01.ogg  a draw on the rubber tube
+ 29.65 s   -26.0 dB  sfx100v2_air_01.ogg  a draw on the rubber tube
+ 30.26 s   -26.0 dB  sfx100v2_air_01.ogg  a draw on the rubber tube
+ 33.93 s    -3.0 dB  rifle-shot.mp3  generated: the sniper's shot
+ 34.00 s   -12.0 dB  impactPlank_medium_002.ogg  the bullet through the papier-mache head
+ 34.83 s   -16.0 dB  creak3.ogg  the head drops down the groove
+ 35.25 s    -9.0 dB  impactWood_heavy_001.ogg  the stick's foot hits the floor
+ 36.26 s   -21.0 dB  sfx100v2_footstep_wood_01.ogg  tommy steps back
+ 36.62 s   -21.0 dB  sfx100v2_footstep_wood_02.ogg  tommy steps back
+ 36.98 s   -21.0 dB  sfx100v2_footstep_wood_03.ogg  tommy steps back
+ 37.34 s   -21.0 dB  sfx100v2_footstep_wood_04.ogg  tommy steps back
+ 39.28 s   -21.0 dB  sfx100v2_footstep_wood_02.ogg  Hesketh-Prichard walks to the board
+ 39.64 s   -21.0 dB  sfx100v2_footstep_wood_03.ogg  Hesketh-Prichard walks to the board
+ 40.00 s   -21.0 dB  sfx100v2_footstep_wood_04.ogg  Hesketh-Prichard walks to the board
+ 40.36 s   -21.0 dB  sfx100v2_footstep_wood_01.ogg  Hesketh-Prichard walks to the board
+ 43.36 s   -31.0 dB  front-ambience.mp3  front ambience, low under the reveal
+ 45.64 s   -14.0 dB  click_002.ogg  pill or light: front
+ 46.18 s   -14.0 dB  click_003.ogg  pill or light: back2
+ 47.96 s   -14.0 dB  confirmation_001.ogg  pill or light: bullets
+ 50.72 s   -14.0 dB  click_002.ogg  pill or light: periscope
+ 52.08 s   -12.0 dB  swish-3.wav  along the line to the loophole
+ 53.56 s   -12.0 dB  impactMetal_medium_001.ogg  the line hits the steel plate
+ 53.61 s   -14.0 dB  confirmation_003.ogg  pill: sniper found
+ 54.07 s   -29.0 dB  amb_outdoor1_loop.ogg  open field
+ 54.07 s   -26.0 dB  birds-isaiah658_0.ogg  birds at the sniping school
+ 55.22 s   -24.0 dB  click_001.ogg  a flag pops up
+ 55.34 s   -15.0 dB  confirmation_002.ogg  pill: 67 of 71
+ 55.41 s   -23.0 dB  click_001.ogg  a flag pops up
+ 55.60 s   -22.0 dB  click_001.ogg  a flag pops up
+ 55.79 s   -24.0 dB  click_001.ogg  a flag pops up
+ 55.98 s   -23.0 dB  click_001.ogg  a flag pops up
+ 56.17 s   -22.0 dB  click_001.ogg  a flag pops up
+ 56.36 s   -24.0 dB  click_001.ogg  a flag pops up
+ 56.55 s   -23.0 dB  click_001.ogg  a flag pops up
+ 56.74 s   -22.0 dB  click_001.ogg  a flag pops up
+ 56.86 s   -17.0 dB  error_004.ogg  the four missed
+ 57.98 s   -22.0 dB  front-ambience.mp3  front ambience: wind, far guns
+ 58.38 s   -24.0 dB  creak2.ogg  the stick slides up the groove (the loop)

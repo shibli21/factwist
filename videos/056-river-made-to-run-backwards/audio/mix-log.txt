@@ -1,0 +1,90 @@
+  0.00 s   -27.0 dB  amb_outdoor1_loop.ogg  lakeside air
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -29.0 dB  birds-isaiah658_0.ogg  birds over the lake
+  0.00 s   -28.0 dB  loop_water_01.ogg  the lake lapping at the piers
+  3.18 s   -26.0 dB  amb_outdoor1_loop.ogg  lakefront air
+  3.18 s   -27.0 dB  loop_water_01.ogg  the lake
+  4.21 s   -18.0 dB  bubble_02.ogg  a sip from the tin cup
+  4.50 s   -16.0 dB  click_002.ogg  pill: LAKE MICHIGAN
+  7.00 s   -16.0 dB  slime_04.ogg  the sewage pours out
+  9.81 s   -15.0 dB  click_003.ogg  pill: INTAKE 2 MILES OUT
+ 11.00 s   -30.0 dB  birds-isaiah658_0.ogg  birds
+ 11.00 s   -27.0 dB  loop_water_02.ogg  water at the dam
+ 11.20 s   -15.0 dB  impactMining_000.ogg  pick strikes
+ 11.60 s   -17.0 dB  impactMining_002.ogg  second pick
+ 12.10 s   -15.0 dB  impactMining_001.ogg  pick strikes
+ 12.55 s   -17.0 dB  impactMining_003.ogg  second pick
+ 13.00 s   -15.0 dB  impactMining_002.ogg  pick strikes
+ 13.45 s   -17.0 dB  impactMining_004.ogg  second pick
+ 13.90 s   -15.0 dB  impactMining_003.ogg  pick strikes
+ 14.35 s   -17.0 dB  impactMining_000.ogg  second pick
+ 14.80 s   -15.0 dB  impactMining_004.ogg  pick strikes
+ 15.25 s   -17.0 dB  impactMining_001.ogg  second pick
+ 15.64 s   -15.0 dB  confirmation_001.ogg  pill: ONE SEASON
+ 15.70 s   -15.0 dB  impactMining_000.ogg  pick strikes
+ 16.15 s   -17.0 dB  impactMining_002.ogg  second pick
+ 16.60 s   -15.0 dB  impactMining_001.ogg  pick strikes
+ 17.05 s   -17.0 dB  impactMining_003.ogg  second pick
+ 17.12 s   -15.0 dB  error_004.ogg  pill: SLID BACK
+ 17.50 s   -15.0 dB  impactMining_002.ogg  pick strikes
+ 17.84 s   -18.0 dB  1.ogg  the 1885 storm
+ 17.84 s   -21.0 dB  loop_water_03.ogg  storm waves
+ 19.75 s    -8.0 dB  sfx100v2_thunder_01.ogg  thunder on 'storm'
+ 20.36 s   -14.0 dB  error_004.ogg  pill: WATER FOULED
+ 21.65 s   -24.0 dB  sfx100v2_loop_construction_site.ogg  the cut
+ 21.65 s   -25.0 dB  sfx100v2_loop_machine_03.ogg  a steam shovel close by
+ 21.90 s   -20.0 dB  impactMining_000.ogg  shovels in the rock
+ 22.30 s   -20.0 dB  impactMining_001.ogg  shovels in the rock
+ 22.90 s   -20.0 dB  impactMining_002.ogg  shovels in the rock
+ 23.40 s   -20.0 dB  impactMining_003.ogg  shovels in the rock
+ 23.90 s   -20.0 dB  impactMining_004.ogg  shovels in the rock
+ 24.50 s   -20.0 dB  impactMining_000.ogg  shovels in the rock
+ 24.90 s   -20.0 dB  impactMining_001.ogg  shovels in the rock
+ 25.60 s   -20.0 dB  impactMining_002.ogg  shovels in the rock
+ 25.90 s   -20.0 dB  impactMining_003.ogg  shovels in the rock
+ 27.60 s    -7.0 dB  dynamite-blast.mp3  generated: the dynamite blast
+ 28.42 s   -16.0 dB  sfx100v2_stones_02.ogg  rock raining down
+ 29.68 s   -27.0 dB  amb_outdoor1_loop.ogg  open air on the rim
+ 29.68 s   -29.0 dB  birds-isaiah658_0.ogg  birds on the farm
+ 31.61 s   -15.0 dB  ogalaughter_2.ogg  the farmer laughs
+ 33.66 s   -15.0 dB  swish-9.wav  whip to St. Louis
+ 33.75 s   -27.0 dB  amb_outdoor1_loop.ogg  the levee
+ 33.75 s   -26.0 dB  loop_water_02.ogg  the Mississippi
+ 33.75 s   -31.0 dB  sfx100v2_loop_machine_01.ogg  the steamboat's paddles
+ 34.55 s   -15.0 dB  click_002.ogg  pill: MISSOURI
+ 36.80 s   -16.0 dB  click_003.ogg  pill: ST. LOUIS WATER
+ 38.04 s   -18.0 dB  footstep_concrete_000.ogg  the lawyer runs up the levee
+ 38.31 s   -18.0 dB  footstep_concrete_001.ogg  the lawyer runs up the levee
+ 38.58 s   -18.0 dB  footstep_concrete_002.ogg  the lawyer runs up the levee
+ 38.85 s   -18.0 dB  footstep_concrete_003.ogg  the lawyer runs up the levee
+ 39.12 s   -18.0 dB  footstep_concrete_004.ogg  the lawyer runs up the levee
+ 39.39 s   -18.0 dB  footstep_concrete_000.ogg  the lawyer runs up the levee
+ 39.50 s   -32.0 dB  3.ogg  a cold hiss of wind and snow
+ 40.46 s   -18.0 dB  metalClick.ogg  ratchet on each turn of the wheels
+ 41.46 s   -18.0 dB  metalClick.ogg  ratchet on each turn of the wheels
+ 41.51 s   -11.0 dB  creak2.ogg  the gate lifts
+ 41.76 s   -10.0 dB  gate-rush.mp3  generated: the water bursts under the gate
+ 42.44 s   -15.0 dB  confirmation_003.ogg  pill: OPENED EARLY
+ 42.46 s   -18.0 dB  metalClick.ogg  ratchet on each turn of the wheels
+ 43.46 s   -18.0 dB  metalClick.ogg  ratchet on each turn of the wheels
+ 44.20 s   -26.0 dB  loop_water_01.ogg  the lake
+ 44.50 s   -18.0 dB  swish-3.wav  the arrows swing round
+ 44.63 s   -14.0 dB  confirmation_001.ogg  pill: RIVER REVERSED
+ 45.38 s   -18.0 dB  doorClose_2.ogg  the courthouse door
+ 46.63 s   -11.0 dB  impactWood_heavy_001.ogg  a gavel's knock on 'lost'
+ 46.73 s   -15.0 dB  error_004.ogg  pill: MISSOURI LOSES
+ 47.66 s   -15.0 dB  swish-9.wav  whip into the section
+ 47.75 s   -27.0 dB  loop_water_01.ogg  water in the diorama
+ 51.16 s   -15.0 dB  click_002.ogg  pill: ALMOST LEVEL
+ 53.66 s   -15.0 dB  sfx100v2_stones_01.ogg  the cut is dug
+ 54.50 s   -16.0 dB  sfx100v2_stones_03.ogg  the cut is dug
+ 54.81 s   -14.0 dB  splash_05.ogg  the cut fills
+ 55.24 s   -15.0 dB  click_003.ogg  pill: LOWER THAN THE LAKE
+ 56.36 s   -18.0 dB  swish-3.wav  the arrows swing west
+ 57.08 s   -20.0 dB  sfx100v2_loop_water_02.ogg  the lake pours west
+ 57.44 s   -15.0 dB  confirmation_001.ogg  pill: DOWNHILL = WEST
+ 60.14 s   -15.0 dB  bubble_03.ogg  the lake drops
+ 60.19 s   -15.0 dB  error_004.ogg  pill: -6 INCHES
+ 61.89 s   -27.0 dB  amb_outdoor1_loop.ogg  lakeside air
+ 61.89 s   -29.0 dB  birds-isaiah658_0.ogg  birds over the lake
+ 61.89 s   -28.0 dB  loop_water_01.ogg  the lake lapping at the piers

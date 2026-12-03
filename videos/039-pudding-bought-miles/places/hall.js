@@ -1,7 +1,6 @@
 // 039 place: the CHARITY HALL where the donated pudding goes (no logo, no sign but DONATIONS; the narration names the
-// Salvation Army, and a pill says it on its word). Two flights:
-//   s6 (CUT.s6)  David brings in a case; volunteers at a long table peel the labels into a tray
-//   s8 (CUT.s8)  people carry cases of peeled cups away; David holds up one little label
+// Salvation Army, and a pill says it on its word). One flight:
+//   s6 (CUT.s6)  David brings in a case and sets it down; three volunteers at a long table peel the labels into a tray
 // Local space: floor y = 0, back wall z = -4 with an open doorway and windows, the long table along x at z = -1.6.
 import * as THREE from 'three';
 import { paint, matte, mapped, steel, glass, glow, canvasTex, ink } from '@kit/toy/mat.js';
@@ -60,11 +59,9 @@ export function buildHall() {
   // the volunteers' cups: each peel at a time, the strip arcs into the tray
   const jobs = [];
   const VX = [-1.0, 0.05, 1.05];
-  const PT = [[W.volunteers + 0.1, W.remove, W.labels2 - 0.05], [W.volunteers + 0.35, W.remove + 0.3, W.labels2 + 0.2], [W.volunteers, W.helped + 0.3, W.labels2 + 0.1]];
+  const PT = [[W.salvation + 0.3, W.peeled3, W.barcodes3], [W.volunteers + 0.1, W.peeled3 + 0.4, W.barcodes3 + 0.35], [W.salvation + 0.6, W.peeled3 + 0.2, W.him]];
   const JZ = TZ - 0.24;
   PT.forEach((ts, v) => ts.forEach((t0, i) => jobs.push({ pos: [VX[v] + (i - 1) * 0.14, TOP, JZ], t0, yaw: 0 })));
-  const S8T = [CUT.s8 + 0.4, CUT.s8 + 1.3, CUT.s8 + 2.2, CUT.s8 + 3.1];
-  S8T.forEach((t0, i) => jobs.push({ pos: [VX[i % 3] + 0.3, TOP, JZ], t0, yaw: 0.4 }));
   const pl = peels(jobs, [TRAY[0], TRAY[1] + 0.03, TRAY[2]]);
   g.add(pl.g);
   // ---- round the room: pallets of cases, a hand truck, stacked chairs, a tea urn, a piano, a coat stand, plants ----
@@ -85,48 +82,25 @@ export function buildHall() {
   const v1 = add('v1', VOL1, [VX[0], 0, VZ], 0.1, 'happy');
   const v2 = add('v2', VOL2, [VX[1], 0, VZ], 0, 'calm');
   const v3 = add('v3', VOL3, [VX[2], 0, VZ], -0.1, 'happy');
-  const dav = add('david', DAVID, [2.95, 0, -1.05], -Math.PI / 2 - 0.3, 'happy');
-  const t1 = add('t1', TAKER1, [0.55, 0, -0.55], 0.1, 'happy');
-  const t2 = add('t2', TAKER2, [-0.55, 0, -0.6], -0.1, 'happy');
+  const dav = add('david', DAVID, [2.75, 0, -1.15], -Math.PI / 2 - 0.3, 'happy');
   [v1, v2, v3].forEach((v, k) => {
-    v.at(CUT.s6 - 0.5).lookAt([VX[k], TOP, TZ - 0.1], { dur: W.donated - CUT.s6 + 0.5 });
-    v.at(W.donated + 0.2).lookAt(dav, { dur: W.volunteers - W.donated - 0.6 });
+    v.at(CUT.s6 - 0.5).lookAt(dav, { dur: W.salvation - CUT.s6 + 0.2 });
     PT[k].forEach((t0, i) => v.at(t0 - 0.32).tap([VX[k] + (i - 1) * 0.14, TOP + 0.1, JZ], [t0], { hand: (i - 1) * 0.14 > 0 ? 'L' : 'R', after: 0.12 }));
-    v.at(W.volunteers - 0.4).lookAt([VX[k], TOP, TZ - 0.1], { dur: 1.6 });
+    v.at(PT[k][0] - 0.45).lookAt([VX[k], TOP, TZ - 0.1], { dur: 1.6 });
   });
-  S8T.forEach((t0, i) => [v1, v2, v3][i % 3].at(t0 - 0.32).tap([VX[i % 3] + 0.3, TOP + 0.1, JZ], [t0], { hand: 'L', after: 0.12 }));
-  v2.at(W.labels2 + 0.3).lookAt([0.6, 1.9, 4.4], { dur: 1 }).nod(1);
+  v2.at(W.him - 0.3).lookAt([0.6, 1.9, 4.4], { dur: 1 }).nod(1);
   // s6: David carries a case in from the right and sets it on the table's end
   const box = pcase();
   g.add(box);
   cast.attach(box, -10, dav.actor.sockets.handR, { spin: upright(dav.actor, [0, -0.18, 0.2]) });
   dav.at(-10).carry({ hand: 'R', carry: [0.05, -0.28, 0.55] });
-  dav.at(CUT.s6 + 0.05).walkTo([2.02, 0, -1.48], { speed: 1.5, yaw: -Math.PI / 2 });
+  dav.at(CUT.s6 - 0.2).walkTo([2.02, 0, -1.48], { speed: 1.4, yaw: -Math.PI / 2 });
   dav.at(W.rest + 0.05).putDown(box, [1.5, TOP, -1.45], { hand: 'R', dur: 0.4, rot: [0, 0.1, 0] });
-  dav.at(W.salvation - 0.2).turnTo(-0.35, { dur: 0.4 });
-  dav.at(W.salvation).lookAt([0.6, 1.9, 4.4], { dur: 1.2 }).face('happy');
-  dav.at(W.volunteers - 0.1).lookAt(v3, { dur: 1.5 });
-  // s8: the takers carry peeled cups away to the left; David holds up one little label
-  const c1 = pcase(), c2 = pcase();
-  g.add(c1, c2);
-  cast.attach(c1, CUT.s8 - 1, t1.actor.sockets.handR, { spin: upright(t1.actor, [0, -0.18, 0.2]) });
-  cast.attach(c2, CUT.s8 - 1, t2.actor.sockets.handR, { spin: upright(t2.actor, [0, -0.18, 0.2]) });
-  for (const t of [t1, t2]) t.at(CUT.s8 - 1).carry({ hand: 'R', carry: [0.05, -0.28, 0.55], in: 0.01 });
-  t1.at(W.go - 0.1).walkTo([-4.6, 0, 0.4], { speed: 1.35 });
-  t2.at(W.cups2).walkTo([-4.6, 0, -0.2], { speed: 1.3 });
-  t1.at(W.go).lookAt([-0.6, 1.9, 4.8], { dur: 1.6 }).face('happy');
-  t2.at(W.cups2 + 0.2).lookAt([-0.6, 1.9, 4.8], { dur: 1.4 }).face('laugh');
-  const lab = peeledLabel(0.18, 0.12);
-  lab.rotation.set(-Math.PI / 2, 0, 0.4);
-  const LAB0 = [TRAY[0] + 0.12, TRAY[1] + 0.05, TRAY[2] + 0.06];
-  lab.position.set(...LAB0);
-  g.add(lab);
-  dav.at(CUT.s8 - 0.5).stand({ at: [1.95, 0, -2.25], yaw: -0.35 }).face('calm');
-  dav.at(CUT.s8 - 0.5).lookAt(t1, { dur: W.people - CUT.s8 + 0.5 });
-  dav.at(W.just - 0.35).pickUp(lab, { hand: 'L', dur: 0.32, grip: { spin: upright(dav.actor, [0, 0.07, 0.04], 0) }, carry: [0.9, 0.2, 0.55] });
-  dav.at(W.needed).lookAt([1.35, 1.7, 2.4], { dur: 1.2 }).face('smug');
+  dav.at(W.salvation + 0.1).turnTo(-0.35, { dur: 0.4 });
+  dav.at(W.salvation + 0.1).lookAt([0.6, 1.9, 4.4], { dur: 1.0 }).face('happy');
+  dav.at(W.volunteers + 0.1).lookAt(v3, { dur: 1.5 });
 
-  const stars = glint([{ at: () => { const p = new THREE.Vector3(); lab.getWorldPosition(p); g.worldToLocal(p); return [p.x, p.y + 0.05, p.z + 0.03]; }, size: 0.14, t0: W.little, dur: 0.45 }]);
+  const stars = glint([{ at: [TRAY[0], TRAY[1] + 0.12, TRAY[2]], size: 0.14, t0: W.barcodes3, dur: 0.45 }]);
   g.add(stars.g);
   const dust = puffs();
   g.add(dust.g);
@@ -134,28 +108,19 @@ export function buildHall() {
   timed.push((t) => { pl.update(t); stars.update(t); dust.update(t); clock.userData.hands.m.rotation.z = -t * 0.5; clock.userData.hands.h.rotation.z = -t * 0.05; });
 
   const shots = [
-    { name: 'hall: donated; the volunteers peel', from: CUT.s6, to: CUT.s7, in: 'whip', dir: -1, mood: HALL, shadow: 9,
-      T: [CUT.s6, W.rest + 0.4, W.salvation + 0.3, W.remove, CUT.s7],
-      pos: [[2.5, 1.55, 4.5], [1.9, 1.55, 4.7], [0.6, 1.55, 4.9], [0.1, 1.55, 3.6], [0.0, 1.5, 3.3]],
-      look: [[2.05, 1.3, -1.3], [1.45, 1.35, -1.4], [0.25, 1.5, -1.9], [0.0, 1.25, -1.75], [0.0, 1.2, -1.7]],
-      fov: [37, 38, 40, 36, 35], focus: [5.8, 6.1, 6.8, 5.6, 5.2], K: 55, band: 0.06 },
-    { name: 'hall: the cups go out; just the labels', from: CUT.s8, to: CUT.s9, in: 'whip', dir: 1, mood: HALL, shadow: 9,
-      T: [CUT.s8, W.people, W.just, CUT.s9],
-      pos: [[-0.5, 1.95, 5.2], [0.2, 1.9, 4.8], [1.1, 1.75, 3.2], [1.25, 1.7, 2.75]],
-      look: [[-1.0, 1.2, -0.6], [0.3, 1.25, -1.2], [1.6, 1.35, -1.9], [1.65, 1.38, -1.95]],
-      fov: [37, 36, 34, 33], focus: [6.0, 6.2, 5.3, 4.8], K: 55, band: 0.06 },
+    { name: 'hall: the volunteers peel', from: CUT.s6, to: CUT.s7, in: 'whip', dir: -1, mood: HALL, shadow: 9, pace: 'push',
+      T: [CUT.s6, W.salvation, W.peeled3, CUT.s7],
+      pos: [[0.8, 1.75, 5.7], [0.65, 1.68, 5.0], [0.25, 1.6, 4.0], [0.2, 1.58, 3.8]],
+      look: [[0.65, 1.4, -1.5], [0.5, 1.4, -1.6], [0.0, 1.3, -1.8], [-0.02, 1.28, -1.8]],
+      fov: [46, 46, 46, 46], focus: [6.6, 6.1, 5.3, 5.0], K: 55, band: 0.06 },
   ];
   const labels = [
-    ['SALVATION ARMY', { at: [-0.3, 2.05, -2.6], from: W.salvation, to: W.volunteers - 0.05, size: 0.052, icon: 'tick', rim: '#ff6b5a' }],
-    ['VOLUNTEERS PEEL', { at: [0.0, 2.0, -2.4], from: W.volunteers, to: CUT.s7 - 0.05, size: 0.048, rim: '#f6c35a' }],
-    ['GIVEN AWAY', { at: [-0.9, 2.15, -0.5], from: W.out, to: W.just - 0.2, size: 0.055, icon: 'tick', rim: '#49d67c' }],
-    ['JUST THE LABELS', { at: [1.85, 2.3, -2.2], from: W.little, to: CUT.s9 - 0.03, size: 0.05, icon: 'dot', rim: '#f6c35a' }],
+    ['SALVATION ARMY', { at: [-0.3, 2.05, -2.6], from: W.salvation, to: W.peeled3 - 0.05, size: 0.052, icon: 'tick', rim: '#ff6b5a' }],
+    ['VOLUNTEERS PEEL', { at: [0.0, 2.0, -2.4], from: W.peeled3, to: CUT.s7 - 0.05, size: 0.048, rim: '#f6c35a' }],
   ];
   return {
     g, cast, shots, labels,
     update(t) {
-      const s8 = t >= CUT.s8 - 1;
-      t1.actor.g.visible = t2.actor.g.visible = c1.visible = c2.visible = s8;
       box.visible = true;
       for (const f of timed) f(t);
       cast.update(t);

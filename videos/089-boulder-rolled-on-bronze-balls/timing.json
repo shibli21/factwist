@@ -1,0 +1,13 @@
+{
+  "fps": 30,
+  "frames": 300,
+  "W": {
+    "first": 0.1,
+    "second": 4.2
+  },
+  "CUT": {
+    "a": 0,
+    "end": 10.0
+  },
+  "loop": true
+}

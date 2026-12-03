@@ -4,12 +4,14 @@
     python engine/tools/narrate.py 016-next-video --preset achird    (the backup style)
     python engine/tools/narrate.py 008-rat-tails --version v2        (voiceover.v2.txt -> audio/voiceover.v2.wav)
 
-Voices are presets in engine/tools/voices.json. The default, "fenrir", is Gemini voice Fenrir with a
-delivery instruction, raised a semitone, with every pause cut to 0.06 s (user's choice, 2026-11-26).
-A gemini preset makes ONE request: the direction, a blank line, then the script. Gemini also speaks the
-direction, so the take is cut where the script's first words begin; then the pitch is raised (formant
-kept) and the pauses are cut (tools/tighten.py). An "elevenlabs" preset (alex) asks ElevenLabs for the
-house pace with voice_settings.speed.
+Voices are presets in engine/tools/voices.json. The default, "el_bright", is the ElevenLabs designed
+voice "Factwist Storyteller Bright" (user's choice, 2026-12-03): ONE request through the `elevenlabs`
+CLI (it reads ELEVENLABS_API_KEY), then every pause is cut to 0.06 s (tools/tighten.py) and a take
+faster than max_wpm is slowed. The earlier default, "fenrir", is Gemini voice Fenrir with a delivery
+instruction, raised a semitone. A gemini preset makes ONE request: the direction, a blank line, then
+the script. Gemini also speaks the direction, so the take is cut where the script's first words begin;
+then the pitch is raised (formant kept) and the pauses are cut. The "alex" preset asks ElevenLabs for
+the house pace with voice_settings.speed.
 
 Reads   videos/<name>/voiceover.txt   (the approved script, exact words only)
 Writes  audio/voiceover.raw.wav       the voice as generated (one request; skipped if the file exists)

@@ -1,0 +1,225 @@
+# Topics already taken (do NOT propose these or close variants)
+
+## Factwist videos already made (videos/)
+- 001-break-step
+- 002-building-turned
+- 003-elevator-rope
+- 004-chat-moss
+- 005-missing-bullet-holes
+- 006-closed-street
+- 007-pointing-drivers
+- 008-rat-tails
+- 009-glass-drop
+- 010-monte-carlo-wheel
+- 011-desert-freezer
+- 012-roman-concrete
+- 013-pump-handle
+- 014-bridge-elephants
+- 015-secret-welds
+- 016-license-plate-null
+- 017-bet-against-a-90-year-old
+- 018-forger-banknotes-were-real
+- 019-bank-came-in-the-mail
+- 020-brick-beat-alcohol-ban
+- 021-dissolved-nobel-medals
+- 022-rocket-sled-seat-belts
+- 023-memorised-a-game-show
+- 024-boat-gatecrashed-navy
+- 025-polka-jammed-mines
+- 026-pilots-cant-trust-ears
+- 027-irelands-worst-driver
+- 028-forty-fat-pigs
+- 029-bird-silenced-bullet-train
+- 030-voltaire-beat-the-lottery
+- 031-shipped-ice-to-tropics
+- 032-hood-into-poison-gas
+- 033-water-cannon-sand-wall
+- 034-drank-bacteria-to-prove-it
+- 035-free-flights-sank-hoover
+- 036-bridge-too-flat
+- 037-balloon-over-border
+- 038-cracked-one-hand
+- 039-pudding-bought-miles
+- 040-screwed-lighthouses-into-sea
+- 041-stole-a-warship
+- 042-falling-cat-broke-physics
+- 043-fining-late-parents
+- 044-flame-into-explosive-gas
+- 045-tunnel-copied-from-worm
+- 046-street-safer-than-hospital
+
+## Factwist backlog (backlog/, scripted, partly made)
+- 01-ship-built-for-ice
+- 02-floodgate-too-tall
+- 03-wind-car-beat-the-wind
+- 04-license-plate-null
+- 05-ship-plugged-the-dike
+- 06-fire-to-escape-fire
+- 07-tables-that-moved-themselves
+- 08-bet-against-a-90-year-old
+- 09-dug-under-leaning-tower
+- 10-wooden-horse-escape
+- 11-church-bells-killed-ringers
+- 12-forger-banknotes-were-real
+- 13-train-stopped-with-air
+- 14-warship-became-island
+- 15-ate-scabs-to-save-the-south
+- 16-bank-came-in-the-mail
+- 17-river-that-dug-its-channel
+- 18-the-thing-in-the-seal
+- 19-cant-walk-straight
+- 20-brick-beat-alcohol-ban
+- 21-ship-sailed-with-a-hole
+- 22-pulled-ship-by-anchor
+- 23-sideshow-saved-babies
+- 24-sandwich-beat-liquor-law
+- 25-church-designed-upside-down
+- 26-dissolved-nobel-medals
+- 27-rocket-sled-seat-belts
+- 28-memorised-a-game-show
+- 29-boat-gatecrashed-navy
+- 30-polka-jammed-mines
+- 31-pilots-cant-trust-ears
+- 32-irelands-worst-driver
+- 33-shipped-ice-to-tropics
+- 34-forty-fat-pigs
+- 35-bird-silenced-bullet-train
+- 36-voltaire-beat-the-lottery
+- 37-hood-into-poison-gas
+- 38-water-cannon-sand-wall
+- 39-drank-bacteria-to-prove-it
+- 40-free-flights-sank-hoover
+- 41-bridge-too-flat
+- 42-balloon-over-border
+- 43-cracked-one-hand
+- 44-pudding-bought-miles
+- 45-screwed-lighthouses-into-sea
+- 46-stole-a-warship
+- 47-falling-cat-broke-physics
+- 48-fining-late-parents
+- 49-flame-into-explosive-gas
+- 50-tunnel-copied-from-worm
+- BRIEF.md
+- README.md
+
+## Ricks Clips Shorts (competitor; never retell their stories)
+- Why Astronauts Can't Flush in Space
+- The Prisoner Who Tunneled Into a Bank
+- Why Samurai Feared The Flying Thunder
+- The Instinct That Makes You Crash
+- How Mine Salting Worked
+- How One Cart Stopped an Entire Army
+- Why Drivers Started Filming The Road
+- This Shape Saved Roller Coasters
+- The Pink Prison Cell Experiment
+- Why Perfect Railroads Don't Work
+- Why Sailors Carried Storm Oil
+- How a Mirror Rigged a Horse Race
+- The Town Built Around a Button
+- Why the Second Draw Always Wins
+- Every Memory Has a Price
+- He Could Spot Winning Tickets Just by Looking
+- What the Grave Bell Really Meant
+- Why Cashiers Keep Winning The Lottery
+- The Job Nobody Wants in Japan
+- The Burglar Who Only Moved Furniture
+- The Ancient Jar That Warned an Empire
+- Levels of Pirate Cannonballs
+- This Knight Found the Ultimate Loophole
+- An Unstoppable Spear vs an Unbreakable Shield
+- How Painkillers Actually Work
+- The Window That Breaks Japan's Gambling Law
+- The Science Behind Slot Machines
+- The Scientist's Insane Time Test
+- Why Humans Can't Pick Random Numbers
+- Your Brain's Secret Idea Zone
+- This Tree Hates You
+- Would You Upload Your Brain?
+- What If Humans Invented Teleportation?
+- Oh Nah 💀
+- "What Were You Saying?"
+- He Figured It Out...
+- It's Infuriating!
+- "You're Free Now" 😭🤣
+- No Diamond Ring?
+- You Got One Too?
+- Low And Slow 😭🤣
+- Very Specific Delivery
+- How Did That Happen? 💀
+- The Royal Beds
+- Nice Try Frank 💀
+- That Is So Unfair!
+- He's Too Overpowered 🤣😭
+- The Strange Door
+- "Wanna Hear A Joke?" 😭🤣
+- He's A Favorite!
+- "We Have To Tell You Something" 💀
+- It Finally Happened!
+- The Wishing Well
+- He Just Had To Say It 💀
+- I Think He's Hungry
+- The Name 💀
+- How'd They Do?
+- Did That Work? 💀
+- Ultimate Friendzone 😭
+- Trust Your Instincts!
+- Six Legged Spider
+- What Are We Running From?
+- I Have A Ship? 😭🤣
+- She's Wrong For That 💀
+- Honey, I'm Home! 💀
+- Customer Of The Month
+- Any Last Words? 💀
+- He Should've Specified 💀
+- That's Not A Shirt
+- The Purpose Of Drinks
+- Stages Of Bananas
+- Wish Granting Genie
+- Trusty Glasses 🤣😭
+- So True 💀
+- New Store Service 💀
+- I Felt That 😭🤣
+- He Got Him Back 💀
+- Where Is It?
+- It's The Rules! 💀
+- The Final Mission
+- The Last Guy 💀
+- Don't Be This Guy 😭🤣
+- Successful "Sale" 😭🤣
+- Summer VS Winter 💀
+- Who Wins? 😭🤣
+- The Report Card Paradox
+- Come On 💀
+- Took Me A While 💀
+- Diglett 💀
+- They Must Never Know! 😭🤣
+- He'll Be Right Eventually 🤣😭
+- Triple Bacon 😭🤣
+- How Does That Work? 😭
+- "Why Didn't I Do That" 🤣😭
+- Aging Speedrun 😭🤣
+- Weapon From Another Dimension
+- How Did He Do That 💀
+- Why Do Teeth Do This? 😭
+- Conor's Pet 😭🤣
+- Which One Is It? 😭🤣
+- A Genius Move
+- Everyone Ignores The Sign 😭🤣
+- Why Would She Say That 💀
+- Naming Logic Be Like 🤣😭
+- You Call That A Big Spider? 😭
+- Fruit Evolution 🤣😭
+- Comics Logic 😭🤣
+- Sword Of Irony 😭🤣
+- What Is This!?
+- Hello, Fellow Human!
+- Pizza Delivery Situation
+- He Let Him Down...
+- He Realised Too Late
+- Well That's Interesting
+- Which One Is The Best?
+- The Delayed Attack 😭🤣
+- Where's The Card?
+- How Things Evolved...
+- That's Kinda Sad...
+- Which One Is It?

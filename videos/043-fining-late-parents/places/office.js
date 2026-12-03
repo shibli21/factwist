@@ -1,9 +1,9 @@
 // 043 place: THE ECONOMISTS' OFFICE (not named: a university office with a window on Haifa). A model of ten day-care
 // houses on a hillside board stands on the big table; the tally board of late pickups per week hangs on the back wall.
 // Three flights:
-//   s4 (CUT.s4)  Uri Gneezy and Aldo Rustichini at the model; on "six centres" six houses raise a red FINE flag
-//   s6 (CUT.s6)  the board fills in, weeks 1 to 16: the six fined centres climb, the four others stay flat
-//   s8 (CUT.s8)  four more weeks, the fine gone: the red bars stay high
+//   s4 (CUT.s4)  Uri Gneezy and Aldo Rustichini at the model, testing a fix; on "six centres" six houses raise a red FINE flag
+//   s6 (CUT.s6)  the board fills in, weeks 1 to 16: the fined centres climb for four weeks, then stay up; the others stay flat
+//   s8 (CUT.s8)  four more weeks, the fine gone: the red bars stay higher than the blue
 // Local space: floor y = 0, back wall z = -3, cameras at +z. The two stand behind the table facing us, or at the board.
 // The bar heights follow the shape of the paper's Figure 1 with no numbers on them (the script gives no multiplier).
 import * as THREE from 'three';
@@ -25,7 +25,7 @@ const BACK = -3;
 const TB = [-1.3, -0.9], TOPY = 0.78; // the model table
 const BOARD = [0.75, 1.55];
 const GZ = { at: [-1.78, 0, -1.78], yaw: 0.22 }, RU = { at: [-0.86, 0, -1.8], yaw: -0.22 };
-const GZ_B = { at: [-1.0, 0, -2.3], yaw: 0.65 }, RU_B = { at: [2.2, 0, -2.25], yaw: -0.75 };
+const GZ_B = { at: [-1.0, 0, -2.3], yaw: 0.65 }, RU_B = { at: [2.15, 0, -2.2], yaw: -0.75 };
 
 export function buildOffice() {
   const g = new THREE.Group(), timed = [];
@@ -68,36 +68,38 @@ export function buildOffice() {
   const gz = cast.add('gneezy', makeStickman(GNEEZY), { at: GZ.at, yaw: GZ.yaw, face: 'calm' });
   const ru = cast.add('rustichini', makeStickman(RUSTICHINI), { at: RU.at, yaw: RU.yaw, face: 'calm' });
   const MODEL_C = [TB[0], TOPY + 0.12, TB[1] - 0.1];
-  // s4: names, then the idea: what if lateness came with a fine; six houses raise their flags
+  // s4: names, then the test of a fix; six houses raise their flags as the notice goes up
   gz.at(W.uri - 0.25).lookAt([-1.2, 1.5, 4], { dur: 1.0 }).face('calm');
   ru.at(W.aldo - 0.2).lookAt([-1.2, 1.5, 4], { dur: 1.0 }).face('smug');
-  gz.at(W.rustichini).lookAt(ru, { dur: 0.9 });
-  ru.at(W.see2 - 0.2).lookAt(MODEL_C, { dur: 4.6 }).face('think');
-  gz.at(W.see2 - 0.1).point(MODEL_C, { hand: 'L', hold: 1.4 }).lookAt(MODEL_C, { dur: 4.4 }).face('think');
-  gz.at(W.six2 - 0.4).reach([TB[0] - 0.3, TOPY + 0.2, TB[1] - 0.3], { hand: 'L', hold: 1.2 });
-  ru.at(W.notice - 0.2).nod(2).face('happy');
-  // s6: at the board; Rustichini points at the flat blue row
+  gz.at(W.rustichini + 0.3).lookAt(ru, { dur: 0.7 });
+  ru.at(W.test - 0.5).lookAt(MODEL_C, { dur: 3.4 }).face('think');
+  gz.at(W.test - 0.4).point(MODEL_C, { hand: 'L', hold: 1.1 }).lookAt(MODEL_C, { dur: 3.2 }).face('think');
+  gz.at(W.six2 - 0.35).reach([TB[0] - 0.42, TOPY + 0.22, TB[1] - 0.52], { hand: 'L', hold: 1.2 });
+  ru.at(W.notice).nod(2).face('happy');
+  // s6: at the board; Rustichini follows the red row as it climbs, then points at the flat blue row
   gz.at(CUT.s6 - 0.02).stand(GZ_B);
   ru.at(CUT.s6 - 0.02).stand(RU_B);
-  gz.at(CUT.s6 + 0.1).lookAt([BOARD[0] - 0.5, 1.9, BACK], { dur: 3.4 }).face('think');
-  ru.at(CUT.s6 + 0.1).lookAt([BOARD[0] + 0.3, 1.9, BACK], { dur: W.comparable - CUT.s6 - 0.2 }).face('think');
-  ru.at(W.comparable - 0.1).point([BOARD[0] + 0.5, 1.0, BACK], { hand: 'R', hold: 1.6 }).lookAt([BOARD[0] + 0.5, 1.0, BACK], { dur: 1.1 });
-  ru.at(W.shift - 0.2).lookAt([1.2, 1.5, 4], { dur: 1.4 }).face('smug');
+  gz.at(CUT.s6 + 0.1).lookAt([BOARD[0] - 0.5, 1.9, BACK], { dur: 4.6 }).face('think');
+  ru.at(CUT.s6 + 0.1).lookAt([BOARD[0] + 0.3, 1.9, BACK], { dur: W.centres - CUT.s6 - 0.2 }).face('think');
+  ru.at(W.centres - 0.15).point([BOARD[0] + 0.5, 1.0, BACK], { hand: 'R', hold: 1.7 }).lookAt([BOARD[0] + 0.5, 1.0, BACK], { dur: 1.2 });
+  ru.at(W.nothing).lookAt([1.2, 1.5, 4], { dur: 1.3 }).face('smug');
   // s8: four more weeks: he follows the new bars as they come in; then turns to us
   gz.at(CUT.s8 - 0.02).stand(GZ_B).face('think');
-  ru.at(CUT.s8 - 0.02).stand({ at: [2.45, 0, -2.2], yaw: -0.8 }).face('think');
-  const T17 = W.counting; // the four new weeks grow in one after another
-  ru.at(CUT.s8 + 0.1).lookAt([BOARD[0] + tally.X0 + 18 * tally.PITCH, BOARD[1] + 0.75, BACK], { dur: W.still - CUT.s8 - 0.3 });
-  ru.at(T17 - 0.2).point([BOARD[0] + 0.95, 2.1, BACK], { hand: 'R', hold: 1.6 });
-  ru.at(W.still - 0.1).lookAt([1.2, 1.5, 4], { dur: 1.2 }).face('worried');
-  gz.at(W.gone).nod(2);
+  ru.at(CUT.s8 - 0.02).stand(RU_B).face('think');
+  const T17 = W.counted; // the four new weeks grow in one after another
+  ru.at(CUT.s8 + 0.1).lookAt([BOARD[0] + tally.X0 + 18 * tally.PITCH, BOARD[1] + 0.75, BACK], { dur: W.higher - CUT.s8 - 0.3 });
+  ru.at(W.higher + 0.2).point([BOARD[0] + 0.95, 2.0, BACK], { hand: 'R', hold: 1.4 }); // after the close-up, so his hand stays out of it
+  ru.at(W.higher - 0.1).lookAt([1.2, 1.5, 4], { dur: 1.6 }).face('worried');
+  gz.at(W.higher + 0.3).nod(2);
 
-  // the flags on the model and the bars on the board
+  // the flags on the model and the bars on the board. Weeks 1 to 4 are there at once, 5 to 8 climb on "climbed for
+  // three or four weeks", 9 to 16 fill in on "then stayed up"; 17 to 20 in s8.
+  const barAt = (k) => (k < 4 ? CUT.s6 + 0.05 + k * 0.07 : k < 8 ? W.climbed + (k - 4) * 0.33 : W.then - 0.12 + (k - 8) * 0.075);
   timed.push((t) => {
     for (let i = 0; i < 6; i++) model.flagUp(i, t >= CUT.s5 ? 1 : seg(t, W.six2 + i * 0.16, W.six2 + i * 0.16 + 0.35));
     for (let row = 0; row < 2; row++) for (let k = 0; k < 20; k++) {
       let u = 0;
-      if (k < 16) u = t < CUT.s6 ? 0 : seg(t, CUT.s6 + 0.05 + k * 0.06, CUT.s6 + 0.35 + k * 0.06);
+      if (k < 16) u = t < CUT.s6 ? 0 : seg(t, barAt(k), barAt(k) + 0.3);
       else u = t < CUT.s8 ? 0 : seg(t, T17 + (k - 16) * 0.3, T17 + (k - 16) * 0.3 + 0.4);
       tally.grow(row, k, u);
     }
@@ -110,34 +112,37 @@ export function buildOffice() {
   const B = (x, y) => [BOARD[0] + x, BOARD[1] + y, BACK + 0.12];
   const colX = (k) => tally.X0 + k * tally.PITCH;
   const shots = [
-    // the two economists at their model; down over the model as six houses raise their flags
-    { name: 'office: Gneezy and Rustichini; six centres get a fine', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: OFFICE, shadow: 9,
-      T: [CUT.s4, W.aldo, W.see2, W.fine1, W.six2 + 0.6, CUT.s5],
-      pos: [[-1.6, 2.3, 3.9], [-1.4, 2.3, 3.6], [-1.3, 2.35, 3.0], [-1.2, 2.55, 2.2], [-1.15, 2.5, 2.0], [-1.18, 2.48, 1.9]],
-      look: [[-1.3, 1.05, -1.6], [-1.32, 1.05, -1.6], [-1.3, 1.02, -1.45], [-1.3, 1.12, -1.25], [-1.3, 1.12, -1.2], [-1.3, 1.12, -1.2]],
-      fov: [34, 34, 34, 37, 37, 37], focus: [5.6, 5.3, 4.7, 3.7, 3.5, 3.4], K: 55, band: 0.05 },
-    // the board fills in along the red row, then down to the flat blue row and Rustichini
-    { name: 'office: the board, six centres climb, four stay flat', from: CUT.s6, to: CUT.s7, in: 'whip', dir: 1, mood: OFFICE, shadow: 9,
-      T: [CUT.s6, W.comparable, W.noFine + 0.2, W.shift, CUT.s7],
-      pos: [[0.6, 1.75, 3.4], [0.75, 1.7, 3.1], [1.65, 1.4, 1.8], [1.72, 1.42, 2.4], [1.75, 1.42, 2.6]],
-      look: [[0.7, 1.6, -2.95], [0.8, 1.55, -2.95], [1.75, 1.15, -2.7], [1.78, 1.2, -2.6], [1.78, 1.2, -2.6]],
-      fov: [38, 38, 36, 36, 36], focus: [6.3, 6.0, 4.4, 4.9, 5.1], K: 55, band: 0.05 },
-    // four more weeks: in close on the new bars, both rows, then back for the verdict
-    { name: 'office: four more weeks, the fine gone, still high', from: CUT.s8, to: CUT.s9, in: 'whip', dir: -1, mood: OFFICE, shadow: 9,
-      T: [CUT.s8, W.another, W.gone, W.still, CUT.s9],
-      pos: [[0.7, 1.75, 2.6], [1.3, 2.05, 0.9], [1.4, 1.55, 0.85], [1.45, 1.6, 2.7], [1.45, 1.6, 3.0]],
-      look: [[1.0, 1.7, -2.9], [1.5, 1.95, -2.95], [1.52, 1.3, -2.95], [1.6, 1.5, -2.7], [1.6, 1.5, -2.7]],
-      fov: [34, 32, 32, 36, 36], focus: [5.6, 3.8, 3.7, 5.3, 5.7], K: 55, band: 0.05 },
+    // the two economists at their model; a push down over the model as six houses raise their flags
+    { name: 'office: Gneezy and Rustichini test a fix; six centres get a notice', from: CUT.s4, to: CUT.s5, in: 'whip', dir: 1, mood: OFFICE, shadow: 9, pace: 'push',
+      T: [CUT.s4, W.aldo, W.test, W.six2, W.wentUp, CUT.s5],
+      pos: [[-1.5, 2.3, 3.9], [-1.4, 2.3, 3.5], [-1.3, 2.35, 3.0], [-1.22, 2.5, 2.3], [-1.18, 2.5, 2.0], [-1.18, 2.48, 1.9]],
+      look: [[-1.3, 1.05, -1.6], [-1.32, 1.05, -1.6], [-1.3, 1.02, -1.45], [-1.3, 1.1, -1.25], [-1.3, 1.12, -1.2], [-1.3, 1.12, -1.2]],
+      fov: [34, 34, 34, 37, 37, 37], focus: [5.6, 5.2, 4.7, 3.8, 3.5, 3.4], K: 55, band: 0.05 },
+    // the board, both rows stacked in the tall frame: a push in as the red row climbs and stays up, then back and a
+    // little right to take in Rustichini pointing at the flat blue row (the rows sit high: captions run below them)
+    { name: 'office: the board; the fined centres climb, then stay up; the others stay flat', from: CUT.s6, to: CUT.s7, in: 'cut', mood: OFFICE, shadow: 9, pace: 'push',
+      T: [CUT.s6, W.weeks, W.stayedUp + 0.2, W.noFine + 0.2, W.changed, CUT.s7],
+      pos: [[0.8, 1.35, 3.0], [0.82, 1.35, 2.55], [0.83, 1.35, 2.45], [1.08, 1.35, 3.4], [1.15, 1.35, 3.6], [1.15, 1.35, 3.65]],
+      look: [[0.78, 1.0, -2.95], [0.8, 1.0, -2.95], [0.81, 1.0, -2.95], [1.08, 1.0, -2.95], [1.15, 1.0, -2.95], [1.15, 1.0, -2.95]],
+      fov: 44, focus: [5.9, 5.5, 5.4, 6.3, 6.5, 6.6], K: 45, band: 0.06 },
+    // four more weeks: close on weeks 17 to 20 of both rows, then back to the same wide for the verdict
+    { name: 'office: four more weeks, the fine gone, still higher', from: CUT.s8, to: CUT.s9, in: 'cut', mood: OFFICE, shadow: 9, pace: 'push',
+      T: [CUT.s8, W.fourMore, W.weeks2 + 0.3, W.higher + 0.5, W.noFine2, CUT.s9],
+      pos: [[1.5, 1.42, -0.3], [1.5, 1.42, -0.68], [1.5, 1.42, -0.72], [1.2, 1.36, 3.2], [1.15, 1.35, 3.6], [1.15, 1.35, 3.65]],
+      look: [[1.5, 1.4, -2.95], [1.5, 1.4, -2.95], [1.5, 1.4, -2.95], [1.2, 1.02, -2.95], [1.15, 1.0, -2.95], [1.15, 1.0, -2.95]],
+      fov: 44, focus: [2.6, 2.25, 2.2, 6.1, 6.5, 6.6], K: 45, band: 0.06 },
   ];
   const labels = [
-    ['URI GNEEZY', { at: [GZ.at[0] - 0.1, 1.95, GZ.at[2]], from: W.uri, to: W.see2 - 0.1, size: 0.042, rim: '#7fc4f0' }],
-    ['ALDO RUSTICHINI', { at: [RU.at[0] + 0.15, 2.12, RU.at[2]], from: W.aldo, to: W.see2 - 0.1, size: 0.042, rim: '#7fc4f0' }],
-    ['WHAT IF IT COST A FINE?', { at: [TB[0], 1.75, TB[1] - 0.6], from: W.see2, to: W.six2 - 0.1, size: 0.044, rim: '#f6c35a' }],
-    ['6 CENTRES: A FINE', { at: [TB[0], 1.42, TB[1] - 0.5], from: W.six2, to: CUT.s5 - 0.05, size: 0.05, rim: '#ff6b5a', icon: 'dot' }],
-    ['NO SUCH RISE', { at: B(colX(14), -0.2), from: W.shift, to: CUT.s7 - 0.05, size: 0.05, rim: '#49d67c', icon: 'tick' }],
-    ['+4 WEEKS', { at: B(colX(17.5), 0.86), from: W.another, to: W.gone - 0.1, size: 0.055, rim: '#f6c35a' }],
-    ['FINE GONE', { at: B(colX(17.5), 0.86), from: W.gone, to: W.still - 0.1, size: 0.055, rim: '#7fc4f0' }],
-    ['STILL HIGHER', { at: B(colX(17.5), 0.88), from: W.still, to: CUT.s9 - 0.05, size: 0.055, rim: '#ff6b5a', icon: 'tri' }],
+    ['URI GNEEZY', { at: [GZ.at[0] - 0.1, 1.95, GZ.at[2]], from: W.uri, to: W.test - 0.4, size: 0.042, rim: '#7fc4f0' }],
+    ['ALDO RUSTICHINI', { at: [RU.at[0] + 0.15, 2.12, RU.at[2]], from: W.aldo, to: W.test - 0.4, size: 0.042, rim: '#7fc4f0' }],
+    ['TESTING A FIX', { at: [TB[0], 1.75, TB[1] - 0.6], from: W.test - 0.3, to: W.six2 - 0.1, size: 0.046, rim: '#f6c35a' }],
+    ['6 OF 10 CENTRES: A FINE', { at: [TB[0], TOPY + 0.42, TB[1] + 0.25], from: W.six2, to: CUT.s5 - 0.05, size: 0.046, rim: '#ff6b5a', icon: 'dot' }],
+    ['3 TO 4 WEEKS UP', { at: B(colX(5.5), 0.86), from: W.three, to: W.then - 0.05, size: 0.05, rim: '#ff6b5a', icon: 'tri' }],
+    ['STAYED UP', { at: B(colX(11.5), 0.9), from: W.stayedUp - 0.1, to: W.centres - 0.1, size: 0.05, rim: '#ff6b5a' }],
+    ['NO SUCH RISE', { at: B(colX(13), -0.22), from: W.nothing, to: CUT.s7 - 0.05, size: 0.05, rim: '#49d67c', icon: 'tick' }],
+    ['+4 WEEKS', { at: B(colX(17.5), 0.86), from: W.fourMore, to: W.latePickups2 - 0.1, size: 0.055, rim: '#f6c35a' }],
+    ['FINE GONE', { at: B(colX(17.5), 0.86), from: W.latePickups2, to: W.higher - 0.1, size: 0.055, rim: '#7fc4f0' }],
+    ['STILL HIGHER', { at: B(colX(17.5), 0.88), from: W.higher, to: CUT.s9 - 0.05, size: 0.055, rim: '#ff6b5a', icon: 'tri' }],
   ];
   return { g, cast, shots, labels, update(t) { for (const f of timed) f(t); cast.update(t); } };
 }

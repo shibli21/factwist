@@ -1,0 +1,4 @@
+# 039 fixes after review round 2
+
+- r2-2: scale B restaged deeper behind and right of A (2.0, -3.6); the closing push ends 5 m from it at fov 44, aimed at its pivot (y 1.1), so both pans, the oversized tilted barcode label and WORTH MORE are inside the frame (stills 61.0, 61.6, 62.1). The camera still passes A's cup pyramid for about 0.2 s at 60.2 s on the way (flightcheck SLIDE/PAN and spatialcheck BLOCK on that intended move).
+- r2-1: skipped again, by design: growing the garage wall inside one flight needs cases to appear in view (forbidden: nothing pops in or out inside a flight) or to drop through the 2.95 m ceiling, which is in frame. The wall is shown already built as the result of "store after store", and the push into it lands on ABOUT 12,000 CUPS. Left for the user in the report.

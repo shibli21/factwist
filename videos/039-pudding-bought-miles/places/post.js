@@ -1,5 +1,5 @@
-// 039 place: the POST OFFICE (generic, no postal-service branding), one flight (CUT.s7): David heaves a tub of envelopes
-// full of barcodes onto the counter; the clerk stamps them.
+// 039 place: the POST OFFICE (generic, no postal-service branding), one short flight (CUT.s7, about 1.2 s): David sets
+// a tub of envelopes full of barcodes on the counter; the clerk stamps them.
 // Local space: floor y = 0, back wall z = -3.2 (P.O. boxes, posters, clock, calendar), the counter along x at z = -0.9.
 import * as THREE from 'three';
 import { paint, matte, mapped, steel, brass, glass, glow, canvasTex } from '@kit/toy/mat.js';
@@ -17,7 +17,7 @@ const POST = {
 };
 const CT = 0.92, CZ = -0.9; // counter top, counter centre z; x from -1.9 to 1.0
 const TUB_AT = [0.82, CT, -0.85];
-const DAV0 = [2.6, 0, 0.45], DAV1 = [1.36, 0, -0.48];
+const DAV0 = [1.95, 0, 0.0], DAV1 = [1.36, 0, -0.48];
 
 function tub() {
   const g = new THREE.Group(), m = paint('#e9e6de', { roughness: 0.4 });
@@ -86,32 +86,31 @@ export function buildPost() {
   g.add(t);
   cast.attach(t, -10, dav.actor.sockets.handR, { spin: upright(dav.actor, [0, -0.12, 0.22]) });
   dav.at(-10).carry({ hand: 'R', carry: [0.05, -0.2, 0.6] });
-  dav.at(CUT.s7 + 0.1).walkTo(DAV1, { speed: 1.3, yaw: -Math.PI / 2 });
-  dav.at(CUT.s7 + 0.1).lookAt([-0.2, 1.4, -1.5], { dur: 1.6 });
-  dav.at(W.send2 - 0.4).putDown(t, TUB_AT, { hand: 'R', dur: 0.4 });
-  dav.at(W.send2 + 0.15).turnTo(-0.35, { dur: 0.45 });
-  dav.at(W.send2 + 0.2).lookAt([-1.0, 1.6, 3.7], { dur: 1.0 }).face('smug').nod(2);
-  clerk.at(CUT.s7 - 0.5).lookAt(dav, { dur: W.send2 - CUT.s7 + 0.6 });
-  clerk.at(W.nothing).face('happy');
-  const STAMP_T = [W.send2 + 0.25, W.in2 - 0.05, W.in2 + 0.2];
-  clerk.at(W.send2 - 0.3).pickUp(stamp, { hand: 'L', dur: 0.25, carry: [0.3, -0.25, 0.5] });
-  clerk.at(STAMP_T[0] - 0.3).hammer([0.3, CT + 0.1, -1.05], { times: STAMP_T, hand: 'L', lift: 0.2 }).lookAt([0.3, CT, -1.05], { dur: 1.0 });
+  dav.at(CUT.s7 - 0.75).walkTo(DAV1, { speed: 1.3, yaw: -Math.PI / 2 });
+  dav.at(CUT.s7 - 0.75).lookAt([-0.2, 1.4, -1.5], { dur: 1.0 });
+  const PUT = W.barcodes4 + 0.05;
+  dav.at(PUT).putDown(t, TUB_AT, { hand: 'R', dur: 0.35 });
+  dav.at(PUT + 0.4).lookAt([-0.4, 1.6, 3.9], { dur: 0.5 }).face('smug');
+  clerk.at(CUT.s7 - 1.5).lookAt(dav, { dur: PUT - CUT.s7 + 1.6 }).face('happy');
+  const STAMP_T = [W.mail2 - 0.1, W.mail2 + 0.2];
+  clerk.at(CUT.s7 - 1.2).pickUp(stamp, { hand: 'L', dur: 0.25, carry: [0.3, -0.25, 0.5] });
+  clerk.at(STAMP_T[0] - 0.3).hammer([0.3, CT + 0.1, -1.05], { times: STAMP_T, hand: 'L', lift: 0.2 }).lookAt([0.3, CT, -1.05], { dur: 0.8 });
 
-  const stars = glint([{ at: [TUB_AT[0], TUB_AT[1] + 0.3, TUB_AT[2]], size: 0.16, t0: W.send2 + 0.1, dur: 0.4 }]);
+  const stars = glint([{ at: [TUB_AT[0], TUB_AT[1] + 0.3, TUB_AT[2]], size: 0.16, t0: PUT + 0.35, dur: 0.4 }]);
   const dust = puffs();
   g.add(stars.g, dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], 0.04, e.pos[2]], { count: 2, size: 0.18, color: '#d9d2c4', life: 0.45, spread: 0.15, opacity: 0.22, seed: Math.round(e.t * 100) });
   timed.push((t) => { stars.update(t); dust.update(t); clock.userData.hands.m.rotation.z = -t * 0.5; clock.userData.hands.h.rotation.z = -t * 0.05; });
 
   const shots = [
-    { name: 'post office: send them in', from: CUT.s7, to: CUT.s8, in: 'whip', dir: 1, mood: POST, shadow: 8,
-      T: [CUT.s7, W.send2, CUT.s8],
-      pos: [[-0.8, 1.9, 4.5], [-0.2, 1.72, 4.1], [-0.05, 1.7, 3.9]],
-      look: [[0.6, 1.25, -0.9], [0.75, 1.22, -0.9], [0.75, 1.22, -0.9]],
-      fov: [37, 36, 35], focus: [5.6, 5.1, 4.9], K: 55, band: 0.06 },
+    { name: 'post office: in the mail', from: CUT.s7, to: CUT.s8, in: 'whip', dir: 1, mood: POST, shadow: 8, pace: 'push',
+      T: [CUT.s7, CUT.s8],
+      pos: [[-0.35, 1.85, 4.4], [-0.1, 1.72, 3.75]],
+      look: [[0.6, 1.25, -0.9], [0.7, 1.22, -0.9]],
+      fov: [37, 35], focus: [5.5, 4.8], K: 55, band: 0.06 },
   ];
   const labels = [
-    ['SENT IN', { at: [0.75, 2.2, -0.9], from: W.send2, to: CUT.s8 - 0.03, size: 0.06, icon: 'tick', rim: '#49d67c' }],
+    ['SENT IN', { at: [0.75, 2.2, -0.9], from: W.barcodes4 + 0.15, to: CUT.s8 - 0.03, size: 0.06, icon: 'tick', rim: '#49d67c' }],
   ];
   return {
     g, cast, shots, labels,

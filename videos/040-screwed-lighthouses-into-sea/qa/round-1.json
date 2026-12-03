@@ -1,0 +1,212 @@
+{
+  "video": "040-screwed-lighthouses-into-sea",
+  "round": 1,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 144,
+  "attempt": 1,
+  "audio_notes": "Narration is crisp, well-paced, and matches the script. Suspense music stays audible under the voice throughout. Whip swishes, sailor laugh, and reveal whoosh land cleanly; adding a low rumble on the sinking stone tower would strengthen 11 s.",
+  "flights": [
+    {
+      "enhancements": [
+        "Shift framing slightly right/back so the full iron pile Mitchell touches is inside the right edge and no capstan worker is clipped on the left.",
+        "Add a subtle wooden creak and sand-grit sound as the capstan turns behind Mitchell.",
+        "Have the guide glance briefly from Mitchell's hand to the capstan crew on \"screwed a lighthouse\"."
+      ],
+      "flight": "s1",
+      "note": "Clear opening hook with Mitchell, his guide, and the turning capstan behind them; only minor edge clipping on the iron pile and far-left worker.",
+      "scene_prompt": "Continuous push-in at North Wharf Bank (golden daylight) from 0.00 to 3.18 s. Start slightly wider than current frame 0 so the entire vertical iron pile under Mitchell's left hand sits inside the right third and all four capstan workers stay clear of the left edge. Foreground right: Mitchell (top hat, cane in right hand, left hand resting on the pile, calm smile, nods on \"lighthouse\") with his guide (brown flat cap, left hand on Mitchell's shoulder). Midground left, 5 m back: four men walking the capstan bars around a second pile, wooden planks and a lantern post behind. On \"engineer\", pop BLIND ENGINEER just above Mitchell's hat without overlapping background faces. Audio: lively narration over suspense pulse, subtle wood creak from the capstan, ending with a whip swish at 3.18 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Frame the foreground edge of the stone quay with a bollard and coiled rope so the camera visibly pushes off the quay toward the wreck.",
+        "Add gentle foam rings and bobbing debris around the grounded brig hull.",
+        "Add a faint creaking timber and gull call under the narration."
+      ],
+      "flight": "s2",
+      "note": "Grounded three-masted brig and 1830s/SHIPWRECKS pills read quickly, though the foreground lacks the quay edge and feels sparse.",
+      "scene_prompt": "Continuous push from the quay's edge out over harbour water toward the wrecked brig on a sandbank (3.18 to 6.20 s). Start with a stone quay edge, mooring bollard, and coiled rope in the lower foreground, pushing forward across rippled water to the tilted three-masted brig grounded on a tan sandbar with a distant stone breakwater behind. Pop 1830s at 3.8 s beside the rigging and X SHIPWRECKS at 5.3 s above the hull without crossing the main mast. Subtle timber creak and harbour wash under the music, exiting on a whip swish at 6.20 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Re-stage the prober at a three-quarter front angle so his face and sinking probe read clearly from 6.5 to 10.5 s without showing the back of his head.",
+        "Keep the prober's full upper body above the caption zone and move the SOFT SAND pill beside his probe instead of on his hat.",
+        "Add a low sand-rumble and splashy thud as the stone tower tilts and sinks at 11.3 s."
+      ],
+      "flight": "s3",
+      "note": "Weakened by 3 seconds behind the prober's head, a sideways camera slide, and the prober clipped behind captions at the end.",
+      "scene_prompt": "Continuous straight push over breakers onto the sandbank (6.20 to 12.04 s) with no sideways dodge. Stage the prober slightly left of center at a three-quarter angle facing the camera and the stone tower 20 m behind him. On \"No one knew how to build a lighthouse on one\", pop BUILD HERE? over the tower; the prober plants survey flags and pushes his iron probe into the wet sand. On \"stone tower needs rock\" (8.5 s), pop X NO ROCK by the tower base as the probe slides effortlessly deep. On \"soft sand, and it sinks\" (10.5–11.8 s), push past the prober (keeping his head and shoulders well clear above the 69% caption band, SOFT SAND pill beside the probe) onto the stone tower tilting and sinking into a ring of sand with X SINKS above it and a low rumble SFX.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Stage Mitchell, the sand-tray model, the guide, and the mooring screw in depth or slightly wider FOV so the camera never slides sideways clipping faces or hats.",
+        "Anchor SCREW AT EACH FOOT beside the small brass screw in the tray rather than over Mitchell's hat.",
+        "Add a faint metallic ratchet click as the brass tracing wheel rolls along the raised-line plan."
+      ],
+      "flight": "s4",
+      "note": "Great props and acting, but the left-right-left camera slide clips both characters at frame edges and Mitchell's top hat at the top.",
+      "scene_prompt": "Continuous diagonal depth push at the brick-walled quay table (12.04 to 24.08 s) without back-and-forth sideways panning. Start wide enough to keep both Mitchell (left, top hat fully inside frame) and his guide (right, full head and shoulders inside frame) unclipped. Mitchell's left hand rests by the model lighthouse on thin iron legs in a sand tray (ALEXANDER MITCHELL at 12.5 s, IRON LEGS at 14.8 s) as a small brass screw pile turns into the sand (SCREW AT EACH FOOT anchored right of the pile at 16.5 s). Ease slightly right/in toward the guide holding the 1833 patent (PATENTED 1833 at 17.5 s) and pointing to the full-size screw mooring leaning on a crate (SHIP MOORINGS at 19.0 s with a glint). Push smoothly down toward the foreground corner of the table where Mitchell feels the raised-line plan with his left fingers and rolls the toothed brass wheel with his right hand (MODIFIED TOOLS at 22.3 s above the plan, keeping his top hat unclipped).",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Start wider/further left so the entire capstan and all four workers are inside the frame at 24.5–25.5 s.",
+        "Dismiss the CAPSTAN pill before 26.3 s so it does not linger in the bottom-left corner after the capstan exits.",
+        "Add rhythmic wooden capstan creaks and oar-lap water sounds as the camera reaches the sailor."
+      ],
+      "flight": "s5",
+      "note": "Sailor's mocking performance lands well, but the capstan and left worker are clipped off the left edge at the start and the CAPSTAN pill drops into the corner.",
+      "scene_prompt": "Continuous push across the 1839 sandbank site out to the tidal channel (24.08 to 32.72 s). Start low and slightly further left so the full capstan post and all four straining workers walking the bars are cleanly framed (CAPSTAN pill above the post at 25.5–26.2 s, fading out before the post leaves frame). Push past the crew over rippled water to the sailor in his wooden rowboat in the channel (A SAILOR at 28.5 s). On \"laughed\" (29.8 s), the sailor chuckles (audible laugh SFX); on \"One good storm\" (30.5 s), he points toward the site; on \"in the sea\" (32.0 s), he shrugs with a smirk. Keep a distant pile stub visible on the bank behind him for spatial continuity.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Lower the 1840 pill onto the lantern gallery so it is not clipped at the top edge.",
+        "Anchor SEVEN LEGS at mid-frame on the iron bracing so it never covers the sailor, and keep the sailor's head inside the bottom edge during the lantern tilt.",
+        "Replace the second white flash at 43.0 s with a crash push into the submerged legs."
+      ],
+      "flight": "s6",
+      "note": "Dusk lighting and sailor's reaction work well, but 1840 is clipped at top, SEVEN LEGS covers the boat, the sailor's head clips at bottom, and a second white flash ends the shot.",
+      "scene_prompt": "Continuous dusk push at 1840 high tide (32.72 to 43.15 s), entered via the single white flash. Start on the full Wyre Light as its red-topped lantern flares warm against the purple dusk sky (1840 anchored cleanly beside the lantern gallery at 33.0 s, WYRE LIGHT at 34.0 s, OFF FLEETWOOD at 35.3 s). Push gently toward the seven thin iron legs (SEVEN LEGS anchored mid-height on the bracing at 36.0 s, clear of both the caption band and the sailor below) while keeping the sailor's boat framed at the bottom without clipping his head. Tilt slightly down to swells rolling cleanly between the legs (WAVES PASS THROUGH at 39.0 s), then land on the sailor in his boat pointing up (\"pointed\", 40.5 s) and chuckling/shrugging (\"That's all that's holding it up?\", 41.8 s). End with a fast push into the water around the front leg instead of a second white flash.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Move the PULL pill slightly down and left from the top-right corner so it sits beside the middle of the red arrow shaft.",
+        "Add a subtle resonant hum as the seven sand cones illuminate and soften into glowing blade rings."
+      ],
+      "flight": "s7",
+      "note": "Very clear x-ray mechanism reveal and strong emotional fade on \"never saw any of it\"; only the PULL pill sits too high in the top-right corner.",
+      "scene_prompt": "Continuous push-and-pull inside the see-through seabed cutaway (43.15 to 56.60 s), entered via a push-zoom from the legs rather than a white flash. Push in on the front submerged screw pile and its 3-foot helical blade (SCREW BLADE at 44.5 s, 3 FEET WIDE at 46.0 s). On \"Pull on a leg\" (47.8 s), a red 3D arrow rises alongside the pile with the PULL pill anchored beside the mid-shaft (well clear of the top-right corner), as the lit cylinder widens into an inverted glowing cone of sand particles (CONE OF SAND at 50.0 s). Pull back and up to reveal all seven glowing cones anchoring the legs (THE ANCHOR at 54.5 s). On \"never saw any of it\" (55.2–56.5 s), fade the lantern and sand cones out, leaving only the seven buried blade rings glowing softly.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s8",
+      "note": "Seamless push back into frame 0's exact pose; clean loop, clear acting, and strong closing beat.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s3",
+      "idea": "Add a heavier low sand-sink rumble and muffled thud when the stone tower tilts and sinks at 11.3 s."
+    },
+    {
+      "flight": "s4",
+      "idea": "Add a subtle brass-wheel ratchet sound as Mitchell traces the raised-line plan at 21.5–23.5 s."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r1-1",
+      "category": "acting",
+      "end_s": 11.8,
+      "fix": "Rotate the prober to a three-quarter front angle from 6.2 to 10.5 s so his face and probe are visible, then pull/raise the camera framing at 10.5–11.8 s so his upper body stays above the 69% caption band and move the SOFT SAND pill beside the probe instead of over his hat.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "From 6.50 to 9.50 s the prober shows the back of his head, at 10.00 s his head drops behind the caption, and from 10.50 to 11.80 s his torso is clipped at the bottom-right edge with the SOFT SAND pill on his hat.",
+      "severity": "medium",
+      "time_s": 6.5
+    },
+    {
+      "id": "r1-2",
+      "category": "camera",
+      "end_s": 10.5,
+      "fix": "Offset the prober slightly left of the camera's forward line so the push from the breakers to the stone tower travels straight without a sideways slide at 9.73 s.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "The camera slides sideways past the prober toward the stone tower (flightcheck SLIDE 0.397 at 9.73 s).",
+      "severity": "medium",
+      "time_s": 9.2
+    },
+    {
+      "id": "r1-3",
+      "category": "camera",
+      "end_s": 23.8,
+      "fix": "Widen or pull back the table framing slightly and push along a gentle diagonal in depth so Mitchell, the guide, and Mitchell's top hat stay inside the frame without back-and-forth sideways panning.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "Sideways left-right-left camera slide (flightcheck SLIDE 0.364 at 17.30 s) clips the guide on the right edge (12.5–14.0 s), clips Mitchell on the left edge (17.5, 20.0 s), and clips Mitchell's top hat at the top edge (21.5–23.5 s).",
+      "severity": "medium",
+      "time_s": 12.5
+    },
+    {
+      "id": "r1-4",
+      "category": "labels",
+      "end_s": 17,
+      "fix": "Move the SCREW AT EACH FOOT pill anchor right and down beside the small brass screw pile in the sand tray at 16.5–17.0 s.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "The SCREW AT EACH FOOT pill overlaps the top of Mitchell's top hat.",
+      "severity": "low",
+      "time_s": 16.5
+    },
+    {
+      "id": "r1-5",
+      "category": "picture",
+      "end_s": 26.5,
+      "fix": "Start the capstan flight slightly further left/back so the capstan post and all four workers are centered inside the frame at 24.5–25.5 s, and hide the CAPSTAN pill before 26.3 s.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "The capstan post and left worker are clipped off the left edge of the frame (24.5–26.0 s), and the CAPSTAN pill drops into the bottom-left corner after the capstan leaves frame (26.5 s).",
+      "severity": "medium",
+      "time_s": 24.5
+    },
+    {
+      "id": "r1-6",
+      "category": "labels",
+      "end_s": 33.5,
+      "fix": "Lower the 1840 pill anchor onto the lantern gallery or beside the roof so it clears the top safe zone.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "The 1840 pill is clipped against the top edge of the frame over the weathervane.",
+      "severity": "medium",
+      "time_s": 33
+    },
+    {
+      "id": "r1-7",
+      "category": "labels",
+      "end_s": 38,
+      "fix": "Anchor SEVEN LEGS higher on the mid-height iron bracing (around 45% frame height) and reduce the upward tilt at 37.5–38.0 s so the sailor's head stays in frame.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "At 36.5 s the SEVEN LEGS pill covers the sailor's boat, and at 37.5–38.0 s the upward tilt clips the sailor's head at the bottom edge.",
+      "severity": "medium",
+      "time_s": 36.5
+    },
+    {
+      "id": "r1-8",
+      "category": "join",
+      "end_s": 43.2,
+      "fix": "Replace the white flash at 43.00–43.15 s with a fast push-zoom into the submerged legs (or a hard cut), keeping only the 32.72 s white flash for the 1839-to-1840 time jump.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "A second white flash transitions from lit to reveal at 43.0–43.15 s, exceeding the channel's limit of at most one white flash.",
+      "severity": "medium",
+      "time_s": 43
+    },
+    {
+      "id": "r1-9",
+      "category": "labels",
+      "end_s": 49.5,
+      "fix": "Anchor the PULL pill beside the middle of the red arrow shaft so it stays inside the upper-middle frame.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "The PULL pill drifts into the far top-right corner against the frame edge at 48.0–49.5 s.",
+      "severity": "low",
+      "time_s": 48
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "A blind engineer screwed a lighthouse into a sandbank.",
+    "last_sentence_heard": "He checked the work with his own hands.",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 hook. Two stickmen on a sandy bank at right: guide in brown flat cap with hand on shoulder of Mitchell in top hat, cane in right hand, left hand on an iron pile at right edge; BLIND ENGINEER pill above Mitchell; capstan crew behind on left."
+  },
+  "summary": "Strong hook, clear x-ray reveal, and seamless loop, but held back by a second white flash at 43 s, clipped pills/heads in bank, quay2, capstan, and lit, and sideways camera slides in bank and quay2.",
+  "verdict": "fix"
+}

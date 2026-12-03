@@ -1,0 +1,67 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -32.0 dB  birds-isaiah658_0.ogg  birds
+  0.00 s   -27.0 dB  sfx100v2_loop_water_02.ogg  sea round the bank
+  0.10 s   -21.0 dB  creak2.ogg  capstan creaks round
+  1.50 s   -21.0 dB  creak1.ogg  capstan creaks round
+  2.90 s   -21.0 dB  creak2.ogg  capstan creaks round
+  3.09 s   -15.0 dB  swish-9.wav  whip into quay
+  3.18 s   -28.0 dB  amb_outdoor1_loop.ogg  harbour outdoors
+  3.18 s   -26.0 dB  loop_water_01.ogg  water against the quay
+  5.20 s   -19.0 dB  creak2.ogg  the wreck's timbers groan
+  5.35 s   -17.0 dB  error_004.ogg  SHIPWRECKS
+  6.11 s   -15.0 dB  swish-9.wav  whip into bank
+  6.20 s   -24.0 dB  sfx100v2_air_01.ogg  wind over the bank
+  6.20 s   -25.0 dB  sfx100v2_loop_water_03.ogg  surf on the bank
+  9.22 s   -17.0 dB  sfx100v2_stones_02.ogg  the probe slides into the sand
+  9.46 s   -17.0 dB  error_002.ogg  NO ROCK
+ 11.02 s    -7.0 dB  collapse-rumble.wav  the stone tower sinks
+ 11.54 s   -18.0 dB  error_004.ogg  SINKS
+ 11.77 s   -10.0 dB  impactSoft_heavy_000.ogg  thud as it settles
+ 11.82 s   -15.0 dB  splash_08.ogg  wet sand splashes up
+ 11.95 s   -15.0 dB  swish-9.wav  whip into quay2
+ 12.04 s   -29.0 dB  amb_outdoor1_loop.ogg  harbour outdoors
+ 12.04 s   -33.0 dB  birds-isaiah658_0.ogg  birds
+ 14.86 s   -19.0 dB  confirmation_002.ogg  IRON LEGS
+ 16.24 s   -21.0 dB  sfx100v2_metal_02.ogg  the hand-sized screw turns into the sand
+ 16.54 s   -21.0 dB  sfx100v2_metal_02.ogg  the hand-sized screw turns into the sand
+ 16.84 s   -21.0 dB  sfx100v2_metal_02.ogg  the hand-sized screw turns into the sand
+ 17.35 s   -15.0 dB  Stationery_07.wav  the patent is held up
+ 18.85 s   -16.0 dB  sfx100v2_metal_05.ogg  the mooring chain clinks
+ 21.21 s   -18.0 dB  Stationery_12.wav  the tool on the paper
+ 21.36 s   -25.0 dB  tick_001.ogg  the toothed wheel clicks along the line
+ 21.64 s   -25.0 dB  tick_001.ogg  the toothed wheel clicks along the line
+ 21.92 s   -25.0 dB  tick_001.ogg  the toothed wheel clicks along the line
+ 22.20 s   -25.0 dB  tick_001.ogg  the toothed wheel clicks along the line
+ 22.46 s   -19.0 dB  Stationery_14.wav  the tool rolls along the line
+ 22.48 s   -25.0 dB  tick_001.ogg  the toothed wheel clicks along the line
+ 22.61 s   -20.0 dB  select_002.ogg  MODIFIED TOOLS
+ 22.76 s   -25.0 dB  tick_001.ogg  the toothed wheel clicks along the line
+ 23.04 s   -25.0 dB  tick_001.ogg  the toothed wheel clicks along the line
+ 23.32 s   -25.0 dB  tick_001.ogg  the toothed wheel clicks along the line
+ 23.60 s   -25.0 dB  tick_001.ogg  the toothed wheel clicks along the line
+ 23.99 s   -15.0 dB  swish-9.wav  whip into capstan
+ 24.08 s   -32.0 dB  birds-isaiah658_0.ogg  birds
+ 24.08 s   -27.0 dB  sfx100v2_loop_water_02.ogg  sea round the bank
+ 25.30 s   -21.0 dB  creak2.ogg  capstan creaks round
+ 26.70 s   -21.0 dB  creak1.ogg  capstan creaks round
+ 28.10 s   -21.0 dB  creak2.ogg  capstan creaks round
+ 28.14 s   -27.0 dB  loop_water_01.ogg  water round his boat
+ 29.80 s   -14.0 dB  ogalaughter_2.ogg  the sailor laughs
+ 32.72 s   -24.0 dB  harbour-night.mp3  harbour at dusk (generated, 041)
+ 32.72 s   -27.0 dB  sfx100v2_loop_water_03.ogg  swell round the legs
+ 34.55 s   -15.0 dB  fire-1.wav  the lamp catches
+ 34.70 s   -20.0 dB  maximize_004.ogg  the light swells
+ 39.14 s   -14.0 dB  splash_04.ogg  a wave rolls between the legs
+ 39.96 s   -17.0 dB  splash_04.ogg  a wave rolls between the legs
+ 41.74 s   -19.0 dB  ogalaughter_2.ogg  the sailor chuckles
+ 43.15 s   -31.0 dB  sfx100v2_loop_ambient_01.ogg  studio hum
+ 44.68 s   -18.0 dB  glass_002.ogg  SCREW BLADE
+ 45.86 s   -19.0 dB  glass_004.ogg  3 FEET WIDE
+ 47.73 s   -13.0 dB  creak1.ogg  the pull strains on the leg
+ 49.44 s   -17.0 dB  maximize_002.ogg  the cone of sand lights
+ 53.72 s   -16.0 dB  maximize_006.ogg  every cone lights
+ 54.57 s   -15.0 dB  confirmation_002.ogg  THE ANCHOR
+ 55.44 s   -20.0 dB  minimize_003.ogg  the light fades
+ 56.60 s   -32.0 dB  birds-isaiah658_0.ogg  birds
+ 56.60 s   -27.0 dB  sfx100v2_loop_water_02.ogg  sea round the bank
+ 57.17 s   -21.0 dB  creak1.ogg  capstan creaks round

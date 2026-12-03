@@ -1,0 +1,62 @@
+  0.00 s   -26.0 dB  amb_outdoor1_loop.ogg  outdoor bed by the museum
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -31.0 dB  birds-isaiah658_0.ogg  far birds
+  0.20 s   -24.0 dB  Stationery_01.wav  brush stroke on the duck
+  0.70 s   -24.0 dB  Stationery_02.wav  brush stroke on the duck
+  1.27 s   -24.0 dB  Stationery_03.wav  brush stroke on the duck
+  1.42 s   -20.0 dB  glass_002.ogg  a soft shimmer as the duck goes flat
+  2.66 s   -15.0 dB  swish-9.wav  whip into s2
+  3.15 s   -25.0 dB  Stationery_04.wav  brush on canvas
+  4.05 s   -25.0 dB  Stationery_04.wav  brush on canvas
+  5.82 s   -25.0 dB  Stationery_04.wav  brush on canvas
+  6.50 s   -29.0 dB  amb_outdoor1_loop.ogg  breeze in the woods
+  6.50 s   -24.0 dB  birds-isaiah658_0.ogg  birdsong in the woods
+  9.08 s   -22.0 dB  swish-1.wav  the bird's wings flutter
+ 11.18 s   -22.0 dB  Stationery_06.wav  tap on the sketchbook
+ 11.40 s   -22.0 dB  Stationery_06.wav  tap on the sketchbook
+ 11.72 s   -22.0 dB  Stationery_06.wav  tap on the sketchbook
+ 11.88 s   -15.0 dB  swish-9.wav  whip into s4
+ 11.97 s   -26.0 dB  amb_outdoor1_loop.ogg  outdoor bed by the museum
+ 11.97 s   -31.0 dB  birds-isaiah658_0.ogg  far birds
+ 13.68 s   -16.0 dB  sfx100v2_footstep_wet_01.ogg  the stake goes into the mud
+ 14.44 s   -23.0 dB  sfx100v2_footstep_wet_01.ogg  Thayer squelches off
+ 14.86 s   -23.0 dB  sfx100v2_footstep_wet_02.ogg  Thayer squelches off
+ 15.28 s   -23.0 dB  sfx100v2_footstep_wet_03.ogg  Thayer squelches off
+ 15.70 s   -23.0 dB  sfx100v2_footstep_wet_01.ogg  Thayer squelches off
+ 18.80 s   -25.0 dB  sfx100v2_footstep_wet_02.ogg  the two walk in, far off
+ 19.20 s   -25.0 dB  sfx100v2_footstep_wet_03.ogg  the two walk in, far off
+ 19.60 s   -25.0 dB  sfx100v2_footstep_wet_01.ogg  the two walk in, far off
+ 20.00 s   -25.0 dB  sfx100v2_footstep_wet_02.ogg  the two walk in, far off
+ 20.40 s   -25.0 dB  sfx100v2_footstep_wet_03.ogg  the two walk in, far off
+ 21.32 s   -19.0 dB  sfx100v2_footstep_wet_01.ogg  the expert walks up close
+ 21.64 s   -19.0 dB  sfx100v2_footstep_wet_02.ogg  the expert walks up close
+ 21.96 s   -19.0 dB  sfx100v2_footstep_wet_03.ogg  the expert walks up close
+ 22.08 s   -15.0 dB  confirmation_001.ogg  pill: all four
+ 24.60 s   -16.0 dB  click_002.ogg  pill: every animal hides
+ 28.76 s   -24.0 dB  Stationery_05.wav  brush on the flamingo canvas
+ 29.50 s   -24.0 dB  Stationery_05.wav  brush on the flamingo canvas
+ 30.38 s   -24.0 dB  Stationery_05.wav  brush on the flamingo canvas
+ 33.72 s   -12.0 dB  impactWood_light_002.ogg  hand slaps the plate
+ 34.02 s   -12.0 dB  impactWood_light_002.ogg  hand slaps the plate
+ 37.50 s   -19.0 dB  Stationery_10.wav  pages piling up
+ 37.72 s   -19.0 dB  Stationery_11.wav  pages piling up
+ 37.94 s   -19.0 dB  Stationery_12.wav  pages piling up
+ 38.16 s   -19.0 dB  Stationery_13.wav  pages piling up
+ 38.38 s   -19.0 dB  Stationery_14.wav  pages piling up
+ 38.75 s   -14.0 dB  bookPlace1.ogg  the stack lands
+ 39.81 s   -15.0 dB  swish-9.wav  whip into s7
+ 45.15 s   -12.0 dB  impactWood_light_000.ogg  the plate lands in the bin
+ 45.90 s   -15.0 dB  bookPlace2.ogg  the duck set on the book
+ 47.48 s   -15.0 dB  confirmation_003.ogg  pill: Thayer's law
+ 49.50 s   -18.0 dB  glass_001.ogg  sunlight arrows begin
+ 51.88 s   -15.0 dB  click_002.ogg  pill: bright
+ 52.84 s   -15.0 dB  click_003.ogg  pill: shadowed
+ 55.62 s   -15.0 dB  confirmation_001.ogg  pill: solid
+ 57.85 s   -18.0 dB  swish-4.wav  the dark brush sweeps the back
+ 58.00 s   -15.0 dB  click_002.ogg  pill: dark2
+ 58.67 s   -18.0 dB  swish-5.wav  the white brush sweeps the belly
+ 58.82 s   -15.0 dB  click_003.ogg  pill: white2
+ 59.60 s   -15.0 dB  click_002.ogg  pill: cancelled
+ 61.22 s   -16.0 dB  glass_003.ogg  the duck melts into the mud
+ 62.78 s   -26.0 dB  amb_outdoor1_loop.ogg  outdoor bed by the museum
+ 62.78 s   -31.0 dB  birds-isaiah658_0.ogg  far birds

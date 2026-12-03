@@ -2,13 +2,13 @@
 
 Files: `out/final.mp4` (1080x1920, 30 fps, 61.37 s, burned-in captions; **loops**: the last frame leads straight back into the first), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
-## Title (33 characters)
+## Title (40 characters)
 
-The Lamp That Faced Explosive Gas
+The Safety Lamp That Faced Explosive Gas
 
 ## Description
 
-In October 1815 George Stephenson held a burning lamp right in a stream of explosive gas, alone, in the foulest gallery of the mine. 🔥⛏️
+How do you carry a flame into explosive gas without blowing up a coal mine? In October 1815 George Stephenson, later the father of the railways, tested his miners' safety lamp, the Geordie lamp, by holding it right in a stream of firedamp, alone, in the foulest gallery of the mine. 🔥⛏️
 
 Coal miners at Killingworth in northern England worked by candlelight, and firedamp, a gas that seeps out of coal, could be set off by a single flame. Stephenson looked after the colliery's engines and built a lamp whose flame couldn't get out to the gas. He carried it to a gallery where gas hissed out of the roof. The man with him who knew firedamp best warned that a light would blow the place up, and both men went back out of sight. Stephenson walked on alone and held the lamp in the gas: the flame grew, flickered and went out, and the gas never exploded. A dead lamp is no use underground, so in November he brought a better one with three narrow air tubes. It burned better, and some miners chose it over Humphry Davy's lamp. The trick: air, and gas, could only get in through narrow metal tubes, and fire trying to get back out has its heat soaked up by the metal walls, so it dies before it reaches the gas.
 
@@ -25,7 +25,7 @@ Voice: ElevenLabs (elevenlabs.io)
 
 ## Tags
 
-george stephenson, geordie lamp, safety lamp, firedamp, humphry davy, davy lamp, coal mining history, killingworth, mine explosion, flame arrestor, how it works, industrial revolution, engineering history, history facts, true story, animated history, weird history, history shorts, Factwist
+george stephenson, geordie lamp, safety lamp, miners safety lamp, how a safety lamp works, firedamp, humphry davy, davy lamp, coal mining history, killingworth, mine explosion, flame arrestor, how it works, industrial revolution, engineering history, history facts, true story, animated history, weird history, history shorts, Factwist
 
 ## Thumbnail
 
@@ -38,5 +38,5 @@ george stephenson, geordie lamp, safety lamp, firedamp, humphry davy, davy lamp,
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
 - **Voice:** ElevenLabs "Factwist Storyteller Bright 2" (preset `el_bright2`), the free ElevenLabs account, as 045 and 046. The free plan has no commercial licence: the description carries "Voice: ElevenLabs" for that; before monetising, re-narrate in the paid account with `el_bright`.
 - Playlist: "True Stories With a Twist | Animated History Shorts".
-- Visibility: not uploaded yet. Next free posting slot per the channel's schedule (11:00 PM or 3:00 AM Bangladesh); scheduling or publishing needs the user's yes.
+- Visibility: **Public**, published 2026-12-03: https://youtube.com/shorts/iVSv4kWULjQ (video id iVSv4kWULjQ). Custom thumbnail, English SRT captions and the playlist were set at upload; paid promotion no, altered/AI content no, not made for kids, category Education. The pinned source comment is posted.
 - Pinned comment: source link https://www.gracesguide.co.uk/Lives_of_George_and_Robert_Stephenson_by_Samuel_Smiles:_Part_2:_Chapter_6 (the October trial: the warning, the men standing back, the flame that grew, flickered and went out) and https://wp.lancs.ac.uk/lettersandthelamp/sections/stephensons-work-on-the-lamp/

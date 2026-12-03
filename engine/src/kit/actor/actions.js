@@ -160,6 +160,10 @@ defineAction('walkTo', (cur, target, o = {}) => travel(cur, target, o, { kind: '
 // runTo(target, { speed, yaw })   legs bow into arcs, arms pump, body leans in
 defineAction('runTo', (cur, target, o = {}) => travel(cur, target, o, { kind: 'run', speed: 5.6, half: 0.5, duty: 0.4, lift: 0.2, crouch: 0.1, swing: 0, pitch: 0.3, pump: true }));
 
+// jogTo(target, { speed, yaw })   a run that always keeps one foot on the ground (no flight phase): a footballer's
+// running, arms pumping, body leaning in. Added for 048 (runTo's airborne strides read as floating feet in spatialcheck)
+defineAction('jogTo', (cur, target, o = {}) => travel(cur, target, o, { kind: 'run', speed: 4.6, half: 0.46, duty: 0.53, lift: 0.13, crouch: 0.08, swing: 0, pitch: 0.24, pump: true }));
+
 // turnTo(yaw | target, { dur })   turn on the spot
 defineAction('turnTo', (cur, to, o = {}) => {
   cur.base({
@@ -825,6 +829,118 @@ defineAction('walkRound', (cur, o = {}) => {
       const gone = Math.abs(ang(this.t0 + lt) - this.a0) * r, L = role.spec.legLen;
       gait(P, role.spec, (gone * st.duty) / (2 * this.half) + 0.25, { ...st, half: this.half, lift: st.lift * L, crouch: st.crouch * L });
       P.pitch += o.lean ?? 0.22;
+    },
+  });
+});
+
+// kick(target, { at, foot, wind, after })   a football kick: the foot draws back, swings through the ball at the video
+// time `at` (target = where the ball is then, for the 'hit' event), follows through high and comes back down. The body
+// leans over the ball on the backswing and back on the follow-through; the arms go out for balance. Added for 048
+defineAction('kick', (cur, target, o = {}) => {
+  const s = o.foot || 'R', wind = o.wind ?? 0.4, after = o.after ?? 0.6, ts = (o.at ?? cur.t + wind + 0.1) - cur.t;
+  const pos = target ? cur.role.stagePos(target, cur.t + ts, new THREE.Vector3()).toArray() : null;
+  if (pos) cur.role.events.push({ t: cur.t + ts, kind: 'hit', pos });
+  // [local time, foot z, foot y (in leg lengths), lean]
+  const K = [[ts - wind - 0.1, 0, 0, 0], [ts - 0.12, -0.5, 0.3, 0.08], [ts, 0.32, 0.1, 0.02], [ts + 0.22, 0.62, 0.5, -0.16], [ts + after, 0.04, 0, 0]];
+  const at = (lt) => {
+    if (lt <= K[0][0]) return K[0];
+    for (let i = 0; i < K.length - 1; i++) {
+      if (lt > K[i + 1][0]) continue;
+      const u = ease((lt - K[i][0]) / (K[i + 1][0] - K[i][0]));
+      return [lt, ...[1, 2, 3].map((j) => lerp(K[i][j], K[i + 1][j], u))];
+    }
+    return K[K.length - 1];
+  };
+  cur.over({
+    dur: ts + after, ch: ['leg' + s, 'body', 'armL', 'armR'], in: 0.12, out: 0.2,
+    fn(P, w, lt, ctx) {
+      const sp = ctx.spec, L = sp.legLen, m = M(sp), [, z, y, lean] = at(lt), f = P['foot' + s];
+      P['foot' + s] = [lerp(f[0], sgn(s) * sp.stance * 0.5, w), lerp(f[1], y * L, w), lerp(f[2], z * L, w)];
+      P['bow' + s] = [0, -0.2, 1];
+      P['toe' + s] = sgn(s) * 0.05;
+      P.pitch += lean * w;
+      const k = Math.min(1, Math.abs(z) * 2) * w;
+      for (const h of ['L', 'R']) {
+        const fwd = h === s ? -1 : 1; // the arm opposite the kicking leg swings forward
+        hand(P, sp, h, [sgn(h) * (m.sx + m.arm * 0.5), m.shY + P.hip - m.arm * 0.35, fwd * m.arm * 0.3 * Math.sign(z || 1)], k);
+        P['pole' + h] = [sgn(h), -0.4, -0.3];
+      }
+    },
+  });
+});
+
+// shuffleTo(target, { speed, yaw })   walk to a point while keeping the body turned to `yaw` (default: as it stands):
+// side steps and back steps, short and planted, for a rope team that follows what it pulls. The feet step along the
+// way travelled, seen from the body. Footfalls go to cast.events() like a walk's. Added for 059
+defineAction('shuffleTo', (cur, target, o = {}) => {
+  const style = { kind: 'step', speed: 0.9, half: 0.22, duty: 0.6, lift: 0.05, swing: 0.04 };
+  cur.base({
+    blendIn: 0.2,
+    solid: true,
+    init(s0, role) {
+      const m = M(role.spec), w = role.stagePos(target, this.t0, _a);
+      this.s0 = { ...s0 };
+      this.to = { x: w.x, y: s0.y, z: w.z };
+      const dx = this.to.x - s0.x, dz = this.to.z - s0.z;
+      this.dist = Math.hypot(dx, dz);
+      this.yaw = o.yaw ?? s0.yaw;
+      this.a = (this.dist > 1e-3 ? Math.atan2(dx, dz) : this.yaw) - this.yaw; // the way travelled, in the body's own frame
+      this.speed = o.speed ?? style.speed * m.leg;
+      this.dur = this.dist / this.speed + 0.12;
+      this.half = style.half * m.leg;
+      const cycle = (2 * this.half) / (style.duty * this.speed), n = Math.floor((this.dur / cycle) * 2), ground = role.groundAt;
+      for (let i = 1; i <= n; i++) {
+        const k = Math.min(1, ((i * cycle) / 2) / this.dur), sx = lerp(s0.x, this.to.x, k), sz = lerp(s0.z, this.to.z, k);
+        role.stepEvents.push({ t: this.t0 + (i * cycle) / 2, kind: 'step', pos: [sx, ground ? ground(sx, sz) : s0.y, sz] });
+      }
+    },
+    gone(lt) {
+      const T = this.dur, a = Math.min(0.22, T / 3), x = Math.min(Math.max(lt, 0), T), v = this.dist / (T - a);
+      if (x < a) return (v * x * x) / (2 * a);
+      if (x > T - a) return this.dist - (v * (T - x) ** 2) / (2 * a);
+      return v * (x - a / 2);
+    },
+    root(lt) {
+      const k = this.dist > 1e-6 ? this.gone(lt) / this.dist : 1;
+      let d = this.yaw - this.s0.yaw;
+      d = Math.atan2(Math.sin(d), Math.cos(d));
+      return { x: lerp(this.s0.x, this.to.x, k), y: this.s0.y, z: lerp(this.s0.z, this.to.z, k), yaw: this.s0.yaw + d * ease(lt / 0.3) };
+    },
+    pose(lt, P, role) {
+      if (lt >= this.dur) return;
+      const phase = (this.gone(lt) * style.duty) / (2 * this.half) + 0.25;
+      const edge = Math.min(1, lt / 0.15, (this.dur - lt) / 0.15);
+      gait(P, role.spec, phase, { ...style, half: this.half * edge, lift: style.lift * role.spec.legLen * edge, swing: style.swing * edge });
+      const sa = Math.sin(this.a), ca = Math.cos(this.a);
+      for (const s of ['L', 'R']) { const f = P['foot' + s]; P['foot' + s] = [f[0] + f[2] * sa, f[1], f[2] * ca]; }
+    },
+  });
+});
+
+// haul(target, { hand, gap, lean, pull: (t) => 0..1, hold, in })   both hands on a rope, the `hand` (default 'R') at
+// `target` (a point or a function of t: where the rope passes the actor), the other `gap` metres further along it toward
+// the body; the body leans back away from the rope by up to `lean` radians, as much as pull(t) says (a team that pulls
+// in turns). The hands stay within the arms' reach. Added for 059
+const _hc = new THREE.Vector3();
+defineAction('haul', (cur, target, o = {}) => {
+  const front = o.hand || 'R', rear = front === 'R' ? 'L' : 'R', gap = o.gap ?? 0.3;
+  cur.over({
+    dur: o.hold ?? Infinity, ch: ['armL', 'armR'], in: o.in ?? 0.3,
+    fn(P, w, lt, ctx) {
+      const sp = ctx.spec, m = M(sp), k = Math.min(1, Math.max(0, o.pull ? o.pull(ctx.t) : 1));
+      P.pitch -= (o.lean ?? 0.28) * k * w;
+      const local = ctx.role.toLocal(target, ctx.t, _a);
+      for (const s of [front, rear]) {
+        const sh = shoulderAt(sp, P, s, _s);
+        _b.copy(local);
+        if (s === rear) { _hc.set(0, sh.y, 0).sub(local).setY(0); const d = _hc.length() || 1; _b.addScaledVector(_hc, Math.min(gap, d * 0.5) / d); }
+        _b.sub(sh);
+        const d = _b.length();
+        _b.multiplyScalar(Math.min(d, m.arm * 0.97) / (d || 1)).add(sh);
+        hand(P, sp, s, [_b.x, _b.y, _b.z], w);
+        P['grip' + s] = w;
+        P['touch' + s] = w;
+      }
     },
   });
 });

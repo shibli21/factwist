@@ -21,6 +21,24 @@ export const poly = (c, pts, fill, stroke = 6) => {
 };
 
 export const PAINT = {
+  // a football kit: the shirt with a V collar and side panels, the shorts round the bottom, an optional number on the
+  // back. o: { shirt, trim, shorts, number }. Give it short sleeves: sleeves: { color: shirt, cuff: trim, short: true }.
+  // Added for 048
+  kit(c, o) {
+    const shirt = o.shirt || '#2a5bd0', trim = o.trim || '#f2c230';
+    c.fillStyle = shirt; c.fillRect(0, 0, CW, CH);
+    for (const x of [MID - 384, MID + 384]) { c.fillStyle = trim; c.fillRect(x - 26, 0, 52, 400); } // side panels
+    poly(c, [[MID - 120, 0], [MID + 120, 0], [MID, 120]], trim, 6); // the V collar
+    poly(c, [[MID - 84, 0], [MID + 84, 0], [MID, 86]], shadeHex(shirt, -0.12), 0);
+    line(c, 5); c.beginPath(); c.moveTo(0, 6); c.lineTo(CW, 6); c.stroke();
+    if (o.number) {
+      c.font = '900 210px "Arial Black", Impact, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      for (const x of [0, CW]) { c.lineWidth = 12; c.strokeStyle = LINE; c.strokeText(String(o.number), x, 215); c.fillStyle = trim; c.fillText(String(o.number), x, 215); }
+    }
+    c.fillStyle = o.shorts || '#f4efe2'; c.fillRect(0, 400, CW, CH - 400);
+    line(c, 6); c.beginPath(); c.moveTo(0, 400); c.lineTo(CW, 400); c.stroke();
+    c.fillStyle = trim; for (const x of [MID - 384, MID + 384]) c.fillRect(x - 14, 404, 28, CH - 404); // shorts stripe
+  },
   plain(c, o) {
     c.fillStyle = o.color || '#00ab98'; c.fillRect(0, 0, CW, CH);
     for (const y of [150, 250, 350]) dot(c, MID, y, 13, o.button || '#fbf7ee');
@@ -398,6 +416,22 @@ export const HATS = {
     band.position.y = R * 0.57;
     g.add(band);
     g.rotation.x = -0.14;
+    return g;
+  },
+  // conical woven bamboo hat (an East Asian farmer's or boatman's hat): a wide shallow cone with a rim, a band
+  // inside that sits on the head and a chin cord (added for 062). o: { color (straw), band }
+  conical(R, o, lw) {
+    const g = new THREE.Group(), base = new THREE.Color(o.color || '#d9b56a');
+    const tex = canvasTex(256, 64, (c, w, h) => {
+      c.fillStyle = '#' + base.getHexString(); c.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += 8) { c.fillStyle = 'rgba(110,70,26,0.22)'; c.fillRect(x, 0, 2, h); }
+      for (let y = 0; y < h; y += 10) { c.fillStyle = 'rgba(255,236,190,0.18)'; c.fillRect(0, y, w, 2); }
+    }, { repeat: [8, 1] });
+    g.add(part(lathe([[2.25, 0.3], [2.28, 0.36], [1.2, 0.95], [0.18, 1.52], [0, 1.56]], R, 48), new THREE.MeshStandardMaterial({ color: '#ffffff', map: tex, roughness: 0.8, side: THREE.DoubleSide }), lw));
+    const band = part(new THREE.CylinderGeometry(R * 0.9, R * 0.95, R * 0.22, 32, 1, true), matte(o.band || '#5a3a22', 0.7), 0);
+    band.position.y = R * 0.66;
+    g.add(band);
+    g.rotation.x = -0.06;
     return g;
   },
 };

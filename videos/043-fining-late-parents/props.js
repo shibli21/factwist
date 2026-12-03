@@ -126,7 +126,7 @@ export function noticeTex() {
 export function notice(w = 0.3) {
   const g = new THREE.Group();
   g.add(M(new THREE.PlaneGeometry(w, w * 1.33), new THREE.MeshStandardMaterial({ map: noticeTex(), roughness: 0.75, side: THREE.DoubleSide }), { cast: true }));
-  g.add(at(F.pin('#c8323a'), 0, w * 0.6, 0.0));
+  for (const sx of [-1, 1]) g.add(at(F.pin('#2f5d8a'), sx * w * 0.42, w * 0.6, 0.0)); // pins at the top corners, clear of the heading
   return g;
 }
 function kidDrawing(seed) {
@@ -608,8 +608,8 @@ export function balanceScale() {
   const panL = pan(-1), panR = pan(1);
   const setTilt = (a) => {
     beam.rotation.z = a;
-    panL.position.set(-ARM * Math.cos(a), PIV + ARM * Math.sin(a) - DROP, 0);
-    panR.position.set(ARM * Math.cos(a), PIV - ARM * Math.sin(a) - DROP, 0);
+    panL.position.set(-ARM * Math.cos(a), PIV - ARM * Math.sin(a) - DROP, 0);
+    panR.position.set(ARM * Math.cos(a), PIV + ARM * Math.sin(a) - DROP, 0);
   };
   setTilt(0);
   g.userData = { beam, panL, panR, pointer, setTilt };

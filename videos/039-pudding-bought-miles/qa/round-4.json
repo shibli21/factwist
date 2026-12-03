@@ -1,0 +1,142 @@
+{
+  "video": "039-pudding-bought-miles",
+  "round": 4,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 72,
+  "attempt": 1,
+  "audio_notes": "Narration is crisp and matches the script, ending cleanly on 'And that is why' for the loop. Suspense music stays audible under the voice without fading. SFX (swishes, stamps, chimes, jet) are well-timed and balanced at -14.3 LUFS.",
+  "flights": [
+    {
+      "enhancements": [],
+      "flight": "s1",
+      "note": "Strong opening hook with clear van of pudding, David holding the cup, and the jet passing overhead on 'fly for free'.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s2",
+      "note": "Clear progression from flyer to meal carton barcode tap to MAY calendar point, well-paced with crisp pills.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s3",
+      "note": "Clean store aisle reveal; barcode sparkle on the held-up cup lands right on the beat before dropping into the cart.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s4",
+      "note": "David now enters facing forward-left, Cindy's line lands well, and the background wall of cases visibly stacks higher during 'store after store'.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Move David and Cindy 10–12 cm closer to the kitchen island so their hands make full contact with the pudding cups they peel.",
+        "Add a small flutter of peeled barcode strips falling onto the growing pile on the counter."
+      ],
+      "flight": "s5",
+      "note": "Good deadline tension with the crossed-off MAY calendar and sweat drops; minor hand-reach gap behind the cup stacks.",
+      "scene_prompt": "Kitchen, evening (warm overhead pendant light, dark blue sky outside the window). Camera starts medium-wide on the kitchen island with the MAY 1999 calendar (days 1-26 crossed in red) centered on the back wall, and pushes smoothly inward toward Cindy (left) and David (right) behind the counter. On the island: rows of chocolate pudding cups, a growing pile of peeled barcode strips, and the Healthy Choice flyer. Move David and Cindy 10-12 cm closer to the counter so their hands touch the cups as they peel from 31.0 to 38.5 s. Show THE CATCH pill at 31.0 s, PEEL + MAIL BY MAY 31 at 32.0 s, BY HAND at 36.5 s, and MAY IS RUNNING OUT at 38.5 s as days 27-30 cross off and both get sweat drops. Subtle paper-peel SFX under the narration.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s6",
+      "note": "Quick, readable charity hall beat; David sets down the case and three volunteers happily peel barcodes.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s7",
+      "note": "Snappy 1-second post office beat with two clear stamp hits and SENT IN pill.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Swing the mailbox door open toward camera-right (away from David) so his face and glasses are never obstructed.",
+        "Keep David and Cindy's shoes grounded flush on the lawn/walkway surface."
+      ],
+      "flight": "s8",
+      "note": "Great payoff and cheering reaction, but the open mailbox door overlaps David's left eye and glasses from 45.0 to 48.5 s.",
+      "scene_prompt": "Home front yard, sunny afternoon. Camera pushes in on David standing beside the blue mailbox in the foreground, with Cindy at the front door in the background. At 44.5 s, David opens the mailbox door away from him (swinging toward camera-right, never crossing his face) and pulls out the FREQUENT FLYER STATEMENT showing MILES: 1.25 MILLION, holding it clearly at chest height from 45.0 to 49.0 s. Keep David 0.3 m left of the mailbox post and both characters' feet flush on the ground. Cindy runs down the walk at 46.0 s and cheers beside him on 'A million and a quarter'. Pop 1.25 MILLION MILES at 46.0 s and 31 TRIPS TO EUROPE at 48.0 s, with a bright chime on the statement reveal.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Arc or pull the camera back slightly between 59.5 and 60.5 s when moving from Scale A to Scale B so Scale A's pudding pyramid never blocks the frame.",
+        "Nudge the 10 MEALS: ABOUT $20 pill slightly right at 53.5-54.0 s so it sits comfortably inside the left frame margin."
+      ],
+      "flight": "s9",
+      "note": "Excellent scale comparison and rising MILES tokens, but the lateral slide at 60.0 s passes across Scale A's pudding cup pyramid, blocking the center of the frame.",
+      "scene_prompt": "Blue-lit studio reveal stage with brass Scale A on the left (10 green frozen meal cartons on left pan, 10 pudding cups in a pyramid on right pan) and brass Scale B further back and 1.2 m to the right (bare cup vs. peeled barcode). Camera pushes smoothly in on Scale A from 49.2 to 59.5 s: barcodes glow on PAID PER BARCODE (51.0 s), 10 MEALS: ABOUT $20 (53.0 s, centered clear of the left edge), 25¢ EACH (56.0 s), 10 CUPS: $2.50 (57.0 s), and two gold MILES tokens rise to equal height on SAME 1,000 MILES (59.0 s). Between 59.5 and 60.5 s, pull back slightly and arc smoothly right/above Scale A's pudding pyramid so Scale B enters cleanly in the center of the frame with zero obstruction, landing on WORTH MORE at 61.0 s as the single barcode outweighs the bare cup.",
+      "score": 3
+    },
+    {
+      "enhancements": [],
+      "flight": "back",
+      "note": "Clean hard cut back to s1's exact opening pose with a rising inflection on 'And that is why' for a seamless loop.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Have David look up from the counter slightly earlier around 5.0 s instead of looking down until 6.5 s during his introduction."
+    },
+    {
+      "flight": "s3",
+      "idea": "Have the background shopper in the green cap slowly push their cart further down the aisle instead of standing behind David's shoulder."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r4-1",
+      "category": "camera",
+      "end_s": 60.5,
+      "fix": "In s9 (reveal), move Scale B 1.2 m further right or pull the camera back/up slightly between 59.5 and 60.5 s so the path to Scale B clears Scale A's pudding cup pyramid without any obstruction.",
+      "flight": "s9",
+      "previous_id": "r3-2",
+      "problem": "The lateral slide from Scale A to Scale B at 60.0 s passes directly behind/across Scale A's pudding cup pyramid, briefly blocking the center of the frame (SLIDE,PAN and BLOCK flagged).",
+      "severity": "medium",
+      "time_s": 60
+    },
+    {
+      "id": "r4-2",
+      "category": "picture",
+      "end_s": 48.5,
+      "fix": "In s8 (home, yard), swing the mailbox door open toward the right (away from David) or shift David 0.3 m to the left of the mailbox from 44.5 to 49.0 s so his face and glasses stay clear.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "The open blue mailbox door extends horizontally across David's left eye and glasses while he holds up the mileage statement.",
+      "severity": "medium",
+      "time_s": 45
+    }
+  ],
+  "previous": [
+    {
+      "id": "r3-1",
+      "note": "David now faces forward-left carrying a case at 22.0 s, and the background wall of pudding cases visibly stacks upward from 26.5 to 29.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r3-2",
+      "note": "The lateral slide at 60.0 s still passes across Scale A's pudding cup pyramid, blocking the center of the frame and still triggering SLIDE,PAN (60.07 s) and BLOCK (60.20 s).",
+      "status": "still"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "A man filled a van with chocolate pudding to fly for free.",
+    "last_sentence_heard": "And that is why",
+    "sheet1_top_left_tile": "Timestamp 00:00:00.000, flight s1: Red minivan with open rear hatch packed with a 4x4 grid of brown CHOCOLATE PUDDING boxes (plate 3TZK 81) on the left; David stands on the right in a blue shirt, glasses, and mustache holding a pudding cup at his chest, caption 'A man', golden-hour house behind."
+  },
+  "summary": "Strong, clear story with tight narration, music, and captions. Two medium visual issues remain: the open mailbox door overlaps David's eye in s8 (45–48.5 s), and the s9 camera slide still clips behind Scale A's pudding pyramid at 60.0 s.",
+  "verdict": "fix"
+}

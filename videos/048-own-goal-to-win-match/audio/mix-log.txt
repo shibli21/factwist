@@ -1,0 +1,59 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -23.0 dB  crowd-bed.mp3  generated: stadium crowd bed
+  0.38 s    -5.0 dB  kick.mp3  generated: the kick
+  0.48 s    -8.0 dB  net-swish.mp3  generated: into the net
+  5.46 s    -8.0 dB  kick.mp3  generated: the kick
+  5.68 s   -11.0 dB  net-swish.mp3  generated: into the net
+  6.00 s   -13.0 dB  crowd-roar.mp3  generated: 1-0
+  6.05 s   -16.0 dB  metalClick.ogg  a scoreboard card flips
+  8.96 s    -8.0 dB  kick.mp3  generated: the kick
+  9.18 s   -11.0 dB  net-swish.mp3  generated: into the net
+  9.32 s   -16.0 dB  metalClick.ogg  a scoreboard card flips
+  9.50 s   -12.0 dB  crowd-roar.mp3  generated: 2-0
+ 10.37 s   -15.0 dB  swish-9.wav  whip into s3
+ 12.14 s    -7.0 dB  kick.mp3  generated: the kick
+ 12.30 s   -10.0 dB  net-swish.mp3  generated: into the net
+ 12.32 s   -16.0 dB  metalClick.ogg  a scoreboard card flips
+ 12.63 s   -13.0 dB  crowd-groan.mp3  generated: Grenada score
+ 15.40 s   -26.0 dB  sfx100v2_wood_01.ogg  the ball rolling out over the grass
+ 18.16 s    -4.0 dB  kick.mp3  generated: the kick
+ 18.28 s    -7.0 dB  net-swish.mp3  generated: into the net
+ 18.65 s   -12.0 dB  crowd-groan.mp3  generated: the own goal
+ 19.90 s   -16.0 dB  metalClick.ogg  a scoreboard card flips
+ 20.27 s   -15.0 dB  swish-9.wav  whip into s5
+ 20.36 s   -26.0 dB  crowd-bed.mp3  generated: stadium crowd bed
+ 20.41 s   -11.0 dB  crowd-laugh.mp3  generated: the bench laughs
+ 22.75 s   -27.0 dB  crowd-bed.mp3  generated: stadium crowd bed
+ 30.82 s   -23.0 dB  crowd-bed.mp3  generated: stadium crowd bed
+ 31.08 s    -8.0 dB  kick.mp3  generated: the kick
+ 31.38 s    -9.0 dB  kick.mp3  generated: the kick
+ 31.44 s   -12.0 dB  impactSoft_medium_001.ogg  the block
+ 32.33 s   -11.0 dB  whistle-ft.mp3  generated: full-time whistle
+ 33.83 s   -21.0 dB  footstep_grass_000.ogg  the forward's run
+ 34.10 s   -21.0 dB  footstep_grass_001.ogg  the forward's run
+ 34.37 s   -21.0 dB  footstep_grass_002.ogg  the forward's run
+ 34.64 s   -21.0 dB  footstep_grass_003.ogg  the forward's run
+ 34.91 s   -21.0 dB  footstep_grass_004.ogg  the forward's run
+ 35.26 s    -6.0 dB  kick.mp3  generated: the kick
+ 35.45 s    -9.0 dB  net-swish.mp3  generated: into the net
+ 35.80 s   -10.0 dB  crowd-roar.mp3  generated: the golden goal
+ 37.58 s   -16.0 dB  metalClick.ogg  a scoreboard card flips
+ 38.36 s   -15.0 dB  swish-9.wav  whip into s9
+ 38.45 s   -29.0 dB  crowd-bed.mp3  generated: stadium crowd bed
+ 40.70 s    -6.0 dB  bookPlace2.ogg  the clipboard hits the grass
+ 40.73 s    -9.0 dB  impactGeneric_light_002.ogg  the clipboard clatters
+ 45.14 s   -30.0 dB  amb_outdoor1_loop.ogg  night air, empty stadium
+ 46.58 s   -12.0 dB  switch_003.ogg  NO DRAWS lights
+ 47.76 s   -15.0 dB  marble-roll.mp3  generated: balls on the run
+ 49.30 s   -20.0 dB  sfx100v2_loop_machine_01.ogg  the gate whirs
+ 49.80 s   -12.0 dB  pluck_001.ogg  one ball in, two out
+ 50.68 s   -15.0 dB  toggle_002.ogg  the flap tips
+ 50.96 s   -15.0 dB  marble-roll.mp3  generated: balls on the run
+ 52.85 s   -13.0 dB  error_004.ogg  OUT
+ 54.24 s   -13.0 dB  metalClick.ogg  the latch drops
+ 54.34 s   -15.0 dB  marble-roll.mp3  generated: balls on the run
+ 55.45 s   -11.0 dB  confirmation_002.ogg  THROUGH
+ 55.98 s   -15.0 dB  toggle_002.ogg  the flap tips
+ 56.33 s   -15.0 dB  marble-roll.mp3  generated: balls on the run
+ 58.25 s   -13.0 dB  error_004.ogg  OUT again
+ 59.25 s   -23.0 dB  crowd-bed.mp3  generated: stadium crowd bed

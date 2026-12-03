@@ -1,0 +1,135 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -21.0 dB  daycare-room-loop.wav  day-care room, children far off (generated)
+  0.00 s   -25.0 dB  tick_001.ogg  the clock ticks
+  0.71 s   -25.0 dB  tick_001.ogg  the clock ticks
+  1.34 s   -19.0 dB  error_004.ogg  FINE: 10 SHEKELS
+  1.43 s   -25.0 dB  tick_001.ogg  the clock ticks
+  2.14 s   -25.0 dB  tick_001.ogg  the clock ticks
+  2.69 s   -10.0 dB  doorOpen_2.ogg  the door flies open
+  2.85 s    -5.0 dB  impactWood_heavy_000.ogg  the door bangs against its stop
+  2.86 s   -25.0 dB  tick_001.ogg  the clock ticks
+  3.02 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  a late parent hurries in
+  3.03 s   -19.0 dB  question_002.ogg  MORE LATE PICKUPS
+  3.21 s   -17.0 dB  sfx100v2_footstep_wood_02.ogg  a late parent hurries in
+  3.40 s   -17.0 dB  sfx100v2_footstep_wood_03.ogg  a late parent hurries in
+  3.57 s   -25.0 dB  tick_001.ogg  the clock ticks
+  3.59 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  a late parent hurries in
+  4.09 s   -15.0 dB  swish-9.wav  whip into s2
+  4.18 s   -27.0 dB  amb_outdoor1_loop.ogg  street outdoors
+  4.18 s   -30.0 dB  birds-isaiah658_0.ogg  birds
+  4.74 s   -20.0 dB  select_002.ogg  1998
+  6.82 s   -21.0 dB  select_002.ogg  HAIFA, ISRAEL
+  7.86 s   -19.0 dB  confirmation_002.ogg  CLOSES AT 4:00
+  8.62 s   -21.0 dB  daycare-room-loop.wav  day-care room, children far off (generated)
+  8.86 s   -21.0 dB  select_002.ogg  A PARENT IS LATE
+  9.29 s   -25.0 dB  tick_001.ogg  the clock ticks
+  9.80 s   -20.0 dB  confirmation_002.ogg  A TEACHER WAITS
+ 10.00 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 10.71 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 11.27 s   -15.0 dB  swish-9.wav  whip into s4
+ 11.36 s   -31.0 dB  sfx100v2_loop_ambient_01.ogg  office room tone
+ 11.84 s   -21.0 dB  select_002.ogg  URI GNEEZY
+ 12.98 s   -21.0 dB  select_002.ogg  ALDO RUSTICHINI
+ 15.46 s   -20.0 dB  pluck_001.ogg  a FINE flag goes up
+ 15.62 s   -20.0 dB  pluck_001.ogg  a FINE flag goes up
+ 15.78 s   -20.0 dB  pluck_001.ogg  a FINE flag goes up
+ 15.94 s   -20.0 dB  pluck_001.ogg  a FINE flag goes up
+ 16.10 s   -20.0 dB  pluck_001.ogg  a FINE flag goes up
+ 16.26 s   -20.0 dB  pluck_001.ogg  a FINE flag goes up
+ 17.08 s   -21.0 dB  daycare-room-loop.wav  day-care room, children far off (generated)
+ 17.14 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 17.50 s   -20.0 dB  select_002.ogg  AFTER 4:10
+ 17.86 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 18.57 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 18.84 s   -19.0 dB  error_004.ogg  10 SHEKELS
+ 19.29 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 19.88 s   -13.0 dB  impactGeneric_light_001.ogg  she taps the notice
+ 20.00 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 20.36 s   -13.0 dB  impactGeneric_light_001.ogg  she taps the notice
+ 20.71 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 21.43 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 22.14 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 22.86 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 23.28 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 23.39 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 23.50 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 23.57 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 23.61 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 23.72 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 23.83 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 23.91 s   -18.0 dB  error_004.ogg  PAST 4:10
+ 23.94 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 24.05 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 24.16 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 24.27 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 24.29 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 24.38 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 24.49 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 24.60 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 24.71 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 24.82 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 24.93 s   -21.0 dB  tick_002.ogg  the minutes run on
+ 25.00 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 25.09 s   -10.0 dB  doorOpen_2.ogg  the door flies open
+ 25.25 s    -6.0 dB  impactWood_heavy_000.ogg  the door bangs against its stop
+ 25.36 s   -20.0 dB  question_002.ogg  MORE LATE PICKUPS
+ 25.42 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  a late parent hurries in
+ 25.61 s   -17.0 dB  sfx100v2_footstep_wood_02.ogg  a late parent hurries in
+ 25.71 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 25.80 s   -17.0 dB  sfx100v2_footstep_wood_03.ogg  a late parent hurries in
+ 25.96 s   -10.0 dB  doorOpen_2.ogg  the door flies open
+ 25.99 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  a late parent hurries in
+ 26.12 s    -6.0 dB  impactWood_heavy_000.ogg  the door bangs against its stop
+ 26.29 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  a late parent hurries in
+ 26.45 s   -31.0 dB  sfx100v2_loop_ambient_01.ogg  office room tone
+ 26.48 s   -17.0 dB  sfx100v2_footstep_wood_02.ogg  a late parent hurries in
+ 26.67 s   -17.0 dB  sfx100v2_footstep_wood_03.ogg  a late parent hurries in
+ 26.86 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  a late parent hurries in
+ 27.02 s   -19.0 dB  pluck_002.ogg  a week's bar climbs higher
+ 27.35 s   -18.0 dB  pluck_002.ogg  a week's bar climbs higher
+ 27.68 s   -17.0 dB  pluck_002.ogg  a week's bar climbs higher
+ 28.01 s   -16.0 dB  pluck_002.ogg  a week's bar climbs higher
+ 28.92 s   -19.0 dB  confirmation_002.ogg  STAYED UP
+ 30.98 s   -19.0 dB  glass_002.ogg  NO SUCH RISE
+ 31.99 s   -21.0 dB  daycare-room-loop.wav  day-care room, children far off (generated)
+ 32.14 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 32.34 s   -21.0 dB  select_002.ogg  3 MONTHS LATER
+ 32.86 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 33.20 s   -14.0 dB  Stationery_07.wav  she takes the notice down
+ 33.57 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 33.99 s   -20.0 dB  confirmation_002.ogg  FINE ENDS, AS PLANNED
+ 34.29 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 35.00 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 35.71 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 36.43 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 37.14 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 37.77 s   -10.0 dB  doorOpen_2.ogg  the door flies open
+ 37.86 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 37.93 s    -5.0 dB  impactWood_heavy_000.ogg  the door bangs against its stop
+ 37.97 s   -17.0 dB  error_004.ogg  STILL LATE
+ 38.10 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  a late parent hurries in
+ 38.29 s   -17.0 dB  sfx100v2_footstep_wood_02.ogg  a late parent hurries in
+ 38.39 s   -31.0 dB  sfx100v2_loop_ambient_01.ogg  office room tone
+ 38.48 s   -17.0 dB  sfx100v2_footstep_wood_03.ogg  a late parent hurries in
+ 38.67 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  a late parent hurries in
+ 38.91 s   -19.0 dB  pluck_002.ogg  one more week's bar
+ 39.21 s   -19.0 dB  pluck_002.ogg  one more week's bar
+ 39.51 s   -19.0 dB  pluck_002.ogg  one more week's bar
+ 39.81 s   -19.0 dB  pluck_002.ogg  one more week's bar
+ 41.18 s   -17.0 dB  error_004.ogg  STILL HIGHER
+ 43.09 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  studio hum
+ 43.29 s   -20.0 dB  select_002.ogg  ONE POSSIBLE REASON
+ 46.95 s   -16.0 dB  glass_004.ogg  A FAVOUR
+ 50.15 s   -18.0 dB  minimize_003.ogg  the heart is lifted away
+ 50.90 s   -18.0 dB  creak1.ogg  the beam swings
+ 52.01 s   -13.0 dB  Money_03.wav  the price tag lands
+ 52.18 s   -15.0 dB  impactMetal_light_002.ogg  the pan clinks
+ 52.98 s   -19.0 dB  confirmation_002.ogg  PAYING FOR A SERVICE?
+ 55.11 s   -18.0 dB  minimize_003.ogg  the tag is lifted off
+ 55.65 s   -17.0 dB  creak2.ogg  the late side drops all the way
+ 56.40 s   -15.0 dB  impactMetal_medium_001.ogg  the late pan settles
+ 57.34 s   -17.0 dB  question_002.ogg  A FREE SERVICE?
+ 57.95 s   -21.0 dB  daycare-room-loop.wav  day-care room, children far off (generated)
+ 58.46 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 59.17 s   -25.0 dB  tick_001.ogg  the clock ticks
+ 59.89 s   -25.0 dB  tick_001.ogg  the clock ticks

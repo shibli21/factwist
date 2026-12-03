@@ -1,0 +1,102 @@
+{
+  "video": "040-screwed-lighthouses-into-sea",
+  "round": 3,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 61,
+  "attempt": 1,
+  "audio_notes": "Crisp, energetic narration matching the script; suspenseful music bed stays audible beneath the voice throughout; whip swishes, water, capstan, laugh, and flash SFX land on beat at a balanced -14.3 LUFS.",
+  "flights": [
+    {
+      "enhancements": [],
+      "flight": "s1",
+      "note": "Strong opening hook with clear staging of Mitchell, his guide, the iron pile, and the capstan crew behind.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s2",
+      "note": "Clean whip into the harbour push toward the wrecked brig; hull and labels read clearly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s3",
+      "note": "Good depth push over the sandbank to the prober and sinking stone tower; SINKS pill is well framed.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s4",
+      "note": "Clear table staging for the model, patent, mooring screw, and raised-line plan with MODIFIED TOOLS cleanly placed.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s5",
+      "note": "Smooth low push past the capstan crew out to the laughing sailor in his boat.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s6",
+      "note": "Effective dusk flash reveal of the lit Wyre Light, tilting to show the lantern, waves between the legs, and the sailor pointing.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s7",
+      "note": "Clear x-ray mechanism reveal of the 3-foot blade, upward pull, glowing sand cones, and fade to the seven glowing blades.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s8",
+      "note": "Clean cut back to the 1839 site pushing smoothly into the opening frame for a seamless loop.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [],
+  "issues": [],
+  "previous": [
+    {
+      "id": "r2-1",
+      "note": "SINKS pill now sits cleanly inside the frame on the middle masonry of the sinking tower at 11.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-2",
+      "note": "CONE OF SAND pill now sits above the cone's upper rim, clear of the caption band from 50.0 to 53.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-3",
+      "note": "SCREW BLADE pill sits cleanly in the upper-middle frame by the flange at 44.5-45.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-4",
+      "note": "MODIFIED TOOLS pill is now placed on the brick wall above Mitchell's hat brim at 22.5-23.5 s, clear of his arm and hand.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-5",
+      "note": "The white mist/foam smudge in front of the wrecked brig's hull at 4.0-4.5 s is gone.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "A blind engineer screwed a lighthouse into a sandbank.",
+    "last_sentence_heard": "He checked the work with his own hands.",
+    "sheet1_top_left_tile": "00:00:00.000 hook: Mitchell in a top hat and black suit with a cane in his right hand and his left hand resting on an iron pile, his guide beside him with a hand on his shoulder, and four capstan workers behind them on a sandy bank, with caption 'A blind' and pill 'BLIND ENGINEER'."
+  },
+  "summary": "All five round-2 label and smoke issues are fixed. The narration, music, SFX, camera flights, joins, captions, and seamless loop are clean, well-paced, and visually clear.",
+  "verdict": "pass"
+}

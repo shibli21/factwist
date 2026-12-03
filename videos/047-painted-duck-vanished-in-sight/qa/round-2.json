@@ -1,0 +1,156 @@
+{
+  "video": "047-painted-duck-vanished-in-sight",
+  "round": 2,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 185,
+  "attempt": 1,
+  "audio_notes": "Crisp, lively narration matches the script word-for-word with zero clipping. Suspense music bed stays audible under the voice throughout and fades cleanly at the end. Whip swishes, brush strokes, book slap, and prop sounds land on beat.",
+  "flights": [
+    {
+      "enhancements": [],
+      "flight": "s1",
+      "note": "Strong hook: Thayer's smug look-up and the duck vanishing into the mud mound on 'vanished in plain sight' land cleanly with generous margins.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s2",
+      "note": "Clean whip arrival onto the angel easel and three-quarter Thayer with clear 1890s and ABBOTT THAYER pills.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s3",
+      "note": "Clear foreground bird roll, expressive wide-eyed Thayer reaction behind, and well-placed DARK ON TOP / PALE BELOW / PALE BELLY HIDES? pills.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s4",
+      "note": "Duck-eye push clearly shows the two white-bellied decoys melting against the mud; expert arrival, 20 FT / SEES 2 / ALL 4! pills, and recoil all read sharply.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a faint warm sunset rim light on the easel edge as the flamingo sky turns red at 29.0-30.5 s."
+      ],
+      "flight": "s5",
+      "note": "Peacock foreground and flamingo sunset melt read well, though Thayer's right head/beard edge clips slightly on the right border from 24.0 to 26.5 s.",
+      "scene_prompt": "North-lit 3D toy studio: foreground left holds the peacock canvas leaning on a low 0.18 m wooden crate; middle right stands Abbott Thayer beside a tall easel holding the flamingo canvas in the back-left. From 22.79 to 27.00 s, aim the push slightly further right (or widen fov by 2 degrees) so Thayer's entire head, beard, and palette clear the right frame edge while 'EVERY ANIMAL HIDES' and 'EVEN PEACOCKS' appear. On 'Even pink flamingos' at 27.00 s, push past the peacock canvas toward the flamingo easel and Thayer as he turns to smile at us, then smoothly paint-wash the grey flamingo sky into deep red sunset on 'melting into a red sunset' with soft brush-stroke SFX and 'EVEN FLAMINGOS' / 'RED SUNSET' pills.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s6",
+      "note": "Great Roosevelt acting—book slap, laugh, and 113-page stack growth with zero label overlap and full head clearance.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s7",
+      "note": "Clear, readable staging: Cott drops the flamingo plate into the green bin and sets the waiting duck onto the camouflage book on beat.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s8",
+      "note": "Crisp visual explanation: sunlight arrows, natural top-to-bottom shading, brass eye sight lines, dark/white brush strokes, and full-frame flat vanish.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "back",
+      "note": "Seamless loop back to Thayer mid-stroke on the duck, landing cleanly on 'No shadow, no shape, no duck.'",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Add floating dust motes in the north-lit studio window shaft for extra depth."
+    },
+    {
+      "flight": "s3",
+      "idea": "Add a subtle breeze sway to the foreground ferns in the woods."
+    },
+    {
+      "flight": "s7",
+      "idea": "Add a subtle paper-rustle sound effect when the flamingo plate lands in the bin at 44.5 s."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r2-1",
+      "category": "picture",
+      "end_s": 26.5,
+      "fix": "Shift the s5 camera aim 0.08 m to the right (or widen fov by 2 degrees from 23.00 to 27.00 s) so Thayer's entire head and palette clear the right edge.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "The right edge of Thayer's head, beard, and palette arm clips slightly against the right frame border while the camera holds on the peacock canvas.",
+      "severity": "low",
+      "time_s": 24
+    }
+  ],
+  "previous": [
+    {
+      "id": "r1-1",
+      "note": "Thayer faces three-quarter toward the camera from 2.75 to 6.00 s with smooth turns and no double-face smear.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-2",
+      "note": "Thayer's whole head and face clear the left frame edge throughout the push in s3 (8.00-9.50 s).",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-3",
+      "note": "Camera drops to duck-eye level at 17.50-18.00 s so the white bellies read clearly, and both WHITE BELLY pills sit well apart.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-4",
+      "note": "Thayer's torso is visible beside the lowered peacock canvas (23.00-26.00 s), and at 27.50 s his face is unclipped with no smear.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-5",
+      "note": "THEODORE ROOSEVELT ends before FORMER PRESIDENT appears at 32.32 s, with no overlap.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-6",
+      "note": "Wider framing keeps Roosevelt's entire head in frame above the growing 113-page stack from 37.50 to 39.50 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-7",
+      "note": "Cott holds the flamingo plate from the start, drops it into the visible green bin at 44.50 s, and places the waiting duck onto the book at 45.50-46.00 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-8",
+      "note": "The final push stops with the entire duck in frame as it flattens into the mud bank, with no stray cast shadow left behind.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-9",
+      "note": "Thayer's head and hair have clean left-edge margin in both s1 (0.00-2.00 s) and back (62.78-65.00 s).",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "He painted a wooden duck so it vanished in plain sight.",
+    "last_sentence_heard": "No shadow, no shape, no duck.",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1; Abbott Thayer sits on a wooden crate on the left in mud before a brick building with scaffolding, leaning forward with a red-tipped brush toward a brown wooden duck decoy while two paint pots sit in the foreground and the caption 'He painted' sits 69% down."
+  },
+  "summary": "All nine round-1 issues are fixed. Framing, labels, Cott's desk action, and the final duck melt now read cleanly across all nine flights, leaving only minor right-edge clipping on Thayer in s5.",
+  "verdict": "pass"
+}

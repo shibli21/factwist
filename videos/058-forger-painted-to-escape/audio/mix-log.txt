@@ -1,0 +1,67 @@
+  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  studio room tone
+  0.15 s   -25.0 dB  Stationery_04.wav  brush on canvas
+  0.95 s   -25.0 dB  Stationery_04.wav  brush on canvas
+  1.27 s   -22.0 dB  cloth2.ogg  the guard folds his arms
+  1.90 s   -25.0 dB  Stationery_04.wav  brush on canvas
+  2.70 s   -25.0 dB  Stationery_04.wav  brush on canvas
+  3.21 s   -15.0 dB  swish-9.wav  whip into s2
+  3.30 s   -29.0 dB  sfx100v2_loop_ambient_01.ogg  warehouse room tone
+  4.74 s   -20.0 dB  cloth3.ogg  the picture lifted out of the straw
+  5.44 s   -22.0 dB  sfx100v2_wood_02.ogg  the frame knocks the crate
+  6.52 s   -17.0 dB  click_002.ogg  pill: Goring's collection
+  8.16 s   -22.0 dB  Stationery_10.wav  the string pulled round a pin
+  8.66 s   -22.0 dB  Stationery_11.wav  the string pulled round a pin
+  9.34 s   -22.0 dB  Stationery_12.wav  the string pulled round a pin
+  9.92 s   -19.0 dB  impactPlank_medium_000.ogg  the photo pinned to the board
+ 10.92 s   -31.0 dB  sfx100v2_loop_ambient_01.ogg  police room tone
+ 12.80 s    -9.0 dB  bookClose.ogg  the file slammed shut
+ 12.81 s   -13.0 dB  impactWood_heavy_001.ogg  the fist on the table
+ 14.12 s   -18.0 dB  error_004.ogg  pill: death penalty
+ 15.24 s   -21.0 dB  sfx100v2_wood_01.ogg  the chair scrapes as he stands
+ 20.16 s   -17.0 dB  impactGeneric_light_001.ogg  the officer taps the photo
+ 20.76 s   -31.0 dB  sfx100v2_loop_ambient_01.ogg  lab room tone
+ 24.36 s   -22.0 dB  Stationery_20.wav  the swab dabbed on the corner
+ 24.84 s   -24.0 dB  fire-1.wav  the needle in the flame
+ 26.99 s   -21.0 dB  fire-1.wav  the hot needle hisses into fresh paint
+ 28.85 s   -12.0 dB  impactGlass_light_002.ogg  the needle stops dead on the hard paint
+ 28.95 s   -18.0 dB  error_002.ogg  pill: this one stops
+ 29.71 s   -14.0 dB  impactWood_light_001.ogg  the officer taps the frame
+ 30.21 s   -14.0 dB  impactWood_light_001.ogg  the officer taps the frame
+ 32.19 s   -15.0 dB  swish-9.wav  whip into s5
+ 32.28 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  studio room tone
+ 32.68 s   -24.0 dB  Stationery_04.wav  brush on canvas
+ 33.68 s   -24.0 dB  Stationery_04.wav  brush on canvas
+ 34.32 s   -24.0 dB  Stationery_04.wav  brush on canvas
+ 35.92 s   -15.0 dB  Camera_01.wav  press camera flash
+ 36.47 s   -15.0 dB  Camera_02.wav  press camera flash
+ 36.76 s   -23.0 dB  Stationery_02.wav  witnesses' pencils
+ 37.26 s   -23.0 dB  Stationery_02.wav  witnesses' pencils
+ 37.62 s   -15.0 dB  Camera_03.wav  press camera flash
+ 37.77 s   -31.0 dB  sfx100v2_loop_ambient_01.ogg  courtroom tone
+ 38.17 s   -15.0 dB  Camera_01.wav  press camera flash
+ 38.64 s   -20.0 dB  knifeSlice.ogg  the scalpel takes a speck
+ 39.67 s   -20.0 dB  sfx100v2_glass_02.ogg  the speck on the glass slide
+ 41.32 s   -16.0 dB  confirmation_002.ogg  pill: treason dropped
+ 43.36 s    -9.0 dB  impactWood_heavy_000.ogg  the gavel
+ 44.22 s    -9.0 dB  impactWood_heavy_000.ogg  the gavel
+ 44.74 s   -31.0 dB  sfx100v2_loop_ambient_01.ogg  night studio tone
+ 45.42 s   -20.0 dB  sfx100v2_glass_01.ogg  the jar lifted
+ 45.97 s   -18.0 dB  Drink_03.wav  the resin poured into the paint
+ 47.58 s   -21.0 dB  sfx100v2_glass_03.ogg  the jar set down
+ 48.54 s   -18.0 dB  sfx100v2_metal_02.ogg  the tray rolls into the oven
+ 49.99 s   -12.0 dB  impactMetal_heavy_002.ogg  the oven door shuts
+ 50.04 s   -20.0 dB  fire-1.wav  the oven's heat
+ 50.58 s   -17.0 dB  click_003.ogg  pill: 100 to 120 C
+ 51.99 s   -19.0 dB  swish-4.wav  push into the cutaway
+ 52.48 s   -18.0 dB  glass_002.ogg  the paint sets
+ 52.84 s   -20.0 dB  creak2.ogg  the paint crazes
+ 53.16 s   -16.0 dB  confirmation_001.ogg  pill: rock hard
+ 55.91 s   -17.0 dB  glass_004.ogg  the Bakelite grains light up
+ 57.24 s   -17.0 dB  error_004.ogg  pill: Vermeer, no plastic
+ 58.33 s   -18.0 dB  swish-1.wav  the giant needle comes down
+ 58.83 s    -9.0 dB  impactMetal_light_001.ogg  the needle bounces off the hard paint
+ 59.18 s   -18.0 dB  impactMetal_light_003.ogg  a small second bounce
+ 61.02 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  studio room tone
+ 61.27 s   -25.0 dB  Stationery_04.wav  brush on canvas (loop)
+ 62.07 s   -25.0 dB  Stationery_04.wav  brush on canvas (loop)

@@ -1,6 +1,6 @@
 # The Doctor Who Drank the Evidence
 
-Factwist 034, the looping rewrite (written 2026-11-29 with the `writing-shorts-scripts` skill; approved by the user on 2026-12-02, narrated in the Fenrir style). `voiceover.txt` holds these words and is locked. The first version (Fenrir, not looping) and its script are kept in `audio/v0/`.
+Factwist 034, the looping rewrite (written 2026-11-29 with the `writing-shorts-scripts` skill; approved by the user on 2026-12-02, narrated in the Fenrir style, then redone the same day with ElevenLabs Bright, preset `el_bright`, at the user's request; the Fenrir take is in `audio/fenrir/`). `voiceover.txt` holds these words and is locked. The first version (Fenrir, not looping) and its script are kept in `audio/v0/`.
 
 **Promise:** why a doctor drank a brew of living stomach bacteria (and why ulcers kept coming back).
 **Payoff:** the germ hides under the stomach's mucus, where acid can't reach it, so acid pills healed ulcers but left the germ, and the ulcers came back; today antibiotics cure most of them.
@@ -84,7 +84,7 @@ Biggest single fix (from the old script): the doubter is now committed and in sc
 
 ## 6. As built (2026-12-02): places on the real word times
 
-Fenrir take: 216 words, 59.31 s of speech, 219 wpm; video 59.40 s (1,782 frames), `"loop": true`. Joins: whip into s2, s5 and s10; one white flash into s8 (days later); hard cuts elsewhere.
+Bright take (2026-12-02, replacing the Fenrir take of 59.31 s): 216 words, 64.16 s, 202 wpm; video 64.27 s (1,928 frames), `"loop": true`. W and CUT were moved onto it word by word (`retime.py`, which now anchors on matched words: the transcript moved "On purpose" into the second sentence, which shifted a sentence-anchored retime by one sentence). Every W is within 0.06 s of its word; no cut falls inside a word. Joins: whip into s2, s5 and s10; one white flash into s8 (days later); hard cuts elsewhere.
 
 | Flight | Time (s) | Place (`places/`) | What happens | Labels |
 |---|---|---|---|---|

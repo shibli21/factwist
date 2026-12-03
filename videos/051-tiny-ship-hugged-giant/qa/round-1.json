@@ -1,0 +1,190 @@
+{
+  "video": "051-tiny-ship-hugged-giant",
+  "round": 1,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 120,
+  "attempt": 1,
+  "audio_notes": "Lively, accurate narration matching context.md with no garbled words. Suspense music stays audible under voice and fades in the last second. Cannon, slam, and sail-tear SFX land cleanly; mix is well balanced at -14.1 LUFS.",
+  "flights": [
+    {
+      "enhancements": [
+        "Add gulls wheeling past the Gamo's upper yards in the background sky",
+        "Add a subtle wooden wheel-spoke creak SFX as Cochrane holds the wheel"
+      ],
+      "flight": "s1",
+      "note": "Strong hook framing Cochrane at the wheel beneath the Gamo's towering hull and muzzles with a smooth push-in.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a faint clink SFX as Cochrane pulls the two cannonballs from his pockets",
+        "Have the background crewman glance down in surprise at the tiny cannonballs"
+      ],
+      "flight": "s2",
+      "note": "Good push from the wide brig to Cochrane pulling cannonballs from his pockets, but the 7 BALLS = WHOLE BROADSIDE pill clips the top edge.",
+      "scene_prompt": "In places/speedy.js (3.02-10.76 s), start off Speedy's port quarter showing the full brig sailing under golden morning light, then push smoothly toward Cochrane at the port rail. Pop MAY 1801 top-left at 4.0 s, LORD COCHRANE and HMS SPEEDY above him and his mate at 5.0-6.0 s. On 'so small' (8.0 s), Cochrane pats both coat pockets; on 'whole broadside in his pockets' (9.0-10.2 s), he holds a small cannonball in each hand while the 7 BALLS = WHOLE BROADSIDE pill pops cleanly 120 px below the top edge, well above his bicorne. Include gentle wave hiss and a light clink on the balls.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add white wake foam trails behind both ships to emphasize their forward motion",
+        "Add tiny silhouette crew figures moving along the Gamo's upper deck"
+      ],
+      "flight": "s3",
+      "note": "Clear high-angle comparison of Speedy and the towering Gamo with well-timed odds pills.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a rope-halyard zip and cloth-flutter SFX as the American flag rises",
+        "Have Cochrane noticeably spin the wheel spokes on 'steered closer still'"
+      ],
+      "flight": "s4",
+      "note": "American flag hoist and boatswain's warning read well, but the boatswain stares from the start so 'His crew stared' lacks a reaction beat.",
+      "scene_prompt": "In places/speedy.js (16.78-24.83 s), frame Cochrane at the wheel on the right, the boatswain on the left, and two gunners in the mid-ground, with the Gamo broadside-on in the distance. On 'raised' (17.3 s), a hand hoists the American flag up the stern staff (AMERICAN FLAG pill). On 'held fire' (19.0 s, THE GAMO HOLDS FIRE pill), Cochrane and the crew watch the Gamo. On 'His crew stared' (20.4 s), the boatswain and mid-ground gunners snap their heads from the Gamo to stare wide-eyed at Cochrane. On 'Sir' (21.5 s), the boatswain grabs Cochrane's sleeve and shouts; on 'closer still' (23.2 s), Cochrane smirks and spins the wheel before the whip pan at 24.5 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add flying wood splinters and canvas shreds drifting past the rigging after the broadside",
+        "Add a brief timber-creak SFX when Speedy tangles in the Gamo's rigging"
+      ],
+      "flight": "s5",
+      "note": "Dynamic alongside slam, broadside muzzle flashes, smoke, and tearing topsails with a great gunner reaction.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add expanding water foam ripples around Speedy's hull as she pulls away and closes back in"
+      ],
+      "flight": "s6",
+      "note": "Crisp overhead tactical view clearly showing the Spanish massing, Speedy pulling away, firing, and closing again.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a boarding gangplank or rope ladder between Speedy's rail and the Gamo's entry battens",
+        "Add a subtle nervous breath or gulp SFX as the camera pushes onto the lone doctor"
+      ],
+      "flight": "s7",
+      "note": "Clear foreground doctor and soot-pot beat, but boarders clip the rail and float in mid-air, and two blackened-face sailors linger on deck during 'Only the ship's doctor stayed'.",
+      "scene_prompt": "In places/along.js (36.56-42.57 s), frame from beyond Speedy's stern looking forward: the nervous ship's doctor near the wheel in the foreground, three sailors at a soot pot on the left mid-ground, and a boarding gangplank/ratline ladder bridging Speedy's rail to the Gamo's entry battens on the right. On 'sent every man across' (37.0 s), Cochrane and the crew climb up the gangplank with feet planted on the planks and legs clearing the rail. On 'blackened their faces' (38.3 s, BLACKENED FACES pill), the three sailors rub soot on their faces, then immediately climb across the gangplank before 40.5 s. Push past them onto the doctor alone at the wheel by 40.6 s (ONLY THE DOCTOR pill) so no other crewman remains on Speedy's deck.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a cloth-flap and halyard-zip SFX as the Spanish ensign is hauled down",
+        "Add a faint wooden clatter as the Spanish sailors lower their belaying pins"
+      ],
+      "flight": "s8",
+      "note": "Sooty sailor hauling down the flag and Spanish sailors gasping and lowering their belaying pins read clearly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a brief red impact spark on Speedy's hull at 52.0 s when the Gamo's far aim line hits her side",
+        "Add faint underwater caustic light shimmer in the cross-section sea slice"
+      ],
+      "flight": "s9",
+      "note": "Excellent cross-section diagram of the gun-elevation trick; only missing the FAR: HIT pill at 52.0 s before Speedy slides close.",
+      "scene_prompt": "In places/reveal.js (47.30-60.07 s), show the hull cross-sections at x = 0 with decks, casks in the hold, and water slice below. Open on the tall Gamo and her high gun (TALL at 48.5 s, GUNS HIGH at 49.5 s). Tilt the gun down to its stop at 51.0 s (MAX TILT at 51.5 s) and pull back to Speedy 12 m off as the red aim line strikes Speedy's side (add FAR: HIT pill at 51.8-52.4 s). On 'Up close' (52.5 s), slide Speedy to 1 m off so the red line passes over her low deck (CLOSE: MISS at 53.8 s) while pushing in. On 'propped up' (55.5 s, PROPPED UP pill), show Speedy's gun on a wooden block firing a blue aim line up into the Gamo's hull (CLOSER = SAFER at 58.5 s).",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Keep a subtle 2-degree slow push-in or gentle deck bob during the 3-second hold before looping"
+      ],
+      "flight": "back",
+      "note": "Cleanly matches the opening hook framing for a seamless loop.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s9",
+      "idea": "Flash a tiny red impact ring on Speedy's hull at 52.0 s when the far aim line hits, to sharpen the contrast with the close miss at 53.5 s."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r1-1",
+      "category": "labels",
+      "end_s": 10.2,
+      "fix": "Lower the anchor of the '7 BALLS = WHOLE BROADSIDE' pill in places/speedy.js by ~120 px (0.15 m down) so the entire pill sits cleanly below the top edge of the frame at 9.2-10.2 s.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The '7 BALLS = WHOLE BROADSIDE' pill sits too high at 9.5-10.0 s and is clipped at the top edge of the frame.",
+      "severity": "medium",
+      "time_s": 9.2
+    },
+    {
+      "id": "r1-2",
+      "category": "acting",
+      "end_s": 21.5,
+      "fix": "In places/speedy.js (shot 3), have the boatswain face the Gamo until 20.3 s and snap his head to stare wide-eyed at Cochrane on 'His crew stared' at 20.4 s, or stage two mid-ground gunners turning to stare at 20.4 s.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "On 'His crew stared' (20.50-21.10 s), only the boatswain is in frame and he has already been staring at Cochrane since 17.0 s with no reaction beat.",
+      "severity": "medium",
+      "time_s": 20.4
+    },
+    {
+      "id": "r1-3",
+      "category": "picture",
+      "end_s": 41.8,
+      "fix": "In places/along.js (shot 6), route Cochrane and the boarders up a boarding gangplank or ratline ladder from Speedy's deck over the rail onto the Gamo's entry battens so their feet stay on geometry and legs clear the rail.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "Background boarders clip their legs through Speedy's bulwark rail and float in mid-air next to the rigging with nothing under their feet (confirmed by spatialcheck.mjs).",
+      "severity": "medium",
+      "time_s": 37.8
+    },
+    {
+      "id": "r1-4",
+      "category": "story",
+      "end_s": 42,
+      "fix": "In places/along.js (shot 6), have the blackened-face sailors finish at the soot pot by 40.0 s and climb across before 40.6 s, or push the camera past them onto the doctor alone by 40.6 s.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "During 'Only the ship's doctor stayed at Speedy's wheel' (40.6-42.0 s) and the ONLY THE DOCTOR pill, two blackened-face crewmen are still standing on Speedy's deck behind the doctor.",
+      "severity": "medium",
+      "time_s": 40.6
+    },
+    {
+      "id": "r1-5",
+      "category": "acting",
+      "end_s": 44.2,
+      "fix": "Move flagtar 7 cm closer to the halyard in places/gamodeck.js at 42.6-44.2 s so the right hand makes clean contact.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "The sailor hauling down the Spanish flag stops his right hand 7 cm short of the halyard (reported by spatialcheck.mjs).",
+      "severity": "low",
+      "time_s": 43.8
+    },
+    {
+      "id": "r1-6",
+      "category": "labels",
+      "end_s": 52.4,
+      "fix": "Add the 'FAR: HIT' pill above Speedy at 51.8-52.4 s in places/reveal.js as the red aim line strikes her side before she slides close.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "The planned 'FAR: HIT' pill is missing at 52.0 s when the Gamo's red aim line hits Speedy's hull at 12 m distance.",
+      "severity": "low",
+      "time_s": 51.8
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "He steered his tiny ship straight into the side of a giant.",
+    "last_sentence_heard": "The safest place in that whole sea was right against her side.",
+    "sheet1_top_left_tile": "00:00:00.000 s1: Lord Cochrane in dark blue coat and yellow-trimmed bicorne standing behind the ship's wheel on Speedy's deck, facing camera with a frown, the tall yellow-and-black side of the Gamo with gunports and Spanish flag on the left, British red ensign and deck lantern on the right, caption 'He steered' centered low."
+  },
+  "summary": "Strong premise, pacing, and cross-section reveal, but four medium faults need fixing: clipped broadside pill in s2, missing stare reaction in s4, and floating/clipping boarders plus lingering deckhands during 'only the doctor' in s7.",
+  "verdict": "fix"
+}

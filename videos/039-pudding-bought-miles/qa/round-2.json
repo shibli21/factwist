@@ -1,0 +1,195 @@
+{
+  "video": "039-pudding-bought-miles",
+  "round": 2,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 83,
+  "attempt": 1,
+  "audio_notes": "Narration is clear, lively, and matches context.md word-for-word, ending on a rising \"And that is why\" for the loop. Suspense music stays audible under voice without fading. Jet whoosh, whip swishes, stamps, and scale chimes land cleanly (-14.3 LUFS).",
+  "flights": [
+    {
+      "enhancements": [
+        "Subtle heat-shimmer or distant palm sway in the golden yard background"
+      ],
+      "flight": "s1",
+      "note": "Strong opening hook; jet now crosses upper-right sky clearly at 2.5-3.0 s while David points up with face visible.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Gentle steam wisps rising from the coffee mug on the kitchen counter"
+      ],
+      "flight": "s2",
+      "note": "All pills clear of David's face; tapping carton and pointing up to MAY 1999 calendar read cleanly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Background shopper glancing over at David's pudding-filled cart"
+      ],
+      "flight": "s3",
+      "note": "Cup held close with clear barcode sparkle; no back-of-head turn.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Grow the background wall of pudding cases in stages behind David as he speaks 'store after store'",
+        "Add a faint garage overhead bulb flicker or dust motes in the warm doorway light"
+      ],
+      "flight": "s4",
+      "note": "David's entrance and Cindy's doubt/facepalm read well, but the background wall of cases stays full and static during 'store after store' (26.4-30.5 s).",
+      "scene_prompt": "Garage interior, continuous push from 21.98 to 30.75 s. Foreground: David walks in from back-left carrying a CHOCOLATE PUDDING case, sets it on the left stack by 23.5 s, facing three-quarters to camera. Cindy stands center-right with arms crossed ('CINDY' pill), delivering her line at 24.3-26.4 s. Middle/back: start the back wall with 2 rows of cases and grow the stack taller (adding rows/columns behind the actors or sliding cases into frame from off-screen) across 'kept buying, store after store' (26.4-29.5 s) until the full wall ('ABOUT 12,000 CUPS' pill at 29.5 s) looms behind them as Cindy sweats and facepalms. Warm garage doorway light, cardboard thud on case set-down.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Subtle kitchen clock ticking softly as May runs out"
+      ],
+      "flight": "s5",
+      "note": "Opening on MAY 1999 calendar and tilting down to David and Cindy peeling fixes the old PAN/head-top issue; faces stay visible.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a fourth stacked donation box beside the table to sell volume"
+      ],
+      "flight": "s6",
+      "note": "Widened framing keeps all three volunteers and DONATIONS sign cleanly inside frame.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Brief paper-rustle as the box is slid across the counter before the double stamp"
+      ],
+      "flight": "s7",
+      "note": "Quick 1.2 s beat, double stamp and SENT IN pill read cleanly.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Envelope flap flutter in the breeze as David holds up the statement"
+      ],
+      "flight": "s8",
+      "note": "Statement held clear of David's face; Cindy runs in on the left and cheers cleanly in frame.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Spotlight beam dust motes and a crisp metallic clink when Scale B tips toward the barcode",
+        "Subtle glint sweep across the oversized barcode on Scale B as it outweighs the bare cup"
+      ],
+      "flight": "s9",
+      "note": "Scale A and both rising 1,000 MILES tokens now read clearly, but the lateral move to Scale B triggers SLIDE,PAN and leaves Scale B's left pan and barcode strip clipped on the left edge (60.5-61.5 s).",
+      "scene_prompt": "Blue spotlight studio, continuous flight from 49.18 to 62.21 s. Start centered on brass Scale A (10 green meal cartons on left pan, 10 pudding cups in pyramid on right pan, 'PAID PER BARCODE' pill centered at 51.0 s). Push toward left pan ('10 MEALS: ABOUT $20' at 53.0 s), glide smoothly to right pan ('25¢ EACH' at 56.0 s, '10 CUPS: $2.50' at 57.0 s), then pull back centered on Scale A so both pans and both rising gold '1,000 MILES' tokens are fully in frame ('SAME 1,000 MILES' at 59.0 s) with coin chimes. For Scale B (59.8-62.2 s), stage Scale B slightly behind and right in depth so the camera pushes forward-and-right with wider framing (fov 44-46, aim centered on Scale B's pivot) rather than a fast lateral slide, landing with BOTH Scale B pans—the oversized tilted barcode label on the left pan and the bare cup on the right pan—and the 'WORTH MORE' pill completely inside the frame at 60.5-61.8 s. Scale creak on tip.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Match ambient bird chirp continuity across the hard cut into s1"
+      ],
+      "flight": "back",
+      "note": "Clean hard cut back to s1 opening pose; seamless loop into frame 0.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Add subtle rising steam wisps from the coffee mug on the kitchen counter."
+    },
+    {
+      "flight": "s3",
+      "idea": "Have the background shopper briefly glance at David's pudding-filled cart."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r2-1",
+      "category": "story",
+      "end_s": 30.5,
+      "fix": "In s4 (26.4-29.5 s), start the background pudding-case wall at half height and add/slide in additional cases behind David and Cindy during 'kept buying, store after store' so the wall visibly grows before 'ABOUT 12,000 CUPS' at 29.5 s.",
+      "flight": "s4",
+      "previous_id": "r1-5",
+      "problem": "David faces away at 22.0 s, and the wall of cases is already full and static from 26.4 to 30.5 s while 'kept buying, store after store' is spoken.",
+      "severity": "medium",
+      "time_s": 22
+    },
+    {
+      "id": "r2-2",
+      "category": "story",
+      "end_s": 61.8,
+      "fix": "In s9 (59.8-62.0 s), center the camera aim on Scale B's pivot and pull back/widen (e.g. fov 44-46, aim x -0.4 m) so Scale B's left pan and the entire barcode strip fit inside the left frame edge, and stage Scale B further back in depth so the move from Scale A is a forward push without triggering SLIDE,PAN at 60.13 s.",
+      "flight": "s9",
+      "previous_id": "r1-10",
+      "problem": "On 'Both earned the same thousand miles' (58.5-59.5 s), the left pan and its rising token are off-screen; on Scale B (60.5-61.5 s), the barcode strip is tiny and clipped at the bottom-left edge (SLIDE,PAN flagged at 59.47 s).",
+      "severity": "high",
+      "time_s": 58.5
+    }
+  ],
+  "previous": [
+    {
+      "id": "r1-1",
+      "note": "Jet now crosses upper-right sky in frame at 2.5-3.0 s and David keeps his face visible while pointing.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-2",
+      "note": "Both pills sit cleanly at top of frame above David's head and off the flyer.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-3",
+      "note": "David keeps face visible while tapping carton and turns to point up at MAY 1999 calendar at 13.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-4",
+      "note": "David stays facing three-quarters toward camera and holds the cup closer with a clear barcode sparkle.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-5",
+      "note": "David's entrance at 22.0 s is fixed, but the background wall of cases is still full and static from 26.4 to 30.5 s.",
+      "status": "still"
+    },
+    {
+      "id": "r1-6",
+      "note": "Camera now opens on MAY 1999 calendar and tilts down so both faces stay visible (no PAN flag).",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-7",
+      "note": "All three volunteers and the DONATIONS wall sign are now completely inside the frame.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-8",
+      "note": "Statement sits clear of David's face and Cindy cheers inside the left frame.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-9",
+      "note": "PAID PER BARCODE pill is centered inside the top of the frame.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-10",
+      "note": "Scale A's two rising tokens are now both in frame at 58.5-59.5 s, but on Scale B (60.5-61.5 s) the left pan and barcode strip are still clipped on the left edge and SLIDE,PAN remains flagged at 60.13 s.",
+      "status": "still"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "A man filled a van with chocolate pudding to fly for free.",
+    "last_sentence_heard": "And that is why",
+    "sheet1_top_left_tile": "Stamped '00:00:00.000 s1'; shows the red minivan's open rear hatch packed with a 4x4 stack of brown 'CHOCOLATE PUDDING' cases (plate '3TZK 81') on the left, David in a blue shirt and glasses holding a pudding cup on the right in front of the golden-lit house/garage, with caption 'A man'."
+  },
+  "summary": "Eight of ten round-1 issues are fixed and audio/narration/loop are strong, but Scale B's barcode strip is still clipped on the left edge with SLIDE,PAN flagged (s9), and the garage case wall stays static during 'store after store' (s4).",
+  "verdict": "fix"
+}

@@ -1,10 +1,39 @@
 {
   "kind": "speech",
-  "via": "openrouter",
-  "model": "google/gemini-3.8-flash-tts",
+  "model": "gemini-3.8-flash-tts",
   "voice": "Fenrir",
-  "requested_at": "2026-11-27T22:38:24.425Z",
-  "text_sha256": "85357ea99f22e89dffa04f0b094db454a266e73d6dfe630d7d9a7b5cae9a2a31",
+  "requested_at": "2026-12-01T21:25:47.364Z",
+  "request_id": "a1ab6e9d-ffc7-413f-86f0-f85c29e32878",
+  "text_sha256": "054091455765807fa4364c1e32d1e9adbaaa33eabaea0b4433d121da9b3d4207",
   "status": "complete",
-  "seconds": 72.04
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY_1",
+      "fp": "d219f2e34f2c",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY_1",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 330,
+    "candidatesTokenCount": 2099,
+    "totalTokenCount": 2429,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 330
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2099
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\039-pudding-bought-miles\\audio\\voiceover.raw.native.wav",
+  "output": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\039-pudding-bought-miles\\audio\\voiceover.raw.wav",
+  "sha256": "e74713b5097c6567c1111f4ee703db67a314d4d2321707a0a249ed19f0f56dc1"
 }

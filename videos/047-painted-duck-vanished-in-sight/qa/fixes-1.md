@@ -1,0 +1,12 @@
+# Fixes after review round 1 (047)
+
+- r1-1: Thayer turned to face more toward the camera (yaw -0.95 to -0.62); while he paints he looks at the canvas's front edge, not into it, so his face stays three-quarter; the look-to-camera turns last 1.6 s and 1.4 s (slower, no smear).
+- r1-2: Thayer moved 0.1 m right (x -0.55 to -0.45) and the push's aim moved 0.07 m left, so his face clears the left edge during the push to the bird.
+- r1-3: a new camera point at "bellies" (+0.4 s) at 0.38 m height, duck-eye level along the row; the two WHITE BELLY pills now sit apart (one 0.45 m left of the 2nd decoy at 0.5 m, one 0.5 m right of the 4th at 0.78 m).
+- r1-4: the peacock canvas now leans on a low 0.18 m crate, moved 0.35 m left of Thayer, so his body shows beside it; from "pink" he turns to us (not into the canvas) and keeps glancing at us while he paints the red sky; the flamingo part is framed wider (fov 42 to 44) with him whole at the right of the canvas, no edge clipping.
+- r1-5: THEODORE ROOSEVELT now ends at 32.10 s, FORMER PRESIDENT starts at 32.32 s.
+- r1-6: the 1911 part is now a wider two-shot (fov 42 to 44) aimed between his head and the page stack: Roosevelt's whole head stays in frame above the growing stack instead of being cut in the corner.
+- r1-7: Cott restaged: the bin stands in view beside the desk's left end; he holds the flamingo plate chest-high in his right hand from the start and drops it into the bin on "threw out"; the wooden duck rests on the desk at his left from 39.9 s, he picks it up and sets it on the book on "kept the duck". The microscope moved to the desk's right so nothing hides the plate.
+- r1-8: the final push stops 0.6 m further back with a wider lens (fov 40 to 43): the whole duck, head to tail, stays in frame as it goes flat; the reveal duck no longer casts a shadow on the slab (its own top-and-belly shading comes from the light, not a shadow map), so nothing of it is left when it melts.
+- r1-9: the hook (and so the loop shot, which copies it) pulled back and widened (fov 33 to 40): Thayer's head and the whole duck both have margin.
+- Rebuilt to the scene prompts (round 1, all flights scored 3 or 4): s1 a low mud mound behind the duck in its vanished colour; s4 the expert and Thayer start walking in 0.3 to 0.4 s earlier (no empty-mud lull); s6 and s7 aimed lower so the faces sit above the caption zone. Skipped: dust motes, swaying ferns, paint glints (small, no kit support; noted as ideas).

@@ -1,112 +1,131 @@
 # Why Fining Late Parents Made Them Later
 
-Factwist video 043. Format: the hidden system (an incentive that backfired). Hook formula: the paradox ("Six day-care centres started fining late parents, and more parents came late."). 206 words (`voiceover.txt`, locked, approved). Narration: the locked Fenrir style (preset `fenrir`), one request, **not made yet**. Title is 39 characters.
+Factwist video 043. Format: the hidden system (an incentive that backfired). Hook formula: the paradox. 223 words (`voiceover.txt`, locked; approved by the user on 2026-12-03 after a review with the skill `writing-shorts-scripts`). Narration: ElevenLabs Bright (preset `el_bright`), one request, 60.51 s at 222 wpm. The video **loops**: 60.6 s, 1,818 frames, `"loop": true`. Title is 39 characters.
 
-**All times in this file and in `timing.json` are estimates** (phase 1 of the builder brief): 206 words at 218 words a minute from 0.0 s (`words.estimated.json`), so about 57.25 s of speech and `frames` = 1732 (57.73 s). Phase 2 puts the real word times from `sentence_times.json` into `W` and `CUT` (the key names are tied to words), keeps the `frames` that `narrate.py` sets, and re-checks every beat. The places use no hard-coded times: every time is `W.x`, `CUT.x` or a small offset from one. Two time-dependent things to recheck in phase 2: the room's fast clock in flight 5 (minutes run from `CUT.s5`) and the reveal's balance, whose swing is worked out on a grid from `CUT.s10` to `CUT.end`.
+Status: built, rendered and checked (see `youtube.md` and `qa/report.md`).
 
-Status: phase 1 (picture built on estimated times, no sound yet, no thumbnail).
+**Promise:** why a fine for late pickup made parents later, and kept them late after it was dropped.
+**Payoff (the researchers' best guess, hedged):** the fine turned a teacher's favour into a service with a price, so parents bought it. When the fine went, the favour didn't come back; the service just became free.
 
-## Beats (estimated times)
+## Beats (real times)
 
 | Beat | Time (s) | Line | Flight |
 |---|---|---|---|
-| Hook | 0.00 to 3.27 | Six day-care centres started fining late parents, and more parents came late. | 1 playroom: the notice, a late parent hurries in, the clock at 4:21 |
-| Setup | 3.27 to 7.68 | You see, in 1998, day-care centres in Haifa, Israel, had a problem. They closed at four. | 2 street: Haifa on its hill, down to the day-care door, OPEN 7:30 - 16:00 |
-| Stakes | 7.68 to 10.98 | If a parent arrived late, someone had to stay with the child. | 3 playroom, 4:12, no notice: the teacher waits with a child |
-| The test | 10.98 to 18.14 | Economists Uri Gneezy and Aldo Rustichini wanted to see what happened if that came with a fine. In six centres the researchers put up a notice. | 4 office: the two at a model of ten centres; six raise a FINE flag |
-| Mockery (doubter) | 18.14 to 27.77 | Come after ten past four, pay ten shekels. A manager could have looked at that and said, nobody likes a fine. That ought to get people through the door earlier. Instead, more parents came late. | 5 playroom: the notice's terms, the manager's smug line, then two parents come in late |
-| Escalation | 27.77 to 31.35 | In four comparable centres with no fine, pickups didn't shift the same way. | 6 office: the tally board fills; red climbs, blue stays flat |
-| False relief | 31.35 to 37.40 | Three months later, the fines came down. You could almost hear the manager say, surely things will go back to normal now. | 7 playroom (flash): the manager takes the notice down, on schedule, and hopes |
-| Twist | 37.40 to 42.36 | The researchers kept counting for another four weeks. The sign was gone, but the results still looked different. | 8 office: four more weeks of bars; the red stays high |
-| Payoff | 42.36 to 46.48 | For the rest of the study, late pickups stayed high. The teacher was still waiting. | 9 street: parents still hurry in late; through the window the teacher waits with a child |
-| Mechanism reveal | 46.48 to 55.60 | Here is what may have happened. Staying late used to feel like doing someone a favour. Put a price on the extra time, and a parent might feel they're paying for a service. | 10 reveal (flash): a balance; a heart (the favour) outweighs the late minutes; swapped for a 10-shekel tag, the late side drops |
-| Last line | 55.60 to 57.25 | The fine looked like a price. | 10 reveal: pull back, FINE = PRICE? |
+| Hook | 0.00 to 4.18 | Six day-care centres started fining late parents. So more parents came late. | 1 playroom: close on the notice, straight back to the wide as the door bangs open at 4:21 and a parent hurries in |
+| Setup | 4.18 to 8.62 | You see, in 1998, ten day-care centres in Haifa, Israel, closed at four. | 2 street: one push from across the road, the hill of flats behind, in to the door, OPEN 7:30 - 16:00 |
+| Stakes | 8.62 to 11.36 | When a parent ran late, a teacher had to wait with the child. | 3 playroom, 4:12, no notice: the teacher waits at the little table with a child |
+| The test | 11.36 to 17.08 | Economists Uri Gneezy and Aldo Rustichini wanted to test a fix. In six centres, a notice went up. | 4 office: the two at a model of ten centres; six raise a FINE flag |
+| Mockery (doubter) | 17.08 to 26.45 | Come after ten past four, pay ten shekels. The manager tapped the notice. "Nobody likes paying a fine. They'll be here on time." But the clock passed ten past four, and the door kept banging open. | 5 playroom: the notice's terms, her tap and her line, back to the wide: the minutes run past 4:10, the door bangs open twice |
+| Escalation | 26.45 to 31.99 | Late pickups climbed for three or four weeks, then stayed up. In the centres with no fine, nothing much changed. | 6 office: the board, both rows; red climbs and stays up, blue stays flat |
+| False relief, re-hook | 31.99 to 38.39 | Three months later, the fine was dropped, as planned. The manager smiled at the empty board. "Now things go back to normal." They didn't. | 7 playroom (flash): she takes the notice down, smiles, says her line; on "didn't" the door bangs open |
+| Twist | 38.39 to 43.09 | The researchers counted four more weeks. Late pickups stayed higher than in the centres with no fine. | 8 office: close on weeks 17 to 20, back to both rows |
+| Mechanism reveal | 43.09 to 57.95 | Here's the researchers' best guess. Before the fine, a teacher staying late was a favour. Parents felt they shouldn't take advantage of her patience. The fine turned that favour into a service with a price. You can buy a service as often as you like. When the fine went, the favour didn't come back. The service just became free. | 9 reveal: a balance; a heart (the favour) outweighs the late minutes; it is lifted away and a 10-shekel tag comes down, too light; the tag is lifted off, nothing comes back |
+| Seam line | 57.95 to 60.6 | So what happens when you put a price on a favour? | loop: back to the notice, flying into frame 0 |
+
+## Seam
+
+- **Seam line:** "So what happens when you put a price on a favour?" → (loop) → "Six day-care centres started fining late parents. So more parents came late." A question and its answer; the payoff is complete at "The service just became free."
+- **Frame seam:** frame 0 is the fine notice close up on the cork board (A FINE FOR LATE PICKUP, 10 NIS). The last line cuts back to it, a little closer, and the camera eases back into frame 0's pose (`loopBack`); the playroom plays at `t - 60.6`, its state just before frame 0 (door shut, notice up, 4:20). `loopcheck.mjs`: picture PASS (mean difference 0.02), voice PASS (starts 0.01 s, ends 0.11 s before the end).
+- **Not used from the draft:** the "one changed detail" (an empty board in the last frame). Frame 0 is a close-up of the notice, so an empty board would pop at the join.
+- **Sound seam:** the music holds -24 dB at both ends; the playroom bed and the clock's tick run under the closing shot as under the opening, the tick timed in the place's own clock.
 
 ## Rulebook check
 
-- Hook: a paradox in the first sentence, first word at 0.0 s, no intro. "You see," opens the setup at about 3.3 s; the stakes (a teacher kept waiting) by 11 s.
-- Mockery: the manager's dramatised line, 20.4 to 26.4 s; the disaster ("Instead, more parents came late") at 26.4 s, earlier than the usual 45 s because the story has two turns: the fine backfires, then its removal does not undo it (37 to 46 s).
-- Mechanism reveal in the last fifth (from 46.5 s of 57.7): an in-world balance scale with moving parts, labelled as one possible reason.
-- Last line: 6 words, ends about 0.5 s before the video does. No outro, no call to action.
-- 206 words (target 210 to 230: a little short); about 57.7 s (target 55 to 70) at the estimated pace. A real Fenrir take (often about 230 wpm) may land near 54 s.
-- 10 place visits (target 6 to 10), 9 joins (target 8 to 12): whip, whip, whip, whip, whip, flash, whip, whip, flash. Same place twice never back to back.
-- Title: "Why Fining Late Parents Made Them Later", 39 characters ("Why [Perfect Thing] Doesn't Work" family).
+- Hook: a paradox in two sentences (12 words), first word at 0.0 s. "You see," opens the setup at 4.3 s; the stakes by 11 s.
+- Mockery: the manager's committed line, 20.8 to 23.0 s; the first disaster (the door kept banging open) at 25 s; the second turn ("They didn't") at 37.9 s.
+- Re-hook: "Three months later ... They didn't." runs 53% to 63% of the length.
+- Mechanism reveal from 43.1 s (71%), an in-world balance scale with moving parts, labelled ONE POSSIBLE REASON and A FREE SERVICE? (the authors hedge it).
+- 223 words (target 210 to 230); 60.6 s (target 55 to 70); 222 wpm.
+- 10 place visits (target 6 to 10), 9 joins: whip, cut, whip, cut, cut, flash, cut, cut, cut. One white flash (the jump of three months).
+- `flightcheck.mjs`: no shot flagged. `spatialcheck.mjs`: no findings.
+
+## Script review (skill `writing-shorts-scripts`, 2026-12-03)
+
+The 230-word draft passed 19 of 22 checks. Four lines were changed and the user approved the 223-word version:
+
+| Check | Line | Change |
+|---|---|---|
+| L3 repeat | "The notice was gone. The lateness wasn't." | cut: it said again what the two lines before it said (also removed an eleventh place visit) |
+| L2 hard to say | "A service, you buy as much as you like." | "You can buy a service as often as you like." |
+| L2 can be misheard | "the fine came down" (sounds like it got smaller) | "the fine was dropped" |
+| L2 too many fours | "In the four centres with no fine" | "In the centres with no fine" |
+
+Hook alternates for A/B testing: "If you fine parents for picking up late, they come even later." and "A ten-shekel fine made parents later. Scrapping it didn't help."
 
 ## Fact map
 
-Checked 2026-11-27 (see `facts.md`: the original paper read in full).
+Checked 2026-11-27 and 2026-11-29 (see `facts.md`: the original paper read in full). Source for every row: Gneezy & Rustichini, "A Fine Is a Price", *Journal of Legal Studies* 29 (2000) 1-17 ([PDF, Rady School](https://rady.ucsd.edu/_files/faculty-research/uri-gneezy/fine.pdf); [University of Zurich copy](https://ius.uzh.ch/dam/jcr:b7ac977e-aa63-4bd0-bdc1-de508325fb8e/Gneezy_%20Uri%20and%20Aldo%20Rustichini_%20A%20Fine%20is%20a%20Price.pdf); [RePEc record](https://ideas.repec.org/a/ucp/jlstud/v29y2000i1p1-17.html)).
 
-| Claim in the script | Status | Sources |
+| Claim in the script | Status | Where in the paper |
 |---|---|---|
-| 1998, day-care centres in Haifa, Israel | confirmed | [Gneezy & Rustichini, "A Fine Is a Price", J. Legal Studies 29 (2000) 1-17, PDF](https://rady.ucsd.edu/_files/faculty-research/uri-gneezy/fine.pdf), sec. II.A ("10 private day-care centers in the city of Haifa from January to June 1998"); [RePEc / IDEAS record](https://ideas.repec.org/a/ucp/jlstud/v29y2000i1p1-17.html) |
-| They closed at four | confirmed | Paper II.A: open "between 0730 and 1600" |
-| If a parent arrived late, someone had to stay with the child | confirmed | Paper II.A: "one of the teachers had to wait with the children concerned. Teachers would rotate in this task" |
-| Economists Uri Gneezy and Aldo Rustichini | confirmed | Paper title page; [Wikipedia, Uri Gneezy](https://en.wikipedia.org/wiki/Uri_Gneezy) |
-| Six centres got a notice; four had no fine | confirmed | Paper II.B: a fine "in six of the 10 day-care centers, which had been selected randomly", announced "with a note posted on the bulletin board" |
-| Come after ten past four, pay ten shekels | confirmed | Paper II.B ("NIS 10 for a delay of 10 minutes or more"); Appendix A notice (after 16:10) |
-| Instead, more parents came late | confirmed | Paper III: late arrivals "increased steadily in the first 3-4 weeks", settling "almost twice as large as the initial one" |
-| Four comparable centres with no fine didn't shift the same way | confirmed | Paper II.A and III ("In the control group no noticeable change took place"); App. B |
-| Three months later, the fines came down | confirmed | Paper II.B: removed "at the beginning of the seventeenth week ... with no explanation", as planned (weeks 5 to 16, plus a holiday week) |
-| The researchers kept counting for another four weeks | confirmed | Paper Table 2 (weeks 17 to 20); IV.D |
-| The sign was gone; late pickups stayed high for the rest of the study | confirmed | Abstract ("After the fine was removed no reduction occurred"); Fact 2 |
-| A favour became a paid service ("may have happened") | confirmed as the authors' interpretation | Paper IV.D: a "generous, nonmarket activity" that now "has a price"; "A fine is a price". Other explanations in IV.A to C |
+| 1998, ten day-care centres in Haifa, Israel | confirmed | II.A: "10 private day-care centers in the city of Haifa from January to June 1998" |
+| closed at four | confirmed | II.A: open "between 0730 and 1600" |
+| a teacher had to wait with the child | confirmed | II.A: "one of the teachers had to wait with the children concerned" |
+| Economists Uri Gneezy and Aldo Rustichini | confirmed | title page |
+| In six centres, a notice went up | confirmed | II.B: a fine "in six of the 10 day-care centers, which had been selected randomly", announced "with a note posted on the bulletin board" |
+| Come after ten past four, pay ten shekels | confirmed | II.B ("NIS 10 for a delay of 10 minutes or more"); Appendix A (after 16:10) |
+| Late pickups climbed for three or four weeks, then stayed up | confirmed | III: an increase "in the first 3-4 weeks", then a plateau |
+| In the centres with no fine, nothing much changed | confirmed | III: "In the control group no noticeable change took place" |
+| Three months later, the fine was dropped, as planned | confirmed | II.B: removed "at the beginning of the seventeenth week ... with no explanation", by design (weeks 5 to 16, plus a holiday week) |
+| The researchers counted four more weeks | confirmed | Table 2 (weeks 17 to 20) |
+| Late pickups stayed higher than in the centres with no fine | confirmed | Fact 2: the treatment group "remained higher" than the control group |
+| a favour; parents shouldn't take advantage of her patience | the authors' reading | IV.D: "the teacher is just a nice and generous person. I should not take advantage of her patience." |
+| a service with a price; buy it as often as you like | the authors' reading | IV.D: "this activity has a price (which is called a 'fine'). Therefore, I can buy this service as much as needed." |
+| the favour didn't come back; the service became free | the authors' reading, hedged | IV.D: "Perhaps a third social norm is needed: 'Once a commodity, always a commodity.'" The script says "the researchers' best guess" |
 
 ## Left out on purpose
 
-- **"Almost doubled".** No multiplier on screen. The tally board's bars follow the shape of the paper's Figure 1 (a rise over weeks 5 to 8, then a plateau) with no numbers on their axis.
-- **The other explanations** (information about the worst outcome, multiple equilibria). The reveal says ONE POSSIBLE REASON and ends on FINE = PRICE? with a question mark.
-- **Per-child fine, monthly billing, the NIS 1,400 fee, the book coupons, the two centres dropped for incomplete records.**
-- **The holiday break** after week 14: it is why the script says "three months later" and the picture says 3 MONTHS LATER, never a week number for the removal.
-- **Month names.** The office calendar says only 1998 / JAN-JUN (the study's span); the playroom calendar says 1998 / HAIFA.
+- **"Almost doubled".** No multiplier in the words or on screen. The board's bars follow the shape of the paper's Figure 1 with no numbers on their axis.
+- **The other explanations** (information about the worst outcome, multiple equilibria). The reveal says ONE POSSIBLE REASON and ends on A FREE SERVICE? with a question mark.
+- **Per-child fines, monthly billing, the NIS 1,400 fee, the book coupons, the two centres dropped for incomplete records, the holiday week, week numbers for the removal.**
 
 ## Wording to watch
 
-- "the researchers put up a notice": the notice in the picture is signed THE MANAGER (Appendix A), and nobody is shown pinning it up. The researchers are shown deciding it on their model (six houses raise a FINE flag); the board in the playroom already carries it when we next see it.
-- The manager's lines are dramatised; the real managers knew of the study. She is never shown reacting to the results by removing the fine: in flight 7 she takes it down calmly under 3 MONTHS LATER and FINE ENDS, AS PLANNED.
-- "more parents came late" counts late arrivals per week, not distinct parents: the pills say MORE LATE PICKUPS and MORE PARENTS LATE with no number, and the board's title is LATE PICKUPS EACH WEEK.
-- "The teacher was still waiting": teachers waited in rotation and got none of the fine money; she is shown waiting, calm, with a happy child. The children are always safe and playing.
-- "Here is what may have happened": the reveal's first pill is ONE POSSIBLE REASON; the service pill is PAYING FOR A SERVICE? and the last FINE = PRICE?, both with question marks. The balance is a model, not a measurement.
-- The notice says 10 NIS (the paper's notation); the pills say 10 SHEKELS (the script's word). The ₪ sign is never used (the fonts may not carry it).
-- The day-care, the economists' office and the street are our own invention (no real centre, campus or address is shown). The people are stick figures, not likenesses.
+- The manager and both her lines are dramatised; the real managers knew of the study. She takes the notice down calmly under FINE ENDS, AS PLANNED, never because it failed.
+- "The manager tapped the notice": the notice was signed by the manager (Appendix A). Nobody is shown pinning it up.
+- "the door kept banging open" and "more parents came late" mean more late pickups per week, not a count of different parents: the pills say MORE LATE PICKUPS and STILL LATE with no number.
+- "Parents felt...": the paper says parents *may have* thought this. "Here's the researchers' best guess" covers it; do not cut that line.
+- The notice says 10 NIS (the paper's notation); the pills say 10 SHEKELS (the script's word).
+- "centres", "favour": British spellings in the captions.
+- The day-care, the economists' office and the street are our own invention. The people are stick figures, not likenesses.
 
 ## Places (cards)
 
-### Place: the playroom (flights 1, 3, 5, 7) — `places/room.js`
-- **Purpose:** the hook, the problem (a teacher waits), the notice and the doubter's line, the late arrivals, the planned removal.
-- **Hero prop:** the red schoolhouse clock (`schoolClock` in `props.js`): an octagon lacquered case, a brass bezel ring, a glass dome, a numbered face with minute ticks, hour, minute and second hands, a brass centre cap, a crown with a finial, a long case with brass rails, a window and a swinging brass pendulum, eight brass screws and a key hole. Each flight shows its own time: 4:21, 4:12, a fast run from 4:03 to 4:22, then 4:02. Beside it the cork board (framed cork, a menu, a photo, drawings, coloured pins) where the notice (red NOTICE band, A FINE FOR LATE PICKUP, 10 NIS, AFTER 16:10, THE MANAGER, a signature) hangs.
-- **People:** the teacher (green dress, mustard cardigan, bun); kid A (red top, tuft); kid B (yellow dress) kneels at the toy train in every flight; the manager (navy suit, red tie, grey bun, glasses); parent A (grey suit) and parent B (orange top). Flight 1: parent A hurries in through the door from the hall, waves; the teacher glances at the clock then at him. Flight 3: the teacher sits on a kid's chair at the little table, looks up at the clock on "late", then back to kid A, happy, on "stay"; kid A builds and nods. Flight 5: the manager reads the notice, taps it on "looked", smug on "said", hands on hips and talks on "nobody likes a fine", points at the door on "door"; on "Instead" parent B then parent A hurry in from the hall; she gasps. Flight 7: she steps to the board, takes the notice down on "fines" (it goes into her hand), turns to us happy and talks on "surely", nods on "normal".
-- **Flight:** 1: close on the notice, back and round to the door and the clock. 3: down from the clock to the teacher and child at the table. 5: close on the notice's terms, back to the manager, left to the door. 7: from the clock and calendar over to the manager at the board.
-- **Dressing:** the door and a lit hall with coats; a window on Haifa; cubbies with name tags, bags and coats on brass hooks; a toy box; an easel with a child's painting; a picture-book case; framed children's drawings; two alphabet friezes; two strings of bunting; a 1998 calendar; a rug; the yellow table with blocks, crayons and paper; three kid's chairs; the toy train; two balls; a rocking horse; two bean bags; two plants; a waste bin.
-- **Light:** `ROOM`, a warm room light from the camera side.
-- **Labels:** FINE: 10 SHEKELS ("fining"), MORE LATE PICKUPS ("more"), A PARENT IS LATE ("parent"), A TEACHER STAYS ("stay"), AFTER 4:10 ("ten past"), 10 SHEKELS ("shekels"), MORE PARENTS LATE ("more", flight 5), 3 MONTHS LATER (start of flight 7), FINE ENDS, AS PLANNED ("down").
+### The playroom (flights 1, 3, 5, 7 and the loop): `places/room.js`
+- **Purpose:** the hook, the problem, the notice and the doubter's line, the late arrivals, the planned removal, the loop.
+- **Staged for the tall frame:** the door (hinged, shut until it bangs open into the room), the cork board with the notice and the schoolhouse clock sit side by side in 3.2 m of wall, so one pull-back from the notice holds all three (the wide: 7.4 m back, fov 46).
+- **Hero prop:** the red schoolhouse clock (`schoolClock`): each flight shows its own time: 4:21, 4:12, 4:05 then the minutes running past 4:10 to 4:20, then 4:17.
+- **People:** the teacher and kid A wait under the clock (flight 1) or at the little table (flight 3); the manager stands beside the board turned to the lens (she presents the notice; a head turned to the wall reads as its back); parents A and B wait out of sight in the hall and hurry in when the door bangs open (2.7 s, 25.1 s, 25.8 s, 37.8 s).
+- **Flights:** 1: close on the notice, straight back to the wide. 3: a slow push on the clock over the table. 5: the notice's terms, back to her tap and her line, back to the wide. 7: in on her taking the notice down, back to the wide on "They didn't". Loop: from a little closer than frame 0 back into its pose.
+- **Labels:** FINE: 10 SHEKELS, MORE LATE PICKUPS, A PARENT IS LATE, A TEACHER WAITS, AFTER 4:10, 10 SHEKELS, PAST 4:10, MORE LATE PICKUPS, 3 MONTHS LATER, FINE ENDS, AS PLANNED, STILL LATE.
 
-### Place: the street in Haifa (flights 2, 9) — `places/street.js`
-- **Purpose:** where and when, the opening hours; then the payoff: lateness stayed, the teacher still waits.
-- **Hero prop:** the day-care (`dayCare` in `props.js`): pale rusticated stone, a flat roof with a railing, a water heater and tank, a blue panelled door with a window, brass knob and the OPEN 7:30 - 16:00 sign, a red canopy on rods, a step, a painted DAY-CARE sign with a sun, a small blue clock over the door, two windows with white frames and green louvred shutters, a flower box, children's drawings in the big window.
-- **People:** flight 2: a mother (purple dress) and her child walk off along the pavement before four. Flight 9: parent A hurries in from the left, parent B from the right, they meet at the door and look at each other on "high"; inside the big window the teacher sits at a little table and looks at kid A at the window, then at us on "teacher", nods on "waiting"; kid A looks at her, then out at us.
-- **Flight:** 2: from high over the drop to the bay, looking up the hill of blocks of flats, down and round to the door. 9: along the pavement ahead of parent A, past the door, in to the big window.
-- **Dressing:** blocks of flats in pastel stone climbing the hill, trees and cypresses, the Carmel ridge, rooftops of the next street down, the bay; the road with lane marks, kerbs, pavements; a fenced yard with a slide and a sandpit; palms; bushes; a low wall; a bench; two bins; a bus stop; lamp posts; three parked cars; the railing across the road. Inside: cubbies, a clock, bunting, drawings, a table with blocks, two lamps.
-- **Light:** `MOOD.GOLDEN`, sun turned to the camera side (lower for flight 9).
-- **Labels:** 1998 ("1998"), HAIFA, ISRAEL ("Haifa"), CLOSES AT 4:00 ("closed"), STILL LATE ("late", flight 9), STILL WAITING ("waiting").
+### The street in Haifa (flight 2): `places/street.js`
+- **Purpose:** where and when, the opening hours.
+- **Hero prop:** the day-care (`dayCare`): pale stone, a blue door with the OPEN 7:30 - 16:00 sign, a red canopy, a small clock over the door.
+- **People:** a mother and her child walk off along the pavement before four; inside the window the teacher sits with a child.
+- **Flight:** one straight push from 24 m across the road in to the door.
+- **Labels:** 1998, HAIFA, ISRAEL, CLOSES AT 4:00.
 
-### Place: the economists' office (flights 4, 6, 8) — `places/office.js`
+### The economists' office (flights 4, 6, 8): `places/office.js`
 - **Purpose:** who ran the test, the fined and unfined centres, the result before and after the fine was removed.
-- **Hero props:** the model (`townModel`): a wooden board with a green hillside, the bay, two roads, ten little day-care houses (walls, roofs, doors, windows), six with red roofs that raise a red FINE flag on a pole, four with blue roofs, cypress trees. The tally board (`tallyBoard`): a framed board titled LATE PICKUPS EACH WEEK with two charts (6 CENTRES WITH THE FINE in red, 4 CENTRES, NO FINE in blue), axes, week numbers 1 to 20, a shaded FINE ON zone and a grey FINE GONE zone, glossy bars that grow from their base, brass pins, a ledge with markers.
-- **People:** Uri Gneezy (blue shirt, glasses, short dark hair) and Aldo Rustichini (brown suit, green tie, moustache) behind the model table: each looks at us on his name; Rustichini looks at the model on "see"; Gneezy points at it, then reaches over as six flags rise on "six"; Rustichini nods on "notice". Flight 6: at the board, Rustichini points at the flat blue row on "comparable" and looks at us, smug, on "shift". Flight 8: he points at the four new weeks as they grow and turns to us, surprised, on "still"; Gneezy nods on "gone".
-- **Flight:** 4: from the two over the model, down as the flags rise. 6: wide on the board as weeks 1 to 16 fill, in to the blue row and Rustichini. 8: close on the new weeks 17 to 20, down to the blue row, back for the verdict.
-- **Dressing:** a desk with a beige 1990s computer, a telephone and papers; a swivel chair; a window on Haifa; a bookcase; two filing cabinets with a globe; a wall clock; a 1998 JAN-JUN calendar; a framed graph; a coat stand; a plant; a waste bin; a rug; a side chair; a cup and papers on the model table.
-- **Light:** `OFFICE`, a bright cool room light.
-- **Labels:** URI GNEEZY ("Uri"), ALDO RUSTICHINI ("Aldo"), WHAT IF IT COST A FINE? ("see"), 6 CENTRES: A FINE ("six"), NO SUCH RISE with a tick ("shift"), +4 WEEKS ("another"), FINE GONE ("gone"), STILL HIGHER ("still").
+- **Hero props:** the model of ten day-care houses (six raise a FINE flag) and the tally board (LATE PICKUPS EACH WEEK, a red row over a blue row, 20 weeks).
+- **Flights:** 4: a push down over the model as the flags rise. 6: both rows stacked high in the tall frame (captions run below them): in as weeks 5 to 8 climb and 9 to 16 stay up, back a little to take in Rustichini pointing at the flat blue row. 8: close on weeks 17 to 20 of both rows, back to the same wide.
+- **Labels:** URI GNEEZY, ALDO RUSTICHINI, TESTING A FIX, 6 OF 10 CENTRES: A FINE, 3 TO 4 WEEKS UP, STAYED UP, NO SUCH RISE, +4 WEEKS, FINE GONE, STILL HIGHER.
 
-### Place: the reveal (flight 10) — `places/reveal.js`
+### The reveal (flight 9): `places/reveal.js`
 - **Purpose:** the mechanism, as the authors' reading and no more.
-- **Hero prop:** a giant balance scale (`balanceScale`): a navy plinth with a brass ring and four brass feet, a brass column with collars, a red beam with brass end balls, a brass pivot and rivets, a pointer over a ticked dial, brass pans on steel rods. Left pan: a red twin-bell alarm clock (its hands spinning, rattling now and then): staying late. A glossy pink heart with a brass ring (the favour) comes down on a cable onto the right pan on "feel" and the beam swings over (damped, worked out once at build time); on "put" the heart is lifted away and a gold price tag, 10 SHEKELS, comes down instead: too light, the late side drops. Behind, a giant schoolhouse clock, its hands running.
-- **People:** a parent (grey suit) by the left pan: thinks, looks worried at the heart (a flinch on "feel"), then calm at the tag, shrugs and smirks on "paying". The teacher sits on a bench with kid A by the right pan: happy at the heart, deadpan at the parent after the swap.
-- **Flight:** wide on clock and scale, left to the parent and the alarm clock, right to the heart and the teacher, back to see the beam swing, left to the parent's shrug, out wide for the last line.
-- **Dressing:** a glossy grid floor, a round dais with a brass rim, a lilac cyclorama with glowing light posts, the bench with a cushion.
-- **Light:** `STAGE`, a lilac showroom with a warm key.
-- **Labels:** ONE POSSIBLE REASON ("here"), STAYING LATE ("staying"), A FAVOUR ("favour"), A PRICE ("price"), PAYING FOR A SERVICE? ("paying"), FINE = PRICE? ("fine", last line).
+- **Staged for the tall frame:** the balance scale stands on a tall drum, its pans above; the people stand below and a little behind the pans; the captions run in the gap between them.
+- **Hero prop:** the balance (`balanceScale`). Left pan: a red alarm clock, the minutes late. Right pan, three states: the heart (a favour) outweighs them; the heart is lifted away and a 10 SHEKELS tag comes down, too light, the late side drops; the tag is lifted off, nothing comes back, the late side drops all the way. The swing is worked out once at build time.
+- **People:** a parent under the late pan (hesitates and shakes his head on "shouldn't", shrugs on "buy"); the teacher and kid A on a bench under the other.
+- **Flight:** one slow push, no slides.
+- **Labels:** ONE POSSIBLE REASON, STAYING LATE, A FAVOUR, A PRICE, PAYING FOR A SERVICE?, NO FAVOUR, A FREE SERVICE?.
+- **In the air on purpose:** the heart and the tag hang on cables (`floats`).
+
+## Fixed while building (2026-12-03)
+
+- `props.js` `setTilt`: the pans moved opposite to the beam's ends (the heavy side's pan rose). Corrected; the reveal's own `panTop` follows it.
+- The notice's pin sat on the T of NOTICE; it now has a pin at each top corner.
 
 ## Kit additions
 
-None. Every prop is in this video's own `props.js` (the schoolhouse clock, notice, cork board, children's furniture and toys, the day-care, the town model, the tally board, the balance scale, alarm clock, heart and price tag).
+None. Every prop is in this video's own `props.js`.

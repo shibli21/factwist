@@ -1,0 +1,144 @@
+{
+  "video": "039-pudding-bought-miles",
+  "round": 3,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 150,
+  "attempt": 1,
+  "audio_notes": "Lively, crisp Fenrir narration matches exact script with no mispronunciations or clipping. Suspense music bed sits cleanly under voice throughout and holds without fading for the loop. Whip swishes and post office stamp SFX are well balanced at -14.3 LUFS.",
+  "flights": [
+    {
+      "enhancements": [],
+      "flight": "s1",
+      "note": "Clean opening hook, crisp pudding-packed van, well-timed cup lift and jet flyover.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s2",
+      "note": "Smooth kitchen push covering flyer, frozen meal barcode tap, and May calendar reveal.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [],
+      "flight": "s3",
+      "note": "Clear discount store aisle, barcode highlight on cup, and drop into cart.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Side-wall stacks of pudding cases revealed as the camera pulls/pushes through a deeper garage on 'store after store'",
+        "A dolly or hand-truck loaded with extra cases parked beside the garage door",
+        "Warm overhead garage bulb cast with subtle dust motes in the beam",
+        "Cardboard thud SFX as David sets the case down at 23.0 s"
+      ],
+      "flight": "s4",
+      "note": "r2-1 remains unfixed: David turns away at 23.0 s and the case wall is already full and static during 'kept buying, store after store' (26.4-30.5 s).",
+      "scene_prompt": "One continuous 8.77 s push/pull flight in a warm-lit suburban garage (21.98-30.75 s). Start medium-tight on the left as David walks in carrying a brown CHOCOLATE PUDDING case, angled 45 degrees toward camera so his face stays visible as he sets it onto a waist-high stack of cases at 23.0 s (soft cardboard thud SFX). Foreground: concrete garage floor and a parked hand-truck with two cases. Middle: David on the left, Cindy on the right with arms crossed, looking skeptical; on 'David, we are never getting those miles' (24.26-26.36 s), Cindy's lips move and she shakes her head (CINDY pill). Back: deeper garage shelves and side walls lined with pre-built pudding case stacks. From 26.4 to 30.0 s on 'kept buying, store after store, until he had about twelve thousand cups', the camera glides back and widens to reveal tall rows of cases lining both side walls behind them while David shrugs cheerfully and Cindy sweats and facepalms at 29.0 s, landing on ABOUT 12,000 CUPS pill at 29.5 s before the white flash at 30.75 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Animate red X marks ticking onto days 27-30 of the wall calendar on 'May was running out'",
+        "Adjust Cindy's peeling hand target closer to the center cup pile to eliminate the 12 cm reach gap",
+        "Soft paper-rip and peel SFX synced to the barcode strips arcing onto the center pile"
+      ],
+      "flight": "s5",
+      "note": "Strong evening kitchen mood and clear peeling action, with minor hand-reach gap and static calendar on 'May was running out'.",
+      "scene_prompt": "One continuous 8.38 s push in the evening kitchen (30.75-39.13 s), lit by warm pendant lamps against a dark blue palm-tree window. Foreground/middle: kitchen island covered in pudding cups, a growing pile of peeled barcode strips in the center, and the flyer on the right. Cindy (left) and David (right) sit facing camera, each within 0.45 m of the center cups so their hands cleanly grasp and peel cups on 'peeled most of them by hand' (36.08 s, BY HAND pill, soft paper-peel SFX). Back: MAY 1999 wall calendar with days 1-26 crossed in red X's; as 'But May was running out' lands at 38.0 s, red X's tick across days 27-30 while sweat drops appear on both faces (MAY IS RUNNING OUT pill) before the whip pan at 39.13 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s6",
+      "note": "Clear charity hall staging, David sets down the case and three volunteers peel happily.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Extend the post office hold by 0.2-0.3 s if pacing allows, and keep David's eyes open facing 3/4 toward the counter",
+        "Crisp rubber-stamp thud SFX on the first stamp impact at 43.4 s"
+      ],
+      "flight": "s7",
+      "note": "Reads clearly as mailing the barcodes, though very brief (1.16 s) with David blinking near the right edge.",
+      "scene_prompt": "One continuous 1.16 s push at the post office counter (43.05-44.21 s). Foreground: wooden counter with a white mail tub of envelopes. Middle: uniformed postal clerk on the left stamping the tub twice (crisp stamp thud SFX, SENT IN pill at 43.4 s); David on the right, framed cleanly inside the right margin with eyes open and an eager smile watching the stamp. Back: MAIL EARLY poster, MAY calendar, and wall clock. Hard cut to the home yard at 44.21 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s8",
+      "note": "Great payoff energy: David pulls the statement from the mailbox and Cindy runs out cheering.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Arc the camera slightly higher over Scale A's right pan at 60.0 s so the cup pyramid stays below the lens",
+        "Soft metallic chime on the two rising gold MILES tokens at 58.8 s"
+      ],
+      "flight": "s9",
+      "note": "Scale A and Scale B compositions and labels are now clear and legible; only the 60.0 s lateral slide passes across Scale A's cup pyramid.",
+      "scene_prompt": "One continuous 13.03 s flight in the blue spotlighted studio (49.18-62.21 s). Start centered on brass Scale A: 10 green frozen meal cartons on the left pan, 10 pudding cups in a pyramid on the right pan. On 'paid by the barcode' (50.5 s, PAID PER BARCODE pill), the white barcodes glow on both sides. Push left onto the meals for '10 frozen meals cost about $20' (10 MEALS: ABOUT $20 pill), then glide right to the cups for 'at 25 cents each, cost $2.50' (25c EACH and 10 CUPS: $2.50 pills). Pull back to frame all of Scale A as two gold MILES tokens rise to equal height at 58.8 s (SAME 1,000 MILES pill). From 59.6 to 60.5 s, arc slightly upward as the camera pushes right toward Scale B (staged +0.4 m higher or deeper at 2.0, 0.4, -4.0) so Scale A's cup pyramid passes cleanly below frame without blocking the lens. Land centered on Scale B showing the oversized tilted barcode label outweighing the bare pudding cup (WORTH MORE pill at 61.0 s), then hard cut to the home loop at 62.21 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "back",
+      "note": "Seamless visual and audio match back to s1's opening van pose on 'And that is why'.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s5",
+      "idea": "Animate red X marks crossing out days 27-30 on the wall calendar at 38.0-38.8 s to visually reinforce 'May was running out'."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r3-1",
+      "category": "story",
+      "end_s": 30.5,
+      "fix": "Keep David angled 45 degrees toward camera as he sets the case down at 22.5-23.5 s, and stage a deeper garage where the camera starts closer on David and Cindy in front of a waist-high stack at 22.0 s, then pulls back/widens past pre-built rows of cases along the side walls from 26.4 to 30.0 s so 'store after store' reveals growing volume without popping boxes in.",
+      "flight": "s4",
+      "previous_id": "r2-1",
+      "problem": "David faces away at 22.0 s, and the wall of cases is already full and static from 26.4 to 30.5 s while 'kept buying, store after store' is spoken.",
+      "severity": "medium",
+      "time_s": 22
+    },
+    {
+      "id": "r3-2",
+      "category": "camera",
+      "end_s": 60.3,
+      "fix": "Raise Scale B slightly (y +0.4 m) or arc the camera path slightly upward from 59.6 to 60.5 s so Scale A's pudding cup pyramid passes below the lens instead of blocking the center of the frame.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "The lateral slide from Scale A to Scale B at 60.0 s passes directly behind/across Scale A's pudding cup pyramid, briefly blocking the center of the frame (SLIDE,PAN and BLOCK flagged).",
+      "severity": "medium",
+      "time_s": 60
+    }
+  ],
+  "previous": [
+    {
+      "id": "r2-1",
+      "note": "The wall of cases in the garage is still already full and static from 26.4 to 30.5 s while 'kept buying, store after store' is spoken, and David still turns his back at 23.0 s.",
+      "status": "still"
+    },
+    {
+      "id": "r2-2",
+      "note": "Both pans and both rising MILES tokens on Scale A are now fully in frame at 58.5-59.5 s, and Scale B with its oversized barcode label and WORTH MORE pill is centered and readable at 60.5-61.5 s.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "A man filled a van with chocolate pudding to fly for free.",
+    "last_sentence_heard": "And that is why",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1, showing the open rear hatch of a red minivan packed with brown CHOCOLATE PUDDING cases (plate 3TZK 81) on the left and David holding a pudding cup on the right in front of a garage, with the caption 'A man' 69% down."
+  },
+  "summary": "Strong narration, loop, and fixed Scale A/B framing; two medium issues remain: static garage case wall in s4 (r2-1 still) and Scale A's cup pyramid briefly blocking the 60.0 s slide to Scale B in s9.",
+  "verdict": "fix"
+}

@@ -125,20 +125,76 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 | 031-shipped-ice-to-tropics | 33 | The ship that carried winter to India |
 | 032-hood-into-poison-gas | 37 | The hood that went into the gas tunnel |
 | 033-water-cannon-sand-wall | 38 | The water that broke a wall of sand |
-| 034-drank-bacteria-to-prove-it | 39 | The doctor who drank the evidence (looping rewrite; made 2026-12-02, Fenrir voice, 59.4 s, 3 QA rounds; ready to upload, not uploaded) |
+| 034-drank-bacteria-to-prove-it | 39 | The doctor who drank the evidence (looping rewrite; made 2026-12-02, re-voiced in ElevenLabs Bright, 64.3 s, 3 QA rounds; scheduled for 2026-12-03 11:00 PM Bangladesh, youtube.com/shorts/tdk8P1xunoU) |
 | 035-free-flights-sank-hoover | 40 | The free flights that swamped Hoover (never "sank") |
 | 036-bridge-too-flat | 41 | The bridge too flat to stand |
 | 037-balloon-over-border | 42 | The balloon that carried two families |
 | 038-cracked-one-hand | 43 | He cracked one hand for fifty years |
-| 039-pudding-bought-miles | 44 | The pudding that bought a million miles |
-| 040-screwed-lighthouses-into-sea | 45 | The lighthouse screwed into the sea |
+| 039-pudding-bought-miles | 44 | The pudding that bought a million miles (looping rewrite; made 2026-12-02, Fenrir voice; not uploaded yet) |
+| 040-screwed-lighthouses-into-sea | 45 | The lighthouse screwed into the sea (looping rewrite; made 2026-12-02, Fenrir voice, 58.5 s, QA passed in round 3; ready to upload, not uploaded) |
 | 041-stole-a-warship | 46 | The steamer that carried sixteen to freedom (looping rewrite; published 2026-11-29, https://youtube.com/shorts/pR5kDLu2AAQ) |
 | 042-falling-cat-broke-physics | 47 | The falling cat that baffled physicists |
-| 043-fining-late-parents | 48 | Why fining late parents made them later |
-| 044-flame-into-explosive-gas | 49 | The lamp that faced explosive gas (looping rewrite; made 2026-12-02, ElevenLabs Bright 2 voice; not uploaded yet) |
+| 043-fining-late-parents | 48 | Why fining late parents made them later (looping rewrite, reviewed with `writing-shorts-scripts`, 223 words; made 2026-12-03, ElevenLabs Bright voice, 60.6 s; not uploaded yet) |
+| 044-flame-into-explosive-gas | 49 | The lamp that faced explosive gas (looping rewrite; made 2026-12-02, ElevenLabs Bright 2 voice; published 2026-12-03, youtube.com/shorts/iVSv4kWULjQ) |
 | 045-tunnel-copied-from-worm | 50 | The tunnel copied from a shipworm (looping rewrite; made 2026-12-01, ElevenLabs Bright 2 voice; published 2026-12-01, youtube.com/shorts/1O5fuHnUYcw) |
 
 Backlog scripts not used yet (20, each with `voiceover.txt` of 205 to 229 words and a `breakdown.md`): 01, 02, 03, 05, 06, 07, 09, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25. Re-check their facts on the web before narrating (the checks of 016 to 030 and 031 to 045 corrected 20 of 30 scripts).
 
 ## Order to make them
 All ten rows are made, so the next video needs five new ideas written with the formula in `CLAUDE.md`. Take the first row marked "To make", top to bottom. Idea 2 exists only as a 34-second clip; it can be remade at full length later. Ideas 1 and 3 are the purest "mocked maker" stories, the format behind the studied channel's two biggest Shorts. Ideas 4 and 5 test the "hidden system" format.
+
+## 047 to 096: fifty more mechanism stories (2026-12-03)
+Picked by the research round `reports/Factwist 50 more mechanism stories.md` (notes in `research_notes/Factwist 50 more mechanism stories/`), in rank order. Each folder was made with `new-video.mjs` and holds a draft `script.md` and `voiceover.txt` written with the `writing-shorts-scripts` skill. **Every script awaits the user's approval**; nothing is narrated or built. Folder number = 46 + rank.
+
+| Video | Title idea | Domain | Place, year | Status |
+|---|---|---|---|---|
+| `047-painted-duck-vanished-in-sight` | The Duck That Vanished in Plain Sight | Nature | USA, 1890s-1909 | Made (65.0 s, loops) 2026-12-03: `videos/047-painted-duck-vanished-in-sight/` |
+| `048-own-goal-to-win-match` | The Team That Scored Against Itself to Win | Hidden systems | Barbados, 1994 | Made (62.4 s, loops) 2026-12-03: `videos/048-own-goal-to-win-match/` |
+| `049-bridge-saved-by-three-holes` | The Bridge Saved by Six Holes | Engineering | Wales, 1746-56 | Made (63.9 s, loops) 2026-12-03: `videos/049-bridge-saved-by-three-holes/` |
+| `050-ice-ship-bullet-bounced` | The Ice Ship a Bullet Bounced Off | War | Quebec, 1943 | Made (65.9 s, loops) 2026-12-03: `videos/050-ice-ship-bullet-bounced/` |
+| `051-tiny-ship-hugged-giant` | The Tiny Ship That Hugged a Giant | War | Off Barcelona, 1801 | Made (63.4 s, loops) 2026-12-03: `videos/051-tiny-ship-hugged-giant/` |
+| `052-concrete-boats-bridge-folly` | The Bridge They Called Hadley's Folly | Engineering | Seattle, 1921-1990 | Made 2026-12-03 (63.4 s, loops) as "Why a Concrete Bridge Doesn't Sink": `videos/052-concrete-boats-bridge-folly/`; agy QA pending (quota) |
+| `053-fake-head-found-sniper` | The Fake Head That Found the Sniper | War | Western Front, 1915-16 | Made 2026-12-03 (60.0 s, loops): `videos/053-fake-head-found-sniper/`; agy QA pending (quota) |
+| `054-railway-kept-cold-on-purpose` | The Railway Kept Cold on Purpose | Engineering | Tibet, 2001-06 | Made (66.7 s, loops), 2026-12-03: `videos/054-railway-kept-cold-on-purpose/`; agy QA review pending |
+| `055-slept-in-fever-sheets` | The Sheets That Couldn't Spread a Fever | Science | Cuba, 1881-1900 | Made 2026-12-03 (approved in the 047-096 batch; ElevenLabs Bright, 66.8 s, loops; agy QA pending, quota); not uploaded |
+| `056-river-made-to-run-backwards` | The River They Made Run Backwards | Engineering | Chicago, 1900 | Made 2026-12-03 (64.3 s, loops) as "The City That Made Its River Run Backwards": `videos/056-river-made-to-run-backwards/`; agy QA pending (quota) |
+| `057-fleet-sailed-over-hill` | The Fleet That Sailed Over a Hill | Ancient | Constantinople, 1453 | Made 2026-12-03 (59.0 s, loops): `videos/057-fleet-sailed-over-hill/`; agy QA pending (quota) |
+| `058-forger-painted-to-escape` | The Forger Who Had to Prove He Was a Fake | Hidden systems | Netherlands, 1945-47 | Approved (batch, 2026-12-03); narrated, half-built, paused |
+| `059-statues-walked-to-coast` | The Statues That Walked to the Coast | Ancient | Rapa Nui, test 2012 | Approved (batch, 2026-12-03); narrated, half-built, paused |
+| `060-jaffa-cake-legally-cake` | Why a Jaffa Cake Is Legally a Cake | Hidden systems | UK, 1991 | Approved (batch, 2026-12-03); narrated, half-built, paused |
+| `061-rocket-newspaper-said-couldnt-fly` | The Rocket a Newspaper Said Couldn't Fly | Science | USA, 1920-69 | Approved (batch, 2026-12-03); narrated, half-built, paused |
+| `062-monk-lifted-oxen-with-mud` | The Monk Who Lifted Iron Oxen With Mud | Ancient | China, 1064-67 | Approved (batch, 2026-12-03); narrated, half-built, paused |
+| `063-plane-window-inside-eye` | The Plane Window That Cured Blindness | Science | London, 1940-50 | Approved (batch, 2026-12-03); not built yet |
+| `064-lighthouse-built-like-oak` | The Lighthouse Built Like an Oak Tree | Engineering | England, 1756-59 | Approved (batch, 2026-12-03); not built yet |
+| `065-warship-sent-to-change-lunch` | The Warship Sent Across the Pacific to Test Lunch | Science | Japan, 1883-1905 | Approved (batch, 2026-12-03); not built yet |
+| `066-tunnel-crews-missed-each-other` | The Tunnel Crews That Missed Each Other | Ancient | Roman Algeria, c. 150 | Approved (batch, 2026-12-03); not built yet |
+| `067-same-island-two-shipwrecks` | The Forge Made of Sealskin | War | Auckland Islands, 1864-65 | Approved (batch, 2026-12-03); not built yet |
+| `068-mortar-fired-at-shipwreck` | The Mortar Fired at a Shipwreck | War | England, 1807-08 | Approved (batch, 2026-12-03); not built yet |
+| `069-lungs-should-have-been-crushed` | The Lungs That Should Have Been Crushed | Nature | Freediving, 1968 | Approved (batch, 2026-12-03); not built yet |
+| `070-rescue-bell-on-sunken-sub` | The Bell Clamped On by the Sea | War | New Hampshire, 1939 | Approved (batch, 2026-12-03); not built yet |
+| `071-rifles-fired-by-dripping-water` | The Rifles That Fired With Nobody There | War | Gallipoli, 1915 | Approved (batch, 2026-12-03); not built yet |
+| `072-glider-built-in-prison-attic` | The Glider Launched by a Bathtub | War | Colditz, 1944-45 | Approved (batch, 2026-12-03); not built yet |
+| `073-gauze-mask-doctor-refused` | The Cotton Mask a Doctor Refused | Science | Manchuria, 1910-11 | Approved (batch, 2026-12-03); not built yet |
+| `074-swaying-pagoda-nailed-still` | The Tower Fixed by Golden Hairpins | Ancient | Hangzhou, c. 970 | Approved (batch, 2026-12-03); not built yet |
+| `075-tiny-animals-in-a-drop` | The Tiny Animals Nobody Believed In | Science | Delft, 1676-77 | Approved (batch, 2026-12-03); not built yet |
+| `076-blood-goes-in-a-circle` | The Vein That Proved Blood Goes in a Circle | Science | London, 1628 | Approved (batch, 2026-12-03); not built yet |
+| `077-water-pumped-uphill-to-desert` | The Pipe Everyone Said Would Never Work | Engineering | Western Australia, 1896-1903 | Approved (batch, 2026-12-03); not built yet |
+| `078-pigeons-steered-a-bomb` | The Bomb Steered by Pigeons | War | USA, 1944 | Approved (batch, 2026-12-03); not built yet |
+| `079-sailed-without-compass-or-map` | The Canoe That Proved the Experts Wrong | Ancient | Hawaiʻi to Tahiti, 1976 | Approved (batch, 2026-12-03); not built yet |
+| `080-tally-sticks-burned-parliament` | The Sticks That Burned Down Parliament | Hidden systems | London, 1834 | Approved (batch, 2026-12-03); not built yet |
+| `081-sculpture-taxed-as-utensil` | The Sculpture Taxed as a Kitchen Utensil | Hidden systems | New York, 1926-28 | Approved (batch, 2026-12-03); not built yet |
+| `082-dug-up-street-for-palace` | The Trench That Did Three Jobs | Ancient | Kaifeng, c. 1015 | Approved (batch, 2026-12-03); not built yet |
+| `083-bridge-that-sprays-water` | The Bridge That Shoots Water on Purpose | Ancient | Kumamoto, 1854 | Approved (batch, 2026-12-03); not built yet |
+| `084-cat-food-tin-hovercraft` | The Boat Built From a Cat Food Tin | Engineering | England, 1955 | Approved (batch, 2026-12-03); not built yet |
+| `085-lily-leaf-held-palace` | The Leaf That Held Up a Palace | Nature | England, 1849-51 | Approved (batch, 2026-12-03); not built yet |
+| `086-wire-thorns-held-longhorns` | The Fence Copied From a Thorn Bush | Nature | Texas, c. 1876 | Approved (batch, 2026-12-03); not built yet |
+| `087-ran-out-of-boiling-oil` | The Surgeon Who Ran Out of Boiling Oil | Science | Piedmont, 1537 | Approved (batch, 2026-12-03); not built yet |
+| `088-froze-hillside-to-stop-slide` | The Hill They Froze to Stop a Landslide | Engineering | Grand Coulee, 1936 | Approved (batch, 2026-12-03); not built yet |
+| `089-boulder-rolled-on-bronze-balls` | The Boulder That Rolled on Bronze Balls | Engineering | St Petersburg, 1768-70 | Approved (batch, 2026-12-03); not built yet |
+| `090-noise-caught-fake-deafness` | The Noise Box That Caught Fake Deafness | Nature | France, 1909 | Approved (batch, 2026-12-03); not built yet |
+| `091-paralysed-volunteers-to-test-breathing` | The Doctor Who Paralysed His Volunteers | Science | Baltimore, 1956-58 | Approved (batch, 2026-12-03); not built yet |
+| `092-car-built-to-crumple` | The Car Built to Be Crushed | Nature | Germany, 1951 | Approved (batch, 2026-12-03); not built yet |
+| `093-syrup-barrels-full-of-water` | The Syrup Vault Full of Water | Hidden systems | Quebec, 2012 | Approved (batch, 2026-12-03); not built yet |
+| `094-train-reversed-up-mountain` | The Train That Reversed Up a Mountain | Engineering | China, 1905-09 | Approved (batch, 2026-12-03); not built yet |
+| `095-bats-saw-with-their-ears` | The Bats That Saw With Their Ears | Nature | Italy, 1793-94 | Approved (batch, 2026-12-03); not built yet |
+| `096-straight-cable-beaten-by-air` | The Straight Cable Beaten by Thin Air | Hidden systems | Chicago-New York, 2010-13 | Approved (batch, 2026-12-03); not built yet |

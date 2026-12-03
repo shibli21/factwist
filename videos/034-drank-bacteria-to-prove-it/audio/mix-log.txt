@@ -1,59 +1,59 @@
   0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
   0.00 s   -33.0 dB  sfx100v2_loop_machine_01.ogg  lab room tone
-  0.53 s   -10.0 dB  Drink_02.wav  he drinks the brew
-  2.76 s   -18.0 dB  impactSoft_medium_001.ogg  pat on the stomach
-  3.29 s   -15.0 dB  swish-9.wav  whip into s2
-  3.38 s   -25.0 dB  amb_outdoor1_loop.ogg  outside Royal Perth Hospital
-  3.38 s   -30.0 dB  birds-isaiah658_0.ogg  birds
-  5.58 s   -22.0 dB  car1.wav  a car passes on the road
-  7.91 s   -14.0 dB  Plastic_03.wav  pill bottle rattles
-  8.31 s   -15.0 dB  Drink_05.wav  he swallows the pill
-  8.42 s   -17.0 dB  confirmation_002.ogg  ULCER HEALED
-  9.48 s   -16.0 dB  error_004.ogg  CAME BACK
- 11.26 s   -18.0 dB  click_003.ogg  microscope focus click
- 13.48 s   -18.0 dB  glass_002.ogg  tap on the slides
- 13.61 s   -23.0 dB  footstep_concrete_000.ogg  Marshall walks in
- 13.97 s   -23.0 dB  footstep_concrete_001.ogg  Marshall walks in
- 14.33 s   -23.0 dB  footstep_concrete_002.ogg  Marshall walks in
- 14.46 s   -18.0 dB  glass_002.ogg  tap on the slides
- 14.69 s   -23.0 dB  footstep_concrete_003.ogg  Marshall walks in
- 15.05 s   -23.0 dB  footstep_concrete_004.ogg  Marshall walks in
- 18.53 s   -30.0 dB  loop_bubbles_02.ogg  acid bubbling
- 19.06 s   -14.0 dB  ogalaughter_2.ogg  the senior doctor laughs
- 20.70 s   -13.0 dB  glass_004.ogg  tap on the glass stomach
- 21.04 s   -13.0 dB  glass_004.ogg  tap on the glass stomach
- 21.39 s   -15.0 dB  swish-9.wav  whip into s5
- 21.63 s   -14.0 dB  Stationery_07.wav  paper rustle
- 22.66 s   -11.0 dB  impactSoft_heavy_002.ogg  REJECTED (stamp thud)
- 23.68 s   -20.0 dB  slime_03.ogg  piglet slurps at the brew
- 24.32 s   -22.0 dB  slime_05.ogg  slurp
- 24.68 s   -15.0 dB  error_002.ogg  DIDN'T WORK
- 26.71 s   -16.0 dB  impactSoft_medium_003.ogg  tap on the flip chart
- 27.58 s   -16.0 dB  impactSoft_medium_003.ogg  tap on the flip chart
- 28.22 s   -33.0 dB  sfx100v2_loop_machine_01.ogg  lab room tone
- 30.78 s   -24.0 dB  footstep_concrete_000.ogg  colleague walks in
- 31.14 s   -24.0 dB  footstep_concrete_001.ogg  colleague walks in
- 31.50 s   -24.0 dB  footstep_concrete_002.ogg  colleague walks in
- 31.86 s   -17.0 dB  Stationery_12.wav  clipboard
- 31.86 s   -24.0 dB  footstep_concrete_003.ogg  colleague walks in
- 32.22 s   -24.0 dB  footstep_concrete_004.ogg  colleague walks in
- 33.69 s   -15.0 dB  glass_005.ogg  beaker lifted off the bench
- 34.24 s    -8.0 dB  Drink_04.wav  one gulp
- 36.48 s   -17.0 dB  footstep_concrete_000.ogg  running steps
- 36.68 s   -17.0 dB  footstep_concrete_001.ogg  running steps
- 36.88 s   -17.0 dB  footstep_concrete_002.ogg  running steps
- 37.08 s   -17.0 dB  footstep_concrete_003.ogg  running steps
- 37.21 s   -14.0 dB  sfx100v2_door_02.ogg  bathroom door off screen
- 38.18 s   -15.0 dB  switch_003.ogg  monitor on
- 40.61 s   -15.0 dB  bong_001.ogg  spirals on screen
- 41.96 s   -14.0 dB  confirmation_004.ogg  GERM CAME FIRST
- 42.77 s   -15.0 dB  swish-9.wav  whip into s10
- 42.86 s   -27.0 dB  loop_bubbles_1.ogg  acid bubbling
- 45.00 s   -17.0 dB  bubble_01.ogg  acid drop lands on the mucus
- 47.46 s   -17.0 dB  bubble_02.ogg  acid drop lands on the mucus
- 48.04 s   -17.0 dB  bubble_03.ogg  acid drop lands on the mucus
- 49.30 s   -15.0 dB  confirmation_001.ogg  ULCER HEALED
- 50.91 s   -17.0 dB  bong_001.ogg  GERMS STAYED
- 51.94 s   -13.0 dB  error_006.ogg  CAME BACK
- 52.48 s   -19.0 dB  applause-clapping-church-crowd-immersive.wav  applause
- 55.28 s   -33.0 dB  sfx100v2_loop_machine_01.ogg  lab room tone
+  0.57 s   -10.0 dB  Drink_02.wav  he drinks the brew
+  2.68 s   -18.0 dB  impactSoft_medium_001.ogg  pat on the stomach
+  3.28 s   -15.0 dB  swish-9.wav  whip into s2
+  3.37 s   -25.0 dB  amb_outdoor1_loop.ogg  outside Royal Perth Hospital
+  3.37 s   -30.0 dB  birds-isaiah658_0.ogg  birds
+  5.57 s   -22.0 dB  car1.wav  a car passes on the road
+  8.67 s   -14.0 dB  Plastic_03.wav  pill bottle rattles
+  9.04 s   -17.0 dB  confirmation_002.ogg  ULCER HEALED
+  9.07 s   -15.0 dB  Drink_05.wav  he swallows the pill
+ 10.34 s   -16.0 dB  error_004.ogg  CAME BACK
+ 12.12 s   -18.0 dB  click_003.ogg  microscope focus click
+ 14.28 s   -18.0 dB  glass_002.ogg  tap on the slides
+ 14.37 s   -23.0 dB  footstep_concrete_000.ogg  Marshall walks in
+ 14.73 s   -23.0 dB  footstep_concrete_001.ogg  Marshall walks in
+ 15.09 s   -23.0 dB  footstep_concrete_002.ogg  Marshall walks in
+ 15.22 s   -18.0 dB  glass_002.ogg  tap on the slides
+ 15.45 s   -23.0 dB  footstep_concrete_003.ogg  Marshall walks in
+ 15.81 s   -23.0 dB  footstep_concrete_004.ogg  Marshall walks in
+ 19.35 s   -30.0 dB  loop_bubbles_02.ogg  acid bubbling
+ 19.96 s   -14.0 dB  ogalaughter_2.ogg  the senior doctor laughs
+ 21.62 s   -13.0 dB  glass_004.ogg  tap on the glass stomach
+ 21.94 s   -13.0 dB  glass_004.ogg  tap on the glass stomach
+ 22.27 s   -15.0 dB  swish-9.wav  whip into s5
+ 22.51 s   -14.0 dB  Stationery_07.wav  paper rustle
+ 23.72 s   -11.0 dB  impactSoft_heavy_002.ogg  REJECTED (stamp thud)
+ 24.74 s   -20.0 dB  slime_03.ogg  piglet slurps at the brew
+ 25.40 s   -22.0 dB  slime_05.ogg  slurp
+ 25.78 s   -15.0 dB  error_002.ogg  DIDN'T WORK
+ 28.23 s   -16.0 dB  impactSoft_medium_003.ogg  tap on the flip chart
+ 29.26 s   -16.0 dB  impactSoft_medium_003.ogg  tap on the flip chart
+ 30.11 s   -33.0 dB  sfx100v2_loop_machine_01.ogg  lab room tone
+ 32.68 s   -24.0 dB  footstep_concrete_000.ogg  colleague walks in
+ 33.04 s   -24.0 dB  footstep_concrete_001.ogg  colleague walks in
+ 33.40 s   -24.0 dB  footstep_concrete_002.ogg  colleague walks in
+ 33.76 s   -24.0 dB  footstep_concrete_003.ogg  colleague walks in
+ 33.90 s   -17.0 dB  Stationery_12.wav  clipboard
+ 34.12 s   -24.0 dB  footstep_concrete_004.ogg  colleague walks in
+ 35.93 s   -15.0 dB  glass_005.ogg  beaker lifted off the bench
+ 36.66 s    -8.0 dB  Drink_04.wav  one gulp
+ 39.50 s   -17.0 dB  footstep_concrete_000.ogg  running steps
+ 39.70 s   -17.0 dB  footstep_concrete_001.ogg  running steps
+ 39.90 s   -17.0 dB  footstep_concrete_002.ogg  running steps
+ 40.10 s   -17.0 dB  footstep_concrete_003.ogg  running steps
+ 40.29 s   -14.0 dB  sfx100v2_door_02.ogg  bathroom door off screen
+ 41.68 s   -15.0 dB  switch_003.ogg  monitor on
+ 44.17 s   -15.0 dB  bong_001.ogg  spirals on screen
+ 45.64 s   -14.0 dB  confirmation_004.ogg  GERM CAME FIRST
+ 46.64 s   -15.0 dB  swish-9.wav  whip into s10
+ 46.73 s   -27.0 dB  loop_bubbles_1.ogg  acid bubbling
+ 48.94 s   -17.0 dB  bubble_01.ogg  acid drop lands on the mucus
+ 51.46 s   -17.0 dB  bubble_02.ogg  acid drop lands on the mucus
+ 52.16 s   -17.0 dB  bubble_03.ogg  acid drop lands on the mucus
+ 53.44 s   -15.0 dB  confirmation_001.ogg  ULCER HEALED
+ 54.99 s   -17.0 dB  bong_001.ogg  GERMS STAYED
+ 56.06 s   -13.0 dB  error_006.ogg  CAME BACK
+ 56.56 s   -19.0 dB  applause-clapping-church-crowd-immersive.wav  applause
+ 59.86 s   -33.0 dB  sfx100v2_loop_machine_01.ogg  lab room tone

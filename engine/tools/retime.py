@@ -17,9 +17,32 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def _norm(w):
+    return "".join(c for c in w.lower() if c.isalnum())
+
+
+def word_anchors(old, new):
+    """Start and end of every word the two takes share, matched in order (difflib), so a different
+    sentence split by the transcriber (2026-12-02: 034's ElevenLabs take moved "On purpose" into the next
+    sentence) cannot shift the timing by a sentence. Plural slips ('germ'/'germs') still match."""
+    import difflib
+    wo, wn = old.get("words") or [], new.get("words") or []
+    a = [_norm(w["w"]).rstrip("s") for w in wo]
+    b = [_norm(w["w"]).rstrip("s") for w in wn]
+    pts = []
+    for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            x, y = wo[blk.a + k], wn[blk.b + k]
+            pts += [(x["s"], y["s"]), (x["e"], y["e"])]
+    return pts if len(pts) >= 0.8 * 2 * max(1, min(len(wo), len(wn))) else None
+
+
 def anchors(old, new):
     so, sn = old["sentences"], new["sentences"]
-    if len(so) == len(sn):
+    words = word_anchors(old, new)
+    if words:
+        pts = [(0.0, 0.0)] + words
+    elif len(so) == len(sn):
         pts = [(0.0, 0.0)]
         for a, b in zip(so, sn):
             pts += [(a["start"], b["start"]), (a["end"], b["end"])]
@@ -28,7 +51,10 @@ def anchors(old, new):
     pts.sort()
     out = []
     for p in pts:  # keep both sequences increasing
-        if not out or (p[0] > out[-1][0] and p[1] >= out[-1][1]):
+        if out and p[0] == out[-1][0] and p[1] > out[-1][1] and (len(out) < 2 or out[-2][0] < p[0]):
+            out[-1] = p  # one word ends where the next starts (no gap in the old take): the later time is the
+            # next word's start, which is what a W on that word means
+        elif not out or (p[0] > out[-1][0] and p[1] >= out[-1][1]):
             out.append(p)
     return out
 

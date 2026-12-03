@@ -1,0 +1,221 @@
+{
+  "video": "048-own-goal-to-win-match",
+  "round": 1,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 161,
+  "attempt": 1,
+  "audio_notes": "Lively, clear narration matches the exact script with zero mispronunciations. Suspenseful music bed stays audible under the voice throughout and cuts cleanly at the loop. SFX land well on kicks, cheers, whistle, and marble-run bins, though coach's clipboard throw lacks punch.",
+  "flights": [
+    {
+      "enhancements": [
+        "Show white goalposts and crossbar framing the foreground edges so the net reads unmistakably as a goalmouth.",
+        "Animate the Barbados keeper stepping aside to the left at 0.3 s with arms out in disbelief.",
+        "Keep the defender holding his follow-through pose until 1.6 s instead of snapping to a static stance."
+      ],
+      "flight": "s1",
+      "note": "Effective hook and clean loop match, but the defender freezes too early and lacks goalposts or a keeper to confirm it is his own net.",
+      "scene_prompt": "A low-angle continuous push from inside the Barbados goal net looking out onto a sunlit toy-world pitch. Foreground: white goalposts, crossbar, and thin net mesh frame the edges. Midground: Barbados defender #5 in blue-and-gold kit stands at the edge of the box facing the camera with a soccer ball at his right foot; two steps to his left, his orange-shirted keeper steps aside with arms out at 0.3 s. On 'kicked the ball' (0.4 s), the defender swings his right leg and blasts the ball straight through the mesh toward the camera, holding his follow-through until 1.6 s before settling. Background: tiered stands with colourful stickmen, palm trees, and the CARIBBEAN CUP scoreboard reading BARBADOS 2, GRENADA 1, 87'. Sound: crisp leather kick thud and net ripple at 0.5 s over the pulsing suspense bed.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Stage a Barbados striker scoring the 1-0 goal at 5.5 s and the 2-0 goal at 9.0 s in mid-frame so the 6-second stretch stays active.",
+        "Sequence JAN 1994 and BARBADOS v GRENADA pills cleanly so they never overlap.",
+        "Add waving team-colour flags in the stands behind the scoreboard."
+      ],
+      "flight": "s2",
+      "note": "Pill labels collide at 4.0-7.0 s and the shot drags for 6 seconds on a static scoreboard before a tiny player scores at the bottom edge.",
+      "scene_prompt": "A continuous crane-down and push toward the Barbados end and giant toy flip scoreboard in bright tropical daylight. Start high showing the scoreboard at 0-0 with the JAN 1994 pill at top-right (2.9-4.0 s), then dismiss it and pop BARBADOS v GRENADA at top-center (4.1-6.5 s). Midground on the pitch: a Barbados striker in blue-and-gold dribbles into the box and scores past the purple Grenada keeper at 5.5 s, flipping the board to 1-0. Pop MUST WIN BY 2 at 7.2 s as the striker runs onto a second pass and slots it in at 9.0 s ('They led 2 to 0'), flipping the board to 2-0 with the 2-0 pill below it. Background: colourful crowd stands, palm trees, and waving striped flags. Sound: two distinct kick-and-cheer bursts at 5.5 s and 9.0 s with mechanical scoreboard flip clacks.",
+      "score": 3
+    },
+    {
+      "enhancements": [],
+      "flight": "s3",
+      "note": "Crisp whip-pan arrival, clear Grenada #10 goal and celebration, and well-timed 83', 2-1, and BARBADOS OUT pills.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Move the 2-2 pill earlier to 19.2 s right when the ball hits the net, before the whip pan starts.",
+        "Separate the 87' and TERRY SEALEY pills so they never overlap at 16.0 s.",
+        "Animate the orange Barbados keeper throwing his hands to his head in shock at 19.0 s."
+      ],
+      "flight": "s4",
+      "note": "Good own-goal turn and strike, but TERRY SEALEY collides with 87' at 16.0 s and the 2-2 pill fires too late inside the whip pan.",
+      "scene_prompt": "A continuous push behind Barbados defender Terry Sealey (#5) facing away from his own goalmouth in late-afternoon sun. Pop the 87' pill at 14.8 s and dismiss it at 15.8 s before popping TERRY SEALEY above his head at 16.0 s ('Terry Sealey had the ball'). The orange keeper in the goalmouth rolls the ball to Terry's feet at 15.5 s. On 'turned around' (17.4 s), Terry pivots toward his own net, and on 'smashed it' (18.2 s) blasts the ball past his stunned keeper into the top corner. At 19.0 s the keeper throws his hands to his head in shock and the 2-2 pill pops cleanly at 19.2 s before the whip pan left at 20.0 s. Sound: kick thud, net snap, and crowd gasp at 18.5 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [],
+      "flight": "s5",
+      "note": "Punchy whip-pan landing on the Grenada bench laughing and pointing on 'He scored for us!' with strong expressions.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Route the central green attack arrows slightly left/right of center or fade their glow behind the caption band at 69% height.",
+        "Add active running stride cycles to the overhead stickmen so they sprint rather than glide along the pitch."
+      ],
+      "flight": "s6",
+      "note": "Clear tactical overhead view and 3/4 tilt that sells the two-way attack, with minor caption-band arrow overlap.",
+      "scene_prompt": "A continuous slow descent from straight overhead over the centre circle to a low 3/4 pitch view. Start looking straight down at the green (Grenada) and blue (Barbados) players around the centre circle. On 'either net' (25.2 s), glowing green arrows split out toward both goals (offset slightly from the center caption band) with the EITHER NET pill centered above the caption zone, and Grenada players sprint toward both ends. Pop GRENADA THROUGH at 28.0 s. On 'split up and guarded both goals' (28.5-30.5 s), tilt smoothly to a 3/4 view as blue Barbados players divide into two defensive knots with blue guard arrows and the GUARD BOTH pill. Sound: crisp tactical pop SFX on each arrow and pill.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Show a second attacker and defender scrambling near the far corner of the box to sell 'either end' pressure.",
+        "Add a quick goal-line clearance kick SFX before the referee whistle at 32.5 s."
+      ],
+      "flight": "s7",
+      "note": "Clean scramble, NO GOAL and FULL TIME 2-2 pills, and timely referee whistle into the single white flash, though slightly sparse.",
+      "scene_prompt": "A continuous low push from behind the Grenada goal net looking out onto the box. Midground: Barbados defender #3 blocks and clears a shot from a green Grenada striker at 31.3 s while a second pair duels near the edge of the box; the Grenada striker throws his hands up in frustration as NO GOAL pops at 31.6 s. On '2 to 2 at full time' (32.5 s), FULL TIME 2-2 pops at top-left as the referee blows full time. At 33.4 s a single 0.3 s white flash blooms into extra time. Sound: ball clearance thud at 31.3 s, sharp referee whistle at 32.5 s, and white-flash whoosh at 33.4 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [],
+      "flight": "s8",
+      "note": "Energetic emergence from the white flash, clear golden goal by #9 Trevor Thorne, and crisp 4-2 scoreboard flip on the narration.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Separate the reporter and coach James Clarkson by 0.6 m so their heads and faces never clip or overlap.",
+        "Place a visible handheld reporter microphone between them and add a clipboard clatter SFX at 40.5 s.",
+        "Animate Clarkson gesturing with both arms and turning toward the reporter during his quote instead of freezing one arm out."
+      ],
+      "flight": "s9",
+      "note": "High picture/acting fault: the reporter's head clips directly into coach James Clarkson's head for several seconds and the microphone is missing.",
+      "scene_prompt": "A continuous push onto the dusk-lit touchline toward Grenada coach James Clarkson (green tracksuit, moustache) and a reporter (cream shirt, glasses) standing 0.7 m apart facing each other at a 3/4 angle to camera. Pop JAMES CLARKSON and GRENADA COACH pills at 39.3 s. On 'was furious' (40.3 s), Clarkson slams his clipboard down to the turf (visible clatter) while the reporter holds a visible handheld microphone up between them without overlapping Clarkson's face. From 41.2 to 45.0 s, Clarkson leans toward the mic, gesturing emphatically with both arms and scowling as he delivers his quote. Background: warm dusk-lit stadium stands. Sound: sharp clipboard thud/clatter at 40.5 s over low crowd murmur.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Stack NO DRAWS directly above the EXTRA TIME chute so the camera pushes straight down in depth without a lateral slide at 47.3 s.",
+        "Pull back 10% from 51.0 to 59.0 s so the OUT and THROUGH labels on the red and green bins are fully visible inside the frame.",
+        "Move the 1 GOAL = 2 pill higher above the GOLDEN GOAL box at 50.0 s so both balls in the blue tray stay unobstructed."
+      ],
+      "flight": "s10",
+      "note": "Clever marble-run mechanism, but flagged for a fast lateral slide at 47.3 s, clipped bin labels at the bottom, and 1 GOAL = 2 covering the balls.",
+      "scene_prompt": "A continuous vertical push and pull-back on a giant glowing marble-run rule board inside the dark floodlit stadium. Top center: NO DRAWS sign with an equals sign that gets stamped with a red circle-slash at 46.5 s (X NO DRAWS pill). Push straight down in depth—no lateral slide—onto the BARBADOS OWN GOAL 2-2 box and EXTRA TIME chute at 47.5-49.0 s. A ball drops into GOLDEN GOAL = 2 GOALS and splits into two balls on the blue tray at 50.0 s, with the 1 GOAL = 2 pill positioned cleanly above the box. Pull back 10% from 51.0 to 59.0 s so all three chutes (NO MORE GOALS 2-1 -> red OUT bin; BARBADOS OWN GOAL 2-2 -> +2 -> 4-2 -> green THROUGH bin; GRENADA OWN GOAL 3-2 -> red OUT bin) and their bottom bin labels stay 100% inside the frame as levers flip on each beat. Sound: mechanical lever clacks, doubling-gate chime, and distinct red-buzzer / green-chime bin hits.",
+      "score": 3
+    },
+    {
+      "enhancements": [],
+      "flight": "back",
+      "note": "Seamless cut back to the opening Barbados goalmouth pose with matching 2-1 scoreboard and framing for the question loop.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s6",
+      "idea": "Pulse miniature glowing goal-net icons at both ends of the pitch when 'either net' is spoken so the two-way threat reads even faster."
+    },
+    {
+      "flight": "s9",
+      "idea": "Add a quick touchline camera flash from a background photographer as James Clarkson shouts 'I feel cheated.'"
+    }
+  ],
+  "issues": [
+    {
+      "id": "r1-1",
+      "category": "picture",
+      "end_s": 45.14,
+      "fix": "In s9 (38.45-45.14 s), move the reporter 0.6 m to the left so there is clear space between the two stickmen, place a visible handheld microphone between them, and animate Clarkson gesturing with both arms toward the reporter instead of freezing his left arm straight out from 41.0 to 44.5 s.",
+      "flight": "s9",
+      "previous_id": "",
+      "problem": "On the touchline, the reporter's head and face clip directly into coach James Clarkson's head and ear (merging around 40.0 s), the reporter's microphone is missing, and Clarkson stands stiffly with his left arm extended for 3.5 seconds.",
+      "severity": "high",
+      "time_s": 38.45
+    },
+    {
+      "id": "r1-2",
+      "category": "labels",
+      "end_s": 7,
+      "fix": "In s2, dismiss the JAN 1994 pill at 4.0 s before showing BARBADOS v GRENADA at 4.1 s, or stagger them vertically so neither pill overlaps the other.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The BARBADOS v GRENADA pill at top-center collides with and is partially covered by the JAN 1994 pill in the top-right corner, making the team names unreadable.",
+      "severity": "medium",
+      "time_s": 4
+    },
+    {
+      "id": "r1-3",
+      "category": "camera",
+      "end_s": 9,
+      "fix": "In s2 (2.88-10.46 s), stage a Barbados striker scoring the first goal around 5.5 s (flipping 0-0 to 1-0) and the second goal in mid-frame around 9.0 s (flipping 1-0 to 2-0), keeping the camera lower toward the goalmouth so the action fills the middle third.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The flight drags for 6 seconds with nothing new in view—just a slow push on a static 1-0 scoreboard and motionless keeper—while the 2-0 scorer at 9.5 s is tiny at the bottom-left edge under the captions.",
+      "severity": "medium",
+      "time_s": 3
+    },
+    {
+      "id": "r1-4",
+      "category": "labels",
+      "end_s": 16.5,
+      "fix": "In s4, dismiss the 87' pill at 15.8 s before showing TERRY SEALEY at 16.0 s, or offset TERRY SEALEY 120 px lower above his head so the two pills never collide.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "The TERRY SEALEY pill pops up directly overlapping the 87' pill at the top of the frame, clipping the end of his name.",
+      "severity": "medium",
+      "time_s": 16
+    },
+    {
+      "id": "r1-5",
+      "category": "sync",
+      "end_s": 20.36,
+      "fix": "Move the 2-2 pill 0.8 s earlier to 19.2 s right as the ball hits the net, and animate the orange keeper throwing his hands to his head in shock at 19.0 s.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "The 2-2 pill pops up late at 20.0 s during the whip-pan motion blur into s5, making it unreadable, and the Barbados keeper stands motionless instead of reacting to the own goal.",
+      "severity": "medium",
+      "time_s": 19
+    },
+    {
+      "id": "r1-6",
+      "category": "camera",
+      "end_s": 59,
+      "fix": "In s10, stack the NO DRAWS sign directly above the EXTRA TIME chute so the camera pushes straight down without a lateral slide at 47.3 s, and pull back 10% from 51.0 to 59.0 s so the OUT and THROUGH labels on the red and green bins are fully visible.",
+      "flight": "s10",
+      "previous_id": "",
+      "problem": "The camera performs a fast diagonal slide/pan from NO DRAWS to BARBADOS OWN GOAL 2-2 at 47.3 s (flagged SLIDE,PAN), and the OUT/THROUGH labels on the red and green bins at 51.0-59.0 s are cut off by the bottom edge of the frame.",
+      "severity": "medium",
+      "time_s": 47
+    },
+    {
+      "id": "r1-7",
+      "category": "acting",
+      "end_s": 2.88,
+      "fix": "In s1, widen the framing slightly to show white goalposts and crossbar framing the net edges, have the keeper step aside to the left at 0.3 s, and keep the defender holding his follow-through pose until 1.6 s before settling.",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "After kicking the ball at 0.5 s, the defender stands completely still for over 2 seconds, and no goalpost, crossbar, or keeper is visible to confirm he kicked it into his own goal.",
+      "severity": "low",
+      "time_s": 0.5
+    },
+    {
+      "id": "r1-8",
+      "category": "labels",
+      "end_s": 50.6,
+      "fix": "Move the 1 GOAL = 2 pill 140 px higher above the GOLDEN GOAL = 2 GOALS box at 49.8-50.6 s so both balls in the blue tray remain completely unobstructed.",
+      "flight": "s10",
+      "previous_id": "",
+      "problem": "The 1 GOAL = 2 pill sits directly over the two soccer balls in the blue doubling tray, partially obscuring the visual payoff of one ball becoming two.",
+      "severity": "low",
+      "time_s": 49.8
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "He kicked the ball into his own net, to win.",
+    "last_sentence_heard": "So how do you win by two, when you're only winning by one?",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 s1: Barbados defender in blue-and-gold kit stands behind a white goal net mesh facing the camera with a ball at his right foot, crowd and CARIBBEAN CUP scoreboard reading BARBADOS 2 GRENADA 1 behind him, caption 'He kicked'."
+  },
+  "summary": "Strong story flow and clear marble-run payoff, but held back by overlapping heads on the touchline (s9), colliding pill labels (s2, s4), a 6-second static stretch (s2), a late 2-2 pill (s4), and a lateral slide in s10.",
+  "verdict": "fix"
+}

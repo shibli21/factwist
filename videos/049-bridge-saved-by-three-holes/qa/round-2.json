@@ -1,0 +1,241 @@
+{
+  "video": "049-bridge-saved-by-three-holes",
+  "round": 2,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 151,
+  "attempt": 1,
+  "audio_notes": "Clear, lively narration matches script accurately with no clipping. Suspense music bed plays continuously under the voice. Collapse crashes and whip swishes land on cue; adding rushing floodwater and a chuckle at the cottage doorway would enrich it.",
+  "flights": [
+    {
+      "enhancements": [
+        "Move Edwards 0.6 m right in three-quarter profile so his face is visible looking up at the biggest hole",
+        "Add a gentle bobbing motion to the heron and subtle morning mist drifting over the river surface"
+      ],
+      "flight": "s1",
+      "note": "Opening bridge and ivy look crisp, but Edwards is pushed off the left edge and turned away by 2.5 s.",
+      "scene_prompt": "Low riverbank shot looking up at the finished stone arch bridge with three round holes stepping down its spandrel and green ivy climbing the stone. Camera starts near the water's edge and pushes steadily up toward the biggest round hole on \"six big holes\" through \"stop it falling.\" Foreground left: William Edwards in black preacher's coat and white collar bands, three-quarter profile facing camera-right, looking up in wonder. Foreground right: grey heron standing in shallow water. Background: stone arch spanning the rippling River Taff, distant green Welsh hills and chapel in soft morning mist. No pill labels. Gentle river water and morning birdsong.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Place a brass inkpot, feather quill, and red wax seal on the contract table for Edwards to sign",
+        "Have the two tricorn officials nod together on \"seven years\" while tapping the red-sealed contract"
+      ],
+      "flight": "s2",
+      "note": "1746 and WILLIAM EDWARDS, 27 pills are clipped off the top-right edge; sideways pan clips hats and overlaps pills on heads.",
+      "scene_prompt": "Bright riverside daylight at a wooden trestle table beside the River Taff. Camera starts medium-wide on Edwards (foreground right, black coat) and pushes smoothly forward toward the table center (two officials in tricorn hats behind the table counting gold coins into a leather purse on \"500 pounds\" and sliding a red-sealed contract on \"seven years\"). Avoid sideways panning; stage in depth so Edwards stays in frame on the right. Background: stone cottages and trees across the river. Pills: 1746 (3.5 s), WILLIAM EDWARDS, 27 (5.0 s), £500 (8.5 s), RIVER TAFF (11.0 s), and MUST STAND 7 YEARS (12.2 s) anchored cleanly in the upper-middle sky well clear of hats. Crisp coin clink and paper slide SFX.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Raise muddy brown floodwater and send logs and branches crashing against the stone piers before collapse",
+        "Add falling rain streaks and a splash spray when the three-arch bridge breaks apart"
+      ],
+      "flight": "s3",
+      "note": "Bridge collapses in calm grey water with no visible flood surge or debris hitting the piers.",
+      "scene_prompt": "Overcast stormy riverbank looking at the three-arch stone bridge spanning the River Taff. Camera pushes slowly along the bank toward the center pier from 13.33 to 17.67 s. Foreground left: Edwards in black coat watching in profile, hands on hips, then throwing his arms up in shock as the bridge goes. Midground: brown floodwater rises 0.8 m with logs and branches piling against the piers on \"a flood\" before the arches break and tumble into the rushing water. Background: grey Welsh hills and cottage in rain. Pills: BRIDGE 1: THREE ARCHES (14.5 s), FLOOD (16.5 s). Heavy rain, rushing water, and stone crash SFX.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a steady forward push along the riverbank toward the wooden centring frame",
+        "Step Edwards back 0.8 m with arms raised in alarm as the timber frame collapses"
+      ],
+      "flight": "s4",
+      "note": "Camera is nearly static for 5.3 s and falling wooden beams pass through Edwards's space at 22.0-22.5 s.",
+      "scene_prompt": "Dull overcast riverbank showing the second bridge: a single huge stone arch resting on a tall wooden centring frame with no piers in the river. Camera pushes steadily forward along the bank from 17.67 to 22.95 s. Foreground left (clear of the bridge edge): Edwards watches, then steps back with wide eyes and raised hands at 21.3 s as the timber centring splinters and collapses into the river before anyone can cross. Background: cottages and forested hills. Pills: ONE ARCH, NO PIERS (18.5 s), FELL (21.5 s). Creaking timber and splintering wood crash SFX.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Send a stickman farmer with a small wooden cart across the crown on \"it stood\" to show it worked before failing",
+        "Add a puff of stone dust when the crown voussoirs pop upward on \"squeezed out\""
+      ],
+      "flight": "s5",
+      "note": "Top-stone squeeze and collapse physics read very well, though Edwards is clipped at the bottom-left at 24.5 s.",
+      "scene_prompt": "Sunny riverbank looking across the River Taff at the third single-arch stone bridge. Camera pushes toward the center crown of the arch from 22.95 to 26.5 s (keeping Edwards cleanly framed or exited before 24.5 s without clipping his head), then holds slightly wider as the keystone and top voussoirs pop upward on \"squeezed out\" and the arch collapses into the river. Background: green hillside trees and white cottages. Pills: STOOD 6 WEEKS (25.0 s), SQUEEZED OUT (27.5 s). Stone grinding, pop, and heavy splash SFX. White flash join at 29.46 s into the cottage.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Have Edwards pick up a quill and ink the three circles on the drawing board on \"round holes\"",
+        "Add a hearty chuckle SFX and pointing gesture when the official appears in the doorway"
+      ],
+      "flight": "s6",
+      "note": "Edwards's head is cut off at 29.5-30.0 s, the camera whips sideways at 34.1 s, and ROUND HOLES pill clips the top edge.",
+      "scene_prompt": "Warm candlelit cottage interior. Camera starts tilted slightly higher over the foreground desk covered in red-sealed bills (\"IN DEBT\" pill at 30.5 s) so Edwards's full head and sad face are visible in midground-left, then pushes toward the easel (\"BRIDGE No. 4\") as he inks three circles on each side (\"ROUND HOLES\" pill lowered 100 px clear of top edge). Stage the open doorway in midground-right so a gentle diagonal arc reveals the red-vested official laughing and gesturing on \"taking stone out?\" without a sharp sideways pan, before Edwards determinedly rolls up the plan on \"built it anyway.\" Whip pan join at 39.17 s.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a stickman farmer leading a pony or cart over the steep crown from 42.5 to 47.0 s",
+        "Add gentle birds flying across the distant valley mist to give scale to the 140-foot span"
+      ],
+      "flight": "s7",
+      "note": "Second half (42.5-47.3 s) drags over a completely empty bridge and water; 3 HOLES EACH SIDE touches top edge.",
+      "scene_prompt": "Clear afternoon view of the finished fourth bridge spanning the River Taff. Camera starts close on the three graduated round holes (\"3 HOLES EACH SIDE\" lowered clear of top edge, \"9 FT\" on the biggest hole at 41.0 s), then pulls steadily back and slightly across to reveal the full 140-foot single span (\"140 FT SPAN\" at 43.0 s, \"LONGEST IN BRITAIN / ~40 YEARS\" at 45.0-46.5 s). A stickman farmer leads a small pony across the crown from 42.5 to 47.0 s so the 4.5-second pull-back feels alive and proves the bridge holds. Soft river and breeze SFX.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Keep the full arch span and both side arrows framed inside the 9:16 width during 50-53 s",
+        "Add a subtle golden glow pulse on the balanced green arrows at 60.0 s"
+      ],
+      "flight": "s8",
+      "note": "Mechanism and stone-squeeze animation are very clear, but multiple pills clip the top edge and side arrows clip left/right edges.",
+      "scene_prompt": "Clean dark-blue studio cutaway of the Pontypridd arch on a brass-trimmed plinth (\"PONTYPRIDD\" plaque). Camera pushes gently in as yellow weight arrows appear (48.0 s), pulls back 15% from 50.0 to 53.5 s so both thick red side arrows (\"HEAVY SIDES\" pill inside top-left safe area) and thin blue crown arrow (\"LIGHT MIDDLE\") fit completely inside the 9:16 frame. Crown stones squeeze up and out (\"SQUEEZED UP\" pill lowered 120 px) at 55.0-56.5 s, rewind, three round holes cut through each spandrel (\"HOLES = LESS WEIGHT\" lowered 120 px) at 57.0-58.5 s, and all arrows turn equal green (\"BALANCED\") at 59.5-61.0 s. Whoosh, stone pop, and chime SFX.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Keep Edwards turned slightly in three-quarter profile so his face is visible looking up at the hole",
+        "Ensure the small \"W. E.\" sign behind Edwards is unobscured or cleanly placed on the stone parapet"
+      ],
+      "flight": "s9",
+      "note": "Matches the hook framing cleanly for the echo loop, though Edwards's back is turned on the far left edge.",
+      "scene_prompt": "Returns via hard cut to the opening riverbank pose looking up at the finished stone arch with three round holes, ivy, and the heron in the lower right. Edwards stands on the left bank in three-quarter profile looking up at the biggest hole, matching frame 0 of flight s1 for a seamless echo loop. River ripples run at matching loop phase; music cuts cleanly on the bar line at 63.87 s.",
+      "score": 4
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s5",
+      "idea": "Add a tiny puff of dust from the mortar joints just before the crown stones pop upward."
+    },
+    {
+      "flight": "s8",
+      "idea": "Subtly dim the plinth rim light during the failure beat and brighten it to warm gold when the arrows balance green."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r2-1",
+      "category": "labels",
+      "end_s": 7,
+      "fix": "Lower the 1746 and WILLIAM EDWARDS, 27 pill anchors into y = 18-22% from top and shift them 180 px left so the full pill stays inside the right edge from 3.5 to 7.0 s.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "The 1746 (3.5-4.0 s) and WILLIAM EDWARDS, 27 (5.0-7.0 s) pill labels are clipped off the top-right edge of the frame.",
+      "severity": "high",
+      "time_s": 3.5
+    },
+    {
+      "id": "r2-2",
+      "category": "labels",
+      "end_s": 58.5,
+      "fix": "Lower the y-offset of HEAVY SIDES, SQUEEZED UP, and HOLES = LESS WEIGHT pills by 120-160 px (to y = 14-22% from top) and pull HEAVY SIDES 120 px right so every pill stays fully inside the frame.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "Multiple reveal pill labels clip off the top edge of the frame: HEAVY SIDES (51.5-53.0 s), X SQUEEZED UP (56.5 s), and HOLES = LESS WEIGHT (57.0-58.5 s).",
+      "severity": "high",
+      "time_s": 51.5
+    },
+    {
+      "id": "r2-3",
+      "category": "picture",
+      "end_s": 2.89,
+      "fix": "Move Edwards 0.6 m right toward the river bank and turn him 35 degrees toward the camera so his face is visible looking up and he stays inside the left margin through 2.89 s.",
+      "flight": "s1",
+      "previous_id": "",
+      "problem": "Edwards is pushed off the left edge of the frame by 2.0-2.5 s and faces away from the camera, hiding his face.",
+      "severity": "medium",
+      "time_s": 2
+    },
+    {
+      "id": "r2-4",
+      "category": "camera",
+      "end_s": 13,
+      "fix": "Start the table shot slightly wider (fov 47) and staged in depth so the camera pushes forward without panning past Edwards, and raise RIVER TAFF and MUST STAND 7 YEARS pills 100 px above the officials' tricorn hats.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "Sideways pan across the table clips the left official's hat (6.0 s) and Edwards (6.5-7.0 s), while RIVER TAFF and MUST STAND 7 YEARS pills sit directly on top of the officials' heads (11.0-12.5 s).",
+      "severity": "medium",
+      "time_s": 6
+    },
+    {
+      "id": "r2-5",
+      "category": "story",
+      "end_s": 17.5,
+      "fix": "Raise the river water plane +0.8 m and tint it muddy brown between 15.4 and 17.5 s, and float 4-6 logs and branches into the piers at 15.8-16.5 s right before the bridge breaks apart.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "No visible rising brown floodwater, logs, or debris hit the three-arch bridge when 'a flood swept it away' is spoken; it breaks in calm grey water.",
+      "severity": "medium",
+      "time_s": 15.8
+    },
+    {
+      "id": "r2-6",
+      "category": "acting",
+      "end_s": 22.95,
+      "fix": "Move Edwards 0.8 m further left/forward clear of the collapsing centring, animate him stepping back with raised hands at 21.3 s, and add a steady forward push along the bank from 17.67 to 22.95 s.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "Camera is nearly static for 5.3 s and falling wooden beams pass through Edwards's space at 22.0-22.5 s while he stands rooted in place.",
+      "severity": "medium",
+      "time_s": 21.5
+    },
+    {
+      "id": "r2-7",
+      "category": "picture",
+      "end_s": 25,
+      "fix": "Keep Edwards 0.6 m further right or adjust the push path from 22.95 to 25.0 s so Edwards exits cleanly without being sliced at the bottom-left corner.",
+      "flight": "s5",
+      "previous_id": "",
+      "problem": "Edwards is clipped in half at the bottom-left corner of the frame at 24.5 s as the camera slides right.",
+      "severity": "medium",
+      "time_s": 24.5
+    },
+    {
+      "id": "r2-8",
+      "category": "picture",
+      "end_s": 30.5,
+      "fix": "Tilt the camera up slightly or lower Edwards's position at 29.46-30.50 s so his full head and sad expression are framed above the pile of bills.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "Edwards's head is cut off above the eyes at the top edge of the frame at 29.5-30.0 s above the bills.",
+      "severity": "medium",
+      "time_s": 29.5
+    },
+    {
+      "id": "r2-9",
+      "category": "camera",
+      "end_s": 38.5,
+      "fix": "Stage the easel foreground-left and doorway midground-right so a gentle diagonal push reveals the official without a sharp sideways pan, and lower the ROUND HOLES pill 100 px into frame.",
+      "flight": "s6",
+      "previous_id": "",
+      "problem": "Sharp sideways pan between the easel and the doorway (flagged at 34.1 s) feels jerky, and the ROUND HOLES pill at 33.0-33.5 s clips the top edge of the frame.",
+      "severity": "medium",
+      "time_s": 33
+    },
+    {
+      "id": "r2-10",
+      "category": "camera",
+      "end_s": 47.3,
+      "fix": "Add a stickman farmer leading a pony or cart across the crown from 42.5 to 47.0 s so the pull-back has visual motion and shows the bridge in use.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "The second half of the flight (42.5-47.3 s) drags for nearly 5 seconds pulling back over a completely empty bridge and grey water.",
+      "severity": "medium",
+      "time_s": 42.5
+    },
+    {
+      "id": "r2-11",
+      "category": "picture",
+      "end_s": 53,
+      "fix": "Pull the camera back 15% (or move the side arrows 0.8 m inward toward the haunches) from 50.0 to 53.5 s so both red arrows fit cleanly inside the 9:16 frame.",
+      "flight": "s8",
+      "previous_id": "",
+      "problem": "The two large red HEAVY SIDES arrows on the left and right are half-clipped off the left and right edges of the frame at 51.0-53.0 s.",
+      "severity": "medium",
+      "time_s": 51
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "He left six big holes in his bridge to stop it falling.",
+    "last_sentence_heard": "It still stands, because of what isn't there.",
+    "sheet1_top_left_tile": "00:00:00.000 hook: low angle from the riverbank looking up at the stone arch bridge with three round holes and green ivy; Edwards stands small at the far left looking up, a grey heron stands in the water at lower right, and white caption 'He left' sits 69% down."
+  },
+  "summary": "Strong narration, music, and reveal physics, but multiple pill labels and side arrows clip frame edges, Edwards is clipped in several shots, flood lacks rising water/debris, and built drags over an empty bridge.",
+  "verdict": "fix"
+}

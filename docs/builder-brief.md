@@ -23,7 +23,7 @@ history, never set `look: 'painted'`. Everything is built with `engine/src/kit/t
 ## Already done before you start
 
 - The script is locked: `voiceover.txt`. Never change a word.
-- The narration is made in the locked Fenrir style: `audio/voiceover.raw.wav` (never delete it), `audio/voiceover.wav`,
+- The narration is made in the locked channel voice (ElevenLabs Bright since 2026-12-03; Fenrir before): `audio/voiceover.raw.wav` (never delete it), `audio/voiceover.wav`,
   `sentence_times.json` (every word's time), and `fps` and `frames` in `timing.json`.
 - **Never run anything that makes a narration request.** `narrate.py` makes none while the raw take exists, but there
   is no reason to run it at all.
@@ -57,7 +57,7 @@ The narration is limited to 10 Gemini requests a day, so a builder may start bef
 1. **Facts.** If `breakdown.md` has no fact map, check every date, name and number in the words on the web
    (WebSearch, then WebFetch the pages; never trust a snippet for a number). If a locked word is wrong, do not change
    it: write it under "Wording to watch" in `script.md` and say so in your report.
-2. **`script.md`**: title, format, hook formula, words, narration (Fenrir, length), status; the beat table with the real
+2. **`script.md`**: title, format, hook formula, words, narration (voice, length), status; the beat table with the real
    times from `sentence_times.json`; the rulebook check; the fact map (claim | status | sources with URLs); left out on
    purpose; wording to watch; then one **card per place**: purpose, hero prop, what each person does on which word,
    the flight, foreground / midground / background dressing, light, labels.

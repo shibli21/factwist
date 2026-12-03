@@ -1,10 +1,39 @@
 {
   "kind": "speech",
-  "via": "openrouter",
-  "model": "google/gemini-3.8-flash-tts",
+  "model": "gemini-3.8-flash-tts",
   "voice": "Fenrir",
-  "requested_at": "2026-11-27T22:39:56.861Z",
-  "text_sha256": "3f1ad1536ec85130f998bf8cc75bb7f1180f5b5dfc6b5aafa9662280ccf4628f",
+  "requested_at": "2026-12-01T21:32:58.971Z",
+  "request_id": "5edcf09d-e79d-4f53-a601-71e51343bdee",
+  "text_sha256": "a01b99b828e02c40fc638278a53266d2bb5d4367d3344039eb7b7f8b1c37a167",
   "status": "complete",
-  "seconds": 72.45
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY_1",
+      "fp": "d219f2e34f2c",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY_1",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 338,
+    "candidatesTokenCount": 1969,
+    "totalTokenCount": 2307,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 338
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1969
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\040-screwed-lighthouses-into-sea\\audio\\voiceover.raw.native.wav",
+  "output": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\040-screwed-lighthouses-into-sea\\audio\\voiceover.raw.wav",
+  "sha256": "7c0fc6e1aedc5781996502fcf0fb13cf6e10a5aca89a80e14d7133637b719145"
 }

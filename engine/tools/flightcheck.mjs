@@ -43,6 +43,7 @@ let bad = 0;
 try {
   const THREE = await import('three');
   const v = (await import(pathToFileURL(path.join(VIDEOS, id, 'video.js')).href)).default;
+  if (typeof v.prepare === 'function') await v.prepare(); // (Rapier WASM, for a video that bakes physics)
   const w = v.buildWorld(), fps = v.fps, N = v.frames, ASP = 1080 / 1920;
   const cam = (c) => { const k = new THREE.PerspectiveCamera(c.fov, ASP, 0.05, 5000); k.position.copy(c.pos); k.lookAt(c.look); k.updateMatrixWorld(); k.updateProjectionMatrix(); return k; };
   const per = w.shots.map(() => ({ turn: [], side: [], push: [], sp: [], t: [] }));

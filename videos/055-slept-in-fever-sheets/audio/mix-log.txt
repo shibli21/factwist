@@ -1,0 +1,68 @@
+  0.00 s   -18.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -31.0 dB  fire-1.wav  the stove's fire
+  0.00 s   -25.0 dB  night-crickets.mp3  night crickets outside the hut (generated)
+  0.35 s   -24.0 dB  cloth2.ogg  blanket pulled up
+  3.33 s   -15.0 dB  swish-9.wav  whip into s2
+  3.42 s   -26.0 dB  amb_outdoor1_loop.ogg  Havana street
+  3.42 s   -20.0 dB  fire-1.wav  the fire basket
+ 10.24 s   -20.0 dB  click_002.ogg  jar held up
+ 11.42 s   -13.0 dB  ogalaughter_2.ogg  the delegates laugh
+ 12.48 s   -25.0 dB  amb_outdoor1_loop.ogg  camp ambience
+ 12.48 s   -30.0 dB  birds-isaiah658_0.ogg  birds
+ 12.68 s   -22.0 dB  footstep_grass_000.ogg  Reed's steps
+ 13.18 s   -22.0 dB  footstep_grass_001.ogg  Reed's steps
+ 13.68 s   -22.0 dB  footstep_grass_002.ogg  Reed's steps
+ 14.18 s   -22.0 dB  footstep_grass_003.ogg  Reed's steps
+ 14.68 s   -22.0 dB  footstep_grass_004.ogg  Reed's steps
+ 15.18 s   -22.0 dB  footstep_grass_000.ogg  Reed's steps
+ 15.68 s   -22.0 dB  footstep_grass_001.ogg  Reed's steps
+ 17.36 s   -22.0 dB  creak2.ogg  the camp chair creaks under his hand
+ 22.08 s   -31.0 dB  fire-1.wav  the stove's fire
+ 22.08 s   -25.0 dB  night-crickets.mp3  night crickets outside the hut (generated)
+ 22.22 s   -18.0 dB  cloth1.ogg  a sheet shaken out
+ 23.04 s   -18.0 dB  cloth1.ogg  a sheet shaken out
+ 23.10 s   -20.0 dB  cloth4.ogg  bedding
+ 24.28 s   -18.0 dB  cloth1.ogg  a sheet shaken out
+ 26.30 s   -18.0 dB  cloth1.ogg  a sheet shaken out
+ 29.18 s   -17.0 dB  footstep_wood_000.ogg  running out over the boards
+ 29.46 s   -17.0 dB  footstep_wood_001.ogg  running out over the boards
+ 29.60 s   -19.0 dB  doorOpen_1.ogg  the door bangs
+ 29.74 s   -17.0 dB  footstep_wood_002.ogg  running out over the boards
+ 30.02 s   -17.0 dB  footstep_wood_003.ogg  running out over the boards
+ 30.30 s   -17.0 dB  footstep_wood_004.ogg  running out over the boards
+ 30.59 s   -15.0 dB  swish-9.wav  whip into s5
+ 30.68 s   -25.0 dB  amb_outdoor1_loop.ogg  Havana street
+ 30.88 s   -16.0 dB  Stationery_02.wav  the newspaper
+ 34.02 s   -15.0 dB  ogalaughter_2.ogg  the table laughs
+ 34.59 s   -15.0 dB  swish-9.wav  whip into s6
+ 34.68 s   -24.0 dB  birds-isaiah658_0.ogg  morning birds
+ 36.04 s   -15.0 dB  confirmation_001.ogg  pill: all healthy
+ 37.08 s   -32.0 dB  sfx100v2_loop_ambient_01.ogg  room tone
+ 40.73 s   -17.0 dB  click_003.ogg  the gauze comes off the jar
+ 40.88 s   -18.0 dB  mosquito-whine.mp3  mosquitoes whining (generated)
+ 45.68 s   -18.0 dB  impactSoft_medium_000.ogg  the bite
+ 46.36 s   -18.0 dB  error_004.ogg  pill: fever
+ 48.68 s   -15.0 dB  confirmation_002.ogg  pill: recovered
+ 50.58 s   -16.0 dB  confirmation_003.ogg  pill: stayed well
+ 52.52 s   -24.0 dB  mosquito-whine.mp3  the giant mosquito (generated)
+ 53.24 s   -16.0 dB  error_002.ogg  pill: nothing here
+ 54.68 s   -22.0 dB  phaserUp2.ogg  the body turns see-through
+ 56.42 s   -15.0 dB  click_002.ogg  pill: picks it up
+ 58.44 s   -18.0 dB  tick_001.ogg  the dial turns
+ 58.62 s   -18.0 dB  tick_001.ogg  the dial turns
+ 58.80 s   -18.0 dB  tick_001.ogg  the dial turns
+ 58.98 s   -18.0 dB  tick_001.ogg  the dial turns
+ 59.16 s   -18.0 dB  tick_001.ogg  the dial turns
+ 59.34 s   -18.0 dB  tick_001.ogg  the dial turns
+ 59.80 s   -15.0 dB  click_003.ogg  pill: passes it on
+ 60.63 s   -15.0 dB  swish-9.wav  whip into s9
+ 60.72 s   -24.0 dB  amb_outdoor1_loop.ogg  Havana street
+ 60.72 s   -28.0 dB  birds-isaiah658_0.ogg  birds
+ 61.52 s   -16.0 dB  loop_water_02.ogg  water pouring out of the barrel
+ 61.62 s   -12.0 dB  splash_04.ogg  the first gush
+ 62.35 s   -12.0 dB  impactWood_medium_001.ogg  the lid goes on
+ 62.80 s   -15.0 dB  confirmation_001.ogg  pill: fever almost gone
+ 64.03 s   -15.0 dB  swish-9.wav  whip into back
+ 64.12 s   -31.0 dB  fire-1.wav  the stove's fire
+ 64.12 s   -25.0 dB  night-crickets.mp3  night crickets outside the hut (generated)
+ 64.72 s   -24.0 dB  cloth3.ogg  blanket pulled up (the loop back)

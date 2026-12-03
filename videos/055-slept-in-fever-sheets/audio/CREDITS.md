@@ -1,0 +1,11 @@
+# Sound credits for 055-slept-in-fever-sheets ("The Sheets That Couldn't Spread a Fever")
+
+Paste the music line into the video description; the licence requires it.
+
+- Music: "Decisions" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/ (a continuous bed at one level at both ends, because the video loops; raised a little under the stink and the bite)
+- Laughter (the delegates, the café table): supergeek, "OGA laughter", CC0. Fire (the stove, the fire basket): AntumDeluge, "Fire Crackling", CC0. Street ambience: kresiek, outdoor ambience loop, CC0. Birds: isaiah658, CC0. Water pouring and the splash: rubberduck, "40 CC0 water / splash / slime SFX", CC0. Room tone: rubberduck, "100 CC0 SFX #2", CC0. The newspaper: Owlish Media, "Home sounds" (Paper & Stationery), CC0. No credit required.
+- Cloth, the door, the chair creak: Kenney RPG Audio, CC0. Footsteps, the bite, the lid: Kenney Impact Sounds, CC0. Clicks, ticks and confirmations (the pills, the dial): Kenney Interface Sounds, CC0. The see-through shimmer: Kenney Digital Audio, CC0 (kenney.nl). Whip-pan swishes: artisticdude, Swishes Sound Pack, CC0. No credit required.
+- Generated (2026-12-03; both came back about 30 dB quiet and were loudness-normalised to -20 LUFS with ffmpeg, ElevenLabs `eleven_text_to_sound_v3`, paid account, two requests through the API with the workspace `.env` key; the signed-in CLI account is out of quota): `sfx/night-crickets.mp3` (10 s, "tropical night ambience outside a wooden hut: crickets chirping steadily, a soft warm breeze, distant frogs") under every hut-one night flight, and `sfx/mosquito-whine.mp3` (6 s, "a few mosquitoes whining and buzzing close by in a quiet room") in hut two and the reveal.
+- Narration (2026-12-03): ElevenLabs `eleven_v4`, the voice "Factwist Storyteller Bright" (`Ex4Kn9ci7BFQoMq1Chgk`, preset `el_bright`), designed with ElevenLabs Voice Design from a written description (no voice cloned), in the paid account. One request (made by the orchestrator), 1,298 characters; pauses cut to 0.06 s by `narrate.py`, 202 wpm.
+
+Every placed sound, with its time and level, is listed in `audio/mix-log.txt`. To change the mix, edit `sounds.py` and run `python engine/tools/mix.py 055-slept-in-fever-sheets`.

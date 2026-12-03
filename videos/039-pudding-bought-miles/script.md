@@ -1,127 +1,117 @@
 # The Pudding That Bought a Million Miles
 
-Factwist video 039. Format: the hidden system (a loophole in a promotion), told as the mocked maker (a doubted engineer who turns out right). Hook formula: the baffling act ("A man bought a van full of chocolate pudding to get on a plane."). 207 words (`voiceover.txt`, locked, approved). Narration: the locked Fenrir style (preset `fenrir`), one request, **not made yet**. Title is 39 characters.
+Factwist 039, the looping rewrite (written 2026-11-29 with the `writing-shorts-scripts` skill; approved by the user as written on 2026-12-02, narrated in the Fenrir style). `voiceover.txt` holds these words and is locked. The first version (Fenrir, not looping) and its script are kept in `audio/v0/`.
 
-**All times in this file and in `timing.json` are estimates** (phase 1 of the builder brief): 207 words at 218 words a minute from 0.0 s (`words.estimated.json`), so 56.97 s of speech and `frames` = 1724 (57.47 s). Phase 2 puts the real word times from `sentence_times.json` into `W` and `CUT` (the key names are tied to words), keeps the `frames` that `narrate.py` sets, checks the few offsets in the places (every time is `W.x`, `CUT.x` or a small offset from one; the jet's path in `home.js` and the peel times in `kitchen.js` and `hall.js` are offsets from `CUT`/`W`), and re-checks every beat.
+**Promise:** how does a van full of chocolate pudding get a man on a plane?
+**Payoff:** the deal paid by the barcode, not by the price, so ten 25-cent pudding cups earned the same thousand miles as ten two-dollar meals.
 
-Status: phase 1 (picture built on estimated times, no sound yet, no thumbnail).
+## 1. Voiceover
 
-## Beats (estimated times)
+A man filled a van with chocolate pudding to fly for free. You see, in 1999, California engineer David Phillips spotted a Healthy Choice deal. Every ten barcodes from their food earned five hundred frequent flyer miles. Mail them in during May, and that doubled to a thousand. Then, in a discount store, he found their chocolate pudding. Every single cup had its own barcode. So David started buying. His wife Cindy watched the cases pile up. "David, we are never getting those miles." But he kept buying, store after store, until he had about twelve thousand cups. Then came the catch. To get double miles, every barcode had to be peeled off and mailed by the end of May. David and Cindy peeled most of them by hand. But May was running out. So he gave the rest to the Salvation Army. Its volunteers peeled the barcodes for him. The barcodes went in the mail. Then the miles came in. A million and a quarter, enough for thirty-one trips to Europe. Here's the trick. The deal paid by the barcode, not by the price. Ten frozen meals cost about twenty dollars. Ten pudding cups, at twenty-five cents each, cost two dollars fifty. Both earned the same thousand miles. The barcode was worth more than the pudding. And that is why
 
-| Beat | Time (s) | Line | Flight |
+**221 words, 26 sentences. Estimated length 61.3 s:** 221 ÷ 3.7 = 59.7 s of speech, plus 25 gaps × 0.06 s = 1.5 s, plus the 0.1 s tail.
+
+The paragraph really does end on "why", with no full stop. That is the sentence bridge: on the replay, the hook finishes it.
+
+## 2. Beat table
+
+| Time (s) | Line | On screen | Open loop |
 |---|---|---|---|
-| Hook | 0.00 to 3.85 | A man bought a van full of chocolate pudding to get on a plane. | 1 home: the van, hatch up, packed with cases; David holds up a cup; a jet goes over |
-| Setup | 3.85 to 15.96 | You see, in 1999, a California engineer named David Phillips spotted a promotion for frequent flyer miles. Send in barcodes from Healthy Choice food, and the company would give you miles. Get them in by the end of May, and the miles would double. | 2 kitchen: the flyer, the meal carton's barcode, MAY 31 on the calendar |
-| The find | 15.96 to 20.09 | Then he found pudding for twenty-five cents a cup, with a barcode on every one. | 3 discount grocery: 25¢ a cup, the barcode held up |
-| Doubter | 20.09 to 24.22 | His wife Cindy didn't think they'd actually get the miles. She helped peel labels anyway. | 4 kitchen, evening (flash): Cindy not convinced, then peeling |
-| Escalation | 24.22 to 30.28 | And David kept buying pudding. Soon he had bought about twelve thousand cups. Peeling that lot by the deadline was another matter. | 5 garage: another case, the wall of cases, Cindy and the calendar |
-| The fix | 30.28 to 34.40 | So he donated the rest to the Salvation Army. The volunteers helped remove the labels. | 6 charity hall: the case on the table, volunteers peel |
-| Send | 34.40 to 37.43 | Now there was nothing left to do but send them in. | 7 post office: the tub of envelopes, the stamp |
-| Turn | 37.43 to 42.11 | The cups could go out to people who could use them. He just needed the little labels. | 8 charity hall: cases carried away, one label held up |
-| Payoff | 42.11 to 47.06 | Then the miles arrived. A million and a quarter, for a few thousand dollars spent on the promotion. | 9 home, later (flash): the statement from the mailbox, Cindy cheers |
-| Mechanism reveal | 47.06 to 55.05 | Here is the trick. Each barcode counted the same. The company sold meals that cost dollars, and it sold cups that cost cents. Both labels earned the same reward. | 10 reveal: scale A, meal against cup, the same token from each barcode |
-| Last line | 55.05 to 56.97 | The label was worth more than dessert. | 10 reveal: scale B, the label outweighs the cup |
+| 0.0–3.2 | A man filled a van with chocolate pudding to fly for free. | **Home (opening pose).** The red minivan, hatch up, packed with CHOCOLATE PUDDING cases. David holds up a cup. A jet crosses the sky. | Opens A: how does pudding buy flights? |
+| 3.3–13.2 | You see, in 1999, California engineer David Phillips spotted a Healthy Choice deal. Every ten barcodes from their food earned five hundred frequent flyer miles. Mail them in during May, and that doubled to a thousand. | Kitchen (whip). The flyer, then a FROZEN MEAL carton's barcode. 10 BARCODES = 500 MILES, then MAY: x2 = 1,000 by the calendar. | A partly answered (barcodes buy miles). Opens B: why pudding? |
+| 13.2–19.0 | Then, in a discount store, he found their chocolate pudding. Every single cup had its own barcode. So David started buying. | Store (whip). The pudding shelf; he holds a cup up, barcode to camera (BARCODE ON EVERY CUP). Cups go into the cart. **No price shown yet.** | B stays open (the price is held back) |
+| 19.1–27.0 | His wife Cindy watched the cases pile up. "David, we are never getting those miles." But he kept buying, store after store, until he had about twelve thousand cups. | Garage (whip). Cindy, arms crossed, says her line. David carries in another case. The wall of cases (ABOUT 12,000 CUPS). | Opens C: will they get the miles? |
+| 27.1–37.0 | Then came the catch. To get double miles, every barcode had to be peeled off and mailed by the end of May. David and Cindy peeled most of them by hand. But May was running out. | Kitchen, evening (flash). Both peel at the island and the strips arc onto a pile. The calendar: DEADLINE MAY 31, with days crossed off. **Re-hook (44–58%).** | Opens D: can they beat the deadline? |
+| 37.1–43.1 | So he gave the rest to the Salvation Army. Its volunteers peeled the barcodes for him. The barcodes went in the mail. | Charity hall (whip), then the post office (whip). A case set down, three volunteers peeling (SALVATION ARMY, VOLUNTEERS PEEL). Then the tub of envelopes is stamped (SENT IN). | Closes D |
+| 43.2–47.6 | Then the miles came in. A million and a quarter, enough for thirty-one trips to Europe. | Home, later (flash). David at the mailbox holds up the statement; Cindy cheers. 1.25 MILLION MILES, then 31 TRIPS TO EUROPE. | Closes C. B is still open (why did pudding pay so well?) |
+| 47.6–57.9 | Here's the trick. The deal paid by the barcode, not by the price. Ten frozen meals cost about twenty dollars. Ten pudding cups, at twenty-five cents each, cost two dollars fifty. Both earned the same thousand miles. | **Reveal (whip), 78%.** Brass scale A: ten meal cartons (ABOUT $20) on one pan, ten cups (25¢ EACH, $2.50) on the other. A gold 1,000 MILES token rises from each side to the same height (SAME MILES). | Closes B (payoff) |
+| 57.9–60.1 | The barcode was worth more than the pudding. | Scale B: a cup's label peels off and outweighs the bare cup (WORTH MORE). | Closes A |
+| 60.1–61.2 | And that is why | **Cut back to home, ending on the opening pose** (see Seam). | Bridge: the hook finishes the sentence |
 
-## Rulebook check
+Joins: whip, whip, whip, flash, whip, whip, flash, whip, cut. That is 10 place visits and 9 joins.
 
-- Hook: 14 words, a concrete baffling act, first word at 0.0 s, no intro. "You see," opens the setup at about 3.9 s; what is at stake (the miles, the May deadline) by 16 s.
-- Doubter: Cindy, who did not think they would get the miles (20 to 23 s); her doubt is documented, no line is spoken for her.
-- Escalation: 12,000 cups and the deadline (24 to 30 s); the fix (donation, volunteers) and the send (30 to 37 s).
-- Payoff at 42 s; mechanism reveal in the last quarter (from 47.1 s of 57.5): an in-world brass balance with the meal, the cup, the barcodes and the gold MILES tokens.
-- Last line: 7 words, ends about 0.5 s before the video does. No outro, no call to action.
-- 207 words (target 210 to 230: a little short); about 57.5 s (target 55 to 70) at the estimated pace. A real Fenrir take (often about 230 wpm) may land near 54 s.
-- 10 place visits (target 6 to 10), 9 joins (target 8 to 12): whip, whip, flash, whip, whip, whip, whip, flash, flash.
-- Title: "The Pudding That Bought a Million Miles", 39 characters.
+## 3. Seam
 
-## Fact map
+- **Seam line:** "The barcode was worth more than the pudding. And that is why" → "a man filled a van with chocolate pudding to fly for free."
+- **Loop type:** sentence bridge. The payoff lands completely in the two sentences before the tag ("Both earned the same thousand miles. The barcode was worth more than the pudding."). The tag is 4 words and carries no new information. Read it with the voice still rising.
+- **Shot note (frame seam):** a hard cut from scale B back to **home, flight 1's opening composition**: from the street, the red minivan's open hatch packed with cases, David beside it holding a cup at his chest, the house and palms behind, the same golden light. Flight 1 pushes in on the van and David. The closing shot makes the same push at the same speed and ends exactly on flight 1's **start pose** (pos, look, fov). David is back in his frame-1 pose (cup low, about to lift it on "chocolate pudding"). **The jet must match too:** in frame 1 it is about to cross. Put it at the same point on its path in the last frame, which means starting its pass about 1 s before the cut as part of the closing shot, so it is moving the same way at the same speed. **One changed detail (optional):** a fat FREQUENT FLYER STATEMENT envelope sticking out of the mailbox in the foreground. It is gone in frame 1, which is acceptable. Drop it if it reads as a pop.
+- **Sound note:** the narration's "why" ends 0.1 s before the last frame, and "a man" starts at 0.0 s. No music fade. Cut the bed on a bar line, with a 0.1–0.2 s constant-power crossfade into its own opening. The street ambience (birds, distant traffic) must match in level at the end and the start. No swish on this final cut: a hard cut is silent, and a swish tail would ring into frame 1. The jet's whoosh must be continuous across the join: render it so its tail at the end is the same sound as its head at 0.0 s, or leave the jet silent.
+- **Risk:** the locked Fenrir style is one Gemini request, and a paragraph that ends on "why" may still be read with a falling, final tone. Check the take's last word. If it falls, the seam still works in picture but sounds like a full stop. **Fallback seam (an echo, to choose before narration):** replace the tag with "That's why he filled a van with pudding." (8 words, total 225).
+- **Channel rules that block the seam:** the same as 038. `narrate.py` sets narration + 0.5 s (change: +0.1 s for loops), and the music fades in the final second (change: a no-fade option in `sounds.py` / `mixlib.py`). Also, `wordcheck.py` and `narrate.py`'s start finder expect a whole script; a script ending without a full stop should be checked to make sure it still parses.
 
-Checked 2026-11-27 (see `facts.md`; pages fetched and read).
+## 4. Hook alternates
 
-| Claim in the script | Status | Sources |
-|---|---|---|
-| He filled a van with chocolate pudding | confirmed | [UC Davis, "Engineer Finds Sweet Travel Deal in Cups of Pudding", 4 Feb 2000](https://aggiehero.ucdavis.edu/news/engineer-finds-sweet-travel-deal-cups-pudding) |
-| 1999; David Phillips, a California engineer | confirmed | UC Davis; [Wikipedia, David Phillips (entrepreneur)](https://en.wikipedia.org/wiki/David_Phillips_(entrepreneur)) |
-| Healthy Choice barcodes earned frequent flyer miles | confirmed | UC Davis; Wikipedia; [Gizmodo](https://gizmodo.com/how-an-engineer-earned-1-25-million-air-miles-by-buying-1339646546) |
-| In by the end of May, the miles doubled | confirmed | UC Davis (early-bird rate, May 31 deadline); Wikipedia (doubled if mailed during May 1999) |
-| Pudding for 25 cents a cup | confirmed | UC Davis; Wikipedia; Gizmodo |
-| A barcode on every cup | confirmed by the numbers | the totals need it: about 12,500 cups at the doubled rate gives the reported 1.25 million miles |
-| His wife Cindy didn't think they'd get the miles; she helped peel | confirmed | UC Davis ("She never thought we'd get the miles"; "Phillips and his wife, Cindy, peeled off most of the bar codes themselves"); Gizmodo; [Johnny Jet Q&A](http://vintage.johnnyjet.com/folder/reporters/puddingguyqa.html) |
-| About twelve thousand cups | confirmed (rounded) | 12,500 (UC Davis), 12,150 (Wikipedia, Gizmodo), 12,000 (InsideFlyer, Johnny Jet) |
-| Peeling by the deadline was the problem; he gave the rest to the Salvation Army, whose volunteers removed the labels | confirmed | UC Davis; Gizmodo |
-| A million and a quarter miles | confirmed (small variation) | UC Davis 1.25 million; Wikipedia 1,253,000; [InsideFlyer, 2003](https://www.insideflyer.com/2003/01/23/reader-profile-3/) 1.25 million; Gizmodo 1,280,000 |
-| A few thousand dollars spent on the promotion | confirmed (rounded) | sources give $2,000, about $2,500 and $3,140 (the last includes other products); "a few thousand" fits all |
-| Each barcode counted the same; meals cost dollars, cups cost cents | confirmed | the terms count barcodes, not spend (UC Davis, Wikipedia, Gizmodo); Wikipedia: a frozen meal about $2, pudding 25 cents |
+- **Paradox:** "Pudding cost a quarter a cup. Yet one man's pudding bought a million miles." (14 words)
+- **If you, then this:** "If you buy twelve thousand pudding cups, you can fly for free." (12 words)
 
-## Left out on purpose
+## 5. Audit
 
-- **The exact cup count and cost.** The words say "about twelve thousand" and "a few thousand dollars"; the picture says ABOUT 12,000 CUPS (over the garage stacks, never on the van) and FOR A FEW THOUSAND $, with no exact sum anywhere.
-- **The $815 tax write-off, lifetime airline status, the soup miles.** True or widely reported, outside the story.
-- **When the miles were credited.** No source gives a date; the yard flight is simply "later" (a flash) with no date on screen.
-- **The per-barcode mile values.** The picture never shows a number of miles per cup; the tokens are equal and say only MILES.
-- **Any brand or livery.** No Healthy Choice logo or packaging (the carton says FROZEN MEAL in our font), no airline (the jet is plain white with a blue line, the statement says FREQUENT FLYER STATEMENT), no Salvation Army shield (the hall's banner says DONATIONS; the name is a pill on its word), no postal-service branding, no shop name.
+```
+Script: 039 The Pudding That Bought a Million Miles (loop)    Words: 221    Est. length: 61.3 s    Verdict: PASS
+```
+
+| Check | Result | Line | Fix |
+|---|---|---|---|
+| H1 | pass | "A man filled..." at 0.0 s | |
+| H2 | pass | "A man" plus a van of pudding | |
+| H3 | pass | A van full of chocolate pudding, for flights, is filmable and odd. | |
+| H4 | pass | "How does pudding buy flights?" is answered exactly by the barcode rule. | |
+| H5 | pass | 12 words, in captions | |
+| C1 | pass | You see (because), Then he found (therefore: the cheap barcode), So (therefore), But he kept buying, Then came the catch (but), But May was running out, So (therefore), Then the miles came in (therefore), Here's the trick (because). | |
+| C2 | pass | The longest sentence is 4.9 s ("To get double miles, every barcode...") and carries three images: peeling, mailing, the calendar. | |
+| C3 | pass | B (why pudding?) is open from 13 s to the reveal, because the price is now held back until 53 s. C and D open and close in between. | |
+| C4 | pass | The deadline catch falls at 44–58%. | |
+| C5 | pass | Cindy's doubt is now a committed line, spoken in the garage. | |
+| L1 | pass | "Now there was nothing left to do but send them in" and "The cups could go out to people who could use them" are cut. Every line names a cup, a barcode, a person, a number or a place. | |
+| L2 | pass | Mostly 12 words or fewer. The few 13–14 word lines are spoken lists. | |
+| L3 | pass | "He just needed the little labels" (a repeat) is cut. | |
+| L4 | pass | 1999, five hundred and a thousand miles, May, twelve thousand cups, twenty-five cents, a million and a quarter, thirty-one trips, twenty dollars, two dollars fifty. | |
+| P1 | pass | The explanation starts at 47.6 s, 78%. | |
+| P2 | pass | "The deal paid by the barcode, not by the price." plus the two price lines | |
+| P3 | pass | It answers "how does pudding get you on a plane" exactly. | |
+| P4 | pass | It ends on the bridge tag, with no outro. | |
+| P5 | pass | "...And that is why a man filled a van with chocolate pudding to fly for free." The payoff has landed before the tag, which is 4 words. | |
+| P6 | pass | The shot note, the jet's motion match, the sound note and the clashes are written. | |
+| N1 | pass | 61.3 s | |
+| N2 | pass | 221 words | |
+
+Biggest single fix: the price is held back for the reveal, so "why pudding?" stays open to the last 20%, and the reveal is plain arithmetic a viewer can repeat.
+
+## New facts and sources
+
+- **The rates: 500 miles per 10 barcodes, 1,000 per 10 if mailed by 31 May.** UC Davis, 4 February 2000 ("1,000 miles for every 10 bar codes submitted by May 31"; "500 miles for every 10 bar-code labels sent in by Dec. 31"): https://aggiehero.ucdavis.edu/news/engineer-finds-sweet-travel-deal-cups-pudding . Wikipedia agrees ("double from 500 miles to 1,000 miles for every 10 UPCs"): https://en.wikipedia.org/wiki/David_Phillips_(entrepreneur) . The old `script.md` left the per-barcode values out, but the sources don't disagree. The rule is simply per ten barcodes.
+- **Frozen meals about $2.** Wikipedia ("selling for $2"). "Ten frozen meals cost about twenty dollars" is arithmetic on that.
+- **Enough for 31 trips to Europe.** UC Davis ("50 roundtrip flights anywhere in the United States, 21 trips to Australia and back or 31 trips to Europe").
+- **"Store after store".** UC Davis ("he hit every Grocery Outlet store between here and Fresno"). No store name is said or shown.
+- **David and Cindy peeled most of them; the Salvation Army volunteers did the rest.** UC Davis (already in the old fact map). "So he gave the rest" follows it. The donation was not a deal in exchange for the peeling (UC Davis says both were arranged together), so the script says neither "in exchange" nor "if".
+- Still left out: the exact count (12,500 / 12,150 / 12,000), the exact spend ($3,140 includes other products), the tax deduction, the date the miles arrived, the 300-cups-to-Aruba line, and all brand art.
 
 ## Wording to watch
 
-- Cindy's doubt is documented ("She never thought we'd get the miles"); she speaks no line, she only shakes her head (pill: NOT CONVINCED).
-- "A man bought a van full of chocolate pudding": he bought far more than one van load (UC Davis: one Mercury Villager held 3,456 cups). The hook shows one van; its pill says CHOCOLATE PUDDING, not a number. The van is a generic red toy minivan, not a Mercury Villager.
-- "Each barcode counted the same" is the mechanism; no mile value per cup is shown (the facts allow only 50 or 100, and we show neither).
-- "The cups could go out to people who could use them" is the Salvation Army donation; the hall shows people carrying cases away with the pill GIVEN AWAY, and no food bank by name.
-- The calendars show MAY 1999 (the 1st is drawn on a Saturday, as it was); the garage calendar crosses off days to the 26th to show the deadline closing in, which is illustrative, not a documented date. The post office calendar shows May with nothing marked.
-- The kitchen, garage, store, hall and post office are our own illustrative sets; the house number 1204 and the plate 3TZK 81 are invented and belong to no one.
-- The reveal is a model: the meal and cup are many times life size; the balance shows value, not weight.
+- Cindy's line "David, we are never getting those miles." is dramatised. The documented version is David's report: "She never thought we'd get the miles." Show her saying it as a wife would, with no quote pill.
+- "To fly for free": he spent a few thousand dollars, so "free" means flights paid in miles. That is fair, but nothing on screen should say FREE FLIGHTS with a price of zero.
+- "To get double miles, every barcode had to be... mailed by the end of May": the deadline was only for the doubled rate. The deal itself ran to 31 December. Keep the pill DOUBLE MILES: BY MAY 31.
+- "Ten frozen meals cost about twenty dollars": this comes from Wikipedia's $2 price. Pills say ABOUT $20, never a brand or a product photo.
+- "Every single cup had its own barcode" holds by the numbers (about 12,500 cups at 100 miles each gives the 1.25 million).
+- "Thirty-one trips to Europe" is UC Davis's own figure. Say "trips", never "round trips", on the pill.
+- Numbers as the narrator reads them: "five hundred", "a thousand", "about twelve thousand", "a million and a quarter", "thirty-one", "twenty-five cents", "two dollars fifty".
+- No Healthy Choice logo, airline livery or Salvation Army shield, as before. The names go in pills, in our font.
 
-## Places (cards)
+## 6. As built (2026-12-02)
 
-### Place: home (flights 1, 5, 9) — `places/home.js`
-- **Purpose:** the hook (a van full of pudding); the garage filling up and the deadline; the miles arriving.
-- **Hero prop:** the red toy minivan (`props.js` `minivan()`): glossy body, dark glass house, roof rails with posts, a rear hatch up on two gas struts, tall tail lights, chrome hub caps and handles, mirrors, a grille and headlights, sliding-door seams, side trim, a plate; its back and side windows packed with printed CHOCOLATE PUDDING cases. In the garage the hero is the wall of cases (instanced, 8 high, 15 deep).
-- **People:** David (blue shirt, glasses, moustache). Flight 1: holds a pudding cup low, lifts it beside his face on "chocolate pudding", nods on "van", points at the jet on "plane" with a laugh. Flight 5: walks in from the van with a case (face to us), sets it on a small stack on "soon", points at the wall of cases on "twelve thousand"; Cindy (printed dress, yellow cardigan, bun) sits at a side table peeling labels, looks up at the stacks on "peeling", at the calendar on "deadline", head in hand on "another matter". Flight 9: David opens the mailbox, takes out the statement on "miles", turns to us and holds it up on "million"; Cindy runs out of the front door and cheers on "quarter".
-- **Flight:** 1: from the street, a push in on the van's open back and David, then down and tilting up as the jet crosses. 5: inside the garage looking out at him walking in, round to the wall of cases, across to Cindy and the calendar. 9: from the street on the mailbox and David, easing back to take in Cindy and the house.
-- **Dressing:** foreground: lawn edge, curb, the mailbox; midground: driveway, the van, wheelie bins, hose reel, potted plants, flower boxes, a picket fence, a porch lamp, the front door; background: the stucco house with a tile roof, three palms, two trees, neighbour houses, a street lamp, dry golden hills. Garage: stacked cases, shelves of paint tins, a broom, the folding table with trays and a label pile, a red chair, the rolled-up garage door and tracks, a ceiling bulb.
-- **Light:** golden, the sun turned toward each camera (from the street; into the garage).
-- **Labels:** CHOCOLATE PUDDING ("chocolate"); ABOUT 12,000 CUPS ("twelve"); DEADLINE: MAY 31 ("deadline"); 1.25 MILLION MILES ("million"); FOR A FEW THOUSAND $ ("few").
+Narration: 63.20 s, 210 wpm as generated (under the 222 cap, not slowed); video 63.30 s (1,899 frames). Word-checked with `faster_whisper` medium.en on the doubtful spots: every word as written ("Mail them in", "the rest to the Salvation Army", "twenty-five cents"). The last word, "why", was not measured for pitch (no librosa here).
 
-### Place: kitchen (flights 2, 4) — `places/kitchen.js`
-- **Purpose:** the promotion and its rules; Cindy's doubt.
-- **Hero prop:** the kitchen island: drawers with steel pulls, an oak top, the flyer (FREQUENT FLYER MILES / SEND IN BARCODES / DOUBLE IN MAY!), a FROZEN MEAL carton with its barcode, a fruit bowl, a mug, a dial phone, a radio, a hard hat and rolled plans (he is an engineer), a stack of mail.
-- **People:** flight 2: David reads, picks up the flyer on "spotted" and shows it, taps the carton's barcode on "barcodes", walks to the fridge on "get them in" and points at MAY 31 on "end of May". Flight 4 (evening): Cindy, hands on hips, shakes her head on "didn't think", looks at us on "actually", shrugs on "she", then peels three labels; David peels happily beside her, the strips arc onto a pile.
-- **Flight:** 2: wide on the kitchen, in to him and the flyer, down to the carton, across to the calendar. 4: on the two of them over the island covered in pudding, settling on the peeling hands.
-- **Dressing:** counters with a sink and a stove under a hood, upper cabinets, a fridge with magnets and a drawing, a window on a street with palms (day, then dusk), a clock, a framed picture, toaster, kettle, knife block, canisters, microwave, paper towels, plants on the sill, pendant lamps, a rug, a waste basket, bar stools at the ends; in the evening, cases on the floor.
-- **Light:** bright day room; warm lamp light in the evening.
-- **Labels:** CALIFORNIA, 1999; DAVID PHILLIPS, ENGINEER; FREQUENT FLYER MILES; BARCODES = MILES; BY MAY 31; MILES x2 ("double"); CINDY; NOT CONVINCED.
+| CUT | Time (s) | Place | Join | What happens |
+|---|---|---|---|---|
+| s1 | 0.00 | home | (start) | the van's open back packed with cases; David lifts a cup; the jet passes over the roofs |
+| s2 | 3.51 | kitchen, day | whip | the flyer, taps on a meal carton's barcode, he points up at the MAY calendar on the wall behind him |
+| s3 | 15.28 | store | whip | a cup off the shelf, held up to us (no price shown), dropped in the cart |
+| s4 | 21.98 | home, garage | whip | he sets a case down; Cindy, arms folded, says her line; the wall of cases; she facepalms |
+| s5 | 30.75 | kitchen, evening | flash (the only one) | the calendar, down to the peeling, the two of them, up to the days crossed off |
+| s6 | 39.13 | charity hall | whip | he sets the case down; three volunteers peel |
+| s7 | 43.05 | post office | whip | the tub on the counter, two stamps (1.2 s) |
+| s8 | 44.21 | home, yard | cut | mailbox, the statement held up; Cindy runs out and cheers |
+| s9 | 49.18 | reveal | whip | ten meals against ten cups on scale A, barcodes glow, prices, two tokens rise to the same height; the top cup's label outweighs the bare cup on scale B |
+| back | 62.21 | home | cut | flies into frame 0's pose (loopcheck PASS) |
 
-### Place: discount grocery (flight 3) — `places/store.js`
-- **Purpose:** 25 cents a cup, a barcode on every one.
-- **Hero prop:** the pudding section of the shelf: three shelves of cups packed rows deep, yellow 25¢ price cards on each shelf edge, a big 25¢ A CUP card hanging over it, a PUDDING tag; the cup in his hand, its barcode to us.
-- **People:** David by his cart takes a cup on "found", turns to us laughing on "cents", holds it up beside his face on "cup" and nods on "every". A clerk kneels far down the aisle stocking a shelf.
-- **Flight:** down the aisle to David and the cup, ending close on the barcode.
-- **Dressing:** two long gondola runs of boxes and cans, shelf-edge strips, hanging AISLE 5 signs, a SALE talker, a DEAL! end cap of cases, a mop bucket, a stack of cases, freezer cases with FROZEN FOOD over them at the end, ceiling light boxes, a glossy tiled floor, the wire cart (basket, red grip, casters).
-- **Light:** bright, cool shop light.
-- **Labels:** 25¢ A CUP ("twenty-five"); BARCODE ON EVERY CUP ("barcode").
-
-### Place: charity hall (flights 6, 8) — `places/hall.js`
-- **Purpose:** the donation; the volunteers peeling; the cups going out; just the labels.
-- **Hero prop:** the long table: red skirt, labelled stock cups, open trays of cups with and without labels, the blue label tray filling up as strips arc into it, the case he brought.
-- **People:** three volunteers (red shirt, blue dress and glasses, yellow shirt) peel from "volunteers"; David carries in a case and sets it on the table end on "rest", turns to us on "Salvation". Flight 8: two people carry cases of peeled cups away on "go out", looking back at us happily; David picks a label out of the tray and holds it up beside his face on "little labels".
-- **Flight:** 6: from David arriving at the table end, across the volunteers, in to the peeling hands. 8: on the people leaving, across to David and the label.
-- **Dressing:** DONATIONS banner, bunting, a notice board, a clock, windows on palms, an open doorway, pallets of cases, a hand truck, stacked chairs, a tea urn and cups, an upright piano, a coat stand, plants, a tiled floor.
-- **Light:** warm daylight room.
-- **Labels:** SALVATION ARMY ("Salvation"); VOLUNTEERS PEEL ("volunteers"); GIVEN AWAY ("out"); JUST THE LABELS ("little").
-
-### Place: post office (flight 7) — `places/post.js`
-- **Purpose:** send them in.
-- **Hero prop:** the counter: a panelled walnut front, brass kick rail, a postal scale, an ink pad and rubber stamp, envelopes, a bell, a POSTAGE sign; the tub of envelopes.
-- **People:** David walks in with the tub and sets it on the counter on "send", turns to us and nods; the clerk (blue uniform and cap) picks up the stamp and stamps on "send" and "in".
-- **Flight:** from the room's front to the counter, settling on the two of them.
-- **Dressing:** a wall of brass P.O. boxes, a MAIL EARLY poster, a clock, a MAY 1999 calendar, a LETTERS slot, a STAMPS machine, a mail hamper and sacks, rope stanchions, a bench, a plant, a window.
-- **Light:** bright, cool daylight.
-- **Labels:** SENT IN ("send").
-
-### Place: reveal (flight 10) — `places/reveal.js`
-- **Purpose:** the mechanism: every barcode earns the same; the label is worth more than the dessert.
-- **Hero prop:** brass balance scale A (navy base with a brass ring, column with collars, pivot ball and finial, a dial and red pointer, beam with end knobs, chains, dished pans): a FROZEN MEAL carton on the left pan (heavier, sinks), a pudding cup on the right. Their barcodes glow on "each barcode"; a gold MILES token rises from each to the same height. Scale B beside it.
-- **Action:** DOLLARS over the meal, CENTS over the cup; SAME REWARD over the two tokens. On "the label was worth", the cup's label peels off and arcs with its token onto B's left pan, the bare cup flies to B's right pan, and B tips to the label's side.
-- **Flight:** one continuous orbit: wide on A, up to the tokens, in to the meal, across to the cup, back out for both tokens, then across to B.
-- **Dressing:** a glossy navy tiled floor, a glowing back wall, brass posts, stanchions round each scale, spot cones and pools of light, giant dim pudding cups on plinths in the background.
-- **Light:** a dark showroom with a cool key, strong bloom.
-- **Labels:** SAME MILES ("counted"); DOLLARS ("dollars"); CENTS ("cents"); SAME REWARD ("same"); WORTH MORE ("worth").
+Depth staging (skill `ricks-camera`): the garage puts David and Cindy side by side facing the lens with the wall of cases behind; the kitchen hangs the calendar on the wall right behind the island so it stacks above the two of them in the tall frame. `flightcheck.mjs`: only the reveal is flagged (SLIDE/PAN at 59.5 s), the intended move from scale A to scale B. `spatialcheck.mjs`: two REACH residuals of 9 to 12 cm on peel taps in the evening kitchen (the hands are at the lids on the stills) and two FEET of 3 cm mid-stride; no other findings.

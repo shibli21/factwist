@@ -1,10 +1,11 @@
-// 040 place: the REVEAL (flight CUT.reveal, one flight to the end). A glossy half-size model of the Wyre light standing
-// in a block of see-through sand under a slab of glass water, on a plinth in a dark studio:
-//   down to the foot of the front pile: the broad screw blade ("at the bottom of each pile")
-//   the column of sand above it lights up ("the sand sat on top of it")
+// 040 place: the REVEAL (flight CUT.reveal to CUT.back). A glossy half-size model of the Wyre light standing in a block
+// of see-through sand under a slab of glass water, on a plinth in a dark studio:
+//   down to the foot of the front pile: the broad screw blade, three feet wide ("each screw was a broad iron blade")
+//   the column of sand above it lights up ("buried in the sand")
 //   a red arrow pulls up on the pile and the lit sand widens into an upside-down cone, the mass the blade has to lift
-//   ("pull on the pile, and that buried blade has a whole mass of sand resisting it", after Mitchell's 1848 paper)
-//   up and back: a cone of sand under every pile ("the sandbank became the anchor")
+//   ("pull on a leg, and that blade has to lift the whole cone of sand above it", after Mitchell's 1848 paper)
+//   up and back: a cone of sand under every pile ("became the anchor"); then the lamp and the cones fade and only the
+//   seven blades glow ("and Mitchell never saw any of it")
 // Model space: the sand surface at y = 0, the model at scale S of the real light.
 import * as THREE from 'three';
 import { paint, matte, mapped, brass, glow, canvasTex } from '@kit/toy/mat.js';
@@ -26,6 +27,7 @@ const S = 0.5, HX = 4.4, DEPTH = 2.5, WATER = 1.2;
 const P1 = pileXZ(1).map((v) => v * S); // the front pile
 const BLADE_Y = (-BUR + PILE_R * 1.5 + 0.16) * S; // about the middle of the blade's turn
 const sm = (a, b, t) => ease((t - a) / (b - a));
+const fade = (t) => sm(W.never - 0.1, W.saw + 0.45, t); // "and Mitchell never saw any of it": the lamp goes down, the blades glow
 
 function strataTex() {
   return canvasTex(512, 512, (c, w, h) => {
@@ -71,6 +73,7 @@ export function buildReveal() {
   model.scale.setScalar(S);
   g.add(model);
   model.userData.setLit(1);
+  timed.push((t) => model.userData.setLit(1 - 0.92 * fade(t)));
   // the sand: a see-through block with strata on its sides; the face toward the camera is the clearest
   const strata = strataTex();
   const side = (op) => new THREE.MeshPhysicalMaterial({ map: strata, color: '#ffffff', roughness: 0.35, clearcoat: 0.6, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide });
@@ -111,15 +114,15 @@ export function buildReveal() {
     for (const { c, rim, i } of cones) {
       let op = 0, top = RB;
       if (i === 1) {
-        const col = sm(W.sandSat - 0.1, W.sandSat + 0.5, t), cone = sm(W.pull + 0.2, W.mass + 0.2, t);
+        const col = sm(W.buried - 0.1, W.buried + 0.5, t), cone = sm(W.lift - 0.1, W.sandAbove + 0.2, t);
         op = 0.22 * col + 0.2 * cone + 0.08 * cone * Math.sin(t * 9) ** 2;
         top = RB + (RT - RB) * cone;
       } else {
-        const k = sm(W.sandbank2 - 0.1 + (i % 6) * 0.08, W.sandbank2 + 0.6 + (i % 6) * 0.08, t);
+        const k = sm(W.became - 0.1 + (i % 6) * 0.08, W.became + 0.6 + (i % 6) * 0.08, t);
         op = 0.34 * k;
         top = RB + (RT - RB) * k;
       }
-      c.material.opacity = op;
+      c.material.opacity = op * (1 - 0.75 * fade(t));
       c.visible = op > 0.005;
       c.userData.set(RB, top);
       rim.visible = c.visible;
@@ -141,30 +144,42 @@ export function buildReveal() {
   g.add(arrow);
   timed.push((t) => {
     const on = sm(W.pull - 0.1, W.pull + 0.15, t);
-    arrow.visible = t > W.pull - 0.1 && t < W.sandbank2 + 0.3;
-    const out = 1 - sm(W.sandbank2 - 0.2, W.sandbank2 + 0.3, t);
+    arrow.visible = t > W.pull - 0.1 && t < W.became + 0.3;
+    const out = 1 - sm(W.became - 0.2, W.became + 0.3, t);
     arrow.scale.setScalar(Math.max(0.001, 0.75 * back((t - (W.pull - 0.1)) / 0.3) * out));
     arrow.position.y = 0.25 + 0.12 * on * Math.abs(Math.sin((t - W.pull) * 5));
     // the pile strains upward a hair (and so does the model), then is held
-    model.position.y = 0.012 * on * Math.abs(Math.sin((t - W.pull) * 5)) * (1 - sm(W.resisting, W.sandbank2, t));
+    model.position.y = 0.012 * on * Math.abs(Math.sin((t - W.pull) * 5)) * (1 - sm(W.sandAbove, W.became, t));
     grains.visible = t > W.pull + 0.2;
     for (const q of gl) q.m.position.y = q.y + 0.04 * Math.sin(t * 3 + q.ph);
-    gm.color.set('#ffe2a0').multiplyScalar(1.4 + 1.4 * sm(W.pull + 0.2, W.mass, t));
+    gm.color.set('#ffe2a0').multiplyScalar((1.4 + 1.4 * sm(W.lift, W.cone + 0.4, t)) * (1 - 0.8 * fade(t)));
   });
 
+  // the seven blades glow as the rest fades
+  const bladeGlow = new THREE.MeshBasicMaterial({ color: '#ffcf6a', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+  const halos = [];
+  for (let i = 0; i < 7; i++) {
+    const [x, z] = pileXZ(i).map((v) => v * S);
+    const h = M(new THREE.TorusGeometry(RB * 0.92, 0.035, 8, 40), bladeGlow, { rot: [Math.PI / 2, 0, 0], at: [x, BLADE_Y, z], cast: false });
+    h.renderOrder = 6;
+    g.add(h); halos.push(h);
+  }
+  timed.push((t) => { const f = fade(t); bladeGlow.opacity = 0.95 * f; halos.forEach((h, i) => { h.visible = f > 0.005; h.scale.setScalar(1 + 0.06 * Math.sin(t * 4 + i)); }); });
+
   const shots = [
-    { name: 'reveal: the screw blade, the sand on top of it, the pull, the cone of sand; every pile anchored', from: CUT.reveal, to: CUT.end, in: 'flash', mood: STAGE, shadow: 16, hazeD: 0.01,
-      T: [CUT.reveal, W.bottom, W.blade, W.pull, W.mass, W.sandbank2, CUT.end],
-      pos: [[6.8, 3.2, 10.4], [2.4, -0.6, 6.4], [1.5, -0.95, 5.2], [2.6, 0.5, 7.4], [3.0, 0.6, 7.9], [7.6, 5.0, 13.6], [9.4, 7.2, 17.2]],
-      look: [[0, 0.4, 0.6], [0.1, -1.1, 2.4], [0.0, -1.35, 2.5], [0.1, 0.0, 2.4], [0.1, -0.3, 2.3], [0, 1.8, 0], [0, 3.0, 0]],
-      fov: [34, 32, 30, 33, 33, 35, 36], focus: [11.6, 4.5, 2.9, 5.2, 5.7, 14.6, 19.2], K: [50, 70, 80, 70, 70, 45, 40], band: 0.05 },
+    { name: 'reveal: the broad screw blade, buried; the pull, the cone of sand; every pile anchored; the light fades', from: CUT.reveal, to: CUT.back, in: 'push', mood: STAGE, shadow: 16, hazeD: 0.01,
+      pace: 'push',
+      T: [CUT.reveal, W.broad, W.threeFeet, W.pull, W.cone, W.became, CUT.back],
+      pos: [[3.1, 1.9, 18.2], [0.9, -0.4, 7.0], [0.6, -0.9, 5.6], [0.9, 0.3, 7.6], [1.1, 0.5, 8.4], [3.2, 4.2, 14.5], [3.8, 5.2, 16.6]],
+      look: [[0, -0.9, 2.5], [0, -1.3, 2.5], [0, -1.4, 2.5], [0, -0.4, 2.5], [0, -0.5, 2.4], [0, 1.0, 0.5], [0, 1.6, 0.4]],
+      fov: [34, 32, 30, 33, 33, 35, 36], focus: [10.5, 4.7, 3.3, 5.2, 6.1, 14.5, 16.6], K: [50, 70, 80, 70, 70, 45, 40], band: 0.05 },
   ];
   const labels = [
-    ['SCREW BLADE', { at: [P1[0] + 0.05, BLADE_Y + 0.6, P1[1] + 0.35], from: W.broad, to: W.sandSat - 0.05, size: 0.05 }],
-    ['SAND ON TOP', { at: [P1[0] + 0.4, -0.35, P1[1] + 0.3], from: W.sandSat + 0.15, to: W.pull - 0.05, size: 0.05 }],
-    ['PULL', { at: [P1[0] + 0.75, 1.0, P1[1] + 0.1], from: W.pull + 0.1, to: W.mass - 0.1, size: 0.055, rim: '#ff6b5a' }],
-    ['MASS OF SAND', { at: [P1[0] + 1.0, -0.25, P1[1] + 0.3], from: W.mass, to: W.sandbank2 - 0.05, size: 0.05, icon: 'tri' }],
-    ['THE ANCHOR', { at: [2.0, -0.5, HX + 0.2], from: W.sandbank2 + 0.3, to: CUT.end + 1, size: 0.06, icon: 'tick' }],
+    ['SCREW BLADE', { at: [P1[0] + 0.05, BLADE_Y + 0.32, P1[1] + 0.35], from: W.broad, to: W.threeFeet - 0.1, size: 0.05 }],
+    ['3 FEET WIDE', { at: [P1[0] + 0.05, BLADE_Y + 0.32, P1[1] + 0.35], from: W.threeFeet, to: W.pull - 0.15, size: 0.05 }],
+    ['PULL', { at: [P1[0] + 0.85, 0.45, P1[1] + 0.15], from: W.pull + 0.05, to: W.cone - 0.1, size: 0.055, rim: '#ff6b5a' }],
+    ['CONE OF SAND', { at: [P1[0] + 1.2, 0.6, P1[1] + 0.3], from: W.cone, to: W.became - 0.1, size: 0.05, icon: 'tri' }],
+    ['THE ANCHOR', { at: [2.0, -0.5, HX + 0.2], from: W.anchor - 0.1, to: W.never - 0.05, size: 0.06, icon: 'tick' }],
   ];
   return {
     g, shots, labels,

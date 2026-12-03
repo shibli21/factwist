@@ -1,7 +1,10 @@
 // 039 place: the KITCHEN of the house, 1999. Two flights:
-//   s2 (CUT.s2)  day: David at the island spots the flyer, taps a meal carton's barcode, points at MAY 31 on the calendar
-//   s4 (CUT.s4)  evening (a flash): the island covered in pudding; Cindy is not convinced, then peels labels anyway
-// Local space: floor y = 0, back wall z = -3 (counters, window, fridge, calendar), the island at the centre, cameras at +z.
+//   s2 (CUT.s2)  day: David at the island spots the flyer, taps a meal carton's barcode, steps back under the MAY
+//                calendar on the wall behind the island and points at it
+//   s5 (CUT.s5)  evening (the one flash): the catch. On the calendar, down to the island where David and Cindy peel
+//                cup after cup, then back up to the calendar as the days of May are crossed off
+// Local space: floor y = 0, back wall z = -3 (counters, window, fridge), the calendar on the wall right behind the
+// island (stacked above the people in the tall frame), the island at the centre, cameras at +z.
 import * as THREE from 'three';
 import { paint, matte, mapped, steel, glass, glow, canvasTex, ink } from '@kit/toy/mat.js';
 import { MOOD, dir, sunAt } from '@kit/toy/env.js';
@@ -22,10 +25,10 @@ const DAY = {
 const EVE = { ...sunAt(MOOD.ROOM, 28, 46), sunI: 2.0, envI: 1.0, exposure: 0.9, bloom: 0.7 };
 const TOP = 0.92, BACK = -3.0;
 const ISL = [0, -0.5]; // island centre (x, z); 2.3 wide, 0.95 deep
-const DAV2 = [0.15, 0, -1.2], DAV2B = [1.85, 0, -1.6];
-const CAL = [3.0, 1.5, BACK + 0.02];
+const DAV2 = [0.15, 0, -1.2], DAV2B = [0.6, 0, -1.9]; // he steps back under the calendar
+const CAL = [0.12, 1.92, BACK + 0.02], CAL_S = 1.3; // the calendar, above the stove (no hood)
 const FLY = [-0.3, TOP + 0.004, -0.72], CARTON = [0.48, TOP, -0.82];
-const CIN4 = [-0.5, 0, -1.2], DAV4 = [0.7, 0, -1.2];
+const CIN4 = [-0.28, 0, -1.07], DAV4 = [0.52, 0, -1.08];
 
 function cabinets(x0, x1, { h = 0.9, d = 0.62, color = '#e9e1cd', top = '#3f4a5a', z = BACK, seed = 1, upper = false } = {}) {
   const g = new THREE.Group(), body = paint(color, { roughness: 0.45 }), pull = steel(0.2);
@@ -52,12 +55,14 @@ export function buildKitchen() {
 
   // ---- the back wall: counters with a sink and stove, upper cabinets, the fridge, the calendar ----
   g.add(cabinets(-3.55, 1.5, { seed: 2 }));
-  g.add(at(cabinets(-3.55, -2.3, { h: 0.75, d: 0.36, upper: true }), 0, 1.55, 0), at(cabinets(-0.3, 1.5, { h: 0.75, d: 0.36, upper: true }), 0, 1.55, 0));
+  g.add(at(cabinets(-3.55, -2.3, { h: 0.75, d: 0.36, upper: true }), 0, 1.55, 0), at(cabinets(1.3, 1.5, { h: 0.75, d: 0.36, upper: true }), 0, 1.55, 0));
+  // a spice shelf beside the calendar
+  const shelf = G(M(rbox(0.5, 0.03, 0.16, 0.01), F.wood(F.OAK, 44), { at: [0, 0, 0] }), ...[0, 1, 2, 3].map((i) => M(cyl(0.03, 0.1, 12), paint(['#c44140', '#f0b83a', '#3f8a5a', '#e9e6de'][i]), { at: [-0.18 + i * 0.12, 0.065, 0] })));
+  g.add(at(shelf, 0.85, 1.55, BACK + 0.09));
   g.add(M(rbox(0.7, 0.04, 0.45, 0.01), steel(0.2), { at: [-1.3, TOP + 0.01, BACK + 0.32] }), M(pipe([[-1.3, TOP, BACK + 0.08], [-1.3, TOP + 0.32, BACK + 0.08], [-1.3, TOP + 0.32, BACK + 0.26]], 0.016, 8, 12), steel(0.2)));
   const stove = new THREE.Group();
   stove.add(M(rbox(0.76, 0.03, 0.6, 0.01), matte('#1c1b20', 0.4), { at: [0, TOP + 0.03, 0] }));
   for (const [x, z] of [[-0.18, -0.13], [0.18, -0.13], [-0.18, 0.13], [0.18, 0.13]]) stove.add(M(new THREE.TorusGeometry(0.08, 0.012, 6, 20), steel(0.3), { at: [x, TOP + 0.05, z], rot: [Math.PI / 2, 0, 0] }));
-  stove.add(M(rbox(0.8, 0.3, 0.5, 0.02), steel(0.25), { at: [0, 2.05, -0.05] }), M(rbox(0.3, 0.6, 0.3, 0.02), steel(0.25), { at: [0, 2.5, -0.12] }));
   const pan = G(M(cyl(0.13, 0.06, 20), matte('#2a2830', 0.4), { at: [0, TOP + 0.08, 0] }), M(cyl(0.012, 0.22, 6), matte('#2a2830', 0.4), { at: [0.24, TOP + 0.09, 0], rot: [0, 0, Math.PI / 2] }));
   stove.add(at(pan, -0.18, 0, 0.13));
   g.add(at(stove, 0.6, 0, BACK + 0.32));
@@ -67,12 +72,12 @@ export function buildKitchen() {
   for (const [x, y, c] of [[0.1, 1.6, '#c44140'], [0.25, 1.45, '#f0b83a'], [-0.05, 1.42, '#2f5d8a']]) fridge.add(M(rbox(0.06, 0.06, 0.02, 0.01), paint(c), { at: [x, y, 0.37] }));
   fridge.add(M(new THREE.PlaneGeometry(0.2, 0.26), mapped(canvasTex(128, 170, (c, w, h) => { c.fillStyle = '#fbf7ee'; c.fillRect(0, 0, w, h); c.strokeStyle = '#3f8a5a'; c.lineWidth = 6; c.beginPath(); c.arc(w * 0.5, h * 0.4, w * 0.25, 0, TAU); c.stroke(); c.fillStyle = '#e2622c'; c.fillRect(w * 0.2, h * 0.75, w * 0.6, h * 0.1); }), 0.8), { at: [0.12, 1.1, 0.37], cast: false }));
   g.add(at(fridge, 2.0, 0, BACK + 0.38));
-  const cal = calendar({ circle: true });
-  cal.position.set(CAL[0], CAL[1], CAL[2]);
-  g.add(cal);
+  // the calendar: by day only 31 circled; in the evening the days are crossed off, one card per state (only one shows)
+  const cals = [0, 26, 27, 28, 29, 30].map((n) => { const c = calendar({ circle: true, crossed: n }); c.position.set(CAL[0], CAL[1], CAL[2]); c.scale.setScalar(CAL_S); g.add(c); return c; });
+  const CROSS_T = [W.may3 + 0.05, W.running, W.out, W.out + 0.25];
   const clock = F.wallClock(0.2);
   room.wall(-1.3, 2.5, clock, 0.02);
-  room.wall(3.0, 2.3, F.framed(0.5, 0.36, (c, w, h) => { c.fillStyle = '#8fc2ea'; c.fillRect(0, 0, w, h); c.fillStyle = '#f0e2c4'; c.fillRect(0, h * 0.65, w, h * 0.35); c.fillStyle = '#4e8a44'; c.beginPath(); c.arc(w * 0.3, h * 0.5, h * 0.18, 0, TAU); c.fill(); c.fillStyle = '#2f5d8a'; c.fillRect(w * 0.55, h * 0.7, w * 0.3, h * 0.1); }, { frame: '#8a5a34' }), 0.0);
+  room.wall(3.0, 1.75, F.framed(0.5, 0.36, (c, w, h) => { c.fillStyle = '#8fc2ea'; c.fillRect(0, 0, w, h); c.fillStyle = '#f0e2c4'; c.fillRect(0, h * 0.65, w, h * 0.35); c.fillStyle = '#4e8a44'; c.beginPath(); c.arc(w * 0.3, h * 0.5, h * 0.18, 0, TAU); c.fill(); c.fillStyle = '#2f5d8a'; c.fillRect(w * 0.55, h * 0.7, w * 0.3, h * 0.1); }, { frame: '#8a5a34' }), 0.0);
   // counter-top dressing: toaster, kettle, knife block, canisters, microwave, dish rack, paper towels, a plant on the sill
   const ctop = (o, x) => g.add(at(o, x, TOP + 0.045, BACK + 0.3));
   ctop(G(M(rbox(0.3, 0.2, 0.18, 0.04), paint('#c44140'), { at: [0, 0.1, 0] }), M(rbox(0.2, 0.01, 0.03, 0.005), matte('#1c1b20'), { at: [0, 0.2, -0.04] }), M(rbox(0.2, 0.01, 0.03, 0.005), matte('#1c1b20'), { at: [0, 0.2, 0.04] })), -3.1);
@@ -114,9 +119,8 @@ export function buildKitchen() {
   g.add(at(F.wasteBasket({ color: '#c44140', seed: 2 }), 3.1, 0, -1.6), at(plant(5, 1.3), -3.2, 0, 0.8));
   // the evening: pudding everywhere, cases on the floor
   const eve = new THREE.Group();
-  eve.add(cupField(cupGrid(-1.05, -0.15, -0.85, -0.15, TOP, 0.135, 7)));
-  eve.add(cupField(cupGrid(0.15, 1.05, -0.85, -0.45, TOP, 0.135, 9), { label: false }));
-  eve.add(at(cupTray(4, 3, { seed: 11 }), 0.7, TOP, -0.15, 0.1));
+  eve.add(cupField(cupGrid(-1.08, -0.82, -0.85, -0.3, TOP, 0.13, 7)));
+  eve.add(cupField(cupGrid(0.84, 1.08, -0.85, -0.3, TOP, 0.13, 9), { label: false }));
   const st = caseStack(2, 3, 1, { seed: 21 });
   st.position.set(-2.2, 0, -1.4);
   st.rotation.y = 0.3;
@@ -135,10 +139,13 @@ export function buildKitchen() {
     eve.add(c, s);
     peels.push({ c, s, pos, t0, k: peels.length });
   }
-  const CIN_T = [W.peel, W.labels + 0.15, W.anyway + 0.15];
-  const DAV_T = [CUT.s4 + 0.4, CUT.s4 + 1.25, W.didnt + 0.45, W.actually + 0.1, W.miles3 + 0.1, W.peel + 0.15, W.anyway + 0.1];
-  CIN_T.forEach((t0, i) => peeler([-0.42 + i * 0.07, TOP, -0.68 + i * 0.04], t0));
-  DAV_T.forEach((t0, i) => peeler([0.58 + (i % 3) * 0.07, TOP, -0.66 + (i % 2) * 0.05], t0));
+  // David peels from the flash on (one lands on "peeled"); Cindy joins in on "David and Cindy"
+  const DAV_T = [CUT.s5 + 0.25, CUT.s5 + 1.0, W.double, W.barcode2, W.peeled, W.mailed + 0.2, W.end + 0.3, W.david3 + 0.3, W.hand, W.may3 + 0.1];
+  const CIN_T = [W.david3 + 0.1, W.peeled2 + 0.45, W.hand + 0.1, W.may3 + 0.3, W.out + 0.1];
+  const DSPOT = (i) => [0.18 + (i % 4) * 0.12, TOP, -0.88 + Math.floor(i / 4) * 0.13];
+  const CSPOT = (i) => [-0.44 + (i % 4) * 0.12, TOP, -0.88 + Math.floor(i / 4) * 0.13];
+  CIN_T.forEach((t0, i) => peeler(CSPOT(i), t0));
+  DAV_T.forEach((t0, i) => peeler(DSPOT(i), t0));
   timed.push((t) => {
     for (const p of peels) {
       const k = seg(t, p.t0, p.t0 + 0.45), on = t >= p.t0;
@@ -156,61 +163,65 @@ export function buildKitchen() {
   const cast = makeCast(g);
   const dav = cast.add('david', makeStickman(DAVID), { at: DAV2, yaw: 0, face: 'calm' });
   const cin = cast.add('cindy', makeStickman(CINDY), { at: CIN4, yaw: 0.1, face: 'deadpan' });
-  // s2: reading, then he picks up the flyer and shows it, taps the carton's barcode, walks to the calendar and points
+  // s2: reading, then he picks up the flyer and shows it, taps the carton's barcode, steps back under the calendar
   dav.at(CUT.s2 - 0.5).lookAt(() => flyer, { dur: W.spotted - CUT.s2 + 0.3 });
   dav.at(W.david).face('think');
   const FG = { spin: upright(dav.actor, [0, 0.14, 0.05], -0.12) };
   dav.at(W.spotted - 0.2).pickUp(flyer, { hand: 'R', dur: 0.32, grip: FG, carry: [0.48, -0.14, 0.66] }).face('happy');
-  dav.at(W.spotted + 0.3).lookAt([-1.2, 1.7, 2.9], { dur: 1.8 });
+  dav.at(W.spotted + 0.3).lookAt([-0.4, 1.75, 3.6], { dur: 1.6 });
   const BC = [CARTON[0] + 0.1, TOP + 0.07, CARTON[2] + 0.08];
-  dav.at(W.barcodes - 0.35).tap(BC, [W.barcodes, W.barcodes + 0.4, W.healthy + 0.1], { hand: 'L' }).lookAt(BC, { dur: 1.6 });
-  dav.at(W.company).lookAt([0.6, 1.8, 1.6], { dur: 1.2 }).face('smug');
-  dav.at(W.get - 0.1).walkTo(DAV2B, { speed: 1.45, yaw: 0.35 }).face('calm');
-  dav.at(W.end - 0.2).point(CAL, { hand: 'L', hold: CUT.s3 - W.end }).lookAt(CAL, { dur: 1.0 }).after(1.05).lookAt([1.4, 1.6, 1.8]).face('smug');
-  // s4: the same island in the evening. He peels happily; Cindy has her doubts, then joins in
-  dav.at(CUT.s4 - 0.5).stand({ at: DAV4, yaw: -0.15 }).carry({ hand: 'R', carry: [0.3, -0.45, 0.3], in: 0.01 }).face('happy');
-  cast.attach(flyer, CUT.s4 - 0.5, null, { place: [1.6, TOP + 0.004, -0.5], stage: g, rot: [-Math.PI / 2, 0, 0.4] });
-  DAV_T.forEach((t0, i) => dav.at(t0 - 0.32).tap([0.58 + (i % 3) * 0.07, TOP + 0.1, -0.66 + (i % 2) * 0.05], [t0], { hand: 'L', after: 0.15 }));
-  dav.at(CUT.s4).lookAt([0.6, TOP, -0.6], { dur: 2.4 }).after(2.4).lookAt(cin, { dur: 1.2 }).after(1.2).lookAt([0.6, TOP, -0.6]);
-  cin.at(CUT.s4 - 1).handsOnHips().lookAt(dav, { dur: W.didnt - CUT.s4 + 1 });
-  cin.at(W.didnt).shakeHead(2).face('deadpan');
-  cin.at(W.actually - 0.2).lookAt([-1.9, 1.75, 3.9], { dur: 1.2 }).face('think');
-  cin.at(W.she - 0.1).shrug(0.8).face('calm');
-  CIN_T.forEach((t0, i) => cin.at(t0 - 0.32).tap([-0.42 + i * 0.07, TOP + 0.1, -0.68 + i * 0.04], [t0], { hand: 'R', after: 0.15 }));
-  cin.at(W.peel - 0.4).lookAt([-0.35, TOP, -0.65], { dur: 1.6 });
+  dav.at(W.every - 0.3).tap(BC, [W.every, W.barcodes, W.food], { hand: 'L' }).lookAt([0.45, 1.15, 0.6], { dur: 1.6 });
+  dav.at(W.five).lookAt([0.1, 1.75, 2.8], { dur: 1.2 }).face('smug');
+  dav.at(W.mail - 0.1).turnTo(-0.75, { dur: 0.45 });
+  dav.at(W.mail + 0.1).point(CAL, { hand: 'R', hold: CUT.s3 - W.mail - 0.1 }).lookAt([-0.2, 2.1, 1.0], { dur: 0.6 }).face('smug');
+  dav.at(W.doubled).lookAt([0.3, 1.8, 2.7], { dur: 0.6 });
+  // s5: the same island in the evening. Both peel, he first; on "running out" they look up at the calendar
+  dav.at(CUT.s5 - 0.5).stand({ at: DAV4, yaw: -0.15 }).carry({ hand: 'R', carry: [0.3, -0.45, 0.3], in: 0.01 }).face('happy');
+  cast.attach(flyer, CUT.s5 - 0.5, null, { place: [0.5, TOP + 0.004, -0.17], stage: g, rot: [-Math.PI / 2, 0, 0.4] });
+  DAV_T.forEach((t0, i) => { const p = DSPOT(i); dav.at(t0 - 0.32).tap([p[0], TOP + CUP.H + 0.03, p[2]], [t0], { hand: 'L', after: 0.15 }); });
+  dav.at(CUT.s5).lookAt([0.35, 1.3, 0.9], { dur: W.may3 - CUT.s5 });
+  dav.at(W.may3 + 0.2).lookAt([0.12, 1.9, 2.6], { dur: 0.9 }).face('worried');
+  cin.at(CUT.s5 - 1).lookAt([-0.2, 1.3, 0.9], { dur: W.david3 - CUT.s5 + 0.9 }).face('deadpan');
+  cin.at(W.david3 - 0.1).lookAt([0.3, 1.45, 1.0], { dur: 1.0 }).face('calm').after(1.0).lookAt([-0.1, 1.3, 0.9], { dur: W.may3 - W.david3 - 0.7 });
+  CIN_T.forEach((t0, i) => { const p = CSPOT(i); cin.at(t0 - 0.32).tap([p[0], TOP + CUP.H + 0.03, p[2]], [t0], { hand: p[0] < CIN4[0] ? 'R' : 'L', after: 0.15 }); });
+  cin.at(W.running).lookAt([0.12, 1.9, 2.6], { dur: 0.8 }).face('worried');
 
-  const stars = glint([{ at: [-0.3, TOP + 0.5, -0.6], size: 0.16, t0: W.frequent, dur: 0.4 }, { at: [CAL[0] + 0.15, CAL[1] - 0.15, CAL[2] + 0.05], size: 0.2, t0: W.may + 0.1, dur: 0.4 }]);
+  const stars = glint([{ at: [-0.3, TOP + 0.5, -0.6], size: 0.16, t0: W.healthy, dur: 0.4 }, { at: [CAL[0] + 0.2, CAL[1] - 0.2, CAL[2] + 0.05], size: 0.2, t0: W.may + 0.1, dur: 0.4 }]);
   g.add(stars.g);
-  timed.push((t) => { stars.update(t); clock.userData.hands.m.rotation.z = -t * 0.4; clock.userData.hands.h.rotation.z = -t * 0.04 - (t >= CUT.s4 ? 2.6 : 0); });
+  timed.push((t) => { stars.update(t); clock.userData.hands.m.rotation.z = -t * 0.4; clock.userData.hands.h.rotation.z = -t * 0.04 - (t >= CUT.s5 ? 2.6 : 0); });
 
   const shots = [
-    // day: wide on the kitchen, in to him and the flyer, down to the carton's barcode, across to the calendar
-    { name: 'kitchen: the promotion', from: CUT.s2, to: CUT.s3, in: 'whip', dir: -1, mood: DAY, shadow: 8,
-      T: [CUT.s2, W.david, W.frequent, W.healthy, W.give, W.get + 0.3, W.may, CUT.s3],
-      pos: [[-1.6, 2.1, 4.5], [-0.9, 1.9, 4.1], [-0.45, 1.75, 3.6], [0.0, 2.05, 2.7], [0.1, 2.0, 2.65], [0.6, 1.9, 3.1], [1.2, 1.75, 3.2], [1.3, 1.72, 2.95]],
-      look: [[0.1, 1.35, -1.2], [0.15, 1.4, -1.2], [0.1, 1.45, -1.1], [0.32, 1.2, -0.95], [0.3, 1.25, -1.0], [1.2, 1.35, -1.5], [2.3, 1.45, -2.0], [2.35, 1.45, -2.1]],
-      fov: [36, 34, 33, 34, 34, 35, 35, 34], focus: [6.0, 5.6, 4.9, 3.9, 3.9, 4.8, 5.0, 4.8], K: 55, band: 0.06 },
-    // evening: Cindy with her hands on her hips, then the peeling hands
-    { name: 'kitchen: she peels labels anyway', from: CUT.s4, to: CUT.s5, in: 'flash', mood: EVE, shadow: 8,
-      T: [CUT.s4, W.actually, CUT.s5],
-      pos: [[-0.3, 1.65, 4.6], [-0.35, 1.6, 4.1], [0.1, 1.75, 3.5]],
-      look: [[0.0, 1.4, -1.2], [-0.15, 1.4, -1.2], [0.05, 1.2, -0.9]],
-      fov: [37, 36, 35], focus: [5.8, 5.2, 4.3], K: 55, band: 0.06 },
+    // day: in from the doorway to him and the flyer, down to the carton's barcode, then up to him under the calendar
+    { name: 'kitchen: the deal', from: CUT.s2, to: CUT.s3, in: 'whip', dir: -1, mood: DAY, shadow: 8, pace: 'push',
+      T: [CUT.s2, W.spotted, W.barcodes, W.may, CUT.s3],
+      pos: [[-0.6, 2.0, 4.6], [-0.25, 1.8, 3.6], [0.1, 1.75, 2.65], [0.3, 1.8, 2.85], [0.32, 1.8, 2.65]],
+      look: [[0.15, 1.4, -1.2], [0.15, 1.45, -1.1], [0.35, 1.15, -0.9], [0.38, 1.6, -1.9], [0.38, 1.62, -2.0]],
+      fov: [36, 34, 33, 38, 37], focus: [6.0, 4.9, 3.8, 4.8, 4.6], K: 55, band: 0.06 },
+    // evening: the calendar, down to the peeling hands, out to the two of them, back up to the crossed-off days
+    { name: 'kitchen: the catch', from: CUT.s5, to: CUT.s6, in: 'flash', mood: EVE, shadow: 8, pace: 'push',
+      T: [CUT.s5, W.peeled, W.david3 + 0.2, W.running, CUT.s6],
+      pos: [[0.12, 2.0, 2.4], [0.12, 1.75, 2.45], [0.12, 1.8, 3.2], [0.12, 1.92, 2.6], [0.12, 1.93, 2.45]],
+      look: [[0.12, 1.55, -2.9], [0.12, 1.25, -0.9], [0.12, 1.45, -1.6], [0.12, 1.72, -2.9], [0.12, 1.73, -2.9]],
+      fov: [34, 38, 40, 35, 34], focus: [4.1, 3.2, 4.3, 3.6, 3.5], K: 55, band: 0.06 },
   ];
   const labels = [
     ['CALIFORNIA, 1999', { at: [-1.3, 2.45, BACK + 0.1], from: W.y1999, to: W.david - 0.1, size: 0.05, rim: '#f6c35a' }],
-    ['DAVID PHILLIPS, ENGINEER', { at: [0.15, 2.15, -1.2], from: W.david, to: W.frequent - 0.2, size: 0.042 }],
-    ['FREQUENT FLYER MILES', { at: [-0.15, 1.95, -0.9], from: W.frequent, to: W.barcodes - 0.1, size: 0.045, icon: 'tri', rim: '#7fc4f0' }],
-    ['BARCODES = MILES', { at: [CARTON[0] + 0.35, TOP + 0.18, CARTON[2] + 0.35], from: W.barcodes, to: W.get + 0.2, size: 0.05, icon: 'tick', rim: '#49d67c' }],
-    ['BY MAY 31', { at: [2.55, 2.05, -2.6], from: W.end, to: W.double - 0.05, size: 0.055, rim: '#ff6b5a' }],
-    ['MILES x2', { at: [2.55, 2.05, -2.6], from: W.double, to: CUT.s3 - 0.02, size: 0.065, icon: 'tick', rim: '#49d67c' }],
-    ['CINDY', { at: [-0.5, 2.15, -1.2], from: W.cindy, to: W.actually - 0.1, size: 0.05 }],
-    ['NOT CONVINCED', { at: [-0.5, 2.15, -1.2], from: W.actually, to: W.she - 0.05, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
+    ['DAVID PHILLIPS, ENGINEER', { at: [0.15, 2.15, -1.2], from: W.david, to: W.healthy - 0.1, size: 0.042 }],
+    ['HEALTHY CHOICE DEAL', { at: [0.1, 2.3, -1.0], from: W.healthy, to: W.every - 0.1, size: 0.045, icon: 'tri', rim: '#7fc4f0' }],
+    ['10 BARCODES = 500 MILES', { at: [0.2, 2.35, -1.1], from: W.every, to: W.mail - 0.1, size: 0.044, icon: 'tick', rim: '#49d67c' }],
+    ['MAILED IN MAY', { at: [CAL[0], CAL[1] + 0.55, CAL[2] + 0.1], from: W.may, to: W.doubled - 0.05, size: 0.05, rim: '#ff6b5a' }],
+    ['x2 = 1,000 MILES', { at: [CAL[0], CAL[1] + 0.55, CAL[2] + 0.1], from: W.doubled, to: CUT.s3 - 0.02, size: 0.06, icon: 'tick', rim: '#49d67c' }],
+    ['THE CATCH', { at: [CAL[0], CAL[1] + 0.5, CAL[2] + 0.1], from: W.then2 + 0.1, to: W.double - 0.05, size: 0.055, icon: 'x', rim: '#ff6b5a' }],
+    ['PEEL + MAIL BY MAY 31', { at: [0.2, 1.7, -0.7], from: W.double, to: W.david3 - 0.05, size: 0.045, rim: '#ff6b5a' }],
+    ['BY HAND', { at: [0.1, 2.15, -1.2], from: W.peeled2, to: W.may3 - 0.1, size: 0.055, rim: '#f6c35a' }],
+    ['MAY IS RUNNING OUT', { at: [CAL[0], CAL[1] + 0.5, CAL[2] + 0.1], from: W.may3, to: CUT.s6 - 0.03, size: 0.05, icon: 'x', rim: '#ff6b5a' }],
   ];
   return {
     g, cast, shots, labels,
     update(t) {
-      const evening = t >= CUT.s4 - 0.5;
+      const evening = t >= CUT.s5 - 0.5;
+      const nx = evening ? 1 + CROSS_T.filter((c) => t >= c).length : 0;
+      cals.forEach((c, i) => { c.visible = i === nx; });
       eve.visible = evening;
       duskPane.visible = evening;
       cin.actor.g.visible = evening;

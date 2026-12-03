@@ -1,0 +1,211 @@
+{
+  "video": "040-screwed-lighthouses-into-sea",
+  "round": 2,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 108,
+  "attempt": 1,
+  "audio_notes": "Lively, clear Fenrir narration matching the script. Suspense music bed stays audible under voice and swells at the reveal. Crisp SFX for tower sinking, ticking drawing tool, capstan creaks, sailor chuckle, and sand cones. Balanced mix (-14.3 LUFS).",
+  "flights": [
+    {
+      "enhancements": [
+        "Add subtle wind-blown sand dust drifting past the capstan bars",
+        "Add a small wooden mallet or survey stake leaning against the foreground pile base"
+      ],
+      "flight": "s1",
+      "note": "Strong opening hook: Mitchell's hand on the pile, guide beside him, and all four capstan workers clearly visible in depth. Cleanly loops from s8.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Start the push just behind a wooden mooring bollard and coiled rope on the quay edge so the harbour depth reads immediately",
+        "Remove or soften the translucent white mist puff in front of the black hull",
+        "Add subtle gulls circling high in the misty sky behind the tilted masts"
+      ],
+      "flight": "s2",
+      "note": "Clear wrecked brig with bobbing crates and crisp 1830s/SHIPWRECKS pills, though the push starts past the quay edge and a faint white mist puff sits like a smudge on the hull.",
+      "scene_prompt": "Continuous push flight from the stone quay's edge (3.18 s) out over dark harbour water toward a wrecked three-masted brig tilted on a distant sandbank (6.20 s). Foreground: wet stone quay edge with a cast-iron bollard and coiled rope passing beneath frame at 3.2–3.5 s. Middle: choppy dark blue-grey harbour water with wooden crates and a broken spar bobbing in foam rings. Background: the tilted brig grounded on a golden sandbank under pale overcast mist, with clean hull paint (no foreground white mist puff). Pills: '1830s' above the stern at 4.0 s, 'X SHIPWRECKS' above midship at 5.5 s. Audio: harbour waves and creaking timber, ending on a whip-pan swish at 6.1 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Anchor the SINKS pill lower beside the tilting tower's mid-masonry so it never touches the top edge",
+        "Add a small puff of displaced sand dust around the base of the sinking stone tower at 11.0–11.8 s"
+      ],
+      "flight": "s3",
+      "note": "Prober now faces the camera cleanly and the sinking stone tower reads well, but the SINKS pill is clipped at the top-right frame edge at 11.5 s.",
+      "scene_prompt": "Continuous straight push flight across a wet sandbank (6.20–12.04 s) from over shallow breakers toward a surveyor holding an iron probe, then past him to a stone lighthouse tower behind him. Foreground: red survey flags and wet pebbles on textured sand. Middle: surveyor in a red coat and flat cap facing three-quarter front, glancing down briefly at his probe on 'rock' (9.5–10.0 s), then looking up and shrugging on 'soft sand' (10.5–11.5 s); 'NO ROCK' pill above the probe at 9.5 s, 'SOFT SAND' pill to his right at 10.5 s. Background: cylindrical stone lighthouse sinking and tilting right on 'sinks' (11.0–12.0 s) with sand dust at its base and 'SINKS' pill anchored beside the mid-tower masonry well below the top edge. Audio: rumble, heavy thud, and wet splash on the sink.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Anchor MODIFIED TOOLS slightly higher-right above the drawing board so it stays clear of Mitchell's arm and hand",
+        "Add a brass magnifying loupe or spare compass resting near the tray edge on the table"
+      ],
+      "flight": "s4",
+      "note": "Well-staged table flight with clear framing of Mitchell, guide, model, patent, and mooring screw; MODIFIED TOOLS pill slightly overlaps Mitchell's arm at 22.5–23.5 s.",
+      "scene_prompt": "Continuous diagonal push-in flight toward a wooden quay table (12.04–24.08 s) with a brick harbour building behind. Left foreground: Mitchell in top hat and dark coat, hand resting on a miniature screw-pile lighthouse in a tray of sand ('ALEXANDER MITCHELL' at 12.5 s, 'IRON LEGS' at 15.0 s), then a small brass screw pile turning into the tray ('SCREW AT EACH FOOT' at 16.5 s). Right middle: his guide in brown suit and flat cap holding up a 'PATENT' sheet ('PATENTED 1833' at 17.5 s) and pointing back to a full-size iron screw mooring with chain leaning on a crate ('SHIP MOORINGS' at 19.0 s). Close-in finish (20.5–24.0 s): Mitchell leans over a raised-line plan weighted by brass blocks, rolling a toothed brass tracing wheel with his right hand while his left fingers trace ahead ('MODIFIED TOOLS' pill anchored above the plan to the right of his arm, clear of his sleeve). Audio: crisp ticking every 0.28 s as the wheel rolls.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Replace the flat circular puddle on the sand at 26.5–27.5 s with an organic tide pool matching the sand texture",
+        "Show a subtle wake ripple behind the sailor's oars as he rows past"
+      ],
+      "flight": "s5",
+      "note": "All four capstan workers and post are cleanly framed, and the sailor's mocking acting lands well; minor flat circular puddle on the sand at 26.5–27.5 s.",
+      "scene_prompt": "Continuous low push flight at Site 1839 (24.08–32.72 s) starting beside the wooden capstan and pushing past the crew out to a sailor in a rowing boat in the tidal channel. Foreground: four workers walking the capstan bars around a dark iron pile ('CAPSTAN' pill above the post at 24.5–26.0 s). Middle: wet sandbank with an organic tide pool (no flat grey disc) leading to the channel edge. Background: sailor in a dark sweater and cap rowing a small wooden boat ('A SAILOR' pill at 28.5–30.0 s), laughing at 30.0 s, pointing toward the site on 'storm' (31.0 s), and shrugging on 'sea' (32.0 s). Ends on a single white flash transition at 32.5–32.72 s. Audio: wooden capstan creaks, gentle water lap, and sailor chuckle.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a faint warm beam sweep from the glowing lantern through the dusk mist"
+      ],
+      "flight": "s6",
+      "note": "Dramatic dusk lighting, clear seven-leg silhouette, smooth tilt down to waves rolling between the legs, and great sailor reaction with all labels cleanly placed.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Anchor CONE OF SAND beside the upper rim of the glowing cone (around 45% down) so it stays well above the 69% caption band",
+        "Anchor SCREW BLADE slightly lower near the spiral flange so it stays clear of the top edge at 45.5 s",
+        "Add faint water caustics shimmering across the upper water layer above the sandbank"
+      ],
+      "flight": "s7",
+      "note": "Clear X-ray reveal of the 3-foot blade, upward pull, and seven sand cones fading to glowing rings; CONE OF SAND overlaps captions at 51.0–51.5 s and SCREW BLADE nears top edge at 45.5 s.",
+      "scene_prompt": "Continuous push-and-pullback flight through the see-through X-ray seabed model (43.15–56.60 s). Enters via a crash push join at 43.15 s down to the front pile's buried spiral blade: 'SCREW BLADE' pill anchored beside the flange at 44.5–45.5 s (well below top edge), '3 FEET WIDE' at 46.0–47.0 s. On 'Pull on a leg' (47.5 s), a red 3D arrow rises along the shaft ('PULL' pill to the arrow's right) as amber particles stream upward and the lit sand widens into an inverted glowing cone ('CONE OF SAND' pill anchored beside the upper rim of the cone above 58% frame height, clear of the 69% caption zone, at 50.0–53.0 s). Camera pulls back and up to reveal glowing cones under all seven legs ('THE ANCHOR' pill below captions at 54.5–55.0 s), then lamp and cones fade on 'never saw any of it' (55.2–56.5 s), leaving seven glowing blade rings. Audio: rising tonal swell as the cones ignite.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Keep as is; the seamless match into frame 0 works cleanly"
+      ],
+      "flight": "s8",
+      "note": "Seamless loop cut back to Site 1839 pushing smoothly into frame 0's exact pose as Mitchell checks the pile by hand.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "s2",
+      "idea": "Add a distant buoy bell or faint gull cry over the harbour water to sell the 1830s shipwreck atmosphere."
+    },
+    {
+      "flight": "s6",
+      "idea": "Add a soft rotating light-beam cone in the dusk mist around the Wyre lantern at 33–38 s."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r2-1",
+      "category": "labels",
+      "end_s": 11.8,
+      "fix": "Lower the anchor of the SINKS pill in s3 so it sits beside the middle masonry of the tilting stone tower (around 30–35% down the frame) instead of the top-right edge at 11.5 s.",
+      "flight": "s3",
+      "previous_id": "",
+      "problem": "The SINKS pill is clipped against the top-right edge of the frame at 11.5 s.",
+      "severity": "medium",
+      "time_s": 11.5
+    },
+    {
+      "id": "r2-2",
+      "category": "labels",
+      "end_s": 52,
+      "fix": "Anchor the CONE OF SAND pill higher (beside the upper rim of the glowing cone, above 58% frame height) from 50.0 to 53.0 s so it never enters the 69% caption band.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "The CONE OF SAND pill drifts into the caption zone at 69% down the frame and overlaps the captions at 51.0–51.5 s.",
+      "severity": "medium",
+      "time_s": 51
+    },
+    {
+      "id": "r2-3",
+      "category": "labels",
+      "end_s": 45.6,
+      "fix": "Anchor the SCREW BLADE pill slightly lower near the spiral flange so it stays clear of the top frame edge at 45.5 s.",
+      "flight": "s7",
+      "previous_id": "",
+      "problem": "The SCREW BLADE pill rises to touch the top edge of the frame at 45.5 s as the camera pushes down.",
+      "severity": "low",
+      "time_s": 45.5
+    },
+    {
+      "id": "r2-4",
+      "category": "labels",
+      "end_s": 23.5,
+      "fix": "Shift the MODIFIED TOOLS pill anchor slightly up and right above the drawing board so it clears Mitchell's right sleeve and hand from 22.5 to 23.5 s.",
+      "flight": "s4",
+      "previous_id": "",
+      "problem": "The MODIFIED TOOLS pill slightly overlaps Mitchell's right arm and drawing hand at 22.5–23.5 s.",
+      "severity": "low",
+      "time_s": 22.5
+    },
+    {
+      "id": "r2-5",
+      "category": "picture",
+      "end_s": 5,
+      "fix": "Remove or soften the translucent white mist/foam sphere floating in front of the wrecked brig's black hull from 3.5 to 5.0 s.",
+      "flight": "s2",
+      "previous_id": "",
+      "problem": "A translucent white mist/foam blob sits in front of the wrecked brig's black hull at 4.0–4.5 s, looking like a smudge.",
+      "severity": "low",
+      "time_s": 4
+    }
+  ],
+  "previous": [
+    {
+      "id": "r1-1",
+      "note": "Prober now faces the camera, glances down briefly on rock, and SOFT SAND sits clear to his right.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-2",
+      "note": "Bank flight is a straight push in depth with no sideways dodge.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-3",
+      "note": "Table flight pushes diagonally in depth with Mitchell, his top hat, and the guide all cleanly in frame.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-4",
+      "note": "SCREW AT EACH FOOT is anchored over the tray screw pile, clear of Mitchell's hat.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-5",
+      "note": "Capstan post and all four workers are in frame and the stray CAPSTAN pill is gone.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-6",
+      "note": "1840 pill is anchored beside the lantern gallery, well below the top edge.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-7",
+      "note": "SEVEN LEGS sits on the upper bracing clear of the boat, and the sailor stays in frame.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-8",
+      "note": "Replaced the second flash with a push join at 43.15 s; only one white flash remains at 32.72 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r1-9",
+      "note": "PULL pill is anchored beside the middle of the red arrow shaft, well inside the frame.",
+      "status": "fixed"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "A blind engineer screwed a lighthouse into a sandbank.",
+    "last_sentence_heard": "He checked the work with his own hands.",
+    "sheet1_top_left_tile": "00:00.000 hook: Mitchell in a top hat and his guide in a flat cap stand in the foreground with Mitchell's left hand on a dark iron pile, four capstan workers behind them, caption 'A blind', pill 'BLIND ENGINEER'."
+  },
+  "summary": "All 9 round-1 issues are fixed and narration/audio are strong. Two medium label placement issues remain: SINKS is clipped at the top-right edge (11.5 s) and CONE OF SAND overlaps captions (51.0–51.5 s).",
+  "verdict": "fix"
+}

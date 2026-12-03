@@ -1,7 +1,6 @@
 // 043 place: THE STREET in Haifa, 1998: a one-storey day-care of pale stone on a hillside street, the bay below, blocks
-// of flats climbing the slope behind. Two flights:
+// of flats climbing the slope behind. One flight:
 //   s2 (CUT.s2)  1998, Haifa: from high over the roofs and the bay down to the door; OPEN 7:30 - 16:00
-//   s9 (CUT.s9)  for the rest of the study: parents still hurry in late; through the big window the teacher is still waiting
 // Local space: the building's front at z = 0 facing +z, the pavement to z = 2.6, the road to z = 9; the hill rises to -z,
 // the ground falls to the sea at +z. Inside the building, behind the big window, a small lit room with the teacher.
 import * as THREE from 'three';
@@ -13,13 +12,12 @@ import { makeCar } from '@kit/toy/vehicles.js';
 import { makeCast, makeStickman } from '@kit/actor';
 import {
   M, at, rbox, cyl, F, dayCare, yard, palm, flats, setClock, kidTable, kidChair, blockTower, cubbies, bunting, kidArt, schoolClock,
-  TEACHER, PARENT_A, PARENT_B, PARENT_C, CHILD_A, CHILD_B,
+  TEACHER, PARENT_C, CHILD_A, CHILD_B,
 } from '../props.js';
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
 const SUN2 = sunAt(MOOD.GOLDEN, 35, 30);
-const SUN9 = sunAt(MOOD.GOLDEN, 22, 20);
 // ground height: flat street, the hill climbing behind, falling away toward the sea in front
 const H = (x, z) => (z < -8 ? (-z - 8) * 0.42 + 0.6 * Math.sin(x * 0.07) * Math.min(1, (-z - 8) / 10) : z > 13 ? -Math.min(7.5, (z - 13) * 0.55) : 0);
 
@@ -112,8 +110,6 @@ export function buildStreet() {
   const cast = makeCast(g);
   const mum = cast.add('mum', makeStickman(PARENT_C), { at: [-0.3, 0.12, 1.1], yaw: Math.PI / 2, face: 'happy' });
   const kid = cast.add('kid', makeStickman(CHILD_B), { at: [-0.75, 0.12, 1.25], yaw: Math.PI / 2, face: 'happy' });
-  const pA = cast.add('parentA', makeStickman(PARENT_A), { at: [-6.6, 0.12, 1.5], yaw: Math.PI / 2, face: 'worried' });
-  const pB = cast.add('parentB', makeStickman(PARENT_B), { at: [5.4, 0.12, 1.7], yaw: -Math.PI / 2, face: 'worried' });
   const teacher = cast.add('teacher', makeStickman(TEACHER), { at: [TAB[0] - 0.35, 0, TAB[1] - 0.46], yaw: 0.35, face: 'calm' });
   const kidA = cast.add('kidA', makeStickman(CHILD_A), { at: [1.36, 0, -0.8], yaw: 0.0, face: 'calm' });
   // s2: a mother and her child leave on time, before four, and walk off along the pavement
@@ -121,56 +117,37 @@ export function buildStreet() {
   kid.at(CUT.s2).walkTo([7.1, 0.12, 1.4], { speed: 1.05 });
   mum.at(CUT.s2 + 0.5).lookAt(kid, { dur: 1.4 });
   kid.at(CUT.s2 + 0.3).lookAt(mum, { dur: 3 });
-  // s9: two parents hurry in late from both ends of the street; inside, the teacher sits waiting and a child watches the window
-  pA.at(CUT.s9 - 0.3).walkTo([-1.75, 0.12, 1.05], { speed: 2.3, yaw: 1.3 });
-  pB.at(CUT.s9 + 0.1).walkTo([-0.55, 0.12, 1.15], { speed: 2.3, yaw: -1.3 });
-  pA.at(W.high).lookAt(pB, { dur: 1 });
-  pB.at(W.high + 0.1).lookAt(pA, { dur: 1 });
+  // inside, before four: the teacher sits at the little table and a child builds beside her
   teacher.at(-10).sit({ at: [TAB[0] - 0.35, 0, TAB[1] - 0.46], yaw: 0.35, seat: 0.33, feet: 0.62, blend: 0.01 });
-  teacher.at(CUT.s9).lookAt([1.36, 0.8, -0.8], { dur: W.teacher - CUT.s9 - 0.1 });
-  teacher.at(W.teacher).lookAt([1.6, 1.4, 4], { dur: 3 }).face('calm');
-  teacher.at(W.waiting - 0.1).nod(1);
-  kidA.at(CUT.s9 + 0.3).reach([1.25, 0.62, -0.34], { hand: 'R', hold: 4 });
-  kidA.at(W.teacher - 0.2).lookAt(teacher, { dur: 1.2 });
-  kidA.at(W.waiting).lookAt([1.6, 1.5, 4], { dur: 2 }).face('happy');
+  teacher.at(CUT.s2).lookAt([1.36, 0.8, -0.8], { dur: 6 });
+  kidA.at(CUT.s2 + 0.3).reach([1.25, 0.62, -0.34], { hand: 'R', hold: 4 });
 
   const dust = puffs();
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], e.pos[1] + 0.03, e.pos[2]], { count: 3, size: 0.2, color: '#d6ccb8', life: 0.5, spread: 0.16, opacity: 0.26, seed: Math.round(e.t * 100) });
 
   timed.push((t) => {
-    const late = t >= CUT.s9;
-    setClock(clock, late ? 16 * 60 + 22.5 + (t - CUT.s9) * 0.3 : 15 * 60 + 58.5 + (t - CUT.s2) * 0.35, t);
-    setClock(ic, 16 * 60 + 22.5 + (t - CUT.s9) * 0.3, t);
+    const mins = 15 * 60 + 58.5 + (t - CUT.s2) * 0.35; // just before four
+    setClock(clock, mins, t);
+    setClock(ic, mins, t);
   });
 
   const shots = [
-    // 1998, Haifa: high over the roofs looking down to the bay, round and down to the day-care's door and its hours
-    { name: 'street: Haifa 1998, the day-care, OPEN 7:30 - 16:00', from: CUT.s2, to: CUT.s3, in: 'whip', dir: 1, mood: SUN2, shadow: 30, hazeD: 0.0025,
-      T: [CUT.s2, W.y1998 + 0.2, W.haifa + 0.2, W.problem, W.closed, CUT.s3],
-      pos: [[7, 15, 36], [5.5, 12, 28], [4.5, 6.5, 17], [3.2, 3.0, 10.0], [0.4, 1.75, 5.0], [-0.45, 1.6, 3.9]],
-      look: [[0, 11, -30], [0, 7.5, -24], [-0.3, 2.6, -2], [-0.6, 1.9, -0.5], [-1.1, 1.45, -0.3], [-1.18, 1.4, -0.25]],
-      fov: [36, 36, 35, 34, 32, 31], focus: [70, 50, 19, 10.8, 5.6, 4.4], K: [8, 12, 30, 40, 40, 40], band: 0.04 },
-    // the rest of the study: down the pavement with the late parents, over to the big window, the teacher still waiting
-    { name: 'street: late pickups stayed high, the teacher still waiting', from: CUT.s9, to: CUT.s10, in: 'whip', dir: -1, mood: SUN9, shadow: 22, hazeD: 0.003,
-      T: [CUT.s9, W.study, W.high, W.teacher, CUT.s10],
-      pos: [[-2.4, 1.75, 7.0], [-0.9, 1.7, 6.8], [0.3, 1.7, 6.6], [1.0, 1.45, 3.5], [1.0, 1.42, 3.1]],
-      look: [[-5.0, 1.1, 1.3], [-3.0, 1.1, 1.1], [-0.8, 1.15, 0.9], [1.0, 1.0, -1.5], [1.0, 0.98, -1.6]],
-      fov: [34, 34, 38, 33, 32], focus: [6.5, 6.1, 5.8, 5.4, 4.9], K: 50, band: 0.05 },
+    // 1998, Haifa: one straight push from across the road, the hill of flats behind, in to the day-care's door and its hours
+    { name: 'street: Haifa 1998, the day-care, OPEN 7:30 - 16:00', from: CUT.s2, to: CUT.s3, in: 'whip', dir: 1, mood: SUN2, shadow: 30, hazeD: 0.0025, pace: 'push',
+      T: [CUT.s2, W.y1998 + 0.3, W.ten + 0.3, W.haifa + 0.2, W.closed, CUT.s3],
+      pos: [[1.2, 4.6, 24], [0.9, 4.2, 20.5], [0.3, 3.3, 14], [-0.25, 2.5, 8.5], [-0.6, 1.85, 4.6], [-0.68, 1.7, 3.9]],
+      look: [[-1.1, 1.5, -0.3], [-1.1, 1.5, -0.3], [-1.1, 1.5, -0.3], [-1.1, 1.5, -0.3], [-1.15, 1.42, -0.3], [-1.18, 1.4, -0.25]],
+      fov: [36, 36, 35, 34, 32, 31], focus: [24, 20, 14, 8.6, 4.9, 4.2], K: [12, 15, 30, 40, 40, 40], band: 0.04 },
   ];
   const labels = [
-    ['1998', { at: [0, 7.5, -3], from: W.y1998, to: W.haifa - 0.1, size: 0.07, rim: '#f6c35a' }],
-    ['HAIFA, ISRAEL', { at: [0, 6.2, -3], from: W.haifa, to: W.problem + 0.1, size: 0.055, rim: '#7fc4f0' }],
+    ['1998', { at: [-1.1, 4.7, 0.2], from: W.y1998, to: W.ten + 0.2, size: 0.07, rim: '#f6c35a' }],
+    ['HAIFA, ISRAEL', { at: [-1.1, 3.9, 0.2], from: W.haifa, to: W.closed - 0.05, size: 0.055, rim: '#7fc4f0' }],
     ['CLOSES AT 4:00', { at: [DOOR.x - 0.05, 1.75, 0.2], from: W.closed, to: CUT.s3 - 0.05, size: 0.05, rim: '#f6c35a' }],
-    ['STILL LATE', { at: [-1.7, 2.45, 1.0], from: W.late4, to: W.teacher - 0.2, size: 0.055, icon: 'tri', rim: '#f6c35a' }],
-    ['STILL WAITING', { at: [0.95, 2.0, -0.4], from: W.waiting - 0.15, to: CUT.s10 - 0.05, size: 0.05, rim: '#49d67c' }],
   ];
   return {
     g, cast, shots, labels,
     update(t) {
-      const s9 = t >= CUT.s9;
-      mum.actor.g.visible = kid.actor.g.visible = !s9;
-      pA.actor.g.visible = pB.actor.g.visible = s9;
       for (const f of timed) f(t);
       cast.update(t);
       dust.update(t);
