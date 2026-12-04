@@ -149,9 +149,9 @@ Picked by the research round `reports/Factwist 50 more mechanism stories.md` (no
 | Video | Title idea | Domain | Place, year | Status |
 |---|---|---|---|---|
 | `047-painted-duck-vanished-in-sight` | The Duck That Vanished in Plain Sight | Nature | USA, 1890s-1909 | Made (65.0 s, loops) 2026-12-03: `videos/047-painted-duck-vanished-in-sight/` |
-| `048-own-goal-to-win-match` | The Team That Scored Against Itself to Win | Hidden systems | Barbados, 1994 | Made (62.4 s, loops) 2026-12-03: `videos/048-own-goal-to-win-match/` |
+| `048-own-goal-to-win-match` | The Team That Scored Against Itself to Win | Hidden systems | Barbados, 1994 | Made (62.4 s, loops) 2026-12-03: `videos/048-own-goal-to-win-match/`; scheduled Thu 4 Dec 2026 11:00 PM BD as "The Own Goal That Won a Football Match": https://youtube.com/shorts/pqwlqOuxRZ4 |
 | `049-bridge-saved-by-three-holes` | The Bridge Saved by Six Holes | Engineering | Wales, 1746-56 | Made (63.9 s, loops) 2026-12-03: `videos/049-bridge-saved-by-three-holes/` |
-| `050-ice-ship-bullet-bounced` | The Ice Ship a Bullet Bounced Off | War | Quebec, 1943 | Made (65.9 s, loops) 2026-12-03: `videos/050-ice-ship-bullet-bounced/` |
+| `050-ice-ship-bullet-bounced` | The Ice Ship a Bullet Bounced Off | War | Quebec, 1943 | Made (65.9 s, loops) 2026-12-03: `videos/050-ice-ship-bullet-bounced/`; scheduled 2026-12-04 3:00 AM Bangladesh, youtube.com/shorts/C0rHXIeV5v0 |
 | `051-tiny-ship-hugged-giant` | The Tiny Ship That Hugged a Giant | War | Off Barcelona, 1801 | Made (63.4 s, loops) 2026-12-03: `videos/051-tiny-ship-hugged-giant/` |
 | `052-concrete-boats-bridge-folly` | The Bridge They Called Hadley's Folly | Engineering | Seattle, 1921-1990 | Made 2026-12-03 (63.4 s, loops) as "Why a Concrete Bridge Doesn't Sink": `videos/052-concrete-boats-bridge-folly/`; agy QA pending (quota) |
 | `053-fake-head-found-sniper` | The Fake Head That Found the Sniper | War | Western Front, 1915-16 | Made 2026-12-03 (60.0 s, loops): `videos/053-fake-head-found-sniper/`; agy QA pending (quota) |

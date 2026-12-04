@@ -2,15 +2,15 @@
 
 Files: `out/final.mp4` (1080x1920, 30 fps, 65.93 s, burned-in captions; **loops**: the last frame leads straight back into the first), `out/thumbnail.jpg` (1080x1920), `out/captions.en.srt`.
 
-## Title (33 characters)
+## Title (37 characters)
 
-The Ice Ship a Bullet Bounced Off
+The WW2 Ice Ship a Bullet Bounced Off
 
 (Alternate: "Why Sawdust Made Ice Bulletproof", 32 characters.)
 
 ## Description
 
-In World War Two, Geoffrey Pyke wanted to build an aircraft carrier out of ice. Then someone shot the ice. 🧊
+Could you build a warship out of ice? In World War Two, Britain's Project Habakkuk planned an aircraft carrier made of pykrete, ice mixed with wood pulp, and in a test a bullet bounced right off it. 🧊
 
 U-boats were sinking ships in the middle of the Atlantic, beyond the reach of land-based planes, and steel was short. The British inventor Geoffrey Pyke proposed ships made of ice. Plain ice is brittle, so his project's scientists froze water with 14% wood pulp: pykrete. In August 1943 it was shown to the Allied chiefs at the Quebec conference. An axe bounced off it; a pistol shot shattered a block of plain ice, but the bullet bounced off the pykrete, and one of the chiefs wrote that it "buzzed round our legs like an angry bee". The ship, Habakkuk, was never built: pykrete slowly sags unless it is kept at about −16 °C, so it needed refrigeration plant, and the estimated cost rose from £700,000 to £2.5 million. It was dropped in December 1943.
 
@@ -28,7 +28,7 @@ http://creativecommons.org/licenses/by/4.0/
 
 ## Tags
 
-the ice ship a bullet bounced off, pykrete, project habakkuk, habakkuk, geoffrey pyke, ice aircraft carrier, ice ship, ww2 history, world war 2, quebec conference 1943, max perutz, bulletproof ice, sawdust ice, wood pulp ice, crack deflection, engineering history, history facts, true story, animated history, history shorts, Factwist
+the ww2 ice ship, the ice ship a bullet bounced off, pykrete, what is pykrete, project habakkuk, habakkuk, geoffrey pyke, ice aircraft carrier, ice ship, ww2 history, world war 2, quebec conference 1943, max perutz, bulletproof ice, sawdust ice, wood pulp ice, crack deflection, engineering history, history facts, true story, animated history, history shorts, Factwist
 
 ## Thumbnail
 
@@ -40,7 +40,7 @@ the ice ship a bullet bounced off, pykrete, project habakkuk, habakkuk, geoffrey
 - Audience: not made for kids. Altered content: no (stylised animation of real events).
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
 - Voice: ElevenLabs "Factwist Storyteller Bright" (preset `el_bright`), the paid account (commercial licence).
-- Visibility: not uploaded. Nothing has been published.
+- Visibility: **Scheduled** for Thu 4 Dec 2026, 3:00 AM Bangladesh (4:00 PM US Eastern on 3 Dec), uploaded 2026-12-04: https://youtube.com/shorts/C0rHXIeV5v0 (video id C0rHXIeV5v0). Custom thumbnail, English SRT captions and the playlist were set at upload; paid promotion no, altered/AI content no, not made for kids, category Education. **Pinned comment still to post** once it is public.
 - Pinned comment (post once public): source link https://en.wikipedia.org/wiki/Project_Habakkuk (the plan, the cost, the Quebec demonstration), with https://en.wikipedia.org/wiki/Pykrete for the material.
 
 ## Known faults (checked on stills, one 3 s motion test and contact sheets of the final file; nobody has watched it in motion at full length or listened to it)

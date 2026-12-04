@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:06,810
+If you dig two canals on a hillside, you have two canals, but one sits twenty-four metres above the other, and boats can't sail uphill.
+
+2
+00:00:06,920 --> 00:00:10,570
+So you build a lock, a chamber that fills with water and lifts the boat.
+
+3
+00:00:10,520 --> 00:00:14,650
+But one lock only lifts a few metres, so you stack eleven of them down the slope.
+
+4
+00:00:14,700 --> 00:00:18,810
+This is a staircase of locks, but a boat needs nearly a day to climb through it.
+
+5
+00:00:18,740 --> 00:00:21,210
+So you replace them with one giant wheel.
+
+6
+00:00:21,240 --> 00:00:24,110
+It weighs eighteen hundred tonnes, and it has two arms.
+
+7
+00:00:24,200 --> 00:00:28,550
+At the end of each arm hangs a gondola full of water, and a boat floats in at the bottom.
+
+8
+00:00:28,300 --> 00:00:32,650
+The gates close, but a boat weighs tons, so that side should drop like a stone.
+
+9
+00:00:32,700 --> 00:00:33,450
+It doesn't.
+
+10
+00:00:33,340 --> 00:00:40,030
+A floating boat pushes aside exactly its own weight in water, and that water flows out, so both gondolas always weigh the same.
+
+11
+00:00:40,020 --> 00:00:43,570
+But turning an eighteen-hundred-tonne wheel must take enormous power.
+
+12
+00:00:43,520 --> 00:00:44,230
+It doesn't.
+
+13
+00:00:44,240 --> 00:00:47,430
+Half a turn uses about as much energy as boiling eight kettles.
+
+14
+00:00:47,440 --> 00:00:51,750
+So the wheel turns, the boat rises twenty-four metres, and the next one comes down.
+
+15
+00:00:51,720 --> 00:00:55,830
+At the top, the gates open, and the boat sails out onto a canal in the air.
+
+16
+00:00:55,820 --> 00:00:57,890
+This is the Falkirk Wheel, in Scotland.
+
+17
+00:00:57,960 --> 00:00:58,630
+Congratulations.
+
+18
+00:00:59,000 --> 00:01:01,070
+You've built a boat lift that climbs a hill.

@@ -101,3 +101,12 @@ Flight scores: s1 4, s2 5, s3 5, s4 5, s5 4, s6 4, s7 4, s8 5, s9 5, s10 5, back
 - s6: Pulse miniature glowing goal-net icons at both ends of the pitch when 'either net' is spoken so the two-way threat reads even faster.
 - s9: Add a quick touchline camera flash from a background photographer as James Clarkson shouts 'I feel cheated.'
 - s6: Pulse the glowing green and blue arrows briefly when they first appear at 25.5 s and 29.0 s to draw the eye immediately to the split-goal chaos.
+
+## Camera pass against the skill ricks-camera (2026-12-04)
+- s3 (83'): the last leg now lands on "out" and holds (end speed 0.11, was 0.28, start 0.14).
+- s4 (87'): the camera moved from behind Sealey to the pitch just outside goal A's near post, pushing in; he turns to face it and strikes past the lens, then looks at it smug (no back of the head; the ball into the net is not seen in this shot, the hook shows it).
+- s5 bench, s9 coach, s2 run-up: longer pushes (s9 eased at the end so the coach's face stays whole).
+- s6 overhead: one push down a nearly fixed line (74 to 60 degrees), turn p90 3 deg/s (was 17, max 25).
+- s10 reveal: no sideways slide (side p90 0.215, was 0.426, no SLIDE flag): the top of the board whole, one push down onto the gate, then all three lanes in frame with a slow push; the lamps pick the lane.
+- flightcheck: no shot flagged; spatialcheck: no findings; loopcheck PASS; flicker 1,655 frames with any flicker (1,707 before).
+- Still short of the reference: measure_pace still 0.56 (target about 0.30), median motion 0.025 (target 0.07). Closing that needs bigger re-staging of several shots.

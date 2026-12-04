@@ -224,10 +224,12 @@ export function buildReveal() {
   // ---- the flight: in at the top, down the middle to the gate, back to see the columns play out ----
   const shots = [{
     name: 'reveal: the rule as a marble run', from: CUT.s10, to: CUT.back, in: 'cut', mood: FLOOD, shadow: 14, pace: 'push',
-    T: [CUT.s10, W.draws, W.extra2, W.counted, W.short, W.four2, W.still, CUT.back],
-    pos: [[-0.55, Y(7.9), 6.2], [-0.55, Y(7.75), 5.8], [-0.1, Y(6.0), 5.8], [0, Y(4.6), 5.2], [-0.85, Y(4.0), 9.8], [0, Y(3.8), 9.2], [0.85, Y(3.9), 9.8], [0.85, Y(3.9), 9.6]],
-    look: [[-0.55, Y(7.75), 0], [-0.55, Y(7.6), 0], [-0.1, Y(5.5), 0], [0, Y(4.3), 0], [-0.85, Y(3.6), 0], [0, Y(3.4), 0], [0.85, Y(3.5), 0], [0.85, Y(3.5), 0]],
-    fov: [50, 50, 44, 44, 44, 44, 44, 44], focus: [6.0, 5.6, 5.6, 5.0, 9.6, 9.0, 9.6, 9.4], K: 40, band: 0.03,
+    // the top of the board whole (NO DRAWS and the 2-1 box), one push down the middle onto the gate, then back to all
+    // three lanes at once and a slow push: the lamps and pills pick the lane, the camera does not slide between them
+    T: [CUT.s10, W.draws, W.counted, W.short, W.four2, W.still, CUT.back],
+    pos: [[0, Y(7.3), 9.8], [0, Y(6.7), 8.3], [0, Y(5.0), 5.9], [0, Y(4.15), 11.8], [0, Y(4.0), 10.9], [0.25, Y(3.95), 10.0], [0.25, Y(3.95), 9.9]],
+    look: [[0, Y(7.0), 0], [0, Y(6.35), 0], [0, Y(4.6), 0], [0, Y(3.6), 0], [0, Y(3.55), 0], [0.25, Y(3.55), 0], [0.25, Y(3.55), 0]],
+    fov: [48, 48, 48, 48, 48, 48, 48], focus: [9.7, 8.2, 5.8, 11.7, 10.8, 9.9, 9.8], K: 40, band: 0.03,
   }];
   const labels = [
     ['NO DRAWS', { at: [-1.6, Y(7.15), 1.0], from: W.banned, to: W.tie - 0.1, size: 0.055, icon: 'x', rim: '#ff6b5a' }],

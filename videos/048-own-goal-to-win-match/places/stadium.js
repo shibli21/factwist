@@ -210,8 +210,7 @@ export function buildStadium() {
   sealey.at(TRAP - 0.4).lookAt(trapP, { dur: TURN - TRAP + 0.6 });
   sealey.at(TURN).turnTo(-PI / 2, { dur: 0.45 });
   sealey.at(K4 - 0.55).kick(K4P, { at: K4 });
-  sealey.at(K4 + 0.75).turnTo(PI / 2 + 0.5, { dur: 0.5 });
-  sealey.at(K4 + 1.1).lookAt([-17.1, 1.74, 3.8], { dur: 2.5 }).face('smug');
+  sealey.at(K4 + 1.1).lookAt([-28.65, 1.5, 5.32], { dur: 2.5 }).face('smug');
   sealey.at(W.twotwo).nod(1);
   const r4 = trapP.map((v, i) => v - [-28.6 + fwd(KY)[0] * 0.45, BR, -2.3 + fwd(KY)[1] * 0.45][i]);
   const p4 = held(ROLL);
@@ -391,23 +390,23 @@ export function buildStadium() {
       look: [[-22, 0.92, 0.3], [-22, 0.9, 0.3], [-22, 0.88, 0.3]], fov: [25, 24, 23], focusOn: [-22.2, 0.9, 0.35], K: 70, band: 0.05 },
     // 2-0: behind the forward up to goal B, landing on the scoreboard as it flips
     { name: 'stadium: the forward scores, the board flips to 2-0', from: CUT.s2, to: CUT.s3, in: 'cut', mood: SUN_A, shadow: 34, pace: 'push',
-      T: [CUT.s2, K2A, W.hadto, W.two0, CUT.s3], pos: [[6.0, 2.2, 4.8], [8.4, 2.3, 4.3], [10.0, 2.45, 3.9], [11.5, 2.6, 3.6], [12.0, 2.65, 3.5]],
+      T: [CUT.s2, K2A, W.hadto, W.two0, CUT.s3], pos: [[6.0, 2.2, 4.8], [8.8, 2.3, 4.25], [11.2, 2.48, 3.8], [13.8, 2.68, 3.35], [14.5, 2.73, 3.25]],
       look: [[24, 2.6, 1.2], [26, 2.9, 1.2], [28.5, 3.3, 1.3], [33.5, 4.2, 1.5], [34.5, 4.4, 1.5]], fov: [36, 36, 37, 40, 40], focus: [13, 12, 12, 14, 15], K: 50, band: 0.03 },
     // 83': high behind the striker, pushing toward goal A; he scores and runs back at us cheering
     { name: 'goal A: Grenada score in the 83rd minute', from: CUT.s3, to: CUT.s4, in: 'whip', mood: SUN_B, shadow: 30, pace: 'push',
-      T: [CUT.s3, K3, W.out, CUT.s4], pos: [[-4.2, 4.6, 6.4], [-7.6, 3.8, 5.6], [-8.4, 3.3, 5.6], [-8.7, 3.15, 5.6]],
-      look: [[-23, 0.6, -0.4], [-24, 0.8, -0.4], [-20.5, 1.0, 0.7], [-19.5, 1.05, 1.0]], fov: [36, 36, 36, 36], focus: [16, 14, 9, 8], K: 50, band: 0.04 },
-    // 87': behind goal A, off to one side; the roll-out, the turn, the strike at us; rising a little after
+      T: [CUT.s3, K3, W.out, CUT.s4], pos: [[-4.2, 4.6, 6.4], [-7.6, 3.8, 5.6], [-8.4, 3.3, 5.6], [-8.48, 3.27, 5.6]],
+      look: [[-23, 0.6, -0.4], [-24, 0.8, -0.4], [-20.5, 1.0, 0.7], [-20.3, 1.01, 0.76]], fov: [36, 36, 36, 36], focus: [16, 14, 9, 8], K: 50, band: 0.04 },
+    // 87': on the pitch just outside goal A's near post, pushing in: Sealey turns toward his own goal, so toward us, and strikes past the lens
     { name: 'goal A: the own goal in the 87th minute', from: CUT.s4, to: CUT.s5, in: 'cut', mood: SUN_B, shadow: 26, pace: 'push',
-      T: [CUT.s4, TRAP, K4, W.twotwo, CUT.s5], pos: [[-15.6, 1.75, 4.6], [-16.3, 1.72, 4.2], [-16.8, 1.7, 3.95], [-17.1, 1.74, 3.8], [-17.25, 1.76, 3.75]],
-      look: [[-26.4, 0.95, -0.7], [-26.6, 0.95, -0.75], [-26.8, 0.95, -0.8], [-26.9, 1.0, -0.8], [-27.0, 1.0, -0.8]], fov: [36, 35, 34, 34, 34], focusOn: [-22.3, 0.9, 1.5], K: 40, band: 0.04 },
+      T: [CUT.s4, TRAP, K4, W.twotwo, CUT.s5], pos: [[-30.7, 1.6, 6.45], [-29.8, 1.54, 5.95], [-29.1, 1.5, 5.57], [-28.75, 1.5, 5.37], [-28.65, 1.5, 5.32]],
+      look: [[-22.3, 1.0, 1.65], [-22.3, 1.0, 1.65], [-22.25, 0.98, 1.7], [-22.2, 1.0, 1.7], [-22.2, 1.0, 1.7]], fov: [32, 31, 30, 30, 30], focusOn: [-22.2, 0.9, 1.7], K: 40, band: 0.04 },
     // the bench: on the grass, looking into the dugout
     { name: 'touchline: the Grenada bench laughs', from: CUT.s5, to: CUT.s6, in: 'whip', mood: SUN_BENCH, shadow: 16, pace: 'push',
-      T: [CUT.s5, CUT.s6], pos: [[-6.0, 1.75, 16.9], [-5.95, 1.66, 17.9]], look: [[-5.95, 1.0, 24.0], [-5.95, 1.0, 24.0]], fov: [42, 42], focusOn: [-5.9, 1.1, 23.6], K: 50, band: 0.05 },
+      T: [CUT.s5, CUT.s6], pos: [[-6.0, 1.8, 16.1], [-5.95, 1.64, 18.1]], look: [[-5.95, 1.0, 24.0], [-5.95, 1.0, 24.0]], fov: [42, 42], focusOn: [-5.9, 1.1, 23.6], K: 50, band: 0.05 },
     // the board game: from high over the middle down to a high view from behind goal A
     { name: 'pitch from above: either net, guard both', from: CUT.s6, to: CUT.s7, in: 'cut', mood: SUN_HIGH, shadow: 60, pace: 'push',
-      T: [CUT.s6, W.either, W.through, W.both, CUT.s7], pos: [[-6, 78, 0.4], [-11, 68, 0.4], [-22, 52, 0.4], [-38, 32, 0.4], [-41, 29, 0.4]],
-      look: [[0, 0, 0], [0, 0, 0], [-1, 0, 0], [-2.5, 0, 0], [-3, 0, 0]], fov: [44, 44, 44, 44, 44], focus: [78, 68, 56, 45, 44], K: 10, band: 0.02, hazeD: 0.0025 },
+      T: [CUT.s6, W.either, W.through, W.both, CUT.s7], pos: [[-22.05, 76.9, 0.4], [-24.03, 67.87, 0.4], [-25.81, 55.72, 0.4], [-26.36, 43.94, 0.4], [-26.5, 40.7, 0.4]],
+      look: [[0, 0, 0], [0, 0, 0], [-1, 0, 0], [-2.5, 0, 0], [-3, 0, 0]], fov: [44, 44, 44, 44, 44], focus: [80, 72, 61, 50, 47], K: 10, band: 0.02, hazeD: 0.0025 },
     // goal B: the Grenada shot at their own net is blocked; the referee blows for full time behind
     { name: 'goal B: nobody scores; full time', from: CUT.s7, to: CUT.s8, in: 'cut', mood: SUN_B, shadow: 26, pace: 'push', foreground: true,
       T: [CUT.s7, HT7, W.twotwo2, CUT.s8], pos: [[32.9, 4.5, 0.6], [32.6, 4.4, 0.65], [32.45, 4.35, 0.7], [32.35, 4.3, 0.7]],
@@ -418,8 +417,8 @@ export function buildStadium() {
       look: [[30, 2.6, -0.4], [32.5, 3.0, -0.1], [40, 7.0, 0.3], [41, 7.4, 0.3]], fov: [38, 38, 36, 35], focus: [14, 18, 28, 28], K: 45, band: 0.03 },
     // the touchline at dusk: the coach and the reporter, the dugout behind
     { name: 'touchline: the coach is furious', from: CUT.s9, to: CUT.s10, in: 'whip', mood: DUSKM, shadow: 14, pace: 'push',
-      T: [CUT.s9, THROW, W.football, CUT.s10], pos: [[1.55, 1.75, 15.6], [1.55, 1.7, 16.4], [1.55, 1.66, 16.9], [1.55, 1.62, 17.4]],
-      look: [[1.55, 1.22, 22.1], [1.55, 1.22, 22.1], [1.55, 1.26, 22.1], [1.55, 1.28, 22.1]], fov: [38, 36, 35, 35], focusOn: [1.2, 1.3, 22.0], K: 50, band: 0.05 },
+      T: [CUT.s9, THROW, W.football, CUT.s10], pos: [[1.55, 1.8, 14.5], [1.55, 1.72, 15.7], [1.55, 1.66, 16.5], [1.55, 1.62, 16.95]],
+      look: [[1.55, 1.22, 22.1], [1.55, 1.22, 22.1], [1.55, 1.26, 22.1], [1.55, 1.28, 22.1]], fov: [38, 38, 38, 38], focusOn: [1.2, 1.3, 22.0], K: 50, band: 0.05 },
   ];
   shots.push(loopBack(shots[0], CUT.back, LEN - 1 / 30, { lead: 0.15, name: 'loop: back behind the net, frame 0' }));
 

@@ -1,0 +1,118 @@
+  0.00 s   -19.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -30.0 dB  birds-isaiah658_0.ogg  gulls over the city and the harbour
+  0.00 s   -29.0 dB  loop_water_01.ogg  lagoon water bed
+  4.50 s   -18.0 dB  loop_water_02.ogg  water spreads over the piazza
+  4.50 s   -14.0 dB  splash_03.ogg  the sea comes over the quay (venice.js LV)
+  6.70 s   -11.0 dB  impactSoft_heavy_000.ogg  paving slab 1 rises (venice.js T_SLAB)
+  7.10 s   -11.0 dB  impactSoft_heavy_001.ogg  paving slab 2 rises (venice.js T_SLAB)
+  7.65 s   -11.0 dB  impactSoft_heavy_002.ogg  paving slab 3 rises (venice.js T_SLAB)
+  7.86 s   -12.0 dB  impactMining_001.ogg  the pavements rise
+  8.54 s   -14.0 dB  drop_001.ogg  1966 label
+ 10.08 s   -17.0 dB  loop_water_03.ogg  the water rises to 194 cm
+ 10.64 s   -18.0 dB  maximize_004.ogg  the glowing line sweeps out
+ 10.74 s   -14.0 dB  drop_002.ogg  194 CM label
+ 17.28 s   -15.0 dB  drop_003.ogg  SHIPS EVERY DAY label
+ 17.80 s   -19.0 dB  splash_05.ogg  bow wave of the ferry
+ 19.03 s   -15.0 dB  impactSoft_heavy_001.ogg  the ghost wall rises (inlet.js T_WALL)
+ 19.58 s   -15.0 dB  error_004.ogg  NO WALL label
+ 20.43 s   -17.0 dB  impactSoft_heavy_000.ogg  the ghost wall goes
+ 21.16 s   -20.0 dB  impactMetal_light_000.ogg  gate 1 lands on the seabed
+ 21.25 s   -21.0 dB  impactMetal_light_001.ogg  gate 2 lands on the seabed
+ 21.33 s   -22.0 dB  impactMetal_light_002.ogg  gate 3 lands on the seabed
+ 21.42 s   -20.0 dB  impactMetal_light_003.ogg  gate 4 lands on the seabed
+ 21.46 s   -14.0 dB  drop_001.ogg  ON THE SEABED label
+ 21.50 s   -21.0 dB  impactMetal_light_004.ogg  gate 5 lands on the seabed
+ 21.59 s   -22.0 dB  impactMetal_light_000.ogg  gate 6 lands on the seabed
+ 21.67 s   -20.0 dB  impactMetal_light_001.ogg  gate 7 lands on the seabed
+ 21.76 s   -21.0 dB  impactMetal_light_002.ogg  gate 8 lands on the seabed
+ 21.84 s   -22.0 dB  impactMetal_light_003.ogg  gate 9 lands on the seabed
+ 21.93 s   -20.0 dB  impactMetal_light_004.ogg  gate 10 lands on the seabed
+ 22.01 s   -21.0 dB  impactMetal_light_000.ogg  gate 11 lands on the seabed
+ 22.10 s   -22.0 dB  impactMetal_light_001.ogg  gate 12 lands on the seabed
+ 22.18 s   -20.0 dB  impactMetal_light_002.ogg  gate 13 lands on the seabed
+ 22.27 s   -21.0 dB  impactMetal_light_003.ogg  gate 14 lands on the seabed
+ 22.35 s   -22.0 dB  impactMetal_light_004.ogg  gate 15 lands on the seabed
+ 22.44 s   -20.0 dB  impactMetal_light_000.ogg  gate 16 lands on the seabed
+ 22.52 s   -21.0 dB  impactMetal_light_001.ogg  gate 17 lands on the seabed
+ 22.61 s   -22.0 dB  impactMetal_light_002.ogg  gate 18 lands on the seabed
+ 23.15 s   -17.0 dB  swish-9.wav  cut to the glass tank
+ 23.68 s   -14.0 dB  drop_002.ogg  STEEL BOX label
+ 24.76 s   -13.0 dB  impactMetal_medium_003.ogg  the hinge pins light up
+ 24.86 s   -15.0 dB  drop_001.ogg  HINGED label
+ 25.72 s   -17.0 dB  loop_water_02.ogg  the box floods (reveal.js T_FLOOD)
+ 26.12 s   -15.0 dB  drop_003.ogg  FULL OF WATER label
+ 28.32 s   -15.0 dB  error_004.ogg  TOO HEAVY label
+ 28.82 s   -16.0 dB  impactMetal_heavy_000.ogg  the pull fails: a dull clank
+ 29.58 s   -27.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  the compressor hum (a fridge drone, low)
+ 29.63 s   -17.0 dB  maximize_006.ogg  AIR IN: the compressor starts
+ 29.96 s   -19.0 dB  loop_bubbles_1.ogg  air bubbles through the box
+ 30.62 s   -15.0 dB  drop_004.ogg  WATER OUT label
+ 30.72 s   -25.0 dB  splash_06.ogg  water drops spill out of the drain
+ 30.80 s   -26.0 dB  splash_07.ogg  water drops spill out of the drain
+ 30.88 s   -27.0 dB  splash_08.ogg  water drops spill out of the drain
+ 30.91 s   -28.0 dB  splash_09.ogg  water drops spill out of the drain
+ 30.99 s   -25.0 dB  splash_10.ogg  water drops spill out of the drain
+ 31.07 s   -26.0 dB  splash_11.ogg  water drops spill out of the drain
+ 31.09 s   -27.0 dB  splash_06.ogg  water drops spill out of the drain
+ 31.17 s   -28.0 dB  splash_07.ogg  water drops spill out of the drain
+ 31.26 s   -25.0 dB  splash_08.ogg  water drops spill out of the drain
+ 31.28 s   -26.0 dB  splash_09.ogg  water drops spill out of the drain
+ 31.36 s   -27.0 dB  splash_10.ogg  water drops spill out of the drain
+ 31.44 s   -28.0 dB  splash_11.ogg  water drops spill out of the drain
+ 31.46 s   -25.0 dB  splash_06.ogg  water drops spill out of the drain
+ 31.55 s   -26.0 dB  splash_07.ogg  water drops spill out of the drain
+ 31.63 s   -27.0 dB  splash_08.ogg  water drops spill out of the drain
+ 31.65 s   -28.0 dB  splash_09.ogg  water drops spill out of the drain
+ 31.73 s   -25.0 dB  splash_10.ogg  water drops spill out of the drain
+ 31.81 s   -26.0 dB  splash_11.ogg  water drops spill out of the drain
+ 31.84 s   -27.0 dB  splash_06.ogg  water drops spill out of the drain
+ 31.92 s   -28.0 dB  splash_07.ogg  water drops spill out of the drain
+ 32.00 s   -25.0 dB  splash_08.ogg  water drops spill out of the drain
+ 32.02 s   -15.0 dB  splash_04.ogg  the gate lifts off the housing
+ 32.02 s   -26.0 dB  splash_09.ogg  water drops spill out of the drain
+ 32.10 s   -27.0 dB  splash_10.ogg  water drops spill out of the drain
+ 32.19 s   -28.0 dB  splash_11.ogg  water drops spill out of the drain
+ 32.21 s   -25.0 dB  splash_06.ogg  water drops spill out of the drain
+ 32.29 s   -26.0 dB  splash_07.ogg  water drops spill out of the drain
+ 33.29 s   -13.0 dB  confirmation_003.ogg  LIKE A DOOR label
+ 34.03 s   -17.0 dB  swish-4.wav  cut to the barrier
+ 34.15 s   -11.0 dB  impactMetal_heavy_001.ogg  the gate locks upright like a door
+ 36.12 s   -17.0 dB  tick_002.ogg  count step 1
+ 36.16 s   -14.0 dB  drop_002.ogg  the counter starts
+ 36.29 s   -17.0 dB  tick_001.ogg  count step 2
+ 36.46 s   -17.0 dB  tick_002.ogg  count step 3
+ 36.62 s   -17.0 dB  tick_001.ogg  count step 4
+ 36.79 s   -17.0 dB  tick_002.ogg  count step 5
+ 36.96 s   -17.0 dB  tick_001.ogg  count step 6
+ 37.13 s   -17.0 dB  tick_002.ogg  count step 7
+ 37.30 s   -16.0 dB  tick_001.ogg  count step 8
+ 37.46 s   -16.0 dB  tick_002.ogg  count step 9
+ 37.63 s   -16.0 dB  tick_001.ogg  count step 10
+ 37.80 s   -16.0 dB  tick_002.ogg  count step 11
+ 37.88 s   -15.0 dB  drop_003.ogg  3 OPENINGS label
+ 37.97 s   -16.0 dB  tick_001.ogg  count step 12
+ 38.14 s   -16.0 dB  tick_002.ogg  count step 13
+ 38.30 s   -16.0 dB  tick_001.ogg  count step 14
+ 38.47 s   -15.0 dB  tick_002.ogg  count step 15
+ 38.64 s   -15.0 dB  tick_001.ogg  count step 16
+ 38.81 s   -15.0 dB  tick_002.ogg  count step 17
+ 38.98 s   -15.0 dB  tick_001.ogg  count step 18
+ 39.14 s   -15.0 dB  tick_002.ogg  count step 19
+ 39.31 s   -15.0 dB  tick_001.ogg  count step 20
+ 39.48 s   -15.0 dB  tick_002.ogg  count step 21
+ 39.52 s   -12.0 dB  confirmation_002.ogg  78 GATES
+ 40.04 s   -16.0 dB  loop_water_03.ogg  the water churns as the gates stand up
+ 40.24 s    -9.0 dB  impactMetal_heavy_002.ogg  the gates rise together
+ 42.10 s   -14.0 dB  impactMetal_medium_001.ogg  the gates lie down again (barrier.js UP)
+ 43.50 s   -18.0 dB  maximize_004.ogg  the forecast marker climbs
+ 44.18 s   -14.0 dB  drop_001.ogg  110 CM label
+ 45.50 s   -10.0 dB  impactMetal_heavy_000.ogg  the gates rise on the forecast
+ 46.54 s   -14.0 dB  drop_002.ogg  2020 label
+ 47.92 s   -17.0 dB  loop_water_03.ogg  the sea heaps up outside
+ 48.12 s   -10.0 dB  impactMetal_heavy_001.ogg  the gates stand up for the first time
+ 49.80 s   -13.0 dB  confirmation_003.ogg  SEA STAYS OUT label
+ 51.18 s   -14.0 dB  drop_002.ogg  MOSE label
+ 52.14 s   -15.0 dB  drop_004.ogg  VENICE label
+ 53.74 s   -13.0 dB  confirmation_004.ogg  congratulations: you have built it
+ 54.60 s   -14.0 dB  impactMetal_medium_003.ogg  the gates lie down as the tide goes
+ 56.20 s   -12.0 dB  impactMetal_heavy_001.ogg  the gates stand up as the sea comes

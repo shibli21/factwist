@@ -1,0 +1,134 @@
+  0.00 s   -19.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -30.0 dB  birds-isaiah658_0.ogg  birds on the banks
+  0.00 s   -29.0 dB  loop_water_01.ogg  canal water bed
+  3.50 s   -18.0 dB  maximize_004.ogg  the ruler grows up to the upper canal
+  3.60 s   -14.0 dB  drop_002.ogg  24 M label
+  6.36 s   -13.0 dB  impactSoft_heavy_001.ogg  the boat stops at the grass: can't sail uphill
+  7.15 s    -9.0 dB  impactMining_001.ogg  the first lock is dug (locks.js DIG[0] = 7.0)
+  7.85 s   -13.0 dB  splash_03.ogg  water floods the first chamber
+  8.00 s   -16.0 dB  tick_001.ogg  lock number 1
+  8.40 s   -17.0 dB  loop_water_02.ogg  the lock fills and lifts the boat
+ 10.25 s   -12.0 dB  splash_05.ogg  the water settles at the top of the lock
+ 11.30 s   -13.0 dB  impactMining_001.ogg  lock 2 is dug
+ 11.60 s   -14.0 dB  impactMining_002.ogg  lock 3 is dug
+ 11.70 s   -16.0 dB  tick_001.ogg  lock number 2
+ 11.90 s   -12.0 dB  impactMining_003.ogg  lock 4 is dug
+ 12.00 s   -16.0 dB  tick_002.ogg  lock number 3
+ 12.20 s   -13.0 dB  impactMining_004.ogg  lock 5 is dug
+ 12.30 s   -16.0 dB  tick_001.ogg  lock number 4
+ 12.50 s   -14.0 dB  impactMining_000.ogg  lock 6 is dug
+ 12.60 s   -16.0 dB  tick_002.ogg  lock number 5
+ 12.80 s   -12.0 dB  impactMining_001.ogg  lock 7 is dug
+ 12.90 s   -16.0 dB  tick_001.ogg  lock number 6
+ 13.10 s   -13.0 dB  impactMining_002.ogg  lock 8 is dug
+ 13.20 s   -16.0 dB  tick_002.ogg  lock number 7
+ 13.40 s   -14.0 dB  impactMining_003.ogg  lock 9 is dug
+ 13.50 s   -16.0 dB  tick_001.ogg  lock number 8
+ 13.70 s   -12.0 dB  impactMining_004.ogg  lock 10 is dug
+ 13.80 s   -16.0 dB  tick_002.ogg  lock number 9
+ 14.00 s   -13.0 dB  impactMining_000.ogg  lock 11 is dug
+ 14.10 s   -16.0 dB  tick_001.ogg  lock number 10
+ 14.40 s   -16.0 dB  tick_002.ogg  lock number 11
+ 14.90 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 15.00 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 15.10 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 15.20 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 15.30 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 15.40 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 15.50 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 15.60 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 15.70 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 15.80 s   -17.0 dB  loop_water_03.ogg  the lock fills
+ 15.80 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 15.90 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 16.00 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 16.10 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 16.20 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 16.30 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 16.40 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 16.50 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 16.60 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 16.70 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 16.80 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 16.90 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 17.00 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 17.10 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 17.16 s   -14.0 dB  drop_001.ogg  NEARLY A DAY label
+ 17.20 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 17.30 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 17.40 s   -17.0 dB  loop_water_03.ogg  the lock fills
+ 17.40 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 17.50 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 17.60 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 17.70 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 17.80 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 17.90 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 18.00 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 18.10 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 18.20 s   -22.0 dB  tick_004.ogg  the clock racing through a day
+ 18.30 s   -24.0 dB  tick_004.ogg  the clock racing through a day
+ 18.61 s   -15.0 dB  swish-9.wav  whip pan to the wheel
+ 19.30 s    -9.0 dB  impactMetal_heavy_001.ogg  the wheel rises out of the pit
+ 20.30 s   -12.0 dB  impactMetal_medium_003.ogg  the wheel settles
+ 21.36 s   -14.0 dB  drop_002.ogg  1,800 TONNES label
+ 23.26 s   -14.0 dB  drop_001.ogg  2 ARMS label
+ 25.70 s   -19.0 dB  loop_water_01.ogg  water moves as the boat enters
+ 26.50 s   -16.0 dB  splash_05.ogg  the boat floats into the gondola
+ 29.23 s    -8.0 dB  impactMetal_heavy_002.ogg  the gate slams shut (wheel.js T_GATE_CLOSE)
+ 29.43 s   -11.0 dB  impactMetal_medium_003.ogg  gate settles
+ 29.76 s   -14.0 dB  drop_003.ogg  A BOAT WEIGHS TONS label
+ 30.90 s    -9.0 dB  splash_02.ogg  the boat touches the water
+ 31.01 s   -17.0 dB  swish-4.wav  the ghost beam starts to drop
+ 31.61 s   -17.0 dB  error_004.ogg  SHOULD DROP label
+ 32.66 s   -12.0 dB  impactMetal_heavy_000.ogg  the ghost beam slams down
+ 32.86 s   -12.0 dB  confirmation_003.ogg  It doesn't: LEVEL
+ 34.02 s   -18.0 dB  maximize_006.ogg  the displaced water lifts out
+ 34.32 s   -17.0 dB  bubble_02.ogg  bubbles as the water lifts
+ 36.62 s   -15.0 dB  drop_004.ogg  WATER OUT label
+ 37.07 s   -24.0 dB  splash_06.ogg  water drops spill into the tray
+ 37.17 s   -25.0 dB  splash_07.ogg  water drops spill into the tray
+ 37.26 s   -26.0 dB  splash_08.ogg  water drops spill into the tray
+ 37.30 s   -27.0 dB  splash_09.ogg  water drops spill into the tray
+ 37.39 s   -24.0 dB  splash_10.ogg  water drops spill into the tray
+ 37.48 s   -25.0 dB  splash_11.ogg  water drops spill into the tray
+ 37.52 s   -26.0 dB  splash_06.ogg  water drops spill into the tray
+ 37.62 s   -27.0 dB  splash_07.ogg  water drops spill into the tray
+ 37.71 s   -24.0 dB  splash_08.ogg  water drops spill into the tray
+ 37.74 s   -25.0 dB  splash_09.ogg  water drops spill into the tray
+ 37.84 s   -26.0 dB  splash_10.ogg  water drops spill into the tray
+ 37.94 s   -27.0 dB  splash_11.ogg  water drops spill into the tray
+ 37.97 s   -24.0 dB  splash_06.ogg  water drops spill into the tray
+ 38.07 s   -25.0 dB  splash_07.ogg  water drops spill into the tray
+ 38.16 s   -26.0 dB  splash_08.ogg  water drops spill into the tray
+ 38.20 s   -27.0 dB  splash_09.ogg  water drops spill into the tray
+ 38.29 s   -24.0 dB  splash_10.ogg  water drops spill into the tray
+ 38.38 s   -25.0 dB  splash_11.ogg  water drops spill into the tray
+ 38.42 s   -26.0 dB  splash_06.ogg  water drops spill into the tray
+ 38.52 s   -27.0 dB  splash_07.ogg  water drops spill into the tray
+ 38.61 s   -24.0 dB  splash_08.ogg  water drops spill into the tray
+ 38.65 s   -25.0 dB  splash_09.ogg  water drops spill into the tray
+ 38.74 s   -26.0 dB  splash_10.ogg  water drops spill into the tray
+ 38.84 s   -27.0 dB  splash_11.ogg  water drops spill into the tray
+ 38.87 s   -24.0 dB  splash_06.ogg  water drops spill into the tray
+ 38.97 s   -25.0 dB  splash_07.ogg  water drops spill into the tray
+ 39.00 s   -11.0 dB  confirmation_002.ogg  SAME WEIGHT: the equals sign lights
+ 41.66 s   -16.0 dB  error_004.ogg  ENORMOUS POWER? label
+ 44.38 s   -22.0 dB  loop_bubbles_1.ogg  kettles boiling
+ 44.38 s   -16.0 dB  tick_004.ogg  kettle 1 boils
+ 44.72 s   -16.0 dB  tick_004.ogg  kettle 2 boils
+ 45.06 s   -16.0 dB  tick_004.ogg  kettle 3 boils
+ 45.40 s   -16.0 dB  tick_004.ogg  kettle 4 boils
+ 45.74 s   -16.0 dB  tick_004.ogg  kettle 5 boils
+ 46.08 s   -16.0 dB  tick_004.ogg  kettle 6 boils
+ 46.18 s   -14.0 dB  drop_002.ogg  8 KETTLES label
+ 46.42 s   -16.0 dB  tick_004.ogg  kettle 7 boils
+ 46.76 s   -16.0 dB  tick_004.ogg  kettle 8 boils
+ 47.20 s   -27.0 dB  TheShopCollection_convenience_store_drinks_fridge_drone.wav  machine hum while the wheel turns (a drinks-fridge drone, low)
+ 47.50 s   -13.0 dB  impactMetal_heavy_001.ogg  the wheel starts to turn
+ 49.24 s   -14.0 dB  drop_001.ogg  24 M label
+ 52.73 s   -10.0 dB  impactMetal_medium_001.ogg  the gates open at the top
+ 53.96 s   -15.0 dB  splash_04.ogg  the boat sails out
+ 54.56 s   -15.0 dB  drop_003.ogg  CANAL IN THE AIR label
+ 56.42 s   -14.0 dB  drop_002.ogg  FALKIRK WHEEL label
+ 57.76 s   -15.0 dB  drop_004.ogg  SCOTLAND label
+ 59.18 s   -13.0 dB  confirmation_004.ogg  congratulations: you have built it
