@@ -29,6 +29,9 @@ export function makeToyPost(gl) {
 
   // ---- depth of field: a 64-tap golden-angle disc, each tap weighted by its own circle of confusion ----
   const D = { near: uniform(0.1), far: uniform(900), focus: uniform(5), K: uniform(8), maxR: uniform(15), band: uniform(0), res: uniform(new THREE.Vector2(1, 1)) };
+  // the world's ink line (2026-12-05, the Ricks Clips render): a dark line where the depth jumps (silhouettes of walls,
+  // hulls, props), O.px pixels wide, faded where the picture is out of focus. O.k = 0 (the default) draws none.
+  const O = { k: uniform(0), px: uniform(2), ink: uniform(new THREE.Color('#1e1625')) };
   const dColor = texture(rt.texture), dDepth = texture(rt.depthTexture);
   const lin = (p) => perspectiveDepthToViewZ(dDepth.sample(clamp(p, 0.001, 0.999)).x, D.near, D.far).negate();
   // D.band: a zone round the focus distance (in 1/m) that stays fully sharp, so a whole group of people can be in focus
@@ -49,7 +52,17 @@ export function makeToyPost(gl) {
       acc.addAssign(s.mul(w));
       ws.addAssign(w);
     });
-    return vec4(acc.div(ws), 1);
+    const col = acc.div(ws).toVar();
+    If(O.k.greaterThan(0), () => {
+      const o = O.px.div(D.res), e = float(0).toVar();
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]]) {
+        e.assign(max(e, lin(vUv.add(vec2(dx, dy).mul(o))).sub(d0).div(d0)));
+      }
+      // a nearer surface's edge against a farther one (the line sits on the near side), sharp where in focus
+      const k = smoothstep(0.03, 0.09, e).mul(float(1).sub(smoothstep(1.5, 5, c0))).mul(O.k);
+      col.assign(mix(col, O.ink, k));
+    });
+    return vec4(col, 1);
   })());
 
   // ---- separable 9-tap blur, the first level also keeping only what is brighter than white (bloom) ----
@@ -123,9 +136,9 @@ export function makeToyPost(gl) {
 
   return {
     target: rt, // (the scene is drawn here: frame.js precompile builds its pipelines for this target)
-    // fx: { focus, K, band, bloom, whip, whipDir, zoomBlur, flash, exposure, sat }
+    // fx: { focus, K, band, bloom, whip, whipDir, zoomBlur, flash, exposure, sat, vig, outline }
     // sub / of: this is moment `sub` of `of` inside the frame's shutter (motion blur); the image is finished after the last
-    render(scene3d, camera, fx, { sub = 0, of = 1 } = {}) {
+    render(scene3d, camera, fx, { sub = 0, of = 1, w = null } = {}) { // w: this moment's weight (a dissolve's share); default 1/of
       gl.getDrawingBufferSize(size);
       if (rt.width !== size.x || rt.height !== size.y) {
         rt.setSize(size.x, size.y);
@@ -143,12 +156,13 @@ export function makeToyPost(gl) {
       D.res.value.set(size.x, size.y);
       D.near.value = camera.near; D.far.value = camera.far;
       D.focus.value = fx.focus; D.K.value = fx.K * k; D.maxR.value = 16 * k; D.band.value = fx.band || 0;
+      O.k.value = fx.outline || 0; O.px.value = 2.2 * (size.x / 1080);
       pass(dof, rtDof);
       let src = rtDof.texture;
       if (of > 1) {
         const ac = gl.autoClear;
         if (sub === 0) { gl.setRenderTarget(rtAcc); gl.setClearColor(0x000000, 1); gl.clear(); }
-        A.w.value = 1 / of;
+        A.w.value = w ?? 1 / of;
         gl.autoClear = false; // (each moment adds to the others)
         pass(acc, rtAcc);
         gl.autoClear = ac;
@@ -173,6 +187,7 @@ export function makeToyPost(gl) {
       F.bloom.value = fx.bloom ?? 0.5;
       F.whip.value = fx.whip || 0; F.whipDir.value = fx.whipDir || 1; F.zoom.value = fx.zoomBlur || 0; F.flash.value = fx.flash || 0;
       F.exposure.value = fx.exposure ?? 1; F.sat.value = fx.sat ?? 1.05;
+      F.vig.value = fx.vig ?? 0.08;
       pass(fin, null);
     },
   };

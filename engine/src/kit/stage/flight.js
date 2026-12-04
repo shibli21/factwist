@@ -9,14 +9,17 @@
 //   fov: n | [n0, n1, ...],         vertical field of view, keyed along the flight
 //   focusOn: [x,y,z] | focus: n | [..],   what stays sharp; K = blur strength (n or keyed); band = sharp zone (1/m)
 //   mood, shadow, hazeD              the light (env.js MOOD), the shadow box size and the haze
-//   in: 'cut' | 'whip' | 'flash',   how the picture arrives at this shot; dir = +1 / -1 whip direction
+//   in: 'cut' | 'dissolve' | 'whip' | 'flash' | 'push',   how the picture arrives at this shot; dir = +1 / -1 whip
+//                                   direction; w = the dissolve's length (s, default 0.3), centred on `from`
 //   adjust(t, pos, look)            optional nudge after the flight is evaluated (e.g. ride along with a walker)
 //   pace: 'push'                    optional, the Ricks Clips camera (measured 2026-11-27, research/RicksClips3000/camera.md):
 //                                   each leg from one point to the next starts with speed and decelerates into its beat,
 //                                   like a push-in that lands; default: one steady glide through every point
 //   drift: 0..1                     with pace 'push': the share of plain gliding mixed in, so no beat fully stops (0.15)
 // }
-// join: { at, type: 'whip' | 'flash' | 'push' | 'dip', dir?, w?, amp? }   extra joins that are not a shot's `in`
+// join: { at, type: 'whip' | 'flash' | 'push' | 'dip' | 'dissolve', dir?, w?, amp? }   extra joins that are not a shot's `in`
+//   dissolve (2026-12-05, the Ricks Clips join): both shots are drawn in the frames of the window and cross-faded
+//   (frame.js drawFrame, via blendAt); a dissolve join `at` must be a shot's `from`
 //   whip: the aim swings round the vertical (amp radians at the join), leaving one way and arriving from the other
 //   flash: a white flash; push: the camera crashes forward with a zoom blur; dip: a dip to the background colour
 import * as THREE from 'three';
@@ -25,7 +28,7 @@ import * as THREE from 'three';
 export const PROFILE = {
   toy: {
     ease: 'glide', curve: 'catmullrom', clamp: true, fov: 34, focus: 8, K: 60, band: 0.03, shadow: 20,
-    whip: { w: 0.2, amp: 0.9, pow: 2 }, flash: { w: 0.16, pow: 1.4 }, push: { w: 0.3, amp: 1.6, pow: 2.2 }, dip: { w: 0.4 },
+    whip: { w: 0.2, amp: 0.9, pow: 2 }, flash: { w: 0.16, pow: 1.4 }, push: { w: 0.3, amp: 1.6, pow: 2.2 }, dip: { w: 0.4 }, dissolve: { w: 0.3 },
   },
 };
 
@@ -103,9 +106,23 @@ export function makeFlight(shots, { look = 'toy', joins = [] } = {}) {
   }
   // every join: the shots' own `in`, then the extra ones
   const all = [];
-  shots.forEach((s, i) => { if (i > 0 && s.in && s.in !== 'cut') all.push({ at: s.from, type: s.in, dir: s.dir }); });
+  shots.forEach((s, i) => { if (i > 0 && s.in && s.in !== 'cut') all.push({ at: s.from, type: s.in, dir: s.dir, w: s.w }); });
   all.push(...joins);
   for (const j of all) if (!P[j.type]) throw new Error(`Unknown join type "${j.type}"`);
+  // dissolves: the shot that leaves and the one that arrives, and the window round the join
+  const dissolves = all.filter((j) => j.type === 'dissolve').map((j) => {
+    const k = shots.findIndex((s) => Math.abs(s.from - j.at) < 1e-6);
+    if (k < 1) throw new Error(`A dissolve at ${j.at} s must be at a shot's start (and not the first shot)`);
+    return { at: j.at, w: j.w ?? P.dissolve.w, out: k - 1, in: k };
+  });
+  // In a dissolve's window: { out, in, a } (shot indexes, and the share of the incoming shot, eased); else null.
+  function blendAt(t) {
+    for (const d of dissolves) {
+      const x = (t - (d.at - d.w / 2)) / d.w;
+      if (x > 0 && x < 1) return { out: d.out, in: d.in, a: x * x * (3 - 2 * x) };
+    }
+    return null;
+  }
 
   function shotIndex(t) {
     let i = 0;
@@ -113,8 +130,9 @@ export function makeFlight(shots, { look = 'toy', joins = [] } = {}) {
     return i;
   }
 
-  function cameraAt(t) {
-    const i = shotIndex(t), s = shots[i];
+  // force: draw shot `force` at time t (a dissolve draws both of its shots); its flight holds its end poses outside it
+  function cameraAt(t, force = null) {
+    const i = force ?? shotIndex(t), s = shots[i];
     const tc = P.clamp ? Math.min(Math.max(t, s.from), s.to) : t;
     const dr = s.drift ?? 0.15;
     const u = s.pace === 'push' ? (1 - dr) * warpPush(s.T, tc) + dr * warp(s.T, tc, P.ease) : warp(s.T, tc, P.ease);
@@ -124,6 +142,7 @@ export function makeFlight(shots, { look = 'toy', joins = [] } = {}) {
     let whip = 0, whipDir = 1, flash = 0, zoomBlur = 0, dip = 0;
     for (const j of all) {
       const st = P[j.type], w = j.w ?? st.w, dt = t - j.at;
+      if (j.type === 'dissolve') continue;
       if (j.type === 'dip') { dip = Math.max(dip, 1 - Math.abs(dt) / (w / 2)); continue; }
       if (Math.abs(dt) >= w) continue;
       const k = Math.pow(1 - Math.abs(dt) / w, st.pow); // 0 at the window edges, 1 at the join
@@ -147,5 +166,5 @@ export function makeFlight(shots, { look = 'toy', joins = [] } = {}) {
       whip, whipDir, flash, zoomBlur, dip,
     };
   }
-  return { cameraAt, shotIndex, shots };
+  return { cameraAt, shotIndex, blendAt, shots };
 }

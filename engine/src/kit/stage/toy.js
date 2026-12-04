@@ -75,6 +75,13 @@ export const toy = {
         fx.bloom = m.bloom;
         fx.exposure = m.exposure;
         fx.sat = m.sat;
+        // the Ricks Clips render (2026-12-05), set per shot or per mood: the world's ink line (0..1), and a stronger bloom,
+        // saturation and vignette; a shot's own value wins, then the mood's, else the earlier Glossy Toy defaults
+        const pick = (k) => c[k] ?? c.path?.[k] ?? m[k];
+        fx.outline = pick('outline') ?? 0;
+        if (c.path?.bloom != null) fx.bloom = c.path.bloom;
+        if (c.path?.sat != null) fx.sat = c.path.sat;
+        fx.vig = pick('vig');
       },
     };
   },

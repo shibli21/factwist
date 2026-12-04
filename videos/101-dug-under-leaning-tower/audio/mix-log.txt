@@ -1,0 +1,43 @@
+  0.00 s   -13.0 dB  bgm-sneaky-adventure.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -25.0 dB  piazza-amb.mp3  generated: piazza by day
+  2.00 s   -13.0 dB  drill-in.mp3  generated: drill rig
+  2.83 s    -9.0 dB  soil-bucket.mp3  generated: soil core out
+  6.26 s   -15.0 dB  creak2.ogg  gate swings
+  6.68 s   -13.0 dB  crowd-groan.mp3  generated: tourists 'awww'
+  6.96 s    -6.0 dB  impactMetal_heavy_002.ogg  gate clangs shut
+  7.93 s   -16.0 dB  crane-winch.mp3  generated: crane winch
+  8.38 s   -10.0 dB  impactMetal_medium_000.ogg  pallet of lead lands
+  8.93 s   -10.0 dB  impactMetal_medium_001.ogg  pallet of lead lands
+  9.48 s   -10.0 dB  impactMetal_medium_002.ogg  pallet of lead lands
+  9.84 s   -10.0 dB  impactMetal_medium_003.ogg  pallet of lead lands
+ 10.39 s   -10.0 dB  impactMetal_medium_004.ogg  pallet of lead lands
+ 10.83 s    -7.0 dB  impactMetal_medium_000.ogg  pallet of lead lands
+ 12.51 s   -13.0 dB  tick_002.ogg  the needle barely twitches
+ 14.00 s    -8.0 dB  nitrogen-hiss.mp3  generated: nitrogen hiss
+ 17.35 s   -24.0 dB  night-amb.mp3  generated: night, crickets, floodlight hum
+ 19.60 s    -4.0 dB  tower-groan.mp3  generated: the tower groans
+ 20.72 s   -16.0 dB  sfx100v2_metal_03.ogg  cup rattles on the table
+ 21.07 s   -12.0 dB  drop_002.ogg  needle hits the red
+ 22.69 s   -10.0 dB  bookPlace2.ogg  BLACK SEPTEMBER board
+ 23.60 s   -15.0 dB  crane-winch.mp3  generated: crane winch
+ 23.78 s    -7.0 dB  impactMetal_heavy_000.ogg  more lead lands
+ 24.43 s    -7.0 dB  impactMetal_heavy_003.ogg  more lead lands
+ 25.19 s   -26.0 dB  office-amb.mp3  generated: office, ticking clock
+ 28.19 s   -10.0 dB  Stationery_03.wav  drawing slides across the desk
+ 30.41 s   -13.0 dB  sfx100v2_wood_hit_01.ogg  finger taps the drawing
+ 31.84 s   -19.0 dB  swish-3.wav  quick cut to the worker
+ 35.09 s   -25.0 dB  piazza-amb.mp3  generated: piazza by day
+ 37.20 s    -9.0 dB  drill-in.mp3  generated: drill slides in
+ 39.63 s    -6.0 dB  soil-bucket.mp3  generated: soil into the bucket
+ 41.48 s   -11.0 dB  tower-groan.mp3  generated: the tower eases back
+ 46.91 s   -14.0 dB  creak1.ogg  gate swings open
+ 47.14 s   -11.0 dB  crowd-cheer.mp3  generated: tourists cheer
+ 48.15 s   -24.0 dB  cafe-amb.mp3  generated: cafe
+ 53.31 s    -8.0 dB  saw-strokes.mp3  generated: saw strokes
+ 54.24 s   -11.0 dB  sfx100v2_wood_hit_02.ogg  table settles level
+ 54.86 s   -14.0 dB  drop_003.ogg  SOFT CLAY glows
+ 57.90 s   -13.0 dB  drill-in.mp3  generated: tubes go in
+ 59.22 s   -12.0 dB  tower-groan.mp3  generated: the model settles
+ 60.00 s   -25.0 dB  piazza-amb.mp3  generated: piazza by day
+ 63.02 s   -11.0 dB  snore.mp3  generated: sleeping clerk
+ 63.40 s   -22.0 dB  swish-6.wav  tumbleweed rolls past

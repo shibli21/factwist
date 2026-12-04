@@ -47,6 +47,9 @@ export function buildStage(video, look) {
     shadow(on) { light.key.shadow.autoUpdate = on; if (on) light.key.shadow.needsUpdate = true; },
     shotAt: (t) => world.cameraAt(t).shot,
     placeAt: (t) => world.cameraAt(t).path?.place,
+    // a dissolve's two shots at t, { out, in, a } (a = share of the incoming shot), or null
+    blendAt: (t) => world.blendAt?.(t) ?? null,
+    placeOfShot: (i) => world.shots[i]?.place,
     // how far the picture moves in one frame, in pixels of the 1920-high frame (turn + travel at the aim depth + zoom)
     pxPerFrame(t, fps) {
       const a = world.cameraAt(t - 0.5 / fps), b = world.cameraAt(t + 0.5 / fps);
@@ -63,8 +66,8 @@ export function buildStage(video, look) {
       refCam.position.copy(c.pos); refCam.up.set(0, 1, 0); refCam.lookAt(c.look); refCam.updateProjectionMatrix(); refCam.updateMatrixWorld(true);
       return { t, camera: refCam };
     },
-    update(t, camera, scene, gl, ref, keepShadow = false) {
-      const c = world.cameraAt(t);
+    update(t, camera, scene, gl, ref, keepShadow = false, force = null) {
+      const c = world.cameraAt(t, force);
       c.keepShadow = keepShadow;
       camera.fov = c.fov ?? c.path?.fov ?? 42;
       camera.near = look.near;
@@ -98,7 +101,11 @@ export async function precompile({ stage, post, gl, scene, camera, frames = null
   let places = stage.places.length ? stage.places : [null];
   if (frames && stage.places.length) {
     const used = new Set();
-    for (let f = frames[0]; f <= frames[1]; f++) used.add(stage.placeAt(f / fps));
+    for (let f = frames[0]; f <= frames[1]; f++) {
+      used.add(stage.placeAt(f / fps));
+      const b = stage.blendAt(f / fps);
+      if (b) { used.add(stage.placeOfShot(b.out)); used.add(stage.placeOfShot(b.in)); }
+    }
     places = stage.places.filter((p, i) => used.has(i));
   }
   gl.setRenderTarget(post.target ?? null);
@@ -121,6 +128,21 @@ export function drawFrame({ stage, post, gl, scene, camera, frame, fps, maxSampl
   const px = maxSamples === 1 ? 0 : stage.pxPerFrame(t, fps);
   const samples = maxSamples === 1 || px < 1 ? 1 : Math.min(maxSamples, Math.max(3, Math.ceil(px / 3) + 2));
   stage.shadow(true);
+  // a dissolve (2026-12-05): each of its two shots is drawn (with its own motion blur moments) and added with its share
+  const blend = stage.blendAt(t);
+  if (blend) {
+    const n = Math.max(1, Math.min(samples, 4)), shutter = 0.5 / fps, of = 2 * n;
+    let sub = 0;
+    for (const [shot, share] of [[blend.out, 1 - blend.a], [blend.in, blend.a]]) {
+      for (let k = 0; k < n; k++) {
+        const tk = n === 1 ? t : Math.max(0, t + ((k + 0.5) / n - 0.5) * shutter);
+        stage.shadow(k === 0);
+        stage.update(tk, camera, scene, gl, stage.refAt(t), k > 0, shot);
+        post.render(scene, camera, stage.fx, { sub: sub++, of, w: share / n });
+      }
+    }
+    return of;
+  }
   if (samples === 1) {
     stage.update(t, camera, scene, gl);
     post.render(scene, camera, stage.fx);

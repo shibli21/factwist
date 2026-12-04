@@ -108,6 +108,15 @@ def pace_factor(n_words, spoken, wpm=185, slack=0.05, max_wpm=0):
 LEAD_OUT, LOOP_LEAD_OUT = 0.5, 0.1  # seconds after the last word; a looping video ends right after it
 
 
+def lead_out(t):
+    """Seconds after the last word: timing.json's "tail" (new videos: 0.3, the Ricks Clips study), else 0.1 for a
+    loop, else 0.5 (videos made before 2026-12-05 have no "tail" and keep their length)."""
+    if "tail" in t:
+        return float(t["tail"])
+    return LOOP_LEAD_OUT if t.get("loop") else LEAD_OUT
+
+
+
 def frames_for(narration_s, fps=30, lead_out=LEAD_OUT):
     """Video length in frames: the narration plus the lead-out (half a second, or 0.1 s for a looping video)."""
     return round((narration_s + lead_out) * fps)
@@ -119,10 +128,12 @@ def set_length(vdir, narration_s):
     f = vdir / "timing.json"
     t = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     fps, loop = t.get("fps", 30), bool(t.get("loop"))
-    out = {"fps": fps, "frames": frames_for(narration_s, fps, LOOP_LEAD_OUT if loop else LEAD_OUT),
+    out = {"fps": fps, "frames": frames_for(narration_s, fps, lead_out(t)),
            "W": t.get("W", {}), "CUT": t.get("CUT", {})}
     if loop:
         out["loop"] = True
+    if "tail" in t:
+        out["tail"] = t["tail"]
     f.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
     return out["frames"]
 
@@ -268,8 +279,8 @@ def main():
     s = t["sentences"]
     end = duration(final)
     timing_file = vdir / "timing.json"
-    loop = timing_file.exists() and bool(json.loads(timing_file.read_text(encoding="utf-8")).get("loop"))
-    lead = LOOP_LEAD_OUT if loop else LEAD_OUT
+    tj = json.loads(timing_file.read_text(encoding="utf-8")) if timing_file.exists() else {}
+    loop, lead = bool(tj.get("loop")), lead_out(tj)
     cuts = [0.0] + [round(float(s[i]["end"] + s[i + 1]["start"]) / 2, 2) for i in range(len(s) - 1)] + [round(end + lead, 2)]
     print(f"\nPreset {name}. {n_words} words. Take pace {natural * 60:.0f} wpm; " +
           ("kept as generated." if factor == 1.0 else

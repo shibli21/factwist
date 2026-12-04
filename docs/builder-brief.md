@@ -1,24 +1,27 @@
-# Builder brief: one Factwist video in the house style of 005
+# Builder brief: one Factwist video in the house style
 
 The brief given to each builder (an agent or a person) that builds one video's picture and cue sheet. The
 pipeline itself is `CLAUDE.md`; this file only says what a builder does, in what order, and what it must not touch.
 
 ## The rule this brief exists for
 
-Every video on the channel matches `videos/005-missing-bullet-holes` in **style** (user's decision, 2026-11-26):
+Every new video follows the **Ricks Clips study** (user's decision, 2026-12-05; `research/RicksClips3000/top5.md`),
+through `docs/house-style.md` and the skill `ricks-camera`. The pipeline is generic: there is no template video to
+copy. Each video chooses, from its own story:
 
-- the **Glossy Toy** look (`look: 'toy'`, 1080x1920): a glossy, physically lit toy world with no outlines;
-- the **3D stickman actor framework** (`import { makeCast, makeStickman } from '@kit/actor'`): flat two-tone
-  stickmen with the near-black ink line, directed one line per action on narration words;
-- **one long camera flight per place**, joined only when the place or the time changes (`whip`, `flash`, `cut`);
-- pill labels on their words, signs in the world, burned captions, the cue-sheet mix with the music bed.
+- its **colour worlds** (a palette and light per place, saturated, with coloured practical lamps) and whether the world
+  carries a thin ink line;
+- its **flights**: 12 to 16 a minute, each pushing and landing on its noun, the reveal as the longest flight, joined
+  mostly by short `dissolve`s, with hard cuts saved for the climax;
+- its **words in the world**: facts on labelled props and signs, pill labels only for a number no prop can carry;
+- the **3D stickman actor framework** (`import { makeCast, makeStickman } from '@kit/actor'`), directed one line per
+  action on narration words, with emotion gags (steam, sweat, a hat popping off) on the shocks.
 
-Copy 005's style, never its content: no bombers, no Wald, no airfield, no chart unless the story itself needs one.
+`videos/005-missing-bullet-holes` shows how the kit is written (a place, a cast, a flight, a cue sheet), not how a video
+should look. Never copy another video's content, beat table, place count or palette.
 
-**No legacy.** The earlier Painted Cel look and its kit (`kit.js`, `char.js`, `post.js`, `stage/painted.js`) were
-deleted on 2026-11-26. Never recreate them, never read or copy the Painted Cel place files of 001 to 015 from git
-history, never set `look: 'painted'`. Everything is built with `engine/src/kit/toy/`, `engine/src/kit/actor/` and
-`engine/src/kit/stage/`.
+**No legacy.** The earlier Painted Cel look and its kit were deleted on 2026-11-26. Never recreate them, never read or
+copy the Painted Cel place files of 001 to 015 from git history, never set `look: 'painted'`.
 
 ## Already done before you start
 
@@ -62,14 +65,15 @@ The narration is limited to 10 Gemini requests a day, so a builder may start bef
    purpose; wording to watch; then one **card per place**: purpose, hero prop, what each person does on which word,
    the flight, foreground / midground / background dressing, light, labels.
 3. **`timing.json`**: fill `W` (named word times, from `sentence_times.json`) and `CUT` (place changes, each in the gap
-   between two sentences; `end` = frames / fps). Keep `fps` and `frames`. Aim for 6 to 10 place visits. Never put two
+   between two sentences; `end` = frames / fps). Keep `fps` and `frames`. Aim for 12 to 16 flights a minute across the places (a place may hold several). Never put two
    shots of the same place back to back unless the time jumps (then say why in the card).
 4. **Build**: rename `video.pending.js` to `video.js` (or copy `engine/template/video.js`); it must be
    `{ look: 'toy', fps, frames, buildWorld }`. `scene.js` = `makeWorld({ look: 'toy', places: [...] })`. One file per place
    in `places/`; video-local props in their own module beside them (like 005's `bomber.js`).
-   - World: hero prop with 8+ kinds of small part and trim; three depth layers; 12+ dressing props; textured ground
-     with scatter; a `MOOD` from `env.js` with `sunAt`; depth of field (`focus`/`focusOn`, `K`, `band`); effects from
-     `fx.js`; `signTex` signs for places, dates and names; pill labels on their words.
+   - World: hero prop with 8+ kinds of small part and trim, the glossiest and most saturated thing in frame; three
+     depth layers; 15+ dressing props, some of them jokes; textured ground with scatter; a colour world per place (a
+     `MOOD` from `env.js` with `sunAt`, coloured practical lamps, mean saturation 0.45 to 0.65); depth of field in
+     close-ups only (`focus`/`focusOn`, `K`, `band`); effects from `fx.js`; facts written on props and `signTex` signs.
    - People: `makeStickman` with `costume` (plain, suit, uniform, overalls, worker, waistcoat, flight, labcoat, robe,
      dress, with colours), `hat` (cap, flat, peaked, fedora, topper, bowler, turban, helmet, flight, shako, welder,
      fireman, straw), `hair` (side, short, bun, tuft, curly, long, balding, bald), `hairColor`, `sideburns`, `glasses`,
@@ -92,8 +96,9 @@ The narration is limited to 10 Gemini requests a day, so a builder may start bef
    then pull six frames out with ffmpeg and look at them.
 8. **Sound**: `sounds.py` in the pattern of 005's. Library sounds only (`.claude/skills/directing-stickman-videos/assets/b-audio-library/`,
    `catalog.json`); no ElevenLabs generation. A video restyled from an older version may reuse what is already in its
-   `audio/sfx/` (`m.sfx / "name.mp3"`). The music bed `music/bgm-decisions.mp3` from the first second to the last, about
-   -24 dB, up to about -17 at the disaster, back to -24 under the reveal. A swish on every whip. Check it with
+   `audio/sfx/` (`m.sfx / "name.mp3"`). A plucked or mallet suspense bed from the first second to the
+   last, about -17 dB, up to about -13 at the disaster, often dipping under the reveal (`CLAUDE.md` step 7). 3 to 4
+   effects every 10 s on in-world events and key nouns. Dissolves are silent; a swish on every whip. Check it with
    `python engine/tools/mix.py NNN-slug --wav-only` (from the root). **Never run `mix.py` without `--wav-only`** and never
    run `render.mjs`: the full render is queued centrally.
 9. **Publish files**: `audio/CREDITS.md`; `youtube.md` like 005's (title under 50 characters, description with the
@@ -104,17 +109,18 @@ The narration is limited to 10 Gemini requests a day, so a builder may start bef
 
 ## The quality bar (faults found in the first finished renders)
 
-Before reporting, look at a sheet of one frame per second over the whole video and hold every frame to 005:
+Before reporting, look at a sheet of one frame per second over the whole video and hold every frame to the house style:
 - **Faces, not backs of heads.** Anyone on screen shows the face (front or three-quarter), above all while they act or
   speak. A back of a head reads as a black blob. Turn the actor or put the camera on the face side.
 - **Physics and space.** Props placed with `placeOn`/`stackOn`, the cast given its `ground`, anything that falls or
   collides baked with `@kit/physics`; `bun tools/spatialcheck.mjs NNN-slug` must say "no findings" (house style,
   "Physics and space").
 - **No murky frames.** People and hero prop lit by the sun (`sunAt` turned for the camera); no back-lit silhouettes,
-  no near-black frames. Mean luma about 0.33 to 0.42.
-- **Rich rooms.** Every interior has three depth layers and 12+ dressing props, like 005's office; no bare walls.
-- **The reveal is a built, lit, in-world cutaway** (like 005's reveal: a glossy model, x-ray or cut-open, moving
-  parts, pills on their words, the camera orbiting), never a flat disc or a diagram drawn on a plane.
+  no near-black frames. Mean luma about 0.35 to 0.55 by day, 0.25 to 0.42 at night; mean saturation 0.45 to 0.65.
+- **Rich rooms.** Every interior has three depth layers and 15+ dressing props; no bare walls.
+- **The reveal is shown in the world**: an x-ray or cut-open hero prop with moving parts, a household analogy at
+  kitchen scale cut back to real scale, or labelled props and instruments, in one long push that lands a prop on each
+  word. Never a flat disc or a diagram drawn on a plane.
 - **Framing.** People 35 to 50% of frame height when they act, never cut by the frame edge at their beat; the camera
   always aims at the beat, never at dressing.
 

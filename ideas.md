@@ -154,7 +154,7 @@ Picked by the research round `reports/Factwist 50 more mechanism stories.md` (no
 | `050-ice-ship-bullet-bounced` | The Ice Ship a Bullet Bounced Off | War | Quebec, 1943 | Made (65.9 s, loops) 2026-12-03: `videos/050-ice-ship-bullet-bounced/`; scheduled 2026-12-04 3:00 AM Bangladesh, youtube.com/shorts/C0rHXIeV5v0 |
 | `051-tiny-ship-hugged-giant` | The Tiny Ship That Hugged a Giant | War | Off Barcelona, 1801 | Made (63.4 s, loops) 2026-12-03: `videos/051-tiny-ship-hugged-giant/` |
 | `052-concrete-boats-bridge-folly` | The Bridge They Called Hadley's Folly | Engineering | Seattle, 1921-1990 | Made 2026-12-03 (63.4 s, loops) as "Why a Concrete Bridge Doesn't Sink": `videos/052-concrete-boats-bridge-folly/`; agy QA pending (quota) |
-| `053-fake-head-found-sniper` | The Fake Head That Found the Sniper | War | Western Front, 1915-16 | Made 2026-12-03 (60.0 s, loops): `videos/053-fake-head-found-sniper/`; agy QA pending (quota) |
+| `053-fake-head-found-sniper` | The Fake Head That Found the Sniper | War | Western Front, 1915-16 | Made 2026-12-03 (60.0 s, loops): `videos/053-fake-head-found-sniper/`; agy QA pending (quota); scheduled Sat 5 Dec 2026 3:00 AM BD: https://youtube.com/shorts/dDjDAx7gh-I |
 | `054-railway-kept-cold-on-purpose` | The Railway Kept Cold on Purpose | Engineering | Tibet, 2001-06 | Made (66.7 s, loops), 2026-12-03: `videos/054-railway-kept-cold-on-purpose/`; agy QA review pending |
 | `055-slept-in-fever-sheets` | The Sheets That Couldn't Spread a Fever | Science | Cuba, 1881-1900 | Made 2026-12-03 (approved in the 047-096 batch; ElevenLabs Bright, 66.8 s, loops; agy QA pending, quota); not uploaded |
 | `056-river-made-to-run-backwards` | The River They Made Run Backwards | Engineering | Chicago, 1900 | Made 2026-12-03 (64.3 s, loops) as "The City That Made Its River Run Backwards": `videos/056-river-made-to-run-backwards/`; agy QA pending (quota) |
@@ -198,3 +198,15 @@ Picked by the research round `reports/Factwist 50 more mechanism stories.md` (no
 | `094-train-reversed-up-mountain` | The Train That Reversed Up a Mountain | Engineering | China, 1905-09 | Approved (batch, 2026-12-03); not built yet |
 | `095-bats-saw-with-their-ears` | The Bats That Saw With Their Ears | Nature | Italy, 1793-94 | Approved (batch, 2026-12-03); not built yet |
 | `096-straight-cable-beaten-by-air` | The Straight Cable Beaten by Thin Air | Hidden systems | Chicago-New York, 2010-13 | Approved (batch, 2026-12-03); not built yet |
+
+## Generic Ricks Clips pipeline (2026-12-05)
+
+Written with the story toolkit in `CLAUDE.md` and `research/RicksClips3000/top5.md`: a person risking something visible, opposition, and a trick that fits one picture. Not told by Ricks Clips (checked against their 120 Shorts). Facts for 100 and 101 are checked in their `script.md`; the others still need a full check.
+
+| Folder | Title | Shape | Hook | Status |
+|---|---|---|---|---|
+| `100-worm-tunnel-remake` | The Tunnel a Worm Designed | Mocked maker (remake of 045) | Baffling act | Script written; the user skipped it on 2026-12-05 (not built) |
+| `101-dug-under-leaning-tower` | The Man Who Dug Under the Leaning Tower | Mocked maker / test | Baffling act | Made (65.9 s) 2026-12-05: `videos/101-dug-under-leaning-tower/`; agy QA could not run (quota); not uploaded |
+| (next) | They Drowned a Jet Airliner to Find a Crack | Test | Baffling act: investigators sank a whole Comet airliner in a water tank and pumped it until it split; the crack started at a square corner of a roof window cut-out | Idea; check Farnborough 1954, the cycle count, which cut-out |
+| (next) | The Man Who Ignored Five Nuclear Missiles | Test (lone doubter of the machine) | Baffling act: Stanislav Petrov, 1983, reported a false alarm; the satellite had seen sunlight glinting off high clouds | Idea; check the glint explanation's wording |
+| (next) | The Fish That Froze Fresh | Mocked maker | Baffling act: Clarence Birdseye in Labrador saw fish freeze in seconds at -40 and taste fresh months later; fast freezing makes tiny ice crystals that don't burst the cells | Idea; check dates and the crystal claim |
