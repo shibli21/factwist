@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { MOOD } from '../../kit/toy/env.js';
 import { makeCast, makeStickman } from '../../kit/actor/index.js';
-import { facade, planter, bench, hydrant, mailbox, cafeTable, streetLamp, paving, tree, crate } from './town.js';
+import { facade, planter, bench, hydrant, mailbox, cafeTable, streetLamp, paving, tree, crate } from '../../kit/toy/town.js';
 
 export const PT = { rage: 0.45, point: 1.3, shock: 2.75, laugh: 3.35, walk: 4.55, trip: 5.85, stars: 6.35, end: 7.0 };
 
@@ -35,7 +35,7 @@ export function buildPlaza() {
   const boss = cast.add('boss', makeStickman({ costume: { kind: 'waistcoat', vest: '#f2b52a', shirt: '#ffffff', tie: '#1e1c22', chain: '#ffd23a' }, hat: 'bowler', hatOpt: { color: '#2a2630' }, moustache: { style: 'walrus', color: '#3a2a22' }, hair: 'short', hairColor: '#5a5a62' }), { at: [-1.25, 0, 0.1], yaw: 0.25 });
   const capt = cast.add('capt', makeStickman({ costume: { kind: 'uniform', cloth: '#2546a8', shirt: '#ffffff', tie: '#e8322d' }, hat: 'bicorne', moustache: { style: 'handlebar', color: '#5a3820' } }), { at: [0.85, 0, 0.25], yaw: -0.2 });
   const chef = cast.add('chef', makeStickman({ costume: { kind: 'labcoat', coat: '#fbfaf6', shirt: '#ffffff', tie: '#e8322d' }, hat: 'toque' }), { at: [1.95, 0, -0.15], yaw: -0.45 });
-  const kid = cast.add('kid', makeStickman({ costume: { kind: 'plain', color: '#ff7a1a' }, hat: 'cap', hatOpt: { color: '#2a5fd0' }, hairColor: '#4a2f1c' }), { at: [-3.9, 0, 1.6], yaw: Math.PI / 2 });
+  const kid = cast.add('kid', makeStickman({ costume: { kind: 'plain', color: '#ff7a1a' }, hat: 'cap', hatOpt: { color: '#2a5fd0' }, hairColor: '#4a2f1c' }), { at: [-5.0, 0, 1.6], yaw: Math.PI / 2 });
 
   // 1. the boss goes purple: steam, a rage shake, gritted teeth, then he points the blame at the captain
   boss.at(0).face('stern');
@@ -49,7 +49,7 @@ export function buildPlaza() {
   chef.at(PT.laugh).face('laugh').laugh();
   // 3. the kid walks in, trips flat on his face, and sees stars
   kid.at(0).face('happy');
-  kid.at(PT.walk).walkTo([-2.5, 0, 1.6], { speed: 1.2 }).then.fall({ dur: 0.45 });
+  kid.at(PT.walk).walkTo([-3.7, 0, 1.6], { speed: 1.0 }).then.fall({ dur: 0.45 });
   kid.at(PT.trip).face('shock');
   kid.at(PT.stars).gag('stars', { dur: 1.2 });
 
@@ -62,8 +62,8 @@ export function buildPlaza() {
       T: [2.35, PT.shock + 0.15, 4.6], pos: [[2.4, 1.75, 7.6], [1.8, 1.6, 6.3], [1.7, 1.55, 6.0]], look: [[1.4, 1.1, 0], [1.38, 1.15, 0], [1.38, 1.15, 0]],
       fov: [32, 32, 32], focusOn: [1.3, 1.35, 0.1], K: [60, 80, 90], band: 0.03, pace: 'push' },
     { name: 'plaza: the kid trips and sees stars', from: 4.6, to: PT.end, in: 'dissolve', mood: M_, shadow: 14,
-      T: [4.6, PT.trip, PT.end], pos: [[-1.0, 2.2, 7.4], [-1.5, 2.1, 5.9], [-1.6, 2.0, 5.3]], look: [[-3.1, 0.7, 1.5], [-2.0, 0.45, 1.6], [-1.85, 0.4, 1.6]],
-      fov: [36, 36, 36], focusOn: [-1.8, 0.4, 1.6], K: [50, 70, 90], band: 0.03, pace: 'push' },
+      T: [4.6, PT.trip, PT.end], pos: [[-3.15, 2.3, 7.6], [-3.2, 2.1, 6.0], [-3.25, 2.0, 5.4]], look: [[-3.45, 0.6, 1.6], [-3.35, 0.5, 1.6], [-3.3, 0.45, 1.6]],
+      fov: [40, 38, 37], focusOn: [-3.0, 0.4, 1.6], K: [50, 70, 90], band: 0.03, pace: 'push' },
   ];
   return { g, cast, shots, update(t) { cast.update(t); } };
 }

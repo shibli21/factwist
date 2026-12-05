@@ -17,7 +17,7 @@ import * as THREE from 'three';
 import { paint, matte, steel, glass, glow, canvasTex, ink } from './mat.js';
 import { M, rbox, cyl } from './parts.js';
 
-export const CAR = { L: 3.4, W: 1.8, WR: 0.34, WX: 1.12, FY: 0.28, BELT: 0.86, ROOF: 1.65, SEAT_X: -0.35, SEAT_Z: -0.42, SEAT_H: 0.2, OUT: 0.57, HINGE_X: 0.6, REAR_X: -0.78 };
+export const CAR = { L: 3.4, W: 1.8, WR: 0.34, WX: 1.12, FY: 0.28, BELT: 0.86, ROOF: 1.65, SEAT_X: -0.35, SEAT_Z: -0.42, SEAT_H: 0.2, OUT: 0.63, HINGE_X: 0.6, REAR_X: -0.78 };
 
 let _plate = null;
 const plateTex = (text) => _plate || (_plate = canvasTex(256, 128, (c, w, h) => {

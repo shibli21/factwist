@@ -14,6 +14,8 @@ copy. Each video chooses, from its own story:
 - its **flights**: 12 to 16 a minute, each pushing and landing on its noun, the reveal as the longest flight, joined
   mostly by short `dissolve`s, with hard cuts saved for the climax;
 - its **words in the world**: facts on labelled props and signs, pill labels only for a number no prop can carry;
+- the **Ricks style** of every new video: a Ricks mood (`MOOD.R_*`, which makes the people glossy), a saturated colour world (`kit/toy/town.js` and the kit), Ricks-built characters with a modelled hat, one or two gags on their words (`kit/actor/gags.js`), worked example `engine/src/gym/proto/`, skill `ricks-stickman`;
+- **no render to find a staging bug**: `bun tools/preflight.mjs NNN-slug` after every edit to a place, clean before any still (`stills.mjs` and `render.mjs` refuse otherwise);
 - the **3D stickman actor framework** (`import { makeCast, makeStickman } from '@kit/actor'`), directed one line per
   action on narration words, with emotion gags (steam, sweat, a hat popping off) on the shocks.
 
@@ -87,7 +89,8 @@ The narration is limited to 10 Gemini requests a day, so a builder may start bef
    the behaviour or signature of anything that exists (005 and the other videos depend on it); only add new exports;
    edit shared kit files with small `Edit` calls, never by rewriting the whole file; run `bun test` in `engine/` after an
    actor change. When unsure, keep it in your own video folder.
-6. **Stills** (in `engine/`): `node tools/stills.mjs NNN-slug --scale 0.5 <frame> <frame> ...` bundles only your
+6. **Preflight, then stills** (in `engine/`): `bun tools/preflight.mjs NNN-slug` after every edit, until clean (seconds;
+   what each finding means and its fix: skill `ricks-stickman`). Then `node tools/stills.mjs NNN-slug --scale 0.5 <frame> <frame> ...` bundles only your
    video and writes `out/stills/` and `out/sheet.jpg`. Put many frames in one call (the graphics card is shared).
    Check every flight at each beat and between beats; open the sheet and single stills (the Read tool shows
    images). Fix everything in the "What goes wrong" table of `docs/house-style.md`, and re-check, until it is clean.
@@ -113,7 +116,7 @@ Before reporting, look at a sheet of one frame per second over the whole video a
 - **Faces, not backs of heads.** Anyone on screen shows the face (front or three-quarter), above all while they act or
   speak. A back of a head reads as a black blob. Turn the actor or put the camera on the face side.
 - **Physics and space.** Props placed with `placeOn`/`stackOn`, the cast given its `ground`, anything that falls or
-  collides baked with `@kit/physics`; `bun tools/spatialcheck.mjs NNN-slug` must say "no findings" (house style,
+  collides baked with `@kit/physics`; `bun tools/preflight.mjs NNN-slug` must say clean (house style,
   "Physics and space").
 - **No murky frames.** People and hero prop lit by the sun (`sunAt` turned for the camera); no back-lit silhouettes,
   no near-black frames. Mean luma about 0.35 to 0.55 by day, 0.25 to 0.42 at night; mean saturation 0.45 to 0.65.

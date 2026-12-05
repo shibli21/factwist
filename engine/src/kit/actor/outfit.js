@@ -196,6 +196,15 @@ const MODELLED = {
       b.position.set(s * Math.sin(A / 2) * R * 1.01, R * 0.43, Math.cos(A / 2) * R * 1.01);
       g.add(b);
     }
+    if (o.badge === false) { // (added for 102) the badge is missing: a pale unfaded patch of cloth where it was, ringed by its stitch holes
+      const patch = part(ball(R * 0.17, 1, 1.25, 0.22), matte(shadeHex(cloth, 0.42), 0.9), lw * 0.5);
+      patch.position.set(0, R * 0.8, R * 1.1);
+      patch.rotation.x = -0.25;
+      g.add(patch);
+      g.rotation.x = -0.04;
+      g.position.y = R * 0.08;
+      return g;
+    }
     const badge = part(ball(R * 0.16, 1, 1.25, 0.4), metal(BRASS, 0.2), lw * 0.7);
     badge.position.set(0, R * 0.8, R * 1.1);
     badge.rotation.x = -0.25;

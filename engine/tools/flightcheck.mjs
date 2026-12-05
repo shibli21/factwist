@@ -1,55 +1,34 @@
 // Check a video's camera flights against the Ricks Clips camera, without rendering (2026-11-27).
-//   bun tools/flightcheck.mjs 027-irelands-worst-driver
+//   bun tools/flightcheck.mjs 027-irelands-worst-driver      (or a gym scene: bun tools/flightcheck.mjs gym-stickman-proto)
 // For every shot, sampled at 30 fps (joins left out): how fast the aim turns (degrees a second), how fast the picture
 // slides at the subject's depth (frame widths a second, split into sideways and push/pull), and the speed when the shot
 // starts and ends. It flags:
 //   TURN   the aim turns faster than 45 degrees a second (a swing that strobes at 30 fps: 027's desk-to-door turn)
 //   SLIDE  the sideways slide has a 90th percentile over 0.35 widths/s (Ricks Clips pans at about 0.09 median, 0.34 p90)
 //   PAN    the shot slides sideways more than it pushes, at more than Ricks Clips' median pan (0.1 widths/s)
+// A shot with `ride: true` (a camera fixed to a moving vehicle, looking at someone in it) is not measured.
 // Exit code 1 if any shot is flagged. The numbers are from geometry only: moving actors and effects are not counted.
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadScene, sceneFile } from './headless.mjs';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const VIDEOS = path.resolve(HERE, '../../videos');
 const id = process.argv[2];
 const checkOcc = process.argv.includes('--occlusion');
-if (!id || !fs.existsSync(path.join(VIDEOS, id, 'video.js'))) {
-  console.error('usage: bun tools/flightcheck.mjs NNN-slug [--occlusion]');
+if (!sceneFile(id)) {
+  console.error('usage: bun tools/flightcheck.mjs NNN-slug | gym-id [--occlusion]');
   process.exit(2);
 }
-
-// The places import '@kit/...' (a webpack alias in Remotion). Bun reads the same alias from a tsconfig next to them;
-// it is written for this run only. Canvas drawing (labels, signs) is stubbed: only the camera is evaluated.
-const TS = path.join(VIDEOS, 'tsconfig.json');
-const hadTs = fs.existsSync(TS);
-if (!hadTs) fs.writeFileSync(TS, JSON.stringify({ compilerOptions: { baseUrl: '.', paths: { '@kit/actor': ['../engine/src/kit/actor/index.js'], '@kit/*': ['../engine/src/kit/*'] } } }));
-const noop = new Proxy(function () {}, {
-  get: (t, k) => (k === 'measureText' ? () => ({ width: 10, actualBoundingBoxAscent: 5, actualBoundingBoxDescent: 2 })
-    : k === 'getImageData' || k === 'createImageData' ? (x, y, w = 1, h = 1) => ({ data: new Uint8ClampedArray((w || 1) * (h || 1) * 4), width: w, height: h })
-      : k === 'canvas' ? { width: 1, height: 1 } : noop),
-  apply: () => noop, set: () => true,
-});
-const canvas = () => ({ width: 1, height: 1, style: {}, getContext: () => noop, addEventListener() {}, toDataURL: () => '' });
-globalThis.document ??= { createElement: canvas, createElementNS: canvas, fonts: { load: async () => {}, check: () => true } };
-globalThis.OffscreenCanvas ??= class { constructor(w, h) { this.width = w; this.height = h; } getContext() { return noop; } };
-globalThis.window ??= globalThis;
-globalThis.Image ??= class {};
-globalThis.Path2D ??= class { constructor() { return noop; } };
-globalThis.ImageData ??= class { constructor(a, w, h) { if (typeof a === 'number') { h = w; w = a; a = new Uint8ClampedArray(w * h * 4); } this.data = a; this.width = w; this.height = h; } };
+const scene = await loadScene(id);
 
 let bad = 0;
 try {
   const THREE = await import('three');
-  const v = (await import(pathToFileURL(path.join(VIDEOS, id, 'video.js')).href)).default;
-  if (typeof v.prepare === 'function') await v.prepare(); // (Rapier WASM, for a video that bakes physics)
+  const v = scene.v;
   const w = v.buildWorld(), fps = v.fps, N = v.frames, ASP = 1080 / 1920;
   const cam = (c) => { const k = new THREE.PerspectiveCamera(c.fov, ASP, 0.05, 5000); k.position.copy(c.pos); k.lookAt(c.look); k.updateMatrixWorld(); k.updateProjectionMatrix(); return k; };
   const per = w.shots.map(() => ({ turn: [], side: [], push: [], sp: [], t: [] }));
   for (let f = 0; f + 1 < N; f++) {
     const a = w.cameraAt(f / fps), b = w.cameraAt((f + 1) / fps);
     if (a.shot !== b.shot || a.whip || b.whip || a.flash || b.flash || a.zoomBlur || b.zoomBlur) continue;
+    if (w.shots[a.shot].ride) continue; // (a camera riding in a car with its subject: the street turning past is not a pan; staged by hand)
     const da = a.look.clone().sub(a.pos).normalize(), db = b.look.clone().sub(b.pos).normalize();
     const turn = (Math.acos(Math.min(1, da.dot(db))) * 180) / Math.PI * fps;
     // the picture at the subject's depth: sideways from the screen shift of the aim point, push from the change in its size
@@ -91,6 +70,6 @@ try {
   }
   console.log(bad ? `${bad} shot(s) flagged` : 'no shot flagged');
 } finally {
-  if (!hadTs) fs.rmSync(TS, { force: true });
+  scene.done();
 }
 process.exit(bad ? 1 : 0);

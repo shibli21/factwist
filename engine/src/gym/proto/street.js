@@ -8,12 +8,12 @@ import { paint, matte } from '../../kit/toy/mat.js';
 import { M, rbox } from '../../kit/toy/parts.js';
 import { makeCast, makeStickman, ease, back } from '../../kit/actor/index.js';
 import { makeDriveCar, makeDrive, spring, CAR } from '../../kit/toy/car.js';
-import { facade, planter, hydrant, mailbox, streetLamp, paving, tree } from './town.js';
+import { facade, planter, hydrant, mailbox, streetLamp, paving, tree } from '../../kit/toy/town.js';
 
 // times on the video clock
 export const ST = {
-  from: 7.0, arrive: 8.75, grab: 8.85, open: 9.05, step: 9.55, getIn: 10.45, sit: 11.1, inDone: 12.15,
-  closeReach: 12.2, close: 12.45, shut: 12.75, honk1: 13.55, honk2: 13.85, go: 14.35, end: 20.5,
+  from: 7.0, arrive: 8.75, grab: 8.85, open: 9.1, step: 9.55, getIn: 10.45, sit: 11.1, inDone: 12.15,
+  closeReach: 12.2, close: 12.45, shut: 12.75, honk1: 13.55, honk2: 13.85, go: 14.35, turnOut: 18.75, end: 20.5,
 };
 const OPEN = 0.62; // how far the door opens (k), about 41 degrees: wide enough to step round, near enough to pull shut
 
@@ -22,11 +22,12 @@ export function buildStreet(origin = [0, 0, 0]) {
   // the road along x, a pavement on the -z side, a side street turning off to +z at x = 14
   g.add(M(new THREE.PlaneGeometry(90, 90), matte('#3b3f52', 0.9), { at: [5, 0, 15], rot: [-Math.PI / 2, 0, 0], cast: false }));
   for (let x = -20; x < 30; x += 2.6) g.add(M(rbox(1.3, 0.012, 0.12, 0.004), paint('#ffd23a'), { at: [x, 0.006, 2.2], cast: false }));
-  const pave = paving(60, 5, '#c9b49a', 7);
-  pave.position.set(0, 0.14, -4.0);
+  // (the kerb is 1.8 m out from the car's middle: the driver stands on the road beside the open door, not in the kerb)
+  const pave = paving(60, 4.5, '#c9b49a', 7);
+  pave.position.set(0, 0.14, -4.25);
   g.add(pave);
-  g.add(M(rbox(60, 0.14, 0.25, 0.02), paint('#e9e1d2', { roughness: 0.5 }), { at: [0, 0.07, -1.45] }));
-  g.add(M(rbox(60, 0.14, 5, 0.02), matte('#a99682', 0.9), { at: [0, 0.065, -4.0], cast: false }));
+  g.add(M(rbox(60, 0.14, 0.25, 0.02), paint('#e9e1d2', { roughness: 0.5 }), { at: [0, 0.07, -1.9] }));
+  g.add(M(rbox(60, 0.14, 4.5, 0.02), matte('#a99682', 0.9), { at: [0, 0.065, -4.25], cast: false }));
   const fronts = ['#ff6f61', '#ffc531', '#3fb6c9', '#8e6be0', '#5ec27a', '#f29a3a', '#e85d8a'];
   fronts.forEach((c, i) => { const f = facade({ color: c, w: 5, h: 6 + (i % 3) * 1.1, seed: 20 + i, sign: ['GARAGE', null, 'DINER', null, 'BOOKS', null, 'TOYS'][i], awning: [['#e8452c', '#fff4dc'], ['#2a5fd0', '#fff4dc'], ['#ffd23a', '#e8452c']][i % 3] }); f.position.set(-12 + i * 5.05, 0.14, -6.5); g.add(f); });
   // across the road and down the side street, lower blocks so the turn reads
@@ -34,8 +35,8 @@ export function buildStreet(origin = [0, 0, 0]) {
   for (let i = 0; i < 6; i++) { const f = facade({ color: ['#5ec27a', '#ff6f61', '#ffc531', '#3fb6c9', '#e85d8a', '#f2d34a'][i], w: 5, h: 6 + (i % 2), seed: 50 + i, sign: i === 1 ? 'MOTEL' : null }); f.position.set(20.5, 0, 6 + i * 5.05); f.rotation.y = -Math.PI / 2; g.add(f); }
   for (let i = 0; i < 5; i++) { const f = facade({ color: ['#8e6be0', '#ffc531', '#ff6f61', '#5ec27a', '#3fb6c9'][i], w: 5, h: 5.5 + (i % 2), seed: 60 + i }); f.position.set(10.3, 0, 11 + i * 5.05); f.rotation.y = Math.PI / 2; g.add(f); }
   const put = (o, x, z, ry = 0, y = 0.14) => { o.position.set(x, y, z); o.rotation.y = ry; g.add(o); return o; };
-  put(streetLamp(), -5.5, -2.2); put(streetLamp(), 4.5, -2.2); put(streetLamp(), 13, -2.2);
-  put(planter('#e8452c', 4), -7.0, -2.4); put(planter('#2a5fd0', 5), 2.2, -2.4); put(hydrant(), 6.8, -2.0); put(mailbox(), -7.8, -2.4);
+  put(streetLamp(), -5.5, -2.5); put(streetLamp(), 4.5, -2.5); put(streetLamp(), 13, -2.5);
+  put(planter('#e8452c', 4), -7.0, -2.4); put(planter('#2a5fd0', 5), 2.2, -2.4); put(hydrant(), 6.8, -2.4); put(mailbox(), -7.8, -2.4);
   put(tree(5, 7, ['#3fa34d', '#52b85a', '#6cc86a']), 9.5, -3.2); put(tree(5.5, 8, ['#3fa34d', '#52b85a', '#6cc86a']), -10, -3.0);
 
   // the car, parked by the kerb; it later drives off down the road and turns right into the side street
@@ -63,11 +64,11 @@ export function buildStreet(origin = [0, 0, 0]) {
 
   // the driver: a young man in a teal jacket, flat cap, scarf
   const cast = makeCast(R.cabin);
-  const d = cast.add('driver', makeStickman({ costume: { kind: 'suit', jacket: '#1f9e8f', shirt: '#ffffff', tie: '#ffd23a' }, hat: 'flat', hatOpt: { color: '#5a3a28' }, hairColor: '#3a2416', scarf: '#ffd23a' }), { at: [-4.2, 0, -1.1], yaw: Math.PI / 2 });
-  const stand = [-1.15, 0, -1.12]; // behind the door's swing, the handle in reach
-  d.at(ST.from).face('calm').walkTo(stand, { speed: 1.75 });
+  const d = cast.add('driver', makeStickman({ costume: { kind: 'suit', jacket: '#1f9e8f', shirt: '#ffffff', tie: '#ffd23a' }, hat: 'flat', hatOpt: { color: '#5a3a28' }, hairColor: '#3a2416', scarf: '#ffd23a' }), { at: [-2.9, 0, -1.3], yaw: Math.PI / 2 });
+  const stand = [-0.95, 0, -1.3]; // (clear of the door's swing and of the trunk's side, the handle within the right arm's reach)
+  d.at(ST.from + 0.2).face('calm').walkTo(stand, { speed: 1.2 });
   d.at(ST.step).walkTo([R.outside[0], 0, R.outside[2]], { speed: 0.9, yaw: Math.PI }); // (once the door is open)
-  d.at(ST.grab).reach(R.handleOut, { hand: 'R', hold: 0.5 });
+  d.at(ST.grab).reach(R.handleOut, { hand: 'R', hold: ST.open + 0.04 - ST.grab, in: 0.22 }); // (lets go as the door is flung: a held handle runs away from the hand)
   d.at(ST.getIn).getIn({ car, dur: ST.inDone - ST.getIn }).then.drive({ car, sway, steer: (t) => st(t).steer, look: (t) => (t > ST.honk1 - 0.3 && t < ST.go ? -0.5 : 0) });
   d.at(ST.closeReach).reach(R.handleIn, { hand: 'L', hold: ST.shut + 0.1 - ST.closeReach, in: 0.2 });
   d.at(ST.honk1 - 0.25).honk({ car, hand: 'R', presses: [ST.honk1, ST.honk2] });
@@ -98,17 +99,17 @@ export function buildStreet(origin = [0, 0, 0]) {
   const M_ = MOOD.R_DAY;
   const shots = [
     { name: 'street: he walks up and flings the door open', from: ST.from, to: ST.getIn, in: 'dissolve', mood: M_, shadow: 16,
-      T: [ST.from, ST.grab, ST.getIn], pos: [[-5.2, 1.75, -5.6], [-3.4, 1.6, -4.9], [-3.0, 1.55, -4.6]], look: [[-3.5, 0.9, -1.0], [-1.1, 0.95, -0.9], [-0.9, 0.95, -0.9]],
-      fov: [38, 38, 38], focusOn: [-1.0, 1.0, -1.0], K: [50, 60, 70], band: 0.03, pace: 'push' },
+      T: [ST.from, ST.grab, ST.getIn], pos: [[-3.3, 1.8, -6.4], [-2.6, 1.6, -5.2], [-2.4, 1.55, -4.8]], look: [[-1.5, 0.95, -0.95], [-1.4, 0.95, -0.95], [-1.35, 0.95, -0.95]],
+      fov: [44, 42, 41], focusOn: [-1.0, 1.0, -1.0], K: [50, 60, 70], band: 0.03, pace: 'push' },
     { name: 'street: he backs onto the seat, swings his legs in and slams the door', from: ST.getIn, to: ST.honk1 - 0.55, in: 'dissolve', mood: M_, shadow: 12,
       T: [ST.getIn, ST.sit, ST.honk1 - 0.55], pos: [[-2.6, 1.6, -4.6], [-2.1, 1.5, -4.0], [-1.9, 1.45, -3.7]], look: [[-0.45, 0.85, -0.7], [-0.4, 0.88, -0.6], [-0.35, 0.9, -0.55]],
       fov: [38, 37, 36], focusOn: [-0.35, 1.0, -0.42], K: [70, 80, 90], band: 0.03, pace: 'push' },
-    { name: 'street: inside the car, he honks and drives off', from: ST.honk1 - 0.55, to: ST.go + 2.6, in: 'dissolve', mood: M_, shadow: 10,
-      T: [ST.honk1 - 0.55, ST.go, ST.go + 2.6], pos: [[2.35, 1.4, -0.3], [2.05, 1.36, -0.36], [1.9, 1.34, -0.38]], look: [[-0.3, 0.88, -0.42], [-0.3, 0.88, -0.42], [-0.3, 0.9, -0.42]],
-      fov: [54, 52, 50], focus: [2.75, 2.45, 2.3], K: [40, 40, 40], band: 0.03, pace: 'push', adjust: ride(origin) },
-    { name: 'street: round the corner, the body rolls', from: ST.go + 2.6, to: ST.end, in: 'dissolve', mood: M_, shadow: 22,
-      T: [ST.go + 2.6, ST.go + 4.2, ST.end], pos: [[18.6, 1.5, -1.6], [18.1, 1.45, -1.2], [17.8, 1.45, -0.9]], look: [[7.8, 0.8, 0.1], [13.8, 0.8, 2.5], [15.4, 0.9, 10.8]],
-      fov: [38, 38, 38], focus: [11, 6, 12], K: [40, 40, 40], band: 0.03, pace: 'push' },
+    { name: 'street: inside the car, he honks, drives off and takes the corner', from: ST.honk1 - 0.55, to: ST.turnOut, in: 'dissolve', mood: M_, shadow: 10, ride: true,
+      T: [ST.honk1 - 0.55, ST.go, ST.turnOut], pos: [[3.05, 1.5, -0.3], [2.85, 1.47, -0.36], [2.65, 1.45, -0.38]], look: [[-0.3, 0.88, -0.42], [-0.3, 0.88, -0.42], [-0.3, 0.9, -0.42]],
+      fov: [54, 52, 51], focus: [3.4, 3.2, 3.0], K: [40, 40, 40], band: 0.03, pace: 'push', adjust: ride(origin) },
+    { name: 'street: out of the corner, he drives up to the lens', from: ST.turnOut, to: ST.end, in: 'dissolve', mood: M_, shadow: 22,
+      T: [ST.turnOut, ST.end], pos: [[16.9, 1.5, 17.5], [16.8, 1.45, 16.6]], look: [[15.3, 0.9, 7.0], [15.35, 0.9, 7.6]],
+      fov: [40, 38], focus: [8, 5.5], K: [40, 50], band: 0.03, pace: 'push', subject: car },
   ];
   return { g, origin, cast, car, drive, shots, update(t) { place(t); cast.update(t); } };
 }

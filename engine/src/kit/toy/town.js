@@ -1,8 +1,9 @@
-// Set pieces for the stickman prototype (gym-stickman-proto): a saturated toy town in the Ricks Clips colours.
-// Facades with windows, shutters and awnings, paving, lamps, planters, benches, a hydrant, a mailbox, a cafe table.
+// The Ricks Clips toy town (2026-12-05, from the stickman prototype gym-stickman-proto): saturated set pieces with the
+// world's thin ink line. Facades with windows, shutters, awnings and a sign; paving, lamps, planters, benches, a hydrant,
+// a mailbox, a cafe table with a parasol. Any video may use them: import { facade, ... } from '@kit/toy/town.js'.
 import * as THREE from 'three';
-import { paint, matte, steel, glass, glow, canvasTex, ink, mapped } from '../../kit/toy/mat.js';
-import { M, rbox, cyl, lampPole, tree, crate, rng } from '../../kit/toy/parts.js';
+import { paint, matte, steel, glass, glow, canvasTex, ink, mapped } from './mat.js';
+import { M, rbox, cyl, lampPole, tree, crate, rng } from './parts.js';
 
 const L = 0.012; // the world's thin ink line (Ricks: about 5 px at 1080 wide)
 const inked = (m, w = L) => ink(m, w);

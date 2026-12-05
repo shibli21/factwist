@@ -12,6 +12,11 @@ import path from 'node:path';
 import { ENGINE, videoInfo, gpuLock } from './common.mjs';
 
 const v = videoInfo(process.argv[2]);
+// the checks that need no render come first: a staging bug costs seconds here and minutes in a render
+if (!process.argv.includes('--no-preflight') && !process.env.FACTWIST_NO_PREFLIGHT) {
+  const { preflight } = await import('./preflight.mjs');
+  if (!preflight(v.name, { quiet: true })) { console.error('render: preflight found problems (above); fix them, or pass --no-preflight'); process.exit(1); }
+}
 await gpuLock(`render ${v.name}`);
 const build = path.join(v.dir, 'out', '.build'), picture = path.join(build, 'captioned.mp4'), caps = path.join(build, 'captions.json');
 fs.mkdirSync(build, { recursive: true });

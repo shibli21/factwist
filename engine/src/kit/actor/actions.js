@@ -304,21 +304,50 @@ defineAction('climbTo', (cur, target, o = {}) => {
   });
 });
 
-// fall({ back, dur })   topple forward (or backward) and stay down
+// The pose a body lies in: the tilt and pelvis height at which both the head and the belly (or the back) just touch
+// the floor. A big toon head holds the body up off the floor, so a fixed 86-degree tilt sank the head and the hat 26 cm
+// into the ground (the prototype's tripping kid, 2026-12-05). Worked out from the skin's measurements, so it fits any body.
+// The head is the head with everything on it (hat, hair, beard): spec.headBox, measured by the skin, as an ellipsoid.
+export function lyingPose(spec, dir = 1) {
+  const R = spec.headR ?? 0.29, rz = (spec.torso?.r ?? 0.23) * 0.9, yb = (spec.torso?.h ?? 0.48) * 0.4;
+  const hb = spec.headBox || { c: [0, 0, 0], h: [R, R, R] };
+  const cy = spec.head[1] + hb.c[1], cz = (spec.head[2] + hb.c[2]) * dir;
+  // the lowest point of the head (as an ellipsoid) and of the belly, for a body tilted by p, pelvis on the floor
+  const headLow = (p) => cy * Math.cos(p) - cz * Math.sin(p) - Math.hypot(hb.h[1] * Math.cos(p), hb.h[2] * Math.sin(p));
+  // the body: the skin's own outline ([depth radius, height] up the torso), else one point on the belly
+  const prof = spec.torso?.profile || [[rz, yb]];
+  const bellyLow = (p) => Math.min(...prof.map(([r, y]) => y * Math.cos(p) - r * Math.sin(p)));
+  // tilt until the two touch the floor together (bisection: the head's low point falls faster than the belly's)
+  let lo = 0.6, hi = 1.55;
+  if (headLow(hi) - bellyLow(hi) > 0) lo = hi; // (a small head: lie flat on the belly)
+  for (let i = 0; i < 40 && hi - lo > 1e-4; i++) { const m = (lo + hi) / 2; if (headLow(m) - bellyLow(m) > 0) lo = m; else hi = m; }
+  const p = lo;
+  const clear = (q) => -Math.min(headLow(q), bellyLow(q)) + 0.005; // the pelvis height that keeps a body tilted by q off the floor
+  return { pitch: p, height: clear(p), clear };
+}
+// fall({ back, dur })   topple forward (or backward) and stay down, the head and body resting on the floor
 defineAction('fall', (cur, o = {}) => {
   cur.base({
     blendIn: 0.05,
     contact: false, // (a fall lands on the floor on purpose)
-    init(s0) { this.s = { ...s0 }; this.dur = o.dur ?? 0.55; },
+    init(s0, role) { this.s = { ...s0 }; this.dur = o.dur ?? 0.55; this.lie = lyingPose(role.spec, o.back ? -1 : 1); },
     root() { return this.s; },
     pose(lt, P, role) {
       const spec = role.spec, m = M(spec), k = Math.min(1, (lt / this.dur) ** 2), dir = o.back ? -1 : 1;
       const bounce = lt > this.dur ? Math.max(0, 0.06 * Math.sin((lt - this.dur) * 18) * Math.exp(-(lt - this.dur) * 9)) : 0;
-      P.pitch = dir * (1.5 * k - bounce);
-      P.hip = -(spec.hipY - 0.2 * m.leg) * k;
+      P.pitch = dir * (this.lie.pitch * k - bounce);
+      // (the pelvis comes down as the body tips, never faster than the tilt allows: no frame dips into the floor)
+      P.hip = Math.max(-(spec.hipY - this.lie.height) * k, this.lie.clear(Math.abs(P.pitch)) - spec.hipY);
       P.shift = [0, dir * m.leg * 0.25 * k];
-      P.footL = [spec.stance, 0, -dir * m.leg * 0.75 * k]; P.footR = [-spec.stance, 0, -dir * m.leg * 0.6 * k];
-      for (const s of ['L', 'R']) hand(P, spec, s, [sgn(s) * m.arm * 0.7, 0.1 + m.arm * 0.7 * (1 - k), dir * (m.leg * 0.4 + m.arm * 0.6 * k)], Math.min(1, lt / 0.12));
+      // feet trail behind on the floor, within the legs' reach of the hips (timeline.js keeps planted legs from
+      // stretching by pulling the hips down: feet out of reach dragged a lying body into the floor)
+      const hipH = spec.hipY + P.hip + spec.hip[1], reach = Math.sqrt(Math.max(0, (m.leg * 0.96) ** 2 - hipH * hipH));
+      P.footL = [spec.stance, 0, P.shift[1] - dir * Math.min(reach, m.leg * 0.75) * k]; P.footR = [-spec.stance, 0, P.shift[1] - dir * Math.min(reach * 0.92, m.leg * 0.6) * k];
+      // arms flung out ahead, the hands flat on the floor and the elbows out to the sides (not down through the floor)
+      const hr = spec.handR ?? 0.04;
+      for (const s of ['L', 'R']) { hand(P, spec, s, [sgn(s) * m.arm * 0.75, hr + 0.005 + m.arm * 0.7 * (1 - k), dir * (m.leg * 0.4 + m.arm * 0.6 * k)], Math.min(1, lt / 0.12)); P['pole' + s] = [sgn(s), 0.5 * k, 0]; }
+      // legs arc up off the floor if they bend at all
+      P.bowL = [0.1, k, 1 - k]; P.bowR = [-0.1, k, 1 - k];
       P._face = lt < this.dur ? 'shock' : o.face || 'worried';
     },
   });
@@ -965,7 +994,7 @@ function getInCue(R, o) {
       const [x, y, z] = R.seatRoot;
       this.s = { x, y, z };
       const out = R.outside[2] - z;
-      this.k = { out, edge: out * 0.47, FY: y - R.outside[1], st: role.spec.stance, pedal: [R.pedal.position.x - x - 0.02, R.pedal.position.y - y - 0.01] };
+      this.k = { out, edge: out * 0.5, FY: y - R.outside[1], st: role.spec.stance, pedal: [R.pedal.position.x - x - 0.02, R.pedal.position.y - y - 0.01] };
       role.events.push({ t: this.t0 + this.dur * 0.38, kind: 'sit', pos: [x, y, z] });
     },
     yawAt(lt) {

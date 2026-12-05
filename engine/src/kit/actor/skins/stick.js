@@ -87,7 +87,8 @@ export function stickSkin(opt = {}) {
     chin: opt.beard === 'full' || opt.beard === 'long' ? [0, -1.0 * R, 1.22 * R] : // (far enough out that the forearm clears the beard on its way to it)
        opt.beard === 'goatee' ? [0, -0.9 * R, 0.92 * R] : [0, -0.74 * R, 0.9 * R],
     hangOut: 0.3, // a hanging arm clears the belly, so it is seen to start at the shoulder
-    torso: { r: 0.39 * d, h: 0.8 * d }, // belly bounds in body space, so arm IK keeps the elbow outside the torso
+    torso: { r: 0.39 * d, h: 0.8 * d, // belly bounds in body space, so arm IK keeps the elbow outside the torso
+      profile: BEAN.slice(1, -1).map(([r, y]) => [r * d * 0.9, y * d]) }, // its outline, [depth radius, height] (actions.js lyingPose)
     kneeless: true, legN: NLEG_, // the leg is drawn as core.legArc with this many segments (contact.js tests the same line)
     handR: PROP.HAND * d,
   };
@@ -131,6 +132,15 @@ export function stickSkin(opt = {}) {
       const go = opt.glasses === true ? {} : opt.glasses;
       glasses = makeGlasses(R, go);
       head.add(glasses);
+    }
+    // the head with everything on it, in the head's own space (actions.js lyingPose rests it on the floor, not in it)
+    {
+      const bx = new THREE.Box3(), tb = new THREE.Box3(), inv = new THREE.Matrix4();
+      head.updateWorldMatrix(true, true);
+      inv.copy(head.matrixWorld).invert();
+      head.traverse((m) => { if (m.isMesh && !m.userData.hull && (m.renderOrder ?? 0) < 2 && m.geometry) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); tb.copy(m.geometry.boundingBox).applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld)); bx.union(tb); } });
+      const c = bx.getCenter(new THREE.Vector3()), h = bx.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+      spec.headBox = { c: c.toArray(), h: [Math.max(h.x, R), Math.max(h.y, R), Math.max(h.z, R)] };
     }
 
     if (opt.scarf) {

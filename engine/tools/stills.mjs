@@ -19,11 +19,17 @@ while (args.length) {
   const a = args.shift();
   if (a === '--every') every = Number(args.shift());
   else if (a === '--scale') scale = Number(args.shift());
+  else if (a === '--no-preflight') continue;
   else frames.push(Number(a));
 }
 // a gym scene (src/gym/*.video.js, id 'gym-...'): stills go to out-gym/<id>/, and no video folder is bundled
 const gymScene = name?.startsWith('gym-');
 const v = gymScene ? { name: 'none', id: name, dir: path.join(ENGINE, 'out-gym', name), frames: 0 } : videoInfo(name);
+// the checks that need no render come first (tools/preflight.mjs); --no-preflight to look at a broken frame on purpose
+if (!process.argv.includes('--no-preflight') && !process.env.FACTWIST_NO_PREFLIGHT) {
+  const { preflight } = await import('./preflight.mjs');
+  if (!preflight(name, { quiet: true })) { console.error('stills: preflight found problems (above); fix them first, or pass --no-preflight'); process.exit(1); }
+}
 await gpuLock(`stills ${name}`);
 if (every && !gymScene) for (let f = 0; f < v.frames; f += every) frames.push(f);
 if (!frames.length && !every) throw new Error('Give at least one frame number (or --every N)');

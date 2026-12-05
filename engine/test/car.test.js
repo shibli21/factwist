@@ -102,3 +102,17 @@ describe('gags', () => {
     void head;
   });
 });
+
+describe('lyingPose (fall)', () => {
+  test('a fallen body rests its head (with its hat) and its belly on the floor, for any body', async () => {
+    const { lyingPose } = await import('../src/kit/actor/actions.js');
+    for (const [spec, dir] of [[{ headR: 0.29, head: [0, 0.735, 0.03], torso: { r: 0.234, h: 0.48 } }, 1], [{ headR: 0.2, head: [0, 0.6, 0.02], torso: { r: 0.15, h: 0.3 }, headBox: { c: [0, 0.08, 0.02], h: [0.26, 0.3, 0.3] } }, -1]]) {
+      const L = lyingPose(spec, dir);
+      expect(L.pitch).toBeGreaterThan(0.6);
+      expect(L.pitch).toBeLessThanOrEqual(1.55);
+      // nothing below the floor at the solved pose, and the pose is the lowest one that clears it
+      expect(L.clear(L.pitch)).toBeCloseTo(L.height, 6);
+      expect(L.height).toBeGreaterThan(0);
+    }
+  });
+});

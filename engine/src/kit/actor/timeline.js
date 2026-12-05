@@ -104,7 +104,8 @@ export class Role {
     this.events = []; // { t, kind: 'hit' | 'grab' | 'drop', pos } added by the actions themselves
     this.seed = o.seed ?? name.length * 7.3 + name.charCodeAt(0);
     this.idle = o.idle ?? 1; // 0 = no breathing or blinking
-    this.contact = o.contact ?? true; // false: this actor may pass through the set (kit/actor/contact.js)
+    this.contact = o.contact ?? true;
+    this.touch = o.touch || []; // names of actors this one is meant to touch (tools/spatialcheck.mjs ACTOR leaves those pairs alone) // false: this actor may pass through the set (kit/actor/contact.js)
     this.dirty = true;
   }
   at(t) {
