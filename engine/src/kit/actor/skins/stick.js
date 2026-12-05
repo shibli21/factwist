@@ -93,7 +93,7 @@ export function stickSkin(opt = {}) {
   };
   const NLEG = NLEG_;
   const arms = {}, legs = {};
-  let face = null, lastFace = null, hat = null, torso = null, glasses = null, sleeve = null, shoe = null, beard = null;
+  let face = null, lastFace = null, hat = null, torso = null, skullMesh = null, glasses = null, sleeve = null, shoe = null, beard = null;
   const tails = [];
 
   function build({ g, body, head }) {
@@ -104,13 +104,14 @@ export function stickSkin(opt = {}) {
     tg.computeVertexNormals();
     const cos = typeof opt.costume === 'string' ? { kind: opt.costume } : opt.costume || { kind: 'plain' };
     const { kind, ...cosOpt } = cos;
-    torso = new THREE.Mesh(tg, charMat({ map: costumeTex(kind, cosOpt), tone: 0.9 }));
+    torso = new THREE.Mesh(tg, charMat({ map: costumeTex(kind, cosOpt), tone: 0.9, spec: 1.15 }));
     torso.castShadow = torso.receiveShadow = true;
     ink(torso, lw);
     body.add(torso);
 
-    const skull = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64), charMat({ color: opt.skin || '#ffffff', tone: 0.93, edge: -0.35 }));
+    const skull = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64), charMat({ color: opt.skin || '#ffffff', tone: 0.93, edge: -0.35, spec: 0.55 }));
     skull.castShadow = skull.receiveShadow = true;
+    skullMesh = skull;
     // the head's line comes forward over the collar only: not over hair, sideburns or a hat
     // (under a beard it is pulled forward less: the chin's line must stay behind the beard, and still show over the collar)
     const chinPull = opt.beard === 'full' || opt.beard === 'long' ? 0 : opt.beard ? 0.1 * d : 0.24 * d; // (none under a full beard, which covers the chin: its line must stay behind it)
@@ -271,7 +272,7 @@ export function stickSkin(opt = {}) {
     }
   }
 
-  return { spec, build, draw, get hat() { return hat; }, get torso() { return torso; } };
+  return { spec, build, draw, get hat() { return hat; }, get torso() { return torso; }, get skull() { return skullMesh; } };
 }
 
 // The usual way to make one.

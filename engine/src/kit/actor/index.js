@@ -10,9 +10,11 @@
 // Inside: core.js (rig, two-bone IK, pose blending), timeline.js (cues -> pose at any t), contact.js (limbs meet the set), face.js, outfit.js (hats, hair,
 // beards, costumes, sleeves) over wardrobe.js (costume drawings, older hats, glasses), skins/.
 import './actions.js';
+import './gags.js';
 
 export { makeCast, GRIP, ease, back, antic } from './timeline.js';
 export { ACTION_NAMES } from './actions.js';
+export { GAG_NAMES } from './gags.js';
 export { makeStickman } from './skins/stick.js';
 export { makeTinRobot } from './skins/tin.js';
 export { blendPose, restPose, legArc } from './core.js';

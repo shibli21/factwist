@@ -946,5 +946,146 @@ defineAction('haul', (cur, target, o = {}) => {
 });
 
 // The names of everything defined here, for the gym.
+
+// ---- in a car (kit/toy/car.js makeDriveCar; added 2026-12-05 for the stickman prototype) ------------------------------
+// The driver lives in the car's body (makeCast(car.userData.rig.cabin)), so he dips, pitches and rolls with it.
+//   d.at(t).walkTo(R.outside, { yaw: Math.PI }).then.getIn({ car }).then.drive({ car, sway, steer })
+// A point in the car's space (relative to the seat root) -> the actor's space, for an actor turned to `yaw`.
+function carLocal(p, yaw) {
+  const c = Math.cos(yaw), s = Math.sin(yaw);
+  return [p[0] * c - p[2] * s, p[1], p[0] * s + p[2] * c];
+}
+function getInCue(R, o) {
+  return {
+    blendIn: 0, // (its first frame is exactly the standing pose at rig.outside, so nothing jumps)
+    ignoreGround: true,
+    contact: false,
+    init(s0, role) {
+      this.dur = o.dur ?? 1.7;
+      const [x, y, z] = R.seatRoot;
+      this.s = { x, y, z };
+      const out = R.outside[2] - z;
+      this.k = { out, edge: out * 0.47, FY: y - R.outside[1], st: role.spec.stance, pedal: [R.pedal.position.x - x - 0.02, R.pedal.position.y - y - 0.01] };
+      role.events.push({ t: this.t0 + this.dur * 0.38, kind: 'sit', pos: [x, y, z] });
+    },
+    yawAt(lt) {
+      const u = Math.min(1, Math.max(0, lt / this.dur));
+      return u < 0.4 ? Math.PI : Math.PI - (Math.PI / 2) * ease((u - 0.4) / 0.45);
+    },
+    root(lt) { return { ...this.s, yaw: this.yawAt(lt) }; },
+    pose(lt, P, role) {
+      const spec = role.spec, k = this.k, u = Math.min(1, Math.max(0, lt / this.dur)), yaw = this.yawAt(lt);
+      const a = ease(Math.min(1, u / 0.4)), b = ease(Math.max(0, Math.min(1, (u - 0.4) / 0.45)));
+      // the pelvis: from over the kerb, back onto the seat's edge, then across onto the seat
+      const pz = u < 0.4 ? lerp(k.out, k.edge, a) : lerp(k.edge, 0, b);
+      const pel = carLocal([0, 0, pz], yaw);
+      P.shift = [pel[0], pel[2]];
+      P.hip = lerp(-k.FY, R.seatH - spec.hipY, a);
+      P.pitch = (u < 0.4 ? 0.36 * Math.sin(Math.PI * a) : 0) + 0.14 * Math.sin(Math.PI * b) + 0.04 * b;
+      P.head = [0, 0.18 * Math.sin(Math.PI * Math.min(1, u / 0.5)), 0];
+      // the feet: planted outside while he sits, then up over the sill and onto the pedals, the near one first
+      for (const [side, sx, lag] of [['L', -1, 0], ['R', 1, 0.12]]) {
+        const start = [sx * k.st, -k.FY, k.out + 0.03]; // (facing -z, the left foot is at -x)
+        const end = [k.pedal[0], k.pedal[1], (side === 'L' ? -1 : 1) * 0.09];
+        const e = ease(Math.max(0, Math.min(1, (u - 0.42 - lag) / 0.4)));
+        const p = [lerp(start[0], end[0], e), lerp(start[1], end[1], e) + 0.2 * Math.sin(Math.PI * e), lerp(start[2], end[2], e)];
+        P['foot' + side] = carLocal(p, yaw);
+      }
+      P.bowL = [0.15, 1, 0.6]; P.bowR = [-0.15, 1, 0.6];
+      P.toeL = 0.1; P.toeR = -0.1;
+      P.seated = u > 0.3;
+      if (u > 0.3) { // hands come to the lap as he settles
+        const w = ease((u - 0.3) / 0.5), L = spec.legLen, lapY = P.hip + spec.hipY + L * 0.13, hy = spec.hipY + P.hip + 0.12;
+        P.handL = [lerp(spec.shoulder[0] + 0.08, spec.hip[0] + L * 0.05, w), lerp(hy, lapY, w), lerp(0.05, L * 0.4, w)];
+        P.handR = [lerp(-spec.shoulder[0] - 0.08, -spec.hip[0] - L * 0.05, w), lerp(hy, lapY, w), lerp(0.05, L * 0.4, w)];
+      }
+    },
+  };
+}
+// getIn({ car, dur })   from standing at rig.outside with his back to the car (yaw PI): sit down onto the seat's edge,
+// ducking under the roof, then swivel to face forward, lifting the legs in over the sill onto the pedals
+defineAction('getIn', (cur, o = {}) => { cur.base(getInCue(o.car.userData.rig, o)); });
+// getOut({ car, dur })   getIn backwards: swivel out, feet down over the sill, stand up at rig.outside (back to the car)
+defineAction('getOut', (cur, o = {}) => {
+  const R = o.car.userData.rig, inner = getInCue(R, o);
+  cur.base({
+    blendIn: 0.25,
+    ignoreGround: true,
+    contact: false,
+    init(s0, role) {
+      inner.t0 = this.t0;
+      inner.init(s0, role);
+      role.events.pop(); // (no 'sit' on the way out)
+      this.dur = inner.dur;
+    },
+    root(lt) {
+      if (lt >= this.dur) { const [x, y, z] = R.outside; return { x, y, z, yaw: Math.PI }; }
+      return inner.root(this.dur - lt);
+    },
+    pose(lt, P, role) { if (lt < this.dur) inner.pose(this.dur - lt, P, role); },
+  });
+});
+
+// drive({ car, sway: (t) => [forward, sideways] (body lean, already sprung by the caller), steer: (t) => rad, look })
+// On the seat, hands on the wheel at ten and two (they turn with it), feet on the pedals. The body leans back when the
+// car speeds up, forward when it brakes, out of a turn when it corners, and the head looks into the turn.
+defineAction('drive', (cur, o = {}) => {
+  const R = o.car.userData.rig;
+  cur.base({
+    blendIn: o.blend ?? 0.35,
+    ignoreGround: true,
+    contact: false,
+    init() { const [x, y, z] = R.seatRoot; this.s = { x, y, z, yaw: R.yaw }; this.dur = 0; },
+    root() { return this.s; },
+    pose(lt, P, role) {
+      const spec = role.spec, t = this.t0 + lt;
+      const [x, y] = R.seatRoot;
+      P.hip = R.seatH - spec.hipY;
+      const pz = R.pedal.position.x - x - 0.02, py = R.pedal.position.y - y - 0.01;
+      P.footL = [0.09, py, pz]; P.footR = [-0.09, py, pz];
+      P.bowL = [0.2, 1, 0.5]; P.bowR = [-0.2, 1, 0.5];
+      P.toeL = 0.05; P.toeR = -0.05;
+      P.seated = true;
+      const [fw, sd] = o.sway ? o.sway(t) : [0, 0];
+      P.pitch = 0.06 - 0.05 * fw;
+      P.roll = -0.06 * sd;
+      const st = o.steer ? o.steer(t) : 0;
+      P.head = [st * 1.6 + (o.look ? o.look(t) : 0), -0.02 + 0.015 * fw, 0.05 * sd];
+      for (const s of ['L', 'R']) {
+        const l = role.toLocal(s === 'L' ? R.gripL : R.gripR, t, _a);
+        P['hand' + s] = [l.x, l.y, l.z];
+        P['grip' + s] = 1;
+      }
+      P.poleL = [0.9, -0.7, -0.1]; P.poleR = [-0.9, -0.7, -0.1];
+    },
+  });
+});
+
+// honk({ car, hand, presses: [t, ...] })   a hand leaves the wheel and thumps the horn at each time ('honk' events)
+const _hn = new THREE.Vector3(), _h0 = new THREE.Vector3();
+defineAction('honk', (cur, o = {}) => {
+  const R = o.car.userData.rig, s = o.hand || 'R';
+  const presses = o.presses || [cur.t + 0.25];
+  const end = Math.max(...presses) + 0.3;
+  for (const p of presses) cur.role.events.push({ t: p, kind: 'honk', pos: R.seatRoot.slice() });
+  cur.over({
+    dur: end - cur.t, ch: ['arm' + s], in: 0.16, out: 0.25,
+    fn(P, w, lt, ctx) {
+      const t = ctx.t;
+      let press = 0;
+      for (const p of presses) { const d = (t - p) / 0.12; if (d > -1 && d < 1) press = Math.max(press, 1 - Math.abs(d)); }
+      // the horn, and a point 7 cm back off it along the column (where the hand hovers between presses)
+      R.horn.getWorldPosition(_h0);
+      _hn.set(0, 0, 0.07 * (1 - press)).applyQuaternion(R.wheel.getWorldQuaternion(new THREE.Quaternion())).add(_h0);
+      const st = ctx.role.stage;
+      if (st) { st.updateWorldMatrix(true, false); st.worldToLocal(_hn); }
+      const l = ctx.role.toLocal(_hn, t, _a);
+      hand(P, ctx.spec, s, [l.x, l.y, l.z], w);
+      P['grip' + s] = 0;
+      P['pole' + s] = [sgn(s) * 0.9, -0.6, -0.2];
+    },
+  });
+});
+
 export const ACTION_NAMES = ['stand', 'walkTo', 'runTo', 'turnTo', 'sit', 'kneel', 'climbTo', 'fall', 'point', 'wave', 'pickUp', 'carry', 'putDown', 'pour', 'pullLever', 'hammer', 'write', 'laugh', 'shrug', 'flinch', 'facepalm', 'cheer', 'nod', 'shakeHead', 'gasp'];
 export { antic, back, ease };

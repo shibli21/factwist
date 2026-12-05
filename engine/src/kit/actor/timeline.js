@@ -263,6 +263,7 @@ export class Role {
   update(t) {
     let P = this.poseAt(t);
     this.actor.setPose(P);
+    if (this.afterPose) for (const f of this.afterPose) f(t, P); // (gags.js: steam, a popped hat, a purple head)
     // contact with the set: hands stop on surfaces, seated legs clear the seat, a standing body is pushed out of things
     if (this.contact && this.cast.contact) P = this.cast.contact.resolve(this, P, t);
     return P;

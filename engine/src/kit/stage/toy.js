@@ -68,6 +68,7 @@ export const toy = {
         CHAR.uLightDir.value.copy(m.sunDir);
         CHAR.uTint.value.set(m.charTint);
         CHAR.uShadowMul.value.setRGB(...m.charShadow);
+        CHAR.uGloss.value = c.gloss ?? c.path?.gloss ?? m.gloss ?? 0; // the Ricks character finish (mat.js CHAR.uGloss)
 
         fx.band = c.band || 0;
         fx.whipDir = c.whipDir || 1;

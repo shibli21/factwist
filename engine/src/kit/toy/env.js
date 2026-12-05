@@ -54,28 +54,28 @@ export const MOOD = {
     sunDir: dir(50, 38), sun: '#fff0d2', sunI: 2.7,
     top: '#2e6ce0', hor: '#9fcbf6', gnd: '#4f6a3c', glow: 1.4, disc: 22, envI: 0.95,
     haze: '#d2e2f2', hazeD: 0.0016, charTint: '#fffaf0', charShadow: [0.58, 0.6, 0.78],
-    bloom: 0.85, exposure: 1.04, sat: 1.32, vig: 0.12, outline: 0.8,
+    bloom: 0.85, exposure: 1.04, sat: 1.32, vig: 0.12, outline: 0.8, gloss: 1,
   },
   // Violet night: a moon key, deep blue-violet sky; practical lamps make the pools of light.
   R_NIGHT: {
     sunDir: dir(-40, 45), sun: '#8494e6', sunI: 0.65,
     top: '#0c1450', hor: '#3b2b7c', gnd: '#120c24', glow: 0.5, disc: 8, envI: 0.6,
     haze: '#251a52', hazeD: 0.011, charTint: '#b4bcf2', charShadow: [0.45, 0.45, 0.76],
-    bloom: 1.1, exposure: 1.05, sat: 1.3, vig: 0.26, outline: 0.6,
+    bloom: 1.1, exposure: 1.05, sat: 1.3, vig: 0.26, outline: 0.6, gloss: 1,
   },
   // Warm amber interior (an office, a galley, a cafe) under lamps.
   R_ROOM: {
     sunDir: dir(35, 50), sun: '#ffc98c', sunI: 1.9,
     top: '#7a4a2c', hor: '#f0b87a', gnd: '#3d2618', glow: 0.8, disc: 0, envI: 0.95,
     haze: '#c28c5a', hazeD: 0.005, charTint: '#fff0d2', charShadow: [0.62, 0.52, 0.56],
-    bloom: 0.95, exposure: 1.02, sat: 1.28, vig: 0.18, outline: 0.7,
+    bloom: 0.95, exposure: 1.02, sat: 1.28, vig: 0.18, outline: 0.7, gloss: 1,
   },
   // Cold frost: pale ice-blue light, for freezing, winter, a lab.
   R_COLD: {
     sunDir: dir(30, 35), sun: '#e2f2ff', sunI: 1.7,
     top: '#3a6cba', hor: '#c2e4f6', gnd: '#5a7090', glow: 1.0, disc: 10, envI: 1.0,
     haze: '#b9d9f1', hazeD: 0.009, charTint: '#eef6ff', charShadow: [0.55, 0.62, 0.88],
-    bloom: 0.9, exposure: 1.02, sat: 1.25, vig: 0.15, outline: 0.7,
+    bloom: 0.9, exposure: 1.02, sat: 1.25, vig: 0.15, outline: 0.7, gloss: 1,
   },
   // Warm lamp-lit room.
   ROOM: {

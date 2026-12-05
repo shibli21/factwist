@@ -434,6 +434,52 @@ export const HATS = {
     g.rotation.x = -0.06;
     return g;
   },
+  // a chef's toque (Ricks Clips' galley cook, added 2026-12-05): a pleated band and a puffed top, glossy white.
+  // o: { color }
+  toque(R, o, lw) {
+    const g = new THREE.Group(), col = o.color || '#fbfaf6';
+    const cloth = paint(col, { roughness: 0.45, clearcoat: 0.4 });
+    g.add(part(lathe([[1.0, 0.35], [1.02, 0.5], [1.06, 1.15], [1.06, 1.3], [0, 1.3]], R, 48), cloth, lw));
+    for (let k = 0; k < 14; k++) { // the pleats: thin raised ribs round the band
+      const a = (k / 14) * Math.PI * 2;
+      const rib = part(new THREE.CylinderGeometry(R * 0.022, R * 0.022, R * 0.72, 6), matte('#e6e2d8', 0.7), 0);
+      rib.position.set(Math.sin(a) * R * 1.05, R * 0.9, Math.cos(a) * R * 1.05);
+      g.add(rib);
+    }
+    for (const [x, z, r] of [[0, 0, 0.78], [0.42, 0.25, 0.55], [-0.45, 0.2, 0.55], [0.1, -0.45, 0.58], [-0.2, 0.45, 0.5]]) {
+      const puff = part(new THREE.SphereGeometry(R * r, 24, 16), cloth, lw);
+      puff.position.set(x * R, R * (1.5 + r * 0.25), z * R);
+      g.add(puff);
+    }
+    return g;
+  },
+  // a naval bicorne worn side to side (Ricks Clips' sea captain, added 2026-12-05): a dark felt half-moon with a gold
+  // edge and a cockade. o: { color, trim, cockade }
+  bicorne(R, o, lw) {
+    const g = new THREE.Group();
+    const s = new THREE.Shape();
+    s.moveTo(-2.0, 0); s.quadraticCurveTo(-1.6, 0.25, -1.0, 0.95); s.quadraticCurveTo(0, 1.5, 1.0, 0.95); s.quadraticCurveTo(1.6, 0.25, 2.0, 0); s.lineTo(-2.0, 0);
+    const geo = new THREE.ExtrudeGeometry(s, { depth: 0.5, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 3, curveSegments: 24 });
+    geo.translate(0, 0, -0.25);
+    geo.scale(R * 0.74, R * 0.78, R * 0.9);
+    const felt = paint(o.color || '#1e2a6e', { roughness: 0.35, clearcoat: 0.5 });
+    const hat = part(geo, felt, lw);
+    hat.position.y = R * 0.55;
+    g.add(hat);
+    const trim = part(new THREE.TorusGeometry(R * 1.02, R * 0.05, 8, 40, Math.PI), metal(o.trim || '#f2c14a', 0.25), 0);
+    trim.scale.set(1.42, 0.82, 1);
+    trim.position.set(0, R * 0.58, R * 0.3);
+    g.add(trim);
+    const cock = part(new THREE.CylinderGeometry(R * 0.2, R * 0.2, R * 0.08, 24), paint(o.cockade || '#e8322d', { roughness: 0.3 }), lw * 0.7);
+    cock.rotation.x = Math.PI / 2;
+    cock.position.set(R * 0.28, R * 0.88, R * 0.32);
+    g.add(cock);
+    const dot = part(new THREE.CylinderGeometry(R * 0.09, R * 0.09, R * 0.1, 18), paint('#ffffff'), 0);
+    dot.rotation.x = Math.PI / 2;
+    dot.position.set(R * 0.28, R * 0.88, R * 0.35);
+    g.add(dot);
+    return g;
+  },
 };
 
 const FLAT_LENS = new THREE.MeshBasicMaterial({ color: '#e9f1ee', transparent: true, opacity: 0.3, depthWrite: false });

@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { NodeMaterial, MeshBasicNodeMaterial, LightingModel } from 'three/webgpu';
-import { uniform, texture, vec3, vec4, float, dot, mix, clamp, smoothstep, cos, sin, diffuseColor, positionLocal, positionGeometry, positionView, positionWorld, normalLocal, normalWorldGeometry, cameraProjectionMatrix } from 'three/tsl';
+import { uniform, texture, vec3, vec4, float, dot, mix, clamp, smoothstep, cos, sin, pow, max, diffuseColor, positionLocal, positionGeometry, positionView, positionWorld, normalLocal, normalWorldGeometry, cameraProjectionMatrix, cameraPosition } from 'three/tsl';
 
 export const INK = '#130c10'; // character line, near-black with a warm tint
 export const BRASS = '#f2b24a';
@@ -58,6 +58,10 @@ export const CHAR = {
   uLightDir: uniform(new THREE.Vector3(0.5, 0.5, 0.7).normalize()),
   uTint: uniform(new THREE.Color(1, 1, 1)),
   uShadowMul: uniform(new THREE.Color(0.6, 0.6, 0.74)),
+  // The Ricks Clips finish (2026-12-05, research/RicksClips3000/rea/chars.md): 0 = the flat two-tone cel of the earlier
+  // videos; 1 = a soft gradient instead of the hard band, a hot specular streak and a rim light on every character.
+  // The stage sets it from the mood (`gloss` on the R_ moods) or the shot; each material scales the streak with `spec`.
+  uGloss: uniform(0),
 };
 
 // turned about the upright axis, more with depth below tw.y: a long beard that stays hanging in front of the chest
@@ -78,11 +82,26 @@ class CharLighting extends LightingModel {
   direct({ lightNode, reflectedLight }) {
     if (!lightNode.light?.userData?.sun) return;
     const u = this.m.uniforms;
-    const ndl = dot(normalWorldGeometry.normalize(), CHAR.uLightDir);
-    const lit = smoothstep(u.uEdge.sub(0.012), u.uEdge.add(0.012), ndl);
+    const N = normalWorldGeometry.normalize(), gl = CHAR.uGloss;
+    const ndl = dot(N, CHAR.uLightDir);
+    const hard = smoothstep(u.uEdge.sub(0.012), u.uEdge.add(0.012), ndl);
+    // glossy: a wide soft ramp from the dark side into the light (the Ricks heads and beans are shaded, not banded)
+    const soft = smoothstep(u.uEdge.sub(0.5), u.uEdge.add(0.75), ndl);
+    const lit = mix(hard, soft, gl);
     const tone = vec3(u.uTone.mul(0.985), u.uTone.mul(0.99), u.uTone.mul(1.01));
-    let col = diffuseColor.rgb.mul(CHAR.uTint).mul(mix(tone, vec3(1), lit));
-    if (lightNode.shadowNode) col = col.mul(mix(CHAR.uShadowMul, vec3(1), float(lightNode.shadowNode.x ?? lightNode.shadowNode)));
+    // (the soft ramp goes a little deeper than the cel band, so a round body still reads as round)
+    const toneG = mix(tone, tone.mul(tone), gl.mul(0.55));
+    let col = diffuseColor.rgb.mul(CHAR.uTint).mul(mix(toneG, vec3(1), lit));
+    let shade = float(1);
+    if (lightNode.shadowNode) { shade = float(lightNode.shadowNode.x ?? lightNode.shadowNode); col = col.mul(mix(CHAR.uShadowMul, vec3(1), shade)); }
+    // the specular streak: a tight, slightly stepped Blinn highlight (a toy's clear coat), only where the sun reaches
+    const V = cameraPosition.sub(positionWorld).normalize();
+    const H = CHAR.uLightDir.add(V).normalize();
+    const nh = max(dot(N, H), 0);
+    const spot = smoothstep(0.86, 0.93, pow(nh, 18)).mul(0.55).add(pow(nh, 60).mul(0.35));
+    const rim = smoothstep(0.55, 0.85, float(1).sub(max(dot(N, V), 0))).mul(smoothstep(-0.3, 0.4, ndl));
+    const hi = spot.mul(u.uSpec).add(rim.mul(0.16).mul(u.uRim)).mul(gl).mul(shade);
+    col = col.add(CHAR.uTint.mul(hi));
     reflectedLight.directDiffuse.addAssign(col);
   }
 }
@@ -93,8 +112,8 @@ class CharMaterial extends NodeMaterial {
 }
 
 // Flat two-tone character surface. `tone` is the dark band as a share of the lit one (0.92 measured).
-export function charMat({ color = '#ffffff', map = null, tone = 0.92, edge = -0.25, push = 0.7, side = THREE.FrontSide, bias = 0, cutout = false, twist = null } = {}) {
-  const u = { uColor: uniform(new THREE.Color(color)), uTone: uniform(tone), uEdge: uniform(edge), uPush: uniform(push), uBias: uniform(bias) };
+export function charMat({ color = '#ffffff', map = null, tone = 0.92, edge = -0.25, push = 0.7, side = THREE.FrontSide, bias = 0, cutout = false, twist = null, spec = 1, rim = 1 } = {}) {
+  const u = { uColor: uniform(new THREE.Color(color)), uTone: uniform(tone), uEdge: uniform(edge), uPush: uniform(push), uBias: uniform(bias), uSpec: uniform(spec), uRim: uniform(rim) };
   if (map) u.uMap = texture(map);
   if (twist) u.uTwist = uniform(new THREE.Vector3(0, twist[0], twist[1])); // twist: [the height it starts at, the height it is whole at]
   u.uLightDir = CHAR.uLightDir; u.uTint = CHAR.uTint; u.uShadowMul = CHAR.uShadowMul;

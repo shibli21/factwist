@@ -21,10 +21,12 @@ while (args.length) {
   else if (a === '--scale') scale = Number(args.shift());
   else frames.push(Number(a));
 }
-const v = videoInfo(name);
+// a gym scene (src/gym/*.video.js, id 'gym-...'): stills go to out-gym/<id>/, and no video folder is bundled
+const gymScene = name?.startsWith('gym-');
+const v = gymScene ? { name: 'none', id: name, dir: path.join(ENGINE, 'out-gym', name), frames: 0 } : videoInfo(name);
 await gpuLock(`stills ${name}`);
-if (every) for (let f = 0; f < v.frames; f += every) frames.push(f);
-if (!frames.length) throw new Error('Give at least one frame number (or --every N)');
+if (every && !gymScene) for (let f = 0; f < v.frames; f += every) frames.push(f);
+if (!frames.length && !every) throw new Error('Give at least one frame number (or --every N)');
 const out = path.join(v.dir, 'out', 'stills');
 fs.mkdirSync(out, { recursive: true });
 
@@ -35,6 +37,7 @@ const chromiumOptions = { gl: 'angle' };
 const browser = await openBrowser('chrome', { chromiumOptions });
 const comp = (await getCompositions(serveUrl, { puppeteerInstance: browser, chromiumOptions })).find((c) => c.id === v.id);
 if (!comp) throw new Error(`No composition "${v.id}" (is video.js there?)`);
+if (every && gymScene) for (let f = 0; f < comp.durationInFrames; f += every) frames.push(f);
 const files = [];
 for (const f of frames) {
   const file = path.join(out, `f${String(f).padStart(4, '0')}.png`);
