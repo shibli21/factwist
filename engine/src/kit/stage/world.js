@@ -8,6 +8,10 @@
 //   origin   where the place sits in the world. Left out, places are spaced SPACING apart along x in list order.
 // A place is shown, and updated, only while one of its own shots is on screen.
 // `joins` adds joins that are not a shot's `in` (a dip or a push); see flight.js.
+// continuous: true (2026-12-06, the Ricks Clips camera): the places are neighbouring parts of ONE world, placed at their
+//   `origin`s, all shown and updated together, so a shot can fly in from any of them (`in: 'fly'`). A place marked
+//   `apart: true` (a cutaway stage, an analogy) stays its own world: shown only while its shots are on screen, and
+//   reached by a dissolve or a cut.
 // Returns { g, update(t, camPos, camera, c), cameraAt(t), shots }: everything the stage needs.
 import * as THREE from 'three';
 import { makeFlight } from './flight.js';
@@ -16,7 +20,7 @@ import { separateCoplanar } from './coplanar.js';
 
 export const SPACING = 1500;
 
-export function makeWorld({ look = 'toy', places, joins = [] }) {
+export function makeWorld({ look = 'toy', places, joins = [], continuous = false }) {
   if (!places?.length) throw new Error('makeWorld needs at least one place');
   const g = new THREE.Group();
   let auto = 0;
@@ -30,7 +34,8 @@ export function makeWorld({ look = 'toy', places, joins = [] }) {
     p.origin = origin;
     separateCoplanar(p.g); // flat surfaces built in one plane would z-fight (flicker): one is moved 1.5 mm off
   });
-  const flight = makeFlight(shots, { look, joins });
+  const inWorld = (i) => continuous && !places[i].apart;
+  const flight = makeFlight(shots, { look, joins, canFly: (a, b) => a.place === b.place || (inWorld(a.place) && inWorld(b.place)) });
 
   const withLabels = places.filter((p) => p.labels?.length);
   const labels = withLabels.length ? makeLabels() : null;
@@ -52,7 +57,7 @@ export function makeWorld({ look = 'toy', places, joins = [] }) {
     update(t, camPos, camera, c, ref) { // (ref: the frame's own { t, camera } under motion blur, for the labels)
       const on = flight.shots[c?.shot ?? flight.shotIndex(t)].place; // (c.shot: a dissolve draws its shots in turn)
       places.forEach((p, i) => {
-        p.g.visible = i === on;
+        p.g.visible = i === on || (inWorld(i) && inWorld(on));
         if (p.g.visible) p.update(t, camPos, camera, c);
       });
       if (labels) labels.update(t, camera, c ? c.focus : 8, ref);

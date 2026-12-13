@@ -8,7 +8,7 @@ The Wheel That Broke Monte Carlo
 
 ## Description
 
-A Yorkshire textile man paid six clerks to write down every number at Monte Carlo's roulette tables. Then he started winning. 🎰
+A Yorkshire mill engineer paid six clerks to write down every number at Monte Carlo's roulette tables. Here's how one tiny flaw let him beat the casino. 🎰
 
 Joseph Jagger knew that no spinning machine is perfectly balanced. His clerks logged the results of the casino's six wheels, and one wheel turned out to favour a few numbers. He bet on them and won heavily, day after day. The casino moved the wheels between tables, and he lost until he recognised his wheel by a small scratch. Afterwards the wheels were built with movable partitions, so the numbers could be rearranged.
 
@@ -19,12 +19,13 @@ Sources: "Joseph Jagger", Wikipedia; "Men who broke the bank at Monte Carlo", Wi
 Music: "Decisions" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
+Voice: Google Gemini text-to-speech
 
-#shorts #truestory #history
+#shorts #history #roulette #montecarlo #truestory
 
 ## Tags
 
-the wheel that broke monte carlo, joseph jagger, biased roulette wheel, monte carlo casino, roulette bias, beat the casino, man who broke the bank, wheel bias, probability explained, statistics explained, history facts, true story, animated history, science shorts, Factwist
+the wheel that broke monte carlo, joseph jagger, man who broke the bank at monte carlo, biased roulette wheel, roulette wheel bias, monte carlo casino, how to beat roulette, beat the casino, casino history, roulette history, gambling history, wheel bias, history facts, true story, animated history, unbelievable history, Factwist
 
 ## Thumbnail
 
@@ -36,8 +37,8 @@ the wheel that broke monte carlo, joseph jagger, biased roulette wheel, monte ca
 
 - Audience: not made for kids. Altered content: no (stylised animation of real events).
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
-- Visibility: not uploaded yet.
-- Pinned comment: source link https://en.wikipedia.org/wiki/Joseph_Jagger (sources disagree on the year and the winnings, so the video states neither).
+- Visibility: **public**, published 2026-12-06: https://youtube.com/shorts/M-rAQIZYLWw . Playlist: True Stories With a Twist. Captions uploaded. Thumbnail uploaded (the file on disk reads ONE WHEEL / WAS *BIASED*, not the text noted above).
+- Pinned comment (**posted and pinned 2026-12-06**): source link https://en.wikipedia.org/wiki/Joseph_Jagger (sources disagree on the year and the winnings, so the video states neither).
 
 ## Known faults (this version checked on stills, one frame a second over the whole video, and one 3 s motion test; nobody has watched it in motion at full length or listened to it)
 

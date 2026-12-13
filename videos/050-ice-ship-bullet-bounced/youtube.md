@@ -40,8 +40,8 @@ the ww2 ice ship, the ice ship a bullet bounced off, pykrete, what is pykrete, p
 - Audience: not made for kids. Altered content: no (stylised animation of real events).
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
 - Voice: ElevenLabs "Factwist Storyteller Bright" (preset `el_bright`), the paid account (commercial licence).
-- Visibility: **Scheduled** for Thu 4 Dec 2026, 3:00 AM Bangladesh (4:00 PM US Eastern on 3 Dec), uploaded 2026-12-04: https://youtube.com/shorts/C0rHXIeV5v0 (video id C0rHXIeV5v0). Custom thumbnail, English SRT captions and the playlist were set at upload; paid promotion no, altered/AI content no, not made for kids, category Education. **Pinned comment still to post** once it is public.
-- Pinned comment (post once public): source link https://en.wikipedia.org/wiki/Project_Habakkuk (the plan, the cost, the Quebec demonstration), with https://en.wikipedia.org/wiki/Pykrete for the material.
+- Visibility: **Scheduled** for Thu 4 Dec 2026, 3:00 AM Bangladesh (4:00 PM US Eastern on 3 Dec), uploaded 2026-12-04: https://youtube.com/shorts/C0rHXIeV5v0 (video id C0rHXIeV5v0). Custom thumbnail, English SRT captions and the playlist were set at upload; paid promotion no, altered/AI content no, not made for kids, category Education. Now public; source comment pinned 2026-12-06.
+- Pinned comment (**posted and pinned 2026-12-06**): source link https://en.wikipedia.org/wiki/Project_Habakkuk (the plan, the cost, the Quebec demonstration), with https://en.wikipedia.org/wiki/Pykrete for the material.
 
 ## Known faults (checked on stills, one 3 s motion test and contact sheets of the final file; nobody has watched it in motion at full length or listened to it)
 

@@ -1,95 +1,87 @@
 1
-00:00:00,000 --> 00:00:02,930
-He built the front of his bank out of bricks that came in the mail.
+00:00:00,000 --> 00:00:03,090
+He had 37 tons of bricks sent to his bank by mail.
 
 2
-00:00:03,020 --> 00:00:07,330
-You see, in 1916, Vernal, Utah, was a little town far from any railroad.
+00:00:03,280 --> 00:00:07,550
+In 1916, William Coltharp wanted fine pressed bricks for the Bank of Vernal.
 
 3
-00:00:07,600 --> 00:00:11,870
-William Coltharp wanted fine pressed bricks from Salt Lake City for the bank's new front.
+00:00:07,640 --> 00:00:10,050
+But Vernal, Utah, was far from any railroad.
 
 4
-00:00:12,020 --> 00:00:13,310
-Private freight was expensive.
+00:00:10,320 --> 00:00:12,690
+Private freight cost over twice as much as the mail.
 
 5
-00:00:13,480 --> 00:00:14,950
-Then he checked parcel post.
+00:00:12,920 --> 00:00:14,170
+So he mailed the bricks.
 
 6
-00:00:15,040 --> 00:00:16,390
-A clerk eyed the first crate.
+00:00:14,600 --> 00:00:16,510
+Each crate held ten, wrapped in paper.
 
 7
-00:00:16,440 --> 00:00:17,230
-That's a package.
+00:00:16,260 --> 00:00:18,750
+Fifty pounds, the most the mail allowed.
 
 8
-00:00:17,520 --> 00:00:19,450
-Where do you plan to put the other ones?
+00:00:19,000 --> 00:00:20,370
+A clerk eyed the first crate.
 
 9
-00:00:19,600 --> 00:00:22,190
-Each brick was wrapped in paper and packed ten to a crate.
+00:00:20,540 --> 00:00:21,330
+"That's a package.
 
 10
-00:00:22,280 --> 00:00:24,290
-Soon the wooden boxes were stacked outside.
+00:00:21,520 --> 00:00:25,150
+Where's the rest of the bank?" Still, crates piled up outside the post office.
 
 11
-00:00:24,460 --> 00:00:29,110
-On the last road into Vernal, a truck hauling thousands of the bricks snapped its drive chain.
+00:00:25,380 --> 00:00:28,510
+But on the last road in, a truck of bricks snapped its drive chain.
 
 12
-00:00:28,860 --> 00:00:29,930
+00:00:28,620 --> 00:00:29,490
 The brakes failed.
 
 13
-00:00:29,980 --> 00:00:32,570
-It rolled backwards, turned over, and caught fire.
+00:00:29,240 --> 00:00:32,250
+It rolled backwards, turned over and caught fire.
 
 14
-00:00:32,640 --> 00:00:33,510
+00:00:32,400 --> 00:00:33,350
 The driver was fine.
 
 15
-00:00:33,520 --> 00:00:34,750
+00:00:33,500 --> 00:00:34,730
 Most of the bricks were lost.
 
 16
-00:00:34,500 --> 00:00:35,990
-And still the crates came.
+00:00:34,900 --> 00:00:36,190
+But the crates kept coming.
 
 17
-00:00:36,180 --> 00:00:38,590
-More than thirty-seven tons went into the mail.
+00:00:36,260 --> 00:00:38,290
+The clerk watched the bank's new front go up.
 
 18
-00:00:38,700 --> 00:00:41,090
-The clerk could watch the building's new brick front go up.
+00:00:38,420 --> 00:00:43,570
+"How is this cheaper than freight?" Parcel post was priced as the crow flies: 125 miles.
 
 19
-00:00:41,100 --> 00:00:41,910
-Here is why.
+00:00:43,820 --> 00:00:47,550
+But the bricks went the long way, through Colorado: nearly 400 miles.
 
 20
-00:00:42,020 --> 00:00:44,510
-Parcel post was priced by distance as the crow flies.
+00:00:47,860 --> 00:00:49,710
+Postage was 54 cents a crate.
 
 21
-00:00:44,600 --> 00:00:48,810
-But the mail went the long way round through Colorado, by two railways and a truck.
+00:00:49,940 --> 00:00:52,150
+Just the last truck ride cost the mail 75.
 
 22
-00:00:48,780 --> 00:00:53,110
-For that last stretch alone, the Post Office paid seventy-five cents for a fifty-pound crate.
-
-23
-00:00:53,180 --> 00:00:54,810
-The sender paid fifty-four.
-
-24
-00:00:54,560 --> 00:00:56,730
+00:00:52,700 --> 00:00:54,710
 The Post Office had paid to deliver a bank.

@@ -1,0 +1,90 @@
+  0.00 s   -26.0 dB  amb_outdoor1_loop.ogg  tower by day: outdoor air
+  0.00 s   -13.0 dB  bgm-investigations.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -28.0 dB  birds-isaiah658_0.ogg  tower by day: birds
+  0.18 s    -9.0 dB  impactPlank_medium_000.ogg  SOLD board slapped on the pier
+  3.04 s    -8.0 dB  impactPlank_medium_002.ogg  second SOLD board slapped on
+  4.01 s   -25.0 dB  cafe-amb.mp3  generated (reused from 101): cafe murmur and cups
+  4.36 s   -16.0 dB  Stationery_13.wav  the broadsheet rustles in his hands
+  8.44 s   -11.0 dB  Stationery_06.wav  the paper comes down, folded
+  9.62 s   -19.0 dB  sfx100v2_glass_02.ogg  cups on the waiter's tray
+ 11.46 s    -9.0 dB  impactPunch_heavy_000.ogg  stamp thumps the letterhead
+ 11.50 s   -12.0 dB  bookPlace2.ogg  stamp on paper
+ 12.00 s    -8.0 dB  impactPunch_heavy_001.ogg  second stamp
+ 12.04 s   -12.0 dB  bookPlace1.ogg  stamp on paper
+ 12.76 s   -29.0 dB  Trot.ogg  hotel front: a cab horse passing off screen
+ 12.76 s   -25.0 dB  amb_outdoor1_loop.ogg  hotel front: street air
+ 13.01 s   -20.0 dB  footstep_concrete_000.ogg  dealers' footsteps on the pavement
+ 13.41 s   -20.0 dB  footstep_concrete_001.ogg  dealers' footsteps on the pavement
+ 13.81 s   -20.0 dB  footstep_concrete_002.ogg  dealers' footsteps on the pavement
+ 14.21 s   -20.0 dB  footstep_concrete_003.ogg  dealers' footsteps on the pavement
+ 14.61 s   -20.0 dB  footstep_concrete_004.ogg  dealers' footsteps on the pavement
+ 15.17 s   -18.0 dB  doorOpen_1.ogg  the hotel door
+ 15.77 s   -29.0 dB  clock-room-amb.mp3  generated (reused from 101): quiet room, ticking clock (the suite's mantel clock)
+ 16.17 s   -15.0 dB  sfx100v2_wood_hit_01.ogg  finger taps the MINISTERE letter
+ 19.82 s   -20.0 dB  creak3.ogg  the model tower tips
+ 20.35 s    -8.0 dB  impactMetal_light_001.ogg  model tower clatters onto the tray
+ 20.46 s   -13.0 dB  sfx100v2_metal_03.ogg  the tray rattles
+ 22.68 s   -15.0 dB  impactMetal_heavy_003.ogg  '7,000 tons of iron': a low iron clang
+ 23.35 s   -21.0 dB  creak1.ogg  chairs creak as the dealers nod
+ 26.69 s   -15.0 dB  Stationery_02.wav  Poisson's 7,000 TONS sheet
+ 31.10 s   -20.0 dB  bubble_01.ogg  the sweat drop
+ 32.29 s   -17.0 dB  footstep_carpet_000.ogg  Lustig steps in on the runner
+ 32.74 s   -17.0 dB  footstep_carpet_001.ogg  Lustig steps in on the runner
+ 33.19 s   -17.0 dB  footstep_carpet_003.ogg  Lustig steps in on the runner
+ 33.98 s   -13.0 dB  Stationery_03.wav  the PAY packet comes out
+ 34.41 s   -19.0 dB  cloth1.ogg  the shrug
+ 35.46 s   -20.0 dB  cloth2.ogg  his palm held out
+ 36.31 s   -28.0 dB  clock-room-amb.mp3  generated (reused from 101): Poisson's office by day
+ 36.61 s    -9.0 dB  Stationery_06.wav  FRANCS envelope slides across the desk
+ 37.84 s   -11.0 dB  Stationery_13.wav  BRIBE envelope slides on top
+ 38.55 s   -15.0 dB  Money_01.wav  the notes inside
+ 38.80 s   -10.0 dB  handleSmallLeather.ogg  Lustig takes it
+ 39.05 s   -15.0 dB  swish-9.wav  whip pan
+ 39.14 s   -27.0 dB  amb_outdoor1_loop.ogg  Paris platform: station air
+ 39.19 s   -24.0 dB  sfx100v2_air_01.ogg  the sleeping car's steam
+ 39.24 s   -19.0 dB  footstep_concrete_002.ogg  Lustig strides along the platform
+ 39.59 s   -19.0 dB  footstep_concrete_003.ogg  Lustig strides along the platform
+ 39.94 s   -19.0 dB  footstep_concrete_004.ogg  Lustig strides along the platform
+ 39.96 s   -17.0 dB  train-whistle.mp3  generated (reused from 102): steam whistle, then hiss
+ 40.29 s   -19.0 dB  footstep_concrete_000.ogg  Lustig strides along the platform
+ 40.98 s   -12.0 dB  handleSmallLeather2.ogg  the suitcase swings
+ 41.56 s   -26.0 dB  amb_outdoor1_loop.ogg  Vienna platform by day (in under the dissolve)
+ 41.56 s   -29.0 dB  birds-isaiah658_0.ogg  Vienna morning birds
+ 41.57 s   -13.0 dB  Money_03.wav  'cash': a pat on the case
+ 42.57 s   -14.0 dB  bookFlip2.ogg  next paper, next page
+ 42.94 s   -14.0 dB  bookFlip3.ogg  next paper, next page
+ 43.31 s   -14.0 dB  bookFlip1.ogg  next paper, next page
+ 43.68 s   -14.0 dB  bookFlip2.ogg  next paper, next page
+ 44.05 s   -14.0 dB  bookFlip3.ogg  next paper, next page
+ 44.15 s   -13.0 dB  Stationery_03.wav  the paper tossed
+ 44.68 s   -14.0 dB  bookPlace3.ogg  it lands on the pile
+ 44.94 s   -25.0 dB  night-amb.mp3  generated (reused from 101): night, crickets, lamp hum
+ 46.08 s   -15.0 dB  cloth3.ogg  the handshake
+ 46.80 s   -20.0 dB  footstep_concrete_000.ogg  police boots running in
+ 47.00 s   -20.0 dB  footstep_concrete_001.ogg  police boots running in
+ 47.10 s   -20.0 dB  sfx100v2_metal_02.ogg  a lantern swings
+ 47.20 s   -20.0 dB  footstep_concrete_002.ogg  police boots running in
+ 47.40 s   -20.0 dB  footstep_concrete_003.ogg  police boots running in
+ 47.60 s   -20.0 dB  footstep_concrete_004.ogg  police boots running in
+ 47.70 s   -14.0 dB  police-whistle.mp3  generated (reused from 048): police whistle
+ 47.80 s   -20.0 dB  footstep_concrete_000.ogg  police boots running in
+ 48.00 s   -18.0 dB  footstep_concrete_001.ogg  police boots running in
+ 48.20 s   -18.0 dB  footstep_concrete_002.ogg  police boots running in
+ 48.40 s   -18.0 dB  footstep_concrete_003.ogg  police boots running in
+ 48.61 s   -18.0 dB  footstep_concrete_001.ogg  Lustig runs off
+ 48.64 s   -19.0 dB  police-whistle.mp3  generated (reused from 048): second whistle
+ 48.78 s   -19.0 dB  footstep_concrete_002.ogg  Lustig runs off
+ 48.95 s   -20.0 dB  footstep_concrete_003.ogg  Lustig runs off
+ 49.12 s   -21.0 dB  footstep_concrete_004.ogg  Lustig runs off
+ 49.29 s   -22.0 dB  footstep_concrete_000.ogg  Lustig runs off
+ 49.46 s   -23.0 dB  footstep_concrete_001.ogg  Lustig runs off
+ 49.63 s   -24.0 dB  footstep_concrete_002.ogg  Lustig runs off
+ 49.80 s   -25.0 dB  footstep_concrete_003.ogg  Lustig runs off
+ 49.82 s   -28.0 dB  clock-room-amb.mp3  generated (reused from 101): the office at night, its clock
+ 51.12 s   -23.0 dB  swish-1.wav  the x-ray rises
+ 51.22 s   -16.0 dB  glass_004.ogg  the envelope turns to x-ray
+ 53.97 s   -15.0 dB  drop_002.ogg  OFFICIAL card pulses on 'real'
+ 54.23 s   -15.0 dB  drop_003.ogg  and on 'crooked'
+ 56.88 s   -20.0 dB  glass_002.ogg  the x-ray fades
+ 59.04 s   -12.0 dB  metalClick.ogg  his hand on the candlestick telephone
+ 61.10 s   -20.0 dB  cloth4.ogg  the hand comes away

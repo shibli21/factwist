@@ -18,11 +18,12 @@ Based on real events. Dialogue is dramatised: the farmer and his line are invent
 
 Sources: Wikipedia, "Chicago Sanitary and Ship Canal" and "Chicago River"; Linda Hall Library, "A Reversal of the Chicago River"; Missouri v. Illinois, 200 U.S. 496 (1906), Cornell LII; WBEZ, "Drought could lead Chicago River to reverse course (again)".
 
+Voice: ElevenLabs (elevenlabs.io)
 Music: "Decisions" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
 
-#shorts #truestory #engineering
+#shorts #history #engineering #chicago #truestory
 
 ## Tags
 
@@ -37,8 +38,8 @@ the city that made its river run backwards, chicago river reversal, chicago rive
 
 - Audience: not made for kids. Altered content: no (stylised animation of real events).
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
-- Visibility: not uploaded. Posting slots: 11:00 PM or 3:00 AM Bangladesh time.
-- Pinned comment: source link https://www.lindahall.org/experience/digital-exhibitions/centuries-of-civil-engineering/02-water-supply/a-reversal-of-the-chicago-river/ (the 1871 attempt, the 1885 storm, the canal cut through rock, the gates opened in January 1900).
+- Visibility: **public**, published 2026-12-09 on the user's request: https://youtube.com/shorts/Q-cn27fjJ3M (video id Q-cn27fjJ3M). Thumbnail and captions uploaded; in the playlist "True Stories With a Twist | Animated History Shorts". Uploaded with 9 of the tags above plus the channel's default tags.
+- Pinned comment: source link https://www.lindahall.org/experience/digital-exhibitions/centuries-of-civil-engineering/02-water-supply/a-reversal-of-the-chicago-river/ (the 1871 attempt, the 1885 storm, the canal cut through rock, the gates opened in January 1900). Posted and pinned 2026-12-09.
 
 ## Known faults (checked on stills, two sheets of the final file at one frame every 2 s, a 3 s motion strip of the gate men and of the farmer pulled from the final, and the loop check; nobody has watched it in motion at full length or listened to it)
 

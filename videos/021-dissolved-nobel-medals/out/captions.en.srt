@@ -1,111 +1,119 @@
 1
-00:00:00,000 --> 00:00:04,110
-As German troops entered Copenhagen, a chemist put two Nobel medals in acid.
+00:00:00,000 --> 00:00:02,490
+A chemist dropped two Nobel Prize medals into acid.
 
 2
-00:00:04,300 --> 00:00:05,710
-You see, it was April 1940.
+00:00:02,680 --> 00:00:03,390
+On purpose.
 
 3
-00:00:05,900 --> 00:00:10,290
-Two German physicists, Max von Laue and James Franck, had left their medals at Niels Bohr's institute.
+00:00:03,560 --> 00:00:06,230
+Outside his window, German troops were marching into Copenhagen.
 
 4
-00:00:10,440 --> 00:00:13,316
-Sending gold out of Nazi Germany was a serious offence.
+00:00:06,580 --> 00:00:07,770
+It was April 1940.
 
 5
-00:00:13,066 --> 00:00:15,270
-Laue's name was engraved on his medal.
+00:00:08,240 --> 00:00:12,150
+The medals belonged to two German physicists, Max von Laue and James Franck.
 
 6
-00:00:15,220 --> 00:00:17,450
-The chemist, George de Hevesy, wanted to bury it.
+00:00:11,900 --> 00:00:14,290
+They had left them with Niels Bohr, to keep them from the Nazis.
 
 7
-00:00:17,200 --> 00:00:18,830
-Bohr worried it might be dug up.
+00:00:14,600 --> 00:00:16,990
+Taking gold out of Germany was a serious crime.
 
 8
-00:00:18,800 --> 00:00:20,610
-So Hevesy turned to the acid.
+00:00:17,120 --> 00:00:18,970
+And Laue's name was engraved right on his.
 
 9
-00:00:20,700 --> 00:00:22,570
-A colleague watches from the other end of the bench.
+00:00:19,200 --> 00:00:21,690
+The chemist, George de Hevesy, wanted to bury it.
 
 10
-00:00:22,740 --> 00:00:23,450
-Gold in acid?
+00:00:21,720 --> 00:00:22,610
+Bohr said no.
 
 11
-00:00:23,480 --> 00:00:24,710
-You'll be there all day.
+00:00:22,760 --> 00:00:23,590
+It could be dug up.
 
 12
-00:00:24,660 --> 00:00:26,170
-And for a while, he looks right.
+00:00:23,720 --> 00:00:25,370
+So Hevesy reached for the acid.
 
 13
-00:00:26,340 --> 00:00:27,550
-Gold is stubborn stuff.
+00:00:25,480 --> 00:00:26,290
+A colleague laughed.
 
 14
-00:00:27,580 --> 00:00:29,810
-Outside, German troops were marching through Copenhagen.
+00:00:26,040 --> 00:00:27,410
+"Gold in acid?
 
 15
-00:00:29,560 --> 00:00:32,610
-Inside, both medals slowly faded from view.
+00:00:27,620 --> 00:00:31,570
+You'll be there all day." But this was aqua regia, the acid that eats gold.
 
 16
-00:00:32,620 --> 00:00:33,670
-The colleague leaned closer.
+00:00:31,720 --> 00:00:33,650
+Slowly, both medals faded away.
 
 17
-00:00:33,740 --> 00:00:35,150
-There was only liquid in the flask.
+00:00:33,940 --> 00:00:35,270
+Only an orange liquid was left.
 
 18
-00:00:35,380 --> 00:00:37,630
-And that was all there was to see when the work was done.
+00:00:35,020 --> 00:00:37,650
+Hevesy put the jar on a shelf, among the other bottles.
 
 19
-00:00:37,780 --> 00:00:39,730
-The occupiers later searched the institute.
+00:00:37,860 --> 00:00:40,470
+In 1943, German troops took over the institute.
 
 20
-00:00:39,780 --> 00:00:42,590
-The gold stayed right there, in solution, through the war.
+00:00:40,760 --> 00:00:41,710
+They searched it carefully.
 
 21
-00:00:42,580 --> 00:00:43,530
-Here is the trick.
+00:00:42,100 --> 00:00:42,910
+They found nothing.
 
 22
-00:00:43,280 --> 00:00:48,190
-Aqua regia can pull gold atoms away from the solid surface and hold the gold in the liquid.
+00:00:43,060 --> 00:00:44,330
+Because the gold never left.
 
 23
-00:00:48,360 --> 00:00:50,710
-The shape is gone, but the gold is still there.
+00:00:44,540 --> 00:00:47,730
+It was right there in the jar, broken into atoms too small to see.
 
 24
-00:00:50,740 --> 00:00:52,170
-After the war, the gold was recovered.
+00:00:47,780 --> 00:00:49,430
+After the war, Hevesy came back.
 
 25
-00:00:52,340 --> 00:00:54,430
-The Nobel Foundation had the medals struck again.
+00:00:49,540 --> 00:00:50,770
+The jar was still on the shelf.
 
 26
-00:00:54,180 --> 00:00:55,930
-Franck received his in 1952.
+00:00:51,000 --> 00:00:52,570
+He pulled the gold back out of the acid.
 
 27
-00:00:56,280 --> 00:00:56,710
-New medal.
+00:00:52,740 --> 00:00:54,850
+The Nobel Foundation struck both medals again.
 
 28
-00:00:56,720 --> 00:00:57,310
+00:00:54,600 --> 00:00:57,070
+In 1952, Franck got his back.
+
+29
+00:00:57,240 --> 00:00:57,770
+New medal.
+
+30
+00:00:57,920 --> 00:00:58,490
 Same gold.

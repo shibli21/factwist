@@ -9,8 +9,14 @@
 //   fov: n | [n0, n1, ...],         vertical field of view, keyed along the flight
 //   focusOn: [x,y,z] | focus: n | [..],   what stays sharp; K = blur strength (n or keyed); band = sharp zone (1/m)
 //   mood, shadow, hazeD              the light (env.js MOOD), the shadow box size and the haze
-//   in: 'cut' | 'dissolve' | 'whip' | 'flash' | 'push',   how the picture arrives at this shot; dir = +1 / -1 whip
-//                                   direction; w = the dissolve's length (s, default 0.3), centred on `from`
+//   in: 'cut' | 'dissolve' | 'whip' | 'flash' | 'push' | 'fly',   how the picture arrives at this shot; dir = +1 / -1
+//                                   whip direction; w = the dissolve's length (s, default 0.3), centred on `from`
+//   in: 'fly' (2026-12-06, the Ricks Clips join, research/RicksClips3000/camera-v2.md): the camera travels from where
+//                                   the shot before it ended to this shot's own flight, through the world, fast in the
+//                                   middle and settling as it arrives, with heavy motion blur; over the shot's first `w`
+//                                   seconds (default 0.7). `arc` lifts the path in the middle (metres, default 12% of
+//                                   the distance, 0 = straight). Both shots must be in one world: the same place, or
+//                                   places of a continuous world (makeWorld({ continuous: true })).
 //   adjust(t, pos, look)            optional nudge after the flight is evaluated (e.g. ride along with a walker)
 //   pace: 'push'                    optional, the Ricks Clips camera (measured 2026-11-27, research/RicksClips3000/camera.md):
 //                                   each leg from one point to the next starts with speed and decelerates into its beat,
@@ -29,8 +35,43 @@ export const PROFILE = {
   toy: {
     ease: 'glide', curve: 'catmullrom', clamp: true, fov: 34, focus: 8, K: 60, band: 0.03, shadow: 20,
     whip: { w: 0.2, amp: 0.9, pow: 2 }, flash: { w: 0.16, pow: 1.4 }, push: { w: 0.3, amp: 1.6, pow: 2.2 }, dip: { w: 0.4 }, dissolve: { w: 0.3 },
+    fly: { w: 0.7, arc: 0.12 },
   },
 };
+
+// The fly's time curve: 0..1 over the window, quick to reach speed, then a long settle (Ricks Clips: the world streaks
+// past, then the camera eases onto its subject). Its slope peaks near x = 0.3.
+// Speed rises linearly to its peak at x = a, then falls as (1 - s)^2 to zero at x = 1.
+const FA = 0.3, FV = 1 / (FA / 2 + (1 - FA) / 3);
+export const flyEase = (x) => {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  if (x < FA) return (FV * x * x) / (2 * FA);
+  const s = (x - FA) / (1 - FA);
+  return (FV * FA) / 2 + ((FV * (1 - FA)) / 3) * (1 - (1 - s) ** 3);
+};
+// the fly's speed (0..1 of its peak) at x, for the motion blur
+export const flySpeed = (x) => (x <= 0 || x >= 1 ? 0 : x < FA ? x / FA : (1 - (x - FA) / (1 - FA)) ** 2);
+
+// Camera paths for multi-beat takes (2026-12-06). Each returns points for a shot's `pos` (and `look`), to be given a
+// `T` time per point on its beat word.
+//   orbit([cx, cy, cz], { r, y, from, to, n, lookY }): an arc round a point at radius r and height y, from angle `from`
+//     to `to` (degrees; 0 = on the +z side, 90 = on the +x side), n points; look stays on the centre (at lookY).
+//   crane(pos, look, { rise, n }): the same aim, the camera rising (or falling, rise < 0) by `rise` metres.
+export function orbit(c, { r, y, from, to, n = 4, lookY = c[1] }) {
+  const pos = [], look = [];
+  for (let i = 0; i < n; i++) {
+    const a = ((from + ((to - from) * i) / (n - 1)) * Math.PI) / 180;
+    pos.push([c[0] + r * Math.sin(a), y, c[2] + r * Math.cos(a)]);
+    look.push([c[0], lookY, c[2]]);
+  }
+  return { pos, look };
+}
+export function crane(p, l, { rise, n = 3 }) {
+  const pos = [], look = [];
+  for (let i = 0; i < n; i++) { pos.push([p[0], p[1] + (rise * i) / (n - 1), p[2]]); look.push([...l]); }
+  return { pos, look };
+}
 
 // Monotone cubic time warp through beat times T -> 0..1.
 export function warp(T, t, ease = 'glide') {
@@ -91,7 +132,10 @@ export function loopBack(open, from, to, { lead = 0.5, name } = {}) {
 
 const _Y = new THREE.Vector3(0, 1, 0);
 
-export function makeFlight(shots, { look = 'toy', joins = [] } = {}) {
+const _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion(), _Z = new THREE.Vector3(0, 0, -1);
+
+// canFly(a, b): whether shot b may fly in from shot a (one world); makeWorld supplies it
+export function makeFlight(shots, { look = 'toy', joins = [], canFly = (a, b) => a.place === b.place } = {}) {
   const P = PROFILE[look];
   if (!P) throw new Error(`Unknown look "${look}"`);
   shots = [...shots].sort((a, b) => a.from - b.from);
@@ -106,7 +150,15 @@ export function makeFlight(shots, { look = 'toy', joins = [] } = {}) {
   }
   // every join: the shots' own `in`, then the extra ones
   const all = [];
-  shots.forEach((s, i) => { if (i > 0 && s.in && s.in !== 'cut') all.push({ at: s.from, type: s.in, dir: s.dir, w: s.w }); });
+  shots.forEach((s, i) => {
+    if (s.in === 'fly') {
+      if (i === 0) throw new Error(`Shot "${s.name}" flies in, but it is the first shot`);
+      if (!canFly(shots[i - 1], s)) throw new Error(`Shot "${s.name}" flies in from "${shots[i - 1].name}", which is not in the same world (use one place, or makeWorld({ continuous: true }))`);
+      s.flyW = Math.min(s.w ?? P.fly.w, s.to - s.from);
+      return;
+    }
+    if (i > 0 && s.in && s.in !== 'cut') all.push({ at: s.from, type: s.in, dir: s.dir, w: s.w });
+  });
   all.push(...joins);
   for (const j of all) if (!P[j.type]) throw new Error(`Unknown join type "${j.type}"`);
   // dissolves: the shot that leaves and the one that arrives, and the window round the join
@@ -131,14 +183,39 @@ export function makeFlight(shots, { look = 'toy', joins = [] } = {}) {
   }
 
   // force: draw shot `force` at time t (a dissolve draws both of its shots); its flight holds its end poses outside it
-  function cameraAt(t, force = null) {
-    const i = force ?? shotIndex(t), s = shots[i];
+  // a shot's own flight at t, without any join
+  function base(i, t) {
+    const s = shots[i];
     const tc = P.clamp ? Math.min(Math.max(t, s.from), s.to) : t;
     const dr = s.drift ?? 0.15;
     const u = s.pace === 'push' ? (1 - dr) * warpPush(s.T, tc) + dr * warp(s.T, tc, P.ease) : warp(s.T, tc, P.ease);
     const pos = s.posC.getPoint(u), look = s.lookC.getPoint(u);
     if (s.adjust) s.adjust(t, pos, look);
-    let focus = s.focusV ? pos.distanceTo(s.focusV) : keyed(s.focus ?? P.focus, u);
+    const focus = s.focusV ? pos.distanceTo(s.focusV) : keyed(s.focus ?? P.focus, u);
+    return { u, pos, look, focus, fov: keyed(s.fov ?? P.fov, u) };
+  }
+
+  function cameraAt(t, force = null) {
+    const i = force ?? shotIndex(t), s = shots[i];
+    let { u, pos, look, focus, fov } = base(i, t);
+    let fly = 0;
+    if (s.flyW && t < s.from + s.flyW) {
+      // the fly: from the pose the shot before ended on, through the world, onto this shot's own (moving) flight
+      const x = Math.max(0, (t - s.from) / s.flyW), e = flyEase(x);
+      const a = base(i - 1, s.from);
+      const dist = a.pos.distanceTo(pos), lift = s.arc ?? P.fly.arc * dist;
+      const da = a.look.clone().sub(a.pos), db = look.clone().sub(pos);
+      _qa.setFromUnitVectors(_Z, da.clone().normalize());
+      _qb.setFromUnitVectors(_Z, db.clone().normalize());
+      _qa.slerp(_qb, Math.min(1, e * 1.15)); // the aim turns a little ahead of the travel, as a pilot looks where he goes
+      const d = da.length() + (db.length() - da.length()) * e;
+      pos = a.pos.clone().lerp(pos, e);
+      pos.y += lift * Math.sin(Math.PI * e);
+      look = pos.clone().add(_Z.clone().applyQuaternion(_qa).multiplyScalar(d));
+      fov = a.fov + (fov - a.fov) * e;
+      focus = a.focus + (focus - a.focus) * e;
+      fly = flySpeed(x);
+    }
     let whip = 0, whipDir = 1, flash = 0, zoomBlur = 0, dip = 0;
     for (const j of all) {
       const st = P[j.type], w = j.w ?? st.w, dt = t - j.at;
@@ -161,9 +238,9 @@ export function makeFlight(shots, { look = 'toy', joins = [] } = {}) {
     }
     return {
       path: s, shot: i, name: s.name, u, pos, look,
-      fov: keyed(s.fov ?? P.fov, u), focus, K: keyed(s.K ?? P.K, u), band: s.band ?? P.band,
+      fov, focus, K: keyed(s.K ?? P.K, u), band: s.band ?? P.band,
       mood: s.mood, shadow: s.shadow ?? P.shadow, hazeD: s.hazeD,
-      whip, whipDir, flash, zoomBlur, dip,
+      whip, whipDir, flash, zoomBlur, dip, fly,
     };
   }
   return { cameraAt, shotIndex, blendAt, shots };

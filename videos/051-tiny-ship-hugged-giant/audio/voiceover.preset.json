@@ -1,13 +1,13 @@
 {
-  "name": "el_bright",
+  "name": "el_bright_breath",
   "preset": {
-    "role": "channel default since 2026-12-03 (the user: 'use elevenlabs for all voice from now on'; they had picked this voice for 041 and 034). ElevenLabs Voice Design from a written description of the Ricks Clips sound (no cloning), saved as 'Factwist Storyteller Bright' in the paid account. 041 sample: 220 wpm, 211 Hz median, 252 Hz spread (Ricks Clips 186-205 Hz)",
+    "role": "channel default since 2026-12-05: the Bright voice (Ex4Kn9ci7BFQoMq1Chgk, paid account) with 0.3 s breaths kept at sentence ends, as the Ricks Clips narrator does (research/RicksClips3000/top5.md section 5; the user's choice, 2026-12-05). el_bright (0.06 s pauses) stays for rebuilding 2026-12-03 to 12-04 takes.",
     "voice": "Ex4Kn9ci7BFQoMq1Chgk",
     "provider": "elevenlabs",
     "model": "eleven_v4",
     "max_wpm": 222,
     "tighten": {
-      "keep": 0.06,
+      "keep": 0.3,
       "db": -42,
       "edge": 0.02
     }

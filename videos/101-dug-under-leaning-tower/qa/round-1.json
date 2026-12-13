@@ -1,0 +1,290 @@
+{
+  "video": "101-dug-under-leaning-tower",
+  "round": 1,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 114,
+  "attempt": 1,
+  "audio_notes": "Lively, clear narration matches exact script with strong character voice at 28.5 s. Suspense music bed stays audible under voice and fades at end. SFX fit most beats (gate, lead thud, nitrogen hiss, rumble, drills, whip) but sawing SFX is missing at 43-44.5 s.",
+  "flights": [
+    {
+      "enhancements": [
+        "Add a dirt mound and flying clods of soil as the worker digs with a shovel at 2.0-2.9 s.",
+        "Add a small wooden warning sign reading 'KEEP OUT' near the foreground path."
+      ],
+      "flight": "hook",
+      "note": "Strong opening wide of the tower, but the fast swing at 1.5 s lands on an idle worker half-clipped at the left edge at 2.5 s instead of digging.",
+      "scene_prompt": "Start at 0.00 s on a low-angle wide shot of the Leaning Tower of Pisa leaning right against a clear blue sky, green piazza grass and terracotta roofs behind, with the orange drill rig and a worker holding a shovel at its north foot. From 0.00 to 1.40 s ('He saved the Leaning Tower of Pisa'), push smoothly in and crane down toward the north base. From 1.40 to 2.97 s ('by digging under it.'), land centered on the worker at 40% frame height beside a dirt mound and blue bucket, actively scooping soil with a shovel (add shovel-scrape SFX at 2.1 s), keeping the entire worker inside the middle third of the frame above the 69% caption zone.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a heavy padlock and chain snapping onto the gate bars at 6.0 s with a metallic clink.",
+        "Add a small queue sign or velvet rope posts behind the gate to show closed tourist access."
+      ],
+      "flight": "closed",
+      "note": "Gate closing and TORRE CHIUSA / CLOSED sign read well, but the guard enters clipped at the bottom at 4.5 s and captions cover his chin/face at 5.0-5.5 s.",
+      "scene_prompt": "Start at 2.97 s ('In 1990,') high on the upper colonnades of the leaning tower in bright daylight, craning down smoothly past the arches ('the tower leaned so far'). By 4.80 s ('that Italy shut'), frame the guard in full body at 40% frame height in the upper-middle half of the frame (feet well above the 69% caption zone) beside the open green iron gate. At 5.80-6.50 s ('its doors.'), the guard pulls the gate shut with a metallic clang and padlocks it, revealing the red-and-white 'TORRE CHIUSA / CLOSED' sign clearly beside him, unobstructed by captions.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Stamp '600 TONNES' on the side of the stacked lead ingots so the number lives in the world.",
+        "Add a subtle dust puff when the crane lowers the top lead pallet onto the stack at 8.8 s."
+      ],
+      "flight": "lead",
+      "note": "Clean push over the fence past the crane lowering lead blocks onto the high side, landing crisply on the LEAN gauge barely twitching on 'It barely moved.'",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add thick white cryogenic mist billowing around the base of the N2 tank and across the grass.",
+        "Add a subtle creaking ice sound effect as the frost spreads across the ground."
+      ],
+      "flight": "frost",
+      "note": "Liquid nitrogen tank is clear, but the ground stays plain green grass with no frost or pipes, and 13.0-14.9 s cranes up an empty tower wall.",
+      "scene_prompt": "Start at 11.69 s ('So they froze') low on the blue-and-white 'N2 LIQUID NITROGEN' tank with frosted silver pipes snaking out of its base along the tower's north foundation. As the camera glides along the frosted pipes from 12.2 to 13.8 s ('the ground with liquid nitrogen,'), white cryogenic mist billows out and a pale-blue ice crust spreads across the soil around metal anchor bolts driven into the ground (hiss SFX). From 13.8 to 15.10 s ('to bolt it down.'), tilt up just enough to show the bolted base anchored against the lower tower arches rather than empty upper wall.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Make the tower visibly lurch a couple of degrees right with dust falling from its base at 17.5 s.",
+        "Add a flashing amber warning beacon on the fence post beside the LEAN gauge."
+      ],
+      "flight": "night",
+      "note": "Camera whips right past empty grass to a very dark LEAN gauge without showing the tower lurch, then whips back left; Black September sign spoils the next beat early.",
+      "scene_prompt": "Start at 15.10 s ('But one night in September 1995,') in deep violet night with warm work-lights illuminating two wide-eyed workers at a field table in the foreground and the Leaning Tower towering behind them (remove the Black September sign from this shot). From 16.5 to 18.8 s ('the tower leaned even further.'), push past the workers toward a well-lit LEAN gauge mounted in front of the tower base so both the tower visibly lurching right (deep stone-groan SFX) and the gauge needle snapping deeper into red DANGER are clearly visible in one forward move, while the workers throw their hands up in alarm.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a spotlight or streetlamp cone hitting the signboard so it pops against the night sky.",
+        "Include a calendar page reading 'SEP 1995' pinned to the corner of the board."
+      ],
+      "flight": "black",
+      "note": "Signboard has dark grey text on a dark grey background in a night shot, making 'BLACK SEPTEMBER' very low contrast and hard to read.",
+      "scene_prompt": "At 19.23-20.94 s ('They called it Black September.'), dissolve on the push-in to a brightly lit cream-and-black signboard under a warm work-lamp cone: bold black sans-serif text 'BLACK SEPTEMBER' with '1995' below it (no exclamation marks), framed cleanly in the upper-middle third above the 69% caption zone, with the dark leaning silhouette of the tower out of focus behind it.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Have John Burland tap a red pencil onto the 'SOIL OUT' arrow on his sketch at 25.8 s.",
+        "Add a subtle paper-rustle and pencil-tap SFX at 25.5 s."
+      ],
+      "flight": "office",
+      "note": "Warm, detailed London office and clear sketch, but captions 'out from' and 'under it.' at 26.5-27.16 s sit directly on top of the 'SOIL OUT' label.",
+      "scene_prompt": "Start at 20.94 s ('Then an engineer from London, John Burland,') on a medium shot of Burland in his warm-lit office (red curtains, green banker's lamp, rotary phone, bookshelves) leaning over his mahogany desk with a pencil in hand. From 23.5 to 27.34 s ('pushed an idea that sounded mad: take soil out from under it.'), push smoothly in onto the architectural sketch angled higher in the upper-middle half of the frame (above 60% screen height) so 'NORTH', 'SOUTH', the red arrow under the north base, and 'SOIL OUT' sit completely above the 69% caption zone while Burland's pencil taps the 'SOIL OUT' arrow.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Have the worker lean slightly forward and raise one hand in disbelief on 'You want to dig...'.",
+        "Add a soft steam puff or cartoon sweat-pop SFX at 28.5 s."
+      ],
+      "flight": "worker",
+      "note": "Great vocal delivery and wide-eyed sweat-drop reaction, though framing is slightly static with excess empty wall above his hat.",
+      "scene_prompt": "Start at 27.34 s ('A worker stared at him.') on a tighter medium close-up of the hard-hat worker inside the office (50% frame height, less empty wall above), leaning slightly forward with wide eyes and a glistening sweat drop. From 28.50 to 30.73 s ('You want to dig under a falling tower?'), push in gently toward his face as he raises his hands in disbelief, keeping his torso and hands above the 69% caption zone.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Show a clump of dark brown soil dropping from the drill auger into the blue bucket at 35.0 s.",
+        "Add a faint spirit-level bubble or plumb line on the tower side that centers as it stands up."
+      ],
+      "flight": "drills",
+      "note": "Worker is blocked by the drill rod at 34.5 s and clipped at 35.0 s, bucket stays empty, and 35.5-36.5 s pans across empty grass and fence.",
+      "scene_prompt": "Start at 30.73 s ('In 1999, thin drills slid in') on the orange 'TOSCAVO' drill rig as thin silver drill rods slide cleanly under the north side of the tower ('under the high side only,'). From 34.0 to 36.3 s ('pulling out a bucket or so at a time.'), pan slightly left to frame the worker and blue bucket cleanly in full view (unobstructed by the drill rod) as soil drops from the auger into the bucket. From 36.3 to 39.05 s ('And slowly, the tower began to stand up.'), skip the empty grass pan and crane directly up the Leaning Tower as it eases upright by a couple of degrees with the LEAN gauge needle ticking back toward green.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a splash of espresso sloshing inside the cup on the wobbling table at 40.0 s.",
+        "Add a handsaw SFX at 43.0-44.2 s synced to the cut."
+      ],
+      "flight": "cafe",
+      "note": "Core payoff is missing: on 'trim the long one' nothing saws or trims the long leg; SHORT tag is blurry/unreadable and stickman is clipped at 44.5 s.",
+      "scene_prompt": "Start at 39.05 s ('Think of a café table with one short leg.') on a clean three-quarter view of the café table on a checkered floor with a stickman seated behind it, a coffee cup, and stacked coasters; put crisp, in-focus yellow tags reading 'SHORT' on the front-right short leg (hovering above the floor) and 'LONG' on the front-left long leg. At 41.5-42.8 s ('You can't make the short leg longer.'), the stickman tries to prop up the short leg and fails as the table wobbles. At 42.8-44.93 s ('But you can trim the long one.'), a small handsaw (with saw-cutting SFX) slices a wooden stub off the bottom of the 'LONG' leg so the stub falls away and the table drops level onto all four legs, keeping the stickman's head fully in frame.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Animate small soil chunks being pulled out through the drill tubes on the north side at 47.0 s.",
+        "Add a soft underground rumble SFX as the north foundation settles down."
+      ],
+      "flight": "section",
+      "note": "Tower base visibly floats above the green ground on its left side (46.5-47.5 s), a blank grey rectangle sits on the grass, and drills disappear without showing the north side lowering.",
+      "scene_prompt": "Start at 44.93 s ('The soft south side had sunk,') on the underground cross-section showing the tower's concrete foundation firmly embedded in the ground (no air gap) with the right (south) edge sunk into the glowing 'SOFT CLAY' layer, centered above the caption zone. From 46.5 to 48.76 s ('so Burland lowered the north side to meet it.'), keep the drill tubes visibly extracting small soil pockets under the left (north) foundation while the left side of the foundation and tower visibly settle downward to sit level with the south side, removing the stray blank grey rectangle on the grass.",
+      "score": 2
+    },
+    {
+      "enhancements": [
+        "Flip the gate sign from 'CLOSED' to 'OPEN' as the guard swings it wide at 52.0 s.",
+        "Have two excited tourists walk through the open gate at 52.5 s with cheerful crowd murmur SFX."
+      ],
+      "flight": "reopen",
+      "note": "Cranes down plain tower wall for 2.5 s without showing the half-metre comeback, and the gate still reads CLOSED while opening with no tourists.",
+      "scene_prompt": "Start at 48.76 s ('By 2001, the top had come back about half a metre,') near the top of the tower beside a crisp sign or gauge reading '2001: -0.5 M' as the tower's top sits visibly steadied. From 51.0 to 53.23 s ('and the doors opened again.'), crane down to the piazza gate where the guard swings the gate open (flipping the sign from 'CLOSED' to 'OPEN') and two tourists walk cheerfully through toward the tower.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Have the two tourists strike the classic hands-up 'holding up the tower' pose for a photo at 54.0 s.",
+        "Add a camera shutter click SFX at 54.8 s."
+      ],
+      "flight": "still",
+      "note": "Camera is virtually frozen (0.11 m move) for 2.5 s while two tourists stand stiffly facing forward and captions cut across their chests/necks.",
+      "scene_prompt": "Start at 53.23 s ('But they stopped on purpose,') on a slow, continuous push-in past two tourists standing in the lower-right/left foreground posing with hands raised to 'hold up' the still-leaning tower behind them ('with the lean still there.'). Keep the tourists framed slightly higher or to the sides so the 69% caption zone passes cleanly across their lower legs rather than their chests and necks.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a single tumbleweed or fluttering paper blowing past the empty 'NO QUEUE!' ticket booth at 58.0 s.",
+        "Add a faint snoring sound effect for the sleeping clerk at 57.5 s."
+      ],
+      "flight": "straight",
+      "note": "Punchline lands cleanly: fast whip with swish SFX, clear 'TICKETS / NO QUEUE!' booth with sleeping clerk, and dead-straight joke tower with 'THE STRAIGHT TOWER OF PISA' sign.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "lead",
+      "idea": "Stamp '600 TONNES' on the side of the stacked lead ingots so the weight reads directly in the world."
+    },
+    {
+      "flight": "straight",
+      "idea": "Add a faint snoring SFX and a drifting leaf past the empty 'NO QUEUE!' booth for extra comedic timing."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r1-1",
+      "category": "picture",
+      "end_s": 2.97,
+      "fix": "In hook, center the worker at 40% frame height in the middle third at 2.0-2.97 s, give him a shovel next to a dirt mound, and animate him scooping soil on 'by digging under it.' instead of standing idle half-clipped at the left edge.",
+      "flight": "hook",
+      "problem": "The worker at the drill rig stands idle instead of digging and is half-clipped at the left edge of the frame at 2.50 s.",
+      "severity": "medium",
+      "time_s": 2.5
+    },
+    {
+      "id": "r1-2",
+      "category": "captions",
+      "end_s": 5.8,
+      "fix": "In closed, crane down faster so the guard is framed in full body above the 69% caption zone by 4.8 s instead of entering clipped at the bottom at 4.5 s with 'far that' and 'Italy shut' covering his chin and face at 5.0-5.5 s.",
+      "flight": "closed",
+      "problem": "The guard enters clipped at the bottom edge at 4.5 s and captions cover his chin and face at 5.0-5.5 s.",
+      "severity": "medium",
+      "time_s": 5
+    },
+    {
+      "id": "r1-3",
+      "category": "story",
+      "end_s": 14.9,
+      "fix": "In frost, add frosted pipes running from the N2 tank, white cryogenic mist, and a pale-blue ice crust spreading across the grass and anchor bolts from 12.0 to 13.8 s, and end the crane at the bolted base rather than craning up empty tower wall until 14.9 s.",
+      "flight": "frost",
+      "problem": "Ground freezing is not shown (no frost, ice, pipes, or mist on the green grass) and 13.0-14.9 s cranes up empty tower wall.",
+      "severity": "medium",
+      "time_s": 12
+    },
+    {
+      "id": "r1-4",
+      "category": "camera",
+      "end_s": 19,
+      "fix": "In night, remove the 'BLACK SEPTEMBER 1995 !!!' sign, brighten the LEAN gauge lighting, and push forward past the workers toward both the lurching tower and the gauge in one move instead of whipping right to a dark gauge and back left.",
+      "flight": "night",
+      "problem": "Camera whips right past empty grass to a very dark LEAN gauge without showing the tower lurch and whips back left, while the Black September sign already appears behind the workers.",
+      "severity": "medium",
+      "time_s": 16.5
+    },
+    {
+      "id": "r1-5",
+      "category": "picture",
+      "end_s": 20.9,
+      "fix": "In black, light the signboard with a warm work-lamp and use high-contrast black text on a cream board reading 'BLACK SEPTEMBER / 1995' (without '!!!').",
+      "flight": "black",
+      "problem": "The 'BLACK SEPTEMBER 1995 !!!' signboard has dark text on a dark grey board in a night scene, making it low-contrast and hard to read.",
+      "severity": "medium",
+      "time_s": 19.5
+    },
+    {
+      "id": "r1-6",
+      "category": "captions",
+      "end_s": 27.3,
+      "fix": "In office, angle the camera slightly lower at 25.5-27.3 s so the sketch and its 'SOIL OUT' label sit in the upper-middle half of the frame above the 69% caption zone.",
+      "flight": "office",
+      "problem": "Captions 'out from' and 'under it.' at 26.5-27.16 s sit directly over the 'SOIL OUT' label on Burland's desk sketch.",
+      "severity": "medium",
+      "time_s": 26.5
+    },
+    {
+      "id": "r1-7",
+      "category": "picture",
+      "end_s": 36.5,
+      "fix": "In drills, move the camera slightly further back/left at 34.0-35.5 s so the worker and blue bucket are cleanly framed unobstructed by the drill rod, animate soil dropping into the bucket, and cut the empty grass/fence pan at 35.5-36.5 s to crane directly up the tower.",
+      "flight": "drills",
+      "problem": "Worker's face is blocked by the drill rod at 34.5 s and clipped at 35.0 s, the bucket stays empty, and 35.5-36.5 s pans across empty grass and fence.",
+      "severity": "medium",
+      "time_s": 34.5
+    },
+    {
+      "id": "r1-8",
+      "category": "story",
+      "end_s": 44.8,
+      "fix": "In cafe, add a handsaw cutting a stub off the bottom of the 'LONG' table leg from 42.8 to 44.3 s with a sawing SFX so the table drops level.",
+      "flight": "cafe",
+      "problem": "On 'But you can trim the long one' (42.8-44.8 s), nothing saws or trims the long table leg and there is no sawing sound.",
+      "severity": "high",
+      "time_s": 43
+    },
+    {
+      "id": "r1-9",
+      "category": "labels",
+      "end_s": 44.6,
+      "fix": "In cafe, keep the 'SHORT' and 'LONG' tags crisp and in focus on their respective front table legs, and keep the stickman's head inside the left frame edge at 44.5 s.",
+      "flight": "cafe",
+      "problem": "The 'SHORT' leg tag is out of focus in the foreground, the 'LONG' tag sits on the stickman's lap instead of the leg, and the stickman's face is clipped on the left at 44.5 s.",
+      "severity": "medium",
+      "time_s": 41.5
+    },
+    {
+      "id": "r1-10",
+      "category": "picture",
+      "end_s": 48,
+      "fix": "In section, seat the tower foundation firmly into the ground with no air gap on the left side (46.5-47.5 s), remove the stray blank grey rectangle on the grass, and keep the drills extracting soil until the left side visibly lowers to level with the south side.",
+      "flight": "section",
+      "problem": "The tower's left base visibly floats in mid-air above the green ground at 46.5-47.5 s, a blank grey rectangle sits on the grass, and the north side lowering is unclear.",
+      "severity": "high",
+      "time_s": 46.5
+    },
+    {
+      "id": "r1-11",
+      "category": "story",
+      "end_s": 53,
+      "fix": "In reopen, add a '2001: -0.5 M' marker near the tower top at 49.0-51.0 s, flip the gate sign from 'CLOSED' to 'OPEN' when it swings open at 52.0 s, and have two tourists walk through.",
+      "flight": "reopen",
+      "problem": "Cranes down plain tower wall for 2.5 s with no visual indicator of the half-metre comeback, and the gate still reads 'CLOSED' as it opens with no tourists entering.",
+      "severity": "medium",
+      "time_s": 49
+    },
+    {
+      "id": "r1-12",
+      "category": "camera",
+      "end_s": 55.8,
+      "fix": "In still, add a continuous slow push-in from 53.23 to 55.88 s, frame the tourists lower/wider so captions cross their legs instead of their chests/necks, and pose them holding up the tower.",
+      "flight": "still",
+      "problem": "Camera is nearly frozen (0.11 m move) for 2.5 s while two tourists stand stiffly and captions cut across their chests and necks.",
+      "severity": "medium",
+      "time_s": 53.5
+    }
+  ],
+  "previous": [],
+  "proof": {
+    "first_sentence_heard": "He saved the Leaning Tower of Pisa by digging under it.",
+    "last_sentence_heard": "Nobody buys a ticket to the Straight Tower of Pisa.",
+    "sheet1_top_left_tile": "00:00:00.000 hook: Low-angle wide shot of the Leaning Tower of Pisa leaning right against a clear blue sky, green piazza grass and terracotta roofs below, a fenced Lean gauge at the base, and caption 'He saved' at ~69% down."
+  },
+  "summary": "Strong narration, music, and punchline, but two high visual/story gaps—missing leg-trimming action in cafe (43 s) and floating tower base in section (46.5 s)—plus several medium framing, caption, and staging faults.",
+  "verdict": "fix"
+}

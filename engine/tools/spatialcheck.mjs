@@ -53,6 +53,8 @@ const scene = await loadScene(id);
 let found = 0;
 try {
   const THREE = await import('three');
+  const { useFastRays, intersectVisible } = await import('./fastray.mjs');
+  useFastRays(THREE); // (bounding-volume trees on big meshes, and rays that skip hidden objects: the same hits, 2026-12-06)
   const { makeContact } = await import('../src/kit/actor/contact.js');
   const v = scene.v;
   const w = v.buildWorld();
@@ -72,8 +74,8 @@ try {
     return true;
   };
   const firstHit = (root, origin, dir, far, skip) => {
-    ray.set(origin, dir); ray.near = 0; ray.far = far;
-    const hits = ray.intersectObject(root, true);
+    ray.set(origin, dir); ray.near = 0; ray.far = far; ray.firstHitOnly = true; // (the filters below judge whole objects, so each mesh's nearest hit is enough)
+    const hits = intersectVisible(ray, root); // (every filter here keeps only visible objects)
     return hits.find((h) => solid(h.object) && !skip(h.object));
   };
   const under = (o, root) => { for (let p = o; p; p = p.parent) if (p === root) return true; return false; };
@@ -90,8 +92,8 @@ try {
     const ctr = b.getCenter(new THREE.Vector3()), half = b.getSize(new THREE.Vector3()).multiplyScalar(0.5);
     return SIDES.some((d) => {
       const reach = Math.abs(d.x) * half.x + Math.abs(d.y) * half.y + Math.abs(d.z) * half.z + 0.06;
-      ray.set(ctr, d); ray.near = 0; ray.far = reach;
-      return ray.intersectObject(w.g, true).some((h) => (h.object.isMesh || h.object.isInstancedMesh) && visibleUp(h.object) && (h.object.renderOrder ?? 0) < 50 && !h.object.userData?.hull && !(h.object.material?.transparent && (h.object.material.opacity ?? 1) < 0.25) && !under(h.object, p) && !skip(h.object)); // (glass holds a slip; a faint light beam holds nothing)
+      ray.set(ctr, d); ray.near = 0; ray.far = reach; ray.firstHitOnly = true;
+      return intersectVisible(ray, w.g).some((h) => (h.object.isMesh || h.object.isInstancedMesh) && visibleUp(h.object) && (h.object.renderOrder ?? 0) < 50 && !h.object.userData?.hull && !(h.object.material?.transparent && (h.object.material.opacity ?? 1) < 0.25) && !under(h.object, p) && !skip(h.object)); // (glass holds a slip; a faint light beam holds nothing)
     });
   };
 
@@ -292,8 +294,8 @@ try {
       // what is left is something the animation moves into another surface's plane)
       for (const z of findCoplanar(place.g)) report(`zfight:${z.a.uuid}:${z.b.uuid}`, `ZFIGHT  shot ${si} t=${tt}  two flat surfaces in one plane overlap (${(z.size[0] * 100).toFixed(0)} x ${(z.size[1] * 100).toFixed(0)} cm) at ${fmt(z.at.clone().sub(o).toArray())}: they will flicker; move one 1-3 mm in front`);
 
-      ray.set(c.pos, new THREE.Vector3(0.01, 1, 0.013).normalize()); ray.near = 0; ray.far = 0.6;
-      const inside = ray.intersectObject(place.g, true).find((h) => solid(h.object) && h.face && h.face.normal.clone().transformDirection(h.object.matrixWorld).y > 0.2 && h.object.material.side !== THREE.DoubleSide);
+      ray.set(c.pos, new THREE.Vector3(0.01, 1, 0.013).normalize()); ray.near = 0; ray.far = 0.6; ray.firstHitOnly = false; // (judged face by face: every hit)
+      const inside = intersectVisible(ray, place.g).find((h) => solid(h.object) && h.face && h.face.normal.clone().transformDirection(h.object.matrixWorld).y > 0.2 && h.object.material.side !== THREE.DoubleSide);
       if (inside) report(`inside:${si}:${inside.object.uuid}`, `INSIDE  shot ${si} t=${tt}  the camera is inside geometry at ${fmt([c.pos.x - o.x, c.pos.y - o.y, c.pos.z - o.z])}`);
     }
   });

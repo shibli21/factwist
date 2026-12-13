@@ -1,10 +1,10 @@
-// 019 "The Bank That Came in the Mail": six places, each built in its own file with its own acting, flights and labels.
-// makeWorld puts them far apart, shows only the one on screen and joins their flights into one camera.
-// Nine flights, one per visit (CUT.s1 to s9 in timing.json):
-//   street (hook), valley, office, counter, street (the stacks), road (the crash), street (the front goes up), map, street (the end)
+// 019 v2 "The Bank That Came in the Mail" (Ricks style, the travelling camera): five places, each built in its own file
+// with its own acting and takes. makeWorld puts them far apart, shows only the one on screen and joins the takes into
+// one camera. Fourteen takes (CUT keys in timing.json):
+//   street hook > office > map > office2 > counter > counter clerk (fly) > street piled > road (the one cut) >
+//   road crash (fly) > street coming > map crow (the one flash) > map long (fly) > map postage (fly) > street payoff
 import { makeWorld } from '@kit/stage/world.js';
 import { buildStreet } from './places/street.js';
-import { buildValley } from './places/valley.js';
 import { buildOffice } from './places/office.js';
 import { buildCounter } from './places/counter.js';
 import { buildRoad } from './places/road.js';
@@ -13,11 +13,10 @@ import { buildMap } from './places/map.js';
 export const buildWorld = () => makeWorld({
   look: 'toy',
   places: [
-    buildStreet(),   // flights 1, 5, 7, 9: Main Street, Vernal (the bank, the post office)
-    buildValley(),   // flight 2: Vernal from the air, no railroad
-    buildOffice(),   // flight 3: Coltharp's office: pressed brick, the freight bill, the parcel-post notice
-    buildCounter(),  // flight 4: the post office counter: the first crate on the scale
-    buildRoad(),     // flight 6: the last road: chain, brakes, over, fire
-    buildMap(),      // flight 8: the relief map: as the crow flies, the long way round
+    buildStreet(),   // Main Street, Vernal: the bank, the post office (hook, piled, coming, payoff)
+    buildOffice(),   // Coltharp's office: 1916, the pressed brick, the freight bill and the coins
+    buildCounter(),  // the post office counter: ten to a crate, fifty pounds; the clerk's lines
+    buildRoad(),     // the last road: the chain, the brakes, over, fire; the driver is fine
+    buildMap(),      // the relief map: far from any railroad; the crow line, the long way, 54 and 75
   ],
 });

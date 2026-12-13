@@ -1,147 +1,119 @@
 # QA report: 019-bank-came-in-the-mail
 
-Reviewer: agy gemini-4-hydrogen-medium. 3 review round(s). Written by `engine/tools/qa.mjs report`.
+Reviewer: agy gemini-4-hydrogen-medium. 2 review round(s). Written by `engine/tools/qa.mjs report`.
 
 ## Round 1: fix
 
-Strong narration, audio mix, and opening/ending flights, but s8 has jagged brown terrain artifacts and a missing 54¢ pill, s2 has an unreadable NO RAILROAD pill, s4 blocks the clerk's face, s5 drifts off-subject, and s6 lacks flames and visible driver.
+Strong story, pacing, audio mix, and crash/map sequences; 6 medium visual/staging issues (cropped calendar header, premature coin cards, clipped 'PARCEL POST' card, carrier pop, early steam reset, caption overlap at 0.00 s) need fixing.
 
-Audio: Lively, clear narration matching the exact script with no mispronunciations or clipping. Suspense music stays audible under the voice, builds through the crash and map reveal, and fades cleanly. SFX (bill slap, stamp, chain snap, crash, whip swishes) are well-balanced at -14.4 LUFS.
+Audio: Narration matches exact script at brisk pace with clean diction. Suspense music bed stays audible under voice throughout and fades at end. SFX (chain snap, crash, fire, scale, glints) are well-timed and balanced (-14.3 LUFS).
 
 | id | sev | time | flight | kind | problem | fix |
 |---|---|---|---|---|---|---|
-| r1-1 | high | 41-54.29 s | s8 | picture | Large jagged, pixelated brown patches appear on the relief map terrain south of Vernal and near the left edge throughout the flight. | Raise or remove the sunken/coplanar terrain patch meshes (including the SUNK mesh at 46.27 s) so the relief map surface is smooth and continuous from 41.00 to 54.29 s. |
-| r1-2 | medium | 53.18-54.06 s | s8 | labels | The SENDER PAID 54¢ pill never appears on 'The sender paid fifty-four.' (53.18-54.06 s). | Add the SENDER PAID 54¢ pill anchored near Vernal/the truck at 53.18 s on 'The sender paid fifty-four.' so the 75¢ vs 54¢ contrast reads clearly. |
-| r1-3 | low | 41-47.5 s | s8 | labels | The SALT LAKE CITY town sign on the left (41.00-44.00 s) and MACK, COLO. on the right (46.50-47.50 s) are partially clipped by the frame edges. | Widen the initial map framing slightly or shift the SALT LAKE CITY and MACK, COLO. sign boards 0.4 units inward so both remain fully inside the frame. |
-| r1-4 | medium | 6.5-7.3 s | s2 | labels | The NO RAILROAD pill at 6.50-7.00 s is anchored too far down the road, making it tiny and unreadable. | Anchor the NO RAILROAD pill closer to the camera (or scale it in screen space) at 6.30-7.20 s above the dirt road so it matches the size of 1916 and VERNAL, UTAH. |
-| r1-5 | medium | 16.44-19.5 s | s4 | acting | During the clerk's lines (16.44-19.20 s), the clerk's mouth and lower face are blocked behind the crate on the scale, and Coltharp shows only the back of his head/hat for 4 seconds. | Shift the scale/crate slightly left of the clerk's sightline and turn Coltharp 30 degrees toward the camera in three-quarter profile from 15.00 to 19.50 s so the clerk's face is unobstructed and Coltharp's expression is visible. |
-| r1-6 | medium | 24-24.23 s | s5 | camera | At 24.00 s, the camera drifts far left away from the post office crate stacks, leaving the stacks out of frame and showing an empty street. | Keep s5's camera push centered on the stacked crates and head-shaking clerk through 24.23 s instead of drifting left onto the empty street. |
-| r1-7 | medium | 31.5-34.2 s | s6 | story | On 'and caught fire' (31.50-32.50 s) there is smoke and an orange glow but no visible flames, and the driver has run off-screen before 'The driver was fine' (32.64-33.26 s). | Add visible orange-yellow flame tongues to the overturned truck from 31.50 to 34.50 s, and keep the driver standing visibly in the right third of the frame shrugging on 'The driver was fine' at 32.64 s. |
+| r1-1 | medium | 0-1 s | hook | captions | At 0.00 s, the caption 'He had' overlaps '37' on the foreground '37 TONS BY PARCEL POST' board. | Raise the '37 TONS BY PARCEL POST' board and crate stack slightly so '37 TONS' sits above the 69% caption zone from 0.00 to 1.20 s. |
+| r1-2 | medium | 3.06-3.6 s | office | picture | At the start of office (3.06-3.50 s), the calendar is framed so tightly that 'VERNAL MERCANTILE' is cropped at both edges ('ERNAL MERCANTIL'). | Pull the starting camera position back ~0.4 m at 3.06-3.60 s so the entire 'VERNAL MERCANTILE' header and calendar frame fit inside the screen. |
+| r1-3 | medium | 4.2-5.4 s | office | story | The 'PARCEL POST' and 'FREIGHT' coin-pile comparison cards from office2 are already sitting on Coltharp's desk during office (4.20-5.40 s) before freight vs. mail is introduced. | Hide or remove the 'PARCEL POST' and 'FREIGHT' cards and coin stacks during office (3.06-7.47 s), and show them only in office2 (10.06-14.26 s). |
+| r1-4 | medium | 10.8-12.2 s | office2 | labels | On the desk comparison in office2 (10.80-12.20 s), the left blue card reads 'ARC POS' with 'PARCEL POST' clipped at the edges and obscured by the coin stack. | Shrink the 'PARCEL POST' font size on the blue desk card by ~15% (or widen its margins) and shift the left coin stack slightly back so 'PARCEL POST' reads in full from 10.80 to 12.20 s. |
+| r1-5 | medium | 22.5-23.2 s | piled | picture | The mail carrier placing a crate on the right at 22.50 s vanishes abruptly by 23.00 s without walking off-screen. | Keep the mail carrier walking off-frame to the right from 22.42 to 23.40 s using walkTo instead of despawning him mid-flight. |
+| r1-6 | low | 40.3-40.8 s | crow | captions | At 40.50 s, the caption 'was priced' overlaps the bottom line 'AS THE CROW FLIES' on the standing Parcel Post board. | Tilt the camera slightly lower or raise the standing board 0.15 m at 39.78-40.80 s so 'AS THE CROW FLIES' sits above the 69% caption zone. |
+| r1-7 | medium | 54.3-54.77 s | payoff | acting | The clerk's purple face tint and ear-steam reset abruptly to normal white skin at 54.50 s before the video ends at 54.77 s. | Extend the clerk's purple face tint, tremble, and ear-steam animation through 54.77 s so it holds to the final frame. |
 
-Flight scores: s1 5, s2 3, s3 5, s4 3, s5 3, s6 3, s7 4, s8 2, s9 5
+Flight scores: hook 4, office 3, map 4, office2 4, counter 4, clerk 4, piled 4, road 5, crash 4, coming 5, crow 4, long 5, postage 5, payoff 3
 
-- **s2** (3): Golden-hour aerial push south along the single dirt road out of 1916 Vernal, Utah. Camera starts above the town grid with the red bank on the corner, cottonwoods along irrigation ditches, and irrigated fields; pushes steadily south toward distant flat-topped mesas. Pop pill 1916 at 3.5 s and VERNAL, UTAH at 4.5 s in the lower-middle frame. At 6.3 s, pop a large, screen-readable NO RAILROAD pill directly over the empty dirt road ahead, with a faint dust wisp drifting across the track.
-  - Scale and anchor the NO RAILROAD pill near the camera so it reads clearly over the empty road.
-  - Add a small dust devil or rolling sagebrush crossing the dirt road at 5.5 s to keep the push alive.
-  - Add faint chimney smoke wisps rising from the town roofs in the foreground.
-- **s4** (3): Warm post-office interior push along the counter. Foreground right: Coltharp angled in three-quarter profile so his face and expression stay visible; middle: brass platform scale with the open parcel-post crate slightly left of the clerk's sightline; background: the clerk behind the counter, face fully clear above/right of the crate, eyeing it and speaking 'That's a package. Where do you plan to put the other ones?' (16.4-19.2 s) before pointing to floor stacks by the door. On 19.6 s, Coltharp turns toward the lens, lifts a paper-wrapped brick as 10 BRICKS = 50 LB pops up, and the clerk stamps the crate label on 'crate'.
-  - Keep the clerk's full face unobstructed above or beside the scale crate during his dialogue.
-  - Turn Coltharp into three-quarter profile so we see his expressions instead of the back of his hat.
-  - Add a puff of ink dust and a crisp thud when the clerk stamps the crate on 'crate'.
-- **s5** (3): Street view outside the U.S. Post Office. Camera starts medium-wide on the growing pyramid of parcel-post crates on the boardwalk and pushes gently in as a drayman carries a crate from the left and drops it onto the stack on 'stacked' (23.2 s) while the clerk behind the stack shakes his head. Hold the framing centered on the stacks and clerk through 24.23 s until the cut.
-  - Hold the framing on the stacked crates and head-shaking clerk until the cut at 24.23 s instead of drifting onto an empty street.
-  - Have a second drayman wheel a hand truck of crates in the background porch.
-- **s6** (3): Downhill roadside view looking up the dusty canyon road as the chain-drive U.S. Mail truck climbs toward camera. At 27.5 s, bright sparks burst from the rear sprocket on 'snapped' with CHAIN SNAPS pill. Driver hauls the brake lever, jumps clear to the right roadside at 29.3 s, and stays visible in the right third of the frame. Truck rolls backward, flips onto its side at 31.0 s scattering crates and bricks, and erupts in visible orange-yellow flames and dark smoke on 'caught fire' (31.5-34.5 s). Driver shrugs visibly on 'The driver was fine' as DRIVER UNHURT pops at 33.0 s, followed by MOST BRICKS LOST at 33.5 s.
-  - Add bright stylized orange-and-yellow flame tongues to the overturned truck on 'caught fire'.
-  - Keep the driver visible on the roadside at 30.5-34.5 s so he can shrug on 'The driver was fine'.
-  - Scatter a few more loose red bricks and splintered crate planks around the wreck.
-- **s7** (4): Street push toward the clerk standing in front of the Bank of Vernal, stacks of crates on the left, masons tapping courses of glossy pressed brick onto the rising facade behind him. At 34.5-35.5 s, the mail truck whooshes in and brakes to a visible stop at the far left edge on 'still the crates came'. MORE THAN 37 TONS pops over the stacks at 36.5 s. The clerk glances up at the rising wall, adjusts his glasses, then turns wide-eyed with a sweat drop to face the camera on 'front go up' (39.5-41.0 s).
-  - Have the clerk glance up at the rising wall and adjust his glasses around 37.5 s before his wide-eyed turn to camera at 39.5 s.
-  - Have the mail truck pull up and park visibly at the left edge on 'still the crates came' instead of vanishing immediately.
-- **s8** (2): Dark room with warm overhead lamp on a glossy 3D relief map of eastern Utah and western Colorado, framed wide enough at 41.0 s that SALT LAKE CITY (left) and MACK, COLO. (right) signs sit cleanly inside the frame. Smooth continuous terrain mesh with no sunken or z-fighting brown patches. Slow eastbound push: PRICED BY DISTANCE at 42.5 s; cyan crow line and flapping toy crow to Vernal with ABOUT 125 MILES at 44.0 s; glowing orange rail route through Colorado with smoking toy train and NEARLY 400 MILES at 45.5 s; red truck route from Watson to Vernal at 48.5 s; POST OFFICE PAID 75¢ at 51.0 s, followed by SENDER PAID 54¢ at 53.18 s on 'fifty-four'.
-  - Eliminate the jagged brown sunken/z-fighting terrain patches on the relief map.
-  - Add the missing SENDER PAID 54¢ pill at 53.18 s to contrast with POST OFFICE PAID 75¢.
-  - Keep SALT LAKE CITY and MACK, COLO. town signs fully inside the frame margins.
+- **hook** (4): Vertical 9:16 glossy 3D toy world in bright daylight (sun azimuth 32, elevation 40) on an orange dirt street. Start at 0.00 s framed on William Coltharp (green suit, red tie, brown fedora, walrus moustache) standing left of a waist-high stack of 'PARCEL POST · BANK OF VERNAL' crates with a '37 TONS BY PARCEL POST' chalkboard propped high enough that all text sits above the 69% caption zone. On '37 tons of bricks' (0.50-1.30 s), Coltharp lifts a paper-wrapped brick with a paper-rustle and clink SFX. From 1.30 to 2.84 s, the camera cranes up and pushes toward the 40%-built red pressed-brick Bank of Vernal facade behind him, where two masons on wooden scaffolding both actively lay bricks and trowel mortar. Dissolve at 3.06 s into the office calendar.
+  - Raise the '37 TONS BY PARCEL POST' board and crate stack slightly so '37 TONS' clears the 69% caption zone.
+  - Have the right-hand mason on the scaffold actively trowel mortar or lay a brick instead of standing idle.
+  - Add a subtle paper-rustle and brick-clink SFX when Coltharp lifts the wrapped brick at 0.50 s.
+- **office** (3): Vertical 9:16 interior of Coltharp's 1916 office (teal striped wallpaper, red dado, warm banker's lamp). Start at 3.06 s pulled back ~0.4 m from the wall calendar so the full 'VERNAL MERCANTILE · 1916 MAY' header is uncropped inside the frame. On 'William Coltharp' (4.00 s), swoop down to Coltharp seated at his green-topped desk (with only the 'PRESSED BRICK' sample box, inkwell, telephone, and lamp—no coin comparison cards yet), admiring and tilting a glossy red pressed brick in the warm lamp light. On 'Bank of Vernal' (6.00-7.30 s), pan up-right to the framed 'BANK OF VERNAL · THE NEW FRONT · PRESSED BRICK' drawing on the wall, then dissolve at 7.47 s to the map.
+  - Pull the 3.06-3.60 s opening framing back so 'VERNAL MERCANTILE' is uncropped on both edges.
+  - Remove the 'PARCEL POST' and 'FREIGHT' coin-pile cards from the desk until office2.
+  - Add a warm banker's-lamp glow reflection on the glossy red pressed brick as Coltharp tilts it.
+- **map** (4): Vertical 9:16 glossy relief map on a brass-railed table in a red-walled map room. Start at 7.47 s over the 'VERNAL' sign with tiny brick cubes, then glide smoothly right along the orange dirt road past 'WATSON' to 'END OF TRACK' on 'any railroad' (9.00-9.80 s), with a tiny toy steam locomotive parked at the railhead and the 'COLORADO' sign visible in the upper-right background. Keep 'WATSON' and 'END OF TRACK' uncropped inside the frame, then dissolve at 10.06 s to office2.
+  - Place a tiny toy steam locomotive on the track at 'END OF TRACK' so 'railroad' reads instantly at 9.00 s.
+  - Add subtle drifting cloud shadows over the relief mountains.
+- **office2** (4): Vertical 9:16 interior of Coltharp's office. At 10.06 s, start on a two-shot with the freight agent (purple waistcoat, bowler hat, handlebar moustache) on the right slapping a bill onto the desk with a thud SFX while Coltharp sits left. On 'over twice as much' (10.80-12.20 s), push in to the two coin stacks on the desk: 'PARCEL POST' (short stack, left) and 'FREIGHT' (tall stack, right), with both cards cleanly legible and uncropped above the 69% caption zone. On 'So he mailed the bricks' (12.80-13.92 s), pull/pan to Coltharp holding his rate card and nodding decisively to camera, ending in a fast blur-pan right at 14.00-14.26 s into the post office counter.
+  - Widen card margins or shrink 'PARCEL POST' text 15% and shift the coin stack back so the label reads cleanly without clipping.
+  - Add a coin-clink SFX as the freight agent slams his hand near the tall freight stack.
+- **counter** (4): Vertical 9:16 post office interior (mustard paper, blue dado, warm pendant lights). Fly in at 14.26 s to Coltharp beside the wooden counter placing the 10th paper-wrapped brick into an open crate ('10 BRICKS · 50 LB') on a green platform scale. The dial needle sweeps to the red 50 LB band on 'Fifty pounds' (16.00 s) with a crisp mechanical clunk. As the camera cranes up to the hanging red 'PARCEL POST · LIMIT 50 LBS' sign on 'the most the mail allowed' (17.00-18.50 s), keep Coltharp's head clear of the bottom edge or cleanly exit frame below him, with a glint on the red sign.
+  - Keep Coltharp's head uncropped at the bottom-left edge as the camera cranes up to the 'LIMIT 50 LBS' sign at 16.50-17.20 s.
+  - Add a crisp scale-bell ding when the dial needle hits 50 LB.
+- **clerk** (4): Vertical 9:16 post office counter. At 18.75 s, pan left from the 'LIMIT 50 LBS' sign down to the postal clerk (blue waistcoat, peaked cap, round glasses, red bow tie) behind the brass-grilled counter in front of pigeonholes under 'U.S. POST OFFICE · VERNAL, UTAH'. Pull slightly right at 20.00 s to frame both the clerk and Coltharp (right, facing in). The clerk eyes the crate, frowns, and points toward the door on 'Where's the rest of the bank?' (21.52-22.22 s) while Coltharp gives a calm shrug. Dissolve at 22.42 s to the street.
+  - Have Coltharp react with a subtle shrug or raised eyebrow as the clerk questions him at 21.50-22.22 s.
+  - Add a quiet stamp-thud or paper-rustle in the background before the clerk speaks.
+- **piled** (4): Vertical 9:16 daytime exterior outside the blue 'U.S. POST OFFICE'. At 22.42 s, frame a growing wall of 'PARCEL POST' crates on the boardwalk while the mail carrier sets down a crate on the right and walks steadily off-frame right via walkTo through 23.40 s. Behind the crates, the clerk shakes his head in disbelief, then the camera pans up-right to the 'U.S. POST OFFICE' sign at 24.00-24.90 s before dissolving to the canyon road at 25.14 s.
+  - Keep the mail carrier walking off-frame right on walkTo from 22.42 to 23.40 s instead of vanishing between 22.50 and 23.00 s.
+  - Add a wooden crate-thud SFX as the carrier sets the crate onto the stack.
+- **road** (5): 
+  - Add a subtle dust plume behind the rear tires as the truck climbs the dirt canyon road.
+- **crash** (4): Vertical 9:16 orange sandstone canyon road. At 28.45 s, frame the driver (red overalls, goggled cap) beside the cab yanking the outside hand-brake lever on 'The brakes failed' (28.62-29.24 s), then backing away with wide eyes and an O-mouth as the truck rolls backwards down the slope, flips over onto its side, scatters crates/bricks, and bursts into flames (29.24-32.00 s) with crash and fire SFX. On 'The driver was fine' (32.40 s), the driver tumbles flat on his back in the foreground with spinning stars and a dazed grin, then pan back to the burning wreck on 'Most of the bricks were lost' (33.50-34.48 s). Dissolve at 34.69 s to the street.
+  - Have the driver visibly grab/pull the outside hand-brake lever at 28.50-28.90 s before backing away in shock on 'The brakes failed.'
+  - Add loose bricks bouncing down the dirt slope as the truck overturns.
+- **coming** (5): 
+  - Add subtle hammer-tap SFX in the distance as the masons finish the upper brick courses.
+- **crow** (4): Vertical 9:16 glossy relief map. At 39.78 s (after the white flash), land on the 'PARCEL POST · PRICED BY DISTANCE · AS THE CROW FLIES' standing board positioned high enough that all text sits above the 69% caption zone. At 40.80 s, swoop up and follow the glowing cyan arc over the mountains with the toy crow flying along it, landing on the green '125 MILES' sign with a glint at 42.00-43.32 s, then blur-pan right at 43.57 s.
+  - Adjust the initial camera tilt slightly so 'AS THE CROW FLIES' sits above the 69% caption zone at 40.30-40.80 s.
+  - Add a gentle wing-flap/whoosh as the toy crow flies along the cyan arc.
+- **long** (5): 
+  - Add a faint train whistle as the path passes the toy train at 'END OF TRACK'.
+- **postage** (5): 
+  - Add a subtle stamp-thud SFX when the '54¢' crate appears at 48.00 s.
+- **payoff** (3): Vertical 9:16 daytime street in front of the completed 'BANK OF VERNAL · 1916' brick facade decked in red-white-and-blue bunting. Start at 52.30 s on a close-up of the clerk sweating and gritting his teeth on 'The Post Office had paid', then pull back smoothly from 53.20 to 54.77 s to frame the full bank facade with the clerk on the left turning purple, trembling, and shooting steam from both ears continuously through the final frame (54.77 s), while Coltharp stands on the right with hands on hips nodding smugly.
+  - Hold the clerk's purple face tint, tremble, and ear-steam jets all the way through 54.77 s instead of resetting at 54.50 s.
+  - Add a subtle kettle-whistle hiss SFX for the ear-steam at 53.50-54.77 s.
 
 ### Fixes after round 1
 
-r1-1: the brown stepped patches were the table's wood top z-fighting through the plains (relief clamped to the table height); relief now floors at 0.06 above it. Terrain also no longer casts.
-r1-4: NO RAILROAD pill anchored at z 38 (near the camera's path) and enlarged to 0.085.
-r1-5: Coltharp turned to three-quarter (yaw -0.55), clerk moved left of the scale (x 0.3) and the camera to x 1.0, so his face clears the crate.
-r1-6: flight 5 camera x held (PO_X + 5.0 to 4.8) so the stacks stay centred.
-r1-7: flames 1.5x larger; the driver now stops at (1.4, 1.4) to the right of the lens line, facing the camera, and stays in frame.
-r1-2: SENDER PAID 54 pill moved to the right (z 0.2) so it no longer sits behind the 75 pill.
-r1-3: map start widened (fov 50, camera further west).
-flights s7: truck now stops at the left edge (x -7.8) and stays visible; s2/s4/s5/s6/s8 per the above.
+# QA round 1 fixes (019 v2, 2026-12-08)
 
-## Round 2: fix
+## Issues
 
-Five of seven round-1 issues are fixed. Two issues remain: the tiny NO RAILROAD pill in s2 and clipped map town signs in s8, plus a new pill overlap at 53.3 s in s8.
+- **r1-1** (hook, caption over "37"): the 37 TONS slate now hangs flat on the front of the middle crate of Coltharp's stack (centre 0.6 m up instead of leaning on the ground at 0.25 m; `floats` marked, on a nail). Measured with the camera: at 0.0 s its words sit 57 to 62% down (were 66 to 71%), and by 0.6 s it is at x 61 to 89%, to the right of the centred caption.
+- **r1-2** (office, "ERNAL MERCANTIL"): the cause was the calendar's own canvas: the header was wider than the 384 px texture and was cut off on both edges. The header is now smaller (h × 0.062) with a max width of 90% of the sheet, and the take's first point is pulled back 0.35 m along its aim ([-1.5, 1.79, 0.75]).
+- **r1-3** (office, cards and coins too early): the PARCEL POST and FREIGHT cards and all coins are hidden until halfway through the map take (8.77 s), while the office is off screen, so they are already there when office2 dissolves in at 10.06. Nothing appears inside a take.
+- **r1-4** (office2, "ARC POS"): this was also the texture: "PARCEL POST" at 38 px overran the 256 px card. Now 32 px (40 px for FREIGHT) with a max width of 84%, set lower on the card (76% down). Both coin piles moved 4.5 cm toward the back of their cards, so the stacks stand behind the words, not on them.
+- **r1-5** (piled, carrier vanishes): after he sets the crate down and glances at us he walks off to the right (`walkTo([PO_X + 5.2, 0, 6.2])` at W.piled + 0.45, 1.8 m/s). Probe: x 69% at 23.6 s, out past the right edge by 23.8 s, walking.
+- **r1-6** (crow, caption over "AS THE CROW FLIES"): the take's first two aims are 0.08 m lower on the PARCEL POST board (look y H + 0.22 and + 0.18). The board moves up about 7%: the bottom line was at 60 to 67%, now about 53 to 60%.
+- **r1-7** (payoff, the rage resets at 54.5 s): purple, steam and tremble now last CUT.end − W.paid + 0.5 s, so no fade-out begins before the last frame (54.77).
 
-Audio: Clear, lively narration matching the script. Bouncy suspense music stays audible under the voice throughout. Crisp SFX hit the bill slap, stamp, chain snap, crash, fire, and truck whoosh; mix is well balanced.
+## Enhancements (flights scoring 4 or less)
 
-Last round's issues: r1-1 fixed (Relief map terrain is smooth with no jagged brown patches.); r1-2 fixed (SENDER PAID 54¢ now appears around 53.4 s, though it overlaps POST OFFICE PAID 75¢ (logged as a new issue).); r1-3 still (SALT LAKE CITY on the left (41-43 s) and MACK, COLO. on the right (45.5-46.5 s) are still clipped at the frame edges.); r1-4 still (NO RAILROAD pill at 6.5-7.0 s is still tiny and unreadable.); r1-5 fixed (Clerk is positioned left of the scale so his face is clear, and Coltharp is angled in three-quarter profile.); r1-6 fixed (Crate stacks remain centered in frame through 24.0 s.); r1-7 fixed (Visible flames rise from the wreck at 32-34 s and the driver stays in frame facing the camera.)
+- **hook**: the right mason (mason2) now taps his course down with his trowel during the hook (6 strikes, 0.6 to 2.9 s), with soft taps in the mix. Paper rustle was already placed; added a brick clink as the brick comes out (1.03 s).
+- **office**: the three glints on the pressed brick are now warm lamp gold, and one more glint was added as he tilts it (W.pressed + 0.6).
+- **map**: a toy train (loco and mail car) stands on the track near the END OF TRACK buffer stop for the "railroad" take. It is shown only before the reveal (switched while the map is off screen); the running train takes over from the crow take.
+- **office2**: the label fix (r1-4). The coin clink was already placed (the cascade from 11.05).
+- **counter**: the dial-landing aim moved 0.2 m left ([1.05, 1.5, -0.6]), so Coltharp's head is fully inside the left edge from 16.3 to 17.0 s (head centre at x 21 to 24%, was 13 to 15%, cut by the edge). He then leaves cleanly through the bottom as the camera cranes up to the sign. Added a soft scale bell when the needle reaches 50 (16.84 s).
+- **clerk**: Coltharp raises one eyebrow with round eyes and a sideways mouth on "the rest of the bank" (21.81 s), then hands on hips as before. A shrug was tried first, but it lifts the hips 1.8 cm and spatialcheck flagged his feet 3 cm off the floor, so the eyebrow was used. The clerk's steps and the cloth on his point were already there; no extra stamp sound added (the scene is busy with his lines).
+- **piled**: the walk-off (r1-5). The crate thud was already placed at W.piled.
+- **crash**: the driver now grabs the brake lever at 28.47 s, as the take opens (PULL_T = W.brakes − 0.25, was − 0.1). The lever swings 0.62 rad (was 0.5) from 28.77 to 29.12, on "brakes", and he holds it 0.85 s. The latch sound moved with it. The loose bricks from the burst crates now land and bounce once (pure time: a second small arc 0.35 m on in the same direction, no new random draws), with a gravel clatter at LAND_T + 0.55.
+- **crow**: the caption fix (r1-6). The wing flaps were already placed (six cloth flaps).
+- **long** (score 5): one faint toy train whistle generated with ElevenLabs (`audio/sfx/train-whistle.mp3`, one request, noted in CREDITS.md), placed as the train crosses into Colorado (45.24 s).
+- **postage** (score 5): stamp thud on the 54-cent crate (48.28 s).
+- **payoff**: the rage hold (r1-7). The steam hiss (`steam-ears.mp3`, 1.48 s from 53.46) already runs past the last frame, so no change.
 
-| id | sev | time | flight | kind | problem | fix |
-|---|---|---|---|---|---|---|
-| r2-1 | medium | 6.5-7 s | s2 | labels | The NO RAILROAD pill at 6.50-7.00 s is anchored too far down the road, making it tiny and unreadable. | Anchor the NO RAILROAD pill in s2 closer to the camera at 6.20 s (e.g. z = 18 instead of z = 38, or in screen space just above the caption zone) and increase its scale so it matches the size and readability of the 1916 and VERNAL, UTAH pills. |
-| r2-2 | low | 41-47.5 s | s8 | labels | The SALT LAKE CITY town sign on the left (41.00-44.00 s) and MACK, COLO. on the right (46.50-47.50 s) are partially clipped by the frame edges. | In s8, shift the SALT LAKE CITY sign slightly east and the MACK, COLO. sign slightly west on the relief map, or pull the camera back 10% at 41.00-47.50 s so both signs sit inside the 9:16 safe margin. |
-| r2-3 | medium | 53.3-54 s | s8 | labels | The SENDER PAID 54¢ pill (53.3-54.0 s) appears directly on top of the POST OFFICE PAID 75¢ pill, obscuring its text before the whip pan. | In s8, either dismiss POST OFFICE PAID 75¢ at 53.00 s before showing SENDER PAID 54¢ at 53.18 s, or offset SENDER PAID 54¢ downward by ~0.35 m below POST OFFICE PAID 75¢ so both pills are simultaneously readable from 53.18 to 54.00 s. |
+Skipped: dust behind the truck on the road (score 5; it already kicks dust as it climbs), distant hammer taps in "coming" (already placed), cloud shadows on the map, and the reviewer's ideas (UTAH label: already on the map; bystander tipping his hat).
 
-Flight scores: s1 4, s2 3, s3 4, s4 4, s5 5, s6 5, s7 5, s8 3, s9 5
+## Checks
 
-- **s1** (4): Camera starts wide on the Bank of Vernal from the dirt street, pushing smoothly forward and slightly upward toward the mason on the upper scaffold deck on 'that came in the mail'. Foreground: Coltharp in green suit and fedora beside open parcel-post crates and paper scraps, lifting a paper-wrapped brick and glancing at the camera; frame him slightly higher so his hat clears the bottom edge until 2.3 s. Midground: red brick bank front with timber scaffold, mortar tub, and brick piles. Background: false-front town buildings, cottonwoods, and golden hills. Labels: BY PARCEL POST pill at 1.5 s. Sounds: paper rustle, brick tap.
-  - Keep Coltharp's fedora clear of the bottom frame edge until 2.3 s
-  - Add a subtle dust puff when the mason taps the brick into mortar at 2.4 s
-- **s2** (3): Camera starts high above 1916 Vernal looking south along the single dirt road and pushes steadily south toward the mesas. Foreground/lower frame: town grid with the red bank, false-front shops, cottonwoods along irrigation ditches, and faint chimney smoke. Midground: sagebrush flats and the empty dirt road stretching straight ahead. Background: red-rock mesas and distant hills under warm golden afternoon light. Labels: 1916 pill at 3.5 s, VERNAL, UTAH pill at 4.5 s, and a full-sized, clearly readable NO RAILROAD pill centered over the empty road at 6.2-7.1 s. Sounds: gentle desert wind.
-  - Enlarge and bring the NO RAILROAD pill closer to the camera at 6.2 s so it matches the 1916 pill size
-  - Add drifting chimney smoke from the town houses for life
-- **s3** (4): One slow push along the lens toward Coltharp's desk. Foreground: Coltharp in green suit behind the desk holding a glossy red pressed brick next to the SALT LAKE PRESSED BRICK sample box, with a brass lamp, inkwell, and framed bank drawing nearby. Right midground: the freight agent in a peaked cap (tilted slightly higher so his eyes and smug expression show) slapping a freight bill onto the desk on 'Private freight was expensive' (12.0 s). Coltharp sweats and gasps, then smiles and holds up the parcel-post rate card on 'checked parcel post' (13.8 s). Labels: SALT LAKE CITY (10.0 s), EXPENSIVE (12.8 s), PARCEL POST (14.0 s). Sounds: paper slap, smug chuckle.
-  - Tilt the freight agent's cap brim slightly up so his eyes are visible
-  - Add a subtle smug nod from the agent when slapping down the bill
-- **s4** (4): Push along the post office counter through Coltharp on the right, the brass platform scale in the middle, and the clerk behind the counter on the left. Coltharp sets the crate on the scale (15.0 s); the clerk eyes it, delivers 'That's a package. Where do you plan to put the other ones?' (16.4-19.2 s) clearly visible to the left of the crate, then stamps the label on 'crate' (21.5 s). Coltharp shrugs and lifts a paper-wrapped brick (20.5 s), turning slightly so his face shows under his fedora. Place the 10 BRICKS = 50 LB pill slightly right of the scale dial at 21.0 s. Sounds: scale clunk, paper crinkle, rubber stamp thud.
-  - Offset the 10 BRICKS = 50 LB pill slightly right so the scale dial stays visible
-  - Angle Coltharp's head slightly up during 16-20 s so his eyes show under the brim
-- **s8** (3): Camera starts high over the west side of the glossy relief map of eastern Utah and western Colorado, pushing slowly east along the route. Keep SALT LAKE CITY on the left and MACK, COLO. on the right inside the frame margins. Show PRICED BY DISTANCE (42.5 s), the cyan crow line and flapping toy crow with ABOUT 125 MILES (44.0 s), the glowing orange railway route and smoking toy mail train with NEARLY 400 MILES (45.5 s), and the red truck stretch from Watson to Vernal (48.5 s). Show POST OFFICE PAID 75¢ at 51.0 s, then either dismiss it at 53.0 s or stack SENDER PAID 54¢ cleanly below it at 53.18-54.00 s without overlap. Sounds: crow caw, train whistle, truck chug.
-  - Stack SENDER PAID 54¢ cleanly below POST OFFICE PAID 75¢ without overlap
-  - Nudge SALT LAKE CITY and MACK, COLO. signs inward from the frame edges
+- `bun tools/preflight.mjs 019-bank-came-in-the-mail`: clean after the final edit (flightcheck no shot flagged, spatialcheck no findings).
+- `python engine/tools/mix.py 019-bank-came-in-the-mail --wav-only`: 113 sounds, pre-limit peak 0.98.
+- Stills at half scale: see the report.
 
-### Fixes after round 2
+## Round 2: pass
 
-r2-1: NO RAILROAD pill anchored nearer again (z 10); at 6.9 s it already reads large in stills.
-r2-3: SENDER PAID 54 pill moved nearer the camera and lower (0.5, 1.05, 0.1) so it sits below the 75 pill.
-r2-2: map framing widened (fov 54 at the start, wider through Mack) so the SALT LAKE CITY and MACK boards stay inside the frame.
+All seven round-one issues are fixed. Every flight lands on the beat, labels and captions stay clear and legible, acting is expressive, and the story builds cleanly to a punchy, well-paced payoff.
 
-## Round 3: fix
+Audio: Lively, clear narration matches the script word for word. Suspense music sits cleanly under the voice, swells at the truck crash, and fades at the end. Well-timed SFX sell every beat without crowding the mix.
 
-Strong, clear, and well-paced video overall. Two of three round-2 label issues are fixed, but the NO RAILROAD pill in s2 remains tiny at the bottom edge.
+Last round's issues: r1-1 fixed (The 37 TONS board now sits higher on the middle crate, clear of the 'He had' caption at 0.00 s.); r1-2 fixed (VERNAL MERCANTILE on the 1916 calendar is fully framed and unclipped at 3.00-3.50 s.); r1-3 fixed (The PARCEL POST and FREIGHT comparison cards and coin piles no longer appear during the first office flight.); r1-4 fixed (PARCEL POST on the left desk card is unclipped and legible in front of its coin stack in office2.); r1-5 fixed (The mail carrier now walks off-screen to the right after setting down the crate in piled.); r1-6 fixed (AS THE CROW FLIES sits cleanly above the 'was priced' caption at 40.50 s.); r1-7 fixed (The clerk's purple rage tint and ear steam hold continuously through the final frame at 54.77 s.)
 
-Audio: Crisp, lively narration matches the script word-for-word. Suspense music stays audible under the voice, builds through the truck crash, and fades cleanly. Sound effects and mix are well balanced.
+Flight scores: hook 5, office 5, map 5, office2 5, counter 5, clerk 5, piled 5, road 5, crash 5, coming 5, crow 5, long 5, postage 5, payoff 5
 
-Last round's issues: r2-1 still (At 6.50-7.00 s, the NO RAILROAD pill is still tiny and sits right at the bottom edge of the frame.); r2-2 fixed (SALT LAKE CITY (41.00-41.50 s) and MACK, COLO. (46.50-47.00 s) now sit cleanly inside the frame before the camera pushes past them.); r2-3 fixed (SENDER PAID 54¢ at 53.50 s now sits below POST OFFICE PAID 75¢ with no overlap.)
-
-| id | sev | time | flight | kind | problem | fix |
-|---|---|---|---|---|---|---|
-| r3-1 | medium | 6.5-7 s | s2 | labels | The NO RAILROAD pill at 6.50-7.00 s is anchored too far down the road, making it tiny and unreadable. | Move the NO RAILROAD pill anchor in places/valley.js closer to the camera along the road (around z = 4 and raised to y = 2.5) so it renders at the same readable scale as VERNAL, UTAH in the lower-middle third between 6.40 and 7.20 s. |
-| r3-2 | low | 7.5-10 s | s3 | picture | The left edge of the SALT LAKE PRESSED BRICK sample box on the desk is clipped by the left frame edge from 7.5 to 10.0 s, reading 'LT LAKE PRESSED BRICK'. | Shift the sample box 8-10 cm toward the center of the desk (positive x) in places/office.js so the full 'SALT LAKE PRESSED BRICK' label stays inside the frame from 7.30 to 10.50 s. |
-
-Flight scores: s1 5, s2 3, s3 4, s4 5, s5 4, s6 5, s7 5, s8 5, s9 5
-
-- **s1** (5): 
-  - Add a subtle puff of mortar dust when the mason taps the top-course brick at 2.40 s.
-- **s2** (3): One continuous aerial push south along the single dirt road out of Vernal, Utah, starting high above the false-front town grid with the red bank on the corner (2.76 s) and pushing steadily toward the desert mesas (7.30 s) on a fixed aim down the road. Foreground: false-front roofs, cottonwoods, and chimney smoke drifting from houses. Midground: irrigated green squares among sagebrush and the straight dirt road. Background: layered sandstone mesas and distant ridges under warm golden afternoon sunlight from behind the camera. No stickmen in frame. Labels: '1916' pops at 3.40 s above the town, 'VERNAL, UTAH' pops at 4.40 s over the right side of town, and 'NO RAILROAD' pops large and centered over the empty dirt road at 6.40-7.20 s (anchored close to the camera so it matches the scale of VERNAL, UTAH). Gentle wind ambience under the narration.
-  - Raise and enlarge the NO RAILROAD pill near the camera so it lands as a clear, punchy visual beat on 'railroad'.
-  - Add a small dust devil or wagon wheel ruts along the empty dirt road between 5.00 and 6.40 s to keep visual interest during the push.
-- **s3** (4): One slow push along the lens toward Coltharp's wooden office desk (7.30 to 14.86 s) under warm interior light and a glowing green-shaded desk lamp. Foreground: polished wooden desk with the open sample box of pressed bricks shifted 10 cm inward so 'SALT LAKE PRESSED BRICK' is fully visible, inkwell, and ledger. Midground: Coltharp seated behind the desk in a green suit, turning a glossy red pressed brick in his hand, pointing at the sample box on 'Salt Lake City' (10.00 s), gasping with sweat drops as the peaked-cap freight agent on the right slaps down the freight bill on 'expensive' (12.60 s), then smiling smugly while holding up the parcel-post rate card (13.80 s). Background: sunlit window looking onto the street, red curtains, framed drawing of the bank's new front, and 1916 calendar. Labels: 'SALT LAKE CITY' at 9.80 s, 'EXPENSIVE' at 12.60 s, 'PARCEL POST' at 13.80 s. Crisp paper-slap and card-snap SFX.
-  - Nudge the sample box slightly right so the full 'SALT LAKE PRESSED BRICK' lettering is unclipped.
-  - Add a subtle glint on the brass safe dial in the background.
-- **s4** (5): 
-  - Add a faint paper-rustle sound as Coltharp lifts the wrapped brick at 20.50 s.
-- **s5** (4): Whip pan into the boardwalk outside the U.S. Post Office (22.10 to 24.23 s), sliding gently along the tall stacks of wooden parcel-post crates. Foreground: dirt street and bottom row of crates. Midground: a drayman in a brown hat walks in from the left and sets another crate onto the stack on 'stacked' (23.00 s), while the bespectacled clerk stands behind the stack shaking his head. Background: false-front post office and general store porches under golden afternoon light. Heavy wooden crate-thud SFX on 'stacked'.
-  - Keep the crate stack centered slightly longer through 24.00 s before the cut to the road.
-  - Add a couple of loose wrapping-paper scraps fluttering near the boardwalk.
-- **s6** (5): 
-  - Add a brief metallic clink as the broken drive chain hits the dirt road at 28.00 s.
-- **s7** (5): 
-  - Add subtle trowel-tap SFX synced to the masons laying bricks at 38.50 s.
-- **s8** (5): 
-  - Add a tiny puff of white steam from the miniature mail train as it rounds Colorado at 47.00 s.
-- **s9** (5): 
-  - Add a gentle breeze sway to the red-white-and-blue bunting at 56.00 s.
-
-### Fixes after round 3
-
-r3-1: NO RAILROAD pill anchored at (0, 2.5, 4), nearer the camera's path (applied after the last review; not re-reviewed).
-r3-2: sample box moved 9 cm toward the desk centre (x -0.41) and Coltharp's point with it (applied after the last review; not re-reviewed).
 
 ## Still open after the last review
 
-- r3-1 (medium) 6.5 s s2 labels: The NO RAILROAD pill at 6.50-7.00 s is anchored too far down the road, making it tiny and unreadable.
-- r3-2 (low) 7.5 s s3 picture: The left edge of the SALT LAKE PRESSED BRICK sample box on the desk is clipped by the left frame edge from 7.5 to 10.0 s, reading 'LT LAKE PRESSED BRICK'.
+Nothing.
 
 ## Ideas (not built)
 
-- s1: Add a small paper-shredding or unpacking puff when Coltharp lifts the wrapped brick out of the crate.
-- s3: Give the framed 'NEW FRONT' drawing on the office wall a subtle golden highlight when Coltharp glances at it.
-- s7: Keep the front hood/bumper of the parked mail truck peeking in at the far left edge after 35.5 s so it visually anchors the ongoing deliveries.
-- s1: Have a second faint stamp mark appear on the open crate lid as Coltharp lifts the first wrapped brick.
+- map: Add a small 'UTAH' label on the western half of the map to balance 'COLORADO' in the east.
+- coming: Have a background bystander briefly tip their hat as the mail truck rumbles past the general store.

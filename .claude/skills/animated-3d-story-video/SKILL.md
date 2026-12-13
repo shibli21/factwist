@@ -5,6 +5,8 @@ description: "Make a Factwist video: a vertical one-minute true story in a gloss
 
 # Animated 3D story video
 
+**Since 2026-12-09 the look, camera and voice are the Glossy Toy (Segment Zero) style again**: older moods, one long flight per place, Fenrir narration. `CLAUDE.md` wins over any Ricks wording below; the worked examples of the style are `videos/005-missing-bullet-holes` and `videos/045-tunnel-copied-from-worm`.
+
 This workspace's pipeline replaced this skill's original recipe on 2026-11-23. Do not work from memory of the old version.
 
 1. Read `CLAUDE.md` at the workspace root and follow "Making a video" step by step. It says when to stop for the user (once, to approve the script), what may be spent, and how to report.

@@ -1,46 +1,58 @@
 ---
 name: "ricks-camera"
-description: "Stage and fly the camera of every Factwist video the way Ricks Clips moves its camera (measured): pushes not pans, subjects in depth, each move landing on its noun, 12 to 16 flights a minute joined by short dissolves, the reveal as the longest flight, no swings. Use when planning or fixing any flight (shots in places/*.js), when a video feels too fast or jumpy, or when checking a render's camera against the reference."
+description: "Stage and fly the camera of every Factwist video the way Ricks Clips moves its camera (measured frame by frame on the top 5, 2026-12-06): takes that land on several beats and travel between them through one world (swoops, cranes, orbits, fly-throughs with heavy blur), holds while a character acts, joins as short dissolves on a moving camera, a low wide lens. Use when planning or fixing any flight (shots in places/*.js), when a video looks static or jumpy, or when checking a render's camera against the reference."
 ---
 
-# The Ricks Clips camera
+# The Ricks Clips camera (the travelling camera)
 
-Measured from 19 Ricks Clips videos (138 shots) on 2026-11-27, and the top 5 taken apart shot by shot on 2026-12-05. Evidence and numbers: `research/RicksClips3000/camera.md`, `pace.md` and `top5.md` (section 3). It applies to **every** video (the user, 2026-12-05: "I love the Ricks camera movement so much, recreate that in all my videos").
+**Since 2026-12-09 new Factwist videos use the long flight again** (one continuous flight per place, joins only where place or time changes; `CLAUDE.md`, `docs/house-style.md`), not this travelling camera; do not set `camera: 'travel'` unless the user asks for the Ricks style. What still applies to every video: push, don't pan; land on the word; frame for 9:16 and the captions (rules 6 to 9); and the checks below.
+
+Measured frame by frame on the top five Ricks Clips Shorts on 2026-12-06: `research/RicksClips3000/camera-v2.md`, with per-video tables in `rea/cam/`. Earlier numbers are in `camera.md` (2026-11-27). Its feature matching under-counted fast blurred moves, and its rules ("push, don't pan", "no swings") made our camera almost still. The user (2026-12-06): "mine is no way near the camera movement of Ricks ... find out exactly what Ricks does and copy it into my system." It applies to **every new video**, which sets `camera: 'travel'` in `video.js` (the template does).
+
+The worked example is `videos/101-dug-under-leaning-tower/places/piazza.js` (v2).
 
 ## The rules
 
-1. **Push, don't pan.** Move the camera toward or away from the subject. Sideways slide stays around 0.1 frame widths a second. In a 9:16 frame, a turn of 25 degrees a second already slides 1.3 widths a second, so keep turns to a few degrees a second.
-2. **Stage in depth, not side by side.** The frame is tall and narrow (about 20 to 27 degrees wide). Put the subjects of one flight near, middle and far along the camera's line, or stacked top to bottom, so one push passes them all. Move props and actors to make this work. Never pan across a room or a street to find the next subject.
-3. **Each move lands on its noun.** Give every shot `pace: 'push'`: each leg starts with speed and slows to a crawl at its point. Put each point's `T` on the word that names what the camera lands on ("mouth", "army", "storm oil"), so the picture confirms the word.
-3a. **Many flights, one long reveal.** About 12 to 16 flights a minute, each 2 to 12 s, a new subject landing every 1.5 to 2.6 s; a place may hold several flights. Chain several beats into one flight where they line up in depth (Ricks Clips fits five beats into 8 s). The reveal is the longest flight (8 to 13 s), one push that lands a prop on each spoken word.
-3b. **The world changes on the word.** A lamp switches on, a prop lifts, a head turns to the lens, a hat pops off, timed to `W`. The camera lands; the world answers.
-3c. **Ground-level wide lens with a prop huge in the foreground** for openings and payoffs; telephoto feel (narrow `fov`) for close-ups with depth of field; a crane up to reveal scale (an army, a whole valley).
-4. **Let moving things cross a still frame.** A car speeds through, a person walks in from the edge. The camera does not chase them.
-5. **No swings.** If the next subject is behind the camera, re-stage it: turn the prop to face the camera, move the person, or mount the thing on the other side. 027's prize card went on the stage side of the pedestal to avoid a 180-degree turn.
-6. **Faces stay whole.** In two-shots both heads are fully inside the frame (widen `fov` to 46 or 48). A speaker faces the camera or shows a profile, never the back of the head. Nobody walks between the camera and the subject at close range.
-7. **Readable payoffs.** Text that carries the story (a name in a box, a heading) is dark ink on a light patch, large in frame, held for at least a second. A glow on a pale background does not read.
-8. **Joins as Ricks Clips does them** (measured on the top 5, `docs/house-style.md`): mostly a **`dissolve`** (0.1 to 0.5 s cross-dissolve) on a camera already moving, laid in the breath gap at a sentence start; hard `cut`s saved for the climax, where they come faster; a `whip` only for a real jump in space (0 to 2 a video); a `push` join into a thing that matches the next picture; at most one `flash`. Never a fade to black.
+1. **A take holds several beats.** Write one shot with 2 to 5 `T` points, each on the word that names what it lands on, `pace: 'push'`. The camera moves fast between beats and arrives near-still on each word. Half to two thirds of Ricks' takes do this. A take is usually 2.5 to 4 s, up to 10 s for the reveal or the payoff.
+2. **Travel through the world between beats.** Swoop from a wide view down to a ground-level detail; crane up to show scale; orbit round a held character so the background swings (`orbit()` in `@kit/stage/flight.js`); follow a physical link from one subject to the next (a pour, a rail, a wall, a street). Fly fast to a subject 20 to 60 m away with `in: 'fly'`, which makes two shots one continuous take; the render streaks it with heavy blur. Both shots must be in one world: the same place, or `makeWorld({ continuous: true })` with neighbouring origins.
+3. **Hold while a character acts.** Ricks is near-still 11 to 50% of the time (median about 27%), while a line, gag or reaction plays. Give the beat a hold: a last T point close to the one before, `drift: 0.04` or less. Save the big moves for travel, openings and reveals.
+4. **Joins between takes are short dissolves on a moving camera** (`in: 'dissolve'`, 0.1 to 0.4 s, in a breath gap): into another place, a jump in time, an analogy or a cut-away. Match a shape where you can (a face onto a face, a rail onto a rail). A hard `cut` at most once (a reverse angle, the climax), a `whip` at most once, a `flash` at most once. Never a fade to black.
+5. **A wide, low lens.** `fov` 44 to 56 for travel and wides, 36 to 42 for close landings. Put the camera at ground or waist height, with a prop huge in the foreground on openings and payoffs.
+6. **Each landing is framed for 9:16 and the captions.** The subject sits in the middle 60%, above the caption line (69% down). Aim *lower* than the subject to lift it in frame, higher to drop it. A head is 25 to 40% of the frame's width (about 4 m away at fov 40).
+7. **Aim at what is seen, never inside or behind it.** The aim point sits on the near face of the subject (a tower's surface toward the camera, a gauge's dial, the gate itself), never inside the tower, behind bars or behind a mesh fence. On the way between beats the aim passes in front of things, not through them: add a point to steer it.
+8. **The world changes on the word:** a lamp switches on, a sign turns, a hat pops, a needle swings. The camera lands; the world answers.
+9. **Faces stay whole and to the lens.** No back of the head; profile or three-quarter at most. Nobody crosses close in front of the lens at a landing.
 
-## Workflow for a flight
+## Workflow for a take
 
-1. In `script.md`'s place card, write the depth plan: what is near, middle and far, and which way the camera pushes on each beat.
-2. Write the shot with `pace: 'push'`. Use `pos` and `look` points that mostly differ along the line of sight.
-3. Run `bun tools/preflight.mjs NNN-slug` in `engine/` (seconds, no render; a gym id works too). It runs `flightcheck.mjs` and `spatialcheck.mjs`; the second finds the subject hidden behind the set (HIDDEN, BLOCK), a head filling the frame (TIGHT: keep a head to 25 to 40% of the frame's width, about 4.5 m at fov 30 in 9:16), a foot on a head in the picture (TANGENT), the camera inside a wall, and floating props or feet. `flightcheck.mjs` prints, for every shot, the turn rate, the sideways slide, the push, the start and end speed, and when the worst moment happens. It flags TURN, SLIDE and PAN. Re-stage until no shot is flagged, or until the only flag is an intended move. Write that move down in the report.
-   A camera fixed to a moving vehicle, filming someone in it, is a `ride: true` shot with an `adjust(t, pos, look)` that carries its points with the vehicle (`engine/src/gym/proto/street.js`); flightcheck skips it, since the street turning past is not a pan. A shot about a thing, not a person (a car driving up to the lens), names it: `subject: car`.
-4. Only when preflight is clean: render stills at every beat and between beats (`node tools/stills.mjs NNN-slug --scale 0.5 <frames>`). Look for faces cut by the edge, backs of heads, foreground objects blocking the subject, and labels off the frame.
-5. After the final render, compare with the reference:
-   - `python research/RicksClips3000/measure_pace.py videos/NNN-slug/out/final.mp4`: aim for a median motion of about 0.07 widths/s, a 90th percentile under 0.4, about 30% nearly still frames, and at most 222 wpm.
-   - `python research/RicksClips3000/camera_study.py videos/NNN-slug/out/final.mp4`: aim for a sideways pan of about 0.1, an end speed well under the start speed, and more push/track shots than pans.
-6. Run `python engine/tools/flicker.py videos/NNN-slug/out/final.mp4`, or the same on a folder of stills for exact results. It finds one-frame pops (shimmering edges, coplanar surfaces, jittering actions).
+1. In `script.md`, write each take's beats: what it lands on, on which word, and how it travels between them (swoop, crane, orbit, follow, fly).
+2. Write the shot: `T` on the words, `pos`/`look` points, `fov` and `focus` per point, `pace: 'push'`, `drift` (0.04 for crisp landings), `in`.
+3. Run `bun tools/preflight.mjs NNN-slug` in `engine/` (seconds, no render). `flightcheck.mjs` prints for every shot:
+   - the turn rate and when it peaks (`turn@`), the slide and push, `moved` (frame widths the picture travels, the aim's turn included), the worst landing speed, and a fly's speed in m/s;
+   - **STATIC**: 2.5 s or more with under 0.6 widths of movement;
+   - **LAND**: a beat passed at over 60% of its leg's top speed;
+   - **TURN**: over 120 deg/s outside a whip or a fly, a strobe.
+
+   `spatialcheck.mjs` finds the aim hidden (BLOCK), the subject hidden (HIDDEN), a head too big (TIGHT), and everything about people and props. Fix every finding:
+
+   | Finding | Fix |
+   |---|---|
+   | TURN | Give the turn more time (land on a later word), or add a point that steers the aim round |
+   | BLOCK | Move the aim point onto the near face of the subject, or over the thing in the way |
+   | TIGHT | Pull the path back, or widen `fov` on that stretch |
+
+   A `ride: true` shot (a camera on a moving vehicle) is skipped.
+4. When preflight is clean, render stills at each beat and between beats (`node tools/stills.mjs NNN-slug --scale 0.5 <frames>`). Stills are sharp: the fly's blur shows only in the render.
+5. After the render, compare: `python research/RicksClips3000/camera_study.py videos/NNN-slug/out/final.mp4`. Ricks: burstiness (90th percentile ÷ median) about 3.4, faster at a take's start than its end, 10 to 30% near-still. 101 v2: pan 0.30, tilt 0.24, burstiness 3.7, still 0.5% (too little holding).
 
 ## Common faults and their fixes
 
 | Fault | Fix |
 |---|---|
-| The camera swings between two subjects | Put them on one line in depth, or stack them vertically, then push |
-| A two-shot cuts a face | Widen the `fov` (46 to 48), aim between them, and check their real standing spots |
-| The back of a head fills the frame | The actor steps sideways or turns side-on. Never put the camera behind someone who walks toward the subject |
-| A label is half off the frame | The engine clamps labels on screen (`labels.js`). Still place the anchor near the subject |
-| A shadow edge or curb flickers | A surface is level with another (z-fighting): raise one by a centimetre or more |
-| The face flickers in a close-up | An action starts at exactly t = 0 (its anticipation jerks), or an action shakes at more than about 4 Hz |
-| A label is blurred | Labels sit at the focus distance (`labels.js`). Check that the shot's `focus` is on the subject |
+| The take looks static (STATIC, or the QA reviewer says "frozen") | Travel: add a beat, an orbit or a crane; a 2.5 s take should move at least 0.6 frame widths |
+| The camera whips away and back | Re-order the beats so the path runs one way; put the next subject on the far side |
+| The aim passes behind a sign or into a tower | Aim at the near face; add a point in front of the obstacle |
+| The subject sits on the caption line | Aim lower to lift it (or higher to drop it below the captions) |
+| A thing appears or vanishes in a long take | Its visibility must be a function of t that changes off screen; a take now sees much more of the world |
+| A prop's position read from another object's matrix lags | Compute it from t (101's `sawAt`): frames render out of order |
+| A flat patch grows into a dome | Scale it with `scale.set(s, flat * s, s)`, never `setScalar` |

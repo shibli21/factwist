@@ -1,7 +1,12 @@
-// 019 place: the LAST ROAD into Vernal. A dirt road climbing a sandstone canyon at 10 per cent, junipers and sage, a
-// telegraph line. ONE flight (CUT.s6): the mail truck grinds uphill with its load of crates; its drive chain snaps
-// (sparks); the driver hauls on the brake and it fails; he jumps clear; the truck rolls backwards, swings off the edge,
-// turns over and catches fire, crates bursting on the slope. The driver stands up the road, unhurt. Most bricks lost.
+// 019 v2 place: the LAST ROAD into Vernal, in a saturated Ricks day (MOOD.R_DAY). A dirt road climbing an orange
+// sandstone canyon at 10 per cent, junipers and sage, a telegraph line. Two takes, one continuous visit, reached by the
+// video's one hard cut (CUT.road):
+//   road  (CUT.road)   wide down the canyon to the U.S. MAIL truck grinding uphill ("road", "truck"), a swoop down to
+//                      its drive chain as it snaps in a burst of sparks ("snapped ... chain")
+//   crash (CUT.crash)  flies on: the driver hauls on the brake and it fails ("brakes failed"); the truck rolls back,
+//                      turns over ("over") and catches fire ("fire"); round to the driver up the road, dazed, stars
+//                      round his head ("the driver was fine"); past him to the burning wreck and the bricks in the road
+//                      ("most of the bricks were lost")
 // Everything is a pure function of t: the truck's pose comes from truckPose(t) and is applied to a ghost rig to find
 // where the crates and the fire are at any time.
 // Local space: the road runs along x (uphill toward +x), its centre line at z = 0, y = G * x; the drop is on +z.
@@ -15,7 +20,7 @@ import { makeMailTruck, TRUCK, CRATE, DRIVER, sageBrush, signPost, dirtTex, clam
 import timing from '../timing.json';
 
 const { W, CUT } = timing;
-const SUN = sunAt(MOOD.GOLDEN, 38, 27);
+const SUN = sunAt(MOOD.R_DAY, 38, 30);
 const G = 0.1; // the grade
 const roadY = (x) => G * x;
 const PITCH = Math.atan(G);
@@ -29,15 +34,17 @@ export function ground(x, z) {
 
 // ---- the truck's motion ----
 export const SNAP_T = W.snapped; // the chain breaks, the truck stops
-export const PULL_T = W.brakes - 0.1; // the driver hauls on the brake lever
+export const PULL_T = W.brakes - 0.25; // the driver grabs the brake lever as the take opens and hauls it on "brakes"
 const ROLL_T = W.failed + 0.12; // it starts to roll back
 export const TIP_T = W.turned - 0.02; // it goes over the edge
 export const LAND_T = W.over + 0.36; // it lands on its side (a sound is placed here)
 export const FIRE_T = W.caught;
-const HOP_T = W.failed + 0.02; // the driver jumps clear
+const OUT_T = W.snapped + 0.4; // the driver is out on the road (the camera is on the chain)
+const roadT = () => W.backwards; // (where he watches the truck from)
+const leverK = (t) => 0.62 * clamp01((t - PULL_T - 0.3) / 0.35); // the hand brake's lever angle
 const X0 = -13; // where the truck is when the flight starts
 function climbX(t) {
-  const T = SNAP_T - CUT.s6, u = clamp01((t - CUT.s6) / T);
+  const T = SNAP_T - CUT.road, u = clamp01((t - CUT.road) / T);
   return X0 + -X0 * (u * (2 - u * 0.85)) / 1.15; // grinding uphill, slowing as the chain goes
 }
 const ROLL_A = 3.4;
@@ -133,14 +140,14 @@ export function buildRoad() {
   g.add(sageBrush([-60, -14, 60, -3], 700, 4, (x, z) => ground(x, z)), sageBrush([-60, 3, 60, 22], 700, 6, (x, z) => ((x > -10 && x < 3 && z < 7) || (x > -2 && x < 14 && z > 4 && z < 15) ? false : ground(x, z))));
   g.add(pebbles([-30, -2.4, 20, 2.4], 1500, 5, ['#8a7058', '#9a8066', '#6f5a4a', '#b09478']));
   const poleM = matte('#5a4638', 0.9);
-  for (let x = -44; x <= 44; x += 11) { const y = ground(x, -3.5); g.add(M(cyl(0.09, 6.5, 8, 0.06), poleM, { at: [x, y + 3.25, -3.5] }), M(rbox(0.09, 0.09, 1.3, 0.01), poleM, { at: [x, y + 6.0, -3.5] })); }
+  for (let x = -44; x <= 44; x += 11) { const y = ground(x, -3.5), arm = M(rbox(0.09, 0.09, 1.3, 0.01), poleM, { at: [x, y + 6.0, -3.5] }); arm.userData.floats = true; g.add(M(cyl(0.09, 6.5, 8, 0.06), poleM, { at: [x, y + 3.25, -3.5] }), arm); } // (the cross-arm is nailed to the pole's top)
   const sign = signPost(['VERNAL'], { w: 1.4, h: 0.45, post: 1.7, color: '#efe6d0' });
   at(sign, 9, ground(9, -3.2), -3.2, 0.2);
   g.add(sign);
   for (let i = 0; i < 6; i++) { const x = 6 + i * 3; g.add(M(rbox(0.12, 1.0, 0.12, 0.02), matte('#7a5a3c', 0.85), { at: [x, ground(x, 2.8) + 0.4, 2.8] })); }
 
   // ---- the truck, its ghost for working out where things are, the crates that fly ----
-  const truck = makeMailTruck({ seed: 9 });
+  const truck = makeMailTruck({ color: '#d8342a', seed: 9 });
   const live = rig();
   live.B.add(truck);
   g.add(live.R);
@@ -155,6 +162,7 @@ export function buildRoad() {
   const SPILL_T = TIP_T + 0.18;
   const flights = flying.map((c, n) => {
     truck.remove(c.g);
+    c.g.userData.floats = true; // (thrown through the air; at rest on the road after)
     g.add(c.g);
     const start = localAt(SPILL_T, c.local.clone().add(new THREE.Vector3(0, CRATE[1] / 2, 0)));
     const lx = start.x - 1.2 - r2() * 3.2, lz = 0.4 + r2() * 2.6; // thrown out of the back onto the road as it goes over
@@ -170,36 +178,43 @@ export function buildRoad() {
   const bricks = Array.from({ length: BR }, (_, i) => {
     const f = bursts[i % bursts.length], a = r2() * 6.283, d = 0.4 + r2() * 1.8;
     const ex = f.end.x + Math.cos(a) * d, ez = f.end.z + Math.abs(Math.sin(a)) * d;
-    return { f, end: new THREE.Vector3(ex, ground(ex, ez) + 0.05, ez), rot: [r2() * 3, r2() * 3, r2() * 3], t0: SPILL_T + f.dur, dur: 0.3 + r2() * 0.3 };
+    const bx = ex + Math.cos(a) * 0.35, bz = ez + Math.abs(Math.sin(a)) * 0.35; // (one small bounce on, the same way: no new random draws)
+    return { f, end: new THREE.Vector3(ex, ground(ex, ez) + 0.05, ez), end2: new THREE.Vector3(bx, ground(bx, bz) + 0.05, bz), rot: [r2() * 3, r2() * 3, r2() * 3], t0: SPILL_T + f.dur, dur: 0.3 + r2() * 0.3 };
   });
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(1, 1, 1), _p = new THREE.Vector3(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 
   // ---- the driver: in a carrier that follows his seat until the truck stops, then stays put ----
   const carrier = new THREE.Group();
   g.add(carrier);
-  const seat = new THREE.Vector3(...truck.userData.seat);
+  const seat = new THREE.Vector3(...truck.userData.seat).add(new THREE.Vector3(0.1, 0, 0)); // (forward on the cushion: the shins clear the seat box)
   const seatAt = (t) => localAt(Math.min(t, SNAP_T), seat);
   const C0 = seatAt(SNAP_T); // the carrier's resting place
   const drv = makeStickman(DRIVER);
   carrier.add(drv.g);
   const driver = cast.add('driver', drv, { at: [0, 0, 0], yaw: Math.PI / 2, face: 'calm' });
   const local = (x, y, z) => [x - C0.x, y - C0.y, z - C0.z];
-  const wheelW = localAt(SNAP_T, new THREE.Vector3(...truck.userData.wheel));
-  const leverTop = localAt(SNAP_T, new THREE.Vector3(0.72, 1.82, 0.86));
-  driver.at(-10).sit({ seat: 0.42 });
-  driver.at(-10).reach([0.4, 0.72, 0.1], { hand: 'R' });
-  driver.at(-10).reach([0.4, 0.72, -0.1], { hand: 'L' });
+  const leverMid = localAt(SNAP_T, new THREE.Vector3(0.72, 1.45, 0.86));
+  driver.at(-10).sit({ seat: 0.45 });
+  driver.at(-10).reach([0.3, 0.74, 0.12], { hand: 'R', hold: OUT_T + 9.95 });
+  driver.at(-10).reach([0.3, 0.74, -0.08], { hand: 'L', hold: OUT_T + 9.95 });
   driver.at(-10).lookAt([3, 1.0, 0]).face('calm');
-  driver.at(SNAP_T).face('shock').lookAt(local(-1.6, roadY(-1.6) + 0.5, 1.2), { dur: 0.9 }).after(0.9).lookAt([3, 0.8, 0.8], { dur: 0.6 });
-  driver.at(PULL_T).pullLever(local(leverTop.x, leverTop.y, leverTop.z), { hand: 'R', dir: [-1, -0.2, 0], dist: 0.3, dur: 0.35, hold: 0.2 }).face('worried');
-  // he jumps clear and runs up the road, then turns to watch
-  const HOP = local(0.9, roadY(0.9), 2.05), UP = local(1.4, roadY(1.4), 1.4);
-  driver.at(HOP_T).walkTo(HOP, { speed: 3.0 }).face('shock');
-  driver.at(HOP_T + 0.62).runTo(UP, { speed: 4.2, yaw: 0.7 });
-  driver.at(HOP_T + 1.65).lookAt(() => { const q = localAt(Math.min(W.over, TIP_T), new THREE.Vector3(-0.8, 1.2, 0)); return local(q.x, q.y, q.z); }, { dur: Infinity });
-  driver.at(W.over + 0.05).gasp(0.8);
-  driver.at(W.driver - 0.1).face('worried').after(0.3).shrug(0.9).face('happy');
-  driver.at(W.most).face('sad');
+  driver.at(SNAP_T).face('shock');
+  // while the camera is down at the chain he is out on the road by the hand brake (it is outside the cab, on the right)
+  const OUT = local(0.78, roadY(0.78) + 0.02, 1.3), BACK = local(1.75, roadY(1.75) + 0.02, 2.15); // (the road's surface is 2 cm over roadY)
+  driver.at(OUT_T).stand({ at: OUT, yaw: Math.PI / 2 });
+  driver.at(OUT_T).lookAt(local(leverMid.x, leverMid.y, leverMid.z), { dur: Infinity }).face('worried');
+  // (his hand rides the lever's grip as he hauls it back; it does nothing)
+  const leverAt = (t) => { const r = leverK(t), q = localAt(SNAP_T, new THREE.Vector3(0.72 - 0.42 * Math.sin(r), 0.95 + 0.42 * Math.cos(r), 0.92)); return local(q.x, q.y, q.z); };
+  driver.at(PULL_T).reach(leverAt, { hand: 'L', hold: 0.85, in: 0.25 }).face('shock');
+  driver.at(W.failed - 0.12).lookAt(local(4.7, roadY(4.7) + 1.5, 2.1), { dur: 0.6 }); // (to the lens: it does nothing)
+  // it rolls away from him; he backs off, turns to us, and as it goes over he falls flat on his back
+  driver.at(ROLL_T + 0.25).walkTo(BACK, { speed: 2.0, yaw: 0.15 });
+  driver.at(ROLL_T + 0.3).lookAt(() => { const q = localAt(Math.min(roadT(), TIP_T), new THREE.Vector3(-0.8, 1.2, 0)); return local(q.x, q.y, q.z); }, { dur: Infinity });
+  driver.at(W.over - 0.05).face('shock').gag('alert', { dur: 0.6 });
+  driver.at(W.over + 0.08).fall({ back: true, dur: 0.45 });
+  driver.at(W.fine2 - 0.12).face('happy').gag('stars', { dur: 1.5 });
+  driver.at(W.most2 + 0.1).face('sad');
+  const LIE = new THREE.Vector3(1.75, roadY(1.75) + 0.3, 1.35); // (where he lies, across the road, head toward -z)
 
   // ---- effects: exhaust, the snap, the lever, the landing, the fire ----
   const dust = puffs(), sp = sparks();
@@ -209,13 +224,13 @@ export function buildRoad() {
   sp.burst(SNAP_T + 0.06, sprocketW.toArray(), { count: 10, speed: 3, life: 0.4, streak: 0.04, dir: [0, 0.4, 1], cone: 0.8, seed: 5 });
   dust.burst(SNAP_T + 0.05, [sprocketW.x, roadY(sprocketW.x) + 0.1, sprocketW.z], { count: 5, size: 0.4, color: '#c9b598', life: 0.8, spread: 0.6, opacity: 0.45, seed: 4 });
   // wheels kick dust as it climbs and as it rolls back
-  for (let k = 0; k < 24; k++) { const tt = CUT.s6 + k * 0.13; if (tt < SNAP_T - 0.1) { const x = climbX(tt) - 1.6; dust.burst(tt, [x, roadY(x) + 0.1, 1.0], { count: 2, size: 0.5, color: '#c9b598', life: 0.9, spread: 0.4, opacity: 0.3, seed: 10 + k }); } }
+  for (let k = 0; k < 24; k++) { const tt = CUT.road + k * 0.13; if (tt < SNAP_T - 0.1) { const x = climbX(tt) - 1.6; dust.burst(tt, [x, roadY(x) + 0.1, 1.0], { count: 2, size: 0.5, color: '#c9b598', life: 0.9, spread: 0.4, opacity: 0.3, seed: 10 + k }); } }
   for (let k = 0; k < 10; k++) { const tt = ROLL_T + 0.3 + k * 0.1; if (tt < TIP_T) { const q = localAt(tt, new THREE.Vector3(-1.6, 0.1, 1.0)); dust.burst(tt, q.toArray(), { count: 3, size: 0.6, color: '#c9b598', life: 1.0, spread: 0.5, opacity: 0.4, seed: 40 + k }); } }
   const landC = localAt(LAND_T, new THREE.Vector3(0, 0.3, 0));
   dust.burst(LAND_T, [landC.x, ground(landC.x, landC.z) + 0.3, landC.z + 0.6], { count: 14, size: 1.4, color: '#c9b598', life: 1.6, spread: 2.2, opacity: 0.6, seed: 77 });
   for (const f of flights) dust.burst(SPILL_T + f.dur, f.end.toArray(), { count: 4, size: 0.5, color: '#c9b598', life: 0.8, spread: 0.5, opacity: 0.45, seed: Math.round(f.end.x * 13) });
   for (const e of cast.events()) if (e.kind === 'step' || e.kind === 'run') { const w = new THREE.Vector3(...e.pos).add(C0); dust.burst(e.t, [w.x, w.y + 0.04, w.z], { count: 3, size: 0.25, color: '#c9b598', life: 0.5, spread: 0.2, opacity: 0.35, seed: Math.round(e.t * 100) }); }
-  const exhaust = smoke({ at: (b) => localAt(Math.min(b, SNAP_T), new THREE.Vector3(-0.3, 0.45, -0.7)).toArray(), rate: 10, life: 1.8, rise: 0.5, drift: [-0.6, 0.2], size: [0.15, 1.0], color: ['#6a6670', '#a9a4ac'], opacity: 0.45, from: CUT.s6, to: SNAP_T, seed: 6 });
+  const exhaust = smoke({ at: (b) => localAt(Math.min(b, SNAP_T), new THREE.Vector3(-0.3, 0.45, -0.7)).toArray(), rate: 10, life: 1.8, rise: 0.5, drift: [-0.6, 0.2], size: [0.15, 1.0], color: ['#6a6670', '#a9a4ac'], opacity: 0.45, from: CUT.road - 1, to: SNAP_T, seed: 6 });
   const engine = localAt(FIRE_T, new THREE.Vector3(1.9, 1.0, 0));
   const bed = localAt(FIRE_T, new THREE.Vector3(-1.2, 1.4, 0));
   const flame1 = fire({ at: engine.toArray(), size: 1.3, from: FIRE_T, drift: [0.4, -0.7], rise: 1.1, smokeSize: [0.5, 2.0], seed: 3 });
@@ -225,7 +240,7 @@ export function buildRoad() {
   const flicker = new THREE.PointLight('#ff8a3a', 0, 14, 2);
   flicker.position.copy(engine).add(new THREE.Vector3(0, 0.8, 1));
   g.add(flicker);
-  const stars = glint([{ at: () => localAt(CUT.s6 + 0.6, new THREE.Vector3(2.65, 1.1, 0.5)).toArray(), size: 0.5, t0: CUT.s6 + 0.5 }]);
+  const stars = glint([{ at: () => localAt(W.truck, new THREE.Vector3(2.65, 1.1, 0.5)).toArray(), size: 0.5, t0: W.truck - 0.1 }]);
   g.add(stars.g);
   const lever = truck.userData.lever;
 
@@ -234,7 +249,7 @@ export function buildRoad() {
     truck.userData.roll(t < SNAP_T ? climbX(t) - X0 : rollX(t) - X0);
     truck.userData.snap(t >= SNAP_T);
     // the brake lever comes back as he hauls on it, and does nothing
-    lever.rotation.z = 0.5 * clamp01((t - PULL_T - 0.3) / 0.35);
+    lever.rotation.z = leverK(t);
     const s = seatAt(t);
     carrier.position.copy(t < SNAP_T ? s : C0);
     live.R.updateMatrixWorld(true);
@@ -255,10 +270,9 @@ export function buildRoad() {
     for (let i = 0; i < BR; i++) {
       const b = bricks[i], u = (t - b.t0) / b.dur;
       if (u < 0) { brickIM.setMatrixAt(i, ZERO); continue; }
-      const k = clamp01(u);
-      _p.lerpVectors(b.f.end, b.end, k);
-      _p.y += 0.7 * k * (1 - k) * 2;
-      _q.setFromEuler(_e.set(b.rot[0] * k, b.rot[1], b.rot[2] * k));
+      const k = clamp01(u), v = clamp01((u - 1) / 0.6); // (v: the bounce after it lands, 0.6 of its flight time)
+      if (u <= 1) { _p.lerpVectors(b.f.end, b.end, k); _p.y += 0.7 * k * (1 - k) * 2; } else { _p.lerpVectors(b.end, b.end2, v); _p.y += 0.16 * 4 * v * (1 - v); }
+      _q.setFromEuler(_e.set(b.rot[0] * (k + 0.4 * v), b.rot[1], b.rot[2] * (k + 0.4 * v)));
       brickIM.setMatrixAt(i, _m.compose(_p, _q, _s.set(1, 1, 1)));
     }
     brickIM.instanceMatrix.needsUpdate = true;
@@ -266,22 +280,27 @@ export function buildRoad() {
     dust.update(t); sp.update(t); exhaust.update(t); flame1.update(t); flame2.update(t); flame3.update(t); stars.update(t);
   });
 
-  // ---- the flight ----
-  const DRV = new THREE.Vector3(...UP).add(C0);
+  // ---- the takes ----
+  const CH = sprocketW;
   const shots = [
-    { name: 'road: the truck climbs, the chain snaps, it rolls back, turns over and burns; the driver is fine', from: CUT.s6, to: CUT.s7, in: 'cut', mood: SUN, shadow: 22,
-      T: [CUT.s6, W.truck, SNAP_T + 0.15, W.brakes + 0.1, W.backwards + 0.1, W.over + 0.2, W.fire + 0.3, W.driver + 0.2, W.most + 0.1, CUT.s7],
-      pos: [[13.5, 3.4, 7.4], [12.9, 3.3, 7.3], [12.2, 3.2, 7.2], [11.6, 3.1, 7.1], [11.1, 3.0, 7.0], [10.6, 2.9, 6.9], [10.2, 2.9, 6.8], [9.8, 2.8, 6.8], [9.5, 2.8, 6.7], [9.3, 2.8, 6.7]],
-      look: [[-1.5, 0.7, 0.8], [-1.5, 0.7, 0.8], [-1.5, 0.7, 0.8], [-1.5, 0.7, 0.8], [-1.5, 0.7, 0.8], [-1.6, 0.7, 0.9], [-1.7, 0.7, 0.9], [-1.7, 0.7, 0.9], [-1.7, 0.7, 0.9], [-1.7, 0.7, 0.9]],
-      fov: [32, 32, 32, 33, 34, 35, 35, 36, 36, 36], focus: [15.2, 14.5, 13.8, 13.2, 12.6, 12.2, 11.8, 11.5, 11.2, 11.0], K: 80, pace: 'push', band: 0.06 },
-  ];
-  const labels = [
-    ['CHAIN SNAPS', { at: [sprocketW.x, sprocketW.y + 0.9, sprocketW.z + 0.3], from: SNAP_T + 0.05, to: W.brakes - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.05 }],
-    ['DRIVER UNHURT', { at: [DRV.x + 0.7, DRV.y + 2.0, DRV.z - 0.5], from: W.fine2 - 0.1, to: W.most - 0.05, icon: 'tick', size: 0.05 }],
-    ['MOST BRICKS LOST', { at: [landC.x - 1.4, landC.y + 2.4, landC.z + 1.6], from: W.most + 0.1, to: CUT.s7 - 0.05, icon: 'x', rim: '#ff6b5a', size: 0.052 }],
+    // THE CHAIN: wide down the canyon onto the climbing truck ("road", "truck"), then a swoop down beside it to the
+    // drive chain as it snaps ("snapped") and hangs loose ("chain")
+    { name: 'road: on the last road in, a truck of bricks snapped its drive chain', from: CUT.road, to: CUT.crash, in: 'cut', mood: SUN, shadow: 26,
+      T: [CUT.road, W.road + 0.1, W.truck + 0.1, W.snapped + 0.1, W.chain + 0.05, CUT.crash],
+      pos: [[16.5, 4.6, 9.5], [13.2, 3.4, 7.8], [8.6, 2.0, 5.6], [CH.x + 1.7, CH.y + 0.25, CH.z + 2.7], [CH.x + 1.45, CH.y + 0.2, CH.z + 2.35], [CH.x + 1.42, CH.y + 0.2, CH.z + 2.3]],
+      look: [[-7, 0.2, 0], [-7.5, 0.4, 0.4], [-3.0, 1.1, 0.4], [CH.x - 0.1, CH.y + 0.05, CH.z], [CH.x - 0.1, CH.y, CH.z], [CH.x - 0.1, CH.y, CH.z]],
+      fov: [50, 46, 42, 40, 40, 40], focus: [25, 22, 12, 3.2, 2.8, 2.75], K: [20, 25, 40, 90, 100, 100], band: 0.05, pace: 'push', drift: 0.04 },
+    // THE CRASH: up to the driver hauling on the useless brake ("brakes failed"), back and up as the truck rolls
+    // ("rolled backwards") and turns over ("over"), onto the fire ("fire"); round to the dazed driver ("driver ...
+    // fine"), and past him to the wreck and the bricks in the road ("lost")
+    { name: 'road: the brakes failed; it rolled backwards, turned over and caught fire; the driver was fine; most bricks lost', from: CUT.crash, to: CUT.coming, in: 'fly', w: 0.35, mood: SUN, shadow: 26,
+      T: [CUT.crash, W.failed + 0.1, W.backwards + 0.2, W.over + 0.2, W.fire + 0.15, W.fine2 + 0.05, W.lost + 0.05, CUT.coming],
+      pos: [[CH.x + 2.6, CH.y + 0.6, CH.z + 3.5], [4.8, 1.5, 2.3], [6.6, 2.7, 7.6], [5.0, 2.6, 8.4], [3.3, 2.2, 7.6], [LIE.x + 4.6, LIE.y + 1.7, LIE.z + 1.1], [-1.0, 1.8, 3.9], [-1.1, 1.8, 3.8]],
+      look: [[0.2, 1.1, 0.9], [0.8, 1.35, 1.25], [-3.0, 0.9, 0.0], [-5.8, 0.6, -0.3], [-6.3, 0.8, -0.4], [LIE.x, LIE.y + 0.1, LIE.z], [-6.6, 0.5, -0.5], [-6.6, 0.5, -0.5]],
+      fov: [50, 46, 46, 46, 44, 42, 44, 44], focus: [3.4, 4.1, 11, 13, 12, 4.9, 6.6, 6.5], K: [60, 70, 40, 40, 40, 70, 50, 50], band: 0.05, pace: 'push', drift: 0.04 },
   ];
   return {
-    g, cast, shots, labels,
+    g, cast, shots,
     update(t) {
       for (const f of timed) f(t);
       cast.update(t);

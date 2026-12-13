@@ -1,9 +1,9 @@
 {
   "_about": "Narration voice presets for engine/tools/narrate.py. 'default' is used unless --preset is given. Chosen by the user on 2026-11-26 after comparing takes of 008's script with six Ricks Clips Shorts (median pitch 185 to 207 Hz, pitch spread 149 to 170 Hz, 203 to 230 wpm). A gemini preset sends `direction`, a blank line and the script in one request; the model also speaks the direction, so the take is cut where the script's first words begin, raised by `pitch` (formant kept), and every pause is cut to `tighten.keep` seconds. Gemini output is not byte-for-byte repeatable: keep audio/voiceover.raw.wav, and narrate.py rebuilds the same voiceover.wav from it with no request.",
-  "default": "el_bright_breath",
+  "default": "fenrir",
   "presets": {
     "fenrir": {
-      "role": "channel default from 2026-11-26 to 2026-12-03; replaced by el_bright when the user said to use ElevenLabs for all voice. Use only when the user asks",
+      "role": "the channel voice again since 2026-12-09 (the user went back to the old style and voice); it was the default 2026-11-26 to 2026-12-03 and made 001 to 042",
       "provider": "gemini",
       "model": "gemini-3.8-flash-tts",
       "voice": "Fenrir",
@@ -142,7 +142,7 @@
       }
     },
     "el_bright_breath": {
-      "role": "channel default since 2026-12-05: the Bright voice (Ex4Kn9ci7BFQoMq1Chgk, paid account) with 0.3 s breaths kept at sentence ends, as the Ricks Clips narrator does (research/RicksClips3000/top5.md section 5; the user's choice, 2026-12-05). el_bright (0.06 s pauses) stays for rebuilding 2026-12-03 to 12-04 takes.",
+      "role": "channel default 2026-12-05 to 2026-12-09 (Ricks-style videos 019, 021, 051, 101, 102); replaced by fenrir on 2026-12-09: the Bright voice (Ex4Kn9ci7BFQoMq1Chgk, paid account) with 0.3 s breaths kept at sentence ends, as the Ricks Clips narrator does (research/RicksClips3000/top5.md section 5; the user's choice, 2026-12-05). el_bright (0.06 s pauses) stays for rebuilding 2026-12-03 to 12-04 takes.",
       "voice": "Ex4Kn9ci7BFQoMq1Chgk",
       "provider": "elevenlabs",
       "model": "eleven_v4",

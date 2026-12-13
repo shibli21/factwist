@@ -36,7 +36,13 @@ function leanTo(P, spec, local, w) {
   const dz = local.z - sh.z, dx = local.x - sh.x, dy = local.y - sh.y, h = Math.hypot(dx, dz) || 1e-6;
   P.pitch += 0.75 * k * (dz / Math.max(h, 0.2)) * (dy < 0 ? 1 : 0.6);
   P.roll += 0.4 * k * (dx / Math.max(h, 0.2));
-  if (dy < -m.arm * 0.6) { P.hip -= Math.min(m.leg * 0.45, -dy - m.arm * 0.6) * w; P.bowL = [0.3, 0, 1]; P.bowR = [-0.3, 0, 1]; }
+  // a low target: a standing body crouches; a seated one leans further forward instead (crouching sank 101's waiter
+  // 20 cm through his stool when he reached for a saw on the floor)
+  if (dy < -m.arm * 0.6) {
+    const need = Math.min(m.leg * 0.45, -dy - m.arm * 0.6) * w;
+    if (P.seated) P.pitch += Math.min(0.5, need / Math.max(0.2, m.shY - P.hip - spec.hipY + m.leg)) * 1.6;
+    else { P.hip -= need; P.bowL = [0.3, 0, 1]; P.bowR = [-0.3, 0, 1]; }
+  }
 }
 
 // ---- movement -----------------------------------------------------------------------
@@ -764,6 +770,21 @@ react('clutchBelly', 2.0, ['armL', 'armR', 'body', 'headBob'], (P, w, lt, ctx, o
   P.head[1] += 0.08 * w;
   P.roll += 0.035 * w * Math.sin(lt * 2.4);
   if (w > 0.3 && o.face !== false) P._face = o.face || 'sad';
+});
+// salute(dur, { hand, face })   a military salute: the hand's edge snapped up to the brow over the eye on its side, the
+// elbow out to the side, chest up (dur may be Infinity: held); the face only changes if `face` is given; added for 102
+defineAction('salute', (cur, dur = 2.0, o = {}) => {
+  const s = o.hand || 'R';
+  cur.over({
+    dur, ch: [...armCh(s), 'body'], in: o.in ?? 0.16, out: 0.25,
+    fn(P, w, lt, ctx) {
+      const m = M(ctx.spec), R = ctx.spec.headR || m.arm * 0.5, hz = ctx.spec.head[2];
+      hand(P, ctx.spec, s, [sgn(s) * R * 0.72, m.headY + P.hip + R * 0.3, hz + R * 0.8], w);
+      P['pole' + s] = [sgn(s), 0.1, 0.35];
+      P.pitch -= 0.04 * w;
+      if (w > 0.3 && o.face) P._face = o.face;
+    },
+  });
 });
 // drink(prop, { hand, dur, grip: { pos }, tilt })   bring what is held up to the mouth, tip it and the head back,
 // then lower it to where it was carried. While it lasts the prop is kept upright in the actor's own frame and tipped

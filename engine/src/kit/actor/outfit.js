@@ -196,11 +196,23 @@ const MODELLED = {
       b.position.set(s * Math.sin(A / 2) * R * 1.01, R * 0.43, Math.cos(A / 2) * R * 1.01);
       g.add(b);
     }
-    if (o.badge === false) { // (added for 102) the badge is missing: a pale unfaded patch of cloth where it was, ringed by its stitch holes
-      const patch = part(ball(R * 0.17, 1, 1.25, 0.22), matte(shadeHex(cloth, 0.42), 0.9), lw * 0.5);
+    if (o.badge === false) { // (added for 102) the badge is missing: a dark circle of unfaded cloth where it was, ringed by
+      // light stitch holes, with two bare thread stubs left in the middle: it reads as "something was here" in any light
+      const patch = part(ball(R * 0.17, 1, 1.25, 0.12), matte(o.patch || '#0b1222', 0.95), lw * 0.5);
       patch.position.set(0, R * 0.8, R * 1.1);
       patch.rotation.x = -0.25;
       g.add(patch);
+      for (let i = 0; i < 12; i++) { // the stitch holes the badge was sewn on with
+        const a = (i / 12) * Math.PI * 2, hole = part(ball(R * 0.018), matte(o.stitch || '#efe8d6', 0.8), 0);
+        hole.position.set(Math.cos(a) * R * 0.14, R * 0.8 + Math.sin(a) * R * 0.175, R * 1.1 + 0.03 * R - Math.sin(a) * R * 0.04);
+        g.add(hole);
+      }
+      for (const s of [-1, 1]) { // two cut threads sticking out
+        const th = part(new THREE.CylinderGeometry(R * 0.008, R * 0.008, R * 0.07, 5), matte(o.stitch || '#efe8d6', 0.8), 0);
+        th.position.set(s * R * 0.03, R * 0.82, R * 1.15);
+        th.rotation.set(Math.PI / 2 - 0.25, 0, s * 0.5);
+        g.add(th);
+      }
       g.rotation.x = -0.04;
       g.position.y = R * 0.08;
       return g;

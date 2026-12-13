@@ -1,63 +1,93 @@
-  0.00 s   -17.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -14.0 dB  bgm-marty-gots-a-plan.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -32.0 dB  birds-isaiah658_0.ogg  gulls
   0.00 s    -3.0 dB  sea-hull.mp3  sea against the hull
-  2.93 s   -15.0 dB  swish-9.wav  whip into s2
-  3.02 s   -27.0 dB  amb_outdoor1_loop.ogg  sea wind
-  3.02 s   -30.0 dB  birds-isaiah658_0.ogg  gulls, morning
-  7.97 s   -16.0 dB  cloth2.ogg  pats his coat pockets
-  8.42 s   -16.0 dB  cloth2.ogg  pats his coat pockets
-  8.88 s   -18.0 dB  impactMetal_light_001.ogg  a ball out of the pocket
-  9.42 s   -18.0 dB  impactMetal_light_002.ogg  the second ball
- 10.76 s   -27.0 dB  amb_outdoor1_loop.ogg  sea wind
- 17.27 s   -24.0 dB  creak1.ogg  halyard block
- 17.55 s   -24.0 dB  creak1.ogg  halyard block
- 17.83 s   -24.0 dB  creak1.ogg  halyard block
- 17.94 s   -18.0 dB  cloth3.ogg  the flag flutters out at the truck
- 18.11 s   -24.0 dB  creak1.ogg  halyard block
- 21.32 s   -17.0 dB  cloth1.ogg  he grabs the sleeve
- 23.86 s   -22.0 dB  impactWood_light_003.ogg  the wheel spins
- 24.04 s   -22.0 dB  impactWood_light_003.ogg  the wheel spins
- 24.22 s   -22.0 dB  impactWood_light_003.ogg  the wheel spins
- 24.40 s   -22.0 dB  impactWood_light_003.ogg  the wheel spins
- 24.58 s   -22.0 dB  impactWood_light_003.ogg  the wheel spins
- 24.74 s   -15.0 dB  swish-9.wav  whip into s5
- 24.78 s    -6.0 dB  hull-slam.mp3  generated: the hulls slam together
- 26.40 s   -16.0 dB  creak3.ogg  rigging tangled
- 27.01 s    -7.0 dB  sail-rip.mp3  generated: shot through the sails
- 28.32 s    -3.0 dB  broadside.mp3  generated: the Gamo's broadside
- 31.99 s   -27.0 dB  amb_outdoor1_loop.ogg  sea wind
- 34.55 s    -5.0 dB  small-guns.mp3  generated: Speedy fires into them
- 35.88 s   -18.0 dB  creak2.ogg  she swings back alongside
- 36.47 s   -15.0 dB  swish-9.wav  whip into s7
- 36.86 s   -20.0 dB  impactWood_light_000.ogg  feet on the battens
- 37.21 s   -20.0 dB  impactWood_light_001.ogg  feet on the battens
- 37.64 s   -20.0 dB  impactWood_light_002.ogg  feet on the battens
- 37.94 s   -20.0 dB  impactWood_light_003.ogg  feet on the battens
- 38.34 s   -20.0 dB  impactWood_light_000.ogg  feet on the battens
- 38.63 s   -20.0 dB  cloth3.ogg  soot rubbed on
- 40.22 s   -22.0 dB  impactWood_light_001.ogg  more climbing
- 40.54 s   -22.0 dB  impactWood_light_002.ogg  more climbing
- 40.86 s   -22.0 dB  impactWood_light_003.ogg  more climbing
- 41.18 s   -22.0 dB  impactWood_light_000.ogg  more climbing
- 41.50 s   -22.0 dB  impactWood_light_001.ogg  more climbing
- 41.82 s   -22.0 dB  impactWood_light_002.ogg  more climbing
- 42.94 s   -22.0 dB  creak1.ogg  halyard running
- 43.16 s   -22.0 dB  creak1.ogg  halyard running
- 43.38 s   -22.0 dB  creak1.ogg  halyard running
- 43.60 s   -22.0 dB  creak1.ogg  halyard running
- 43.82 s   -22.0 dB  creak1.ogg  halyard running
- 44.02 s   -16.0 dB  cloth4.ogg  the flag drops
- 46.72 s   -20.0 dB  impactWood_light_000.ogg  belaying pins lowered
- 46.84 s   -20.0 dB  impactWood_light_001.ogg  belaying pins lowered
- 46.96 s   -20.0 dB  impactWood_light_002.ogg  belaying pins lowered
- 47.30 s    -9.0 dB  sea-hull.mp3  sea against the hull
- 48.68 s   -14.0 dB  click_002.ogg  pill: tall
- 49.36 s   -14.0 dB  click_003.ogg  pill: guns
- 51.48 s   -14.0 dB  click_002.ogg  pill: down2
- 51.87 s   -14.0 dB  impactWood_medium_000.ogg  the gun hits its stop
- 52.02 s   -12.0 dB  impactWood_heavy_001.ogg  far: the shot hits her side
- 52.52 s   -18.0 dB  swish-3.wav  Speedy slides in close
- 53.78 s   -14.0 dB  confirmation_001.ogg  pill: over
- 56.18 s   -14.0 dB  click_003.ogg  pill: propped
- 57.11 s   -12.0 dB  impactWood_heavy_003.ogg  propped up: the shot goes up into her side
- 58.28 s   -14.0 dB  confirmation_003.ogg  pill: closer2
- 60.07 s    -3.0 dB  sea-hull.mp3  sea against the hull
+  2.75 s   -13.0 dB  creak2.ogg  the wheel heaved over
+  2.85 s   -18.0 dB  impactWood_light_000.ogg  the wheel's spokes clatter round
+  2.97 s   -19.0 dB  impactWood_light_001.ogg  the wheel's spokes clatter round
+  3.12 s   -20.0 dB  impactWood_light_002.ogg  the wheel's spokes clatter round
+  3.29 s   -21.0 dB  impactWood_light_003.ogg  the wheel's spokes clatter round
+  3.40 s   -18.0 dB  creak3.ogg  the hull heels over
+  3.48 s   -22.0 dB  impactWood_light_004.ogg  the wheel's spokes clatter round
+  3.70 s   -23.0 dB  impactWood_light_000.ogg  the wheel's spokes clatter round
+  3.94 s   -24.0 dB  impactWood_light_001.ogg  the wheel's spokes clatter round
+  4.32 s   -13.0 dB  boing.flac  his hat pops off
+  4.38 s   -15.0 dB  pluck_002.ogg  the '!'
+  4.48 s   -16.0 dB  drop_002.ogg  the sweat drop
+  6.80 s   -27.0 dB  amb_outdoor1_loop.ogg  sea wind
+  6.80 s   -29.0 dB  birds-isaiah658_0.ogg  gulls, morning
+  8.68 s   -18.0 dB  bookFlip1.ogg  the log's page stirs
+ 11.63 s   -15.0 dB  cloth2.ogg  pats his coat pockets
+ 12.08 s   -15.0 dB  cloth2.ogg  pats his coat pockets
+ 12.43 s   -16.0 dB  cloth3.ogg  hands into the pockets
+ 12.99 s   -15.0 dB  impactMetal_light_001.ogg  the balls clack in his palms
+ 13.06 s   -15.0 dB  impactMetal_light_002.ogg  the balls clack in his palms
+ 13.14 s   -15.0 dB  impactMetal_light_003.ogg  the balls clack in his palms
+ 13.74 s   -18.0 dB  glass_002.ogg  a ting: the whole broadside
+ 14.20 s   -27.0 dB  amb_outdoor1_loop.ogg  sea wind
+ 14.20 s   -30.0 dB  crowd_shouting_0.ogg  300 men, far off
+ 15.74 s   -15.0 dB  click_003.ogg  300+ MEN
+ 16.75 s   -15.0 dB  click_002.ogg  54 MEN
+ 17.27 s   -27.0 dB  amb_outdoor1_loop.ogg  sea wind
+ 17.56 s   -21.0 dB  creak1.ogg  halyard block
+ 17.82 s   -21.0 dB  creak1.ogg  halyard block
+ 18.08 s   -21.0 dB  creak1.ogg  halyard block
+ 18.34 s   -21.0 dB  creak1.ogg  halyard block
+ 18.60 s   -21.0 dB  creak1.ogg  halyard block
+ 18.91 s   -14.0 dB  cloth4.ogg  the flag flutters out at the truck
+ 19.37 s   -31.0 dB  crowd_shouting_0.ogg  the Gamo's crew
+ 19.92 s   -18.0 dB  impactPunch_medium_002.ogg  the officer's hand up: hold fire
+ 21.24 s    -4.0 dB  hull-slam.mp3  generated: the hulls slam together
+ 22.12 s   -17.0 dB  boing.flac  the officer's hat pops off
+ 22.68 s   -15.0 dB  creak3.ogg  rigging tangled, timbers groan
+ 23.89 s    -2.0 dB  broadside.mp3  generated: the Gamo's broadside
+ 24.56 s    -5.0 dB  sail-rip.mp3  generated: shot through the sails
+ 25.15 s   -10.0 dB  impactPunch_heavy_001.ogg  the last guns, point blank
+ 25.87 s   -16.0 dB  swish-3.wav  the balls whistle over
+ 26.99 s   -20.0 dB  ogalaughter_2.ogg  the crew laugh
+ 27.35 s   -10.0 dB  sea-hull.mp3  sea against the hull
+ 31.84 s   -12.0 dB  impactWood_medium_000.ogg  the gun hits its stop
+ 31.96 s    -9.0 dB  impactWood_heavy_001.ogg  far: the shot hits her side
+ 32.51 s   -17.0 dB  swish-5.wav  Speedy slides in close
+ 32.95 s    -9.0 dB  small-guns.mp3  generated: the Gamo's gun
+ 33.53 s   -16.0 dB  swish-2.wav  the ball goes over the deck
+ 36.75 s    -6.0 dB  small-guns.mp3  generated: Speedy's propped gun
+ 37.52 s    -8.0 dB  impactWood_heavy_003.ogg  up through the Gamo's side
+ 38.41 s   -18.0 dB  crowd_shouting_0.ogg  the Spanish shout
+ 38.51 s    -3.0 dB  sea-hull.mp3  sea against the hull
+ 38.56 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  running feet
+ 38.72 s   -17.0 dB  sfx100v2_footstep_wood_02.ogg  running feet
+ 38.88 s   -17.0 dB  sfx100v2_footstep_wood_03.ogg  running feet
+ 39.04 s   -17.0 dB  sfx100v2_footstep_wood_04.ogg  running feet
+ 39.20 s   -17.0 dB  sfx100v2_footstep_wood_01.ogg  running feet
+ 39.36 s   -17.0 dB  sfx100v2_footstep_wood_02.ogg  running feet
+ 39.55 s   -16.0 dB  sfx100v2_air_02.ogg  the leader's steam
+ 42.82 s   -16.0 dB  impactWood_light_000.ogg  feet on deck and plank
+ 43.04 s   -17.0 dB  impactWood_light_001.ogg  feet on deck and plank
+ 43.26 s   -18.0 dB  impactWood_light_002.ogg  feet on deck and plank
+ 43.48 s   -16.0 dB  impactWood_light_003.ogg  feet on deck and plank
+ 43.62 s   -15.0 dB  swish-9.wav  whip pan to the Gamo's deck
+ 43.70 s   -17.0 dB  impactWood_light_004.ogg  feet on deck and plank
+ 43.92 s   -18.0 dB  impactWood_light_000.ogg  feet on deck and plank
+ 44.14 s   -16.0 dB  impactWood_light_001.ogg  feet on deck and plank
+ 44.36 s   -17.0 dB  impactWood_light_002.ogg  feet on deck and plank
+ 45.25 s   -14.0 dB  eviljest.flac  a pirate's laugh
+ 45.42 s   -17.0 dB  drop_003.ogg  the Spanish go pale
+ 47.27 s   -16.0 dB  drop_002.ogg  the sweat drop
+ 47.91 s   -14.0 dB  creak1.ogg  the wheel creaks
+ 48.74 s   -20.0 dB  creak1.ogg  halyard running
+ 48.96 s   -20.0 dB  creak1.ogg  halyard running
+ 49.18 s   -20.0 dB  creak1.ogg  halyard running
+ 49.40 s   -20.0 dB  creak1.ogg  halyard running
+ 49.62 s   -20.0 dB  creak1.ogg  halyard running
+ 49.78 s   -13.0 dB  cloth4.ogg  the flag drops
+ 52.41 s   -15.0 dB  dropLeather.ogg  arms lowered
+ 53.13 s   -27.0 dB  amb_outdoor1_loop.ogg  sea wind
+ 54.30 s   -20.0 dB  crowd_shouting_0.ogg  the winners cheer
+ 56.56 s   -16.0 dB  clothBelt.ogg  the salute
+ 56.87 s   -17.0 dB  impactWood_light_002.ogg  the wheel spins
+ 56.89 s   -13.0 dB  impactBell_heavy_002.ogg  the ship's bell on the punchline
+ 56.98 s   -18.0 dB  impactWood_light_003.ogg  the wheel spins
+ 57.11 s   -19.0 dB  impactWood_light_004.ogg  the wheel spins
+ 57.26 s   -20.0 dB  impactWood_light_000.ogg  the wheel spins
+ 57.43 s   -21.0 dB  impactWood_light_001.ogg  the wheel spins
+ 57.62 s   -22.0 dB  impactWood_light_002.ogg  the wheel spins

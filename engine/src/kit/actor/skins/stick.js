@@ -75,42 +75,44 @@ function setSeg(m, a, b, r) {
 //        sleeves: (default: the costume's own, outfit.js sleevesFor) false | { color, cuff, short },
 //        shoes: (default dark brown) colour | false, boots: colour (instead of shoes),
 //        scarf: colour (two tails at the back of the neck that trail behind the actor's motion and flutter) }
-export function stickSkin(opt = {}) {
+export function stickSkin(opt = {}, style = null) {
   validateStickmanOpt(opt);
   const d = opt.D || 0.6;
-  const R = (0.5 - PROP.OUT / 2) * d, lw = PROP.OUT * d, lr = PROP.LINE * d;
+  const R = (0.5 - PROP.OUT / 2) * d, lw = PROP.OUT * d, lr = (style ? 0.028 : PROP.LINE) * d;
   const spec = {
     D: d, hipY: PROP.LEG * d, legLen: PROP.LEG * d, ankle: PROP.ANKLE * d, armUp: PROP.ARM_UP * d, armLo: PROP.ARM_LO * d,
-    shoulder: PROP.SHOULDER.map((v) => v * d), hip: PROP.HIP.map((v) => v * d), head: PROP.HEAD.map((v) => v * d), stance: PROP.STANCE * d,
+    shoulder: (style?.shoulder ?? PROP.SHOULDER).map((v) => v * d), hip: PROP.HIP.map((v) => v * d), head: (style ? [0, 1.21, 0.19] : PROP.HEAD).map((v) => v * d), stance: PROP.STANCE * d,
     height: (PROP.LEG + PROP.HEAD[1] + 0.5) * d, headR: R,
     // where a hand rests to stroke the chin, from the head's centre: on the chin, or on the front of a beard
     chin: opt.beard === 'full' || opt.beard === 'long' ? [0, -1.0 * R, 1.22 * R] : // (far enough out that the forearm clears the beard on its way to it)
        opt.beard === 'goatee' ? [0, -0.9 * R, 0.92 * R] : [0, -0.74 * R, 0.9 * R],
-    hangOut: 0.3, // a hanging arm clears the belly, so it is seen to start at the shoulder
-    torso: { r: 0.39 * d, h: 0.8 * d, // belly bounds in body space, so arm IK keeps the elbow outside the torso
+    hangOut: style ? 0.205 : 0.3, // a hanging arm clears the belly, so it is seen to start at the shoulder
+    torso: { r: (style?.width ?? 0.39) * d, h: (style ? 0.87 : 0.8) * d, // belly bounds in body space, so arm IK keeps the elbow outside the torso
       profile: BEAN.slice(1, -1).map(([r, y]) => [r * d * 0.9, y * d]) }, // its outline, [depth radius, height] (actions.js lyingPose)
     kneeless: true, legN: NLEG_, // the leg is drawn as core.legArc with this many segments (contact.js tests the same line)
     handR: PROP.HAND * d,
   };
   const NLEG = NLEG_;
   const arms = {}, legs = {};
-  let face = null, lastFace = null, hat = null, torso = null, skullMesh = null, glasses = null, sleeve = null, shoe = null, beard = null;
+  let updatePortrait = null, face = null, lastFace = null, hat = null, torso = null, skullMesh = null, glasses = null, sleeve = null, shoe = null, beard = null;
   const tails = [];
 
   function build({ g, body, head }) {
-    const tg = new THREE.LatheGeometry(BEAN_SMOOTH.map(([r, y]) => new THREE.Vector2(Math.max(r, 1e-4) * d, y * d)), 64, Math.PI, Math.PI * 2);
+    const tg = style ? style.torso(d) : new THREE.LatheGeometry(BEAN_SMOOTH.map(([r, y]) => new THREE.Vector2(Math.max(r, 1e-4) * d, y * d)), 64, Math.PI, Math.PI * 2);
+    if (!style) {
     const uv = tg.attributes.uv, pos = tg.attributes.position;
     for (let i = 0; i < uv.count; i++) uv.setY(i, pos.getY(i) / (PROP.TORSO_H * d));
     tg.scale(1, 1, 0.9);
     tg.computeVertexNormals();
+    }
     const cos = typeof opt.costume === 'string' ? { kind: opt.costume } : opt.costume || { kind: 'plain' };
     const { kind, ...cosOpt } = cos;
-    torso = new THREE.Mesh(tg, charMat({ map: costumeTex(kind, cosOpt), tone: 0.9, spec: 1.15 }));
+    torso = new THREE.Mesh(tg, charMat({ map: style && !opt.costume ? style.costume() : costumeTex(kind, cosOpt), tone: 0.9, spec: 1.15 }));
     torso.castShadow = torso.receiveShadow = true;
     ink(torso, lw);
     body.add(torso);
 
-    const skull = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64), charMat({ color: opt.skin || '#ffffff', tone: 0.93, edge: -0.35, spec: 0.55 }));
+    const skull = new THREE.Mesh(style ? style.head(R) : new THREE.SphereGeometry(R, 96, 64), charMat({ map: style?.portrait(), color: opt.skin || '#ffffff', tone: 0.93, edge: -0.35, spec: 0.55 }));
     skull.castShadow = skull.receiveShadow = true;
     skullMesh = skull;
     // the head's line comes forward over the collar only: not over hair, sideburns or a hat
@@ -120,12 +122,15 @@ export function stickSkin(opt = {}) {
     hh.userData.hull = true;
     skull.add(hh);
     head.add(skull);
+    if (style) updatePortrait = style.animate(skull);
+    else {
     face = makeFace(R, { moustache: opt.moustache, freckles: opt.freckles, wrinkles: opt.wrinkles, eyeColor: opt.eyeColor, blush: opt.blush, glasses: !!opt.glasses, hat: !!opt.hat && opt.hat !== 'none' });
     head.add(face.mesh);
+    }
     hat = makeHat(R, opt.hat, opt.hatOpt, lw * 0.8);
     // under a hat only the sides and back of the hair show
     const hairStyle = hat && (opt.hair === undefined || opt.hair === 'side') ? 'short' : opt.hair || 'side';
-    head.add(makeHair(R, hairStyle, opt.hairColor, lw * 0.8, opt.hairAccent, { sideburns: opt.sideburns, hat: !!hat, beard: opt.beard === 'full' || opt.beard === 'long' }));
+    if (!style || opt.hair) head.add(makeHair(R, hairStyle, opt.hairColor, lw * 0.8, opt.hairAccent, { sideburns: opt.sideburns, hat: !!hat, beard: opt.beard === 'full' || opt.beard === 'long' }));
     if (opt.beard) head.add((beard = makeBeard(R, opt.beard, opt.beardColor || opt.hairColor, lw * 0.8)));
     if (hat) head.add(hat);
     if (opt.glasses) {
@@ -218,14 +223,18 @@ export function stickSkin(opt = {}) {
   function draw(J, p) {
     // face: expression swaps in one frame; the patch slides a little with the eye direction
     const name = p.talk > 0.5 && (p.face === 'calm' || p.face === 'deadpan' || p.face === 'smug') ? 'talk' : p.face;
+    const lk = p.look || [0, 0];
+    if (updatePortrait) updatePortrait(name, p.blink > 0.5, lk);
+    else {
     if (name !== lastFace) { face.set(name); lastFace = name; }
     face.blink(p.blink > 0.5);
     // (the slide is limited: looking far down slid the eyes, and the glasses with them, onto the cheek; 027 QA)
-    const lk = p.look || [0, 0], cl = (x, m) => Math.max(-m, Math.min(m, x));
+    const cl = (x, m) => Math.max(-m, Math.min(m, x));
     face.mesh.rotation.set(cl(lk[1], 0.2), cl(lk[0], 0.35), 0);
+    }
     // a beard's tail turns back against the head's turn, so it keeps hanging in front of the chest
     if (beard && beard.userData.twist) beard.userData.twist.uniform.value.x = -(p.head ? p.head[0] : 0) * beard.userData.twist.k;
-    if (glasses) glasses.rotation.copy(face.mesh.rotation); // the glasses stay on the eyes when they look aside
+    if (glasses) glasses.rotation.copy((face?.mesh ?? skullMesh).rotation); // the glasses stay on the eyes when they look aside
 
     // scarf tails: hang down the back, trail away from the direction of travel, flutter with speed
     if (tails.length) {

@@ -3,6 +3,17 @@
 The brief given to each builder (an agent or a person) that builds one video's picture and cue sheet. The
 pipeline itself is `CLAUDE.md`; this file only says what a builder does, in what order, and what it must not touch.
 
+## Briefing a builder (for the session that starts one)
+
+- **Two builders per video, one after the other.** A *picture builder* does steps 1 to 7 and ends by writing a
+  `## Handover` section at the end of `script.md`: the places and their shots, kit additions, the frames checked, open
+  problems. Then a fresh *sound builder* does steps 8 to 10 from `script.md` (cards and handover). Each starts with a
+  small context instead of one builder carrying 700,000 tokens by the end.
+- **A short prompt** (about 4,000 characters at most): the video folder, what is done and locked, the story's intent and
+  anything this video needs that its files do not say (a transcriber's misheard name, a reused model). Point to this
+  brief for the rest.
+- Give facts, not reading lists: never a session transcript or log, never "read all of" another video's folder.
+
 ## The rule this brief exists for
 
 Every new video follows the **Ricks Clips study** (user's decision, 2026-12-05; `research/RicksClips3000/top5.md`),
@@ -46,16 +57,25 @@ The narration is limited to 10 Gemini requests a day, so a builder may start bef
   word times into `W` and `CUT` (`narrate.py` has already set `frames`; keep it), adjust any hard-coded time literals,
   re-check stills at every beat, write `sounds.py` and check it, make the thumbnail, clean up, report.
 
-## Read first
+## Read first (small: every step you take re-reads all of your context)
 
-1. `CLAUDE.md` (all of it), `docs/house-style.md`, `GLOSSARY.md`.
-2. 005, the worked example: `scene.js`, `timing.json`, `places/airfield.js` (every part of the kit and the timeline),
-   `places/office.js` (an interior with seated people), `places/sky.js`, `places/reveal.js` (the mechanism cutaway:
-   `xray`, labels), `bomber.js` (a hero prop with 8+ kinds of small part), `sounds.py`, `script.md`, `youtube.md`.
-3. The kit: `engine/src/kit/toy/` (`mat.js`, `parts.js`, `env.js`, `fx.js`, `labels.js`, `furniture.js`),
-   `engine/src/kit/actor/` (`index.js`, `timeline.js`, `actions.js`, `face.js`, `outfit.js`, `wardrobe.js`, `skins/stick.js`),
-   `engine/src/kit/stage/` (`world.js`, `flight.js`).
-4. Your video: `breakdown.md` if it has one (it is the plan), `voiceover.txt`, `sentence_times.json`.
+1. `CLAUDE.md` is already in your context. Load the skills `ricks-stickman` and `ricks-camera` with the Skill tool.
+2. `docs/kit-reference.md`: every kit export, actor action, gag, mood and `makeStickman` option, with its arguments and
+   comment. Search it (`grep -n "lamp\|door" docs/kit-reference.md`); open a kit file only where a line there is not enough.
+3. One worked Ricks place: `engine/src/gym/proto/plaza.js` (cast, gags, flights), plus `proto/street.js` if your video has
+   a vehicle. `engine/template/` is the starter. From any other video, read only the lines you need (`sed -n`).
+4. `GLOSSARY.md`; `docs/house-style.md` "What goes wrong" before judging stills (the rest when a question comes up).
+5. Your video: `script.md`, `breakdown.md` if it has one, `voiceover.txt`, `sentence_times.json`.
+
+## Work in few steps
+
+A build took 430 to 560 steps on 2026-12-05; most were lookups and one-fix-at-a-time rounds.
+- One preflight round, one pass: fix every finding it lists (one `Edit` per file, all of that file's fixes), then run
+  preflight once. The `Edit` tool keeps a file's CRLF line endings; a script only for a change across many files.
+- Look up in `docs/kit-reference.md`, several names in one `grep`, before opening source files.
+- Stills: every frame of a round in one `stills.mjs` call; read `out/sheet.jpg` first, open single stills only where
+  the sheet shows a problem.
+- Long commands (preflight, stills, the motion test) in the foreground with `timeout: 600000`: one call, one result.
 
 ## Steps
 
@@ -89,16 +109,19 @@ The narration is limited to 10 Gemini requests a day, so a builder may start bef
    the behaviour or signature of anything that exists (005 and the other videos depend on it); only add new exports;
    edit shared kit files with small `Edit` calls, never by rewriting the whole file; run `bun test` in `engine/` after an
    actor change. When unsure, keep it in your own video folder.
-6. **Preflight, then stills** (in `engine/`): `bun tools/preflight.mjs NNN-slug` after every edit, until clean (seconds;
-   what each finding means and its fix: skill `ricks-stickman`). Then `node tools/stills.mjs NNN-slug --scale 0.5 <frame> <frame> ...` bundles only your
+6. **Preflight, then stills** (in `engine/`): `bun tools/preflight.mjs NNN-slug` after every edit, until clean (10 to 35 s;
+   what each finding means and its fix: skill `ricks-stickman`). Run preflight and stills in the foreground with a
+   10-minute Bash timeout (`timeout: 600000`): one call each, which returns the result. `stills.mjs` reuses a clean
+   preflight while nothing has changed, so preflight-then-stills checks only once. Then `node tools/stills.mjs NNN-slug --scale 0.5 <frame> <frame> ...` bundles only your
    video and writes `out/stills/` and `out/sheet.jpg`. Put many frames in one call (the graphics card is shared).
    Check every flight at each beat and between beats; open the sheet and single stills (the Read tool shows
    images). Fix everything in the "What goes wrong" table of `docs/house-style.md`, and re-check, until it is clean.
 7. **Motion test**: render 3 s of a flight where someone acts:
    `FACTWIST_ONLY=NNN-slug bunx remotion render src/index.jsx <id> ../videos/NNN-slug/out/test.mp4 --frames=A-B --gl=angle --scale=0.5`
    then pull six frames out with ffmpeg and look at them.
-8. **Sound**: `sounds.py` in the pattern of 005's. Library sounds only (`.claude/skills/directing-stickman-videos/assets/b-audio-library/`,
-   `catalog.json`); no ElevenLabs generation. A video restyled from an older version may reuse what is already in its
+8. **Sound**: `sounds.py` in the pattern of 005's. Library sounds first (`.claude/skills/directing-stickman-videos/assets/b-audio-library/`,
+   `catalog.json`); generate an effect or the music with ElevenLabs only where the library has no good fit
+   (`CLAUDE.md` step 7 has the commands and the key; one request per sound, no retries of a success). A video restyled from an older version may reuse what is already in its
    `audio/sfx/` (`m.sfx / "name.mp3"`). A plucked or mallet suspense bed from the first second to the
    last, about -17 dB, up to about -13 at the disaster, often dipping under the reveal (`CLAUDE.md` step 7). 3 to 4
    effects every 10 s on in-world events and key nouns. Dissolves are silent; a swish on every whip. Check it with
@@ -130,8 +153,10 @@ Before reporting, look at a sheet of one frame per second over the whole video a
 ## Shared machine
 
 Several builders share one PC whose C: drive is nearly full. Delete stills, sheets and test renders as soon as you
-have looked at them. `stills.mjs` deletes its own webpack bundle; a CLI still or render leaves one in Temp. If a bundle
-fails with a webpack cache error ("reading 'call'"), another builder collided with you: retry. Run `mix.py` with
+have looked at them. `stills.mjs` keeps one bundle per video in Temp (`factwist-bundle/`, reused while nothing changes,
+older ones deleted by itself); a CLI still or render leaves one in Temp. If a bundle
+fails with a webpack cache error ("reading 'call'"), another builder collided with you: retry. Preflight runs on the
+processor and takes no lock, so builders checking at the same time slow each other down. Run `mix.py` with
 `< /dev/null` when you background it.
 
 ## Report (short)

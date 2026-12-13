@@ -1,111 +1,99 @@
 1
-00:00:00,000 --> 00:00:03,090
-He steered his tiny ship straight into the side of a giant.
+00:00:00,000 --> 00:00:01,150
+He had 14 guns.
 
 2
-00:00:03,200 --> 00:00:07,670
-You see, in May 1801, Lord Cochrane commanded HMS Speedy, off Spain.
+00:00:01,420 --> 00:00:02,210
+They had 32.
 
 3
-00:00:07,640 --> 00:00:10,730
-It was so small, he could carry its whole broadside in his pockets.
+00:00:02,520 --> 00:00:04,010
+So he steered straight at them.
 
 4
-00:00:11,040 --> 00:00:13,170
-Then a Spanish frigate came out: the Gamo.
+00:00:04,060 --> 00:00:04,830
+His crew froze.
 
 5
-00:00:13,200 --> 00:00:14,710
-32 guns to his 14.
+00:00:05,220 --> 00:00:09,870
+"Sir, she'll blow us out of the water!" This was Lord Cochrane, off Spain, in May 1801.
 
 6
-00:00:14,880 --> 00:00:16,810
-Over 300 men to his 54.
+00:00:10,020 --> 00:00:14,170
+His ship, HMS Speedy, was so small, he carried its whole broadside in his pockets.
 
 7
-00:00:17,000 --> 00:00:18,610
-Cochrane raised an American flag.
+00:00:14,480 --> 00:00:17,250
+The Spanish frigate Gamo had over 300 men to his 54.
 
 8
-00:00:18,740 --> 00:00:20,230
-The Spanish held fire, confused.
+00:00:17,540 --> 00:00:19,370
+So Cochrane raised an American flag.
 
 9
-00:00:20,500 --> 00:00:21,350
-His crew stared.
+00:00:19,620 --> 00:00:21,790
+The Spanish held fire, and Speedy closed in.
 
 10
-00:00:21,520 --> 00:00:24,950
-"Sir, she'll blow us out of the water!" But Cochrane steered closer still.
+00:00:21,860 --> 00:00:23,470
+She slammed into the Gamo's side.
 
 11
-00:00:24,960 --> 00:00:27,930
-Speedy slammed alongside and tangled in the giant's rigging.
+00:00:23,560 --> 00:00:25,650
+The Gamo fired her broadside, point blank.
 
 12
-00:00:27,980 --> 00:00:29,650
-The Gamo fired her broadside.
+00:00:25,720 --> 00:00:27,390
+And the balls flew over their heads.
 
 13
-00:00:29,400 --> 00:00:32,110
-It tore through Speedy's sails, high over the deck.
-
-14
-00:00:32,120 --> 00:00:33,930
-Then the Spanish massed to board.
-
-15
-00:00:33,900 --> 00:00:36,710
-Cochrane pulled away, fired into them, and closed again.
-
-16
-00:00:36,660 --> 00:00:38,110
-So he sent every man across.
-
-17
-00:00:38,320 --> 00:00:40,370
-Some blackened their faces to look like pirates.
-
-18
-00:00:40,600 --> 00:00:42,690
-Only the ship's doctor stayed at Speedy's wheel.
-
-19
-00:00:42,700 --> 00:00:44,530
-A sailor tore down the Spanish flag.
-
-20
-00:00:44,600 --> 00:00:46,510
-The Spanish thought their officers had surrendered.
-
-21
-00:00:46,600 --> 00:00:47,410
-They stopped fighting.
-
-22
-00:00:47,440 --> 00:00:48,110
+00:00:27,560 --> 00:00:28,230
 Here's the trick.
 
-23
-00:00:48,180 --> 00:00:50,970
+14
+00:00:27,980 --> 00:00:30,850
 The Gamo was tall, and her guns sat high in her side.
 
-24
-00:00:50,920 --> 00:00:52,590
+15
+00:00:30,900 --> 00:00:32,490
 They could only tilt down so far.
 
-25
-00:00:52,520 --> 00:00:55,110
+16
+00:00:32,560 --> 00:00:34,990
 Up close, they fired right over Speedy's low deck.
 
-26
-00:00:55,280 --> 00:00:58,150
-Speedy's little guns, propped up, fired up through her sides.
+17
+00:00:35,100 --> 00:00:38,590
+But Speedy's little guns, propped on blocks, fired up through the Gamo's side.
 
-27
-00:00:57,900 --> 00:01:00,190
-The closer he got, the safer he was.
+18
+00:00:38,680 --> 00:00:40,470
+Still, the Spanish massed to board.
 
-28
-00:01:00,200 --> 00:01:03,370
-The safest place in that whole sea was right against her side.
+19
+00:00:40,680 --> 00:00:42,390
+So Cochrane did something crazier.
+
+20
+00:00:42,420 --> 00:00:43,690
+He sent every man across.
+
+21
+00:00:43,980 --> 00:00:45,810
+Some blackened their faces to look like pirates.
+
+22
+00:00:46,140 --> 00:00:48,330
+Only the ship's doctor stayed behind, at the wheel.
+
+23
+00:00:48,460 --> 00:00:50,150
+A sailor tore down the Spanish flag.
+
+24
+00:00:50,320 --> 00:00:53,170
+The Spanish thought their own officers had surrendered, and stopped fighting.
+
+25
+00:00:53,340 --> 00:00:57,430
+Speedy's 54 men had captured a ship with over 300, while their doctor steered.

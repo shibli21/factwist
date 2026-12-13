@@ -103,6 +103,7 @@ export function makeContact(stage) {
     near.length = 0;
     let sig = 0;
     for (const o of set) {
+      if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); // (a geometry made or swapped after the set was gathered: 002 crashed, 2026-12-06)
       _sph.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);
       if (_sph.center.distanceTo(c) < _sph.radius + R) {
         near.push(o);

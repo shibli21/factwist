@@ -39,7 +39,7 @@ fake head sniper, dummy head sniper trick, ww1 sniper trick, hesketh hesketh-pri
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
 - Voice: ElevenLabs "Factwist Storyteller Bright" (preset `el_bright`), the paid account (commercial licence).
 - Visibility: **scheduled** for Sat 5 Dec 2026, 3:00 AM Bangladesh (4 PM Fri US Eastern), uploaded 2026-12-05: https://youtube.com/shorts/dDjDAx7gh-I . Playlist: True Stories With a Twist. Captions uploaded. The channel's default tags are added on top of the list below.
-- Pinned comment (post once public): source link https://archive.org/stream/cu31924027946619/cu31924027946619_djvu.txt (Hesketh-Prichard's own account, "Sniping in France", 1920: the 18 men, the 20,000 sights, the heads, the two holes and the 67 of 71), with https://www.westernfrontassociation.com/world-war-i-articles/2008/october/hesketh-vernon-hesketh-prichard-and-the-british-school-of-sniping-on-the-western-front/ for the groove, the tube and the wig maker.
+- Pinned comment (**posted and pinned 2026-12-06**): source link https://archive.org/stream/cu31924027946619/cu31924027946619_djvu.txt (Hesketh-Prichard's own account, "Sniping in France", 1920: the 18 men, the 20,000 sights, the heads, the two holes and the 67 of 71), with https://www.westernfrontassociation.com/world-war-i-articles/2008/october/hesketh-vernon-hesketh-prichard-and-the-british-school-of-sniping-on-the-western-front/ for the groove, the tube and the wig maker.
 
 ## Known faults (checked on stills, one 3 s motion test, a frame every 2 s and a contact sheet of the final file; nobody has watched it in motion at full length or listened to it)
 

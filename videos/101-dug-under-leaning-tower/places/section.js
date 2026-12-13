@@ -54,11 +54,11 @@ export function buildSection() {
   const soft = M(new THREE.CircleGeometry(1, 40), softMat, { at: [1.6, -1.55, BD / 2 + 0.012], scale: [2.4, 0.62, 1], cast: false });
   g.add(soft);
   // the tower's foundation outline in the cut, and the north ground that the tubes lower
-  g.add(M(new THREE.PlaneGeometry(8.6 * 2 * S + 0.1, 0.35), matte('#e9e1d2', 0.6), { at: [0, -0.18, BD / 2 + 0.014], cast: false }));
 
   // ---- the tower model ----
   const tower = makeTower();
   tower.g.scale.setScalar(S);
+  tower.g.position.y = -0.12; // (seated: at a 5.5 degree lean the north edge of the base would lift 9 cm)
   g.add(tower.g);
 
   // ---- three tubes drawing soil from under the north side ----
@@ -89,8 +89,8 @@ export function buildSection() {
   const shots = [
     // 12. THE CUT-AWAY: in on the glowing soft clay ("south"), along to the tubes ("north"), then back to see the tower
     // turn upright on "meet it"
-    { name: 'section: the soft south side; lowering the north', from: CUT.section, to: CUT.still, in: 'dissolve', mood: STUDIO, shadow: 12, hazeD: 0.003, foreground: true, // (the cut face is the subject)
-      T: [CUT.section, W.south, W.north, W.meet + 0.2, CUT.still],
+    { name: 'section: the soft south side; lowering the north', from: CUT.section, to: CUT.reopen, in: 'dissolve', mood: STUDIO, shadow: 12, hazeD: 0.003, foreground: true, // (the cut face is the subject)
+      T: [CUT.section, W.south, W.north, W.meet + 0.2, CUT.reopen],
       pos: [[0.6, 1.4, 13], [1.4, -0.9, 7.8], [-1.2, 0.4, 11], [-0.4, 2.2, 12.5], [-0.4, 2.3, 13]],
       look: [[0.2, 0.2, 0], [1.6, -1.5, 3.1], [-1.2, 0.6, 2.0], [0.2, 1.4, 0], [0.2, 1.5, 0]],
       fov: [44, 40, 44, 44, 44], focus: [14, 4.8, 8.6, 13.5, 14], K: [40, 90, 90, 50, 50], band: 0.04, pace: 'push' },

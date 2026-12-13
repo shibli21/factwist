@@ -3,4 +3,5 @@
 import timing from './timing.json';
 import { buildWorld } from './scene.js';
 
-export default { look: 'toy', fps: timing.fps, frames: timing.frames, buildWorld };
+// camera: 'travel' (2026-12-06): flightcheck's STATIC and LAND findings block a render (the travelling camera).
+export default { look: 'toy', camera: 'travel', fps: timing.fps, frames: timing.frames, buildWorld };

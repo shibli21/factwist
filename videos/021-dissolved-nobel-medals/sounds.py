@@ -1,96 +1,127 @@
-"""Sound for "The Nobel Medals Hidden in Acid" (021-dissolved-nobel-medals).
-Run: python engine/tools/mix.py 021-dissolved-nobel-medals --wav-only   (the full mix runs after the central render)
-Times follow the flights in timing.json (CUT) and the word times (W); the few offsets match the constants in the place
-files (named beside each line). Library sounds only, all CC0 except the music (CC BY 4.0, credit in the description)."""
+"""Sound for "The Nobel Medals the Nazis Couldn't Find" (021-dissolved-nobel-medals), the Ricks Clips rebuild (script v2).
+Run: python engine/tools/mix.py 021-dissolved-nobel-medals --wav-only   (the full render runs it without --wav-only)
+The mix follows the Ricks Clips study (research/RicksClips3000/top5.md, section 6): a plucked suspense bed about 17 dB
+under the voice from the first frame to the last, up about 4 dB for the 1943 search (the climax), down under the reveal,
+stopping at the end without a long fade; 3 to 4 effects every 10 s on in-world events and key nouns; an ambience bed per
+place; dissolves, cuts and the flash silent; a soft whoosh on the push join into the jar. Event times come from W and CUT,
+or from the constants in the place files (named beside each line). Library sounds only (CC0, the music CC BY 4.0)."""
 
-# Music: a subtle suspense bed under the whole video, rising while the medals vanish and the flask hides through the
-# war, low again under the reveal, fading only in the last second
+# Music: Investigations (pizzicato mystery), -17 dB; -14 through 1943; -20 under the reveal; back to -17; a hard stop
 m.music(
-    MUSIC,
-    [(0.00, -40), (0.30, -24), (CUT["s4"], -23), (W["inside"], -21), (W["onlyLiquid"], -17), (W["solution"], -18),
-     (CUT["s8"], -24), (CUT["s10"], -22), (LENGTH - 1.0, -23), (LENGTH, -60)],
+    LIB / "music/bgm-investigations.mp3",
+    [(0.0, -17), (CUT["y1943"] - 0.2, -17), (CUT["y1943"] + 0.15, -14), (W["nothing"], -13), (CUT["reveal"] + 0.3, -20),
+     (W["see"], -20), (CUT["back"] + 0.4, -17), (W["sameGold"], -16), (LENGTH - 0.12, -16), (LENGTH, -40)],
     note="music bed, CC BY 4.0 Kevin MacLeod",
 )
 
-# Beds: the street outside (through the lab windows, and in the street flights); bubbles in the flask while it works
-m.place(OUTSIDE, CUT["s1"], -30, fade_in=0.2, fade_out=0.3, length=CUT["s2"] - CUT["s1"], loop=True, note="street outside the lab window")
-m.place(OUTSIDE, CUT["s2"], -26, fade_in=0.1, fade_out=0.3, length=CUT["s3"] - CUT["s2"], loop=True, note="street: morning")
-m.place(OUTSIDE, CUT["s5"], -25, fade_in=0.1, fade_out=0.2, length=CUT["s6"] - CUT["s5"], loop=True, note="street: the column passes")
-m.place(LIB / "rubberduck-water-40/loop_bubbles_1.ogg", CUT["s4"], -29, fade_in=0.4, fade_out=0.3, length=CUT["s5"] - CUT["s4"], loop=True, note="flask bubbling")
-m.place(LIB / "rubberduck-water-40/loop_bubbles_1.ogg", CUT["s6"], -24, fade_in=0.2, fade_out=0.6, length=W["allThere"] - CUT["s6"], loop=True, note="flask bubbling as the medals dissolve")
+# Ambience beds, one per place visit
+def bed(path, a, b, gain, note):
+    m.place(path, a - 0.15, gain, fade_in=0.15, fade_out=0.2, length=b - a + 0.3, loop=True, note=note)
+room = GEN / "sfx100v2_loop_ambient_01.ogg"
+for a, b in ((CUT["hook"] + 0.15, CUT["office"]), (CUT["acid"], CUT["y1943"]), (CUT["search"], CUT["reveal"]), (CUT["back"], CUT["press"])):
+    bed(room, a, b, -30, "lab room tone")
+bed(room, CUT["office"], CUT["garden"], -31, "office room tone")
+bed(OUTSIDE, CUT["hook"] + 0.15, CUT["office"], -30, "the street through the lab window")
+bed(OUTSIDE, CUT["garden"], CUT["acid"], -27, "garden air")
+bed(BIRDS, CUT["garden"], CUT["acid"], -28, "birds in the garden")
+bed(OUTSIDE, CUT["y1943"], CUT["search"], -24, "winter street air")
+bed(GEN / "sfx100v2_loop_machine_02.ogg", CUT["reveal"], CUT["back"], -32, "the glowing jar's hum")
+bed(GEN / "sfx100v2_loop_ambient_03.ogg", CUT["press"], CUT["y1952"], -30, "workshop and furnace")
+m.place(LIB / "expl0it3r-applause/applause-clapping-church-crowd-immersive.wav", W["franck2"] - 0.3, -25, fade_in=0.4, fade_out=0.25, length=LENGTH - W["franck2"] + 0.3, note="applause in the hall")
 
-# Marching boots: two files a little out of step; far and muffled through the lab window, close outside
-def march(t0, t1, gain, note):
+# Marching boots: two files a little out of step, far off and muffled through glass
+def march(t0, t1, gain, note, kind="concrete", step=0.36):
     t, i = t0, 0
     while t < t1:
-        for k, off in enumerate((0.0, 0.045)):
-            m.place(IMPACT / f"footstep_concrete_00{(i + k) % 5}.ogg", t + off, gain - 2 * k, note=note)
-        t += 0.36
+        for k, off in enumerate((0.0, 0.05)):
+            m.place(IMPACT / f"footstep_{kind}_00{(i + k) % 5}.ogg", t + off, gain - 2 * k, note=note)
+        t += step
         i += 1
-march(0.1, CUT["s2"] - 0.1, -24, "boots far off, through the window (flight 1)")
-march(CUT["s5"], CUT["s6"], -14, "boots on the cobbles (flight 5)")
-march(CUT["s6"], CUT["s6"] + 2.5, -26, "boots far off, through the window (flight 6)")
+march(W["outside"], CUT["office"] - 0.1, -24, "boots in the street, through the lab window")
+march(W["they"] + 1.3, W["serious"], -27, "boots in the street, through Bohr's window")
+march(CUT["y1943"] + 0.05, CUT["search"] - 0.05, -14, "boots in the snow", kind="snow")
 
-# Joins: a swish on every whip pan (the white flashes are silent)
-for i, cut in enumerate(("s2", "s4", "s5", "s6")):
-    m.place(SWISH / f"swish-{(9, 4, 7, 2)[i]}.wav", CUT[cut] - 0.09, -15, note="whip pan")
+# 1. The hook (lab.js: REL = 0.32 and 1.5, FALL 0.21, SINK 0.35): two splashes, two clinks on the glass bottom
+for t0 in (0.32, 1.5):
+    m.place(LIB / "rubberduck-water-40/splash_02.ogg", t0 + 0.21, -9, align="onset", note="a medal enters the acid")
+    m.place(IMPACT / "impactGlass_light_001.ogg", t0 + 0.21 + 0.35, -16, note="the medal settles on the glass")
+m.place(LIB / "rubberduck-water-40/loop_bubbles_1.ogg", 0.55, -27, fade_in=0.3, fade_out=0.3, length=CUT["office"] - 0.55, loop=True, note="the acid fizzing")
+m.place(RPG / "cloth2.ogg", W["purpose"] + 0.05, -16, note="hands on hips")
 
-# Flight 1: the two medals go into the acid (lab.js DROP = W.two - 0.05, W.medals + 0.05; they reach the surface
-# about 0.26 s later and the bottom about 0.42 s later)
-for d in (W["two"] - 0.05, W["medals"] + 0.05):
-    m.place(LIB / "rubberduck-water-40/splash_02.ogg", d + 0.26, -10, align="onset", note="medal enters the acid")
-    m.place(UI / "glass_002.ogg", d + 0.42, -16, note="medal settles on the glass")
+# 2. The office: the calendar, then a glint on each name
+m.place(RPG / "bookPlace1.ogg", W["y1940"] - 0.05, -17, note="the desk calendar")
+m.place(UI / "glass_005.ogg", W["laue"], -17, note="glint on LAUE")
+m.place(UI / "glass_006.ogg", W["franck"], -17, note="glint on FRANCK")
 
-# Flight 2: the labels
-m.place(UI / "drop_001.ogg", W["april"], -15, note="APRIL 1940 label")
-m.place(UI / "tick_002.ogg", W["laue"], -15, note="MAX VON LAUE label")
-m.place(UI / "tick_001.ogg", W["franck"], -15, note="JAMES FRANCK label")
-m.place(UI / "drop_002.ogg", W["institute"] - 0.1, -15, note="BOHR'S INSTITUTE label")
+# 3. Bohr (office.js: LIFT = W.bohr + 0.1; TURN = W.laues - 0.15 to W.name + 0.05): lifted, the shock, laid back, the glint
+m.place(RPG / "handleCoins.ogg", W["bohr"] + 0.1, -15, note="Bohr lifts the medal out of its box")
+m.place(UI / "drop_002.ogg", W["serious"] + 0.05, -15, note="the sweat drop")
+m.place(RPG / "handleCoins2.ogg", W["name"] + 0.03, -16, note="the medal laid back in its box, name up")
+m.place(UI / "glass_004.ogg", W["engraved"], -16, note="glint on the engraved name")
 
-# Flight 3: the office (office.js LIFT = W.gold1 - 0.1, TURN = W.lauesName - 0.1)
-m.place(RPG / "handleCoins.ogg", W["gold1"] - 0.1, -16, note="Bohr lifts Laue's medal from its case")
-m.place(UI / "error_004.ogg", W["offence"], -14, note="SERIOUS OFFENCE label")
-m.place(UI / "glass_005.ogg", W["engraved"] - 0.1, -17, note="glint on the engraved name")
-m.place(UI / "drop_003.ogg", W["george"], -15, note="GEORGE DE HEVESY label")
-m.place(UI / "error_004.ogg", W["dugUp"] - 0.05, -14, note="COULD BE DUG UP label")
+# 4. The garden (garden.js: DIG = W.bury - 0.45, W.bury, W.bury + 0.38): three trowel strokes; the head shake
+for k, t0 in enumerate((W["bury"] - 0.45, W["bury"], W["bury"] + 0.38)):
+    m.place(IMPACT / f"impactSoft_medium_00{k}.ogg", t0, -12, note="trowel into the soil")
+m.place(UI / "error_004.ogg", W["no"] - 0.05, -18, note="Bohr: no")
+m.place(UI / "drop_003.ogg", W["dug"] + 0.05, -16, note="Hevesy's sweat drop")
 
-# Flight 4: the nitric acid (lab.js POUR: grab W.so + 0.25, tip W.turned + 0.45, back W.acid2 + 0.55, down W.acid2 + 1.0)
-m.place(UI / "glass_001.ogg", W["so"] + 0.35, -15, note="bottle lifted")
-m.place(GEN / "sfx100v2_loop_water_01.ogg", W["turned"] + 0.4, -16, fade_in=0.1, fade_out=0.2, length=W["acid2"] - W["turned"] + 0.2, note="acid poured into the flask")
-m.place(UI / "glass_003.ogg", W["acid2"] + 1.0, -14, note="bottle set down")
-m.place(UI / "drop_002.ogg", W["acid2"], -15, note="AQUA REGIA label")
-m.place(UI / "error_002.ogg", W["looksRight"] - 0.1, -15, note="STILL SOLID label")
+# 5. The acid (lab.js: pickUp at W.reached - 0.15, grabbed 0.36 s later): the bottle lifted; the colleague laughs
+m.place(IMPACT / "impactGlass_medium_002.ogg", W["reached"] + 0.21, -15, note="the acid bottle lifted")
+m.place(LIB / "supergeek-laughter/ogalaughter_2.ogg", W["laughed"], -19, fade_out=0.3, length=0.75, note="the colleague's laugh (short, under the narration)")
 
-# Flight 6: dissolved; the flask goes on the shelf (lab.js CARRY.set = W.see + 0.2)
-m.place(UI / "confirmation_002.ogg", W["onlyLiquid"], -15, note="ONLY LIQUID label")
-m.place(UI / "glass_004.ogg", W["see"] + 0.2, -12, note="flask set on the shelf")
+# 6. Aqua regia (lab.js: putDown at W.but - 0.2, lands 0.36 s later; FADE 31.62-33.33; the jar: PICK in lab.js)
+m.place(IMPACT / "impactGlass_heavy_001.ogg", W["but"] + 0.16, -12, note="the bottle set down, label first")
+m.place(UI / "error_002.ogg", W["eats"] - 0.02, -13, note="the colleague's '!'")
+m.place(LIB / "rubberduck-water-40/loop_bubbles_02.ogg", CUT["regia"], -21, fade_in=0.3, fade_out=0.6, length=W["away"] + 0.4 - CUT["regia"], loop=True, note="the medals fizzing away")
+m.place(UI / "maximize_004.ogg", W["faded"], -18, note="the medals fade")
+m.place(UI / "confirmation_002.ogg", W["orange"], -16, note="the orange glow")
+m.place(IMPACT / "impactGlass_light_003.ogg", W["hevesy3"] - 0.21, -16, note="the jar lifted")
+m.place(IMPACT / "impactGlass_medium_004.ogg", 36.30, -11, note="the jar set on the shelf")
+for i in range(3):
+    m.place(IMPACT / f"footstep_wood_00{i}.ogg", W["hevesy3"] - 0.1 + i * 0.3, -21, note="Hevesy's steps")
 
-# Flight 7: the search (lab.js: drawer at CUT.s7 - 0.6, papers at CUT.s7 + 0.9, again at W.solution + 0.2)
-m.place(UI / "drop_003.ogg", CUT["s7"] + 0.15, -15, note="DECEMBER 1943 label")
-m.place(RPG / "doorOpen_1.ogg", CUT["s7"] + 0.05, -18, note="drawer pulled open")
-m.place(RPG / "bookFlip1.ogg", CUT["s7"] + 1.0, -14, note="papers searched")
-m.place(RPG / "bookFlip3.ogg", CUT["s7"] + 1.7, -15, note="papers searched")
-m.place(RPG / "bookPlace2.ogg", W["solution"] + 0.5, -15, note="a notebook dropped back")
-m.place(UI / "confirmation_001.ogg", W["solution"] - 0.05, -15, note="IN SOLUTION label")
+# 7. 1943: a heavy hit on the cut into the cold (the climax starts), the door's lanterns, boots (above)
+m.place(IMPACT / "impactPunch_heavy_000.ogg", CUT["y1943"], -9, align="onset", note="the climax: the cut into 1943")
+m.place(UI / "drop_004.ogg", W["y1943"], -16, note="the notice: DEC 1943")
 
-# Flight 8: the reveal. A soft tick as atoms leave (reveal.js LEAVE: W.pull - 0.1 to W.gone - 0.15), labels on their words
-for i in range(14):
-    m.place(UI / ("tick_001.ogg" if i % 2 else "tick_002.ogg"), W["pull"] - 0.1 + i * (W["gone"] - W["pull"] - 0.05) / 13, -21, note="a gold atom pulled into the acid")
-m.place(UI / "drop_001.ogg", W["aqua"], -15, note="AQUA REGIA label")
-m.place(UI / "drop_002.ogg", W["atoms"], -15, note="GOLD ATOMS label")
-m.place(UI / "drop_003.ogg", W["liquid"], -15, note="IN THE LIQUID label")
-m.place(UI / "error_004.ogg", W["gone"], -14, note="SHAPE: GONE label")
-m.place(UI / "confirmation_003.ogg", W["stillThere"], -13, note="GOLD: STILL THERE label, the atoms glow")
+# 8. The search (lab.js '43': A pulls the cabinet drawer CUT.search - 0.45 to - 0.05 and rummages at W.searched + 0.2,
+# + 0.6, W.carefully + 0.15, + 0.55; B taps the bench at W.searched, + 0.4, W.carefully + 0.1, + 0.5; papers fly from B
+# from W.searched every 0.3 s, from A 0.15 s later; on "nothing" A strokes his chin, puzzled, and B shrugs)
+m.place(IMPACT / "impactPunch_medium_001.ogg", CUT["search"], -12, align="onset", note="the cut to the search")
+m.place(RPG / "doorOpen_1.ogg", CUT["search"] - 0.05, -15, note="the cabinet drawer yanked open (the cut lands on it)")
+for t0 in (W["searched"], W["searched"] + 0.4, W["carefully"] + 0.1, W["carefully"] + 0.5):
+    m.place(RPG / "bookPlace2.ogg", t0, -17, note="B: the bench searched")
+for t0 in (W["searched"] + 0.2, W["searched"] + 0.6, W["carefully"] + 0.15, W["carefully"] + 0.55):
+    m.place(RPG / "cloth3.ogg", t0, -19, note="A: rummaging in the drawer")
+for i in range(5):
+    m.place(RPG / f"bookFlip{1 + i % 3}.ogg", W["searched"] + i * 0.3, -18, note="papers thrown (B)")
+for i in range(4):
+    m.place(RPG / f"bookFlip{1 + (i + 1) % 3}.ogg", W["searched"] + 0.15 + i * 0.3, -21, note="papers thrown (A)")
+m.place(UI / "question_001.ogg", W["nothing"] + 0.05, -16, note="A, puzzled; the jar in plain sight behind him")
 
-# Flight 9: the workshop (mint.js STRIKE = W.struck + 0.05)
-m.place(UI / "confirmation_001.ogg", W["recovered"], -15, note="GOLD RECOVERED label")
-m.place(UI / "drop_004.ogg", W["foundation"], -15, note="NOBEL FOUNDATION label")
-m.place(RPG / "creak2.ogg", W["struck"] - 0.5, -16, note="the press bar swings")
-m.place(IMPACT / "impactMetal_heavy_002.ogg", W["struck"] + 0.05, -5, align="onset", note="the press strikes the medal")
-m.place(UI / "glass_006.ogg", W["struck"] + 0.2, -15, note="glint on the new medal")
+# 9. The reveal: a soft whoosh on the push into the jar; the atoms gather, burst, shrink
+m.place(SWISH / "swish-4.wav", CUT["reveal"] - 0.12, -22, note="the push into the jar (soft)")
+m.place(UI / "confirmation_003.ogg", W["gold3"] + 0.1, -15, note="the atoms light up and gather")
+m.place(UI / "glass_006.ogg", W["left3"], -16, note="the second medal forms")
+m.place(UI / "glass_002.ogg", W["broken"], -14, note="the medals burst into atoms")
+for i in range(6):
+    m.place(UI / ("tick_001.ogg" if i % 2 else "tick_004.ogg"), W["small"] + i * 0.08, -24, note="sparks too small to see")
 
-# Flight 10: the ceremony
-m.place(LIB / "expl0it3r-applause/applause-clapping-church-crowd-immersive.wav", CUT["s10"], -24, fade_in=0.4, fade_out=0.8, length=LENGTH - CUT["s10"], note="applause in the hall")
-m.place(UI / "drop_001.ogg", W["y1952"], -15, note="1952 label")
-m.place(UI / "confirmation_003.ogg", W["sameGold"], -13, note="SAME GOLD label and glint")
-m.place(UI / "glass_006.ogg", W["sameGold"] + 0.05, -12, note="glint chime on the medal")
+# 10. After the war (the flash is silent): his steps through the door; a chime as he sees the jar
+for i in range(5):
+    m.place(IMPACT / f"footstep_wood_00{i % 5}.ogg", CUT["back"] + 0.2 + i * 0.42, -18, note="Hevesy walks in")
+m.place(UI / "glass_005.ogg", W["still"], -15, note="the jar, still on the shelf")
+
+# 11. The gold (lab.js: pickUp of the dish at W.pulled - 0.4)
+m.place(IMPACT / "impactPlate_light_002.ogg", W["pulled"] - 0.04, -15, note="the dish lifted")
+m.place(UI / "confirmation_001.ogg", W["gold4"], -14, note="glint on the gold")
+
+# 12. The workshop (mint.js: the lever reaches the bottom on "struck")
+m.place(RPG / "creak2.ogg", W["struck"] - 0.45, -17, note="the press lever hauled")
+m.place(IMPACT / "impactMetal_heavy_002.ogg", W["struck"], -5, align="onset", note="the press strikes the medal")
+m.place(UI / "glass_006.ogg", W["medals4"], -15, note="glints on both new medals")
+
+# 13. The ceremony (ceremony.js: GIVE = W.franck2 - 0.5 to + 0.25)
+m.place(RPG / "handleSmallLeather2.ogg", W["franck2"] - 0.2, -17, note="the box handed over")
+m.place(UI / "glass_004.ogg", W["medal5"], -16, note="glint as he lifts it")
+m.place(UI / "confirmation_003.ogg", W["sameGold"], -12, note="the flash on the medal: same gold")

@@ -154,6 +154,8 @@ export function buildPiazza() {
   gate.L.position.set(-1.6, 0, FR); gate.Rr.position.set(1.6, 0, FR);
   const closedSign = M(new THREE.PlaneGeometry(1.25, 0.62), mapped(signTex(['TORRE CHIUSA', { t: 'CLOSED', size: 1.2 }], { w: 512, h: 256, bg: '#f3e9cf', fg: '#b3261e', border: '#b3261e' }), 0.6), { at: [0.8, 1.15, 0.05] });
   gate.L.add(closedSign);
+  const openSign = M(new THREE.PlaneGeometry(1.25, 0.62), mapped(signTex(['TORRE APERTA', { t: 'OPEN', size: 1.2 }], { w: 512, h: 256, bg: '#eaf4e0', fg: '#2f7a3a', border: '#2f7a3a' }), 0.6), { at: [0.8, 1.15, 0.05] });
+  gate.L.add(openSign);
   gate.L.userData.floats = gate.Rr.userData.floats = true; // (hung on their posts)
   g.add(gate.L, gate.Rr);
   for (const x of [-1.75, 1.75]) g.add(M(cyl(0.11, 2.2, 10), fenceMat, { at: [x, 1.1, FR] }), M(new THREE.SphereGeometry(0.15, 10, 8), brass(0.25), { at: [x, 2.28, FR] }));
@@ -270,14 +272,16 @@ export function buildPiazza() {
   g.add(tank);
   const frostMat = paint('#e4f6ff', { roughness: 0.2, clearcoat: 1, emissive: '#a8dcff', emissiveIntensity: 0.35, envMapIntensity: 1.2 });
   const frost = [];
-  for (let i = 0; i < 0; i++) { // (frost patches read as blobs on the pale gravel: the cold is the tank, the pipes and the fog)
-    const a = Math.PI * (0.62 + R() * 0.76), r = 9.6 + R() * 11;
-    const f = M(new THREE.SphereGeometry(1.2 + R() * 2.2, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2), frostMat, { scale: [1, 0.025, 1], at: [Math.cos(a) * r, 0.02 + i * 0.0015, Math.sin(a) * r], cast: false });
-    f.userData.d = r - 9.6; // farther patches freeze later
+  // frost on the lawn beyond the tank (on the pale gravel it read as blobs; on the green it reads), spreading out from it
+  const FROST = [[-15, -11, 2.2], [-13.2, -12.2, 1.8], [-17, -8.4, 2.0], [-16.2, -13, 1.6], [-18.4, -10.6, 1.9], [-14.2, -14.2, 1.5], [-12, -13.6, 1.4], [-19.6, -7.6, 1.6], [-11.4, -11.2, 1.2]];
+  for (let i = 0; i < FROST.length; i++) {
+    const [x, z, rad] = FROST[i];
+    const f = M(new THREE.SphereGeometry(rad, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2), frostMat, { scale: [1, 0.03, 1], at: [x, 0.004 + i * 0.0015, z], cast: false });
+    f.userData.d = Math.hypot(x + 13.6, z + 6.4) * 1.4; // farther from the tank, later
     g.add(f);
     frost.push(f);
   }
-  const fog = smoke({ at: (b) => [-11.6 + 1.6 * Math.sin(b * 7.1), 0.3, -2.5 + 4 * Math.sin(b * 3.3)], rate: 14, life: 3.4, rise: 0.22, drift: [0.35, 0.2], size: [1.0, 3.4], color: '#eef8ff', opacity: 0.5, spread: 1.2, seed: 11, from: W.froze - 0.4, to: CUT.drills, soft: true });
+  const fog = smoke({ at: (b) => [-15 + 2.2 * Math.sin(b * 7.1), 0.3, -10.5 + 2.6 * Math.sin(b * 3.3)], rate: 14, life: 3.4, rise: 0.22, drift: [0.35, 0.2], size: [1.0, 3.4], color: '#eef8ff', opacity: 0.5, spread: 1.2, seed: 11, from: W.froze - 0.4, to: CUT.drills, soft: true });
   g.add(fog.g);
   const frostAmount = (t) => (t >= CUT.night - 0.01 ? 0 : ease(seg(t, W.froze - 0.2, W.down + 0.3))); // thawed by the night (a cut)
 
@@ -335,7 +339,7 @@ export function buildPiazza() {
   g.add(lamp);
   const board = new THREE.Group();
   const bTex = canvasTex(1024, 640, (c, w, h) => {
-    c.fillStyle = '#f8f8f4'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#f6ecd2'; c.fillRect(0, 0, w, h);
     c.strokeStyle = '#9aa0a8'; c.lineWidth = 22; c.strokeRect(0, 0, w, h);
     c.fillStyle = '#16141c'; c.textAlign = 'center';
     c.font = `900 ${h * 0.2}px Poppins, Arial Black, sans-serif`;
@@ -343,13 +347,22 @@ export function buildPiazza() {
     c.fillText('SEPTEMBER', w / 2, h * 0.62);
     c.font = `800 ${h * 0.09}px Poppins, Arial Black, sans-serif`;
     c.fillStyle = '#b3261e';
-    c.fillText('1995  !!!', w / 2, h * 0.84);
+    c.fillText('1995', w / 2, h * 0.84);
   });
   board.add(M(new THREE.PlaneGeometry(1.9, 1.19), mapped(bTex, 0.5), { at: [0, 1.6, 0.03] }));
   board.add(M(rbox(2.0, 1.29, 0.05, 0.02), metal('#b8bcc2', 0.3), { at: [0, 1.6, 0] }));
   for (const x of [-0.9, 0.9]) board.add(M(cyl(0.03, 2.1, 6), metal('#b8bcc2', 0.3), { at: [x, 1.05, -0.1], rot: [0.12, 0, 0] }));
   at(board, -18.0, 0, 9.6, 0.8);
   g.add(board);
+  // a work lamp over the board that switches on on "Black September", and a lamp on the gauge at night (QA 2026-12-06)
+  const boardBulb = M(new THREE.SphereGeometry(0.09, 12, 10), glow('#ffe2b0', 3), { at: [0, 2.45, 0.32] });
+  board.add(boardBulb, M(cyl(0.02, 0.5, 6), metal('#b8bcc2', 0.3), { at: [0, 2.3, 0.15], rot: [1.2, 0, 0] }));
+  const boardLamp = new THREE.PointLight('#ffe2b0', 0, 7, 1.6);
+  boardLamp.position.set(-17.1, 2.9, 10.4);
+  g.add(boardLamp);
+  const gaugeLamp = new THREE.PointLight('#ffe8c0', 0, 6, 1.6);
+  gaugeLamp.position.set(-9.2, 3.1, 10.6);
+  g.add(gaugeLamp);
 
   // ---- dressing: barriers, cones, crates, drums, sandbags, a ladder, tool boxes, the site hut ----
   const cone = () => G(M(new THREE.ConeGeometry(0.22, 0.6, 14), paint('#f2662a'), { at: [0, 0.32, 0] }), M(cyl(0.16, 0.1, 14), paint('#ffffff'), { at: [0, 0.36, 0] }), M(rbox(0.46, 0.04, 0.46, 0.02), matte('#1d1a22'), { at: [0, 0.02, 0] }));
@@ -411,15 +424,16 @@ export function buildPiazza() {
 
   // ---- the people ----
   const ground0 = () => 0;
-  const guard = add('guard', { costume: { kind: 'uniform', jacket: '#2b3a5a' }, hat: 'peaked', hair: 'short', moustache: true }, { at: [-0.35, 0.012, 13.3], yaw: 0.2, face: 'stern' });
-  guard.at(W.shut - 0.6).reach([-0.6, 1.1, FR - 0.05], { hand: 'R', hold: 1.2 }).lookAt([0, 1.4, 22]);
+  const guard = add('guard', { costume: { kind: 'uniform', jacket: '#2b3a5a' }, hat: 'peaked', hair: 'short', moustache: true }, { at: [0.6, 0.012, 13.45], yaw: -0.1, face: 'stern' });
+  guard.at(W.shut - 0.6).reach([0.6, 1.1, FR - 0.05], { hand: 'R', hold: 1.2 }).lookAt([0, 1.4, 22]);
   guard.at(W.visitors + 0.2).handsOnHips().face('stern');
-  guard.at(W.opened - 0.6).reach([-0.6, 1.1, FR - 0.05], { hand: 'R', hold: 0.7 }).face('happy');
+  guard.at(W.opened - 0.6).reach([0.6, 1.1, FR - 0.05], { hand: 'R', hold: 0.7 }).face('happy');
   guard.at(W.opened + 0.5).wave({ hand: 'L', dur: 1.6 });
+  guard.at(CUT.still + 0.3).walkTo([2.2, 0.012, 11.3], { speed: 1.4 }); // (aside once the camera has flown on, clear of the tourists)
   // tourists outside the gate: sad when it shuts, cheering when it opens
   const crowd = makeCrowd(g, { count: 9, area: [3.2, 9.0, 16.2, 23.0], lookAt: [0, 1.6, 14], seed: 12, avoid: [[6.5, 19.5, 1.8]], ground: groundY });
   crowd.react(W.shut + 0.1, 'shrug', { stagger: 0.12, face: 'sad' });
-  crowd.react(W.opened + 0.1, 'cheer', { stagger: 0.12, face: 'happy' });
+  crowd.react(W.opened + 0.1, 'laugh', { stagger: 0.12, face: 'happy' });
   const tourists = [
     add('t1', { costume: { kind: 'plain', shirt: '#e0503a' }, hat: 'cap', hair: 'tuft', glasses: true }, { at: [2.6, 0, 16.4], yaw: -2.3, face: 'calm' }),
     add('t2', { costume: { kind: 'dress', dress: '#3a8fd0' }, hair: 'bun', hairColor: '#5a3a22' }, { at: [3.0, 0, 17.6], yaw: -2.1, face: 'calm' }),
@@ -427,7 +441,9 @@ export function buildPiazza() {
   ];
   tourists.forEach((p, i) => {
     p.at(W.shut + 0.05 + i * 0.1).gasp(0.9).face('sad');
-    p.at(W.opened + 0.15 + i * 0.3).walkTo([-0.6 + i * 0.6, 0, 12.2 - i * 0.5]).face('happy');
+    if (i === 0) p.at(W.opened + 0.15).walkTo([-1.0, 0, 13.0]).face('happy'); // (wide of the guard at his leaf)
+    else if (i === 1) p.at(W.opened + 0.35).walkTo([-2.2, 0, 13.4]).face('happy');
+    else p.at(W.opened + 0.1).wave({ dur: 1.4 }).face('happy');
   });
   // the engineers at night
   const eng1 = add('eng1', { costume: { kind: 'worker', shirt: '#e8e2d2' }, hat: 'helmet', hatOpt: { color: '#f2d23c' }, hair: 'short', glasses: true }, { at: [-15.9, 0, 10.4], yaw: 0.55, face: 'calm' });
@@ -436,137 +452,89 @@ export function buildPiazza() {
   eng2.at(W.night).lookAt(gaugeAt.toArray(), { dur: 3 });
   eng1.at(W.lean - 0.1).gasp(1.1).face('shock');
   eng2.at(W.further - 0.05).flinch(0.8).face('worried');
-  eng1.at(W.piled - 0.5).runTo([-12.4, 0, 7.6]).face('worried');
-  eng2.at(W.piled - 0.35).runTo([-12.8, 0, 9.2]).face('worried');
   // the drill hand
   const driller = add('driller', { costume: { kind: 'overalls', denim: '#d8692a' }, hat: 'helmet', hatOpt: { color: '#ffffff' }, hair: 'short', beard: 'goatee' }, { at: [-17.0, 0, 8.6], yaw: 0.7, face: 'calm' });
   driller.at(0).lookAt([-15.4, 1.0, 7.4], { dur: 3 });
+  driller.at(W.dug - 0.25).point([-15.4, 0.7, 7.3], { hand: 'R', hold: 0.9 }).face('happy'); // the core comes out
   driller.at(W.bucket - 0.3).point(bucket, { hand: 'R', hold: 1.0 }).face('happy');
   driller.at(W.stand - 0.2).lookAt([-2, 20, 0], { dur: 2.5 }).face('wide');
-  driller.at(W.up + 0.2).cheer(1.2);
+  driller.at(W.up + 0.2).wave({ dur: 1.2 }).face('happy');
   // the posing tourists, "holding up" the tower
   const posers = [
     add('pose1', { costume: { kind: 'plain', shirt: '#ffffff' }, hat: 'cap', hatOpt: { color: '#d8453a' }, hair: 'short', glasses: true }, { at: [24.3, 0, 39.4], yaw: 0.5, face: 'happy' }),
     add('pose2', { costume: { kind: 'dress', dress: '#f08aa8' }, hair: 'long', hairColor: '#2a1d16' }, { at: [26.1, 0, 40.0], yaw: 0.2, face: 'laugh' }),
   ];
-  posers[0].at(CUT.still - 1).point([14, 14, 16], { hand: 'R', hold: 20 });
-  posers[1].at(CUT.still - 1).point([14, 12, 16], { hand: 'L', hold: 20 });
+  posers[0].at(CUT.still - 1).point([14, 14, 16], { hand: 'R', hold: 20 }).point([15, 15, 17], { hand: 'L', hold: 20 });
+  posers[1].at(CUT.still - 1).point([14, 12, 16], { hand: 'L', hold: 20 }).point([13, 13, 15], { hand: 'R', hold: 20 });
   // the sleeping ticket clerk
   const clerk = add('clerk', { costume: { kind: 'waistcoat', vest: '#5a3a2c' }, hat: 'flat', hair: 'balding', moustache: { style: 'walrus', color: '#6e6a68' }, wrinkles: true }, { at: [87.4, 0, 10.85], yaw: -0.25, face: 'deadpan' });
   clerk.at(-5).sit({ seat: 0.5, lean: -0.12 });
 
-  // ---- the flights ----
+  // ---- the flights (v2, 2026-12-06: the travelling camera, research/RicksClips3000/camera-v2.md) ----
+  // Seven long takes instead of eighteen short shots. Each take lands on its words (pace 'push', T on the word) and
+  // travels between them: swoops, cranes and flights across the square. The last two fly in from the take before
+  // (in: 'fly'): 38 m across the square to the posing tourists, then 60 m on to the Straight Tower's empty booth.
   const shots = [
-    // 1. HOOK: the whole leaning tower, then a push down onto the drill as a core comes out on "under it"
-    // 1a. HOOK: the whole leaning tower on "Pisa"
-    { name: 'piazza: to save the Leaning Tower of Pisa', from: CUT.hook, to: 2.0, in: 'cut', mood: DAY, shadow: 40,
-      T: [0, W.pisa, 2.0],
-      pos: [[-20, 3.2, 52], [-19, 2.8, 47], [-18.6, 2.7, 45.6]],
-      look: [[-2, 25, -2], [-3, 24, -2], [-3.2, 23.6, -2]],
-      fov: [50, 50, 50], focus: [52, 50, 49], K: 20, band: 0.05, pace: 'push' },
-    // 1b. ...a dissolve down to the drill rig at its foot, landing on "under it" as a core comes out
-    { name: 'piazza: he dug the ground out from under it', from: 2.0, to: CUT.closed, in: 'dissolve', mood: DAY, shadow: 40,
-      T: [2.0, W.under, CUT.closed],
-      pos: [[-7.6, 2.8, 19.6], [-9.4, 2.4, 17.2], [-9.6, 2.4, 16.8]],
-      look: [[-15.0, 1.6, 6.6], [-15.4, 1.2, 6.6], [-15.4, 1.2, 6.6]],
-      fov: [44, 42, 41], focus: [14.5, 12.2, 11.8], K: [50, 60, 65], band: 0.05, pace: 'push' },
-    // 2. CLOSED: from among the tourists, a push to the gate as the guard swings it shut and the sign turns to us
-    { name: 'piazza: Italy shut it to visitors', from: CUT.closed, to: CUT.lead, in: 'dissolve', mood: DAY, shadow: 26,
-      T: [CUT.closed, W.tower, W.shut + 0.3, CUT.lead],
-      pos: [[-0.6, 2.4, 31], [-0.5, 2.1, 27], [-0.3, 1.7, 21.4], [-0.3, 1.7, 20.9]],
-      look: [[0.4, 15, 4], [0.4, 9, 8], [0.2, 1.4, 14], [0.2, 1.35, 14]],
-      fov: [46, 44, 40, 39], focusOn: [0.2, 1.3, 14.1], K: [40, 60, 90, 95], band: 0.06, pace: 'push' },
-    // 3. LEAD: a crane down from high over the collar to the pile as the pallets land, then a small push to the dial
-    { name: 'piazza: 600 tons of lead, like a paperweight', from: CUT.lead, to: CUT.frost, in: 'dissolve', mood: DAY, shadow: 30,
-      T: [CUT.lead, W.lead, W.paperweight, W.barely, CUT.frost],
-      pos: [[-30, 16, 22], [-26, 9.5, 17.5], [-21.5, 4.4, 14.6], [-15.6, 2.6, 13.6], [-15.0, 2.5, 13.3]],
-      look: [[-10, 4, 1], [-10.4, 1.6, 2], [-10.2, 1.4, 3.2], [-9.7, 2.2, 9.2], [-9.65, 2.2, 9.3]],
-      fov: [44, 42, 40, 36, 35], focus: [26, 17, 13, 6.6, 6.2], K: [40, 60, 80, 110, 115], band: 0.04, pace: 'push' },
-    // 4. FROST: low at ground level, the frost racing toward the lens, then up the pipes to the tower on "bolt it down"
-    // 4a. FROST: the liquid nitrogen tank in its cold fog
-    { name: 'piazza: they froze the ground with liquid nitrogen', from: CUT.frost, to: 15.9, in: 'dissolve', mood: COLD, shadow: 30, hazeD: 0.008,
-      T: [CUT.frost, W.nitrogen, 15.9],
-      pos: [[-23.5, 1.4, 1.5], [-19.2, 1.3, -2.6], [-18.9, 1.3, -2.9]],
-      look: [[-13.6, 1.6, -6.2], [-13.6, 1.7, -6.3], [-13.6, 1.7, -6.3]],
-      fov: [44, 40, 40], focus: [11, 6.9, 6.5], K: [70, 90, 90], band: 0.05, pace: 'push' },
-    // 4b. ...up the frozen pipes to the tower, "to bolt the tower down"
-    { name: 'piazza: to bolt the tower down', from: 15.9, to: CUT.night, in: 'dissolve', mood: COLD, shadow: 30, hazeD: 0.008,
-      T: [15.9, W.down, CUT.night],
-      pos: [[-24, 1.4, -1.2], [-21, 1.6, -1.0], [-21.2, 1.65, -0.9]],
-      look: [[-5, 13, -1], [-4, 16, -1], [-3.8, 16.5, -1]],
-      fov: 50, focus: [20, 19, 19], K: 40, band: 0.05, pace: 'push' },
-    // 5. NIGHT: the two engineers at their table under the floodlight; push past them to the dial as the needle swings
-    // 5a. NIGHT: the two engineers at their table under the floodlight
-    { name: 'piazza: one night in September 1995', from: CUT.night, to: 19.5, in: 'cut', mood: NIGHT, shadow: 22,
-      T: [CUT.night, W.y1995, 19.5],
-      pos: [[-11.0, 2.3, 17.4], [-11.6, 2.1, 15.6], [-11.7, 2.1, 15.3]],
-      look: [[-15.2, 1.3, 10.4], [-14.9, 1.4, 10.4], [-14.9, 1.4, 10.4]],
-      fov: [42, 40, 40], focus: [8.4, 6.5, 6.2], K: [90, 100, 100], band: 0.04, pace: 'push' },
-    // 5b. ...the gauge's needle swings into the red
-    { name: 'piazza: the tower began to lean further', from: 19.5, to: CUT.black, in: 'dissolve', mood: NIGHT, shadow: 22,
-      T: [19.5, W.lean, CUT.black],
-      pos: [[-10.9, 2.5, 14.2], [-10.5, 2.4, 12.7], [-10.4, 2.4, 12.5]],
-      look: [[-9.65, 2.25, 9.35], [-9.65, 2.25, 9.35], [-9.65, 2.25, 9.35]],
-      fov: [38, 36, 35], focus: [4.9, 3.4, 3.2], K: [110, 120, 120], band: 0.04, pace: 'push' },
-    // 6. BLACK SEPTEMBER: the board, then on past it to the pile as the engineers run in and two more pallets drop
-    // 6a. BLACK SEPTEMBER on the board
-    { name: 'piazza: they called it Black September', from: CUT.black, to: 23.6, in: 'dissolve', mood: NIGHT, shadow: 24,
-      T: [CUT.black, W.black + 0.1, 23.6],
-      pos: [[-15.6, 2.0, 15.8], [-16.5, 1.85, 13.0], [-16.6, 1.85, 12.8]],
-      look: [[-18.0, 1.6, 9.6], [-18.0, 1.6, 9.6], [-18.0, 1.6, 9.6]],
-      fov: [40, 36, 36], focus: [6.5, 3.6, 3.4], K: [100, 120, 120], band: 0.04, pace: 'push' },
-    // 6b. ...and more lead: the engineers run in and two more pallets come down
-    { name: 'piazza: and piled on even more lead', from: 23.6, to: CUT.office, in: 'dissolve', mood: NIGHT, shadow: 24,
-      T: [23.6, W.more, CUT.office],
-      pos: [[-15.6, 3.2, 16.6], [-17.4, 3.6, 14.8], [-17.6, 3.7, 15.0]],
-      look: [[-11.6, 1.2, 7.2], [-11.0, 1.0, 6.8], [-10.9, 1.0, 6.7]],
-      fov: 44, focus: [11, 10, 10], K: 80, band: 0.04, pace: 'push' },
-    // 9. THE DRILLS: low by the rig, along the tube as it slides in; the core into the bucket; then pull back and up to
-    // the tower standing up
-    // 9a. THE DRILLS: the rig, the tube sliding in under the high side, the core into the bucket
-    { name: 'piazza: the drills, a bucket at a time', from: CUT.drills, to: 41.23, in: 'dissolve', mood: DAY, shadow: 34,
-      T: [CUT.drills, W.drills, W.bucket, 41.23],
-      pos: [[-8.6, 2.8, 17.6], [-9.6, 2.2, 14.8], [-12.0, 1.6, 13.4], [-12.2, 1.6, 13.2]],
-      look: [[-15.0, 1.8, 6.8], [-15.4, 1.3, 6.8], [-15.0, 0.75, 9.3], [-15.0, 0.75, 9.3]],
-      fov: [42, 40, 38, 38], focus: [12, 10, 5.1, 4.9], K: [60, 70, 110, 110], band: 0.05, pace: 'push' },
-    // 9b. ...and slowly the tower stands up
-    { name: 'piazza: slowly, it began to stand up', from: 41.23, to: CUT.reopen, in: 'dissolve', mood: DAY, shadow: 34,
-      T: [41.23, W.stand, CUT.reopen],
-      pos: [[-25, 5, 28], [-27, 6, 31], [-27.4, 6.2, 32.6]],
-      look: [[-4, 18, -1], [-4, 19, -1], [-3.8, 20, -1]],
-      fov: 50, focus: [36, 38, 40], K: 20, band: 0.05, pace: 'push' },
-    // 10. REOPEN: from the path, a push to the gate as it swings open and the tourists stream in
-    // 10a. THE TOP: it has come back about half a metre
-    { name: 'piazza: the top had come back half a metre', from: CUT.reopen, to: 46.9, in: 'dissolve', mood: DAY, shadow: 28,
-      T: [CUT.reopen, W.half, 46.9],
-      pos: [[-0.8, 2.6, 34], [-0.7, 2.3, 30], [-0.65, 2.2, 29.2]],
-      look: [[2, 44, -4], [1.5, 40, -3], [1.5, 39, -3]],
-      fov: [50, 48, 48], focus: 45, K: 30, band: 0.05, pace: 'push' },
-    // 10b. ...and the doors opened again
-    { name: 'piazza: the doors opened again', from: 46.9, to: CUT.cafe, in: 'dissolve', mood: DAY, shadow: 28, foreground: true, // (over the walkers at the gate)
-      T: [46.9, W.opened + 0.2, CUT.cafe],
-      pos: [[-0.5, 2.0, 25.5], [-0.4, 1.9, 23.2], [-0.4, 1.9, 22.6]],
-      look: [[0.6, 1.8, 13], [0.6, 1.6, 13], [0.6, 1.6, 12.6]],
-      fov: 44, focusOn: [0.4, 1.4, 14], K: 80, band: 0.06, pace: 'push' },
-    // 13. STILL LEANING: the tourists "holding it up", the tower behind them
-    { name: 'piazza: they stopped on purpose', from: CUT.still, to: CUT.straight, in: 'dissolve', mood: DAY, shadow: 40,
+    // 1. HOOK: from ground level far out on the lawn, up at the whole leaning tower ("Pisa"), then a swoop down over
+    // the fence to the drill rig at its north foot as a core comes out ("digging under it")
+    { name: 'piazza: he saved the Leaning Tower of Pisa by digging under it', from: CUT.hook, to: CUT.closed, in: 'cut', mood: DAY, shadow: 40,
+      T: [0, W.pisa, W.under, CUT.closed],
+      pos: [[-21, 1.0, 46], [-17, 2.2, 34], [-12.6, 2.2, 18.4], [-11.6, 2.0, 15.0]],
+      look: [[-5, 20, 9], [-5.5, 14, 9], [-14.8, 2.0, 8.6], [-16.2, 1.05, 8.2]],
+      fov: [56, 52, 44, 42], focus: [48, 38, 10.4, 8.1], K: [20, 25, 55, 65], band: 0.05, pace: 'push', drift: 0.04 },
+    // 2. 1990: from among the tourists, a push to the gate as the guard shuts it ("doors"); then up and over the
+    // works, round to the lead coming down on the high side ("lead"), and down to the gauge whose needle stays put
+    { name: 'piazza: 1990, the doors shut; 600 tonnes of lead; it barely moved', from: CUT.closed, to: CUT.frost, in: 'dissolve', mood: DAY, shadow: 30,
+      T: [CUT.closed, W.tower, W.shut + 0.3, W.stacked + 0.5, W.lead, 9.95, W.barely, CUT.frost],
+      pos: [[-0.6, 2.6, 33], [-0.5, 2.1, 27], [-0.3, 1.7, 21.4], [-9, 7.5, 26], [-25, 9.0, 17.5], [-15.0, 5.2, 19.0], [-10.4, 2.6, 15.0], [-10.3, 2.55, 14.7]],
+      look: [[0.4, 15, 4], [0.5, 1.9, 12.5], [0.5, 0.85, 14.3], [-6, 3, 10], [-10.4, 1.6, 2], [-9.3, 2.0, 11.5], [-9.5, 2.2, 9.6], [-9.5, 2.2, 9.62]],
+      fov: [50, 46, 40, 44, 44, 40, 37, 36], focus: [31, 19, 7.4, 17, 17, 9, 6.6, 6.2], K: [30, 50, 90, 50, 50, 70, 110, 115], band: 0.04, pace: 'push' },
+    // 3. FROST: low through the cold fog to the nitrogen tank ("nitrogen"), then a crane up the frozen pipes to the
+    // tower ("bolt it down")
+    { name: 'piazza: they froze the ground with liquid nitrogen, to bolt it down', from: CUT.frost, to: CUT.night, in: 'dissolve', mood: COLD, shadow: 30, hazeD: 0.008,
+      T: [CUT.frost, W.froze + 0.4, W.nitrogen, W.down, CUT.night],
+      pos: [[-25.5, 1.6, 3.5], [-19.6, 1.3, -2.2], [-19.6, 1.7, -9.8], [-17.6, 2.5, -12.6], [-17.3, 2.5, -12.5]],
+      look: [[-13.6, 1.5, -6.2], [-13.6, 1.7, -6.3], [-14.2, 0.3, -10.4], [-8.4, 2.2, -6.1], [-8.2, 2.2, -6.0]], // (over the fence's mesh, onto the pipe ring) // (the frosted lawn, then the pipes at the base)
+      fov: [46, 40, 46, 44, 44], focus: [13, 7, 5.2, 11, 11], K: [60, 90, 60, 40, 40], band: 0.05, pace: 'push', drift: 0.04 },
+    // 4. NIGHT: the engineers at their table ("1995"), on to the gauge as the needle swings into the red ("further"),
+    // round to the BLACK SEPTEMBER board ("Black September"), and up as the engineers run and more lead drops
+    { name: 'piazza: one night in September 1995, the tower leaned even further', from: CUT.night, to: CUT.black, in: 'dissolve', mood: NIGHT, shadow: 24,
+      T: [CUT.night, W.y1995, W.further, CUT.black],
+      pos: [[-17.2, 2.6, 17.0], [-14.8, 2.3, 14.6], [-11.9, 2.5, 13.9], [-11.7, 2.5, 13.7]],
+      look: [[-15.2, 1.3, 10.6], [-15.0, 1.4, 10.6], [-9.4, 3.0, 9.4], [-9.3, 3.1, 9.3]],
+      fov: [44, 40, 44, 44], focus: [7, 4.6, 4.8, 4.7], K: [80, 100, 90, 90], band: 0.05, pace: 'push', drift: 0.04 },
+    { name: 'piazza: they called it Black September', from: CUT.black, to: CUT.office, in: 'dissolve', mood: NIGHT, shadow: 24,
+      T: [CUT.black, W.black + 0.1, CUT.office],
+      pos: [[-17.8, 2.2, 15.0], [-18.7, 1.95, 13.6], [-18.75, 1.93, 13.4]],
+      look: [[-18.0, 1.3, 9.6], [-18.0, 1.25, 9.6], [-18.0, 1.25, 9.6]], // (low, so 1995 sits above the captions)
+      fov: [42, 38, 38], focus: [5.4, 4.0, 3.8], K: [100, 120, 120], band: 0.04, pace: 'push', drift: 0.04 },
+    // 5. THE DRILLS: down along the tube as it slides in under the high side ("high side"), to the bucket ("bucket"),
+    // then a long pull back and up to the whole tower easing upright ("stand up")
+    { name: 'piazza: the drills, a bucket at a time; it began to stand up', from: CUT.drills, to: CUT.cafe, in: 'dissolve', mood: DAY, shadow: 34,
+      T: [CUT.drills, W.drills, W.highSide, W.bucket, 36.55, W.slowly + 0.6, W.stand, CUT.cafe],
+      pos: [[-8.0, 3.0, 19], [-9.6, 2.2, 14.8], [-11.2, 1.0, 11.2], [-10.6, 1.9, 11.8], [-11.2, 2.6, 18.6], [-17, 4.2, 25], [-27, 6, 31], [-27.4, 6.2, 32.6]],
+      look: [[-15, 1.8, 6.8], [-15.4, 1.3, 6.8], [-15.2, 0.4, 7.0], [-15.8, 0.9, 9.0], [-10.5, 2.6, 9.6], [-9, 9, 1], [-4, 19, -1], [-3.8, 20, -1]],
+      fov: [44, 40, 38, 38, 42, 46, 50, 50], focus: [13, 10, 5, 4.9, 12, 26, 38, 40], K: [60, 70, 100, 110, 60, 40, 20, 20], band: 0.05, pace: 'push', drift: 0.04 },
+    // 6. 2001: up at the top, back half a metre ("half a metre"), then a crane down to the gate as it opens and the
+    // tourists stream in ("opened")
+    { name: 'piazza: by 2001 the top came back half a metre; the doors opened', from: CUT.reopen, to: CUT.still, in: 'dissolve', mood: DAY, shadow: 28, foreground: true, // (over the walkers at the gate)
+      T: [CUT.reopen, W.back, W.half + 0.25, W.opened + 0.2, CUT.still],
+      pos: [[-0.8, 2.4, 36], [-0.7, 2.6, 30.5], [-0.6, 3.2, 27.5], [-0.45, 2.0, 23.6], [-0.4, 1.9, 22.8]],
+      look: [[2, 44, -4], [1.5, 40, -3], [1.0, 16, 4], [0.6, 1.6, 13], [0.6, 1.6, 12.6]],
+      fov: [52, 48, 46, 44, 44], focus: [45, 45, 25, 10.4, 10], K: [30, 30, 40, 80, 80], band: 0.06, pace: 'push', drift: 0.04 },
+    // 7. STILL LEANING: a flight across the square to the tourists "holding it up", the tower still leaning behind them
+    { name: 'piazza: they stopped on purpose, with the lean still there', from: CUT.still, to: CUT.straight, in: 'fly', w: 0.9, mood: DAY, shadow: 40,
       T: [CUT.still, W.purpose, W.still, CUT.straight],
-      pos: [[28.2, 1.15, 46.6], [27.8, 1.1, 45.4], [27.4, 1.05, 44.4], [27.3, 1.05, 44.2]],
-      look: [[16, 8, 18], [15.4, 8, 17], [14.6, 8.2, 16], [14.5, 8.2, 15.8]],
+      pos: [[30.0, 1.4, 50.0], [29.0, 1.3, 48.0], [27.6, 1.15, 45.0], [27.4, 1.12, 44.6]],
+      look: [[16.5, 13, 19], [16, 13, 18], [14.6, 13, 16], [14.5, 13, 15.8]],
       fov: [50, 48, 46, 46], focusOn: [25, 1.5, 39.7], K: [40, 50, 60, 60], band: 0.08, pace: 'push' },
-    // 14. THE PUNCHLINE: the empty booth with its sleeping clerk, then up to the dead-straight tower
-    // 14a. THE PUNCHLINE: the empty booth with its sleeping clerk on "ticket"
-    { name: 'piazza: nobody buys a ticket', from: CUT.straight, to: 64.25, in: 'cut', mood: DAY, shadow: 30,
-      T: [CUT.straight, W.ticket, 64.25],
-      pos: [[83.6, 1.5, 17.2], [84.2, 1.5, 16.0], [84.3, 1.5, 15.8]],
-      look: [[87.6, 0.9, 9.8], [87.6, 0.8, 9.9], [87.6, 0.8, 9.9]], // (low, so the clerk sits above the captions)
-      fov: [40, 38, 38], focus: [8.4, 7.3, 7.1], K: [90, 100, 100], band: 0.04, pace: 'push' },
-    // 14b. ...to the Straight Tower of Pisa
-    { name: 'piazza: the Straight Tower of Pisa', from: 64.25, to: CUT.end, in: 'dissolve', mood: DAY, shadow: 30,
-      T: [64.25, W.straight + 0.2, CUT.end],
-      pos: [[78, 2.0, 30], [79.5, 2.4, 27.5], [80, 2.6, 26.5]],
-      look: [[94, 14, -6], [94.4, 16, -7], [94.4, 17, -7]],
-      fov: 52, focus: 36, K: 30, band: 0.05, pace: 'push' },
+    // 8. THE PUNCHLINE: a flight east to the empty booth and its sleeping clerk ("ticket"), then back and up to the
+    // dead-straight tower ("Straight Tower of Pisa")
+    { name: 'piazza: nobody buys a ticket to the Straight Tower of Pisa', from: CUT.straight, to: CUT.end, in: 'fly', w: 0.8, drift: 0.04, mood: DAY, shadow: 30,
+      T: [CUT.straight, W.ticket, W.pisa2, CUT.end],
+      pos: [[83.8, 1.55, 16.8], [84.2, 1.5, 16.0], [80.0, 2.5, 26.6], [79.8, 2.6, 27.0]],
+      look: [[87.4, 1.0, 11.0], [87.4, 0.9, 11.0], [94.3, 16.5, -7], [94.4, 17, -7]], // (low on the booth, so the clerk sits above the captions)
+      fov: [42, 38, 52, 52], focus: [9.5, 7.3, 36, 36], K: [80, 100, 30, 30], band: 0.04, pace: 'push' },
   ];
 
   const _a = new THREE.Vector3(), _b = new THREE.Vector3();
@@ -589,6 +557,8 @@ export function buildPiazza() {
     const shut = ease(seg(t, W.shut - 0.45, W.shut + 0.35)) * (1 - ease(seg(t, W.opened - 0.5, W.opened + 0.4)));
     gate.L.rotation.y = lerp(-1.45, 0, shut);
     gate.Rr.rotation.y = lerp(1.45, 0, shut);
+    openSign.visible = t > W.opened - 0.5;
+    closedSign.visible = !openSign.visible;
 
     // the lead: each pallet is lowered from the hook onto its spot
     let busy = null;
@@ -612,7 +582,8 @@ export function buildPiazza() {
     for (const f of frost) {
       const k = clamp01(fa * 1.8 - f.userData.d / 12);
       f.visible = k > 0.001;
-      f.scale.setScalar(Math.max(0.001, ease(k)));
+      const fs = Math.max(0.001, ease(k));
+      f.scale.set(fs, 0.03 * fs, fs); // (flat: a uniform scale made each patch a dome)
     }
     fog.update(t);
     fog.g.visible = fa > 0.02;
@@ -621,7 +592,11 @@ export function buildPiazza() {
 
     // who and what is there in which year (each change happens while the piazza is off screen or behind a cut)
     const night = t >= CUT.night - 0.01 && t < CUT.office + 0.3;
-    board.visible = night;
+    board.visible = night && t >= CUT.black - 0.2; // (it appears for its own take, off screen of the one before)
+    const lit = night && t >= W.black - 0.1;
+    boardLamp.intensity = lit ? 16 : 0;
+    boardBulb.visible = lit;
+    gaugeLamp.intensity = night ? 10 : 0;
     eng1.actor.g.visible = eng2.actor.g.visible = night;
     const rigYears = t < CUT.closed + 0.3 || t > CUT.drills - 0.3;
     rig.visible = rigYears;
@@ -643,8 +618,8 @@ export function buildPiazza() {
     }
     tube.position.y = 1.0 - 3.8 * slide;
     core.visible = coreOut > 0.05 && coreOut < 0.999;
-    soil.scale.set(1, 1 + 5 * ease(seg(t, W.bucket - 0.1, W.bucket + 0.3)) * (t > CUT.drills ? 1 : 0), 1);
-    soil.position.y = 0.05 + 0.15 * ease(seg(t, W.bucket - 0.1, W.bucket + 0.3)) * (t > CUT.drills ? 1 : 0);
+    soil.scale.set(1, 1 + 5 * ease(seg(t, W.pulling - 0.1, W.pulling + 0.3)) * (t > CUT.drills ? 1 : 0), 1);
+    soil.position.y = 0.05 + 0.15 * ease(seg(t, W.pulling - 0.1, W.pulling + 0.3)) * (t > CUT.drills ? 1 : 0);
 
     // the sleeping clerk's Zs and the tumbleweed
     zs.forEach((z, i) => {
@@ -657,10 +632,13 @@ export function buildPiazza() {
     tumble.position.set(lerp(78, 92, tw), 0.42 + 0.12 * Math.abs(Math.sin(tw * 22)), lerp(15.5, 13.4, tw));
     tumble.rotation.z = -tw * 22;
 
+    clerk.actor.g.visible = t >= CUT.still - 0.5; // (only for the closing takes)
     crowd.update(t);
     cast.update(t);
   }
 
-  return { g, update, shots, cast, tower, leanAt };
+  // the one number no prop can carry, at the top of the tower: it came back about half a metre (QA 2026-12-06)
+  const labels = [['BACK 50 CM', { at: [1.5, 42, -1], from: W.back - 0.2, to: W.half + 0.9, size: 0.07 }]];
+  return { g, update, shots, labels, cast, tower, leanAt };
 }
 

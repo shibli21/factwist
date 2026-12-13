@@ -1,0 +1,91 @@
+  0.00 s   -14.0 dB  bgm-sneaky-snitch.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
+  0.00 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  mayor's office room tone
+  0.05 s   -12.0 dB  footstep_concrete_002.ogg  the guards stamp to attention
+  1.75 s   -14.0 dB  cloth2.ogg  the captain stiffens
+  1.88 s   -21.0 dB  swish-2.wav  the crash in to the tag (inside the flight)
+  2.00 s   -14.0 dB  tick_004.ogg  the price tag swings
+  2.70 s   -14.0 dB  impactWood_heavy_000.ogg  cobbler's hammer
+  3.15 s   -14.0 dB  impactWood_heavy_001.ogg  cobbler's hammer
+  3.61 s   -14.0 dB  impactWood_heavy_002.ogg  cobbler's hammer
+  5.02 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  mayor's office room tone
+  5.62 s    -3.0 dB  phone-ring.mp3  generated: old telephone bell
+  6.53 s    -4.0 dB  phone-ring.mp3  generated: old telephone bell
+  7.27 s   -15.0 dB  drop_002.ogg  the sweat drop
+  7.71 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  office room tone
+  7.96 s   -24.0 dB  tick_002.ogg  wall clock
+  8.46 s   -24.0 dB  tick_002.ogg  wall clock
+  8.96 s   -24.0 dB  tick_002.ogg  wall clock
+  9.46 s   -24.0 dB  tick_002.ogg  wall clock
+  9.96 s   -24.0 dB  tick_002.ogg  wall clock
+ 10.22 s    -3.0 dB  impactWood_heavy_004.ogg  rubber stamp
+ 10.24 s   -15.0 dB  boing.flac  the cap pops off
+ 10.46 s   -24.0 dB  tick_002.ogg  wall clock
+ 10.90 s    -6.0 dB  impactWood_heavy_004.ogg  rubber stamp
+ 10.96 s   -24.0 dB  tick_002.ogg  wall clock
+ 11.46 s   -24.0 dB  tick_002.ogg  wall clock
+ 11.64 s    -6.0 dB  impactWood_heavy_004.ogg  rubber stamp
+ 11.96 s   -24.0 dB  tick_002.ogg  wall clock
+ 12.40 s    -6.0 dB  impactWood_heavy_004.ogg  rubber stamp
+ 12.46 s   -24.0 dB  tick_002.ogg  wall clock
+ 13.68 s   -10.0 dB  shop-bell.mp3  generated: shop door bell
+ 14.88 s   -20.0 dB  sfx100v2_metal_03.ogg  hangers on the rail
+ 15.56 s   -11.0 dB  cloth1.ogg  the curtain swings open
+ 17.90 s   -12.0 dB  march-halt.mp3  generated: patrol marching, halt
+ 18.96 s   -23.0 dB  amb_outdoor1_loop.ogg  street air
+ 22.50 s   -15.0 dB  clothBelt.ogg  the salute
+ 22.52 s    -9.0 dB  footstep_concrete_002.ogg  heels clicked for the salute
+ 23.78 s   -14.0 dB  footstep_concrete_000.ogg  they march after him
+ 24.15 s   -25.0 dB  amb_outdoor1_loop.ogg  station air
+ 24.15 s   -34.0 dB  crowd_shouting_0.ogg  station crowd, far
+ 24.20 s   -14.0 dB  footstep_concrete_001.ogg  they march after him
+ 24.62 s   -14.0 dB  footstep_concrete_002.ogg  they march after him
+ 24.72 s   -14.0 dB  impactMetal_light_000.ogg  a coin on the table
+ 25.07 s   -14.0 dB  impactMetal_light_001.ogg  a coin on the table
+ 25.41 s   -14.0 dB  impactMetal_light_002.ogg  a coin on the table
+ 25.61 s   -14.0 dB  handleCoins.ogg  coins
+ 25.76 s   -14.0 dB  impactMetal_light_003.ogg  a coin on the table
+ 26.37 s   -12.0 dB  impactPlate_light_002.ogg  plates
+ 26.70 s   -24.0 dB  amb_outdoor1_loop.ogg  town square air
+ 26.70 s   -30.0 dB  birds-isaiah658_0.ogg  birds on the square
+ 27.64 s    -8.0 dB  drawKnife1.ogg  bayonets crossed, main door
+ 27.84 s   -10.0 dB  impactMetal_light_003.ogg  the blades clack
+ 28.04 s   -13.0 dB  drawKnife2.ogg  bayonets crossed, side door
+ 28.45 s   -30.0 dB  sfx100v2_loop_ambient_01.ogg  mayor's office room tone
+ 29.87 s   -14.0 dB  impactPunch_medium_001.ogg  the mayor's angry jolt
+ 31.23 s   -14.0 dB  glass_004.ogg  bayonet tips glint
+ 32.74 s   -16.0 dB  drop_002.ogg  the mayor goes pale
+ 34.24 s    -9.0 dB  click_001.ogg  a plug yanked
+ 34.36 s    -9.0 dB  click_002.ogg  a plug yanked
+ 34.48 s    -9.0 dB  click_003.ogg  a plug yanked
+ 34.60 s    -9.0 dB  click_004.ogg  a plug yanked
+ 34.72 s    -9.0 dB  click_001.ogg  a plug yanked
+ 34.84 s    -9.0 dB  click_002.ogg  a plug yanked
+ 35.77 s    -9.0 dB  bookFlip2.ogg  the 1 HOUR card flips down
+ 36.05 s   -12.0 dB  impactPlank_medium_001.ogg  the card lands
+ 37.00 s   -14.0 dB  sfx100v2_items_01.ogg  the cash box slides over
+ 37.67 s   -13.0 dB  handleCoins2.ogg  coins in the box
+ 38.79 s    -7.0 dB  bookPlace1.ogg  the receipt pad slapped down
+ 39.39 s   -16.0 dB  impactSoft_medium_001.ogg  a finger taps the pad
+ 39.69 s   -16.0 dB  impactSoft_medium_001.ogg  a finger taps the pad
+ 41.05 s   -16.0 dB  march-halt.mp3  generated: the escort's boots
+ 41.28 s    -6.0 dB  impactWood_heavy_002.ogg  RECEIVED stamped
+ 41.50 s   -24.0 dB  amb_outdoor1_loop.ogg  town square air
+ 41.50 s   -30.0 dB  birds-isaiah658_0.ogg  birds on the square
+ 41.95 s   -20.0 dB  Trot.ogg  the cab horse stamps
+ 43.31 s   -15.0 dB  swish-7.wav  whip pan to the train
+ 43.45 s   -10.0 dB  train-whistle.mp3  generated: steam whistle
+ 46.48 s   -13.0 dB  footstep_concrete_000.ogg  soldiers' heels
+ 46.53 s   -13.0 dB  footstep_concrete_001.ogg  soldiers' heels
+ 46.58 s   -13.0 dB  footstep_concrete_002.ogg  soldiers' heels
+ 46.63 s   -13.0 dB  footstep_concrete_003.ogg  soldiers' heels
+ 46.75 s   -14.0 dB  clothBelt2.ogg  the mayor's and treasurer's salutes
+ 47.27 s   -11.0 dB  cloth3.ogg  he slips out of the uniform
+ 47.85 s   -17.0 dB  drop_001.ogg  the man's '!'
+ 50.96 s   -11.0 dB  glass_001.ogg  a ting on the empty badge circle
+ 51.80 s   -17.0 dB  impactWood_heavy_001.ogg  cobbler's hammer
+ 52.30 s   -17.0 dB  impactWood_heavy_001.ogg  cobbler's hammer
+ 53.66 s    -3.0 dB  impactMetal_heavy_001.ogg  the barred door bangs shut
+ 53.81 s   -10.0 dB  metalLatch.ogg  the lock
+ 55.73 s   -24.0 dB  amb_outdoor1_loop.ogg  town square air
+ 55.73 s   -30.0 dB  birds-isaiah658_0.ogg  birds on the square
+ 56.38 s   -14.0 dB  impactBell_heavy_004.ogg  a bell stroke on the punchline

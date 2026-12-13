@@ -1,53 +1,70 @@
 # The Man Who Dug Under the Leaning Tower
 
-**Status:** approved by the user on 2026-12-05 (voice: Bright with 0.3 s breaths; music: Sneaky Adventure). New idea on the generic Ricks Clips pipeline. Not told by Ricks Clips (checked against their 120 Shorts) and not in our backlog.
+**Status:** script v2 (2026-12-06), rewritten with the skill `writing-shorts-scripts` for the travelling camera (`research/RicksClips3000/camera-v2.md`). **Approved by the user on 2026-12-06.** v1 (approved 2026-12-05, 223 words, 65.9 s) is kept in `v1/`: its script, words, timing, places, cue sheet, take and `final.v1.mp4`.
 
-- **Shape:** the mocked maker / the test (`writing-shorts-scripts/shapes.md` #1 and #5): the obvious fixes fail and one makes it worse, then the "mad" idea works.
-- **Tools used:** a baffling act as the hook (dig under a falling tower to save it), a false fix ("It barely moved"), a disaster at night (Black September), a committed doubter in the scene, "You see," opening the **reveal**, a household analogy (a café table with one short leg) shown at table scale and dissolved back to the tower, a punchline last line.
-- **Promise:** why digging under a leaning tower would save it. **Payoff:** the south side had sunk into soft ground; taking soil from under the high north side lowered it to meet the south, so the tower turned back upright. You can't lengthen the short leg, so you trim the long one.
-- **Words:** 223. **Estimated length:** about 62.5 s at 215 wpm with breaths, plus a 0.3 s tail. No loop.
+- **Shape:** the mocked maker / the test: the obvious fixes fail and one makes it worse (a false fix, then a disaster at night), then the "mad" idea works, and the reveal is shown in the world.
+- **Promise:** why digging under a leaning tower saved it. **Payoff:** the south side had sunk into soft ground; taking soil from under the high north side lowered it to meet the south, so the tower stood back up; and they stopped on purpose, keeping the lean.
+- **Retellable:** "You can't lengthen the short leg of a wobbly table, but you can trim the long one: they dug under the high side."
+- **Hook formula:** the baffling act, in 11 words, with the subject (the tower, a digger at its foot) in frame 1.
+- **Tools:** a false fix with a proof shot ("It barely moved": the gauge needle stays put); a disaster at night (Black September); a committed doubter with a real line in the scene; the reveal shown in the world (a café table with one short leg, then the ground in section); a punchline that is a joke prop (the Straight Tower of Pisa with its empty ticket booth).
+- **What changed from v1:** hook cut from 15 words to 11; "like a paperweight", "and piled on even more lead" and "You see," are cut; the analogy now comes straight after the tower stands up, so the 2001 result and the punchline land after it; 198 words instead of 223, about 57 s instead of 66.
 
 ## Voiceover
 
-(see `voiceover.txt`)
+He saved the Leaning Tower of Pisa by digging under it. In 1990, the tower leaned so far that Italy shut its doors. Engineers piled 600 tonnes of lead on its high side. It barely moved. So they froze the ground with liquid nitrogen, to bolt it down. But one night in September 1995, the tower leaned even further. They called it Black September. Then an engineer from London, John Burland, pushed an idea that sounded mad: take soil out from under it. A worker stared at him. "You want to dig under a falling tower?" In 1999, thin drills slid in under the high side only, pulling out a bucket or so at a time. And slowly, the tower began to stand up. Think of a café table with one short leg. You can't make the short leg longer. But you can trim the long one. The soft south side had sunk, so Burland lowered the north side to meet it. By 2001, the top had come back about half a metre, and the doors opened again. But they stopped on purpose, with the lean still there. Nobody buys a ticket to the Straight Tower of Pisa.
 
-## Beat table (estimated times)
+## Takes (the travelling camera; times are estimates until the narration exists)
 
-| # | ~Time | Line | Flight and what is on screen | Join in | Loop |
-|---|---|---|---|---|---|
-| 1 | 0.0 | To save the Leaning Tower of Pisa, he dug the ground out from under it. | Ground-level wide: a drill rig huge in the foreground on the green lawn, the white marble tower leaning over it; push up the tower. Lands on "under it" as a core of soil slides out. | (start) | opens: why would that help? |
-| 2 | 4.2 | In 1990, the tower leaned so far that Italy shut it to visitors. | Tourists push back as a guard swings a gate shut on a CHIUSO sign; the tower looms. Lands on "visitors". | dissolve | stakes |
-| 3 | 7.9 | Engineers stacked 600 tonnes of lead on its high side, like a paperweight. It barely moved. | Crane flight: lead ingots stack on a concrete ring at the tower's north foot; a plumb bob barely shifts. | dissolve | false fix |
-| 4 | 12.3 | So they froze the ground with liquid nitrogen, to bolt the tower down. | Frost spreads over the ground, pipes steam with cold fog; cold blue light. | dissolve | escalation |
-| 5 | 15.2 | But one night in September 1995, the tower began to lean further. | Night, violet: the plumb bob swings; a sleepy engineer's coffee cup slides; the tower creaks. Sweat-drop gag. | cut | disaster |
-| 6 | 18.6 | The engineers called it Black September, and piled on even more lead. | A whiteboard reading BLACK SEPTEMBER; panicked engineers hurl more ingots on the pile. | dissolve | |
-| 7 | 22.4 | Then an engineer from London, John Burland, pushed an idea that sounded mad: take soil out from under it. | Warm office lamp: Burland slides a drawing across the table: a tube pulling soil from under the tower. Lands on "under it". | dissolve | turn |
-| 8 | 27.4 | A worker stared at him. "You want to dig under a falling tower?" | Same flight: the worker's jaw drops, his hard hat pops off. | (same flight) | doubter |
-| 9 | 30.3 | In 1999, thin drills slid in under the high side only, pulling out a bucket or so at a time. | Low wide by the north foot: angled drills slide under the tower; a bucket of soil comes out. Lands on "bucket". | dissolve | test |
-| 10 | 34.8 | And slowly, the tower began to stand up. | Long-lens push: the plumb bob creeps back; the tower's top eases north. | (same flight) | test passes |
-| 11 | 37.3 | By 2001, the top had come back about half a metre, and the doors opened again. | Sunny day: the gate opens, tourists stream in. Lands on "again". | dissolve | |
-| 12 | 41.2 | You see, think of a café table with one short leg. You can't make the short leg longer, but you can trim the long one. | **Reveal, one long flight (about 12 s):** a café table by the tower wobbles; a waiter saws a sliver off the long leg; the table sits level. | dissolve | reveal opens |
-| 13 | 47.5 | The soft ground on the south side had let that side sink. So Burland lowered the north side to meet it. | Same flight: the table dissolves into a cross-section of the tower; the soft south soil glows; tubes pull soil from the north; the tower turns back. | (same flight) | mechanism |
-| 14 | 53.6 | And they stopped on purpose, with the lean still there. | Pull back to the tower, still leaning, tourists posing to "hold it up". | dissolve | |
-| 15 | 56.5 | Nobody buys a ticket to the Straight Tower of Pisa. | A dead-straight tower beside it with an empty ticket booth and a sleeping clerk; tumbleweed. | cut | ends on a full line |
+The piazza is one continuous world (tower, fence and gate, lead pile, freezing pipes, drill rig, and the joke tower 90 m east), so the camera travels between its subjects inside long takes and lands on each beat's word. The office, the café table and the section are their own stages, joined by short dissolves on a moving camera, as Ricks Clips does.
 
-Flights: 12 in about 63 s. Colour worlds: bright Tuscan day (white marble, green lawn, blue sky); cold blue frost; violet night; warm office lamp; sunny reopening; a warm café for the analogy.
+| # | Take (about s) | Lines | The camera, beat by beat | Loop |
+|---|---|---|---|---|
+| 1 | 0 to 3 | He saved the Leaning Tower of Pisa by digging under it. | Ground level at the tower's north foot, a shovel and soil huge in front; push past them and crane up the leaning tower ("tower"), land on a worker digging at its base ("digging") | opens: why dig? |
+| 2 | 3 to 12 | In 1990 ... It barely moved. | Fly from the chained gate (CLOSED 1990, "doors") over the fence to the stacked lead on the high side (600 TONNES, "lead"); crane up the tower to the lean gauge, the needle stays put ("barely moved") | false fix |
+| 3 | 12 to 19 | So they froze ... Black September. | Cold blue: low along the frosted pipes, orbit round the frozen ground ("nitrogen"); dissolve to violet night as the tower lurches, men run, a calendar flips to SEPTEMBER 1995 ("further", "Black September") | disaster |
+| 4 | 19 to 27 | Then an engineer from London ... "You want to dig under a falling tower?" | Dissolve on the move to Burland's London office, push in on his sketch ("soil out from under it"); the worker stares at him, purple and steaming on his line | re-hook (doubter, about 47%) |
+| 5 | 27 to 33 | In 1999, thin drills ... began to stand up. | Back to the piazza by day: fly low along a drill as it slides under the north side ("high side only"), a bucket of soil comes out ("bucket"); crane up the whole tower as it eases upright ("stand up") | answer begins |
+| 6 | 33 to 41 | Think of a café table ... trim the long one. | Dissolve to a café table with one short leg (wobble, coffee spills); orbit to the short leg ("longer", nothing to add); a hand saws the long one, the table sits level ("trim") | reveal |
+| 7 | 41 to 46 | The soft south side had sunk, so Burland lowered the north side to meet it. | Dissolve to the ground in section: the soft south clay with the tower sunk into it ("south side"); slide north as soil is drawn out and that side settles down to meet it ("north side") | closes: why dig |
+| 8 | 46 to 51 | By 2001, the top had come back about half a metre, and the doors opened again. | Piazza by day: push up to the top (HALF A METRE on the gauge, "half a metre"); fly down to the gate as it swings open and tourists stream in ("opened") | |
+| 9 | 51 to end | But they stopped on purpose ... Straight Tower of Pisa. | Tourists posing under the still-leaning tower ("lean still there"); fly east across the square to the dead-straight joke tower and its empty ticket booth, a bored clerk ("Straight Tower") | punchline |
+
+About 9 takes in about 57 s; mean about 6.3 s; three dissolves on a moving camera (into and out of the office, café and section), the rest travel inside the piazza.
 
 ## Ending
 
-"Nobody buys a ticket to the Straight Tower of Pisa." A full sentence and a joke. No loop.
+"Nobody buys a ticket to the Straight Tower of Pisa." A complete sentence and a joke on the payoff (they kept the lean because the lean is the attraction). The video ends 0.3 s after the narration. No loop.
 
-## Hook alternates (for A/B)
+## Hook alternates (for an A/B of the title or a remake)
 
-1. "If your tower is falling over, you dig a hole under it." (if you, then this)
-2. "The Leaning Tower of Pisa was saved by a man with a drill." (baffling act)
+- The paradox: "To stop the Leaning Tower falling, they had to make it sink."
+- If you: "If a 14,500-tonne tower is falling over, you don't push it. You dig under it."
 
-## Audit
+## Audit (writing-shorts-scripts)
 
-- **Hook:** first word at 0.0 s; the odd act is filmable; the question is "why would that help". PASS.
-- **Beats:** but/therefore throughout; re-hook at Black September (about 15 to 22 s, 25 to 35%), then the doubter at about 45%. PASS.
-- **P1:** the reveal starts at about 66% (41 s of 62.5), after the test, so the visual proof (the tower standing up) comes first. **P2:** retellable ("trim the long leg"). **P3:** answers "why dig under it". **P4:** an analogy and a cross-section, about 12 s, no textbook terms. **P5:** a complete joke. **P6:** no loop. PASS.
-- **Numbers:** 1990, 600 tonnes, 1995, 1999, 2001, half a metre. That's a lot; each lands on a picture (a closed gate, a lead pile, a night, the drills, the reopening).
+```
+Script: 101 dug under leaning tower (v2)    Words: 198    Length: about 57 s    Verdict: PASS
+```
+
+| Check | Result | Note |
+|---|---|---|
+| H1 First word at 0.0 s | pass | "He" |
+| H2 Subject up front | pass | the tower and a digger at its foot in frame 1 |
+| H3 Concrete and odd | pass | dig under a falling tower to save it |
+| H4 Question opened | pass | why would digging help? |
+| H5 Short | pass | 11 words |
+| C1 Cause or conflict | pass | so / but / so / but / then / so / but joins; "It barely moved" is the but |
+| C2 Cadence | pass | longest sentence (the drills) about 3.8 s |
+| C3 Open loops live | pass | "why dig" open to about 46 s; "will it fall" open to about 33 s |
+| C4 Re-hook 40 to 60% | pass | the worker's line, about 47% |
+| C5 Committed characters | pass | the worker's line in the scene; the engineers who pile lead, then freeze the ground |
+| L1 to L4 | pass | every sentence filmable; dates, numbers, a name |
+| P1 Late reveal | pass | the analogy and the section from about 58% to 80% |
+| P2 Retellable | pass | trim the long leg |
+| P3 Promise kept | pass | why digging saved it |
+| P4 Shown | pass | the café table, then the section |
+| P5 Complete last line | pass | a punchline |
+| N1, N2 | pass | about 57 s; locked voice pace |
 
 ## Fact map (checked 2026-12-05)
 
@@ -74,7 +91,7 @@ Flights: 12 in about 63 s. Colour worlds: bright Tuscan day (white marble, green
 
 ## Wording to watch
 
-- "he dug the ground out" refers to Burland, who led it; the work was done by a team.
+- "He saved ... by digging under it" refers to Burland, who led it; the work was done by a team.
 - The worker and his line are dramatised.
 - The café-table analogy is ours; label nothing in it as a fact.
 - "The Straight Tower of Pisa" is a joke; make it look like an obvious gag (a plain tower with an empty booth), never a real building.

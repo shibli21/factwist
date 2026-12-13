@@ -196,8 +196,10 @@ def main():
                     "default: the preset's max_wpm, else never")
     ap.add_argument("--start", type=float, help="cut the raw take here (seconds) instead of finding the script's first words")
     a = ap.parse_args()
-    name, p = load_preset(a.preset)
     vdir = ROOT / "videos" / a.video
+    style_file = vdir / "style.json"
+    style = json.loads(style_file.read_text(encoding="utf-8")) if style_file.exists() else {}
+    name, p = load_preset(a.preset or style.get("narration"))
     sfx = f".{a.version}" if a.version else ""
     text = vdir / f"voiceover{sfx}.txt"
     if not text.exists():

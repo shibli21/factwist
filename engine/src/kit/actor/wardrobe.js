@@ -480,6 +480,39 @@ export const HATS = {
     g.add(dot);
     return g;
   },
+  // a Prussian spiked helmet, the Pickelhaube (added for 102): a glossy black leather dome, a front visor and a short
+  // neck guard, a brass spike on a cross-shaped base, a brass eagle plate and a brass chin-scale strap. o: { color, metal }
+  pickelhaube(R, o, lw) {
+    const g = new THREE.Group(), leather = paint(o.color || '#141218', { roughness: 0.22 }), br = metal(o.metal || BRASS, 0.2);
+    g.add(part(lathe([[1.0, 0.32], [1.03, 0.55], [0.98, 0.85], [0.82, 1.1], [0.55, 1.28], [0.2, 1.36], [0, 1.37]], R), leather, lw));
+    const v = part(visor(R, 0.92, 1.36, 0.85, 0.04), leather, lw);
+    v.position.set(0, R * 0.38, R * 0.02);
+    v.rotation.x = 0.12;
+    g.add(v);
+    const neck = part(visor(R, 0.92, 1.22, 0.75, 0.04), leather, lw);
+    neck.position.set(0, R * 0.38, -R * 0.02);
+    neck.rotation.set(0.1, Math.PI, 0);
+    g.add(neck);
+    const base = part(new THREE.CylinderGeometry(R * 0.2, R * 0.27, R * 0.12, 4), br, lw * 0.6);
+    base.position.y = R * 1.36;
+    base.rotation.y = Math.PI / 4;
+    g.add(base);
+    const spike = part(lathe([[0.1, 0], [0.11, 0.08], [0.075, 0.2], [0.05, 0.5], [0, 0.62]], R, 16), br, lw * 0.6);
+    spike.position.y = R * 1.4;
+    g.add(spike);
+    const plate = part(new THREE.SphereGeometry(R * 0.3, 18, 12), br, lw * 0.7);
+    plate.scale.set(0.95, 1.05, 0.26);
+    plate.position.set(0, R * 0.86, R * 0.97);
+    plate.rotation.x = -0.3;
+    g.add(plate);
+    const chain = part(new THREE.TorusGeometry(R * 1.0, R * 0.035, 6, 24, 2.0), br, 0);
+    chain.rotation.set(Math.PI / 2, 0, Math.PI / 2 - 1.0);
+    chain.position.y = R * 0.36;
+    g.add(chain);
+    g.rotation.x = -0.05;
+    g.position.y = R * 0.04;
+    return g;
+  },
 };
 
 const FLAT_LENS = new THREE.MeshBasicMaterial({ color: '#e9f1ee', transparent: true, opacity: 0.3, depthWrite: false });

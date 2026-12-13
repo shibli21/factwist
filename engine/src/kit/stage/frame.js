@@ -46,6 +46,8 @@ export function buildStage(video, look) {
     // whether the sun's shadow map is drawn on the next render (motion blur draws it at the first moment only)
     shadow(on) { light.key.shadow.autoUpdate = on; if (on) light.key.shadow.needsUpdate = true; },
     shotAt: (t) => world.cameraAt(t).shot,
+    // how fast a fly join is travelling at t (0..1 of its peak; 0 outside a fly)
+    flyAt: (t) => world.cameraAt(t).fly || 0,
     placeAt: (t) => world.cameraAt(t).path?.place,
     // a dissolve's two shots at t, { out, in, a } (a = share of the incoming shot), or null
     blendAt: (t) => world.blendAt?.(t) ?? null,
@@ -126,7 +128,11 @@ export function drawFrame({ stage, post, gl, scene, camera, frame, fps, maxSampl
   scene.fog = stage.fog;
   const t = frame / fps;
   const px = maxSamples === 1 ? 0 : stage.pxPerFrame(t, fps);
-  const samples = maxSamples === 1 || px < 1 ? 1 : Math.min(maxSamples, Math.max(3, Math.ceil(px / 3) + 2));
+  // a fly join (2026-12-06): the world streaks past, as in Ricks Clips: up to 3 times the moments (at most 24) over a
+  // 360-degree shutter, so the smear is long and smooth instead of a few ghosts
+  const fly = maxSamples === 1 ? 0 : stage.flyAt(t), flying = fly > 0.05;
+  const cap = flying ? Math.max(maxSamples, Math.min(24, maxSamples * 3)) : maxSamples;
+  const samples = maxSamples === 1 || px < 1 ? 1 : Math.min(cap, Math.max(3, Math.ceil(px / 3) + 2));
   stage.shadow(true);
   // a dissolve (2026-12-05): each of its two shots is drawn (with its own motion blur moments) and added with its share
   const blend = stage.blendAt(t);
@@ -148,7 +154,7 @@ export function drawFrame({ stage, post, gl, scene, camera, frame, fps, maxSampl
     post.render(scene, camera, stage.fx);
     return 1;
   }
-  const shot = stage.shotAt(t), shutter = 0.5 / fps, ref = stage.refAt(t);
+  const shot = stage.shotAt(t), shutter = (flying ? 1 : 0.5) / fps, ref = stage.refAt(t);
   for (let k = 0; k < samples; k++) {
     let tk = Math.max(0, t + ((k + 0.5) / samples - 0.5) * shutter); // (never before the start: frame 0 has no past)
     if (stage.shotAt(tk) !== shot) tk = t;

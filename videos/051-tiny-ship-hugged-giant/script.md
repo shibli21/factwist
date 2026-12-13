@@ -1,146 +1,134 @@
 # The Tiny Ship That Hugged a Giant
 
-Factwist 051. APPROVED by the user on 2026-12-03 (batch approval of 047 to 096). Written 2026-12-03 with the writing-shorts-scripts skill from the research round "Factwist 50 more mechanism stories" (rank 5). Format: the mocked maker (the doubting crew). Hook formula: the baffling act.
+**Status:** script v2 approved by the user (2026-12-05), written to hold viewers to the last second; narrated the same day; picture and cue sheet rebuilt from scratch in the Ricks Clips style on 2026-12-05 (this file). The first version (script, take, timing, place cards) is kept as `script.v1.md`, `voiceover.v1.txt`, `timing.v1.json`, `sentence_times.v1.json`, `audio/voiceover.v1.*`; its old place files were replaced.
 
-**Promise:** why steering a tiny ship into a giant warship made it safer.
-**Payoff:** the Gamo was tall and her guns sat high in her side and could only tilt down so far, so right alongside they fired over Speedy's low deck, while Speedy's propped-up guns fired up through the giant's sides: the closer he got, the safer he was.
+- **Format:** the mocked maker crossed with odds against: a tiny ship, a crew that panics, a giant that cannot miss, and a trick that fits one picture.
+- **Shape:** odds-against hero with two open loops. Loop 1, "why steer a 14-gun ship straight at a 32-gun one?", opens at 0 s and is half answered at the middle (the broadside misses: the re-hook) and fully by the reveal. Loop 2, "how do 54 men beat 300?", runs to the very last line, which is the punchline.
+- **Hook formula:** the baffling act, with the odds as two numbers in the first five words ("He had 14 guns. They had 32."), and a doubter's line in the scene at 5 s.
+- **Tools used:** numbers carried by a prop in frame 1 (the gun slate); a committed doubter with a real line ("Sir, she'll blow us out of the water!"); a visual joke on a fact (the broadside in his pockets); a proof shot for the impossible miss (the crew duck, look up at the holes, grin); the reveal shown in the world (a cutaway of both hulls); a payoff that is a punchline (the doctor at the wheel), echoing the hook's picture (a man heaving the same wheel).
+- **Promise:** why steering a tiny ship at a giant warship was the safe move. **Payoff:** the Gamo's guns sat too high to tilt down onto Speedy's low deck once she was alongside, while Speedy's guns, propped on blocks, fired up into the giant; then a bluff finished the job.
+- **Words:** 202 (`voiceover.txt`, locked).
+- **Narration:** ElevenLabs `eleven_v4`, "Factwist Storyteller Bright" (preset `el_bright_breath`, 0.3 s breaths kept), one request; 57.41 s of narration at 212 wpm (sped to the preset's cap). The video is 57.7 s (1,731 frames at 30 fps), ending 0.52 s after "steered" ends in the transcript and 0.3 s after the narration file ends. No loop (`"loop": false`).
 
-## 1. Voiceover
+## Beat table (real times from `sentence_times.json`)
 
-He steered his tiny ship straight into the side of a giant. You see, in May 1801, Lord Cochrane commanded HMS Speedy, off Spain. It was so small, he could carry its whole broadside in his pockets. Then a Spanish frigate came out: the Gamo. 32 guns to his 14. Over 300 men to his 54. Cochrane raised an American flag. The Spanish held fire, confused. His crew stared. "Sir, she'll blow us out of the water!" But Cochrane steered closer still. Speedy slammed alongside and tangled in the giant's rigging. The Gamo fired her broadside. It tore through Speedy's sails, high over the deck. Then the Spanish massed to board. Cochrane pulled away, fired into them, and closed again. So he sent every man across. Some blackened their faces to look like pirates. Only the ship's doctor stayed at Speedy's wheel. A sailor tore down the Spanish flag. The Spanish thought their officers had surrendered. They stopped fighting. Here's the trick. The Gamo was tall, and her guns sat high in her side. They could only tilt down so far. Up close, they fired right over Speedy's low deck. Speedy's little guns, propped up, fired up through her sides. The closer he got, the safer he was. The safest place in that whole sea was right against her side.
+15 flights in 57.7 s (15.6 a minute). Joins: dissolves in the breath gaps; hard cuts on "His crew froze", into the broadside, onto the deck as the balls go over, and into the last line; one whip (Speedy's deck to the Gamo's, as the boarders arrive). No flash.
 
-**220 words. Narrated 2026-12-03** in the locked voice (ElevenLabs Bright, preset `el_bright`, one request): 63.31 s of speech at 209 wpm (slower than 222, kept as generated), pauses cut to 0.06 s; video 63.40 s (1,902 frames) with the 0.1 s loop tail. The estimate below was 59.6 s; the beat table keeps the estimates, the place cards (section 7) have the real times.
+| # | Flight (place) | From–to (s) | Line | Lands on (word, s) | Join in | Loop |
+|---|---|---|---|---|---|---|
+| 1 | along: hook | 0.00–4.00 | He had 14 guns. They had 32, so he steered straight at them. | the chalk slate US 14 ("guns" 0.50); the giant broadside astern and THEM 32 ("32" 1.70); Cochrane heaves the wheel, the Gamo swings across the sea ("steered" 2.80) | (start) | opens 1 |
+| 2 | deck: froze | 4.00–6.80 | His crew froze. "Sir, she'll blow us out of the water!" | the boatswain's hat pops off ("froze" 4.36); his shout, pointing past the lens at the giant ("Sir" 5.22, "water" 6.36) | cut (reverse angle) | 1 |
+| 3 | deck: morning | 6.80–14.20 | This was Lord Cochrane, off Spain, in May 1801. His ship, HMS Speedy, was so small he carried its whole broadside in his pockets. | Cochrane at the rail ("Cochrane" 7.48); the coast behind him ("Spain" 8.16); the log, 6 MAY 1801 / OFF SPAIN ("1801" 8.94); the chest, HMS SPEEDY ("Speedy" 10.90); he pats his pockets ("small" 11.88); seven balls held out ("broadside" 13.04, "pockets" 13.74) | dissolve (back in time: golden morning) | |
+| 4 | along: odds | 14.20–17.27 | The Spanish frigate Gamo had over 300 men to his 54. | the crowded Gamo ("Gamo" 15.06); 300+ MEN ("300" 15.74); 54 MEN over tiny Speedy ("54" 16.80) | dissolve | opens 2 |
+| 5 | deck: flag | 17.27–19.37 | So Cochrane raised an American flag. | SPEEDY on the transom, Cochrane hauling ("Cochrane" 17.76); the stars and stripes at the top of the staff ("flag" 18.86) | dissolve | |
+| 6 | along: approach | 19.37–23.39 | The Spanish held fire, and Speedy closed in. She slammed into the Gamo's side. | the officer's raised hand, puzzled gunners ("fire" 20.12); the giant closing ("closed" 21.08); the slam, his hat pops ("slammed" 21.98); her side against Speedy's ("side" 23.02) | dissolve | |
+| 7 | gamodeck: fire | 23.39–25.56 | The Gamo fired her broadside, point blank, | the first gun fires ("fired" 23.84); the ripple aft ("broadside" 24.36); the last guns ("blank" 25.20) | cut | |
+| 8 | along: over | 25.56–27.35 | and the balls flew over their heads. | the crew duck ("balls" 26.02); the holed sails ("over" 26.56); the grins ("heads" 26.94) | cut | **re-hook** (46%) |
+| 9 | reveal | 27.35–38.51 | Here's the trick. The Gamo was tall, and her guns sat high in her side. They could only tilt down so far. Up close, they fired right over Speedy's low deck. But Speedy's little guns, propped on blocks, fired up through the Gamo's side. | TALL ("tall" 28.80); her gun high ("high" 29.90); the gun to its STOP, the red line hits Speedy far off ("far" 31.96); Speedy slides in ("close" 32.68); the ball over her gunner ("over" 33.78); LOW ("low deck" 34.42); the gun on its BLOCK ("blocks" 36.56); the blue line up into the Gamo ("side" 38.12). The longest flight, 11.2 s | dissolve | closes 1 |
+| 10 | gamodeck: massed | 38.51–40.45 | Still, the Spanish massed to board. | the crew surge at the lens, the leader purple and steaming ("massed" 39.50); pins up ("board" 40.06) | dissolve | 2 |
+| 11 | along: crazier | 40.45–43.71 | So Cochrane did something crazier. He sent every man across. | Cochrane's grin ("crazier" 41.56); his arm up the plank ("sent" 42.52); the men rushing to its foot ("across" 43.26) | dissolve | 2 |
+| 12 | gamodeck: pirates | 43.71–45.85 | Some blackened their faces to look like pirates. | sooty faces advancing from the Gamo's rail ("blackened" 44.20); the pirate grins, the Spanish go pale ("pirates" 45.40) | whip | 2 |
+| 13 | along: doctor | 45.85–48.27 | Only the ship's doctor stayed behind, at the wheel. | the little surgeon alone ("doctor" 46.70); looking round the empty deck ("behind" 47.22); his hand tight on the wheel ("wheel" 47.96) | dissolve | 2 |
+| 14 | gamodeck: flagdown | 48.27–53.13 | A sailor tore down the Spanish flag. The Spanish thought their own officers had surrendered, and stopped fighting. | the flag coming down ("tore" 48.74, "flag" 49.68); the Spanish faces ("officers" 51.22); arms lowered ("stopped" 52.36) | dissolve | 2 |
+| 15 | along: final | 53.13–57.70 | Speedy's 54 men had captured a ship with over 300, while their doctor steered. | the doctor at the wheel, the winners waving on the Gamo's quarterdeck behind him, her ensign staff bare ("captured" 54.50, "300" 55.40); the doctor at the wheel, salute ("doctor" 56.66); he spins the wheel ("steered" 56.84) | cut | closes 2 |
 
-## 2. Beat table
+Reveal from 27.56 s (48%) to 38.34 s; the re-hook (the impossible miss) at 26 s (45%).
 
-Times are estimates at 222 wpm. Joins: **B** = because, **T** = therefore, **X** = but / conflict.
+## Ending
 
-| Time (s) | Line | On screen (place) | Join | Open loop |
-|---|---|---|---|---|
-| 0.0–3.2 | He steered his tiny ship straight into the side of a giant. | Alongside (the opening pose, see Seam): from Speedy's low deck, Cochrane at the wheel steers in; the Gamo's towering black-and-yellow hull fills the top of frame, a row of gun muzzles above | — | **Opens Q1:** why sail into the guns? |
-| 3.2–10.0 | You see, in May 1801, Lord Cochrane commanded HMS Speedy, off Spain. It was so small, he could carry its whole broadside in his pockets. | Speedy's quarterdeck at sea: the little brig; Cochrane (tall, red hair, blue coat) pats bulging coat pockets; seven small cannonballs roll out on his palm (pills MAY 1801 · LORD COCHRANE · HMS SPEEDY · 7 BALLS = 1 BROADSIDE) | B | |
-| 10.0–15.1 | Then a Spanish frigate came out: the Gamo. 32 guns to his 14. Over 300 men to his 54. | Open sea off a hazy coast: the Gamo (three lateen-rigged masts, two rows of men at the rails) looms beside tiny Speedy (pills EL GAMO · 32 v 14 GUNS · 300+ v 54 MEN) | X | **Opens Q2:** how does he survive this? |
-| 15.1–22.2 | Cochrane raised an American flag. The Spanish held fire, confused. His crew stared. "Sir, she'll blow us out of the water!" But Cochrane steered closer still. | Speedy's deck: a striped flag runs up (plain stars-and-stripes shapes, no text); far off, Spanish officers lower telescopes; a sailor grabs Cochrane's sleeve and shouts his line; Cochrane spins the wheel toward the giant | T, X | Q1 sharpened |
-| 22.2–28.4 | Speedy slammed alongside and tangled in the giant's rigging. The Gamo fired her broadside. It tore through Speedy's sails, high over the deck. | Alongside: Speedy's yardarms lock in the Gamo's rigging; the Gamo's row of guns fires in smoke; the shot rips Speedy's sails above the crew's heads; the crew look up, then at each other. **Re-hook (41–48%)**: the broadside misses | T, X | **Opens Q3:** how did a full broadside miss at point-blank? |
-| 28.4–32.4 | Then the Spanish massed to board. Cochrane pulled away, fired into them, and closed again. | Wide on the two ships: Spanish sailors crowd the rail with grapnels; Speedy slides off a few metres in smoke, then back in (seen from a distance, nobody shown falling). **Re-hook (48–54%)** | X, T | Q2 at its peak |
-| 32.4–43.0 | So he sent every man across. Some blackened their faces to look like pirates. Only the ship's doctor stayed at Speedy's wheel. A sailor tore down the Spanish flag. The Spanish thought their officers had surrendered. They stopped fighting. | The Gamo's deck: Speedy's men climb up the side, a group rubbing soot on their faces; cut-in to Speedy's empty deck with the doctor (spectacles, apron) alone at the wheel; a sailor hauls down the red-and-gold flag; Spanish sailors look up and lower their hands | T | **Closes Q2** (he took the giant). Q1 and Q3 still open |
-| 43.0–56.2 | Here's the trick. The Gamo was tall, and her guns sat high in her side. They could only tilt down so far. Up close, they fired right over Speedy's low deck. Speedy's little guns, propped up, fired up through her sides. The closer he got, the safer he was. | Reveal: a cross-section of both hulls side by side, cut through the middle. The Gamo's gun on its carriage tilts down to its limit (pill MAX TILT); a glowing aim line runs from her muzzle; as Speedy slides closer, the line passes higher and higher over Speedy's deck (pills FAR: HIT · CLOSE: MISS); Speedy's gun, its front on a wooden block (pill PROPPED UP), aims up into the Gamo's side | B, T | **Closes Q1 and Q3** (the payoff, 72% to 94%) |
-| 56.2–59.5 (+0.1) | The safest place in that whole sea was right against her side. | Alongside: back to the opening pose (see Seam) | T | Echoes the hook; frame 1 begins it again |
+"Speedy's 54 men had captured a ship with over 300, while their doctor steered." One complete sentence: the last fact and the punchline in one, closing loop 2. The video ends 0.3 s after the narration file ends. No loop.
 
-## 3. Seam
-
-- **Seam line:** "The safest place in that whole sea was right against her side." → (loop) → "He steered his tiny ship straight into the side of a giant."
-- **Loop type:** echo. "Against her side" returns to "into the side of a giant", now understood. The payoff is complete at "the safer he was."
-- **Read across:** "…The closer he got, the safer he was. The safest place in that whole sea was right against her side. He steered his tiny ship straight into the side of a giant."
-- **Shot note (frame 1 = final frame):** alongside, flight 1's start pose: a low shot from Speedy's stern rail looking forward along the little deck, Cochrane at the wheel in the left third, the Gamo's hull a wall rising across the right of frame with her lowest gun muzzles pointing out over Speedy's deck, blue sky and the top of a sail above. The two hulls about a metre apart and closing (Speedy drifting right at the same slow speed in both frames). The final flight (a cut from the reveal) arrives **on** the start pose and holds for its last 0.5 s; flight 1 starts still, then pushes past Cochrane toward the gap. The sea's swell and the flags' flutter run on a loop phase (time ÷ length × 2π). **One changed detail:** none, so the frames match (no smoke, no torn sails in either). If one is wanted, a torn strip of Speedy's topsail flaps above in the final frame.
-- **Sound note:** the first word at 0.0 s and the last word ending 0.1 s before the cut. Music cut on a bar line, no fade or sting. The sea bed (hull creak, water slap, rigging) at one level in both flights, crossfaded 0.1 to 0.2 s at the join. No cannon near the loop point.
-- **Channel rules this clashes with:** (1) narration + 0.5 s: use + 0.1 s; (2) the music fade: cut on a bar line; (3) "Last line: the last fact or punchline": the last line is a punchline that restates the payoff. (4) Place visits: alongside, quarterdeck, open sea, Speedy's deck, alongside, wide, Gamo's deck, reveal, alongside = 9.
-
-## 4. Hook alternates (for A/B testing)
-
-1. **Paradox:** "A ship with 32 guns fired at point-blank range, and missed." (11 words)
-2. **Sharp claim:** "His whole ship's broadside fit in his coat pockets. He attacked anyway." (12 words)
-
-Both work with the echo seam.
-
-## 5. Audit
+## Audit (writing-shorts-scripts)
 
 ```
-Script: 051 tiny ship hugged giant (loop)    Words: 220    Est. length: 59.6 s    Verdict: PASS
+Script: 051 tiny ship hugged giant (v2)    Words: 202    Length: 57.7 s    Verdict: PASS
 ```
 
-| Check | Result | Line | Fix |
-|---|---|---|---|
-| H1 | pass | First word at 0.0 s | |
-| H2 | pass | "He steered his tiny ship" (the act first; "Lord Cochrane" at 3 s) | |
-| H3 | pass | A tiny ship steered into a giant warship: filmable and wrong-seeming | |
-| H4 | pass | Why sail into the guns? The reveal answers it | |
-| H5 | pass | 12 words, captions on | |
-| C1 | pass | Every join is B, T or X. "That bought him time to close in" (a repeat) and "The tiny ship had taken the giant" (an "and" beat) were cut | |
-| C2 | pass | Longest sentence 13 words, 3.5 s | |
-| C3 | pass | Q1 open 0–56 s; Q2 10–43 s; Q3 26–56 s | |
-| C4 | pass | The broadside missing (41–48%) and the boarding fight (48–54%) | |
-| C5 | pass | Cochrane has a goal; the Gamo is against him; a sailor speaks his doubt in scene | |
-| L1 | pass | Every line has an image | |
-| L2 | pass | Mostly 12 words or fewer; the longest 13 | |
-| L3 | pass | No repeats; "Three times." cut | |
-| L4 | pass | May 1801, HMS Speedy, the Gamo, 32 v 14 guns, 300+ v 54 men, the American flag, the doctor | |
-| P1 | pass | The reveal starts at 43.0 s of 59.6 (72%) | |
-| P2 | pass | "The Gamo was tall, and her guns sat high in her side. They could only tilt down so far. Up close, they fired right over Speedy's low deck." | |
-| P3 | pass | Answers why sailing into the giant was safer | |
-| P4 | pass | Ends on the seam line | |
-| P5 | pass | Echo; complete without the replay | |
-| P6 | pass | Shot note, the sea on a loop phase, sound note, clashes listed | |
-| N1 | pass | 59.6 s | |
-| N2 | pass | 220 words; 222 wpm, 0.06 s pauses, 0.1 s tail | |
+| Check | Result | Note |
+|---|---|---|
+| H1 First word at 0.0 s | pass | "He" at 0.00 |
+| H2 Subject up front | pass | the slate and Cochrane at the wheel in frame 1 |
+| H3 Concrete and odd | pass | 14 against 32, and he steers at them |
+| H4 Question opened | pass | why? (loop 1) |
+| H5 Short | pass | 4 + 9 words |
+| C1 Cause or conflict | pass | so / and / but / still / so joins throughout |
+| C2 Cadence | pass | longest sentence 3.9 s |
+| C3 Open loops live | pass | loop 1 to 38 s, loop 2 to 57 s |
+| C4 Re-hook 40 to 60% | pass | the miss at point blank, 26 s (45%) |
+| C5 Committed characters | pass | the boatswain's line; the Spanish who mass, then quit |
+| L1 to L4 | pass | every sentence filmable; numbers, names, a date |
+| P1 Late reveal | pass | 48% to 66%, then the second payoff at 99% |
+| P2 Retellable | pass | "Too close to hit: their guns couldn't tilt down that far." |
+| P3 Promise kept | pass | both loops closed |
+| P4 Shown | pass | the cutaway, 11 s |
+| P5 Complete last line | pass | a punchline |
+| N1, N2 | pass | 57.7 s, 212 wpm |
 
-Biggest single fix: the first draft (235 words) told the ending twice ("They stopped fighting." and "The tiny ship had taken the giant."); one went, with two other dead beats.
+## Fact map (checked 2026-12-05)
 
-## 6. Plan of places
-
-1. **Alongside** (0.0–3.2, 22.2–28.4, 56.2–59.6). Purpose: the hook, the missed broadside, the seam. Hero props: Speedy's deck (wheel, binnacle, 4-pounder guns on carriages with wooden blocks under their fronts, rammers, a shot rack, coiled ropes, a bell) and the Gamo's side (gun ports with red lids, muzzles, channels, chain plates, a rope ladder, lateen yards). Cast: Cochrane at the wheel; Speedy's crew at the guns look up on "high over the deck". Flight: a low push along Speedy's deck toward the gap; on the second visit, a tilt up to the Gamo's firing row and down to the torn sails. Physics/space: the hulls close but never intersect; `spatialcheck.mjs` on the yards tangled in rigging. Labels: none in the hook; BROADSIDE on the second visit. Light: bright Mediterranean noon, blue sea.
-2. **Speedy's quarterdeck** (3.2–10.0). Purpose: how small she was. Hero prop: seven 4-pound balls in Cochrane's coat pockets. Dressing: a skylight (his cabin had 5 ft headroom; a shaving kit on the deck beside it), a flag locker, hammocks in the netting, a ship's cat. Cast: Cochrane pats his pockets on "pockets" and shows the balls. Flight: push from the tiny brig at sea to his hand. Labels: MAY 1801 · LORD COCHRANE · HMS SPEEDY · 14 GUNS · 7 BALLS = 1 BROADSIDE. Light: morning.
-3. **Open sea** (10.0–15.1). Purpose: the odds. Hero prop: the Gamo (a xebec-frigate: long hull, three masts with lateen sails, two rows of men at the rails). Dressing: a hazy coastline with a city (Barcelona, unnamed on screen), fishing boats, gulls. Flight: a slide from Speedy's stern past the Gamo's whole length. Labels: EL GAMO · 32 v 14 GUNS · 300+ v 54 MEN. Light: bright, slight haze.
-4. **Speedy's deck, the approach** (15.1–22.2). Purpose: the ruse and the doubt. Cast: a sailor runs up the American flag on "American flag"; the sailor at Cochrane's elbow grabs his sleeve and shouts the line; Cochrane turns the wheel on "closer still". Flight: push from the rising flag to the sailor's face, then over Cochrane's shoulder toward the giant. Labels: AMERICAN FLAG.
-5. **Wide on the two ships** (28.4–32.4). Purpose: the fight, kept distant. Cast: Spanish sailors with grapnels at the rail on "massed to board"; Speedy slides off and back. Flight: a slow arc above both ships. Smoke (`fx.js`) hides any detail of the fighting. Nobody is shown hit or falling.
-6. **The Gamo's deck** (32.4–43.0). Purpose: the capture. Hero prop: the Gamo's ensign on its halyard (red and gold, no crest). Dressing: capstan, guns, water butts, a ship's boat, coiled lines. Cast: Speedy's boarders climb over the rail on "every man across", some smearing soot on "blackened"; a cut-in shows the doctor alone at Speedy's wheel on "doctor"; a sailor hauls down the flag on "tore down"; the Spanish sailors lower their hands on "stopped fighting". Flight: push from the rail to the flag, then down to the Spanish sailors. Labels: ONLY THE DOCTOR ABOARD · FLAG DOWN.
-7. **Reveal** (43.0–56.2). Purpose: the mechanism. Hero prop: a cross-section of the two hulls (decks, the Gamo's gun on its carriage with an elevation wedge at its limit, Speedy's gun with a block under its front), glowing aim lines, a ruler on the water for the gap. Flight: one push from the Gamo's gun along its aim line down to Speedy, holding as Speedy slides closer and the line rises over her deck, then across to Speedy's upward aim. Labels: MAX TILT · FAR: HIT · CLOSE: MISS · PROPPED UP · CLOSER = SAFER. Light: clean side light, warm wood.
-
-Joins: whip to the quarterdeck, cut to the open sea, cut to Speedy's deck, whip to alongside, the one flash to the wide view, whip to the Gamo's deck, cut to the reveal, cut back to alongside.
-
-## Facts and sources
-
-- **6 May 1801, off Barcelona; Commander Lord Cochrane; HMS Speedy, a 14-gun brig-sloop with 54 men aboard; El Gamo, a 32-gun xebec-frigate with about 318 or 319 men; Cochrane hoisted American colours and the Spanish hesitated; Speedy ran alongside and locked her yards in the Gamo's rigging; the Gamo's guns were mounted too high to depress onto Speedy's deck, so their shot passed through her sails and rigging; Speedy drew off from the Spanish boarding parties and closed again, three times; two boarding parties, the first 20 men with darkened faces to resemble Barbary corsairs; only the surgeon left aboard Speedy; Cochrane had the Spanish ensign torn down, and the Spanish, thinking their officers had struck, stopped fighting**: [Wikipedia, Action of 6 May 1801](https://en.wikipedia.org/wiki/Action_of_6_May_1801) (read 2026-12-03).
-- **"he could carry its whole broadside in his pockets"; the guns propped to fire up**: [Wikipedia, HMS Speedy (1782)](https://en.wikipedia.org/wiki/HMS_Speedy_(1782)) (read 2026-12-03): he "walked the quarterdeck with Speedy's entire broadside, seven pieces of four-pounder shot, in his pockets"; the Gamo's guns "were mounted too high and could not be depressed sufficiently"; Cochrane had the front of his guns on blocks so they could "fire upward through Gamo's sides"; 14 four-pounders.
-- **"Over 300 men"**: 309 (Royal Museums Greenwich print, [RMG object 147935](https://www.rmg.co.uk/collections/objects/rmgc-object-147935), read 2026-12-03), 318 or 319 (Wikipedia). All are over 300.
-- **The shot passing overhead, the American flag, only the surgeon steering, the flag taken down by a sailor and the Spanish crew assuming their own officers had ordered it**: [War History Online](https://www.warhistoryonline.com/military-vehicle-news/hms-speedy-captured-el-gamo-3-times-size-5-times-crew.html) (read 2026-12-03): "Speedy was so small, and so close to the tall Gamo, that the balls simply flew overhead."
-- **"off Spain"**: off Barcelona (Wikipedia; RMG).
+| Claim | Status | Sources |
+|---|---|---|
+| Speedy had 14 guns and 54 men; the Gamo 32 guns | confirmed | [Wikipedia, Action of 6 May 1801](https://en.wikipedia.org/wiki/Action_of_6_May_1801) ("a crew of 54 and mounting 14 guns"; Gamo "mounted 32 guns") |
+| Over 300 men on the Gamo | confirmed (318 or 319 by Wikipedia, 309 by RMG; all over 300) | Wikipedia; [RMG object 147935](https://www.rmg.co.uk/collections/objects/rmgc-object-147935) (read 2026-12-03) |
+| Lord Cochrane, off Spain, May 1801 | confirmed: 6 May 1801, off Barcelona | Wikipedia |
+| He carried the whole broadside in his pockets | confirmed: "walked the quarterdeck with Speedy's entire broadside, seven pieces of four-pounder shot, in his pockets" | [Wikipedia, HMS Speedy (1782)](https://en.wikipedia.org/wiki/HMS_Speedy_(1782)) (citing Henderson) |
+| He raised an American flag; the Spanish held fire | confirmed: American colours hoisted after the Gamo's warning shot; the Spanish hesitated, letting Speedy close | Wikipedia, Action of 6 May 1801 |
+| Speedy closed in and ran alongside | confirmed (her yards locked in the Gamo's rigging) | Wikipedia, Action of 6 May 1801 |
+| The Gamo's broadside went over their heads | confirmed: her guns "could not be depressed sufficiently to hit Speedy's deck or crew at this distance"; the shot passed through sails and rigging; "the balls simply flew overhead" | Wikipedia, Action of 6 May 1801; [War History Online](https://www.warhistoryonline.com/military-vehicle-news/hms-speedy-captured-el-gamo-3-times-size-5-times-crew.html) |
+| Speedy's guns, propped on blocks, fired up through the Gamo's side | confirmed: Cochrane "had mounted the front of his guns on blocks so they could fire upward through Gamo's sides" | Wikipedia, HMS Speedy (1782) |
+| The Spanish massed to board | confirmed (boarding parties gathered; Speedy drew off each time) | Wikipedia, Action of 6 May 1801 |
+| He sent every man across | confirmed: two boarding parties, leaving only the doctor | Wikipedia, HMS Speedy (1782): "leaving only the ship's doctor aboard" |
+| Some blackened their faces to look like pirates | confirmed: the first party "darkened their faces" to resemble Barbary corsairs | Wikipedia, Action of 6 May 1801 |
+| Only the ship's doctor stayed behind, at the wheel | confirmed: "The surgeon was the only man left on Speedy" (Wikipedia: left "to command her and crew her"); "leaving only the ship's surgeon onboard, in charge of steering" | Wikipedia, Action of 6 May 1801; War History Online |
+| A sailor tore down the Spanish flag; the Spanish thought their officers had surrendered and stopped fighting | confirmed: Cochrane ordered the ensign torn down; the crew stopped, "believing their own officers had struck the colours"; War History Online: "one of his sailors" | Wikipedia, Action of 6 May 1801; War History Online |
 
 ## Left out on purpose
 
-- **Casualties** on both sides (Speedy 3 killed and 9 wounded by Wikipedia, 4 killed and 17 wounded by the RMG print; the Spanish captain killed by Speedy's first broadside): sources differ, and the video keeps deaths off screen.
+- **Casualties** (Speedy 3 killed and 9 wounded by Wikipedia, 4 and 17 by the RMG print; the Spanish captain killed early): sources differ, and the video keeps deaths off screen. Nobody is shown hit; no blade is drawn.
 - **The Gamo's exact crew** (309, 318 or 319): "over 300".
-- **How long it lasted** (1 hour 10 minutes on the RMG print): no second source opened.
-- **Gamo's broadside weight** ("over seven times Speedy's", Wikipedia): the gun count carries the odds more simply.
-- **Cochrane's age** (25) and "a burlesque of a vessel of war" (his own words, quoted by Wikipedia and War History Online): cut for length; the pockets show the same thing.
-- **The certificate he wrote for the Spanish officer** ("conducted himself like a true Spaniard"): a second ending.
-- **Cochrane's own account** (*The Autobiography of a Seaman*, Project Gutenberg): the site was down for maintenance on 2026-12-03, so his words could not be checked.
+- **That Speedy pulled away and closed again three times** (in v1): cut for length; "the Spanish massed to board" carries the danger.
+- **Cochrane's own account** (*The Autobiography of a Seaman*): not read (Project Gutenberg was down on 2026-12-03).
+- **The second party, the burlesque, the certificate for the Spanish officer:** cut for length.
+- **The Gamo was a xebec-frigate, Speedy a brig-sloop:** "frigate" and "ship" are enough.
 
 ## Wording to watch
 
-- **The sailor and his line ("Sir, she'll blow us out of the water!") are dramatised.** No source records the crew's words.
-- **"Lord Cochrane commanded HMS Speedy"**: his rank was commander; the words do not give a rank.
-- **"Cochrane raised an American flag"**: a legal ruse of the time, not a trick he was punished for. The flag on screen is a plain striped shape.
-- **"It tore through Speedy's sails, high over the deck."**: only once alongside; earlier broadsides were dodged during the flag ruse.
-- **"Cochrane pulled away, fired into them, and closed again."**: three times by Wikipedia. Show it from a distance in smoke; nobody falls.
-- **"So he sent every man across."**: two parties, bow and stern; the doctor stayed. "Some blackened their faces": the first party of 20.
-- **"Speedy's little guns, propped up, fired up through her sides."**: the fronts of the guns raised on blocks (Wikipedia, HMS Speedy). "Her" is the Gamo; the reveal picture makes that clear.
-- **"The Gamo was tall, and her guns sat high in her side. They could only tilt down so far."**: the plain version of "mounted too high and could not be depressed sufficiently".
-- Keep the boarding sober: no blades in use, the end shot is the flag coming down and hands lowering.
-- **The take says "her guns sat high in her side" with the s of "guns" run into "sat"** (2026-12-03): two transcribers (base.en, small.en and medium.en) hear "gun sat"; the energy trace shows one long s, which is how "guns sat" is said at speed. Judged not a wrong word (the next sentence's "They" carries the plural), so no second request was made. Listen to 48.2 to 50.7 s before uploading.
+- **"Sir, she'll blow us out of the water!"** is dramatised dialogue; no source records the crew's words.
+- **"Lord Cochrane"**: his rank was commander; the words give no rank. The transcriber writes "Cochran".
+- **"her guns sat high in her side"**: the take runs the s of "guns" into "sat" (the transcriber hears "her gun sat high on her side"; the same happened on the v1 take). The next sentence's "They" carries the plural. Listen at 29.3 to 30.6 s before upload.
+- **"while their doctor steered"**: the transcriber writes "doctors"; listen at 56.6 to 57.2 s.
+- **"at the wheel"**: Wikipedia says the surgeon was left to command and crew her; War History Online says he was in charge of steering. The wheel is the picture of that.
+- **"He sent every man across"**: every man but the doctor, in two parties (the next sentence makes the exception).
+- **The boarding ladder** in the picture is staging: the sources say the men boarded, not how. The ship's doctor's apron and the SURGEON chest are a picture choice.
+- **"The Spanish frigate Gamo"**: Spanish sources and Wikipedia call her *El Gamo*; the narration says "Gamo".
+- **The flags:** the American flag is a plain stripes-and-stars shape; Speedy shows a red ensign once the fighting starts (a picture choice: the sources only say she flew American colours on the approach); the Spanish ensign is plain red and gold with no crest.
 
-## Title and thumbnail ideas
+## Place cards
 
-- "The Tiny Ship That Hugged a Giant" (33 characters)
-- "Why 32 Guns Couldn't Hit a Tiny Ship" (36 characters)
-- Thumbnail hook: "TOO *CLOSE* TO HIT" (frame: Speedy pressed against the Gamo's wall of guns, Cochrane at the wheel looking up)
+The look (`docs/house-style.md`): a Ricks mood on every shot (`MOOD.R_DAY`-based NOON, MORNING, SMOKY and the R_COLD-based REVEAL in `lib.js`), glossy characters, the world's thin ink line, facts on props. The cast is shared through `lib.js`: Cochrane (navy uniform, gold belt, bicorne with a gold edge, red hair and sideburns), the boatswain (walrus moustache, red scarf), the small surgeon (D 0.5: a cream apron over a blue shirt, spectacles, balding, pencil moustache), Speedy's hands in flat caps and check shirts, the Spanish in red caps and yellow and orange shirts, their officer in a blue uniform with a red waistcoat and a bicorne. The ships are the v1 models (`ships.js`: HMS Speedy, a black-and-ochre 14-gun brig; El Gamo, a black-and-yellow xebec-frigate with red port lids, lateen sails, a long beak), kept and fixed (a taffrail across Speedy's stern for the ensign staff and lantern to stand on). Kit additions: none (everything new is in `lib.js`).
 
+### along (flights 1, 4, 6, 8, 11, 13, 15): Speedy and the Gamo
+- **Purpose:** the hook, the odds, the approach and slam, the miss, every man across, the doctor alone, the last line.
+- **Hero props:** the gun slate (US 14 / THEM 32, tally marks, a chalk doodle of a tiny ship and a giant) on an easel; Speedy's wheel (it is heaved round twice: Cochrane in the hook, the doctor at the end); the Gamo's run-out guns; the boarding plank (a cleated gangplank from Speedy's deck over both rails, a shorter one down onto the Gamo's deck, at her entry port); the soot pot; the SURGEON chest; steps inside the Gamo's rail so her men's faces show over it.
+- **Colour world and light:** hot noon (NOON: cobalt sky and sea, hard white sun) for the hook, odds, approach and end; the amber haze of gun smoke (SMOKY) for the miss, the boarding and the doctor.
+- **Depth:** hook: the slate near (lower left), Cochrane at the wheel mid (right), the Gamo's broadside astern filling the top. Approach: Speedy's port rail and rigging near, the gap mid, the Gamo's rail and her officer far. Over: the gun crews near and mid in profile, the sails above. Crazier: Cochrane at the ladder's foot mid, the ladder rising left to the Gamo's wall. Final: the doctor at the wheel mid, the Gamo's quarterdeck rail with the winners and her bare ensign staff far; the push ends on the doctor.
+- **Acting:** Cochrane smug on "32", heaves the wheel on "steered" (the wheel spins 6.5 rad and slows; the Gamo swings 0.17 rad round him and Speedy heels). Approach: the officer raises a hand on "held fire" and says "hold"; the gunners look at him, puzzled; all go wide-eyed on "closed"; the slam jolts both hulls, everyone flinches, the officer's hat pops (gag). Over: the crews duck (cover their ears) on "balls", look up at the holes on "flew", laugh on "heads". Crazier: Cochrane grins on "crazier", nods, points up the boarding plank on "sent"; three men rush up from aft in three lanes and crowd the plank's foot, looking up it on "across" (nobody is shown on the steep plank: the climb falls between this shot and the next, and `spatialcheck.mjs` cannot judge feet on a 37-degree slope). Doctor: on the wheel's port side, the wheel beside him and clear of his face; worried, glances up toward the Gamo's rail on "only", round the empty deck on "behind" (sweat), back to the lens on "wheel". Final: he now stands on the wheel's starboard side, so the Gamo's quarterdeck rises behind him; Cochrane and two sooty hands wave and laugh at her rail on "captured"; the doctor turns to the lens on "doctor", salutes, and shoves the wheel round on "steered" (the wheel spins, as Cochrane's did in the hook).
+- **Labels:** the only pills in the video, 300+ MEN and 54 MEN in the wide odds shot (no prop in a wide shot can carry a crew count).
 
-## 7. Place cards (as built, real times)
+### deck (flights 2, 3, 5): Speedy alone
+- **Purpose:** the doubter's cry; who, where, when and how small; the American flag.
+- **Hero props:** Cochrane's blue sea chest (LORD COCHRANE / HMS SPEEDY) with the log open on its rest (6 MAY 1801 / OFF SPAIN); seven 4-pound balls; his bulging coat pockets; SPEEDY in gold across the transom; the stars and stripes.
+- **Colour world:** noon (NOON) for the cry and the flag; golden morning (MORNING: low warm sun, peach horizon) for the jump back in time.
+- **Acting:** the boatswain freezes on "froze" (hat pops, sweat, "!": gag), shouts the line with a pointing arm at the lens; two gunners gasp. Cochrane nods to the lens on "Cochrane", glances at the coast on "Spain", pats his pockets on "small", dips in on "carried", holds out four balls and three on "broadside" (the bulges go flat), smug on "pockets"; a hand coiling a line stares. Flag: Cochrane hauls hand over hand, looks up at the flag, then to the lens, smug.
 
-Five places, ten flights, nine joins (3 whips, 5 cuts, 1 flash). `CUT`: s1 0.00, s2 3.02, s3 10.76, s4 16.78, s5 24.83, s6 31.99, s7 36.56, s8 42.57, s9 47.30, back 60.07, end 63.40.
+### gamodeck (flights 7, 10, 12, 14): the Gamo's deck
+- **Purpose:** the broadside from the giant's side; the Spanish mass; the pirates arrive; the flag comes down.
+- **Colour world:** noon for the broadside; smoky amber for the rest.
+- **Acting:** fire: four gunners in profile touch off their guns one after another (linstocks), flinch at the recoil, then smug; the guns recoil inboard; flash and smoke outside the hull. Massed: seven Spanish with belaying pins surge to the lens; their leader (the officer) goes purple and steams (gag) and shouts; pins up on "board". Pirates: three men, just down the plank from the rail, advance across the deck toward the lens, grinning (one waves a fist); their blackened faces are a plain disguise: their own skin with soot smeared on it (a smudged band across the eyes, streaks over the cheeks, a smudge on brow and chin), one carrying the galley's soot pot, one a sooty rag; never a uniformly dark face (`soot()` in `lib.js`). Two Spanish hands gasp, go pale and step back. Flagdown: a sooty sailor hauls the ensign down hand over hand; the Spanish in the waist look up wide-eyed, then shocked, then sad, and lower their pins; two shrug.
 
-1. **Alongside** (`places/along.js`; flights 1, 5, 7 and the loop). Speedy at the origin, bow +x; the Gamo pressed 1 m off her +z side, deck 2 m higher, guns higher still; both ride one bob. The camera stays on Speedy's port side looking aft, so the Gamo's wall is always on the left. Light: `DAY` sun high on the port quarter.
-   - Hook 0.00–3.02 (cut): near the Gamo's wall and muzzles over the deck, mid Cochrane beside the wheel (turned to camera, a hand on a spoke, bicorne), far the stern and ensign. Push in on him; `smug` on "tiny".
-   - Fire 24.83–31.99 (whip): from the bow along the +z gun crews (profile). The Gamo slides 3.6 m in and slams on "alongside" (puffs of dust, a jolt); lines from Speedy's yardarms caught in her shrouds. "fired": 16 guns ripple, flashes, smoke, balls fly over the deck into the topsails, which tear (an alpha mask of shot holes) with canvas puffs. Crew flinch, look up, then grin. Pills BROADSIDE, OVER THE DECK.
-   - Board 36.56–42.57 (whip): from beyond the stern rail on the starboard quarter, looking forward. Near: the doctor beside the binnacle forward of the wheel, turned to the lens. Mid: three hands at a soot pot dip and rub their faces dark on "blackened" (the skin colour runs to soot grey), then go across. Far right: Cochrane and the rest go up a boarding ladder (eleven treads from Speedy's deck, over both rails, three treads down onto the Gamo's deck). Slow push to the doctor alone. Pills BLACKENED FACES, ONLY THE DOCTOR. (The ladder is staging: the sources say the men boarded, not how.)
-   - Loop 60.07–63.40 (cut): `loopBack` lands on the hook's first pose; the place plays at t − 63.40 (sails whole, no smoke, crew back at the guns).
-   - Dressing: 14 guns on carriages (the +z ones propped on blocks), wheel, binnacle, skylight, capstan, two gratings, bell, casks, shot racks, rammers, coils, fife rails with pins, hammocks in the nettings, taffrail lantern, flag locker, ensign staff; the Gamo's port lids, channels and deadeyes, battens, beak, stern gallery, lateen yards; the coast with Barcelona and Montjuic, fishing boats, gulls.
-2. **Speedy's deck** (`places/speedy.js`; flights 2, 4). Speedy alone at sea, bow +x.
-   - Pockets 3.02–10.76 (whip, golden morning): from off her port quarter, push from the whole brig to Cochrane at the port rail; he pats both coat pockets on "small", takes out a ball in each hand on "carry" and "broadside". Pills MAY 1801, LORD COCHRANE, HMS SPEEDY, 7 BALLS = WHOLE BROADSIDE.
-   - Flag 16.78–24.83 (cut, noon): the Gamo broadside-on 110 m off the port quarter. A hand runs the American flag up the stern staff on "raised"; two gunners turn on "crew stared"; the boatswain grabs Cochrane's sleeve and shouts (says) on "Sir"; Cochrane spins the wheel on "closer". Pills AMERICAN FLAG, THE GAMO HOLDS FIRE.
-3. **Open sea** (`places/sea.js`; flights 3, 6). Distant crews are small stand-in figures, not actors.
-   - Odds 10.76–16.78 (cut): high behind Speedy's quarter, the Gamo coming out bow-on beyond her; push toward the Gamo. Pills EL GAMO, 32 GUNS / 14 GUNS, 300+ MEN / 54 MEN.
-   - Fight 31.99–36.56 (the one flash): from above and astern of both. The red caps crowd the Gamo's near rail on "massed"; Speedy slides 11 m off on "pulled away", fires seven guns into the smoke on "fired", and closes again on "closed". Nobody is shown hit. Pills PULLED AWAY, FIRED, CLOSED AGAIN.
-4. **The Gamo's deck** (`places/gamodeck.js`; flight 8, 42.57–47.30, cut): from beyond her stern, a sooty sailor hauls the Spanish ensign down hand over hand on "tore down", facing the camera; six Spanish hands in the waist, belaying pins raised, gasp on "thought", and lower their arms on "stopped". Push forward over the stern onto their faces. Pills FLAG DOWN, GAMO TAKEN.
-5. **Reveal** (`places/reveal.js`; flight 9, 47.30–60.07, cut): both hulls cut across at x = 0, decks, beams, holds with casks, the water's section below. Opens on the tall Gamo and her gun (TALL, GUNS HIGH); the gun tilts down to its stop on "tilt down" (MAX TILT); pull back to Speedy 12 m off: the red aim line hits her side (FAR: HIT). On "Up close" Speedy slides to 1 m off and the same line passes over her deck (CLOSE: MISS) while the camera pushes in; Speedy's gun, its front on a block, sends a blue line up into the Gamo's side (PROPPED UP); CLOSER = SAFER. A Spanish gunner and one of Speedy's hands stand at the guns.
+### reveal (flight 9): the cutaway on a cool blue stage
+- **Purpose:** the trick, in one picture.
+- **Hero prop:** both hulls cut across at x = 0 on a sea cut too (the water's section glows blue): the tall Gamo (TALL painted on her cut face) with her gun high in her side and a red STOP wedge on its carriage; low Speedy (LOW on her cut face) with her gun propped on a BLOCK. Red aim line from the Gamo's gun; blue from Speedy's.
+- **Colour world:** cool blue (REVEAL: R_COLD with a deep cobalt sky).
+- **Acting:** a Spanish gunner at the Gamo's gun (angry, then smug, then shocked when Speedy's shot hits); one of Speedy's hands at hers (ducks as the ball goes over, grins, then puts a hand on his propped gun, smug).
+- **The one flight:** wide on the Gamo, drifting across to Speedy far off as the line hits her; then a long push after Speedy as she slides in, ending close on her propped gun as it fires up into the Gamo's side.

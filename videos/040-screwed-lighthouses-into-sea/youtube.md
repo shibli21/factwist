@@ -37,5 +37,5 @@ the lighthouse screwed into the sea, alexander mitchell, screw pile lighthouse, 
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
 - **Voice:** Gemini `gemini-3.8-flash-tts` Fenrir in the channel's Fenrir style (preset `fenrir`), not the ElevenLabs Bright voice of 041, 045 and 046 (the free ElevenLabs account is out of characters until about 2026-12-30). No voice credit is needed.
 - Playlist: "True Stories With a Twist | Animated History Shorts". Paid promotion: no.
-- Visibility: **not uploaded yet**. Publishing needs the user's yes right before the final click.
-- Pinned comment: source link https://www.lindahall.org/about/news/scientist-of-the-day/alexander-mitchell/ (Mitchell, his blindness and the screw pile) and https://en.wikipedia.org/wiki/Wyre_Light (the Wyre light, lit in 1840).
+- Visibility: **scheduled** for Mon 7 Dec 2026, 11:00 PM Bangladesh (GMT+6), uploaded 2026-12-07: https://youtube.com/shorts/H8Tjq3IfyX0 (video id H8Tjq3IfyX0). Description ends "Voice: Google Gemini text-to-speech"; hashtags #shorts #history #engineering #lighthouse #truestory; thumbnail and captions uploaded; in the playlist.
+- Pinned comment: source link https://www.lindahall.org/about/news/scientist-of-the-day/alexander-mitchell/ (Mitchell, his blindness and the screw pile) and https://en.wikipedia.org/wiki/Wyre_Light (the Wyre light, lit in 1840). Posted and pinned 2026-12-09.

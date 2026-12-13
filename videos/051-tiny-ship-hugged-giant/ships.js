@@ -206,7 +206,8 @@ function hullShip({ L, B, half, top, keel, bands, BH, sill, ptop, ports, portW =
   const h = hullGeometry({ L, half, top, keel, n: 72, m: 10, fullness: 0.45, camber });
   g.add(M(h.geo, paint('#ffffff', { map: bandTex(h.ymin, h.ymax, bands), side: THREE.DoubleSide, roughness: 0.3 })));
   const deckM = mapped(plankTex(deckBase, 3 + seed, 10, [Math.round(L / 3), 1]), 0.68);
-  g.add(M(h.deck, deckM));
+  const deckMesh = M(h.deck, deckM);
+  g.add(deckMesh);
   const uOf = (x) => Math.min(1, Math.max(0, (x + L / 2) / L));
   const deckAt = (x, z = 0) => { const u = uOf(x), hb = Math.max(0.01, half(u)); return top(u) + camber * hb * Math.max(0, 1 - Math.abs(z) / hb) + 0.01; };
   // bulwarks: short boxes along the deck edge, three bands of height (below the ports, between them, above them)
@@ -246,7 +247,7 @@ function hullShip({ L, B, half, top, keel, bands, BH, sill, ptop, ports, portW =
   }
   g.add(M(mergeGeometries(sills), matte(cap, 0.6)));
   if (lidColor) g.add(M(mergeGeometries(lids), paint(lidColor, { roughness: 0.35 })));
-  return { g, half, top, uOf, deckAt, sideZ: (x) => half(uOf(x)), BH };
+  return { g, half, top, uOf, deckAt, sideZ: (x) => half(uOf(x)), BH, deckMesh };
 }
 
 // rigging helpers
@@ -348,6 +349,17 @@ export function makeSpeedy({ propped = true, detail = true, rig = true, binnacle
   const H = hullShip({ L, B, half, top, keel, BH: 0.95, sill: 0.34, ptop: 0.8, ports: SP.PORTS, outer: '#d9a84a', outerHi: '#1d1c24', inner: '#a2342a', cap: '#1d1c24', deckBase: '#c9a874', seed: 1,
     bands: [[-9, '#8a4a30'], [-0.06, '#1c1b22'], [0.2, '#22232b'], [1.0, '#d9a84a']] });
   const g = H.g, deckAt = H.deckAt, sideZ = H.sideZ;
+  // the taffrail across the stern (the ensign staff stands on it), with short pieces closing it to the bulwarks
+  {
+    const tx = -L / 2 + 0.12, ty = deckAt(tx), hw = sideZ(tx) - 0.05;
+    g.add(M(rbox(0.18, 0.95, hw * 2, 0.03), paint('#1d1c24', { roughness: 0.32 }), { at: [tx, ty + 0.475, 0] }));
+    g.add(M(rbox(0.26, 0.09, hw * 2 + 0.06, 0.02), paint('#d9a84a', { roughness: 0.3 }), { at: [tx, ty + 0.97, 0] }));
+    for (const s of [1, -1]) {
+      const xa = tx, xb = -L / 2 + 0.035 * L + 0.05, za = s * hw, zb = s * (sideZ(xb) - 0.03);
+      const len = Math.hypot(xb - xa, zb - za);
+      g.add(M(rbox(len, 0.95, 0.12, 0.02), paint('#1d1c24', { roughness: 0.32 }), { at: [(xa + xb) / 2, ty + 0.475, (za + zb) / 2], rot: [0, -Math.atan2(zb - za, xb - xa), 0] }));
+    }
+  }
   // guns at every port
   const guns = { pos: [], neg: [] };
   for (const px of SP.PORTS) for (const s of [1, -1]) {
@@ -376,7 +388,7 @@ export function makeSpeedy({ propped = true, detail = true, rig = true, binnacle
     for (const s of [1, -1]) g.add(at(rammers(), 0.8, deckAt(0.8, 2.6), s * (sideZ(0.8) - 0.4), 0));
     g.add(at(ropeCoil(0.34), -3.0, deckAt(-3.0), -1.8), at(ropeCoil(0.3), 5.9, deckAt(5.9), 1.9), at(ropeCoil(0.28), -6.6, deckAt(-6.6), 0.9));
     const lan = lantern();
-    g.add(at(G(M(rbox(0.12, 1.3, 0.12, 0.02), matte('#1d1c24', 0.5), { at: [0, 0.65, 0] }), at(lan, 0, 1.3, 0)), -L / 2 + 0.55, deckAt(-L / 2 + 0.55) + 0.95, -0.9));
+    g.add(at(G(M(rbox(0.12, 1.3, 0.12, 0.02), matte('#1d1c24', 0.5), { at: [0, 0.65, 0] }), at(lan, 0, 1.3, 0)), -L / 2 + 0.12, deckAt(-L / 2 + 0.12) + 1.0, 1.45));
     // a flag locker by the stern rail
     g.add(at(G(M(rbox(0.9, 0.55, 0.5, 0.04), matte('#6a4630', 0.6), { at: [0, 0.27, 0] }), M(rbox(0.94, 0.05, 0.54, 0.02), brass(0.3), { at: [0, 0.56, 0] })), -6.2, deckAt(-6.2), 2.0));
     for (const s of [1, -1]) g.add(hammocks(-3.4, 7.2, sideZ, s, (x) => deckAt(x, 3) + 0.95));
@@ -423,7 +435,7 @@ export function makeSpeedy({ propped = true, detail = true, rig = true, binnacle
     g.add(M(new THREE.CapsuleGeometry(0.16, 4.2, 4, 10).rotateZ(Math.PI / 2 - 0.5), matte(CANVAS, 0.85), { at: [SP.MAIN - 2.5, deckAt(SP.MAIN) + 9.35, 0] }));
     g.add(rods(shrouds, 0.022));
   }
-  g.userData = { L, deckAt, sideZ, half, top, helm: hm, wheelX: SP.WHEEL, sails, yards, guns, ensign: { x: EX + 0.1, y0: EY + 0.4, y1: EY + 4.6 },
+  g.userData = { deckMesh: H.deckMesh, L, deckAt, sideZ, half, top, helm: hm, wheelX: SP.WHEEL, sails, yards, guns, ensign: { x: EX + 0.1, y0: EY + 0.4, y1: EY + 4.6 },
     torn: (k) => sails.forEach((s) => s.userData.torn(k)) };
   return g;
 }
@@ -510,7 +522,7 @@ export function makeGamo({ detail = true, rig = true, guns: withGuns = true } = 
     shrouds.push([[13 + 2.2, deckAt(13) + 18, 0], [L / 2 + 10, deckAt(L / 2) + 3.4, 0]]);
     g.add(rods(shrouds, 0.03));
   }
-  g.userData = { L, deckAt, sideZ, half, top, guns, spars, ensign: { x: EX + 0.12, y0: EY + 0.2, y1: EY + 5.6 }, batten: GA.BATTEN };
+  g.userData = { deckMesh: H.deckMesh, L, deckAt, sideZ, half, top, guns, spars, ensign: { x: EX + 0.12, y0: EY + 0.2, y1: EY + 5.6 }, batten: GA.BATTEN };
   return g;
 }
 

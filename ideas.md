@@ -13,7 +13,7 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 | 5 | Why Japanese Train Drivers Point at Nothing | Hidden system | Paradox | Made (64.8 s): `videos/007-pointing-drivers/` |
 | 6 | The City That Paid for Dead Rats | Hidden system | Baffling act | Made (64.3 s): `videos/008-rat-tails/`; scheduled 2026-11-29, then deleted before going public, to be edited and uploaded again |
 | 7 | The Glass a Hammer Can't Break | Your brain / physics | If you, then this | Made (65.3 s): `videos/009-glass-drop/` |
-| 8 | The Wheel That Broke Monte Carlo | Mocked maker | Baffling act | Made (59.6 s): `videos/010-monte-carlo-wheel/` (184-word script, to fit the last ElevenLabs credits) |
+| 8 | The Wheel That Broke Monte Carlo | Mocked maker | Baffling act | Made (59.6 s): `videos/010-monte-carlo-wheel/` (184-word script, to fit the last ElevenLabs credits); **published 2026-12-06**: https://youtube.com/shorts/M-rAQIZYLWw |
 | 9 | The Freezer Built in a Desert | Mocked maker | Baffling act | Made (68.8 s): `videos/011-desert-freezer/` (the king and the "400 BC" date were dropped: no evidence for either) |
 | 10 | Why Rome's Worst Concrete Lasted Longest | Mocked maker | Paradox | Made (68.8 s) as "Why Rome's Lumpy Concrete Heals Itself": `videos/012-roman-concrete/` (the sea wall was dropped: the MIT study sampled a city wall) |
 
@@ -92,9 +92,9 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 - `videos/014-bridge-elephants/`: Why 21 Elephants Crossed the Brooklyn Bridge (69.5 s).
 - `videos/015-secret-welds/`: Why Welders Fixed a Skyscraper at Night (66.3 s).
 - 011 to 015 are narrated with the Gemini voice Puck, not Alex (user's choice on 2026-11-25, when ElevenLabs had no credits).
-- `videos/003-elevator-rope/`: The Man Who Cut His Own Elevator Rope.
+- `videos/003-elevator-rope/`: The Man Who Cut His Own Elevator Rope. DELETED 2026-12-12 (205 views): removed from YouTube and from the repo.
 - `videos/004-chat-moss/`: The Railway That Floats on a Swamp.
-- `videos/046-street-safer-than-hospital/`: Why the Street Was Safer Than the Hospital (62.6 s), the channel's first riddle video (Semmelweis, Vienna, 1846 to 1849); made 2026-11-29 from a riddle research round, not from this list. Rewritten 2026-11-29/30 to pass `writing-shorts-scripts` and loop (63.7 s), narrated with ElevenLabs "Bright 2" (`el_bright2`, a re-design of 041's Bright in the free account), three QA rounds (`qa/report.md`).
+- `videos/046-street-safer-than-hospital/`: Why the Street Was Safer Than the Hospital (62.6 s), the channel's first riddle video (Semmelweis, Vienna, 1846 to 1849); made 2026-11-29 from a riddle research round, not from this list. Rewritten 2026-11-29/30 to pass `writing-shorts-scripts` and loop (63.7 s), narrated with ElevenLabs "Bright 2" (`el_bright2`, a re-design of 041's Bright in the free account), three QA rounds. DELETED 2026-12-12 (1 view): removed from YouTube and from the repo.
 
 ## Remade and made on 2026-11-26/27 (all in the Glossy Toy look of 005)
 - 001 to 004 and 006 to 015 were rebuilt from scratch in 005's style, each with its `voiceover.v2.txt` script (now `voiceover.txt`) narrated in the Fenrir style. 005 was retimed to its v2 script and Fenrir narration, with one flight per place.
@@ -131,7 +131,7 @@ The channel's own stories are dramatised around a real mechanism. Do the same: i
 | 037-balloon-over-border | 42 | The balloon that carried two families |
 | 038-cracked-one-hand | 43 | He cracked one hand for fifty years |
 | 039-pudding-bought-miles | 44 | The pudding that bought a million miles (looping rewrite; made 2026-12-02, Fenrir voice; not uploaded yet) |
-| 040-screwed-lighthouses-into-sea | 45 | The lighthouse screwed into the sea (looping rewrite; made 2026-12-02, Fenrir voice, 58.5 s, QA passed in round 3; ready to upload, not uploaded) |
+| 040-screwed-lighthouses-into-sea | 45 | The lighthouse screwed into the sea (looping rewrite; made 2026-12-02, Fenrir voice, 58.5 s, QA passed in round 3; scheduled for 2026-12-07 11:00 PM BD: https://youtube.com/shorts/H8Tjq3IfyX0) |
 | 041-stole-a-warship | 46 | The steamer that carried sixteen to freedom (looping rewrite; published 2026-11-29, https://youtube.com/shorts/pR5kDLu2AAQ) |
 | 042-falling-cat-broke-physics | 47 | The falling cat that baffled physicists |
 | 043-fining-late-parents | 48 | Why fining late parents made them later (looping rewrite, reviewed with `writing-shorts-scripts`, 223 words; made 2026-12-03, ElevenLabs Bright voice, 60.6 s; not uploaded yet) |
@@ -148,15 +148,15 @@ Picked by the research round `reports/Factwist 50 more mechanism stories.md` (no
 
 | Video | Title idea | Domain | Place, year | Status |
 |---|---|---|---|---|
-| `047-painted-duck-vanished-in-sight` | The Duck That Vanished in Plain Sight | Nature | USA, 1890s-1909 | Made (65.0 s, loops) 2026-12-03: `videos/047-painted-duck-vanished-in-sight/` |
+| `047-painted-duck-vanished-in-sight` | The Duck That Vanished in Plain Sight | Nature | USA, 1890s-1909 | Made (65.0 s, loops) 2026-12-03: `videos/047-painted-duck-vanished-in-sight/`; DELETED 2026-12-12 (10 views): removed from YouTube and from the repo |
 | `048-own-goal-to-win-match` | The Team That Scored Against Itself to Win | Hidden systems | Barbados, 1994 | Made (62.4 s, loops) 2026-12-03: `videos/048-own-goal-to-win-match/`; scheduled Thu 4 Dec 2026 11:00 PM BD as "The Own Goal That Won a Football Match": https://youtube.com/shorts/pqwlqOuxRZ4 |
 | `049-bridge-saved-by-three-holes` | The Bridge Saved by Six Holes | Engineering | Wales, 1746-56 | Made (63.9 s, loops) 2026-12-03: `videos/049-bridge-saved-by-three-holes/` |
 | `050-ice-ship-bullet-bounced` | The Ice Ship a Bullet Bounced Off | War | Quebec, 1943 | Made (65.9 s, loops) 2026-12-03: `videos/050-ice-ship-bullet-bounced/`; scheduled 2026-12-04 3:00 AM Bangladesh, youtube.com/shorts/C0rHXIeV5v0 |
-| `051-tiny-ship-hugged-giant` | The Tiny Ship That Hugged a Giant | War | Off Barcelona, 1801 | Made (63.4 s, loops) 2026-12-03: `videos/051-tiny-ship-hugged-giant/` |
-| `052-concrete-boats-bridge-folly` | The Bridge They Called Hadley's Folly | Engineering | Seattle, 1921-1990 | Made 2026-12-03 (63.4 s, loops) as "Why a Concrete Bridge Doesn't Sink": `videos/052-concrete-boats-bridge-folly/`; agy QA pending (quota) |
+| `051-tiny-ship-hugged-giant` | The Tiny Ship That Hugged a Giant | War | Off Barcelona, 1801 | Made (63.4 s, loops) 2026-12-03: `videos/051-tiny-ship-hugged-giant/`; v2 (57.7 s) **scheduled** Mon 7 Dec 2026, 3:00 AM BD: https://youtube.com/shorts/dqZn8JLWvEU |
+| `052-concrete-boats-bridge-folly` | The Bridge They Called Hadley's Folly | Engineering | Seattle, 1921-1990 | Made 2026-12-03 (63.4 s, loops) as "Why a Concrete Bridge Doesn't Sink": `videos/052-concrete-boats-bridge-folly/`; agy QA pending (quota); published 2026-12-09: https://youtube.com/shorts/Q-cn27fjJ3M |
 | `053-fake-head-found-sniper` | The Fake Head That Found the Sniper | War | Western Front, 1915-16 | Made 2026-12-03 (60.0 s, loops): `videos/053-fake-head-found-sniper/`; agy QA pending (quota); scheduled Sat 5 Dec 2026 3:00 AM BD: https://youtube.com/shorts/dDjDAx7gh-I |
 | `054-railway-kept-cold-on-purpose` | The Railway Kept Cold on Purpose | Engineering | Tibet, 2001-06 | Made (66.7 s, loops), 2026-12-03: `videos/054-railway-kept-cold-on-purpose/`; agy QA review pending |
-| `055-slept-in-fever-sheets` | The Sheets That Couldn't Spread a Fever | Science | Cuba, 1881-1900 | Made 2026-12-03 (approved in the 047-096 batch; ElevenLabs Bright, 66.8 s, loops; agy QA pending, quota); not uploaded |
+| `055-slept-in-fever-sheets` | The Sheets That Couldn't Spread a Fever | Science | Cuba, 1881-1900 | Made 2026-12-03 (approved in the 047-096 batch; ElevenLabs Bright, 66.8 s, loops; agy QA pending, quota); scheduled Fri 11 Dec 2026 11:00 PM BD (YcqXVjpPWZU) |
 | `056-river-made-to-run-backwards` | The River They Made Run Backwards | Engineering | Chicago, 1900 | Made 2026-12-03 (64.3 s, loops) as "The City That Made Its River Run Backwards": `videos/056-river-made-to-run-backwards/`; agy QA pending (quota) |
 | `057-fleet-sailed-over-hill` | The Fleet That Sailed Over a Hill | Ancient | Constantinople, 1453 | Made 2026-12-03 (59.0 s, loops): `videos/057-fleet-sailed-over-hill/`; agy QA pending (quota) |
 | `058-forger-painted-to-escape` | The Forger Who Had to Prove He Was a Fake | Hidden systems | Netherlands, 1945-47 | Approved (batch, 2026-12-03); narrated, half-built, paused |
@@ -206,7 +206,17 @@ Written with the story toolkit in `CLAUDE.md` and `research/RicksClips3000/top5.
 | Folder | Title | Shape | Hook | Status |
 |---|---|---|---|---|
 | `100-worm-tunnel-remake` | The Tunnel a Worm Designed | Mocked maker (remake of 045) | Baffling act | Script written; the user skipped it on 2026-12-05 (not built) |
-| `101-dug-under-leaning-tower` | The Man Who Dug Under the Leaning Tower | Mocked maker / test | Baffling act | Made (65.9 s) 2026-12-05: `videos/101-dug-under-leaning-tower/`; agy QA could not run (quota); not uploaded |
+| `101-dug-under-leaning-tower` | The Man Who Dug Under the Leaning Tower | Mocked maker / test | Baffling act | Made (65.9 s) 2026-12-05: `videos/101-dug-under-leaning-tower/`; agy QA could not run (quota); v2 rebuilt 2026-12-06; **scheduled** Sun 6 Dec 2026, 11:00 PM BD: https://youtube.com/shorts/gsAiILLDhXo |
 | (next) | They Drowned a Jet Airliner to Find a Crack | Test | Baffling act: investigators sank a whole Comet airliner in a water tank and pumped it until it split; the crack started at a square corner of a roof window cut-out | Idea; check Farnborough 1954, the cycle count, which cut-out |
 | (next) | The Man Who Ignored Five Nuclear Missiles | Test (lone doubter of the machine) | Baffling act: Stanislav Petrov, 1983, reported a false alarm; the satellite had seen sunlight glinting off high clouds | Idea; check the glint explanation's wording |
 | (next) | The Fish That Froze Fresh | Mocked maker | Baffling act: Clarence Birdseye in Labrador saw fish freeze in seconds at -40 and taste fresh months later; fast freezing makes tiny ice crystals that don't burst the cells | Idea; check dates and the crystal claim |
+
+### Open-lane ideas (saturation check, 2026-12-05)
+Found by a `yt-dlp` search of 17 candidates (top 30 results each); these had almost no Shorts. Details and the full table are in `videos/102-uniform-captured-a-town/script.md`.
+
+| Folder | Title | Shape | Hook | Status |
+|---|---|---|---|---|
+| `102-uniform-captured-a-town` | The Second-Hand Uniform That Captured a Town | Loophole pursuit / mocked maker | Baffling act: a shoemaker bought a used uniform and captured a town (Köpenick, 1906) | Made 2026-12-05, script v2 with a new hook (`out/final.mp4`, 57.2 s); published 2026-12-06: https://youtube.com/shorts/I5Bv4D7cXeE |
+| (next) | The Captain Who Banned His Crew From the Sauerkraut | Hidden system (your brain) | Baffling act: Cook served sauerkraut only to his officers, so the sailors begged for it (his own Endeavour journal, 1768-71). Check: the scurvy outcome claims. | Idea; 0 Shorts on topic |
+| (next) | The Hotel Lifted With the Guests Still Inside | Mocked maker | Baffling act: Pullman's men raised Chicago's Tremont House about 6 ft on thousands of jackscrews, half a turn on each whistle. Check: 1858 or 1861; crew and screw counts differ. | Idea; 1 Short (71 views) |
+| (next) | The Ships Worth More at the Bottom of the Sea | Mocked maker vs a powerful group | Paradox: shipowners made money when overloaded, over-insured ships sank; Plimsoll's painted line stopped them. Check: the 1875 Commons outburst; 1876 Act vs 1894 fixed line. | Idea; 2 Shorts (under 1k views) |

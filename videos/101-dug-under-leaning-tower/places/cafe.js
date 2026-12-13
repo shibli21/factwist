@@ -21,7 +21,7 @@ const ease = (x) => x * x * (3 - 2 * x);
 
 export const CAFE = { ...MOOD.R_ROOM, sunDir: dir(150, 34), sunI: 2.6, sat: 1.3 };
 
-const LONG = 0.74, SHORT = 0.66, HALF = 0.42; // leg lengths; half the table's width (x) and depth (z)
+const LONG = 0.8, SHORT = 0.66, HALF = 0.42; // leg lengths; half the table's width (x) and depth (z)
 const SAW = [W.trim - 0.25, W.long + 0.2]; // the saw cuts
 const tagTex = (txt, bg) => signTex([txt], { w: 256, h: 110, bg, fg: '#1d1a22', border: '#1d1a22' });
 
@@ -94,7 +94,7 @@ export function buildCafe() {
   }
   // tags on the front legs, the words of the analogy
   const tagS = M(new THREE.PlaneGeometry(0.2, 0.086), mapped(tagTex('SHORT', '#f2d23c'), 0.6), { at: [HALF, -0.3, HALF + 0.04] });
-  const tagL = M(new THREE.PlaneGeometry(0.2, 0.086), mapped(tagTex('LONG', '#f2a23c'), 0.6), { at: [-HALF, -0.3, -HALF + 0.04] });
+  const tagL = M(new THREE.PlaneGeometry(0.2, 0.086), mapped(tagTex('LONG', '#f2a23c'), 0.6), { at: [-HALF, -0.3, HALF + 0.04] });
   top.add(tagS, tagL);
   // a souvenir tower and an espresso cup on the table
   const souvenir = new THREE.Group();
@@ -113,28 +113,34 @@ export function buildCafe() {
     M(rbox(0.11, 0.07, 0.03, 0.015), F.wood('#9a5a2a', 2), { at: [0.22, 0.02, 0] }),
   );
   saw.userData.floats = true; // (in the waiter's hand)
+  // where the saw is at t: back and forth along the long leg, lower as the cut goes in (its handle is 0.22 m toward -x)
+  const sawAt = (t) => {
+    const sawing = t > SAW[0] - 0.3 && t < SAW[1] + 0.2, k = Math.sin((t - SAW[0]) * 24);
+    return [-HALF - 0.02 + (sawing ? 0.12 * k : 0.1), 0.34 + (LONG - SHORT) * (1 - ease(seg(t, SAW[0] + 0.2, SAW[1]))) * 0.5, HALF + 0.05];
+  };
   g.add(saw);
 
   // ---- the waiter (he sits on a low stool to saw) ----
   const stoolW = G(M(cyl(0.16, 0.04, 16), F.wood('#9a5a2a', 4), { at: [0, 0.3, 0] }), ...[0, 1, 2].map((i) => M(cyl(0.015, 0.3, 6), metal('#2a2430', 0.3), { at: [Math.cos(i * 2.1) * 0.12, 0.15, Math.sin(i * 2.1) * 0.12] })));
-  at(stoolW, -0.68, 0, -0.86);
+  at(stoolW, -1.0, 0, 0.5);
   g.add(stoolW);
-  const waiter = add('waiter', { costume: { kind: 'waistcoat', vest: '#1d1a22' }, hair: 'side', moustache: { style: 'handlebar', color: '#2a1d16' }, hairColor: '#2a1d16' }, { at: [-0.68, 0, -0.86], yaw: 0.5, face: 'calm' });
+  const waiter = add('waiter', { costume: { kind: 'waistcoat', vest: '#1d1a22' }, hair: 'side', moustache: { style: 'handlebar', color: '#2a1d16' }, hairColor: '#2a1d16' }, { at: [-1.0, 0, 0.5], yaw: Math.PI / 2, face: 'calm' }); // (beside the front long leg, turned to it: three-quarter to the lens)
   waiter.at(CUT.cafe).lookAt([0, 0.8, 0], { dur: 2 });
   waiter.at(W.longer - 0.9).point([HALF, 0.3, HALF], { hand: 'R', hold: 1.0 }).face('think');
   waiter.at(W.longer + 0.2).shrug(0.8);
-  waiter.at(-5).sit({ seat: 0.355, lean: 0.2 });
-  waiter.at(SAW[0] - 0.3).reach((tt) => saw.localToWorld(new THREE.Vector3(0.22, 0.02, 0)).sub(g.getWorldPosition(new THREE.Vector3())).toArray(), { hand: 'R', hold: SAW[1] - SAW[0] + 0.5 }).face('smug');
+  waiter.at(-5).sit({ seat: 0.355, lean: 0.45 });
+  // (the top of the handle, worked out from t: reading the saw's matrix gave the hand last frame's saw, and frames render out of order)
+  waiter.at(SAW[0] - 0.75).reach((tt) => { const p = sawAt(tt); return [p[0] - 0.22, p[1] + 0.08, p[2]]; }, { hand: 'R', hold: SAW[1] - SAW[0] + 0.95, in: 0.15 }).face('smug');
 
   // ---- the flight ----
   const shots = [
     // 11. THE CAFE: a push in from the door to the table, landing on it at "table", then down the short leg, across to
     // the saw at "trim", and up to the souvenir standing level
     { name: 'cafe: a table with one short leg', from: CUT.cafe, to: CUT.section, in: 'dissolve', mood: CAFE, shadow: 6, hazeD: 0.005,
-      T: [CUT.cafe, W.table, W.leg, W.trim, W.long + 0.3, CUT.section],
-      pos: [[1.4, 1.9, 5.2], [0.9, 1.4, 2.6], [0.9, 0.9, 1.9], [0.3, 0.55, 1.6], [0.3, 1.05, 1.5], [0.3, 1.06, 1.42]],
-      look: [[-0.4, 1.0, -1.2], [0.0, 0.75, 0.0], [0.4, 0.55, 0.3], [-0.45, 0.3, -0.42], [0.05, 0.86, 0.0], [0.05, 0.87, 0.0]],
-      fov: [44, 40, 40, 40, 36, 36], focus: [6.7, 2.8, 1.85, 2.3, 1.55, 1.48], K: [60, 80, 90, 90, 100, 100], band: 0.06, pace: 'push' },
+      T: [CUT.cafe, W.table, W.leg, W.trim, W.trim + 0.42, W.long + 0.3, CUT.section],
+      pos: [[1.4, 1.9, 5.2], [0.9, 1.4, 2.6], [0.9, 0.9, 1.9], [1.4, 1.15, 3.0], [1.2, 1.3, 2.9], [0.5, 1.35, 2.2], [0.48, 1.35, 2.13]],
+      look: [[-0.4, 1.0, -1.2], [0.0, 0.75, 0.0], [0.4, 0.55, 0.3], [-0.45, 0.42, 0.47], [0.1, 0.78, 0.9], [0.05, 0.95, 0.0], [0.05, 0.96, 0.0]],
+      fov: [46, 50, 52, 44, 56, 34, 34], focus: [6.7, 2.8, 1.85, 3.3, 3.0, 2.14, 2.07], K: [60, 80, 90, 90, 90, 100, 100], band: 0.06, pace: 'push' },
   ];
 
   const tiltOf = (t) => {
@@ -153,11 +159,9 @@ export function buildCafe() {
     // the souvenir stands straight up in the table's frame, so it leans with the table
     svBase.rotation.z = 0;
     // the saw: back and forth along the long front leg, near the floor
-    const sawing = t > SAW[0] - 0.3 && t < SAW[1] + 0.2;
     saw.visible = t > SAW[0] - 0.6;
-    const k = Math.sin((t - SAW[0]) * 24);
-    saw.position.set(-HALF - 0.02 + (sawing ? 0.12 * k : 0.1), 0.06 + (LONG - SHORT) * (1 - ease(seg(t, SAW[0] + 0.2, SAW[1]))) * 0.5, -HALF - 0.05);
-    saw.rotation.set(0, 0.6, 0);
+    saw.position.set(...sawAt(t));
+    saw.rotation.set(0, Math.PI, 0); // (the handle toward the waiter, at the table's left side)
     cast.update(t);
   }
   return { g, update, shots, cast };

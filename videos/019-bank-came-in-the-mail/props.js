@@ -13,21 +13,22 @@ export const lerp = (a, b, k) => a + (b - a) * k;
 export const HEAVY = 'Archivo Black, "Arial Black", Impact, sans-serif';
 
 // ---- colours -------------------------------------------------------------------------
-export const PRESSED = '#b8382b'; // the fine pressed brick from Salt Lake City: smooth, red, glossy
+export const PRESSED = '#d0302a'; // the fine pressed brick from Salt Lake City: smooth, red, glossy (v2: Ricks saturation)
 export const COMMON = '#b08062'; // local common brick, dull
-export const STONE = '#e6dcc4';
-export const POSTAL = '#3a5f8a'; // dusty postal blue
+export const STONE = '#f2e8cc';
+export const POSTAL = '#2a5fd0'; // postal blue (v2: saturated)
 export const SAGE = ['#8d9a6e', '#7c8a62', '#a0a77c', '#6f7d58'];
 
 // ---- people --------------------------------------------------------------------------
-export const COLTHARP = { costume: { kind: 'suit', jacket: '#2f4a3a', tie: '#b8382b', shirt: '#f2ecdc' }, hair: 'side', hairColor: '#3a2a20', moustache: true, hat: 'fedora', hatOpt: { color: '#4a3c30', band: '#22201e' } };
+// (v2, 2026-12-08: the Ricks cast: saturated costumes, a modelled hat that says who each one is)
+export const COLTHARP = { costume: { kind: 'suit', jacket: '#1f8a4c', tie: '#e8322d', shirt: '#ffffff' }, hair: 'side', hairColor: '#3a2a20', moustache: { style: 'walrus', color: '#3a2a20' }, hat: 'fedora', hatOpt: { color: '#5a3a26', band: '#1e1c22' } };
 export const COLTHARP_IN = { ...COLTHARP, hat: null };
-export const CLERK = { costume: { kind: 'suit', jacket: '#e9e2cf', tie: '#2c3352', shirt: '#f6f1e4' }, hat: 'cap', hatOpt: { color: '#2c3a5a', band: '#1c2236' }, glasses: true, hairColor: '#6a4a30' };
-export const MASON = { costume: { kind: 'overalls', denim: '#5a6f8a', shirt: '#e9d9b8', kerchief: '#c44140' }, hat: 'cap', hatOpt: { color: '#6a5a44', band: '#3a2a22' }, hairColor: '#2b2420' };
-export const MASON2 = { costume: { kind: 'overalls', denim: '#7a5a3a', shirt: '#dfe6ee' }, hat: 'cap', hatOpt: { color: '#3f4a5a' }, hairColor: '#7a4a2a' };
-export const DRIVER = { costume: { kind: 'overalls', denim: '#3f5a7a', shirt: '#e9e2cf', kerchief: '#f0b53a' }, hat: 'cap', hatOpt: { color: '#5a4636', band: '#2a2220', goggles: true }, hairColor: '#4a3020', scarf: '#f0b53a' };
-export const DRAYMAN = { costume: { kind: 'overalls', denim: '#6a5a44', shirt: '#c9d6e0', kerchief: '#3a5f8a' }, hat: 'fedora', hatOpt: { color: '#7a6448', band: '#3a2e24' }, hairColor: '#2a2024' };
-export const AGENT = { costume: { kind: 'suit', jacket: '#5c5a62', tie: '#2a2430', shirt: '#efe6d2' }, hat: 'peaked', hatOpt: { color: '#2a2a34', band: '#c9a24a' }, moustache: true, hairColor: '#6a5a50' };
+export const CLERK = { costume: { kind: 'waistcoat', vest: '#2a5fd0', shirt: '#ffffff', tie: '#e8452c' }, hat: 'cap', hatOpt: { color: '#1e2a6e', band: '#ffd23a' }, glasses: true, hair: 'side', hairColor: '#6a4a30' };
+export const MASON = { costume: { kind: 'overalls', denim: '#2a6fd0', shirt: '#ffd23a', kerchief: '#e8322d' }, hat: 'cap', hatOpt: { color: '#e8742c', band: '#3a2a22' }, hairColor: '#2b2420' };
+export const MASON2 = { costume: { kind: 'overalls', denim: '#e8742c', shirt: '#ffffff' }, hat: 'cap', hatOpt: { color: '#2a5fd0' }, hairColor: '#7a4a2a' };
+export const DRIVER = { costume: { kind: 'overalls', denim: '#e8452c', shirt: '#fff4dc', kerchief: '#ffd23a' }, hat: 'cap', hatOpt: { color: '#5a3a26', band: '#2a2220', goggles: true }, hairColor: '#4a3020', scarf: '#ffd23a' };
+export const DRAYMAN = { costume: { kind: 'uniform', cloth: '#2546a8', shirt: '#ffffff', tie: '#e8322d' }, hat: 'peaked', hatOpt: { color: '#1e2a6e', band: '#ffd23a' }, hairColor: '#2a2024', moustache: { style: 'chevron', color: '#2a2024' } };
+export const AGENT = { costume: { kind: 'waistcoat', vest: '#8e3ab0', shirt: '#ffffff', tie: '#ffd23a', chain: '#ffd23a' }, hat: 'bowler', hatOpt: { color: '#2a2630' }, moustache: { style: 'handlebar', color: '#3a2a22' }, hairColor: '#3a2a22' };
 
 // ---- textures ------------------------------------------------------------------------
 // local common brick for the bank's structure and side walls (the pressed brick only went on the front)
@@ -219,7 +220,7 @@ export function crateStack(spots, { seed = 1 } = {}) {
     lab[k].setMatrixAt(counts[k]++, m4.compose(p.set(x + off.x, y + h / 2 + off.y, z + off.z), q, s));
   });
   for (const m of [body, bat, ...lab]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; g.add(m); }
-  lab.forEach((m) => { m.castShadow = false; });
+  lab.forEach((m, k) => { m.castShadow = false; m.count = counts[k]; }); // (v2: unused label slots no longer sit at the origin)
   // the battens only show at the edges: shrink their middle out of sight by making the body cover it
   bat.scale.set(1, 1, 1);
   return {
@@ -585,7 +586,7 @@ export function makeMailTruck({ color = '#2f5d50', seed = 7, load = true } = {})
   const leather = matte('#6a2a24', 0.55);
   g.add(M(rbox(0.5, 0.18, 1.4, 0.06), leather, { at: [0.55, 1.35, 0] }));
   g.add(M(rbox(0.12, 0.6, 1.4, 0.05), leather, { at: [0.28, 1.68, 0], rot: [0, 0, 0.12] }));
-  g.add(M(rbox(0.55, 0.3, 1.42, 0.02), wood, { at: [0.55, 1.12, 0] }));
+  g.add(M(rbox(0.4, 0.3, 1.42, 0.02), wood, { at: [0.5, 1.12, 0] })); // (v2: set back under the cushion, so a seated driver's shins clear it)
   const wheelC = [1.02, 1.75, 0.38];
   g.add(M(pipe([[1.3, 1.3, 0.38], wheelC], 0.022, 6, 4), frameM));
   g.add(M(new THREE.TorusGeometry(0.2, 0.022, 8, 24), matte('#2a2024', 0.5), { at: wheelC, rot: [0, Math.PI / 2, 0.5], cast: true }));
@@ -722,12 +723,12 @@ export function room({ X0 = -3.2, X1 = 3.2, ZB = -2.6, ZF = 6, H = 3.4, paper = 
 // what you see through a window: a sunny street of false fronts and the hills
 export function streetView(w = 4, h = 2.4) {
   const tex = canvasTex(1024, 640, (c, W, H) => {
-    const sky = c.createLinearGradient(0, 0, 0, H * 0.6); sky.addColorStop(0, '#a9b8d6'); sky.addColorStop(1, '#efdcc0');
+    const sky = c.createLinearGradient(0, 0, 0, H * 0.6); sky.addColorStop(0, '#2e6ce0'); sky.addColorStop(1, '#9fcbf6');
     c.fillStyle = sky; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#b48a6a'; c.beginPath(); c.moveTo(0, H * 0.5); for (let x = 0; x <= W; x += 64) c.lineTo(x, H * (0.42 + 0.06 * Math.sin(x * 0.01))); c.lineTo(W, H); c.lineTo(0, H); c.fill();
-    const cols = ['#d9cdb0', '#c9b58e', '#b9a27a', '#e6dcc4'];
+    c.fillStyle = '#d98f4a'; c.beginPath(); c.moveTo(0, H * 0.5); for (let x = 0; x <= W; x += 64) c.lineTo(x, H * (0.42 + 0.06 * Math.sin(x * 0.01))); c.lineTo(W, H); c.lineTo(0, H); c.fill();
+    const cols = ['#5fb4ec', '#f6b83a', '#5ec27a', '#ff8a6a'];
     for (let i = 0; i < 6; i++) { c.fillStyle = cols[i % 4]; const x = i * 180 - 20, hh = 180 + (i % 3) * 50; c.fillRect(x, H * 0.62 - hh, 160, hh + 60); c.fillStyle = '#5a3a2a'; c.fillRect(x + 20, H * 0.62 - hh + 20, 120, 28); }
-    c.fillStyle = '#b8a07c'; c.fillRect(0, H * 0.7, W, H * 0.3);
+    c.fillStyle = '#e0a467'; c.fillRect(0, H * 0.7, W, H * 0.3);
   });
   return M(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(1.05, 1.02, 0.98) }), { cast: false, receive: false });
 }

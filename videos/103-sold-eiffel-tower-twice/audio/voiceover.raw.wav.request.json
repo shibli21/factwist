@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-12-12T14:26:31.607Z",
+  "request_id": "0ba275d1-8f33-41b6-acb4-53da5f64acbc",
+  "text_sha256": "6c939e5c48d4c888cfb2b2f4732ae7c8b4799c9b9ec1a28c80226b8ab1305c43",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY_1",
+      "fp": "d219f2e34f2c",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY_1",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 339,
+    "candidatesTokenCount": 2215,
+    "totalTokenCount": 2554,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 339
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2215
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\103-sold-eiffel-tower-twice\\audio\\voiceover.raw.native.wav",
+  "output": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\103-sold-eiffel-tower-twice\\audio\\voiceover.raw.wav",
+  "sha256": "f5ed5996db07795c0174be856831c839adf7df6ad89b46d22cdd4905b2163659"
+}

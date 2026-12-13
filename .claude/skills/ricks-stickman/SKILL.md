@@ -5,6 +5,8 @@ description: "Cast, act and stage the stickmen of a Factwist video in the Ricks 
 
 # Ricks stickmen, staged right the first time
 
+**Since 2026-12-09 new Factwist videos are in the Glossy Toy look again** (older moods such as `MOOD.GOLDEN`, flat two-tone people, no Ricks mood `MOOD.R_*`; `docs/house-style.md`). The Ricks look and gag-heavy acting below are for Ricks-style videos (019, 021, 051, 101, 102) or when the user asks. The cast, acting actions, measurements, staging rules and the preflight loop apply to every video.
+
 The look and acting come from the Ricks Clips top 5 (`research/RicksClips3000/rea/chars.md`). The worked example of all of it is the gym scene `gym-stickman-proto` (`engine/src/gym/stickman-proto.video.js`, places in `engine/src/gym/proto/`). The user, 2026-12-05: "I love the new direction ... use the new Ricks style designs from now on", and "I do not want to render and then find out".
 
 ## The loop: write, preflight, fix, and only then render
@@ -13,7 +15,7 @@ The look and acting come from the Ricks Clips top 5 (`research/RicksClips3000/re
 bun tools/preflight.mjs NNN-slug        (in engine/; a gym id such as gym-stickman-proto works too)
 ```
 
-It runs `flightcheck.mjs` (the camera) and `spatialcheck.mjs` (every 0.1 s: people, props, set, camera) on the same scene code the render runs, in seconds, without a browser. **Run it after every edit to a place, and fix every finding before any still.** `stills.mjs` and `render.mjs` run it themselves and refuse to start while it has findings (`--no-preflight` only to look at a broken frame on purpose). The fix for a finding is staging (move a person, a prop, the camera, a time), not a flag. A flag (`touch`, `tight`, `foreground`, `subject`, `ride`) says something is on purpose, never that it is broken.
+It runs `flightcheck.mjs` (the camera) and `spatialcheck.mjs` (every 0.1 s: people, props, set, camera) on the same scene code the render runs, in 10 to 35 s for a one-minute video, without a browser. **Run it after every edit to a place, and fix every finding before any still.** Run it in the foreground with a 10-minute Bash timeout: one call that returns the result. `stills.mjs` and `render.mjs` run it themselves and refuse to start while it has findings (`--no-preflight` only to look at a broken frame on purpose); a clean result is remembered, so they skip the check while nothing has changed (`--force` checks anyway). The fix for a finding is staging (move a person, a prop, the camera, a time), not a flag. A flag (`touch`, `tight`, `foreground`, `subject`, `ride`) says something is on purpose, never that it is broken.
 
 | Finding | What it means | The usual fix |
 |---|---|---|

@@ -39,5 +39,5 @@ barbados v grenada, own goal on purpose, golden goal, caribbean cup 1994, strang
 - Audience: not made for kids. Altered content: no (stylised animation of real events).
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
 - **Voice:** ElevenLabs "Factwist Storyteller Bright" (preset `el_bright`, the paid account).
-- Visibility: **scheduled** for Thu 4 Dec 2026, 11:00 PM Bangladesh (12 PM US Eastern), uploaded 2026-12-04: https://youtube.com/shorts/pqwlqOuxRZ4 . Playlist: True Stories With a Twist. Captions uploaded. Post and pin the source comment once it is public.
-- Pinned comment: source https://en.wikipedia.org/wiki/Barbados_v_Grenada_(1994) and https://www.planetfootball.com/nostalgia/when-barbados-grenada-both-tried-to-score-deliberate-own-goals
+- Visibility: **scheduled** for Thu 4 Dec 2026, 11:00 PM Bangladesh (12 PM US Eastern), uploaded 2026-12-04: https://youtube.com/shorts/pqwlqOuxRZ4 . Playlist: True Stories With a Twist. Captions uploaded. Source comment pinned 2026-12-06.
+- Pinned comment (**posted and pinned 2026-12-06**): source https://en.wikipedia.org/wiki/Barbados_v_Grenada_(1994) and https://www.planetfootball.com/nostalgia/when-barbados-grenada-both-tried-to-score-deliberate-own-goals

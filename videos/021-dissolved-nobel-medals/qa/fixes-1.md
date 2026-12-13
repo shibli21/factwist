@@ -1,15 +1,1 @@
-The video was last rendered on 2026-11-26, before the kit kept pills on screen and off the caption band (added 2026-11-27); this round re-renders it on the current engine.
-- r1-1: one white flash left (s7, the jump to 1943); s8 now arrives as a push into the giant flask, s9 and s10 as hard cuts.
-- r1-2, r1-4, r1-7, r1-9, r1-11, r1-13: label clipping and SHAPE: GONE over the captions: the kit now slides every pill inside a 4% margin and off the caption band; fixed by the re-render.
-- r1-3: the sign INSTITUT FOR TEORETISK FYSIK is in street.js (signTex above the door); no change, check it shows after the re-render.
-- r1-5: SERIOUS OFFENCE now appears on "Nazi" (11.24 s) as Bohr holds the medal, not on "offence".
-- r1-6: s3 two-shot widened from fov 34 to 44 from "Bohr" to the cut.
-- r1-8: the sink's swan-neck tap lowered 16 cm so it stays below the colleague's face.
-- r1-10: s7 opens wider (fov 40) and centred between the two soldiers; a DECEMBER 1943 pill near the wall calendar from 37.73 s.
-- r1-12: the workshop worker turned to yaw -0.45 so his face shows as he swings the bar; he already turns to the camera smiling after the strike.
-- r1-14: s10's 1952 beat moved 0.17 m right so the presenter is out of frame.
-- s1 enhancement: medal splashes 4 dB louder. Hevesy's elbow: skipped (no fault seen in the plan, risky blind).
-- s2 enhancement: bicycle bell skipped (no suitable library sound picked); camera staying centred on the window: covered by the label clamp.
-- s6 enhancement: wider (fov 39) as the colleague leans in, so his head stays in frame.
-- s10 enhancement: a glint chime on "same gold".
-- s2 to s9 scene prompts: not rebuilt in full; their concrete parts are the fixes above. The camera still glides (flightcheck SLIDE/PAN on s2, s3, s4, s6, s7, s9): the video predates the push camera.
+r1-1: restaged the 1943 search (lab.js, v === 43): two soldiers whole in frame on "searched it carefully", A pulling open a filing cabinet and throwing papers, B leafing through and tossing a notebook, the orange jar in plain sight on the shelf between them, then the push lands on the jar on "nothing" (builder); searcherA moved 10 cm closer and his hand targets moved to the drawer face to clear preflight REACH/LIMB (orchestrator).

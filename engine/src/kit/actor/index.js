@@ -15,6 +15,7 @@ import './gags.js';
 export { makeCast, GRIP, ease, back, antic } from './timeline.js';
 export { ACTION_NAMES } from './actions.js';
 export { GAG_NAMES } from './gags.js';
+export { makeRicksActor, RICKS_ROLES } from './skins/ricks.js';
 export { makeStickman } from './skins/stick.js';
 export { makeTinRobot } from './skins/tin.js';
 export { blendPose, restPose, legArc } from './core.js';

@@ -1,31 +1,29 @@
-# Factwist house style: the Ricks Clips render
+# Factwist house style: Glossy Toy
 
-The look, camera and words on screen of every new Factwist video, matched to Ricks Clips' top Shorts as measured in `research/RicksClips3000/top5.md` (user's decision, 2026-12-05). It replaces the Segment Zero match of 2026-11-26 (muted world, no ink on the world, one flight per place, pill labels), which videos 001 to 099 keep unless remade. The pipeline that uses it is in `CLAUDE.md`. It is **generic**: these are ranges and choices to make per video, not one look copied from a worked example.
+**Back as the house style on 2026-12-09** (the user: "go back to old style and old voice which made most of the videos, similar to Segment Zero"). Look, people and camera are as below; storytelling, sound and the checks (preflight before any still) follow `CLAUDE.md`. The Ricks Clips render of 2026-12-05 to 12-08 (videos 019, 021, 051, 101, 102) is described in `docs/house-style-ricks.md`; those videos keep it.
 
-In one line: **a saturated, glossy 3D toon world whose colour changes with the story, peopled by inked stickmen, filmed by a camera that pushes and lands on every noun.**
+The fixed look of every Factwist video; `005-missing-bullet-holes` is the worked example. The user approved it on 2026-11-26 ("definitely the new look is better"), with one change: keep the first house style's long shots. The pipeline that uses it is in `CLAUDE.md`. Every earlier video was remade in it on 2026-11-26 and the earlier Painted Cel look was removed; it must not come back.
 
-Only the craft is matched, rebuilt from scratch in our own code. Their footage, audio, models, scripts, stories, logo and name are never used.
+In one line: **a glossy, physically lit toy world with no outlines, peopled by flat two-tone stickmen with a near-black ink line, filmed in one long flight per place.**
+
+The look is matched to one video, Segment Zero's train Short, measured in `research/SegmentZero/style-study.md`. Only the look is matched, and it is rebuilt from scratch in our own code. Their footage, audio, models, scripts, stories, logo and name are never used (the user's boundary, 2026-11-25).
 
 ## The world
 
-- **Colour worlds, chosen per place.** Each place gets its own palette and light, and the story moves between them: warm amber interiors against cold violet or blue nights; a sunny blue-and-orange day; a violet storm. Use the switch to mark a turn (the calm, warm room for the reveal while the storm shows through the porthole). Pick a `MOOD` from `engine/src/kit/toy/env.js` per place and push it.
-- **Saturated.** Mean frame saturation **0.45 to 0.65** (up to 0.85 at night), against the old target of 0.31 to 0.36. Mean luma 0.35 to 0.55 by day, 0.25 to 0.42 at night. Set the grade's `sat` and the mood colours to get there, and measure stills.
-- **Coloured practical light.** Lamps, window shafts, neon and lanterns make pools of light, with bloom. A night or interior place has at least one practical. God rays in storms and dusty rooms.
-- **Selective gloss.** The hero prop and the people's bodies are the shiniest, most saturated things in frame (hot specular streaks, rim highlights: `paint()`, `brass()`, `metal()`). Walls, wood, sails and cloth are matte, with painted brush gradients (canvas textures). Never make everything clear-coat.
-- **Post:** strong bloom on lamps, glints and white heads (`bloom` about 0.8 to 1.0); a vignette at night and in dark interiors (`vig` about 0.2); **depth of field in close-ups only**, wide shots sharp; motion blur on moves.
-- **Ink on the world is a choice per video.** Ricks Clips puts a thin dark line (about 5 px at 1080 wide, near-black or a dark tint of the surface) on walls, hulls, cabinets and clouds in 3 of its 4 3D Shorts, and none in the fourth. The engine's world outline (`outline` on a place or a mood) draws it; leave it off for a soft, painterly place.
-- **Hero prop:** 8 or more kinds of small part, trim (brass or steel bands, rivets, caps), the most saturated colour in frame.
-- **Detail:** 15 to 30 props per set, some of them jokes that carry the story (a sign taped over STORAGE that reads CAREER DEVELOPMENT ROOM). Three depth layers; textured ground with scatter; foreground props huge near a ground-level lens.
-- **Effects** (`fx.js`): smoke, steam, dust puffs on footfalls and landings, sparks, fire, rain, star glints on polished metal. **Cartoon emotion gags** on the people: a purple face with steam puffs, a sweat drop, a hat popping off at a shock.
-- Everything is geometry and canvas textures made in code; no imported models or images.
+- **Physically lit, no ink.** Clear-coat paint (`paint()`), polished brass and steel (`brass()`, `steel()`, `metal()`), matte wood and concrete with canvas textures. Nothing in the world has an outline.
+- **Saturated heroes, muted world.** The hero prop carries the colour (paint saturation 0.68 to 0.84 on the target); ground, sky and distance are grey-violet and hazy. Target whole-frame mean luma 0.33 to 0.42 and mean saturation 0.31 to 0.36.
+- **Trim on every hero prop:** brass or steel bands, lips, caps, rivets. A hero prop has 8 or more kinds of small part (the target's locomotive has about 19).
+- **Light:** a mood from `MOOD` in `engine/src/kit/toy/env.js` (`GOLDEN`, `DAY`, `OVERCAST`, `DUSK`, `NIGHT`, `ROOM`), with the sun turned to suit the camera by `sunAt(mood, az, el)`. The default is `GOLDEN`: a low warm sun, lilac-grey sky, violet-blue shadows at about 45% of the lit value.
+- **Depth:** depth of field with a sharp zone round the people (`focus`, `K`, `band` on a shot), haze, a forested hill or a skyline as the far layer.
+- **Effects** (`fx.js`): soft smoke and steam, dust puffs on footfalls and landings, sparks on strikes, fire, tracers, four-point star glints on polished metal, blurred propeller discs.
+- **Detail per place:** three depth layers, 12 or more dressing props, textured ground with scatter (pebbles, tufts). Everything is geometry and canvas textures made in code; no imported models or images.
 
 ## The people
 
 - **Build** (measured, in head diameters D): head 1.0, torso 0.8 tall by 0.77 wide, legs 1.0, arms 1.0, no neck. Limbs are ink lines 0.03 D thick: one sharp elbow, knee-less legs that are straight when standing and bow into one arc to sit, kneel, climb or run. Ball hands. Arms wear inked sleeves in the costume's cloth (short sleeves on a plain shirt or a work shirt), and feet wear shoes or boots.
-- **Shading:** two flat tones (the dark one about 0.92 of the lit one) that take the colour of the scene light. **With the Ricks moods (`R_DAY`, `R_NIGHT`, `R_ROOM`, `R_COLD`) the characters are glossy** (2026-12-05, `research/RicksClips3000/rea/chars.md`): a soft gradient instead of the band, a specular streak and a rim light (`CHAR.uGloss` in `mat.js`, set by the mood's `gloss` or a shot's `gloss`; each `charMat` scales its streak with `spec`). Ink line `#130c10`, about 3% of D, on head, torso, hats and held props.
+- **Shading:** two flat tones (the dark one about 0.92 of the lit one) that take the colour of the scene light. Ink line `#130c10`, about 3% of D, on head, torso, hats and held props.
 - **Face:** bold ink features on the head that slide as it turns (`face.js`, approved 2026-11-27): thick curved lids with the pupil tucked under them, brows always drawn (they carry the attitude), open mouths with a dark inside, teeth and tongue, round eyes with an iris and a highlight, a blue sweat drop on worry or shock. 14 named expressions; the default (`calm`) is half-lidded with a small smile. Expressions swap in one frame. Pick the expression for the words it lands on: a laugh on a line about worry reads as a mistake.
 - **Costume** is drawn onto the torso with collars, plackets, pockets, stitching and a back (`outfit.js` over the drawings in `wardrobe.js`: plain, suit, uniform, overalls, worker, waistcoat, flight, labcoat, robe, dress). `wrinkles: true` gives an old face (crow's feet, smile lines). Hats, hair, beards, goggles and glasses are modelled, shaded objects with the ink line, with real depth: a hand in front of a beard is in front of it.
-- **Cartoon gags** (Ricks Clips' comedy, `kit/actor/gags.js`): `r.at(W.x).gag('purple').gag('steam').gag('tremble')` for rage, `gag('hatPop')`, `gag('sweat')` and `gag('alert')` for a shock, `gag('stars')` after a fall, `gag('anger')`, `gag('red')`, `gag('pale')`. Use one or two per video, on the beat the narrator names.
 - **Motion:** a scissor walk on straight legs, a lean of the whole body for emphasis, no squash and stretch. Added on top: blinks, a little anticipation and overshoot on gestures, trailing scarf tails, mouth flaps on a spoken line (`.says()`).
 - **Size in frame:** 35 to 50% of frame height when they act; 24% in a wide.
 
@@ -36,7 +34,7 @@ Only the craft is matched, rebuilt from scratch in our own code. Their footage, 
 - `core.js` owns the skeleton, the pose format and the joint solving. It knows nothing about looks.
 - A **skin** (`skins/*.js`) gives bone lengths and draws on the solved joints. `skins/stick.js` is the house stickman; `skins/tin.js` is a tin robot that exists to prove actions do not depend on a look.
 - `timeline.js`: a scene writes one line per action, timed to a narration word: `wald.at(W.counted).tap(hole, [0.45, 0.95]).then.point(engine).face('smug')`. Positions are in the place's own space. Everything is a pure function of time.
-- `actions.js`: stand, walkTo, runTo, turnTo, sit, kneel, climbTo, fall, point, wave, pickUp, carry, putDown, pour, pullLever, hammer, write, laugh, shrug, flinch, facepalm, cheer, nod, shakeHead, gasp (plus hold, reach, tap, lookAt, handsOnHips, swing, ride: on a bicycle, with the actor put in the bicycle's group; and in a car, `getIn`, `getOut`, `drive`, `honk`, with the actor in the body of a `makeDriveCar` from `kit/toy/car.js`). A new action is added there once and every skin can do it.
+- `actions.js`: stand, walkTo, runTo, turnTo, sit, kneel, climbTo, fall, point, wave, pickUp, carry, putDown, pour, pullLever, hammer, write, laugh, shrug, flinch, facepalm, cheer, nod, shakeHead, gasp (plus hold, reach, tap, lookAt, handsOnHips, swing, ride: on a bicycle, with the actor put in the bicycle's group). A new action is added there once and every skin can do it.
 - Check a change without rendering a video: `bun test` (maths) and `node tools/gym.mjs` (the action reel and sheet in `engine/out-gym/`), both in `engine/`.
 
 ## Physics and space (2026-11-27)
@@ -55,23 +53,20 @@ Everything in a place must be where it could physically be. The kit has the tool
 - **Things meant to be in the air** (a hopping car, a rising question mark, a boat on water, a route drawn through the air) carry `userData.floats = true`. A shot that frames through something near on purpose says `foreground: true`.
 - **Check it before any render:** `bun tools/preflight.mjs NNN-slug` (in `engine/`) runs `flightcheck.mjs` and `spatialcheck.mjs` (every 0.1 s) in seconds; `stills.mjs` and `render.mjs` refuse to start while it has findings. Besides what follows, it reports people inside each other (ACTOR), a foot on another's head in the picture (TANGENT), a head filling more than 45% of the frame's width (TIGHT) and a person hidden behind the set in mid-frame (HIDDEN); FEET names the part in the ground (feet, body, head, hat, hands). The staging rules that keep it clean are in `CLAUDE.md` ("Staging rules") and the skill `ricks-stickman`. `spatialcheck.mjs` alone samples every shot every 0.25 s with the places' own update and reports feet off or into the ground (FEET), props floating or sunk (FLOAT, SUNK), the subject hidden behind the set (BLOCK), the camera inside geometry (INSIDE), and people against the set after the contact solver: an arm or leg through something the camera can see (LIMB), a hand that stops more than 6 cm short of what it was sent to touch (REACH), a body inside a solid (INSIDE, actor), a seated actor off the seat (SEAT). `--no-contact` shows what the solver fixes; `--debug-contact [role+side]` prints its pushes and arm tries. Fix every finding or mark the exception as above; it must end with "no findings". It does not test instanced scatter (trees, pebbles) piece by piece.
 
-## Camera and editing (the Ricks Clips camera, in every video)
+## Camera and editing (the user's choice, 2026-11-26)
 
-The user: "I love the Ricks camera movement so much, try to recreate that in all my videos" (2026-12-05). The skill `ricks-camera` has the rules, the checks and the faults.
-
-- **Every shot pushes and lands on its noun.** One eased push, crane or dolly per flight, coming to rest as the narrator says the thing it lands on. Mostly push-ins; a crane up to reveal scale; a ground-level wide lens with a prop huge in the foreground; crash-ins on key words.
-- **About 12 to 16 flights a minute**, each 2 to 12 s, a new subject landing every 1.5 to 2.6 s. A place may hold several flights. **The reveal is one long flight**, the longest in the video (8 to 13 s), landing a prop on each spoken word.
-- **Joins:** mostly a **`dissolve`** (a 0.1 to 0.5 s cross-dissolve) on a camera that is already moving, laid in the breath gap at a sentence start. Hard `cut`s are kept for the climax, where they speed up. A `whip` only for a real jump in space (0 to 2 a video). A `push` join into a thing that matches the next picture. At most one `flash` (into an explosion or a jump in time). Never a fade to black.
-- **The world changes on the word:** a lamp turns on, a prop lifts, a head turns to the lens, the hat pops off. Small in-world events, timed to `W`.
-- **Nothing may pop inside a flight.** People walk in and out on the timeline; a costume or position change needs a join.
-- Shots are written in each place's `shots` array and joined by `makeWorld()` (`engine/src/kit/stage/world.js`).
+- **One continuous flight per place.** Inside a place the camera flies from beat to beat without a cut, as in the first house style. A join happens only when the place or the time changes. A 60-second video has about 8 to 12 joins.
+- **The Ricks Clips camera (2026-11-27, measured: `research/RicksClips3000/camera.md`; the skill `ricks-camera`).** Push, don't pan: every flight moves toward or away from its subjects, which are staged in depth (near, middle, far) or stacked in the tall frame. Give every shot `pace: 'push'` (each leg starts with speed and lands slowly on its point) and the time each point is reached (`T`). Sideways slide about 0.1 frame widths a second, turns of a few degrees a second, no swings: re-stage the subject instead. Moving things cross a still frame. Check every video with `bun tools/flightcheck.mjs NNN-slug` (in `engine/`) before rendering, and the final file with `research/RicksClips3000/measure_pace.py` and `camera_study.py`. 027 is the worked example.
+- **Joins, as Ricks Clips does them (2026-11-27):** mostly a hard `cut` that lands on a moving camera; a `whip` (a fast pan with a smear, a library swish) only for a real jump in space; a `push` (a crash zoom) into a thing that matches the next picture, for the reveal (027: the licence card on the desk into the giant card); at most **one** `flash` (a white bloom, about 0.3 s), kept for a jump in time. No fades. Ricks Clips never uses the white flash; it came from Segment Zero, and six of them made 027 pop every seven seconds.
+- **Nothing may pop inside a flight.** Because there is no cut to hide behind, people walk in and out on the timeline, props change while the camera looks elsewhere, and a costume or position change needs a join.
+- Each place's flight is written beside the place it films (`places/*.js`, a `shots` array) and joined by `makeWorld()` in `scene.js` (`engine/src/kit/stage/world.js`).
 
 ## Words on screen
 
-- **Captions:** Poppins ExtraBold, sentence case with punctuation, 1 to 2 words, white with a black outline and a drop shadow, centred 69 to 71% down, hard-in. `captions.py` does this. Keep that zone clear of faces and key detail.
-- **Facts live on props in the world** (`signTex`): a labelled can, a padlock reading LABOR LAW, breakers labelled HOPE / LUNCH / FRIENDS, a calendar, a thermometer, a chalked "39 FT", a clipboard ticked "NONE". None of Ricks Clips' top 5 uses an overlay label. Pill labels (`labels.js`) only for a number no prop can carry, and rarely.
-- **X-ray** (`xray()`): a see-through copy of the hero prop for a cutaway reveal; a cross-section of the ground or a wall works the same way.
-- No corner channel name.
+- **Captions:** Poppins ExtraBold (`engine/public/fonts/`, OFL), sentence case with punctuation, 1 to 2 words, white with a black outline, centred 69% down, no pop. `captions.py` does this for any `look: 'toy'` video.
+- **Pill labels** (`labels.js`): navy pills with a coloured rim and an optional icon, for numbers and verdicts, popping up on their word (`1943`, `TOO HEAVY`, `78 HITS`).
+- **X-ray** (`xray()`): a see-through glowing copy of the hero prop for the mechanism reveal.
+- **Signs in the world** for places and names (`signTex`). No corner channel name.
 
 ## What goes wrong, and the fix
 

@@ -38,7 +38,7 @@ the sheets that couldn't spread a fever, yellow fever, camp lazear, walter reed,
 - Audience: not made for kids. Altered content: no (stylised animation of real events).
 - Category: Education. Language: English. Captions: upload `out/captions.en.srt` (the picture also has burned-in captions).
 - Voice: ElevenLabs "Factwist Storyteller Bright" (preset `el_bright`), the paid account (commercial licence).
-- Visibility: not uploaded. Nothing has been published.
+- Visibility: Scheduled for Fri 11 Dec 2026, 11:00 PM Bangladesh time, https://youtube.com/shorts/YcqXVjpPWZU. Playlist: True Stories With a Twist.
 - Pinned comment (post once public): source link https://www.pbs.org/wgbh/americanexperience/features/fever-camp-lazear/ (the two huts, the volunteers, Moran, the 12 days), with https://en.wikipedia.org/wiki/Carlos_Finlay for Finlay in 1881.
 
 ## Known faults (checked on stills, one 3 s motion test, the final contact sheet and a sheet of the final file every 2 s; nobody has watched it in motion at full length or listened to it)

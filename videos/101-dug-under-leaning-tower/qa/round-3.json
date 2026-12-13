@@ -1,0 +1,214 @@
+{
+  "video": "101-dug-under-leaning-tower",
+  "round": 3,
+  "model": "gemini-4-hydrogen-medium",
+  "seconds": 229,
+  "attempt": 1,
+  "audio_notes": "Lively, clear narration matches the script with no errors or clipping. Suspense music bed sits cleanly under the voice throughout and rises at Black September. Gate, lead, nitrogen, drill, and saw SFX land on beat.",
+  "enhancements": [],
+  "flights": [
+    {
+      "enhancements": [
+        "Add a subtle puff of dust as the worker's shovel or bucket sits beside the rig at 2.5 s."
+      ],
+      "flight": "hook",
+      "note": "Strong opening frame of the tower followed by a crisp pan down to the drill rig and worker.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Have the background tourists step back in surprise when the gate clangs shut at 5.8 s."
+      ],
+      "flight": "closed",
+      "note": "Smooth crane down to the guard, clean gate slam on 'shut its doors', and no caption overlap.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Stamp '600 T' on the side of the lead block stack so the tonnage reads visually."
+      ],
+      "flight": "lead",
+      "note": "Clear fly-over of the stacked lead blocks landing cleanly on the LEAN gauge needle barely moving.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Clear the fence posts from the foreground at 14.0-14.5 s so the frosted pipe ring is unobstructed.",
+        "Add subtle shivering or fogged breath from a nearby worker."
+      ],
+      "flight": "frost",
+      "note": "Liquid nitrogen tank, mist, and frosted ground patches read well, though the frosted pipe ring at 14.0-14.5 s sits partly behind the fence.",
+      "scene_prompt": "Start on the light-blue N2 LIQUID NITROGEN tank at 11.69 s ('So they froze'), then sweep low over the fence and across the lawn covered in white-blue frost patches and rolling cold mist ('ground with liquid nitrogen'), landing just inside the fence line on the frosted pipe ring bolted into the pale-blue frozen ground at the tower base ('to bolt it down') by 14.90 s. Cold blue daylight, crisp frost texture on the grass, and a continuous hiss SFX.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Keep a warm desk lamp or streetlamp on the engineers at 16.5 s so their reaction stays readable as the camera leaves them."
+      ],
+      "flight": "night",
+      "note": "Good night atmosphere and clear lurch on the LEAN gauge, though the transition past the fleeing engineer at 16.5-17.0 s is slightly dark and blurry.",
+      "scene_prompt": "Open in violet night lighting at 15.10 s on two engineers at a small field table with coffee and plans ('But one night in September 1995'). As a low rumble hits at 16.2 s, the engineers look up in alarm and scramble back while the camera tracks smoothly past the lead stacks onto the illuminated LEAN gauge at 17.5 s, where the needle jerks further into DANGER ('leaned even further').",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a subtle moth or dust motes catching the spotlight beam when it snaps on."
+      ],
+      "flight": "black",
+      "note": "Spotlight click onto the BLACK SEPTEMBER 1995 sign lands well, but '1995' sits right behind the caption.",
+      "scene_prompt": "Hold in dark violet night on the weathered sign board at 19.23 s; on 'Black' at 19.8 s, snap on the overhead spotlight with a mechanical clack to illuminate 'BLACK SEPTEMBER 1995' clearly above the 69% caption zone, framed slightly higher so '1995' is completely clear of the captions.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a subtle red pencil tap or underline animation on 'SOIL OUT' at 26.2 s."
+      ],
+      "flight": "office",
+      "note": "Warm London office lighting, smooth push from Burland at his desk onto the clear NORTH/SOUTH SOIL OUT sketch.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add a slow 0.4 m camera push-in during the line to heighten the comedic tension.",
+        "Have the sweat drop slide down slightly on 'falling tower'."
+      ],
+      "flight": "worker",
+      "note": "Funny wide-eyed sweating reaction from the worker, though the camera is nearly static for 3.4 s.",
+      "scene_prompt": "From 27.34 s, begin a slow, steady push-in toward the worker in the yellow hardhat and red plaid shirt standing beside Burland's desk ('A worker stared at him'). On 'You want to dig under a falling tower?' (28.5-30.46 s), tighten onto his wide eyes and glistening sweat drop with a subtle head-tilt/jaw-drop.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add a small puff of dirt falling into the bucket as the drill extracts soil at 34.5 s."
+      ],
+      "flight": "drills",
+      "note": "Great pacing from the SOTTOSCAVO rig and sliding drill rod to the soil-filled bucket, LEAN gauge, and upright crane up the tower.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Show the cut wooden stub falling onto the checkered floor when the table drops at 44.0 s."
+      ],
+      "flight": "cafe",
+      "note": "Clear table wobble, readable LONG/SHORT tags, crisp sawing action, and unmistakable drop to level.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Add subtle downward arrows or soil particles moving up the drill tubes on the north side."
+      ],
+      "flight": "section",
+      "note": "Clean cutaway of the glowing SOFT CLAY and north-side drills lowering the tower to level.",
+      "scene_prompt": "",
+      "score": 5
+    },
+    {
+      "enhancements": [
+        "Have two tourists walk through the open gate at 52.5-53.0 s."
+      ],
+      "flight": "reopen",
+      "note": "BACK 50 CM label and open gate with saluting guard read well, though BACK 50 CM nears the top edge at 51.5 s.",
+      "scene_prompt": "Start on the upper tower at 48.76 s ('By 2001'), craning smoothly down as the 'BACK 50 CM' pill appears at 50.2 s anchored low enough on the tower shaft that it stays comfortably inside the upper-middle frame through 51.5 s ('half a metre'). Continue down to the green gate swinging open ('OPEN') with the smiling guard saluting at 52.0-53.2 s.",
+      "score": 4
+    },
+    {
+      "enhancements": [
+        "Add at least 1.5 m of continuous forward/upward camera motion so the shot never feels frozen.",
+        "Keep the 69% caption band completely clear of the tourists' heads and torsos.",
+        "Have a tourist hold up a phone/camera for a classic leaning-tower photo pose."
+      ],
+      "flight": "still",
+      "note": "Camera barely moves for 2.65 s and the captions cut right across the two tourists' chests and necks.",
+      "scene_prompt": "From 53.23 to 55.88 s, fly steadily forward and slightly upward from a medium-wide piazza shot toward the leaning tower and two foreground tourists ('But they stopped on purpose, with the lean still there'). Frame the tourists either higher in the frame (waist-up above y=60%) or lower and smaller in the bottom-right/left below y=76% so the 69% caption zone stays completely clear of faces and necks. On 'lean still there', have one tourist raise a phone/camera and both strike a leaning pose to match the tower.",
+      "score": 3
+    },
+    {
+      "enhancements": [
+        "Add a gentle snore/cricket sound effect over the sleeping clerk at 57.5 s."
+      ],
+      "flight": "straight",
+      "note": "Punchy whip pan to the empty 'TICKETS / NO QUEUE!' booth with the sleeping clerk and the dead-straight gag tower.",
+      "scene_prompt": "",
+      "score": 5
+    }
+  ],
+  "ideas": [
+    {
+      "flight": "closed",
+      "idea": "Add a small red '1990' date stamp or calendar page on the gatepost next to the CLOSED sign."
+    },
+    {
+      "flight": "straight",
+      "idea": "Have a tumbleweed or single blowing leaf drift past the empty 'NO QUEUE!' ticket booth at 58.0 s."
+    }
+  ],
+  "issues": [
+    {
+      "id": "r3-1",
+      "category": "camera",
+      "end_s": 55.8,
+      "fix": "In the 'still' flight (53.23-55.88 s), push the camera steadily forward and slightly upward from a wider framing so the tourists sit in the lower-third below y=65% (or frame them from the waist up higher in the frame above y=60%) with at least 1.5 m of camera travel, and animate the tourists raising a phone/camera to snap a leaning selfie on 'lean still there'.",
+      "flight": "still",
+      "previous_id": "r2-6",
+      "problem": "Camera is nearly frozen (0.11 m move) for 2.5 s while two tourists stand stiffly and captions cut across their chests and necks.",
+      "severity": "medium",
+      "time_s": 53.5
+    },
+    {
+      "id": "r3-2",
+      "category": "captions",
+      "end_s": 20.7,
+      "fix": "In the 'black' flight (19.23-20.94 s), tilt the camera down slightly or raise the Black September sign 0.3 m so '1995' sits above the 69% caption band.",
+      "flight": "black",
+      "previous_id": "",
+      "problem": "The caption 'it Black September.' overlaps the red '1995' text at the bottom of the Black September sign at 20.0-20.5 s.",
+      "severity": "low",
+      "time_s": 20
+    }
+  ],
+  "previous": [
+    {
+      "id": "r2-1",
+      "note": "Guard now enters whole and stands well above the caption zone from 4.0 to 6.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-2",
+      "note": "Mist and pale-blue frost patches are visible on the lawn at 13.0-13.5 s and frosted pipes show at 14.0-14.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-3",
+      "note": "Worker is unblocked and unclipped at 34.5-35.0 s, bucket fills with soil, and camera lands on the LEAN gauge at 36.0 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-4",
+      "note": "Table visibly drops and levels out after the waiter saws the LONG leg at 43.5-44.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-5",
+      "note": "BACK 50 CM pill label stays inside the frame at 50.5-51.5 s.",
+      "status": "fixed"
+    },
+    {
+      "id": "r2-6",
+      "note": "Camera still moves only 0.13 m over 2.65 s (53.23-55.88 s) while captions cut across the two tourists' chests and necks.",
+      "status": "still"
+    }
+  ],
+  "proof": {
+    "first_sentence_heard": "He saved the Leaning Tower of Pisa by digging under it.",
+    "last_sentence_heard": "Nobody buys a ticket to the Straight Tower of Pisa.",
+    "sheet1_top_left_tile": "Stamped 00:00:00.000 hook, showing a low-angle view of the Leaning Tower of Pisa against a blue sky with a green fence and small LEAN gauge at the bottom, and the caption 'He saved' centered 69% down the frame."
+  },
+  "summary": "Round 2 fixes for the guard, frost, drill bucket, table drop, and 50 cm label all landed cleanly. Only r2-6 remains: the 'still' flight at 53.2-55.9 s is still nearly frozen with captions cutting across the tourists.",
+  "verdict": "fix"
+}

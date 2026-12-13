@@ -128,14 +128,14 @@ export function buildOffice() {
   const warm = new THREE.PointLight('#ffcf8a', 18, 9, 1.8); warm.position.set(-0.2, 3.0, 0.4); g.add(warm);
 
   // ---- the people ----
-  const burland = add('burland', { costume: { kind: 'suit', jacket: '#4a5468', tie: '#a8322c' }, hair: 'side', hairColor: '#8a8580', glasses: true, wrinkles: true }, { at: [-0.25, 0, -0.7], yaw: 0, face: 'calm' });
+  const burland = add('burland', { costume: { kind: 'suit', jacket: '#4a5468', tie: '#a8322c' }, hair: 'side', hairColor: '#8a8580', glasses: true, wrinkles: true }, { at: [-0.25, 0, -0.66], yaw: 0, face: 'calm' });
   const worker = add('worker', { costume: { kind: 'worker', shirt: '#d8692a' }, hat: 'helmet', hatOpt: { color: '#f2d23c' }, hair: 'short', moustache: true }, { at: [0.95, 0, 1.05], yaw: -2.6, face: 'calm' });
   const DRAW_FROM = [-0.26, TOP + 0.004, -0.36], DRAW_TO = [0.25, TOP + 0.004, 0.24];
   const SLIDE = [W.pushed - 0.15, W.pushed + 0.75];
   burland.at(CUT.office).lookAt(worker, { dur: 2 });
   burland.at(SLIDE[0] - 0.25).reach((tt) => {
     const k = ease(seg(tt, SLIDE[0], SLIDE[1]));
-    return [DRAW_FROM[0] + (DRAW_TO[0] - DRAW_FROM[0]) * k, TOP + 0.03, DRAW_FROM[2] + (DRAW_TO[2] - DRAW_FROM[2]) * k];
+    return [DRAW_FROM[0] + (DRAW_TO[0] - DRAW_FROM[0]) * k, TOP + 0.16, DRAW_FROM[2] + (DRAW_TO[2] - DRAW_FROM[2]) * k];
   }, { hand: 'R', hold: 0.45 }).face('smug'); // a shove: the drawing slides on across the desk by itself
   burland.at(W.take - 0.1).point([0.25, TOP, 0.24], { hand: 'L', hold: 1.3 }).says(1.4);
   burland.at(W.youWant).face('calm').nod(2);
@@ -149,15 +149,15 @@ export function buildOffice() {
     // 7. THE PITCH: a push in over the desk, landing on the drawing on "under it"
     { name: 'office: an idea that sounded mad', from: CUT.office, to: CUT.worker, in: 'dissolve', mood: ROOM, shadow: 8, hazeD: 0.006,
       T: [CUT.office, W.burland, W.pushed + 0.6, W.underIt, CUT.worker],
-      pos: [[1.6, 2.2, 5.2], [1.3, 2.0, 4.2], [0.9, 1.9, 2.6], [0.4, 1.75, 1.2], [0.38, 1.74, 1.12]],
-      look: [[-0.3, 1.3, -0.6], [-0.3, 1.3, -0.6], [0.0, 1.0, 0.0], [0.22, TOP, 0.2], [0.22, TOP, 0.2]],
-      fov: [44, 42, 40, 36, 36], focus: [6.1, 5.0, 3.3, 1.38, 1.33], K: [60, 80, 90, 110, 110], band: 0.06, pace: 'push' },
+      pos: [[-3.4, 2.2, 3.4], [-2.8, 2.1, 2.6], [-1.9, 2.0, 1.7], [-0.5, 1.75, 0.95], [-0.45, 1.74, 0.9]],
+      look: [[-0.3, 1.3, -0.6], [-0.3, 1.3, -0.6], [0.0, 1.0, 0.0], [0.22, TOP - 0.22, 0.32], [0.22, TOP - 0.22, 0.32]],
+      fov: [48, 50, 50, 44, 44], focus: [5.5, 4.6, 3.2, 1.36, 1.3], K: [60, 80, 90, 110, 110], band: 0.06, pace: 'push' },
     // 8. THE WORKER: a cut to his face from Burland's side of the desk, a slow push in on "falling tower"
     { name: 'office: you want to dig under a falling tower?', from: CUT.worker, to: CUT.drills, in: 'cut', mood: ROOM, shadow: 8, hazeD: 0.006,
       T: [CUT.worker, W.youWant, W.towerQ, CUT.drills],
-      pos: [[-0.9, 1.75, -0.9], [-0.6, 1.72, -0.55], [-0.3, 1.7, -0.2], [-0.25, 1.7, -0.15]],
+      pos: [[-3.2, 2.05, 1.9], [-3.0, 1.9, 1.0], [-2.75, 1.8, 0.1], [-2.7, 1.8, 0.0]],
       look: [[0.95, 1.55, 1.05], [0.95, 1.55, 1.05], [0.95, 1.5, 1.05], [0.95, 1.5, 1.05]],
-      fov: [36, 34, 30, 30], focusOn: [0.95, 1.55, 1.05], K: [110, 120, 130, 130], band: 0.03, pace: 'push' },
+      fov: [44, 42, 40, 40], focusOn: [0.95, 1.55, 1.05], K: [110, 120, 130, 130], band: 0.03, pace: 'push' },
   ];
 
   function update(t) {
