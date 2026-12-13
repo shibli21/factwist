@@ -9,6 +9,10 @@ The reviewer is `agy` on `gemini-4-hydrogen-medium`; `engine/tools/qa.mjs` runs 
 
 A **round** is one review, then one batch of fixes, then one render. At most **3 reviews** per video.
 
+## Reviewing Rick’s style
+
+For projects with `style: "ricks"` use the [travelling take review](../../../docs/ricks-pipeline.md#reviewing-a-travelling-take). The sole references are the 19 stickman stories in the saved top 20. Judge an entire connected passage even when the reviewer reports separate flight IDs. When a fix spans multiple flights, record the affected IDs and keep the prop, eyeline, direction and movement continuous. Repair a slow beat with a meaningful action or a motivated change of framing first. Preserve readable holds. Timing statistics guide review and never create an issue by themselves.
+
 ## Steps
 
 Run everything from `engine/`. Several videos go through each step together.
@@ -19,7 +23,7 @@ Run everything from `engine/`. Several videos go through each step together.
    - `fix` with 3 reviews already made: go to step 5.
 2. **Fix everything at once.** Plan the whole batch from the printed block, then make every change before rendering. The batch is:
    - every issue in the list, high, medium and low, each at the time and on the thing it names;
-   - in round 1 only, every flight that scored 4 or less: rebuild it to its `scene` prompt and add its `+` enhancements (the kit in `engine/src/kit/`, the rules in `docs/house-style.md` and the skill `ricks-camera`). Later rounds fix issues only, so the video settles instead of churning.
+   - in round 1 only, every flight that scored 4 or less: rebuild it to its `scene` prompt and add its `+` enhancements (the kit in `engine/src/kit/`, the current project’s style guide and `ricks-camera`). Later rounds fix issues only, so the video settles instead of churning.
 
    An issue the review marks `still` has beaten a blind fix once: render one still at its time (`node tools/stills.mjs <name> <frame>`), look at it, and fix the cause you see (021's "blank" sign was a ledge in front of it; its "back of the head" worker stood between the lens and the press).
 

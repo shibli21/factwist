@@ -83,6 +83,18 @@ try {
       + `${q(p.turn, 0.9).toFixed(0).padStart(4)}/${q(p.turn, 1).toFixed(0).padStart(4)}    ${q(p.side, 0.5).toFixed(3)}/${q(p.side, 0.9).toFixed(3)}    `
       + `${q(p.push, 0.5).toFixed(3)}    ${moved.toFixed(2).padStart(5)}  ${land.toFixed(2)}  ${(p.fly ? p.fly.toFixed(0) : '-').padStart(7)}  ${p.t[p.turn.indexOf(Math.max(...p.turn))].toFixed(2).padStart(6)}  ${flags.join(',').padEnd(12)}  ${s.name.slice(0, 44)}`);
   });
+  // A fly continues the previous take. Report authored timing without imposing an edit quota.
+  if (travel && w.shots.length) {
+    const starts = w.shots.filter((s, i) => i === 0 || s.in !== 'fly').map(s => s.from);
+    const durations = starts.map((t, i) => (starts[i + 1] ?? LEN) - t);
+    const sorted = [...durations].sort((a, b) => a - b);
+    const n = sorted.length, longest = sorted[n - 1];
+    const median = (sorted[Math.floor((n - 1) / 2)] + sorted[Math.floor(n / 2)]) / 2;
+    const long = durations.filter(d => d >= 6);
+    console.log(`Planned takes (fly continues): ${n}, median ${median.toFixed(2)}s, longest ${longest.toFixed(2)}s at ${starts[durations.indexOf(longest)].toFixed(2)}s, `
+      + `${long.length} at least 6s (${(100 * long.reduce((sum, d) => sum + d, 0) / LEN).toFixed(0)}% of runtime), `
+      + `cuts: ${joins.cut ?? 0}, dissolves: ${joins.dissolve ?? 0}`);
+  }
   if (checkOcc) {
     const { checkOcclusion } = await import('../src/kit/stage/framing.js');
     const occ = checkOcclusion(w.g, w.cameraAt, { from: 0, to: N / fps, fps: 4 });

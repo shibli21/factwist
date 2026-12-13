@@ -37,6 +37,8 @@ videos/*/out/*
 research/*/*
 !research/*/report.md
 !research/*/style-study.md
+!research/RicksClips3000/stickman-camera.csv
+!research/RicksClips3000/measure_camera.py
 !research/*/top5.md
 !research/*/video-review.md
 !research/*/shorts.json

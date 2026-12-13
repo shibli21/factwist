@@ -17,21 +17,29 @@ The generator copies the shared template and overlays [template-ricks](../engine
 
 1. Start with an action the viewer can see. Let one prop explain the problem, build a consequence and finish on a legible reaction or physical reveal. Avoid explaining the payoff again.
 2. Record the approved script. New projects select ElevenLabs Alex (`alex_story`), matching audition B for Short 104. The preset uses multilingual v2 at speed 1.12 and stability 0.32. The finishing step raises the rate by 10% and applies a 0.845 tempo factor. Use the channel’s ElevenLabs account. Recording can consume credits. Cached raw takes are reused. For an alternate take use `--version alt --preset el_bright2` with a matching voiceover.alt.txt and the appropriate account. Check the timing against the selected take.
-3. Replace the ten-second example. Map W in timing.json to story words and CUT to shot boundaries in seconds. Set the frame count for the full take including its tail. Update every matching key in places and sounds.py. Register additional places in scene.js.
+3. Replace the ten-second example. Map W in timing.json to story words and CUT to engine shot starts in seconds. A fly continues the same take. Keep several arrivals together with T keys. Set the frame count for the full take including its tail. Update every matching key in places and sounds.py. Register additional places in scene.js.
 4. In places/main.js use `makeRicksActor` with role `blue`, `senior`, `teal`, `copper`, `black` or `specs`. Give each recurring person a consistent shirt colour and silhouette. Use the wider resting hands and lowered or raised gestures as beats. Check contact with props from the final camera angle. Keep reactions readable through the next camera move.
-5. Dress foreground, middle and distance. Replace the shop sign and street with story-specific props. Choose R_DAY, R_ROOM, R_COLD or R_NIGHT by location. Move from a clear geography shot to the relevant hand, face or mechanism. Time the arrival to the spoken word. Use a diagram when the cause is hidden. See [camera study](../research/RicksClips3000/camera-v2.md).
+5. Dress foreground, middle and distance. Replace the shop sign and street with story-specific props. Choose R_DAY, R_ROOM, R_COLD or R_NIGHT by location. Move from a clear geography shot to the relevant hand, face or mechanism. Time the arrival to the spoken word. Use a diagram when the cause is hidden. See [stickman camera study](../research/RicksClips3000/style-study.md).
 6. Keep important objects clear of the short white outlined captions around 70% down the frame. Change the outdoor ambience for interiors. In sounds.py place the swish on motion, a spot effect on the action and a music dip at the reveal. See the [earlier reference notes](../research/RicksClips3000/video-review.md).
 7. Inspect the rendered out/final.mp4 at phone size with sound. Check expression changes, hands, eyelines, camera arrivals, subtitles, spoken timing and the last frame. Preflight checks camera and scene geometry. It cannot judge the performance.
 
 [998 test scene](../videos/998-ricks-pipeline-check/) uses ten seconds of saved story 019 narration to exercise the shared rig, camera, captions and mix. It is a technical example.
 
+## Reviewing a travelling take
+
+Use only the 19 stickman films in the saved top 20. Judge V4 actors with round light heads, ink limbs, clear silhouettes and expressive faces in layered 3D sets. Keep captions and hands clear of the evidence. Check these points at playback speed.
+
+- Read the flight labels as engine segments. A fly continues the same take. Follow the physical link across the whole passage. Flag a needless reset to another angle, repeated identical pushes, a lost subject, visible teleporting, or a cut that separates cause from effect. Give the time, what the viewer loses and the route that would fix it.
+- Check the approach, the word and the reaction. An arc, crane or low tracking move can carry multiple beats. A held composition works while an actor or mechanism changes. Keep a stable moment for the proof. Avoid scheduling an edit simply because a few seconds elapsed.
+- Look for a mix of brief reactions, ordinary 2–4 s takes and connected 6–11 s passages. The five hand-timed references spent about 29% of measured take time in takes lasting at least 6 s. Treat these as comparisons, never quotas. During a real edit favour a short moving dissolve matched by shape or direction. Check for ghosted faces, lost contact or obscured words. Hard cuts are rare.
+- Keep a coherent route across fixes to adjacent flights. Preserve the established world, cause, action, consequence and word timing. After the repair, watch the transition into and out of the full take.
+
 ## Local reference review
 
-Eight evenly spaced frames per file, 160 frames across 20 local MP4s. These are visual samples. The 19 animated stories informed the starter. The speech-panel comic is an outlier. The office clip is the principal cast reference.
+Use entries 1–19 in [the saved ranking](../research/RicksClips3000/top20.txt). Entry 20 is a panel comic and is excluded. The table gives staging cues for original stories. See the [measurement notes](../research/RicksClips3000/style-study.md) for timing and limits.
 
 | Video ID | Visual cue to reuse when appropriate |
 |---|---|
-| _pmioleoeAE | Speech-panel comic. Keep this format separate. |
 | 0m6G8pDtzNs | Distinguish the grey boss and office staff by hair and colour. Save the gold light for the reveal. |
 | 7xS87iActkU | Crane above the railway to show scale before returning to people. |
 | aD73kaL_PtY | Switch from roadside staging to the driver's viewpoint. |

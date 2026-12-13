@@ -31,3 +31,7 @@ Narrated with ElevenLabs Alex. Horse trot by EZduzziteh, birds by isaiah658, imp
 ## Suggested pinned comment
 
 Geronimo really did climb back into his box. Here’s the account of the test flights from Idaho’s Coeur d’Alene Press. https://cdapress.com/news/2014/dec/25/geronimo-idahos-parachuting-backcountry-5/
+
+## Published
+
+Public on Factwist since 2026-12-14: https://youtube.com/shorts/VdPUE3BlqDw (Education, not made for kids, paid promotion No, AI use No, playlist added, English captions uploaded, thumbnail out/thumbnail.jpg: "PARACHUTING / BEAVERS" from frame 27; checks: no issues). Source comment (Coeur d'Alene Press link) posted and pinned 2026-12-14.

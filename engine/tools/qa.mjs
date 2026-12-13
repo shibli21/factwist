@@ -32,9 +32,9 @@ if (!['review', 'report'].includes(cmd) || !names.length) {
 
 // ---------- small helpers
 
-function run(bin, args, { cwd = ENGINE, timeout = 300000 } = {}) {
+function run(bin, args, { cwd = ENGINE, timeout = 300000, env = process.env } = {}) {
   return new Promise((resolve) => {
-    const p = spawn(bin, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+    const p = spawn(bin, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
     let out = '';
     p.stdout.on('data', (d) => { out += d; });
     p.stderr.on('data', (d) => { out += d; });
@@ -98,8 +98,10 @@ async function prepare(name) {
   const probeP = run('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name,width,height,r_frame_rate:format=duration', '-of', 'compact', final]);
   const loudP = run('ffmpeg', ['-hide_banner', '-nostats', '-i', final, '-af', 'ebur128=peak=true', '-f', 'null', '-']);
   const flickerP = run('python', [path.join(ENGINE, 'tools', 'flicker.py'), final], { timeout: 600000 });
-  const flightP = run('bun', ['tools/flightcheck.mjs', name]);
-  const spatialP = run('bun', ['tools/spatialcheck.mjs', name], { timeout: 600000 });
+  // Places import bare packages from engine/node_modules, just as in preflight.mjs.
+  const sceneEnv = { ...process.env, NODE_PATH: [path.join(ENGINE, 'node_modules'), process.env.NODE_PATH].filter(Boolean).join(path.delimiter) };
+  const flightP = run('bun', ['tools/flightcheck.mjs', name], { env: sceneEnv });
+  const spatialP = run('bun', ['tools/spatialcheck.mjs', name], { timeout: 600000, env: sceneEnv });
 
   // frame sheets: 2 a second, 6 x 5 per sheet, time and flight stamped on each tile
   const length = timing.frames / timing.fps;
@@ -136,7 +138,8 @@ async function prepare(name) {
   } catch { /* no sentence times */ }
   const script = readIf(path.join(dir, 'script.md'));
   const plan = [section(script, /shot list/i), section(script, /place cards/i)].filter(Boolean).join('\n\n') || script.slice(0, 15000);
-  const style = readIf(path.join(ROOT, 'docs', 'house-style.md'));
+  const ricks = JSON.parse(readIf(path.join(dir, 'style.json')).trim() || '{}')?.style === 'ricks';
+  const style = readIf(path.join(ROOT, 'docs', ricks ? 'ricks-pipeline.md' : 'house-style.md'));
   let last = '';
   if (round > 1) {
     const prev = JSON.parse(fs.readFileSync(path.join(qaDir, `round-${round - 1}.json`), 'utf8'));
@@ -150,7 +153,8 @@ async function prepare(name) {
     `## Exact narration text\n${voice}`,
     sentences && `## Sentence times (narration)\n${sentences}`,
     plan && `## The plan (from script.md)\n${plan}`,
-    `## House faults to look for\n${section(style, /what goes wrong/i)}\n\n${section(style, /camera and editing/i)}\n\n${section(style, /words on screen/i)}`,
+    ricks ? section(style, /reviewing a travelling take/i)
+      : `## House faults to look for\n${section(style, /what goes wrong/i)}\n\n${section(style, /camera and editing/i)}\n\n${section(style, /words on screen/i)}`,
     `## Automatic checks\n${checks}`,
     last && `## Last round's issues (report each in "previous")\n${last}`,
   ].filter(Boolean).join('\n\n');

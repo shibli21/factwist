@@ -17,15 +17,14 @@ pipeline itself is `CLAUDE.md`; this file only says what a builder does, in what
 ## The rule this brief exists for
 
 Every new video follows the **Ricks Clips study** (user's decision, 2026-12-05; `research/RicksClips3000/top5.md`),
-through `docs/house-style.md` and the skill `ricks-camera`. The pipeline is generic: there is no template video to
+using only the stickman entries in the saved top 20. Follow `docs/ricks-pipeline.md` and `ricks-camera`. The pipeline is generic: there is no template video to
 copy. Each video chooses, from its own story:
 
 - its **colour worlds** (a palette and light per place, saturated, with coloured practical lamps) and whether the world
   carries a thin ink line;
-- its **flights**: 12 to 16 a minute, each pushing and landing on its noun, the reveal as the longest flight, joined
-  mostly by short `dissolve`s, with hard cuts saved for the climax;
+- its **takes** with connected movement across beats. Mix brief reactions with longer journeys that hold for the proof. Use short moving dissolves for real edits and reserve a hard cut for emphasis.
 - its **words in the world**: facts on labelled props and signs, pill labels only for a number no prop can carry;
-- the **Ricks style** of every new video: a Ricks mood (`MOOD.R_*`, which makes the people glossy), a saturated colour world (`kit/toy/town.js` and the kit), Ricks-built characters with a modelled hat, one or two gags on their words (`kit/actor/gags.js`), worked example `engine/src/gym/proto/`, skill `ricks-stickman`;
+- the **Ricks style** of every new video: a Ricks mood (`MOOD.R_*`, which makes the people glossy), a saturated colour world (`kit/toy/town.js` and the kit), Ricks-built characters with a modelled hat, at most one gag beat on its word (`kit/actor/gags.js`), worked example `engine/src/gym/proto/`, skill `ricks-stickman`;
 - **no render to find a staging bug**: `bun tools/preflight.mjs NNN-slug` after every edit to a place, clean before any still (`stills.mjs` and `render.mjs` refuse otherwise);
 - the **3D stickman actor framework** (`import { makeCast, makeRicksActor } from '@kit/actor'`), directed one line per
   action on narration words, with emotion gags (steam, sweat, a hat popping off) on the shocks.
@@ -64,7 +63,7 @@ The narration is limited to 10 Gemini requests a day, so a builder may start bef
    comment. Search it (`grep -n "lamp\|door" docs/kit-reference.md`); open a kit file only where a line there is not enough.
 3. One worked Ricks place: `engine/src/gym/proto/plaza.js` (cast, gags, flights), plus `proto/street.js` if your video has
    a vehicle. `engine/template-ricks/` overlays the base starter. From any other video, read only the lines you need (`sed -n`).
-4. `GLOSSARY.md`; `docs/house-style.md` "What goes wrong" before judging stills (the rest when a question comes up).
+4. `GLOSSARY.md`; `docs/ricks-pipeline.md` “Reviewing a travelling take” before judging motion (the rest when a question comes up).
 5. Your video: `script.md`, `breakdown.md` if it has one, `voiceover.txt`, `sentence_times.json`.
 
 ## Work in few steps
@@ -86,9 +85,7 @@ A build took 430 to 560 steps on 2026-12-05; most were lookups and one-fix-at-a-
    times from `sentence_times.json`; the rulebook check; the fact map (claim | status | sources with URLs); left out on
    purpose; wording to watch; then one **card per place**: purpose, hero prop, what each person does on which word,
    the flight, foreground / midground / background dressing, light, labels.
-3. **`timing.json`**: fill `W` (named word times, from `sentence_times.json`) and `CUT` (place changes, each in the gap
-   between two sentences; `end` = frames / fps). Keep `fps` and `frames`. Aim for 12 to 16 flights a minute across the places (a place may hold several). Never put two
-   shots of the same place back to back unless the time jumps (then say why in the card).
+3. **Timing.** In `timing.json` fill `W` with named word times from `sentence_times.json` and `CUT` with engine shot starts. Keep `fps`, `frames` and `end = frames / fps`. In the card, group shots into takes. Write the physical route, landing words, action during each hold and reason for each edit. A place may hold multiple shots. Use `T` for internal arrivals and `in: 'fly'` for a continuous crossing. Give a dissolve space in a breath gap.
 4. **Build**: rename `video.pending.js` to `video.js` (or copy `engine/template-ricks/video.js`); it must be
    `{ look: 'toy', camera: 'travel', fps, frames, buildWorld }`. `scene.js` = `makeWorld({ look: 'toy', places: [...] })`. One file per place
    in `places/`; video-local props in their own module beside them (like 005's `bomber.js`).
@@ -116,7 +113,7 @@ A build took 430 to 560 steps on 2026-12-05; most were lookups and one-fix-at-a-
    video and writes `out/stills/` and `out/sheet.jpg`. Put many frames in one call (the graphics card is shared).
    Check every flight at each beat and between beats; open the sheet and single stills (the Read tool shows
    images). Fix everything in the "What goes wrong" table of `docs/house-style.md`, and re-check, until it is clean.
-7. **Motion test**: render 3 s of a flight where someone acts:
+7. **Motion test.** Check a connected take from its entry through the reaction, including any fly. For a shorter acting test, render 3 s as in this example.
    `FACTWIST_ONLY=NNN-slug bunx remotion render src/index.jsx <id> ../videos/NNN-slug/out/test.mp4 --frames=A-B --gl=angle --scale=0.5`
    then pull six frames out with ffmpeg and look at them.
 8. **Sound**: `sounds.py` in the pattern of 005's. Library sounds first (`.claude/skills/directing-stickman-videos/assets/b-audio-library/`,
@@ -145,8 +142,7 @@ Before reporting, look at a sheet of one frame per second over the whole video a
   no near-black frames. Mean luma about 0.35 to 0.55 by day, 0.25 to 0.42 at night; mean saturation 0.45 to 0.65.
 - **Rich rooms.** Every interior has three depth layers and 15+ dressing props; no bare walls.
 - **The reveal is shown in the world**: an x-ray or cut-open hero prop with moving parts, a household analogy at
-  kitchen scale cut back to real scale, or labelled props and instruments, in one long push that lands a prop on each
-  word. Never a flat disc or a diagram drawn on a plane.
+  kitchen scale cut back to real scale, or labelled props and instruments, in a connected move that settles long enough to see the evidence. Never a flat disc or a diagram drawn on a plane.
 - **Framing.** People 35 to 50% of frame height when they act, never cut by the frame edge at their beat; the camera
   always aims at the beat, never at dressing.
 

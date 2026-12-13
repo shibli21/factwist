@@ -1,5 +1,5 @@
 // One place in the Ricks Clips style (2026-12-05): a saturated colour world, glossy stickmen with a cartoon gag, the
-// facts written on props, and the travelling camera (2026-12-06, research/RicksClips3000/camera-v2.md): long takes that
+// facts written on props, and the travelling camera (research/RicksClips3000/style-study.md): long takes that
 // land on their words and travel between them (swoops, cranes, orbits, a fly-in), joined by short dissolves on the move.
 // The worked example of this style is the gym scene engine/src/gym/stickman-proto.video.js (its places in src/gym/proto/);
 // videos/005-missing-bullet-holes/places/airfield.js shows every other part of the kit.
@@ -53,7 +53,7 @@ export function buildMain() {
   g.add(dust.g);
   for (const e of cast.events()) if (e.kind === 'step') dust.burst(e.t, [e.pos[0], e.pos[1] + 0.04, e.pos[2]], { count: 3, size: 0.24, color: '#c9a58a', life: 0.55, spread: 0.2, opacity: 0.32, seed: Math.round(e.t * 100) });
 
-  // flights: each pushes in and lands on its noun (T = the word's time); 12 to 16 a minute; joins are short dissolves.
+  // This is one ten-second take. CUT.b starts a fly continuation. Use T for arrivals and a dissolve for a real edit.
   // Frame people at 25-40% of the frame's width for a head (a 9:16 frame is narrow: about 4.5 m away at fov 30).
   const shots = [
     // a low, wide push that swings in with the hero as he walks, landing on him

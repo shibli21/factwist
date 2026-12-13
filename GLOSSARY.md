@@ -6,13 +6,15 @@ The words used for the parts of a Factwist video, in the code and in the docs. O
 
 **Look**: the visual style a video is drawn in. There is one: **Glossy Toy** (`look: 'toy'`, 1080x1920), used by every video (the earlier Painted Cel look was removed on 2026-11-26). A look decides the light, the materials, the finishing pass and the camera's habits; it never decides the story.
 
-**Place**: one location in a video, built in its own file (`places/<place>.js`) in its own coordinates: its set, its acting, its flights and its labels. A place is on screen only while one of its own shots is.
+**Place**: one location in a video, built in its own file (`places/<place>.js`) in its own coordinates: its set, its acting, its flights and its labels. Connected places can remain visible together.
 
-**World**: all of a video's places put far apart in one scene, with their flights joined into one camera. Built by `makeWorld`.
+**World** groups the places and their camera paths with `makeWorld`. Default spacing separates sets. Use nearby origins and `continuous: true` for connected geography.
 
-**Shot** (or **flight**): one continuous camera move through a place, from a start time until the next shot starts. The house rule is one long flight per place visit: no cut inside a shot.
+**Shot** or **flight** means one timed entry in the engine’s `shots` array. Its `T` keys can mark several beat arrivals.
 
-**Join**: how one shot hands over to the next: `cut`, `whip` (a fast pan that carries across), `flash` (white), and in the older videos `push` (a crash zoom) and `dip` (a dip to the background colour). A join only happens where the place or the time changes.
+**Take** means an uninterrupted view from one visible edit to the next. A shot entering by `fly` extends the previous take.
+
+**Join** describes how two shots connect. A `dissolve` blends views, a `cut` switches instantly and a `fly` travels through the same world. Other transition effects include `whip`, `flash`, `push` and `dip`.
 
 **Cast**: the people acting in a place. Each is directed with **cues**, one line per action timed to a word (`r.at(W.x).walkTo(...).then.point(...)`).
 

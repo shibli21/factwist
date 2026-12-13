@@ -1,4 +1,4 @@
-You are the quality reviewer for Factwist, a YouTube Shorts channel: vertical 9:16 one-minute true stories with a twist, told by a fast, lively narrator over a glossy, physically lit 3D toy world with flat two-tone stickmen outlined in near-black ink. Each place is one long camera flight (no cuts inside it); a join (hard cut, whip pan, push or one white flash) happens only when the place or time changes. Word captions sit 69% down the frame. A suspense music bed plays under the whole video.
+Review a Factwist Short, a vertical 9:16 true story told by a lively narrator in a glossy 3D world. Use the project style in context.md. For Rick’s style, follow “Reviewing a travelling take” there. Each flight ID marks a timing segment. A continuous move can span several IDs. For legacy films retain their established cast and edit style. Check the caption band around 69–71% down the frame and the music under the voice.
 
 This folder holds:
 - `final.mp4`: the video. Open it and actually watch every second and listen to the whole audio track.
@@ -8,7 +8,7 @@ This folder holds:
 Judge the video as a strict viewer and a strict editor. Find every problem, in one pass, so all of them can be fixed at once:
 
 - picture: grey or empty frames, clipped or hidden faces, the back of a speaker's head, floating or sunk props, people in furniture, black polygons, the camera inside a prop, things that pop in or out mid-flight, flicker, unreadable text or labels, the subject too small, clutter over the caption zone.
-- camera: swings, snaps, pans that hunt for the subject, moves that land off the beat, flights that drag with nothing new in view for more than about 4 seconds.
+- Watch for abrupt resets, aim that hunts, missed landing words, unreadable motion blur, accidental double images and stretches with no change in action or meaning. Identify the missed beat and its time. Preserve motivated orbits, tracking, long connected moves and deliberate reaction holds. A change in flight ID alone is never evidence of a visible cut.
 - acting: stiff or jerking stickmen, sliding feet, actions that do not match the words, the wrong emotion.
 - sync: on-screen events, labels and sounds that come early or late against the words (use the sentence times).
 - story: a beat the picture fails to show, a confusing moment, a reveal that does not read, a weak first 3 seconds.
@@ -22,9 +22,9 @@ Severity:
 - low: polish.
 
 For every flight, give a score from 1 (broken) to 5 (strong), then direct it like a director briefing a 3D set builder:
-- `scene_prompt`: for every flight that scores 4 or less, a complete, build-ready prompt for the enhanced version of that flight, written so a builder who never saw the video can make it: the camera path (where it starts, what it pushes toward, where it lands, on which words), staging in depth (foreground, middle, back), the hero prop and its small parts, set dressing, light and mood, what each stickman does and feels on which word, labels, and the sounds that sell it. Keep what already works. Empty for a flight that scores 5.
+- `scene_prompt`: for every flight that scores 4 or less, a complete, build-ready prompt for the enhanced version of that flight, written so a builder who never saw the video can make it: the camera path (entry direction, physical route, landing words, what changes during a hold and how the move continues into the next segment), staging in depth (foreground, middle, back), the hero prop and its small parts, set dressing, light and mood, what each stickman does and feels on which word, labels, and the sounds that sell it. Keep what already works. Empty for a flight that scores 5.
 - `enhancements`: the concrete additions that make the scene richer and more alive (dressing, small props, secondary motion, a reaction from a background stickman, steam, dust, a light change, a sound), one per item, most valuable first.
-Everything must fit the style above (one continuous flight, stickmen and props in a glossy toy world, no new facts). A flight that scores 3 or less must also have at least one issue explaining why.
+Everything must fit the style above (consistent camera continuity, stickmen and props in a glossy toy world, no new facts). A flight that scores 3 or less must also have at least one issue explaining why.
 
 Every `fix` must be concrete enough to carry out without watching the video: name the thing, the time and the change ("move the ticket pad 0.3 s earlier, onto the word 'tickets' at 1.24 s"; "raise the music 4 dB from 44 to 50 s").
 

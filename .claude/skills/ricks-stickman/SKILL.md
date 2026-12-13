@@ -7,7 +7,7 @@ description: "Cast, act and stage the stickmen of a Factwist video in the Ricks 
 
 **New projects from 2026-12-13 use the Rick’s Clips style.** Follow `docs/ricks-pipeline.md` for the V4 cast, travel camera, R moods and ElevenLabs settings. Keep the original settings for existing scenes.
 
-The look and acting come from the Ricks Clips top 5 (`research/RicksClips3000/rea/chars.md`). The worked example of all of it is the gym scene `gym-stickman-proto` (`engine/src/gym/stickman-proto.video.js`, places in `engine/src/gym/proto/`). The user, 2026-12-05: "I love the new direction ... use the new Ricks style designs from now on", and "I do not want to render and then find out".
+Use only the stickman stories in the [saved top 20](../../../research/RicksClips3000/top20.txt), entries 1–19. Keep the original V4 cast. The [camera study](../../../research/RicksClips3000/style-study.md) and `ricks-camera` guide the staging. The detailed finish notes in `research/RicksClips3000/rea/chars.md` cover four of these films.
 
 ## The loop: write, preflight, fix, and only then render
 
@@ -27,7 +27,7 @@ It runs `flightcheck.mjs` (the camera) and `spatialcheck.mjs` (every 0.1 s: peop
 | SEAT | a seated person floats over or sinks into the seat | seat height 0.43 to 0.46 m for the default stickman; `sit({ seat })` |
 | TIGHT | a head fills more than 45% of the frame's width | pull back or widen: a 0.6 m head wants about 4.5 m at fov 30 in 9:16 |
 | HIDDEN / BLOCK | the set hides the person in mid-frame, or the aim point | move the prop or the camera; a shot about a thing says `subject: car` |
-| TURN / SLIDE / PAN | the camera swings or pans | push along the line of sight on a fixed aim; stage subjects in depth (skill `ricks-camera`) |
+| TURN / LAND / STATIC | The camera turns too fast, overshoots a landing or barely moves | Give the turn more time, settle before the cue or reveal the next subject along a physical path. Check the whole take with `ricks-camera`. |
 
 ## Staging rules (each one is a bug that cost a render on 2026-12-05)
 
@@ -36,15 +36,16 @@ It runs `flightcheck.mjs` (the camera) and `spatialcheck.mjs` (every 0.1 s: peop
 3. **Know what is under every foot.** A kerb, a step, a sill or a rug is a surface: a person standing on it needs the cast's `ground`, or must stand beside it. Leave a person room beside a car (0.4 m from the body, outside the door's swing).
 4. **Hands meet moving things only while they can.** A hand on a door handle lets go before the door is flung; a hand pulls a door shut only when it is within reach (about 40 degrees open for a car door).
 5. **Frame for 9:16.** A head takes 25 to 40% of the frame's width in a close-up. The person a shot is about is in the middle 60% of the frame, with nothing solid in front.
-6. **The camera pushes; it does not chase.** Fix the aim, push toward it; let people and cars cross the frame or come toward the lens. A camera riding in a car with its subject is `ride: true` and moves with the car (`adjust`).
-7. **A world wide enough for every shot.** Before writing a shot, check what lies behind its last frame: a street that ends shows sky.
+6. **Block a continuous route.** Place the first actor, cause and consequence in one navigable set. Look or point toward the next subject just before the move. Let the lens pass a near object, then reveal a new plane behind it. Keep a readable silhouette and check the hand contact from the moving view. Use `ride: true` with `adjust` only for a genuine vehicle ride.
+7. **Dress the whole route.** Check the view from the lowest point, the outer edge of an orbit, the top of a crane and the landing. Extend the set through every view. Keep foreground occlusion brief and clear of faces, contact and evidence on their words.
+8. **Share movement between actor and camera.** Hold a strong silhouette through a fast crossing. As the view settles, play a single readable action, such as a lever dropping or a face changing. Leave time for the consequence to register. In a long hold let the evidence change in place. Keep all state deterministic in `t`, including the overlap of a dissolve.
 
 ## The Ricks look on our people
 
 - **Finish:** a soft gradient on head and body, a specular streak, a rim light. On automatically with every Ricks mood (`MOOD.R_DAY`, `R_NIGHT`, `R_ROOM`, `R_COLD`): `CHAR.uGloss` in `kit/toy/mat.js`. Use a Ricks mood on every new place.
-- **Cast:** big white head, a bean in costume colours, ink limbs, ball hands, a modelled hat that says who they are (bowler, bicorne, toque, peaked cap, cap, fedora, topper...). Costumes: suit, waistcoat, uniform, labcoat, overalls, worker, plain, flight, robe, dress, mail, kit. Our own drawings: never copy a Ricks character.
-- **Acting:** mostly the upper body and the face; strong held poses while the camera pushes; expressions swap in one frame on the beat (`face(name)`); a scissor walk with a small bob.
-- **Gags** (`kit/actor/gags.js`), on the word that earns them, one or two a video: `gag('purple')` + `gag('steam')` + `gag('tremble')` for rage, `gag('hatPop')` + `gag('sweat')` + `gag('alert')` for shock, `gag('stars')` after a fall, `gag('anger')`, `gag('red')`, `gag('pale')`.
+- **Cast.** Use `makeRicksActor` with a consistent V4 role, shirt colour and hair or hat silhouette. Keep the round light head, soft shading, ink limbs and ball hands. Make the hero prop slightly shinier than the clothing. Use original faces, costumes and sets.
+- **Acting:** mostly the upper body and the face; strong held poses during camera travel; expressions swap in one frame on the beat (`face(name)`); a scissor walk with a small bob.
+- **Gags** (`kit/actor/gags.js`), on the word that earns them, at most one gag beat per video: `gag('purple')` + `gag('steam')` + `gag('tremble')` for rage, `gag('hatPop')` + `gag('sweat')` + `gag('alert')` for shock, `gag('stars')` after a fall, `gag('anger')`, `gag('red')`, `gag('pale')`.
 - **Sets:** saturated colour worlds with the world's thin ink line: `kit/toy/town.js` (facades with signs, paving, lamps, planters, benches, hydrant, mailbox, cafe table) and the rest of the kit. Facts go on props (a sign, a label, a clipboard), not pill labels.
 
 ## People in vehicles
