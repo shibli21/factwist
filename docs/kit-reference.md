@@ -123,11 +123,18 @@ The outfit a stickman wears (the detailed look, approved 2026-11-27): hats with 
 - `costumeTex(kind = 'plain', o = {})`
 - `sleevesFor(kind, o = {})`
 
+## kit/actor/skins/ricks.js
+
+V4 drawings and profiles from the 090 cast, adapted to the shared WebGPU stage.
+
+- `RICKS_ROLES = Object.keys(colors)`
+- `makeRicksActor({role='blue',shirt=colors[role],...options}={})`
+
 ## kit/actor/skins/stick.js
 
 Skin: the inked stickman. Ball head with a sliding face, bean torso with a drawn costume, thin ink limbs (one sharp elbow, knee-less legs that bow into one arc), ball ha…
 
-- `stickSkin(opt = {})` opt: { D, costume: 'suit' | { kind, ...colours }, hair, hairColor, hairAccent, hat, hatOpt, glasses, freckles, wrinkles, blush, eyeColor, gloves, skin, moustache: true |…
+- `stickSkin(opt = {}, style = null)` opt: { D, costume: 'suit' | { kind, ...colours }, hair, hairColor, hairAccent, hat, hatOpt, glasses, freckles, wrinkles, blush, eyeColor, gloves, skin, moustache: true |…
 - `makeStickman(opt)` The usual way to make one.
 
 ## kit/actor/skins/tin.js

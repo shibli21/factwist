@@ -27,7 +27,7 @@ copy. Each video chooses, from its own story:
 - its **words in the world**: facts on labelled props and signs, pill labels only for a number no prop can carry;
 - the **Ricks style** of every new video: a Ricks mood (`MOOD.R_*`, which makes the people glossy), a saturated colour world (`kit/toy/town.js` and the kit), Ricks-built characters with a modelled hat, one or two gags on their words (`kit/actor/gags.js`), worked example `engine/src/gym/proto/`, skill `ricks-stickman`;
 - **no render to find a staging bug**: `bun tools/preflight.mjs NNN-slug` after every edit to a place, clean before any still (`stills.mjs` and `render.mjs` refuse otherwise);
-- the **3D stickman actor framework** (`import { makeCast, makeStickman } from '@kit/actor'`), directed one line per
+- the **3D stickman actor framework** (`import { makeCast, makeRicksActor } from '@kit/actor'`), directed one line per
   action on narration words, with emotion gags (steam, sweat, a hat popping off) on the shocks.
 
 `videos/005-missing-bullet-holes` shows how the kit is written (a place, a cast, a flight, a cue sheet), not how a video
@@ -63,7 +63,7 @@ The narration is limited to 10 Gemini requests a day, so a builder may start bef
 2. `docs/kit-reference.md`: every kit export, actor action, gag, mood and `makeStickman` option, with its arguments and
    comment. Search it (`grep -n "lamp\|door" docs/kit-reference.md`); open a kit file only where a line there is not enough.
 3. One worked Ricks place: `engine/src/gym/proto/plaza.js` (cast, gags, flights), plus `proto/street.js` if your video has
-   a vehicle. `engine/template/` is the starter. From any other video, read only the lines you need (`sed -n`).
+   a vehicle. `engine/template-ricks/` overlays the base starter. From any other video, read only the lines you need (`sed -n`).
 4. `GLOSSARY.md`; `docs/house-style.md` "What goes wrong" before judging stills (the rest when a question comes up).
 5. Your video: `script.md`, `breakdown.md` if it has one, `voiceover.txt`, `sentence_times.json`.
 
@@ -89,14 +89,14 @@ A build took 430 to 560 steps on 2026-12-05; most were lookups and one-fix-at-a-
 3. **`timing.json`**: fill `W` (named word times, from `sentence_times.json`) and `CUT` (place changes, each in the gap
    between two sentences; `end` = frames / fps). Keep `fps` and `frames`. Aim for 12 to 16 flights a minute across the places (a place may hold several). Never put two
    shots of the same place back to back unless the time jumps (then say why in the card).
-4. **Build**: rename `video.pending.js` to `video.js` (or copy `engine/template/video.js`); it must be
-   `{ look: 'toy', fps, frames, buildWorld }`. `scene.js` = `makeWorld({ look: 'toy', places: [...] })`. One file per place
+4. **Build**: rename `video.pending.js` to `video.js` (or copy `engine/template-ricks/video.js`); it must be
+   `{ look: 'toy', camera: 'travel', fps, frames, buildWorld }`. `scene.js` = `makeWorld({ look: 'toy', places: [...] })`. One file per place
    in `places/`; video-local props in their own module beside them (like 005's `bomber.js`).
    - World: hero prop with 8+ kinds of small part and trim, the glossiest and most saturated thing in frame; three
      depth layers; 15+ dressing props, some of them jokes; textured ground with scatter; a colour world per place (a
      `MOOD` from `env.js` with `sunAt`, coloured practical lamps, mean saturation 0.45 to 0.65); depth of field in
      close-ups only (`focus`/`focusOn`, `K`, `band`); effects from `fx.js`; facts written on props and `signTex` signs.
-   - People: `makeStickman` with `costume` (plain, suit, uniform, overalls, worker, waistcoat, flight, labcoat, robe,
+   - People: use `makeRicksActor({ role: 'blue' })` and the roles in `docs/ricks-pipeline.md`. Legacy scenes use `makeStickman` with `costume` (plain, suit, uniform, overalls, worker, waistcoat, flight, labcoat, robe,
      dress, with colours), `hat` (cap, flat, peaked, fedora, topper, bowler, turban, helmet, flight, shako, welder,
      fireman, straw), `hair` (side, short, bun, tuft, curly, long, balding, bald), `hairColor`, `sideburns`, `glasses`,
      `moustache` (true, a colour, or `{ style: handlebar | walrus | chevron | pencil, color }`), `beard` (full, long,

@@ -5,7 +5,7 @@ description: "Cast, act and stage the stickmen of a Factwist video in the Ricks 
 
 # Ricks stickmen, staged right the first time
 
-**Since 2026-12-09 new Factwist videos are in the Glossy Toy look again** (older moods such as `MOOD.GOLDEN`, flat two-tone people, no Ricks mood `MOOD.R_*`; `docs/house-style.md`). The Ricks look and gag-heavy acting below are for Ricks-style videos (019, 021, 051, 101, 102) or when the user asks. The cast, acting actions, measurements, staging rules and the preflight loop apply to every video.
+**New projects from 2026-12-13 use the Rick’s Clips style.** Follow `docs/ricks-pipeline.md` for the V4 cast, travel camera, R moods and ElevenLabs settings. Keep the original settings for existing scenes.
 
 The look and acting come from the Ricks Clips top 5 (`research/RicksClips3000/rea/chars.md`). The worked example of all of it is the gym scene `gym-stickman-proto` (`engine/src/gym/stickman-proto.video.js`, places in `engine/src/gym/proto/`). The user, 2026-12-05: "I love the new direction ... use the new Ricks style designs from now on", and "I do not want to render and then find out".
 

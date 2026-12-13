@@ -24,6 +24,7 @@ NL = chr(10)  # files are written with plain newlines
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 
 STYLES = {
+    "ricks": {"font": "Poppins ExtraBold", "fonts_dir": ROOT / "engine/public/fonts", "max_words": 2, "max_chars": 12},
     "toy": {"font": "Poppins ExtraBold", "fonts_dir": ROOT / "engine/public/fonts", "max_words": 2, "max_chars": 13},
 }
 
@@ -110,10 +111,10 @@ def cap_style(look, w, h):
         raise ValueError(f"unknown look {look!r}")
     # measured against the earlier libass burn of 027 (2026-11-28): a 63.5 px em with its baseline 69.5% down puts the
     # words at the same size and place (the glyph band centred about 69% down)
-    em = h * 0.0331
-    baseline = h * 0.695
+    em = h * (0.038 if look == "ricks" else 0.0331)
+    baseline = h * (0.705 if look == "ricks" else 0.695)
     return {"font": f"800 {em:.2f}px Poppins", "x": w / 2, "baseline": baseline, "maxWidth": w - 80,
-            "outline": h * 6 / 1920, "shadow": h * 4 / 1920, "shadowColor": "rgba(0,0,0,0.53)", "fill": "#ffffff", "stroke": "#000000"}
+            "outline": h * (8 if look == "ricks" else 6) / 1920, "shadow": h * 4 / 1920, "shadowColor": "rgba(0,0,0,0.53)", "fill": "#ffffff", "stroke": "#000000"}
 
 
 def cap_json(gs, look, w, h, fps):
@@ -158,9 +159,11 @@ def main():
         return
     timing = json.loads((vdir / "timing.json").read_text(encoding="utf-8"))
     w, h = 1080, 1920  # (the one frame size: engine/src/kit/stage/toy.js)
-    look = look_of(w)
+    config = vdir / "style.json"
+    ricks = config.exists() and json.loads(config.read_text(encoding="utf8")).get("style") == "ricks"
+    look = "ricks" if ricks else look_of(w)
     st = STYLES[look]
-    gs = groups(words, max_words=st["max_words"], max_chars=st["max_chars"])
+    gs = groups(words, max_words=st["max_words"], max_chars=st["max_chars"], min_dur=0.18 if ricks else 0.3)
     (build / "captions.json").write_text(json.dumps(cap_json(gs, look, w, h, timing["fps"]), indent=1), encoding="utf-8", newline=NL)
     print(f"{len(gs)} caption groups ({look} style); wrote out/.build/captions.json (the renderer draws them)")
 

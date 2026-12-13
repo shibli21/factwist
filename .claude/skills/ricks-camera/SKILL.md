@@ -5,7 +5,7 @@ description: "Stage and fly the camera of every Factwist video the way Ricks Cli
 
 # The Ricks Clips camera (the travelling camera)
 
-**Since 2026-12-09 new Factwist videos use the long flight again** (one continuous flight per place, joins only where place or time changes; `CLAUDE.md`, `docs/house-style.md`), not this travelling camera; do not set `camera: 'travel'` unless the user asks for the Ricks style. What still applies to every video: push, don't pan; land on the word; frame for 9:16 and the captions (rules 6 to 9); and the checks below.
+**New projects from 2026-12-13 use the Rick’s Clips style.** Follow `docs/ricks-pipeline.md` for the V4 cast, travel camera, R moods and ElevenLabs settings. Keep the original settings for existing scenes.
 
 Measured frame by frame on the top five Ricks Clips Shorts on 2026-12-06: `research/RicksClips3000/camera-v2.md`, with per-video tables in `rea/cam/`. Earlier numbers are in `camera.md` (2026-11-27). Its feature matching under-counted fast blurred moves, and its rules ("push, don't pan", "no swings") made our camera almost still. The user (2026-12-06): "mine is no way near the camera movement of Ricks ... find out exactly what Ricks does and copy it into my system." It applies to **every new video**, which sets `camera: 'travel'` in `video.js` (the template does).
 

@@ -30,6 +30,7 @@ const SHOES = '#2a2018'; // dark brown, unless a figure is given its own
 const Y = new THREE.Vector3(0, 1, 0);
 const CYL = new THREE.CylinderGeometry(1, 1, 1, 8, 1, true);
 const BALL = new THREE.SphereGeometry(1, 14, 10);
+const ROUND_HAND = new THREE.SphereGeometry(1, 32, 24);
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _d = new THREE.Vector3(), _e = new THREE.Vector3(), _f = new THREE.Vector3();
 // A sleeve, cuff or boot is a closed tube. Its ink line is a second closed tube round it, a line's width wider and
 // longer and seen from inside (setTube). A hull will not do: the tube is stretched along the arm, and a hull grown
@@ -90,7 +91,7 @@ export function stickSkin(opt = {}, style = null) {
     torso: { r: (style?.width ?? 0.39) * d, h: (style ? 0.87 : 0.8) * d, // belly bounds in body space, so arm IK keeps the elbow outside the torso
       profile: BEAN.slice(1, -1).map(([r, y]) => [r * d * 0.9, y * d]) }, // its outline, [depth radius, height] (actions.js lyingPose)
     kneeless: true, legN: NLEG_, // the leg is drawn as core.legArc with this many segments (contact.js tests the same line)
-    handR: PROP.HAND * d,
+    handR: (style ? 0.072 : PROP.HAND) * d,
   };
   const NLEG = NLEG_;
   const arms = {}, legs = {};
@@ -173,9 +174,9 @@ export function stickSkin(opt = {}, style = null) {
     };
     const gloveMat = opt.gloves ? charMat({ color: opt.gloves === true ? '#ffffff' : opt.gloves }) : null;
     for (const s of ['L', 'R']) {
-      const hand = mk(BALL, gloveMat || inkMat);
+      const hand = mk(style ? ROUND_HAND : BALL, gloveMat || inkMat);
       // (in sleeves a hand is a little larger, so it covers the end of the cuff and that end's ink)
-      const hr = (gloveMat ? PROP.GLOVE : opt.sleeves !== false ? 0.078 : PROP.HAND) * d;
+      const hr = (gloveMat ? PROP.GLOVE : opt.sleeves !== false ? 0.078 : style ? 0.072 : PROP.HAND) * d;
       hand.scale.setScalar(hr);
       if (gloveMat) { hand.receiveShadow = true; ink(hand, (lw * 0.8) / hr, 0); }
       const thumb = mk(BALL, gloveMat || inkMat);
@@ -183,6 +184,13 @@ export function stickSkin(opt = {}, style = null) {
       if (gloveMat) ink(thumb, (lw * 0.8) / (hr * 0.5), 0);
       arms[s] = { up: mk(CYL), lo: mk(CYL), elbow: mk(BALL), hand, thumb, hr };
       arms[s].elbow.scale.setScalar(lr);
+      if (style && opt.sleeves === false) {
+        // Smooth the visible bend only. The solver still owns the wrist and shoulder.
+        const curve = new THREE.QuadraticBezierCurve3();
+        const joints = [arms[s].elbow, ...Array.from({length: 12}, () => mk(BALL))];
+        for (const joint of joints) joint.scale.setScalar(lr);
+        arms[s].bend = { curve, joints, links: joints.slice(1).map(() => mk(CYL)) };
+      }
       const footGeo = new THREE.CapsuleGeometry(0.024 * d, 0.13 * d, 8, 16);
       footGeo.rotateX(Math.PI / 2);
       legs[s] = { segs: Array.from({ length: NLEG }, () => mk(CYL)), joints: Array.from({ length: NLEG - 1 }, () => mk(BALL)), foot: mk(footGeo), pts: Array.from({ length: NLEG + 1 }, () => new THREE.Vector3()) };
@@ -247,9 +255,22 @@ export function stickSkin(opt = {}, style = null) {
     }
     for (const s of ['L', 'R']) {
       const A = arms[s];
-      setSeg(A.up, J.S[s], J.E[s], lr);
-      setSeg(A.lo, J.E[s], J.H[s], lr);
-      A.elbow.position.copy(J.E[s]);
+      if (A.bend) {
+        const { curve, joints, links } = A.bend;
+        curve.v0.lerpVectors(J.E[s], J.S[s], 0.72);
+        curve.v1.copy(J.E[s]);
+        curve.v2.lerpVectors(J.E[s], J.H[s], 0.72);
+        setSeg(A.up, J.S[s], curve.v0, lr);
+        setSeg(A.lo, curve.v2, J.H[s], lr);
+        for (let i = 0; i < joints.length; i++) {
+          curve.getPoint(i / links.length, joints[i].position);
+          if (i) setSeg(links[i - 1], joints[i - 1].position, joints[i].position, lr);
+        }
+      } else {
+        setSeg(A.up, J.S[s], J.E[s], lr);
+        setSeg(A.lo, J.E[s], J.H[s], lr);
+        A.elbow.position.copy(J.E[s]);
+      }
       A.hand.position.copy(J.H[s]);
       if (sleeve) {
         const Sv = sleeve[s];

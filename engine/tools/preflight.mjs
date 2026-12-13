@@ -61,7 +61,7 @@ export function preflight(id, { quiet = false, every = 0.1, force = !!process.en
   const out = [];
   let bad = false;
   for (const [tool, args] of [['flightcheck.mjs', []], ['spatialcheck.mjs', ['--every', String(every)]]]) {
-    const r = spawnSync('bun', [path.join('tools', tool), id, ...args], { cwd: ENGINE, encoding: 'utf8', shell: true });
+    const r = spawnSync('bun', [path.join('tools', tool), id, ...args], { cwd: ENGINE, encoding: 'utf8', env: { ...process.env, NODE_PATH: [path.join(ENGINE, 'node_modules'), process.env.NODE_PATH].filter(Boolean).join(path.delimiter) } });
     const text = (r.stdout || '') + (r.stderr || '');
     if (r.status !== 0) bad = true;
     const lines = text.split(/\r?\n/).filter((l) => l.trim() && !l.includes('THREE.WARNING'));

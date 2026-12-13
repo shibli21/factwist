@@ -5,7 +5,7 @@ description: "Make a Factwist video: a vertical one-minute true story in a gloss
 
 # Animated 3D story video
 
-**Since 2026-12-09 the look, camera and voice are the Glossy Toy (Segment Zero) style again**: older moods, one long flight per place, Fenrir narration. `CLAUDE.md` wins over any Ricks wording below; the worked examples of the style are `videos/005-missing-bullet-holes` and `videos/045-tunnel-copied-from-worm`.
+**New projects from 2026-12-13 use the Rick’s Clips style.** Follow `docs/ricks-pipeline.md` for the V4 cast, travel camera, R moods and ElevenLabs settings. Keep the original settings for existing scenes.
 
 This workspace's pipeline replaced this skill's original recipe on 2026-11-23. Do not work from memory of the old version.
 

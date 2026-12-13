@@ -23,7 +23,7 @@ export function buildMain() {
   // the set: paving, a row of shop fronts (facts go on their signs, not on pill labels), dressing in three depths
   g.add(paving(40, 30, '#e3935f', 3));
   ['#ffc531', '#3fb6c9', '#ff6f61', '#8e6be0'].forEach((color, i) => {
-    const f = facade({ color, w: 5, h: 6 + (i % 2) * 1.2, seed: i + 2, sign: i === 1 ? 'THE FACT' : null });
+    const f = facade({ color, w: 5, h: 6 + (i % 2) * 1.2, seed: i + 2, sign: i === 1 ? 'VERNAL BANK' : null });
     f.position.set(-7.5 + i * 5.05, 0, -5.5);
     g.add(f);
   });
@@ -36,12 +36,16 @@ export function buildMain() {
   // the cast: built like Ricks' people (big white head, glossy bean, ink limbs, V4 shoulders and hands), dressed for the story
   const cast = makeCast(g);
   const hero = cast.add('hero', makeRicksActor({ role: 'blue' }), { at: [-2.4, 0, 0.6], yaw: Math.PI / 2 });
-  const doubter = cast.add('doubter', makeRicksActor({ role: 'senior' }), { at: [1.4, 0, 0.2], yaw: -0.6 });
+  const doubter = cast.add('doubter', makeRicksActor({ role: 'senior' }), { at: [1.4, 0, 0.2], yaw: -0.19 });
   // one line per action, timed to a narration word; expressions swap in one frame on the beat
-  hero.at(W.first).face('calm').walkTo([-0.6, 0, 0.6], { yaw: 0.3 });
+  hero.at(W.first).face('calm').walkTo([-0.6, 0, 0.6], { yaw: -0.15 });
+  hero.at(W.first).lookAt([-2.8, 1.3, 6], { dur: 1.75 });
+  hero.at(W.first + 2.1).face('happy').handsOnHips({ dur: 1.45 });
   doubter.at(W.first).face('smug');
   // a gag on the word that earns it (gags.js: purple, red, pale, steam, hatPop, sweat, anger, stars, alert, tremble)
   doubter.at(W.second).face('shock').gag('sweat').gag('alert');
+  doubter.at(W.second + 1.85).face('worried').shrug();
+  doubter.at(W.second + 3.25).face('happy').handsOnHips({ dur: 2.1 });
   hero.at(W.second + 0.3).point(doubter).face('smug');
 
   // dust under every footfall
@@ -55,11 +59,11 @@ export function buildMain() {
     // a low, wide push that swings in with the hero as he walks, landing on him
     { name: 'main: the hero walks in', from: CUT.a, to: CUT.b, in: 'cut', mood: LIGHT, shadow: 16,
       T: [CUT.a, 2.0, CUT.b], pos: [[-4.6, 0.9, 7.6], [-2.6, 1.3, 5.6], [-2.2, 1.4, 5.2]], look: [[-1.6, 1.4, 0.6], [-1.0, 1.15, 0.6], [-0.9, 1.15, 0.6]],
-      fov: [46, 42, 40], focusOn: [-0.9, 1.1, 0.6], K: [50, 60, 70], band: 0.03, pace: 'push' },
+      fov: [46, 36, 30], focusOn: [-0.9, 1.1, 0.6], K: [50, 60, 70], band: 0.03, pace: 'push' },
     // the camera flies on to the doubter (in: 'fly', the same world) and orbits round him as he reacts
     { name: 'main: the doubter is shocked', from: CUT.b, to: CUT.end, in: 'fly', w: 0.35, mood: LIGHT, shadow: 16,
-      T: [CUT.b, W.second + 0.3, 7.0, CUT.end], ...orbit([1.4, 1.2, 0.2], { r: 4.6, y: 1.5, from: 35, to: -15, n: 4 }),
-      fov: [40, 38, 38, 38], focusOn: [1.4, 1.2, 0.2], K: [60, 80, 90, 90], band: 0.03, pace: 'push' },
+      T: [CUT.b, W.second + 0.3, 7.0, CUT.end], ...orbit([1.4, 1.2, 0.2], { r: 4.23, y: 1.43, from: 23, to: -19, n: 4 }),
+      fov: [42, 39, 37, 35], focusOn: [1.4, 1.2, 0.2], K: [60, 80, 90, 90], band: 0.03, pace: 'push' },
   ];
   // A looping video (timing.json "loop": true; optional) ends on frame 0's picture: the opening place adds
   //   loopBack(shots[0], CUT.back, timing.frames / timing.fps)      (import { loopBack } from '@kit/stage/flight.js')

@@ -4,14 +4,9 @@
     python engine/tools/narrate.py 016-next-video --preset achird    (the backup style)
     python engine/tools/narrate.py 008-rat-tails --version v2        (voiceover.v2.txt -> audio/voiceover.v2.wav)
 
-Voices are presets in engine/tools/voices.json. The default, "el_bright", is the ElevenLabs designed
-voice "Factwist Storyteller Bright" (user's choice, 2026-12-03): ONE request through the `elevenlabs`
-CLI (it reads ELEVENLABS_API_KEY), then every pause is cut to 0.06 s (tools/tighten.py) and a take
-faster than max_wpm is slowed. The earlier default, "fenrir", is Gemini voice Fenrir with a delivery
-instruction, raised a semitone. A gemini preset makes ONE request: the direction, a blank line, then
-the script. Gemini also speaks the direction, so the take is cut where the script's first words begin;
-then the pitch is raised (formant kept) and the pauses are cut. The "alex" preset asks ElevenLabs for
-the house pace with voice_settings.speed.
+New Rick's projects select ElevenLabs Bright through style.json and retain up to 0.30 s
+between phrases. An explicit --preset wins. Existing raw takes keep their saved settings.
+Projects without style.json use the fallback preset in voices.json.
 
 Reads   videos/<name>/voiceover.txt   (the approved script, exact words only)
 Writes  audio/voiceover.raw.wav       the voice as generated (one request; skipped if the file exists)
@@ -184,10 +179,39 @@ def finish_gemini(raw, final, script_text, p, work, start=None):
           f"{sum(g > 0.15 for g in before)} -> {sum(g > 0.15 for g in after)}")
 
 
+def project_preset(vdir, override=None):
+    config = vdir / "style.json"
+    style = json.loads(config.read_text(encoding="utf-8")) if config.exists() else {}
+    return load_preset(override or style.get("narration"))
+
+
+def check_elevenlabs(preset, text):
+    """Read-only checks for a new Bright take. Cached takes bypass the CLI entirely."""
+    def read(*args):
+        result = subprocess.run(["elevenlabs", *args, "--format", "json"],
+                                capture_output=True, encoding="utf-8")
+        if result.returncode:
+            sys.exit("ElevenLabs account check failed. Check the CLI sign-in and connection.")
+        return json.loads(result.stdout)
+
+    account = read("user", "subscription", "get")
+    remaining = account["character_limit"] - account["character_count"]
+    if remaining < len(text) and account.get("tier") == "free" and not account.get("can_extend_character_limit"):
+        sys.exit(f"ElevenLabs has {remaining} credits left for {len(text)} characters. No audio requested.")
+    page = read("voices", "search", "--page-size", "100")
+    voices = page["voices"]
+    if page.get("has_more"):
+        return  # The selected voice could be on a later page.
+    if not any(v["voice_id"] == preset["voice"] for v in voices):
+        if any(v["voice_id"] == load_preset("el_bright2")[1]["voice"] for v in voices):
+            sys.exit("Bright is missing on this account. Select the Bright account or specify --preset el_bright2.")
+        sys.exit("The project voice is unavailable on this account. Check the ElevenLabs sign-in.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
-    ap.add_argument("--preset", help="voice preset in tools/voices.json (default: its 'default')")
+    ap.add_argument("--preset", help="voice preset in tools/voices.json (default: project style, then voices.json)")
     ap.add_argument("--version", help="work on voiceover.<version>.txt and write .<version> files; timing.json untouched")
     ap.add_argument("--speed", type=float, help="ElevenLabs voice_settings.speed (0.7-1.2); overrides the preset")
     ap.add_argument("--wpm", type=float, default=185, help="speed up only a take slower than this; 0 never speeds up")
@@ -197,9 +221,7 @@ def main():
     ap.add_argument("--start", type=float, help="cut the raw take here (seconds) instead of finding the script's first words")
     a = ap.parse_args()
     vdir = ROOT / "videos" / a.video
-    style_file = vdir / "style.json"
-    style = json.loads(style_file.read_text(encoding="utf-8")) if style_file.exists() else {}
-    name, p = load_preset(a.preset or style.get("narration"))
+    name, p = project_preset(vdir, a.preset)
     sfx = f".{a.version}" if a.version else ""
     text = vdir / f"voiceover{sfx}.txt"
     if not text.exists():
@@ -220,6 +242,8 @@ def main():
             # a take from before presets (001 to 015) or the user's own recording: use it as it is
             name, p = "as recorded", {"provider": "as-recorded"}
     elif p["provider"] == "elevenlabs":
+        if name == "el_bright_breath" and (vdir / "style.json").exists():
+            check_elevenlabs(p, script_text)
         raw_mp3 = audio / f"voiceover{sfx}.raw.mp3"
         speed = a.speed or p.get("speed")  # (eleven_v3 takes no speed: leave it out unless the preset or --speed sets one)
         subprocess.run(["elevenlabs", "text-to-speech", "convert", "--voice-id", p["voice"], "--text", script_text,

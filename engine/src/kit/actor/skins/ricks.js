@@ -22,7 +22,7 @@ function portrait(role,expression){
 }
 function drawPortrait(c,role,expression){
  const senior=role==='senior',brown=role==='teal',blue=role==='blue',black=role==='black'
- c.scale(896/300,824/276)
+ c.setTransform(896/300,0,0,824/276,0,0)
  const {path,dot,rect,grad}=artwork(c)
  c.fillStyle=senior?'#fff6e5':brown?'#fff2dc':'#fffefe';c.fillRect(0,0,300,276)
  let fringe
