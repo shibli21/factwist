@@ -1,0 +1,50 @@
+  0.00 s   -13.9 dB  bgm-investigations.mp3  Investigations, Kevin MacLeod, CC BY 4.0; level follows the listed points
+  0.00 s   -25.0 dB  engine.wav  
+  1.49 s   -11.6 dB  cloth2.ogg  beaver ducks
+  2.10 s   -16.9 dB  impactWood_light_002.ogg  feet hit box
+  3.10 s   -14.9 dB  creak1.ogg  suitcase hinge
+  3.86 s   -17.0 dB  impactWood_medium_000.ogg  lid
+  4.07 s   -14.6 dB  clothBelt.ogg  pack
+  4.29 s   -18.7 dB  metalLatch.ogg  snap
+  5.29 s   -14.2 dB  slipstream.wav  ramp
+  5.33 s   -22.4 dB  wind.wav  
+  6.66 s    -2.8 dB  cloth4.ogg  canvas opens
+  6.94 s   -11.2 dB  air-brake.wav  canopy takes load
+  8.83 s   -20.3 dB  birds-isaiah658_0.ogg  
+  8.83 s   -15.1 dB  loop_water_01.ogg  
+  9.68 s   -15.0 dB  steam.wav  steam
+ 11.63 s    -9.0 dB  gnaw.wav  willow crunch
+ 12.54 s   -10.8 dB  splash_04.ogg  yard flooding
+ 13.97 s   -27.0 dB  engine.wav  
+ 14.27 s   -20.3 dB  birds-isaiah658_0.ogg  
+ 18.20 s   -21.2 dB  brake.wav  brake
+ 19.57 s   -14.9 dB  impactWood_light_003.ogg  road ends
+ 20.97 s    -8.0 dB  Trot.ogg  
+ 24.27 s    -7.0 dB  snort.wav  horse
+ 25.75 s   -19.2 dB  dizzy.wav  stars
+ 31.23 s    -3.9 dB  dropLeather.ogg  surplus pack
+ 31.90 s   -10.7 dB  impactWood_medium_002.ogg  stamp
+ 34.56 s   -15.2 dB  bubble.wav  thought bubble
+ 34.92 s    -6.7 dB  metalClick.ogg  locked
+ 40.54 s    -9.0 dB  gnaw.wav  willow crunch
+ 42.47 s   -22.4 dB  wind.wav  
+ 42.58 s    -9.0 dB  gnaw.wav  willow crunch
+ 43.64 s   -17.2 dB  oops.wav  imagined escape
+ 44.43 s   -20.3 dB  birds-isaiah658_0.ogg  
+ 46.81 s   -11.2 dB  creak2.ogg  hinge
+ 47.82 s   -11.8 dB  impactWood_medium_003.ogg  lid closes
+ 47.97 s   -22.4 dB  wind.wav  
+ 49.17 s    -7.8 dB  clothBelt2.ogg  tension
+ 50.08 s    -9.0 dB  creak3.ogg  loaded wood
+ 53.33 s    -7.0 dB  air-brake.wav  earth
+ 53.33 s   -20.3 dB  birds-isaiah658_0.ogg  
+ 53.33 s   -11.8 dB  impactWood_heavy_002.ogg  touchdown
+ 53.87 s    -3.1 dB  cloth3.ogg  silk settles
+ 54.35 s   -10.5 dB  beltHandle1.ogg  slack
+ 55.39 s    -4.7 dB  metalClick.ogg  release
+ 55.91 s    -9.9 dB  impactWood_light_001.ogg  lid hits grass
+ 56.43 s   -33.0 dB  engine.wav  
+ 59.57 s   -20.3 dB  birds-isaiah658_0.ogg  
+ 64.36 s   -12.8 dB  cloth1.ogg  hop
+ 65.53 s   -10.6 dB  impactWood_light_004.ogg  back in the box
+ 65.88 s   -20.2 dB  blink.wav  blink

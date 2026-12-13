@@ -144,6 +144,28 @@ def look_of(w):
     return "toy"  # the one look
 
 
+def timed_lines(path, words, fps, frames):
+    """An optional line per SRT cue, with | separating the in-picture groups."""
+    groups_out, cues, i = [], [], 0
+    for line in path.read_text(encoding="utf8").splitlines():
+        if not line.strip():
+            continue
+        first = i
+        for phrase in line.split("|"):
+            tokens = phrase.split()
+            g = words[i:i + len(tokens)]
+            if not tokens or [w[0] for w in g] != tokens:
+                raise ValueError(f"{path}: mismatch at word {i + 1} ({phrase})")
+            groups_out.append(g)
+            i += len(g)
+        end = min(words[i-1][2] + .16, words[i][1] if i < len(words) else frames / fps)
+        text = " ".join(w[0] for w in words[first:i])
+        cues.append(f"{len(cues)+1}\n{ts_srt(words[first][1])} --> {ts_srt(end)}\n{text}\n")
+    if i != len(words):
+        raise ValueError(f"{path}: expected {len(words)} words, got {i}")
+    return groups_out, "\n".join(cues)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
@@ -153,7 +175,13 @@ def main():
     out, build = vdir / "out", vdir / "out/.build"
     build.mkdir(parents=True, exist_ok=True)
     words = aligned_words(vdir)
-    (out / "captions.en.srt").write_text(srt_text(words), encoding="utf-8", newline=NL)
+    manual = vdir / "caption-lines.txt"
+    if manual.exists():
+        timing = json.loads((vdir / "timing.json").read_text(encoding="utf8"))
+        gs, srt = timed_lines(manual, words, timing["fps"], timing["frames"])
+    else:
+        srt = srt_text(words)
+    (out / "captions.en.srt").write_text(srt, encoding="utf-8", newline=NL)
     print(f"{len(words)} words; wrote out/captions.en.srt")
     if a.srt_only:
         return
@@ -163,8 +191,15 @@ def main():
     ricks = config.exists() and json.loads(config.read_text(encoding="utf8")).get("style") == "ricks"
     look = "ricks" if ricks else look_of(w)
     st = STYLES[look]
-    gs = groups(words, max_words=st["max_words"], max_chars=st["max_chars"], min_dur=0.18 if ricks else 0.3)
-    (build / "captions.json").write_text(json.dumps(cap_json(gs, look, w, h, timing["fps"]), indent=1), encoding="utf-8", newline=NL)
+    if not manual.exists():
+        gs = groups(words, max_words=st["max_words"], max_chars=st["max_chars"], min_dur=0.18 if ricks else 0.3)
+    data = cap_json(gs, look, w, h, timing["fps"])
+    if manual.exists():
+        fps = timing["fps"]
+        for i, cap in enumerate(data["caps"]):
+            cap["s"] = round(gs[i][0][1] * fps) / fps
+            cap["e"] = round(gs[i+1][0][1] * fps) / fps if i+1 < len(gs) else timing["frames"] / fps
+    (build / "captions.json").write_text(json.dumps(data, indent=1), encoding="utf-8", newline=NL)
     print(f"{len(gs)} caption groups ({look} style); wrote out/.build/captions.json (the renderer draws them)")
 
 

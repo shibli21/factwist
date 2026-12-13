@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factwist · 104 · Edit review</title>
+<style>
+*{box-sizing:border-box}body{background:#111923;color:#f9f6ea;font:16px/1.5 system-ui;margin:auto;padding:22px;max-width:1400px}h1{font-size:clamp(24px,3vw,45px);line-height:1.12;margin:6px 0 20px}h2{font-size:20px}strong,small,a{color:#ffc85d}main{display:grid;grid-template-columns:1.28fr 1fr;gap:24px}section{min-width:0}.compare,.aud{display:flex;gap:16px}figure{margin:0;flex:1;min-width:0}video{width:100%;max-height:66vh;background:#080b0f;display:block;border-radius:8px}button{color:inherit;background:#283546;border:0;padding:10px 14px;border-radius:6px;cursor:pointer;font:inherit}button:hover,button.on{background:#ffd473;color:#122031}#shots{overflow:auto;max-height:80vh;scrollbar-width:thin}#shots button{text-align:left;display:block;width:100%;margin-bottom:6px}b{font-size:15px}span{font-size:14px;display:block;opacity:.88}audio{max-width:100%;height:36px}input{width:100%;accent-color:#ffc85d}p{max-width:90ch}.tools{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}figcaption{padding-bottom:7px}footer{margin:26px 0;color:#cad6e2}@media(max-width:850px){main{display:block}#shots{max-height:42vh;margin-top:20px}.aud{display:block}body{padding:12px}.compare{gap:6px}}
+</style>
+<small>FACTWIST &nbsp; / &nbsp; SHORT 104 &nbsp; / &nbsp; 30 SHOTS</small>
+<h1>Why Idaho Dropped Beavers From Planes</h1>
+<main>
+<section>
+<div class="compare">
+<figure><figcaption>Original</figcaption><video playsinline muted src="original.mp4"></video></figure>
+<figure><figcaption><strong>Revised · Liam</strong></figcaption><video playsinline src="../out/final.mp4"></video></figure>
+</div>
+<input aria-label="Video position" type="range" id="scrub" step=".033333" min="0" max="62.966" value="0">
+<div class="tools"><button id="play">Play both</button><button id="swap">Hear original</button><button id="loop">Loop shot</button><output id="time">0.00 s</output></div>
+</section>
+<section id="shots" aria-label="Scene notes"></section></main>
+<h2>Opening auditions</h2>
+<div class="aud">
+<figure><figcaption>A · Liam · Brisk and dry</figcaption><audio controls src="options/A-Liam.mp3"></audio></figure>
+<figure><figcaption>B · Alex · Punchier stresses</figcaption><audio controls src="options/B-Alex.mp3"></audio></figure>
+<figure><figcaption>C · Valf · Exaggerated reactions</figcaption><audio controls src="options/C-Valf.mp3"></audio></figure>
+</div>
+<footer><h2>Reference notes</h2>
+<p><a href="https://www.youtube.com/shorts/7xS87iActkU">Why Perfect Railroads Don't Work</a> opens on a strange physical decision, then gives the boss a full facial reaction around 14 seconds. Watch the homeowner and the horse react in separate beats here.</p>
+<p><a href="https://www.youtube.com/shorts/Mz72MuPgnGY">Why Sailors Carried Storm Oil</a> moves from a cold sea to a warm galley, then demonstrates the idea with soup around 45–53 seconds. Our equivalent is the wicker test in a warm workshop and the cut to open sky.</p>
+<p><a href="https://www.youtube.com/shorts/VS1Z_Q-Klt8">The Ancient Jar That Warned an Empire</a> follows a pendulum, a rod and a ball around 48–58 seconds. Our camera follows the same parcel from parachute tension to touchdown, slack and release.</p>
+<p>The animation simplifies the rope geometry. The willow escape is a hypothetical risk. The field drops used pairs of beavers. The Short follows one so viewers can see his reaction. The voices are ElevenLabs performances.</p>
+</footer>
+<script>
+const rows=[
+[0,"Cargo door","The beaver floated above the box. He now balances on the rim as Elmo reaches in. The cargo stencil places us in Idaho."],
+[3.52,"Parachute pack","The lid, canvas and buckle each get a separate sound. A short dissolve replaces the abrupt angle change."],
+[5.06,"Overboard","Pull back as the crate drops past the ramp. Air rush replaces the stock transition swish."],
+[6.62,"Safer?","The canopy now inflates with a low thump. Leave room around its rim so the silhouette reads."],
+[8.86,"Flooded yard","The homeowner turns red and vents steam. The water rises with the explanation of the dam."],
+[11.1,"The culprit","The beaver works on a stick. Chips, gnawing and splashes tie his teeth to the flood."],
+[13.48,"The move","Replace the empty mountain pan with a ranger truck carrying its passenger into the backcountry."],
+[16.74,"One tiny problem","Follow the truck toward the obstacle. A brake squeal sets up the reveal."],
+[18.32,"Road ends","Keep the large physical sign. Let the camera settle on the words before the cut."],
+[19.34,"Pack horse","A real trot recording replaces the repeated human footsteps. The rider bounces in the saddle."],
+[22.62,"The horse hated it","Nostril puffs and a short snort give the horse a reaction of its own."],
+[23.64,"The beaver hated it","Spinning stars, a wobble and a short rising tone answer the horse."],
+[24.72,"The cost","Let the pair recede. Drop the gag sounds and pull down the score on the loss line."],
+[26.56,"Meet Heter","A nod and grin replace the fixed pose. Warm lights separate the workshop from the trail."],
+[28.3,"Surplus","A pack lands and the stamp hits. The equipment now carries the information."],
+[31.58,"Who opens it?","Show the locked box above Heter as he thinks. A click and his shrug make the problem visible."],
+[34.84,"Willow","A short dissolve takes us to the woven basket. Keep the weave and teeth visible together."],
+[37.1,"Chew through","Dry, irregular bites replace footsteps. Hold on the flying chips."],
+[38.96,"Realization","Keep the pale reaction. Let the visual idea arrive before the next sound."],
+[39.87,"Imagined test","A dissolve takes us into the sky. Reduce the flash and give the canopy time to read."],
+[40.85,"Too soon","A falling whistle follows the imagined escape. The willow design was rejected over this risk."],
+[41.9,"Suitcase","The real design appears in daylight. Match the hinge creak and lid knock to the moving halves."],
+[45.02,"Descent","Start one connected camera move on the whole rig. The meadow rises into view below it."],
+[46.2,"Tension","Move down the suspension lines toward the gold bindings. A creak emphasizes the load."],
+[48.9,"Touchdown","Track into ground contact. A wood strike, a low thump and dust mark the instant the ground takes the weight."],
+[50.54,"Release","The canopy folds behind the box. Watch the gold ropes bow out before the lid swings open."],
+[52.58,"The field drop","Widen to the other parachutes. Raise the plucked score and leave the numbers to the voice."],
+[56.38,"Test pilot","Move in on the goggles and face. Geronimo's name is now stenciled on his box."],
+[57.94,"The crew returns","Keep handler, open box and beaver together. The handler considers what will happen next."],
+[60.38,"Back in the box","A short leap, cloth rustle, wooden landing and blink finish the joke. No outro."]
+];
+const [old,now]=document.querySelectorAll('video'), $=id=>document.getElementById(id);
+let n=0,repeat=false;
+function seek(t){now.currentTime=old.currentTime=t}
+function pause(){old.pause();now.pause();$('play').textContent='Play both'}
+function play(){document.querySelectorAll('audio').forEach(a=>a.pause());if(now.ended)seek(0);old.play();now.play();$('play').textContent='Pause'}
+rows.forEach(([t,title,desc],i)=>{let b=document.createElement('button');b.innerHTML='<b>'+String(i+1).padStart(2,'0')+' · '+t.toFixed(2)+' s &nbsp; '+title+'</b><span>'+desc+'</span>';b.onclick=()=>{n=i;seek(t);play()};$('shots').append(b)});
+$('scrub').oninput=e=>seek(+e.target.value);
+$('play').onclick=()=>now.paused?play():pause();
+$('swap').onclick=()=>{old.muted=!old.muted;now.muted=!old.muted;$('swap').textContent=old.muted?'Hear original':'Hear revision'};
+$('loop').onclick=()=>{repeat=!repeat;$('loop').classList.toggle('on',repeat)};
+document.querySelectorAll('audio').forEach(a=>a.onplay=()=>{pause();document.querySelectorAll('audio').forEach(o=>{if(o!==a)o.pause()})});
+now.onended=()=>{if(repeat){seek(rows[n][0]);play()}else pause()};
+function tick(){let t=now.currentTime;if(repeat&&!now.paused&&(t>=(rows[n+1]?.[0]??62.96)||t<rows[n][0]-.05)){seek(rows[n][0]);t=rows[n][0]}
+if(!repeat)n=Math.max(0,rows.findLastIndex(r=>r[0]<=t+.001));
+if(!now.paused&&Math.abs(old.currentTime-t)>.13&&!old.seeking)old.currentTime=t;
+$('time').textContent=t.toFixed(2)+' s';$('scrub').value=t;
+Array.from($('shots').children).forEach((b,i)=>b.classList.toggle('on',i===n));requestAnimationFrame(tick)}
+tick()
+</script></html>

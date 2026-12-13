@@ -1,0 +1,14 @@
+{
+  "name": "alex_story",
+  "preset": {
+    "role": "Factwist default from 2026-12-14. Alex, audition B from video 104.",
+    "provider": "elevenlabs",
+    "model": "eleven_multilingual_v2",
+    "voice": "yl2ZDV1MzN4HbQJbMihG",
+    "speed": 1.12,
+    "stability": 0.32,
+    "rate_multiplier": 1.1,
+    "tempo": 0.845,
+    "rms": 0.084
+  }
+}

@@ -39,7 +39,7 @@ copy the Painted Cel place files of 001 to 015 from git history, never set `look
 ## Already done before you start
 
 - The script is locked: `voiceover.txt`. Never change a word.
-- The narration is made in the locked channel voice (ElevenLabs Bright since 2026-12-03; Fenrir before): `audio/voiceover.raw.wav` (never delete it), `audio/voiceover.wav`,
+- The narration is made in the locked channel voice (ElevenLabs Alex via `alex_story` since 2026-12-14): `audio/voiceover.raw.wav` (never delete it), `audio/voiceover.wav`,
   `sentence_times.json` (every word's time), and `fps` and `frames` in `timing.json`.
 - **Never run anything that makes a narration request.** `narrate.py` makes none while the raw take exists, but there
   is no reason to run it at all.

@@ -4,8 +4,8 @@
     python engine/tools/narrate.py 016-next-video --preset achird    (the backup style)
     python engine/tools/narrate.py 008-rat-tails --version v2        (voiceover.v2.txt -> audio/voiceover.v2.wav)
 
-New Rick's projects select ElevenLabs Bright through style.json and retain up to 0.30 s
-between phrases. An explicit --preset wins. Existing raw takes keep their saved settings.
+New projects select ElevenLabs Alex with the channel's audition B settings.
+An explicit --preset wins. Existing raw takes keep their saved settings.
 Projects without style.json use the fallback preset in voices.json.
 
 Reads   videos/<name>/voiceover.txt   (the approved script, exact words only)
@@ -186,7 +186,7 @@ def project_preset(vdir, override=None):
 
 
 def check_elevenlabs(preset, text):
-    """Read-only checks for a new Bright take. Cached takes bypass the CLI entirely."""
+    """Read-only checks for a new take. Cached takes bypass the CLI entirely."""
     def read(*args):
         result = subprocess.run(["elevenlabs", *args, "--format", "json"],
                                 capture_output=True, encoding="utf-8")
@@ -203,7 +203,7 @@ def check_elevenlabs(preset, text):
     if page.get("has_more"):
         return  # The selected voice could be on a later page.
     if not any(v["voice_id"] == preset["voice"] for v in voices):
-        if any(v["voice_id"] == load_preset("el_bright2")[1]["voice"] for v in voices):
+        if preset["voice"] == load_preset("el_bright_breath")[1]["voice"] and any(v["voice_id"] == load_preset("el_bright2")[1]["voice"] for v in voices):
             sys.exit("Bright is missing on this account. Select the Bright account or specify --preset el_bright2.")
         sys.exit("The project voice is unavailable on this account. Check the ElevenLabs sign-in.")
 
@@ -242,7 +242,7 @@ def main():
             # a take from before presets (001 to 015) or the user's own recording: use it as it is
             name, p = "as recorded", {"provider": "as-recorded"}
     elif p["provider"] == "elevenlabs":
-        if name == "el_bright_breath" and (vdir / "style.json").exists():
+        if name == "alex_story" or (name == "el_bright_breath" and (vdir / "style.json").exists()):
             check_elevenlabs(p, script_text)
         raw_mp3 = audio / f"voiceover{sfx}.raw.mp3"
         speed = a.speed or p.get("speed")  # (eleven_v3 takes no speed: leave it out unless the preset or --speed sets one)
@@ -268,6 +268,13 @@ def main():
 
     if p["provider"] == "gemini":
         finish_gemini(raw, final, script_text, p, audio, a.start)
+    elif p.get("rate_multiplier"):
+        import soundfile as sf
+        rate = round(sf.info(raw).samplerate * p["rate_multiplier"])
+        ffmpeg("-i", raw, "-af", f"asetrate={rate},aresample=48000,atempo={p['tempo']}", "-ac", "1", final)
+        x, sr = sf.read(final)
+        x *= min(p["rms"] / max(1e-9, x.std()), .95 / max(1e-9, abs(x).max()))
+        sf.write(final, x, sr, subtype="PCM_16")
     elif p.get("tighten"):  # an ElevenLabs take in the channel's pacing: every pause cut, as finish_gemini does
         import soundfile as sf
         from tighten import tighten

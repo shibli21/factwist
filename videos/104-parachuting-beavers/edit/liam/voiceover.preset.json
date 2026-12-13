@@ -1,0 +1,17 @@
+{
+  "name": "liam_story",
+  "preset": {
+    "role": "Liam, energetic short-form narration with sentence breaths",
+    "provider": "elevenlabs",
+    "model": "eleven_multilingual_v2",
+    "voice": "TX3LPaxmHKxFdv7VOQHJ",
+    "speed": 1.1,
+    "stability": 0.37,
+    "max_wpm": 222,
+    "tighten": {
+      "keep": 0.25,
+      "db": -42,
+      "edge": 0.02
+    }
+  }
+}

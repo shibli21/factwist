@@ -1,9 +1,9 @@
 {
-  "_about": "Narration voice presets for engine/tools/narrate.py. 'default' is used unless --preset is given. Chosen by the user on 2026-11-26 after comparing takes of 008's script with six Ricks Clips Shorts (median pitch 185 to 207 Hz, pitch spread 149 to 170 Hz, 203 to 230 wpm). A gemini preset sends `direction`, a blank line and the script in one request; the model also speaks the direction, so the take is cut where the script's first words begin, raised by `pitch` (formant kept), and every pause is cut to `tighten.keep` seconds. Gemini output is not byte-for-byte repeatable: keep audio/voiceover.raw.wav, and narrate.py rebuilds the same voiceover.wav from it with no request.",
-  "default": "fenrir",
+  "_about": "Narration voice presets for engine/tools/narrate.py. 'default' is used unless --preset is given. Alex Story selected on 2026-12-14. Original Gemini direction chosen by the user on 2026-11-26 after comparing takes of 008's script with six Ricks Clips Shorts (median pitch 185 to 207 Hz, pitch spread 149 to 170 Hz, 203 to 230 wpm). A gemini preset sends `direction`, a blank line and the script in one request; the model also speaks the direction, so the take is cut where the script's first words begin, raised by `pitch` (formant kept), and every pause is cut to `tighten.keep` seconds. Gemini output is not byte-for-byte repeatable: keep audio/voiceover.raw.wav, and narrate.py rebuilds the same voiceover.wav from it with no request.",
+  "default": "alex_story",
   "presets": {
     "fenrir": {
-      "role": "the channel voice again since 2026-12-09 (the user went back to the old style and voice); it was the default 2026-11-26 to 2026-12-03 and made 001 to 042",
+      "role": "previous channel voice from 2026-12-09 to 2026-12-13 (the user went back to the old style and voice); it was the default 2026-11-26 to 2026-12-03 and made 001 to 042",
       "provider": "gemini",
       "model": "gemini-3.8-flash-tts",
       "voice": "Fenrir",
@@ -32,6 +32,27 @@
         "edge": 0.02
       },
       "measured": "008 v2: 183 Hz median, 147 Hz spread, 223 wpm, 60.4 s for 224 words"
+    },
+    "alex_story": {
+      "role": "Factwist default from 2026-12-14. Alex, audition B from video 104.",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "yl2ZDV1MzN4HbQJbMihG",
+      "speed": 1.12,
+      "stability": 0.32,
+      "rate_multiplier": 1.1,
+      "tempo": 0.845,
+      "rms": 0.084
+    },
+    "liam_story": {
+      "role": "Liam, energetic short-form narration with sentence breaths",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "TX3LPaxmHKxFdv7VOQHJ",
+      "speed": 1.1,
+      "stability": 0.37,
+      "max_wpm": 222,
+      "tighten": {"keep": 0.25, "db": -42, "edge": 0.02}
     },
     "alex": {
       "role": "earlier channel voice (2026-11-24 to 2026-11-26); ElevenLabs, paid credits",
