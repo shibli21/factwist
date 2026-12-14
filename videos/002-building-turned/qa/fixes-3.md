@@ -1,2 +1,0 @@
-Round 3 review: handled by the coordinator's decision (fixes-3 and the round 4 batch below).
-Coordinator pass: removed every CUT key inside a place (s3b, s5b, s6b, s6c, s9b, s9c). Boardroom, office s6 and street s9 are each ONE push flight. To make the lines work: the plate and its manager moved to x 0.32 beside the architect and model (x -0.3); the office windows moved to x -1.0 and 1.3, the ledge cup to x -0.7 behind the desk, the calendar to x 0.15 and the clock above it; the manager stands to the side of the ledge cup, three-quarter to the lens.

@@ -1,4 +1,0 @@
-  0.00 s   -15.0 dB  bgm-decisions.mp3  music bed, CC BY 4.0 Kevin MacLeod; level follows the listed points
-  0.00 s   -24.0 dB  birds-isaiah658_0.ogg  outdoor birds
-  3.91 s   -15.0 dB  swish-9.wav  whip pan
-  4.20 s   -13.0 dB  back_002.ogg  surprise

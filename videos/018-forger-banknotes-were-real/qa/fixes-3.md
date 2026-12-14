@@ -1,1 +1,0 @@
-r3 (last review): no fixes applied, 0 high left; the 7 medium and 2 low are the ones skipped above (stack behind Reis, guard/tram/plaque off the push line, narration Rice, x-ray scan bars, REAL INK pill is on its word)
