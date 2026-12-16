@@ -1,0 +1,126 @@
+{
+  "id": "111-straw-men-arrows",
+  "fps": 30,
+  "frames": 1864,
+  "blendedFrames": 91,
+  "firstClearFrames": [
+    103,
+    254,
+    489,
+    676,
+    773,
+    822,
+    892,
+    1038,
+    1131,
+    1192,
+    1255,
+    1304,
+    1384,
+    1502,
+    1566,
+    1629,
+    1709,
+    1779
+  ],
+  "pairs": 1936,
+  "stationaryPositionPairs": 0,
+  "minDistance": 0.0011338350419234533,
+  "shots": [
+    {
+      "name": "over the lip",
+      "pairs": 102,
+      "still": 0
+    },
+    {
+      "name": "Yongqiu under siege",
+      "pairs": 155,
+      "still": 0
+    },
+    {
+      "name": "old friend",
+      "pairs": 239,
+      "still": 0
+    },
+    {
+      "name": "county seal",
+      "pairs": 191,
+      "still": 0
+    },
+    {
+      "name": "twine and silk",
+      "pairs": 101,
+      "still": 0
+    },
+    {
+      "name": "the first descent",
+      "pairs": 54,
+      "still": 0
+    },
+    {
+      "name": "alarm",
+      "pairs": 74,
+      "still": 0
+    },
+    {
+      "name": "a wall of black",
+      "pairs": 150,
+      "still": 0
+    },
+    {
+      "name": "the haul",
+      "pairs": 97,
+      "still": 0
+    },
+    {
+      "name": "tally",
+      "pairs": 65,
+      "still": 0
+    },
+    {
+      "name": "paid in full",
+      "pairs": 67,
+      "still": 0
+    },
+    {
+      "name": "theirs",
+      "pairs": 53,
+      "still": 0
+    },
+    {
+      "name": "same ropes",
+      "pairs": 84,
+      "still": 0
+    },
+    {
+      "name": "not this again",
+      "pairs": 122,
+      "still": 0
+    },
+    {
+      "name": "boots",
+      "pairs": 68,
+      "still": 0
+    },
+    {
+      "name": "five hundred",
+      "pairs": 67,
+      "still": 0
+    },
+    {
+      "name": "rout",
+      "pairs": 84,
+      "still": 0
+    },
+    {
+      "name": "lesson one",
+      "pairs": 74,
+      "still": 0
+    },
+    {
+      "name": "untouched",
+      "pairs": 89,
+      "still": 0
+    }
+  ]
+}

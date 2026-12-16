@@ -1,0 +1,2 @@
+id,seconds,usable_pct,p10,median,p90,quiet_pct,glide_pct,brisk_pct,longest_quiet,longest_glide,longest_brisk,stops,rushes
+t62JpTmUGNs,61.7,86.2703,0.0183,0.093,0.8668,11.1529,67.5439,21.3033,1.0667,3.0667,1.4667,23.00-24.07 29.60-30.00 35.73-36.00 36.07-36.60 51.80-52.13 52.33-53.00,2.60-4.07 4.73-5.80

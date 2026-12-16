@@ -1,0 +1,37 @@
+{
+  "fps": 30,
+  "frames": 1623,
+  "tail": 0.3,
+  "W": {
+    "boot": 0.32,
+    "second": 4.18,
+    "weight": 7.5,
+    "first": 11.36,
+    "steps": 15.48,
+    "push": 18.18,
+    "blue": 23.05,
+    "pass": 27.72,
+    "wire": 32.5,
+    "fruit": 36.46,
+    "lead": 40.02,
+    "signal": 42.02,
+    "hang": 42.7,
+    "count": 45.12,
+    "horse": 47,
+    "boy": 49.9,
+    "jockey": 50.55,
+    "owner": 51.21,
+    "jim": 53.75
+  },
+  "CUT": {
+    "hook": 0,
+    "card": 4.65,
+    "race": 8.04,
+    "test": 13.19,
+    "retry": 19.98,
+    "trace": 30.86,
+    "plan": 40.57,
+    "verdict": 49.02,
+    "end": 54.1
+  }
+}

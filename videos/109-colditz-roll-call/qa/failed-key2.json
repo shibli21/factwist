@@ -1,0 +1,17 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-12-14T19:25:55.899Z",
+  "request_id": "436c175e-3d2d-4743-867f-e5d4d23a72e2",
+  "text_sha256": "fbcd7611120253543d5587089999fcf139eb2b91c467fd8c2cce9506aa669f27",
+  "status": "failed_or_unknown",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY_2",
+      "fp": "93d84cededee",
+      "status": 401
+    }
+  ],
+  "error": "Provider HTTP 401 (GEMINI_API_KEY_2): API key not valid. Please pass a valid API key."
+}

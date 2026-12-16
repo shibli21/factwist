@@ -1,0 +1,14 @@
+# Colditz shortlist · 15 December 2026
+
+Scores out of two each in order of surprise, stakes, single-image proof, freshness and evidence.
+
+- **Giebel and Drijber, 9/10 (2,2,2,1,2).** Two officers need time to get away, a count should expose their absence, but two plaster heads explain why the count looks right and both men reach England. Clear stakes and a visual joke with a documented outcome. Familiar prison decoys limit freshness. See script for four linked accounts and date conflict.
+- **[Douglas Bader](https://www.rafmuseum.org.uk/our-collection/supporting-research/online-exhibitions/prisoner-of-war/), 7/10 (2,2,1,0,2).** A captured pilot needs a replacement leg, a German offer suggests safe delivery, but a parachute arrives during a raid and his hospital escape ends in recapture. Famous subject and one frame cannot establish the timing or cause. Avoid implying the delivery enabled his escape.
+- **[Frank and May Watson](https://www.ox.ac.uk/news/2025-08-15-unseen-wwii-letters-and-diaries-released-vj-days-80th-anniversary), 6/10 (1,2,0,2,1).** May wants contact during captivity, letters suggest correspondence, but many stayed unsent and the family preserved them for release decades later. Oxford’s 2025 digitization is recent. A single envelope cannot prove the history and only one institutional account checked.
+- Ice cream for rescued pilots eliminated before scoring. [Direct retelling](https://www.youtube.com/watch?v=13V6NemJ5WQ) already sells that exchange.
+
+## Search log
+
+Native web searches included WWII POW Bader spare leg hospital sheets, WWII newly digitised prisoner diaries 2025 Japan, Colditz dummy roll call Dutch Max Moritz, and Drijber Giebel Colditz voetbal 1941. Agent Reach web and YouTube searched WWII destroyer ice cream pilots rescue after initial web sandbox failure. YouTube searches for Colditz Max Moritz dummy escape Dutch and Giebel Drijber ontsnapping Colditz returned no usable hits. WWII fake heads roll call POW prison escape surfaced [Neave in uniform](https://www.youtube.com/watch?v=PdPQ9JtRxio) and [a glider](https://www.youtube.com/watch?v=v-l_N1rl5NE). Compared titles and descriptions only.
+
+Read the latest eight titles each on [Rick’s Clips](https://www.youtube.com/@RicksClips3000/shorts) and [Segment Zero](https://www.youtube.com/@segmentzero/shorts). Closest Rick title involves tunneling into a bank. Read the saved [gym class transcript](https://www.youtube.com/shorts/at0Zr2AVcMA). Sport conceals excavation and the horse carries spoil. Here the match ends early in the telling and the central puzzle is who stayed behind. Local searches for Colditz dummy prisoner escape Max roll call and Giebel Drijber Moritz plaster headcount dummies found a Colditz glider, unrelated decoys and no matching draft. Moderate confidence in a distinct angle. This is a new telling of old history, with incomplete YouTube coverage.

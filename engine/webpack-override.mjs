@@ -17,7 +17,10 @@ export const narrowTo = (folders) => (c) => {
   if (!folders?.length) return c;
   const re = new RegExp(`^\\./(${folders.map(esc).join('|')})/video\\.js$`);
   const cache = c.cache && typeof c.cache === 'object' ? { ...c.cache, name: `${c.cache.name || 'remotion'}-only-${folders.join('+')}` } : c.cache;
-  return { ...c, cache, plugins: [...(c.plugins || []), new webpack.ContextReplacementPlugin(/[\\/]videos$/, re)] };
+  const plugins = [...(c.plugins || []), new webpack.ContextReplacementPlugin(/[\\/]videos$/, re)];
+  // A single episode should not depend on demo scenes importing archived videos.
+  if (!folders.includes('none')) plugins.push(new webpack.ContextReplacementPlugin(/[\\/]gym$/, /^(?!)$/));
+  return { ...c, cache, plugins };
 };
 
 const base = (c) => ({

@@ -1,0 +1,3 @@
+flightcheck.mjs: (Use `bun --trace-warnings ...` to show where the warning was created)
+spatialcheck.mjs: (Use `bun --trace-warnings ...` to show where the warning was created)
+preflight 111-straw-men-arrows: clean (9.1 s)

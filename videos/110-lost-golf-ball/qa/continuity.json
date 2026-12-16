@@ -1,0 +1,120 @@
+{
+  "id": "110-lost-golf-ball",
+  "fps": 30,
+  "frames": 1394,
+  "blendedFrames": 71,
+  "firstClearFrames": [
+    98,
+    182,
+    217,
+    428,
+    534,
+    580,
+    619,
+    732,
+    792,
+    861,
+    990,
+    1019,
+    1071,
+    1125,
+    1197,
+    1241,
+    1297
+  ],
+  "pairs": 1447,
+  "stationaryPositionPairs": 0,
+  "minDistance": 0.002223829510309784,
+  "shots": [
+    {
+      "name": "Red dot to a desperate stop",
+      "pairs": 97,
+      "still": 0
+    },
+    {
+      "name": "From tournament sign to backswing",
+      "pairs": 87,
+      "still": 0
+    },
+    {
+      "name": "Punch into the rough",
+      "pairs": 38,
+      "still": 0
+    },
+    {
+      "name": "Along the pond • through the leaves • back uphill",
+      "pairs": 214,
+      "still": 0
+    },
+    {
+      "name": "A blue stripe • a second swing",
+      "pairs": 109,
+      "still": 0
+    },
+    {
+      "name": "Drop from the sky",
+      "pairs": 49,
+      "still": 0
+    },
+    {
+      "name": "One skip and in",
+      "pairs": 42,
+      "still": 0
+    },
+    {
+      "name": "Count the strokes",
+      "pairs": 116,
+      "still": 0
+    },
+    {
+      "name": "Par saved • celebration",
+      "pairs": 63,
+      "still": 0
+    },
+    {
+      "name": "Dive into the cup",
+      "pairs": 73,
+      "still": 0
+    },
+    {
+      "name": "What if he lifts it first",
+      "pairs": 132,
+      "still": 0
+    },
+    {
+      "name": "Reality • still in the cup",
+      "pairs": 32,
+      "still": 0
+    },
+    {
+      "name": "Search wins the race",
+      "pairs": 55,
+      "still": 0
+    },
+    {
+      "name": "Two strokes wiped out",
+      "pairs": 57,
+      "still": 0
+    },
+    {
+      "name": "No choice • chip from the rough",
+      "pairs": 76,
+      "still": 0
+    },
+    {
+      "name": "The fourth stroke",
+      "pairs": 48,
+      "still": 0
+    },
+    {
+      "name": "Report • from four to the cut",
+      "pairs": 59,
+      "still": 0
+    },
+    {
+      "name": "The verdict lands",
+      "pairs": 100,
+      "still": 0
+    }
+  ]
+}

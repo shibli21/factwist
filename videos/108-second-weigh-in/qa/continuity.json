@@ -1,0 +1,60 @@
+{
+  "id": "108-second-weigh-in",
+  "fps": 30,
+  "frames": 1623,
+  "blendedFrames": 36,
+  "firstClearFrames": [
+    143,
+    244,
+    399,
+    602,
+    929,
+    1220,
+    1474
+  ],
+  "pairs": 1651,
+  "stationaryPositionPairs": 0,
+  "minDistance": 0.002522891144384576,
+  "shots": [
+    {
+      "name": "The failed test",
+      "pairs": 142,
+      "still": 0
+    },
+    {
+      "name": "Race card",
+      "pairs": 106,
+      "still": 0
+    },
+    {
+      "name": "First past the post",
+      "pairs": 159,
+      "still": 0
+    },
+    {
+      "name": "No movement",
+      "pairs": 207,
+      "still": 0
+    },
+    {
+      "name": "Two clacks and a second look",
+      "pairs": 331,
+      "still": 0
+    },
+    {
+      "name": "Trace the wire",
+      "pairs": 295,
+      "still": 0
+    },
+    {
+      "name": "How the weight counted",
+      "pairs": 258,
+      "still": 0
+    },
+    {
+      "name": "A fourth life ban",
+      "pairs": 153,
+      "still": 0
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "voice_dbfs": -19.55,
+  "music_vs_voice": -16.65,
+  "fx_vs_voice": -18.58,
+  "fx_p95_vs_voice": -11.51,
+  "fx_p99_vs_voice": -8.11,
+  "fx_loudest_vs_voice": -6.19,
+  "fx_loudest_s": 29.52,
+  "events": {
+    "vanish": {
+      "s": 0.48,
+      "voice": 3.75,
+      "music": -14.99,
+      "effects": -12.94
+    },
+    "ball": {
+      "s": 1.8,
+      "voice": -2.05,
+      "music": -23.55,
+      "effects": -12.63
+    },
+    "middle": {
+      "s": 3.44,
+      "voice": 4.72,
+      "music": -24.94,
+      "effects": -24.63
+    },
+    "max": {
+      "s": 3.98,
+      "voice": -0.45,
+      "music": -24.13,
+      "effects": -47.57
+    },
+    "stays": {
+      "s": 4.54,
+      "voice": -0.27,
+      "music": -23.99,
+      "effects": -100.45
+    },
+    "year": {
+      "s": 6.542,
+      "voice": 0.9,
+      "music": -19.3,
+      "effects": -100.45
+    },
+    "castle": {
+      "s": 7.98,
+      "voice": -6.78,
+      "music": -22.77,
+      "effects": -19.19
+    },
+    "kick": {
+      "s": 8.58,
+      "voice": -1.88,
+      "music": -18.62,
+      "effects": -17.53
+    },
+    "poles": {
+      "s": 10.24,
+      "voice": -0.69,
+      "music": -17.91,
+      "effects": -12.3
+    },
+    "men": {
+      "s": 11.08,
+      "voice": -6.76,
+      "music": -9.64,
+      "effects": -55.15
+    },
+    "time": {
+      "s": 13.36,
+      "voice": -11.14,
+      "music": -18.51,
+      "effects": -100.45
+    },
+    "strain": {
+      "s": 14.8,
+      "voice": -0.86,
+      "music": -18.84,
+      "effects": -14.35
+    },
+    "lid": {
+      "s": 15.94,
+      "voice": -2.13,
+      "music": -12.48,
+      "effects": -36.81
+    },
+    "loose": {
+      "s": 18.22,
+      "voice": 2.35,
+      "music": -24.82,
+      "effects": -11.31
+    },
+    "ten": {
+      "s": 18.9,
+      "voice": -2.1,
+      "music": -11.32,
+      "effects": -16.48
+    },
+    "down": {
+      "s": 20.56,
+      "voice": -8.41,
+      "music": -28.63,
+      "effects": -19.17
+    },
+    "one": {
+      "s": 20.94,
+      "voice": 2.08,
+      "music": -13.49,
+      "effects": -14.27
+    },
+    "two": {
+      "s": 21.44,
+      "voice": 2.16,
+      "music": -12.11,
+      "effects": -22.97
+    },
+    "wait": {
+      "s": 22.44,
+      "voice": -5.72,
+      "music": -18.82,
+      "effects": -26.27
+    },
+    "dark": {
+      "s": 23.1,
+      "voice": -7.63,
+      "music": -23.9,
+      "effects": -53.61
+    },
+    "guard": {
+      "s": 24.26,
+      "voice": 5.11,
+      "music": -23.31,
+      "effects": -18.71
+    },
+    "count": {
+      "s": 24.78,
+      "voice": 6.07,
+      "music": -12.23,
+      "effects": -14.97
+    },
+    "yard": {
+      "s": 26.08,
+      "voice": 5.05,
+      "music": -19.45,
+      "effects": -17.92
+    },
+    "ask": {
+      "s": 26.74,
+      "voice": -6.86,
+      "music": -20.65,
+      "effects": -100.45
+    },
+    "zero": {
+      "s": 27.94,
+      "voice": -1.53,
+      "music": -29.55,
+      "effects": -13.1
+    },
+    "remember": {
+      "s": 28.5,
+      "voice": 2.89,
+      "music": -25.99,
+      "effects": -15.71
+    },
+    "cap": {
+      "s": 29.46,
+      "voice": 0.36,
+      "music": -22.5,
+      "effects": -8.42
+    },
+    "good": {
+      "s": 30.28,
+      "voice": -5.23,
+      "music": -13.53,
+      "effects": -100.45
+    },
+    "head": {
+      "s": 31.3,
+      "voice": -2.86,
+      "music": -31.8,
+      "effects": -12.0
+    },
+    "plaster": {
+      "s": 33.42,
+      "voice": -3.2,
+      "music": -15.34,
+      "effects": -100.45
+    },
+    "only": {
+      "s": 34.6,
+      "voice": -3.26,
+      "music": -13.49,
+      "effects": -14.35
+    },
+    "who": {
+      "s": 36.44,
+      "voice": -3.93,
+      "music": -23.39,
+      "effects": -16.85
+    },
+    "coat": {
+      "s": 37.54,
+      "voice": 2.61,
+      "music": -23.35,
+      "effects": -100.45
+    },
+    "moritz": {
+      "s": 38.76,
+      "voice": -3.64,
+      "music": -9.83,
+      "effects": -20.64
+    },
+    "also": {
+      "s": 39.48,
+      "voice": 3.69,
+      "music": -31.78,
+      "effects": -10.01
+    },
+    "found": {
+      "s": 41.18,
+      "voice": 1.32,
+      "music": -19.8,
+      "effects": -14.63
+    },
+    "pair": {
+      "s": 42.54,
+      "voice": -2.37,
+      "music": -23.3,
+      "effects": -13.93
+    },
+    "swiss": {
+      "s": 43.7,
+      "voice": -3.67,
+      "music": -15.58,
+      "effects": -14.53
+    },
+    "spain": {
+      "s": 44.46,
+      "voice": -0.13,
+      "music": -15.94,
+      "effects": -14.56
+    },
+    "england": {
+      "s": 45.78,
+      "voice": -4.09,
+      "music": -13.37,
+      "effects": -13.97
+    }
+  },
+  "pre_limit_peak": 1.0207
+}

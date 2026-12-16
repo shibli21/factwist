@@ -1,0 +1,6 @@
+h264 1080 1920 1397 46.566667 aac 48000 46.566000
+101 burned groups, shortest 0.167
+28 nonoverlapping SRT cues, exact text
+largest opposite consecutive changes in frame mean 4.28 of 255 at frame 1208
+full-frame brightness reversals above 10% []
+frame mean range 63.23 163.49

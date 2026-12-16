@@ -1,0 +1,20 @@
+{
+  "name": "fenrir",
+  "preset": {
+    "role": "previous channel voice from 2026-12-09 to 2026-12-13 (the user went back to the old style and voice); it was the default 2026-11-26 to 2026-12-03 and made 001 to 042",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Fenrir",
+    "direction": "Read this aloud as a fast, high-energy young American YouTube Shorts storyteller: bright, punchy and playful, with big expressive pitch swings and no pauses between sentences. Use a gruff, amused old-man voice for any old character's line. Say only the story:",
+    "pitch": 1.06,
+    "max_wpm": 222,
+    "tighten": {
+      "keep": 0.06,
+      "db": -42,
+      "edge": 0.02
+    },
+    "measured": "008 v2: 189 Hz median, 179 Hz spread, 217 wpm, 62.3 s for 224 words",
+    "reference": "videos/008-rat-tails/audio/voiceover.v2.raw.wav",
+    "reference_direction": "Read this aloud as a fast, high-energy young American YouTube Shorts storyteller: bright, punchy and playful, with big expressive pitch swings and no pauses between sentences. Use a gruff, amused old-man voice for the rat catcher's line. Say only the story:"
+  }
+}

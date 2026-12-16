@@ -1,0 +1,57 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '../videos/108-second-weigh-in/out/final.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.12.101
+  Duration: 00:00:54.10, start: 0.000000, bitrate: 7351 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt709/bt709/iec61966-2-1, progressive), 1080x1920, 7128 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : mp4-muxer-hdlr
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 215 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> mjpeg (native))
+  Stream #0:1 -> #1:0 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #1, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.12.101
+  Stream #1:0(und): Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)
+    Metadata:
+      encoder         : Lavc62.28.101 pcm_s16le
+      handler_name    : SoundHandler
+[swscaler @ 000001ddb9cd1c00] deprecated pixel format used, make sure you did set range correctly
+[Parsed_ebur128_0 @ 000001ddb615ca40] Summary:
+
+  Integrated loudness:
+    I:         -14.2 LUFS
+    Threshold: -24.2 LUFS
+
+  Loudness range:
+    LRA:         1.9 LU
+    Threshold: -34.2 LUFS
+    LRA low:   -15.0 LUFS
+    LRA high:  -13.1 LUFS
+
+  True peak:
+    Peak:       -1.5 dBFS
+Output #0, image2, to '../videos/108-second-weigh-in/qa/review.jpg':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.12.101
+  Stream #0:0(und): Video: mjpeg, yuvj420p(pc, bt709/bt709/iec61966-2-1, progressive), 1782x1440, q=2-31, 200 kb/s, 0.55 fps, 0.55 tbn (default)
+    Metadata:
+      encoder         : Lavc62.28.101 mjpeg
+      handler_name    : mp4-muxer-hdlr
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/200000 buffer size: 0 vbv_delay: N/A
+[out#0/image2 @ 000001ddb615cd80] video:662KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+[out#1/null @ 000001ddb615cb40] video:0KiB audio:5072KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.2 q=2.0 Lsize=N/A time=00:00:01.83 bitrate=N/A speed=0.376x elapsed=0:00:04.87    

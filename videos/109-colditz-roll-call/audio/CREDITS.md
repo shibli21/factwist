@@ -1,0 +1,2 @@
+Narration by Gemini Fenrir, free key, approved for this episode. Music edited for level and duration. [Sneaky Snitch by Kevin MacLeod](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100772) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Impact Sounds](https://kenney.nl/assets/impact-sounds) and [RPG Audio](https://kenney.nl/assets/rpg-audio) by Kenney, CC0. Original synthesized whistle, rushing air, clock, plaster, pin and marker effects. No audio from the study film.

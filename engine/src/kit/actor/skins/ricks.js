@@ -18,11 +18,34 @@ function artwork(c){
  }
 }
 function portrait(role,expression){
- return paint(896,824,c=>drawPortrait(c,role,expression))
+ return paint(1344,824,c=>{
+  drawPortrait(c,role,expression)
+  drawNape(c,role)
+ })
+}
+// The second panel runs temple to temple around the back. Keep the sides
+// in register with the fringe and let the hair taper above the collar.
+function drawNape(c,role){
+ c.setTransform(448/300,0,0,824/276,896,0)
+ const {path,grad}=artwork(c)
+ const senior=role==='senior',brown=role==='teal'
+ const [l,r]=senior?[115,122]:brown?[134,146]:role==='blue'||role==='black'?[119,128]:[110,155]
+ const hair=senior?['#b9a594','#86828e','#42465b']:brown?['#532819','#40251b','#23151b']:role==='copper'?['#925438','#562026','#311b21']:['#292832','#1b1926','#090816']
+ c.fillStyle=senior?'#fff6e5':brown?'#fff2dc':'#fffefe'
+ c.fillRect(0,0,300,276)
+ const edge=`M0 ${l} Q14 129 24 160 L31 149 Q41 203 78 211 L73 202 Q108 227 163 221 L156 215 Q228 222 258 180 L256 191 Q274 176 280 149 L284 160 Q293 141 300 ${r}`
+ path(edge+' V-1 H0 Z',grad(0,0,0,224,hair))
+ path(edge,line,5)
+ for(let i=0;i<9;i++){
+  const x=40+i*27,y=74+9*Math.cos(i*.8)
+  path(`M${x-10} ${y} q24 36 5 78 q12 -42 -5 -78`,senior?'#f4eeff52':'#ede3ff20')
+ }
 }
 function drawPortrait(c,role,expression){
  const senior=role==='senior',brown=role==='teal',blue=role==='blue',black=role==='black'
  c.setTransform(896/300,0,0,824/276,0,0)
+ c.save()
+ c.beginPath();c.rect(0,0,300,276);c.clip()
  const {path,dot,rect,grad}=artwork(c)
  c.fillStyle=senior?'#fff6e5':brown?'#fff2dc':'#fffefe';c.fillRect(0,0,300,276)
  let fringe
@@ -51,12 +74,13 @@ function drawPortrait(c,role,expression){
  c.restore()
  const joy=expression==='grid'||expression==='delight'
  const sly=expression==='sly',nervous=expression==='nervous',oops=expression==='oops'
- const grin=expression==='smile', shout=expression==='shout',sing=expression==='say'
+ const resolve=expression==='resolve',grin=expression==='smile', shout=expression==='shout',sing=expression==='say'
  let x=senior?148:146,y=senior?139:brown?147:134
  c.save();c.translate(x,y)
  for(let k of [-1,1]){
   c.save();c.translate(k*(senior?38:34),0)
-  if(senior||sly||nervous||oops){
+  if(senior||sly||nervous||oops||resolve){
+   if(resolve)c.rotate(-.32*k)
    c.save()
    if(nervous)c.rotate(.3*k)
    if(sly)c.rotate(-.035*k)
@@ -73,7 +97,10 @@ function drawPortrait(c,role,expression){
   }else dot(0,0,blue?13:brown?12:11,blue?17:brown?16:15)
   c.restore()
  }
- if(expression==='grid'){
+ if(resolve){
+  path('M-29 50 Q-5 30 32 45 L27 63 Q-9 53 -29 64 Z')
+  path('M-23 52 Q-1 37 25 48 L22 56 Q-7 49 -23 58 Z','#fff9ed')
+ }else if(expression==='grid'){
   rect(-34,31,68,46,12)
   rect(-27,38,54,32,6,'#fff8ee')
   path('M-14 37V71 M0 37V71 M14 37V71 M-28 54H28',line,4)
@@ -91,6 +118,7 @@ function drawPortrait(c,role,expression){
  else if(nervous)path('M-18 54 Q0 36 19 54',line,5.5)
  else if(sly)path('M-19 42 Q1 48 21 40 Q6 60 -14 48Z')
  else path('M-20 37 Q0 46 20 37 C10 56 -11 56 -20 37Z')
+ c.restore()
  c.restore()
 }
 function wardrobe(role,fill){
@@ -130,6 +158,7 @@ function surface(h,role){
  const profile=(h?headProfile:torsoProfile).map(([r,y])=>vec(r,y,0))
  const pts=new T.CatmullRomCurve3(profile).getPoints(44)
  const g=new T.LatheGeometry(pts.map(v=>new T.Vector2(v.x,v.y)),64)
+ const longitude=h?g.attributes.uv.clone():null
  const p=g.attributes.position
  for(let i=0;i<p.count;i++){
   let x=p.getX(i),y=p.getY(i),z=p.getZ(i)
@@ -150,16 +179,20 @@ function surface(h,role){
  g.computeVertexNormals()
  // Give the back its own UVs so the eyes and tie only appear on the front.
  const flat=g.toNonIndexed()
- g.dispose()
  const {position,uv}=flat.attributes
  for(let i=0;i<position.count;i+=3){
-   if(position.getZ(i)+position.getZ(i+1)+position.getZ(i+2)<0)
-     for(let j=i;j<i+3;j++)uv.setXY(j,h?.47:.035,h?.94:.35)
+   const rear=position.getZ(i)+position.getZ(i+1)+position.getZ(i+2)<0
+   for(let j=i;j<i+3;j++){
+     if(!h){if(rear)uv.setXY(j,.035,.35);continue}
+     const a=longitude.getX(g.index.getX(j))
+     uv.setX(j,rear?(2.004+.992*(1.5-2*a))/3:Math.max(.002,Math.min(.998,uv.getX(j)))*2/3)
+   }
  }
+ g.dispose()
  return flat
 }
 
-const expressions={calm:'rest',deadpan:'rest',smug:'sly',stern:'sly',angry:'grid',shock:'oops',
+const expressions={resolve:'resolve',calm:'rest',deadpan:'rest',smug:'sly',stern:'sly',angry:'grid',shock:'oops',
  wide:'oops',happy:'grid',laugh:'delight',worried:'nervous',sad:'nervous',talk:'say',think:'sly',whistle:'smile'}
 const colors={senior:'#12264d',blue:'#409afa',teal:'#03ad99',black:'#66c177',copper:'#ba63d6',specs:'#ffe343'}
 export const RICKS_ROLES=Object.keys(colors)

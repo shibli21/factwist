@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-12-14T19:26:12.225Z",
+  "request_id": "ce4fb42d-7bea-47a0-9e6f-c44d833f17ea",
+  "text_sha256": "fbcd7611120253543d5587089999fcf139eb2b91c467fd8c2cce9506aa669f27",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY_3",
+      "fp": "cace3c8165ac",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY_3",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 279,
+    "candidatesTokenCount": 1588,
+    "totalTokenCount": 1867,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 279
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1588
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\109-colditz-roll-call\\audio\\free3.native.wav",
+  "output": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\109-colditz-roll-call\\audio\\free3.wav",
+  "sha256": "0f5ac37071cd3beebb903af8693e4cdf0b0c1540480c676ff235cd4da0009435"
+}

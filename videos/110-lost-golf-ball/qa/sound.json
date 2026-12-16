@@ -1,0 +1,78 @@
+{
+  "voice_dbfs": -21.2,
+  "music_vs_voice": -17.38,
+  "fx_vs_voice": -21.14,
+  "fx_p95_vs_voice": -13.6,
+  "fx_p99_vs_voice": -10.35,
+  "fx_loudest_vs_voice": -6.46,
+  "fx_loudest_s": 17.36,
+  "events": {
+    "hook": {
+      "s": 5.58,
+      "voice": -1.73,
+      "music": -11.11,
+      "effects": -10.31
+    },
+    "bush": {
+      "s": 6.68,
+      "voice": 2.1,
+      "music": -23.36,
+      "effects": -13.78
+    },
+    "strike": {
+      "s": 17.4,
+      "voice": 1.86,
+      "music": -21.94,
+      "effects": -10.33
+    },
+    "sink": {
+      "s": 20.06,
+      "voice": 1.0,
+      "music": -21.7,
+      "effects": -10.14
+    },
+    "first": {
+      "s": 21.12,
+      "voice": -0.9,
+      "music": -19.23,
+      "effects": -16.75
+    },
+    "penalty": {
+      "s": 21.92,
+      "voice": 3.14,
+      "music": -28.27,
+      "effects": -16.75
+    },
+    "beauty": {
+      "s": 23.06,
+      "voice": -2.1,
+      "music": -19.48,
+      "effects": -16.75
+    },
+    "three": {
+      "s": 24.4,
+      "voice": 1.46,
+      "music": -26.86,
+      "effects": -12.83
+    },
+    "lift": {
+      "s": 29.52,
+      "voice": -0.54,
+      "music": -22.31,
+      "effects": -17.35
+    },
+    "four": {
+      "s": 40.78,
+      "voice": -2.35,
+      "music": -14.69,
+      "effects": -10.14
+    },
+    "missed": {
+      "s": 43.56,
+      "voice": -5.64,
+      "music": -16.0,
+      "effects": -16.75
+    }
+  },
+  "pre_limit_peak": 0.8816
+}

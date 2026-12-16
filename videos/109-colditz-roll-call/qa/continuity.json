@@ -1,0 +1,100 @@
+{
+  "id": "109-colditz-roll-call",
+  "fps": 30,
+  "frames": 1397,
+  "blendedFrames": 72,
+  "firstClearFrames": [
+    88,
+    159,
+    261,
+    324,
+    561,
+    615,
+    693,
+    711,
+    798,
+    857,
+    1021,
+    1276
+  ],
+  "pairs": 1454,
+  "stationaryPositionPairs": 0,
+  "minDistance": 0.0013305603594034056,
+  "shots": [
+    {
+      "name": "Where did they go?",
+      "pairs": 87,
+      "still": 0
+    },
+    {
+      "name": "The man in the middle",
+      "pairs": 76,
+      "still": 0
+    },
+    {
+      "name": "Over the rooftops to the pitch",
+      "pairs": 106,
+      "still": 0
+    },
+    {
+      "name": "The pass",
+      "pairs": 68,
+      "still": 0
+    },
+    {
+      "name": "Two anxious spectators",
+      "pairs": 97,
+      "still": 0
+    },
+    {
+      "name": "Three pulls and a release",
+      "pairs": 143,
+      "still": 0
+    },
+    {
+      "name": "Ten minutes left",
+      "pairs": 59,
+      "still": 0
+    },
+    {
+      "name": "Stay until dark",
+      "pairs": 82,
+      "still": 0
+    },
+    {
+      "name": "Nightfall",
+      "pairs": 29,
+      "still": 0
+    },
+    {
+      "name": "Counting the line",
+      "pairs": 92,
+      "still": 0
+    },
+    {
+      "name": "The count checks out",
+      "pairs": 63,
+      "still": 0
+    },
+    {
+      "name": "Max comes apart",
+      "pairs": 169,
+      "still": 0
+    },
+    {
+      "name": "One missing prisoner too many",
+      "pairs": 191,
+      "still": 0
+    },
+    {
+      "name": "The discovery",
+      "pairs": 67,
+      "still": 0
+    },
+    {
+      "name": "Both made it home",
+      "pairs": 125,
+      "still": 0
+    }
+  ]
+}

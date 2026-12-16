@@ -1,0 +1,33 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "30/1",
+      "start_time": "0.000000",
+      "duration": "54.100000",
+      "nb_frames": "1623"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 1,
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "54.100000",
+      "nb_frames": "2537"
+    }
+  ],
+  "bytes": 49713014,
+  "burn": [
+    103,
+    6
+  ],
+  "srt": [
+    37,
+    21
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "voice_dbfs": -21.54,
+  "music_vs_voice": -17.25,
+  "fx_vs_voice": -18.61,
+  "fx_p95_vs_voice": -11.55,
+  "fx_p99_vs_voice": -8.7,
+  "fx_loudest_vs_voice": -3.41,
+  "fx_loudest_s": 50.8,
+  "events": {
+    "arrows": {
+      "s": 0.26,
+      "voice": -1.96,
+      "music": -12.47,
+      "effects": -98.46
+    },
+    "lowered": {
+      "s": 0.96,
+      "voice": -5.03,
+      "music": -22.94,
+      "effects": -15.9
+    },
+    "china": {
+      "s": 3.62,
+      "voice": -5.48,
+      "music": -23.49,
+      "effects": -98.46
+    },
+    "commander": {
+      "s": 8.58,
+      "voice": 0.9,
+      "music": -19.39,
+      "effects": -17.75
+    },
+    "finished": {
+      "s": 13.72,
+      "voice": -5.4,
+      "music": -19.32,
+      "effects": -98.46
+    },
+    "zhang": {
+      "s": 17.04,
+      "voice": -3.7,
+      "music": -16.13,
+      "effects": -98.46
+    },
+    "empty": {
+      "s": 21.96,
+      "voice": -1.04,
+      "music": -32.07,
+      "effects": -23.74
+    },
+    "tie": {
+      "s": 23.02,
+      "voice": 1.25,
+      "music": -20.55,
+      "effects": -17.65
+    },
+    "black": {
+      "s": 25.26,
+      "voice": -1.34,
+      "music": -24.12,
+      "effects": -98.46
+    },
+    "shoot": {
+      "s": 30.18,
+      "voice": -6.16,
+      "music": -23.57,
+      "effects": -17.29
+    },
+    "straw": {
+      "s": 33.86,
+      "voice": -0.83,
+      "music": -28.51,
+      "effects": -14.11
+    },
+    "hauls": {
+      "s": 34.8,
+      "voice": 1.87,
+      "music": -25.12,
+      "effects": -20.19
+    },
+    "full": {
+      "s": 40.6,
+      "voice": -4.45,
+      "music": -19.12,
+      "effects": -15.73
+    },
+    "theirs": {
+      "s": 42.7,
+      "voice": -8.2,
+      "music": -14.65,
+      "effects": -98.46
+    },
+    "laugh": {
+      "s": 46.66,
+      "voice": -3.7,
+      "music": -23.79,
+      "effects": -16.13
+    },
+    "land": {
+      "s": 50.72,
+      "voice": 1.55,
+      "music": -30.91,
+      "effects": -8.18
+    },
+    "feet": {
+      "s": 51.44,
+      "voice": -5.97,
+      "music": -20.49,
+      "effects": -39.65
+    },
+    "charge": {
+      "s": 53.2,
+      "voice": -2.36,
+      "music": -13.75,
+      "effects": -13.99
+    },
+    "runs": {
+      "s": 56.24,
+      "voice": -7.07,
+      "music": -16.55,
+      "effects": -14.04
+    },
+    "ones": {
+      "s": 60.94,
+      "voice": 4.81,
+      "music": -22.87,
+      "effects": -16.55
+    }
+  },
+  "pre_limit_peak": 0.7372
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "requested_at": "2026-12-15T17:45:56.059Z",
+  "request_id": "942f8106-cc24-4a05-8736-d4925337b822",
+  "text_sha256": "a816f00b044386a0242cf4bb6fa3080ce1ee1b7c6885052153093b28eb856345",
+  "status": "complete",
+  "attempts": [
+    {
+      "slot": "GEMINI_API_KEY_3",
+      "fp": "cace3c8165ac",
+      "status": 200
+    }
+  ],
+  "key_slot": "GEMINI_API_KEY_3",
+  "native_mime": "audio/wav",
+  "usage": {
+    "promptTokenCount": 264,
+    "candidatesTokenCount": 1533,
+    "totalTokenCount": 1797,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 264
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1533
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "native_file": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\110-lost-golf-ball\\audio\\voiceover.raw.native.wav",
+  "output": "J:\\VIDEO_FACTORY\\Quipwick\\videos\\110-lost-golf-ball\\audio\\voiceover.raw.wav",
+  "sha256": "bab9dfc185bf2a108366703c787e222c507c87f39ed6eb27ac7008c4d2d560ef"
+}
