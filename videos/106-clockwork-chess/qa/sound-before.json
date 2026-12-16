@@ -1,0 +1,216 @@
+{
+  "voice_dbfs": -21.54,
+  "music_vs_voice": -16.45,
+  "fx_vs_voice": -20.59,
+  "fx_p95_vs_voice": -11.8,
+  "fx_p99_vs_voice": -9.04,
+  "fx_loudest_vs_voice": -8.49,
+  "fx_loudest_s": 32.8,
+  "events": {
+    "wood": {
+      "s": 1.32,
+      "voice": -3.7,
+      "music": -11.51,
+      "effects": -21.22
+    },
+    "chess": {
+      "s": 2.82,
+      "voice": -6.88,
+      "music": -6.99,
+      "effects": -19.32
+    },
+    "look": {
+      "s": 5.05,
+      "voice": -5.42,
+      "music": -12.09,
+      "effects": -98.46
+    },
+    "show": {
+      "s": 6.29,
+      "voice": -0.33,
+      "music": -12.75,
+      "effects": -98.46
+    },
+    "one": {
+      "s": 7.28,
+      "voice": 1.82,
+      "music": -79.15,
+      "effects": -25.22
+    },
+    "two": {
+      "s": 8.34,
+      "voice": 4.72,
+      "music": -20.26,
+      "effects": -23.31
+    },
+    "candle": {
+      "s": 9.46,
+      "voice": -2.85,
+      "music": -15.92,
+      "effects": -27.8
+    },
+    "gears": {
+      "s": 11.57,
+      "voice": 0.21,
+      "music": -27.23,
+      "effects": -27.06
+    },
+    "sit": {
+      "s": 12.65,
+      "voice": -4.13,
+      "music": -10.03,
+      "effects": -23.71
+    },
+    "white": {
+      "s": 13.5,
+      "voice": 4.17,
+      "music": -17.24,
+      "effects": -65.67
+    },
+    "wait": {
+      "s": 14.24,
+      "voice": -0.89,
+      "music": -35.45,
+      "effects": -59.28
+    },
+    "lift": {
+      "s": 15.67,
+      "voice": 3.35,
+      "music": -17.4,
+      "effects": -25.2
+    },
+    "pick": {
+      "s": 16.85,
+      "voice": 0.64,
+      "music": -38.32,
+      "effects": -25.43
+    },
+    "black": {
+      "s": 18.33,
+      "voice": -0.99,
+      "music": -16.59,
+      "effects": -15.63
+    },
+    "convinced": {
+      "s": 20.17,
+      "voice": -1.1,
+      "music": -19.18,
+      "effects": -11.44
+    },
+    "hiding": {
+      "s": 21.21,
+      "voice": -2.35,
+      "music": -35.87,
+      "effects": -98.46
+    },
+    "again": {
+      "s": 23.61,
+      "voice": 3.7,
+      "music": -27.82,
+      "effects": -25.22
+    },
+    "glad": {
+      "s": 24.72,
+      "voice": 1.81,
+      "music": -16.87,
+      "effects": -37.71
+    },
+    "shut": {
+      "s": 27.66,
+      "voice": -3.87,
+      "music": -33.04,
+      "effects": -14.39
+    },
+    "sequence": {
+      "s": 29.35,
+      "voice": 0.31,
+      "music": -34.53,
+      "effects": -69.04
+    },
+    "player": {
+      "s": 31.91,
+      "voice": -0.87,
+      "music": -33.04,
+      "effects": -18.87
+    },
+    "seat": {
+      "s": 33.15,
+      "voice": -10.19,
+      "music": -15.33,
+      "effects": -13.52
+    },
+    "slide": {
+      "s": 35.72,
+      "voice": -0.4,
+      "music": -12.69,
+      "effects": -9.36
+    },
+    "see": {
+      "s": 38.35,
+      "voice": -3.75,
+      "music": -16.62,
+      "effects": -98.46
+    },
+    "magnet": {
+      "s": 40.23,
+      "voice": -2.21,
+      "music": -34.41,
+      "effects": -13.99
+    },
+    "move": {
+      "s": 42.17,
+      "voice": 0.51,
+      "music": -30.93,
+      "effects": -44.01
+    },
+    "indicators": {
+      "s": 43.51,
+      "voice": 1.84,
+      "music": -26.15,
+      "effects": -77.19
+    },
+    "board": {
+      "s": 45.18,
+      "voice": 0.68,
+      "music": -24.16,
+      "effects": -98.46
+    },
+    "lever": {
+      "s": 46.28,
+      "voice": 2.47,
+      "music": -16.45,
+      "effects": -16.58
+    },
+    "arm": {
+      "s": 47.42,
+      "voice": -3.48,
+      "music": -25.4,
+      "effects": -26.67
+    },
+    "queen": {
+      "s": 49.01,
+      "voice": -1.65,
+      "music": -20.07,
+      "effects": -14.56
+    },
+    "mate": {
+      "s": 49.74,
+      "voice": 2.92,
+      "music": -43.09,
+      "effects": -44.07
+    },
+    "brain": {
+      "s": 52.18,
+      "voice": -5.94,
+      "music": -25.21,
+      "effects": -98.46
+    },
+    "human": {
+      "s": 53.94,
+      "voice": -8.69,
+      "music": -19.98,
+      "effects": -30.86
+    }
+  },
+  "pre_limit_peak": 0.7323
+}

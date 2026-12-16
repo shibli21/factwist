@@ -59,11 +59,11 @@ export function buildMain() {
     // a low, wide push that swings in with the hero as he walks, landing on him
     { name: 'main: the hero walks in', from: CUT.a, to: CUT.b, in: 'cut', mood: LIGHT, shadow: 16,
       T: [CUT.a, 2.0, CUT.b], pos: [[-4.6, 0.9, 7.6], [-2.6, 1.3, 5.6], [-2.2, 1.4, 5.2]], look: [[-1.6, 1.4, 0.6], [-1.0, 1.15, 0.6], [-0.9, 1.15, 0.6]],
-      fov: [46, 36, 30], focusOn: [-0.9, 1.1, 0.6], K: [50, 60, 70], band: 0.03, pace: 'push' },
+      fov: [46, 36, 30], focusOn: [-0.9, 1.1, 0.6], K: [50, 60, 70], band: 0.03, pace: 'flow', carry: [.85,.2,.52] },
     // the camera flies on to the doubter (in: 'fly', the same world) and orbits round him as he reacts
     { name: 'main: the doubter is shocked', from: CUT.b, to: CUT.end, in: 'fly', w: 0.35, mood: LIGHT, shadow: 16,
       T: [CUT.b, W.second + 0.3, 7.0, CUT.end], ...orbit([1.4, 1.2, 0.2], { r: 4.23, y: 1.43, from: 23, to: -19, n: 4 }),
-      fov: [42, 39, 37, 35], focusOn: [1.4, 1.2, 0.2], K: [60, 80, 90, 90], band: 0.03, pace: 'push' },
+      fov: [42, 39, 37, 35], focusOn: [1.4, 1.2, 0.2], K: [60, 80, 90, 90], band: 0.03, pace: 'flow', carry: [.76,.22,.23,.6] },
   ];
   // A looping video (timing.json "loop": true; optional) ends on frame 0's picture: the opening place adds
   //   loopBack(shots[0], CUT.back, timing.frames / timing.fps)      (import { loopBack } from '@kit/stage/flight.js')

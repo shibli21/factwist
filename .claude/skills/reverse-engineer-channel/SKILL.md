@@ -10,6 +10,10 @@ metadata:
 
 # Reverse Engineer Channel
 
+## Saved Rick’s stickman camera study
+
+When updating Quipwick’s Rick’s style, use the [saved top 20](../../../research/RicksClips3000/top20.txt) only. Verify rank 20 is the panel comic and exclude it. Keep the 19 stickman IDs in rank order. Run [rhythm.py](../../../research/RicksClips3000/rhythm.py) on their local videos. Check the underlying shots around long quiet runs, brisk crossings and edits. Report the tracker coverage and distinguish tracked picture movement from authored camera coordinates. Use hand-timed take counts only for the films actually annotated. Keep the comparison, original staging decisions and per-film CSV together in the [study](../../../research/RicksClips3000/style-study.md). Use these findings to guide an original story. Never copy a clip, character or soundtrack.
+
 ## Overview
 
 One channel taken apart into formulas the user can reuse. A formula is a pattern, not a quote: a title with its slots, a thumbnail as its parts. Everything is read from public YouTube pages with Claude Code's own tools, so a run costs nothing and needs no account.

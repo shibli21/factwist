@@ -1,0 +1,78 @@
+{
+  "id": "105-cheese-bank",
+  "fps": 30,
+  "frames": 1726,
+  "blendedFrames": 51,
+  "firstClearFrames": [
+    192,
+    425,
+    528,
+    669,
+    887,
+    1084,
+    1136,
+    1227,
+    1334,
+    1484
+  ],
+  "pairs": 1766,
+  "stationaryPositionPairs": 0,
+  "minDistance": 0.002697327316153869,
+  "shots": [
+    {
+      "name": "Roll along the marble and rise to the banker",
+      "pairs": 191,
+      "still": 0
+    },
+    {
+      "name": "Follow the milk bill across the ageing table",
+      "pairs": 237,
+      "still": 0
+    },
+    {
+      "name": "Down past the barn to the morning shift",
+      "pairs": 108,
+      "still": 0
+    },
+    {
+      "name": "Track the fly from the wallet up the stacks to the worried maker",
+      "pairs": 145,
+      "still": 0
+    },
+    {
+      "name": "Read the bank name, slide along the notes and fall back to the rind",
+      "pairs": 222,
+      "still": 0
+    },
+    {
+      "name": "Doubt, lock, then through the vault",
+      "pairs": 203,
+      "still": 0
+    },
+    {
+      "name": "The maker nods as the milk bill is settled",
+      "pairs": 55,
+      "still": 0
+    },
+    {
+      "name": "Past the stacked wheels to the spinning fan",
+      "pairs": 94,
+      "still": 0
+    },
+    {
+      "name": "Listen to the wheel",
+      "pairs": 112,
+      "still": 0
+    },
+    {
+      "name": "Resonance, flaw, then the neighbouring sound wheel",
+      "pairs": 152,
+      "still": 0
+    },
+    {
+      "name": "One wheel becomes the warehouse total",
+      "pairs": 247,
+      "still": 0
+    }
+  ]
+}

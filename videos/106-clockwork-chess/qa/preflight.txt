@@ -1,0 +1,3 @@
+flightcheck.mjs: (Use `bun --trace-warnings ...` to show where the warning was created)
+spatialcheck.mjs: (Use `bun --trace-warnings ...` to show where the warning was created)
+preflight 106-clockwork-chess: clean (8.4 s)

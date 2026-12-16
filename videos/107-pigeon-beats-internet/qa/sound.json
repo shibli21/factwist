@@ -1,0 +1,174 @@
+{
+  "voice_dbfs": -20.08,
+  "music_vs_voice": -17.61,
+  "fx_vs_voice": -17.56,
+  "fx_p95_vs_voice": -10.08,
+  "fx_p99_vs_voice": -7.54,
+  "fx_loudest_vs_voice": -6.94,
+  "fx_loudest_s": 32.64,
+  "events": {
+    "click": {
+      "s": 0.19,
+      "voice": 4.04,
+      "music": -23.79,
+      "effects": -13.26
+    },
+    "release": {
+      "s": 2.4,
+      "voice": -0.53,
+      "music": -17.94,
+      "effects": -13.88
+    },
+    "pigeon": {
+      "s": 2.9,
+      "voice": -3.4,
+      "music": -21.6,
+      "effects": -25.61
+    },
+    "fourGB": {
+      "s": 4.96,
+      "voice": -1.39,
+      "music": -15.51,
+      "effects": -9.55
+    },
+    "slow": {
+      "s": 9.46,
+      "voice": 3.9,
+      "music": -15.41,
+      "effects": -19.09
+    },
+    "joke": {
+      "s": 11.36,
+      "voice": 3.09,
+      "music": -19.52,
+      "effects": -19.85
+    },
+    "pick": {
+      "s": 15.76,
+      "voice": -0.39,
+      "music": -13.35,
+      "effects": -99.92
+    },
+    "name": {
+      "s": 17.6,
+      "voice": 0.38,
+      "music": -19.95,
+      "effects": -99.92
+    },
+    "strap": {
+      "s": 18.66,
+      "voice": -0.64,
+      "music": -19.52,
+      "effects": -99.92
+    },
+    "card": {
+      "s": 19.34,
+      "voice": 4.49,
+      "music": -16.78,
+      "effects": -12.08
+    },
+    "leg": {
+      "s": 20.18,
+      "voice": -1.59,
+      "music": -16.66,
+      "effects": -99.92
+    },
+    "start": {
+      "s": 20.68,
+      "voice": -7.9,
+      "music": -15.05,
+      "effects": -13.26
+    },
+    "go": {
+      "s": 22.76,
+      "voice": -2.17,
+      "music": -16.17,
+      "effects": -12.62
+    },
+    "miles": {
+      "s": 24.94,
+      "voice": -1.87,
+      "music": -14.19,
+      "effects": -15.09
+    },
+    "rain": {
+      "s": 26.62,
+      "voice": -3.02,
+      "music": -19.15,
+      "effects": -12.9
+    },
+    "office": {
+      "s": 29.88,
+      "voice": -1.38,
+      "music": -15.33,
+      "effects": -19.17
+    },
+    "arrive": {
+      "s": 32.5,
+      "voice": -0.74,
+      "music": -12.59,
+      "effects": -8.7
+    },
+    "but": {
+      "s": 33.64,
+      "voice": -1.64,
+      "music": -24.21,
+      "effects": -99.92
+    },
+    "off": {
+      "s": 36.8,
+      "voice": 2.32,
+      "music": -18.86,
+      "effects": -9.86
+    },
+    "copy": {
+      "s": 38.08,
+      "voice": -4.55,
+      "music": -18.08,
+      "effects": -12.09
+    },
+    "finish": {
+      "s": 41.2,
+      "voice": 0.67,
+      "music": -16.87,
+      "effects": -14.6
+    },
+    "hours": {
+      "s": 42.14,
+      "voice": 3.24,
+      "music": -14.7,
+      "effects": -99.92
+    },
+    "walk": {
+      "s": 43.66,
+      "voice": 6.66,
+      "music": -19.87,
+      "effects": -19.2
+    },
+    "check": {
+      "s": 44.34,
+      "voice": -4.38,
+      "music": -14.02,
+      "effects": -62.92
+    },
+    "four": {
+      "s": 47.52,
+      "voice": -5.94,
+      "music": -92.95,
+      "effects": -12.84
+    },
+    "delivered": {
+      "s": 49.54,
+      "voice": 1.97,
+      "music": -89.32,
+      "effects": -99.92
+    },
+    "first": {
+      "s": 52.7,
+      "voice": -5.47,
+      "music": -92.67,
+      "effects": -99.92
+    }
+  },
+  "pre_limit_peak": 0.7697
+}

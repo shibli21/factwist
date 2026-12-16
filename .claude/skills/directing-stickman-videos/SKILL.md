@@ -5,6 +5,10 @@ description: "Turn topics, requirements, articles or scripts into stickman (stic
 
 # Directing Stickman Videos
 
+## Quipwick Rick’s projects
+
+For Quipwick videos explicitly styled as Rick’s Clips, including a rebuild of a project with `style: "ricks"`, use the [local story workflow](../animated-3d-story-video/SKILL.md), [script](../ricks-script/SKILL.md), [sound](../ricks-sound/SKILL.md), [acting](../ricks-stickman/SKILL.md), [camera](../ricks-camera/SKILL.md) and [delivery review](../factwist-qa/SKILL.md). This route uses the original V4 actors and WebGPU world. Give the camera a physical route between actions and a slower continuing move for the result. Use flow paths and place the corresponding movement, contact and decay on the audio timeline. The approved recording anchors a rebuild. The generic modes below apply to other briefs.
+
 ## Two modes, one Skill
 
 Use **A · Model Engine（模型引擎）** as the canonical A mode name in Chinese guidance. Recognize “导演模式 / Director” as its previous name. Likewise use **B · Code Engine（代码引擎）** as the canonical B mode name, and recognize “Autopilot / 自动成片” as its previous name; existing `autopilot` file names and commands are unchanged. Keep the Skill name, A style IDs, existing paths and each style's visual and sound identity; the unified A workflow replaces legacy A delivery and fixed-duration rules.

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factwist · Script library</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ef;color:#1b2825;font:16px/1.5 'Segoe UI',sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;background:#142e29;color:white;padding:15px 3vw}
+header strong{font-size:22px;letter-spacing:-1px} header i{color:#cbef7d;font-style:normal}
+header span,small,time{font-size:13px;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:minmax(270px,25%) minmax(220px,30%) 1fr;gap:2.5vw;padding:3vh 3vw}
+aside,section{min-width:0;display:flex;flex-direction:column;height:86vh}
+input,select,button{font:inherit;color:inherit;text-align:left;padding:10px;border:none;border-radius:7px;background:transparent}
+button{cursor:pointer} button:hover{background:#e4e9e2}button[aria-current=true]{background:#daecaf}
+input,select{border:1px solid #ccd3c7;background:white;width:100%;margin-bottom:8px}
+#list,#lines{overflow:auto;scrollbar-width:thin}
+#list button,#lines button{display:block;width:100%;margin-bottom:3px}
+#list button{font-weight:600;line-height:1.25;font-size:15px;padding:12px}
+small{display:block;color:#46635c;font-weight:400;margin-bottom:4px}
+time{color:#467163;min-width:50px;display:inline-block}
+video{width:100%;max-height:75vh;aspect-ratio:9/16;background:#111e1b;border-radius:12px}
+nav{display:flex;justify-content:space-around;padding-top:12px}
+a{font-weight:600;color:#255b49;font-size:14px}
+h1{font-size:clamp(22px,2.3vw,39px);line-height:1.13;letter-spacing:-.035em;margin:7px 0 12px}
+#lines{border-top:1px solid #cad3c6;margin-top:12px;padding-top:12px}
+#lines button{display:flex;align-items:baseline;padding:7px 10px;font-size:17px}
+#notice{font-size:13px;color:#526660}
+@media(max-width:850px){main{grid-template-columns:1fr 1.2fr}aside{grid-column:1/-1;height:205px}section{height:62vh}video{max-height:52vh}header span{font-size:11px}#lines button{display:block;font-size:15px}nav{flex-wrap:wrap;gap:8px}}
+@media(max-width:560px){main{display:block}video{height:44vh;margin-top:10px}section{height:auto}#lines{max-height:50vh}nav{margin-bottom:18px}}
+</style>
+<header><strong>Fact<i>wist</i> &nbsp; / &nbsp; Script library</strong><span>14 DEC 2026</span></header>
+<main>
+<aside>
+<input id="query" type="search" aria-label="Search videos and transcripts" placeholder="Search titles and scripts">
+<select id="filter" aria-label="Reference channel"><option value="">Both channels</option><option>Segment Zero</option><option>Rick’s Clips</option></select>
+<small id="tally" aria-live="polite"></small>
+<div id="list"></div>
+</aside>
+<div><video controls playsinline preload="metadata"></video>
+<nav><a id="original">YouTube ↗</a><a id="txt">Text</a><a id="srt">SRT</a><a id="timing">Timing</a></nav></div>
+<section>
+<small id="byline"></small>
+<h1></h1>
+<small id="stats"></small>
+<div id="notice">Automatic transcript · Select a line to play from there.</div>
+<div id="lines"></div>
+</section>
+</main>
+<script>
+const data=/*DATA*/[];
+const get=s=>document.querySelector(s);
+const list=get('#list'), lines=get('#lines'), player=get('video');
+let current, active;
+function select(row){
+  current=row;
+  active=null;
+  player.src=row.src;
+  get('h1').textContent=row.title;
+  get('#byline').textContent=row.name+'   /   '+row.rank+(row.views==='—'?'':'   ·   '+row.views+' views');
+  get('#stats').textContent=row.duration+' seconds   ·   '+row.count+' words   ·   '+row.wpm+' wpm';
+  get('#original').href=row.url;
+  for(const [id,ext] of [['txt','txt'],['srt','srt'],['timing','json']])get('#'+id).href=row.base+'.'+ext;
+  lines.replaceChildren();
+  for (const [start,end,text] of row.cues){
+    const b=document.createElement('button'), t=document.createElement('time');
+    t.textContent=Math.floor(start/60)+':'+String(Math.floor(start%60)).padStart(2,'0');
+    b.append(t,document.createTextNode(text));
+    b.onclick=()=>{player.currentTime=start;player.play().catch(()=>{});};
+    lines.append(b);
+  }
+  lines.scrollTop=0;
+  for(const item of list.children)item.setAttribute('aria-current',item.row===row);
+}
+function refresh(){
+  const term=get('#query').value.trim().toLowerCase(), channel=get('#filter').value;
+  const found=data.filter(r=>(!channel||r.name===channel)&&(r.title+' '+r.cues.map(c=>c[2]).join(' ')).toLowerCase().includes(term));
+  get('#tally').textContent=found.length+' of '+data.length+' scripts';
+  list.replaceChildren();
+  for(const row of found){
+    const b=document.createElement('button'), tag=document.createElement('small');
+    tag.textContent=row.name+'   /   '+row.rank+'   ·   '+row.duration+'s';
+    b.row=row;b.append(tag,document.createTextNode(row.title));
+    b.onclick=()=>select(row);b.setAttribute('aria-current',current===row);list.append(b);
+  }
+  if(found.length&&!found.includes(current))select(found[0]);
+}
+player.ontimeupdate=()=>{
+  if(!current)return;
+  const index=current.cues.findIndex(c=>c[0]<=player.currentTime&&player.currentTime<c[1]);
+  if(index<0||index===active)return;
+  if(active!==null)lines.children[active]?.removeAttribute('aria-current');
+  const b=lines.children[index];b.setAttribute('aria-current','true');active=index;
+  if(!player.paused&&!lines.matches(':hover'))lines.scrollTop+=b.getBoundingClientRect().top-lines.getBoundingClientRect().top-lines.clientHeight*.32;
+};
+get('#query').oninput=refresh;get('#filter').onchange=refresh;refresh();
+</script>
+</html>

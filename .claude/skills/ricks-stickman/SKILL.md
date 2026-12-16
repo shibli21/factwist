@@ -9,6 +9,8 @@ description: "Cast, act and stage the stickmen of a Factwist video in the Ricks 
 
 Use only the stickman stories in the [saved top 20](../../../research/RicksClips3000/top20.txt), entries 1–19. Keep the original V4 cast. The [camera study](../../../research/RicksClips3000/style-study.md) and `ricks-camera` guide the staging. The detailed finish notes in `research/RicksClips3000/rea/chars.md` cover four of these films.
 
+For [scripted reactions](../ricks-script/SKILL.md), let the actor respond to a specific event. Hand actual step, release, impact and stop times to [sound design](../ricks-sound/SKILL.md). When a mechanism repeats, preserve its identifying sound while changing the speed, force or distance with the performance.
+
 ## The loop: write, preflight, fix, and only then render
 
 ```
@@ -30,6 +32,12 @@ It runs `flightcheck.mjs` (the camera) and `spatialcheck.mjs` (every 0.1 s: peop
 | TURN / LAND / STATIC | The camera turns too fast, overshoots a landing or barely moves | Give the turn more time, settle before the cue or reveal the next subject along a physical path. Check the whole take with `ricks-camera`. |
 
 ## Staging rules (each one is a bug that cost a render on 2026-12-05)
+
+### Stage a reaction for a travelling lens
+
+With `pace: 'flow'`, check the entrance, the exact word, the middle of the reaction and the exit. Place a foreground edge, an active hand or face and a distant landmark at distinct depths. As the hand takes over, keep the face visible until the gaze has pointed the viewer to the prop. Turn the actor enough to preserve the silhouette across the entire arc. On a prop handoff keep the grip in contact through the release, then let the result lead into the next move.
+
+On a slow moving read use one visible change such as a blink, head turn, handle turning, payment sliding or an inspection mark appearing. A sign should have a physical place in the set and leave the caption band clear during the full reading interval. Let nearby objects travel across the edge, with the evidence unobstructed. Check actor exits and prop visibility in both halves of each blend. Include the impact and recovery when timing contact sound.
 
 1. **Measure before you place.** Write down the size of what a person meets: the stickman is 1.64 m tall, legs and arms 0.6 m, head 0.58 m across, body 0.47 m wide. A seat they reach the floor from is 0.43 to 0.46 m; a handle is within 0.5 m of the shoulder; a door's swing is a circle of the door's length round its hinge.
 2. **People are solid to each other.** Keep 0.7 m between standing people unless they touch on purpose. A fall needs 1.7 m clear in the direction it goes, and clear of other people's feet in the picture too.

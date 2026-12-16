@@ -215,6 +215,7 @@ The camera: one flight per shot, joined by whips, flashes, pushes, dips or hard 
 - `crane(p, l, { rise, n = 3 })`
 - `warp(T, t, ease = 'glide')` Monotone cubic time warp through beat times T -> 0..1.
 - `warpPush(T, t)`
+- `warpFlow(T, t, carry)` Monotone cubic with a shared derivative in seconds on either side of a beat. The harmonic slope keeps short approach legs from pulling the next leg too fast.
 - `keyed(a, u)`
 - `loopBack(open, from, to, { lead = 0.5, name } = {})`
 - `makeFlight(shots, { look = 'toy', joins = [], canFly = (a, b) => a.place === b.place } = {})` canFly(a, b): whether shot b may fly in from shot a (one world); makeWorld supplies it

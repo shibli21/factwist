@@ -1,0 +1,26 @@
+1615 frames with any flickering pixels; 1341 over 400
+  frame   965   22360 px  around x=914 y=536
+  frame   105   20986 px  around x=704 y=196
+  frame   115   18821 px  around x=734 y=382
+  frame   137   17853 px  around x=980 y=328
+  frame   592   17792 px  around x=596 y=720
+  frame    32   17714 px  around x=486 y=416
+  frame   591   17568 px  around x=662 y=714
+  frame   134   17317 px  around x=882 y=426
+  frame   615   16889 px  around x=296 y=590
+  frame   961   16545 px  around x=832 y=536
+  frame   920   16441 px  around x=652 y=722
+  frame   806   16005 px  around x=408 y=768
+  frame   809   15937 px  around x=726 y=640
+  frame   106   15900 px  around x=956 y=316
+  frame   975   15842 px  around x=964 y=688
+  frame   171   15683 px  around x=958 y=324
+  frame    31   15612 px  around x=428 y=368
+  frame   955   15566 px  around x=796 y=476
+  frame  1168   15467 px  around x=392 y=412
+  frame    33   15160 px  around x=500 y=478
+  frame   127   14890 px  around x=982 y=484
+  frame  1169   14790 px  around x=418 y=460
+  frame  1170   14722 px  around x=402 y=504
+  frame   689   14653 px  around x=936 y=618
+  frame   590   14646 px  around x=636 y=744

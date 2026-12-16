@@ -32,6 +32,29 @@ The character review of ranks 2–5 supports a round softly shaded head, drawn b
 
 ## Motion across all 19
 
+### Continuous travel inside a take
+
+In the December 14 follow-up I re-tracked all 19 saved stickman films and removed three intervals on each side of candidate edits (0.2 s on either side at 15 Hz). This limits the influence of dissolves on the speed profile. [Per-film results](stickman-rhythm.csv) and [measurement code](rhythm.py) include missing-track coverage, speed quantiles and the longest uninterrupted runs. The previous all-frame figures below include joins.
+
+| Within-take measurement | 25th percentile | Median film | 75th percentile |
+|---|---:|---:|---:|
+| Usable intervals | 81.7% | 84.9% | 87.5% |
+| Median speed in picture widths/s | 0.098 | 0.154 | 0.196 |
+| 90th percentile speed | 0.752 | 0.829 | 1.015 |
+| Below 0.02 widths/s | 4.5% | 8.3% | 10.5% |
+| Gliding at 0.02 to under 0.30 | 52.7% | 59.9% | 62.9% |
+| Brisk at 0.30 and above | 25.1% | 33.1% | 38.4% |
+| Longest uninterrupted quiet run | 0.50 s | 0.67 s | 1.13 s |
+| Longest uninterrupted glide | 2.37 s | 2.60 s | 3.27 s |
+
+The median of each column is independent. A missing track interrupts a run. The tracker estimates shared screen displacement plus half the change in scale. Blur, moving actors and missed edits can affect the result. A camera orbit can register low motion if the tracked foreground stays centred. A moving cow can register a pan. Check scene geometry and the picture together.
+
+For an always-moving brief, preserve a visible near/far offset during reactions. Concentrate rapid travel in the crossing, follow a moving edge into the next object, and let the arc continue across the word. On the last line change what is visible behind the proof without losing the proof. Film #4 combines a moderate median (0.164) with a high 90th percentile (1.027) and a longest quiet interval of just 0.27 s. It is a useful pacing comparison for this brief. No source asset enters the render.
+
+From the repo root run `python research/RicksClips3000/rhythm.py --out research/RicksClips3000/stickman-rhythm.csv` to rescan the saved set. For a local master use `python research/RicksClips3000/rhythm.py --render videos/NNN-slug/out/final.mp4 --out videos/NNN-slug/qa/rhythm.csv`. Compare like with like.
+
+### All-frame comparison
+
 The [per-video CSV](stickman-camera.csv) covers 16,451 samples from 1,096.27 seconds. The median film ran 59.5 s. For the median film, **31.4% of tracked intervals** showed brisk image motion. The middle half of films ranged from 24.1% to 36.9%. The office film reached 47% and the prize window film reached 15%. Both have a take over ten seconds. Use the movement the scene needs.
 
 [measure_camera.py](measure_camera.py) decodes each local file and samples at 15 Hz. It masks the caption band, fits a similarity transform to tracked points with RANSAC and discards unreliable fits. Median tracking coverage was 93.3% of intervals. Speed is centre displacement in frame widths plus half the absolute scale change, per second. Divide `brisk` (at least 0.30) or `quiet` (below 0.02) by `tracked`. Moving characters, parallax, blur and transitions affect this estimate. A slow camera can still give a readable hold.

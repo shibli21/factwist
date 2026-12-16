@@ -1,0 +1,65 @@
+ -0.43 s   -18.2 dB  rolling-rind.wav  heavy wheel rolling on tile
+  0.00 s   -15.0 dB  bgm-investigations.mp3  Investigations, Kevin MacLeod, CC BY 4.0; level follows the listed points
+  0.14 s   -17.4 dB  sfx100v2_footstep_wood_01.ogg  maker walks
+  0.60 s   -12.0 dB  sfx100v2_footstep_wood_02.ogg  maker walks
+  1.01 s   -25.8 dB  sfx100v2_footstep_wood_03.ogg  maker walks
+  1.43 s   -23.0 dB  sfx100v2_footstep_wood_04.ogg  maker walks
+  1.90 s   -17.4 dB  sfx100v2_footstep_wood_01.ogg  maker walks
+  2.36 s   -12.0 dB  sfx100v2_footstep_wood_02.ogg  maker walks
+  2.83 s   -23.9 dB  impactWood_light_000.ogg  wheel settles
+  3.58 s   -30.7 dB  swish-9.wav  rise to counter
+  5.43 s   -21.2 dB  bell-659.wav  brass bell
+  5.50 s   -22.2 dB  bell-988.wav  brass bell
+  5.58 s   -23.2 dB  bell-1318.wav  brass bell
+  7.61 s   -24.5 dB  handleCoins.ogg  milk payment due
+  9.53 s   -28.2 dB  page.wav  calendar
+  9.69 s   -27.0 dB  page.wav  calendar
+  9.86 s   -25.8 dB  page.wav  calendar
+ 10.02 s   -28.2 dB  page.wav  calendar
+ 10.19 s   -27.0 dB  page.wav  calendar
+ 10.36 s   -25.8 dB  page.wav  calendar
+ 10.52 s   -28.2 dB  page.wav  calendar
+ 10.69 s   -27.0 dB  page.wav  calendar
+ 10.85 s   -25.8 dB  page.wav  calendar
+ 11.02 s   -28.2 dB  page.wav  calendar
+ 11.19 s   -27.0 dB  page.wav  calendar
+ 11.43 s   -21.6 dB  click_001.ogg  12 months
+ 14.01 s   -14.3 dB  birds-isaiah658_0.ogg  
+ 15.06 s   -19.2 dB  lowing.wav  cow
+ 16.71 s   -25.2 dB  cowbell.wav  milk churn
+ 17.58 s   -23.0 dB  cloth1.ogg  leather
+ 18.49 s   -24.2 dB  housefly.wav  fly
+ 19.74 s   -32.7 dB  swish-9.wav  up to the shelves
+ 24.69 s   -21.0 dB  cloth1.ogg  notes slide
+ 25.35 s   -20.5 dB  handleCoins.ogg  loan
+ 27.78 s   -25.2 dB  pull.wav  back to cheese
+ 30.62 s   -21.9 dB  metalClick.ogg  handle
+ 30.78 s   -20.9 dB  metalClick.ogg  handle
+ 30.94 s   -19.9 dB  metalClick.ogg  handle
+ 31.10 s   -21.9 dB  metalClick.ogg  handle
+ 31.26 s   -20.9 dB  metalClick.ogg  handle
+ 31.42 s   -19.9 dB  metalClick.ogg  handle
+ 31.55 s   -21.1 dB  sfx100v2_lock_open_01.ogg  lock
+ 31.58 s   -21.9 dB  metalClick.ogg  handle
+ 31.72 s   -16.2 dB  hinge.wav  swing
+ 31.74 s   -20.9 dB  metalClick.ogg  handle
+ 32.40 s   -29.5 dB  air.wav  
+ 33.49 s   -22.1 dB  impactMetal_heavy_000.ogg  door stops
+ 36.96 s   -27.5 dB  handleCoins.ogg  paid
+ 37.08 s   -20.9 dB  impactWood_light_000.ogg  paid stamp
+ 37.81 s   -29.5 dB  air.wav  
+ 41.36 s   -12.2 dB  tap-0.wav  mallet on rind
+ 42.26 s    -8.2 dB  tap-1.wav  mallet on rind
+ 42.92 s   -10.2 dB  tap-2.wav  mallet on rind
+ 43.90 s    -9.2 dB  tap-3.wav  mallet on rind
+ 44.60 s   -16.2 dB  resonance.wav  listen
+ 45.62 s   -23.9 dB  impactWood_light_000.ogg  internal split
+ 47.66 s   -21.2 dB  press.wav  iron approaches
+ 48.39 s   -20.0 dB  impactMetal_light_000.ogg  iron contacts
+ 48.39 s   -20.2 dB  sizzle.wav  brand
+ 49.39 s   -29.5 dB  air.wav  
+ 49.70 s   -19.2 dB  crane.wav  pull back down aisle
+ 52.85 s   -22.2 dB  count.wav  inventory
+ 54.34 s   -21.2 dB  bell-659.wav  brass bell
+ 54.41 s   -22.2 dB  bell-988.wav  brass bell
+ 54.49 s   -23.2 dB  bell-1318.wav  brass bell

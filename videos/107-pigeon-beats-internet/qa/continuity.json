@@ -1,0 +1,66 @@
+{
+  "id": "107-pigeon-beats-internet",
+  "fps": 30,
+  "frames": 1620,
+  "blendedFrames": 41,
+  "firstClearFrames": [
+    184,
+    452,
+    550,
+    706,
+    818,
+    918,
+    1049,
+    1298
+  ],
+  "pairs": 1652,
+  "stationaryPositionPairs": 0,
+  "minDistance": 0.001097041696307328,
+  "shots": [
+    {
+      "name": "Click to cargo",
+      "pairs": 183,
+      "still": 0
+    },
+    {
+      "name": "The office joke",
+      "pairs": 272,
+      "still": 0
+    },
+    {
+      "name": "Meet Winston",
+      "pairs": 103,
+      "still": 0
+    },
+    {
+      "name": "Through the window",
+      "pairs": 160,
+      "still": 0
+    },
+    {
+      "name": "Over the hills",
+      "pairs": 116,
+      "still": 0
+    },
+    {
+      "name": "Home advantage",
+      "pairs": 104,
+      "still": 0
+    },
+    {
+      "name": "Touchdown",
+      "pairs": 135,
+      "still": 0
+    },
+    {
+      "name": "Card to reader",
+      "pairs": 253,
+      "still": 0
+    },
+    {
+      "name": "The other screen",
+      "pairs": 326,
+      "still": 0
+    }
+  ]
+}

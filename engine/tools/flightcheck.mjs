@@ -31,7 +31,7 @@ try {
   const w = v.buildWorld(), fps = v.fps, N = v.frames, ASP = 1080 / 1920;
   const cam = (c) => { const k = new THREE.PerspectiveCamera(c.fov, ASP, 0.05, 5000); k.position.copy(c.pos); k.lookAt(c.look); k.updateMatrixWorld(); k.updateProjectionMatrix(); return k; };
   const travel = v.camera === 'travel';
-  const per = w.shots.map(() => ({ turn: [], side: [], push: [], sp: [], t: [], fly: 0 }));
+  const per = w.shots.map(() => ({ turn: [], side: [], push: [], sp: [], t: [], fly: 0, travel: [] }));
   for (let f = 0; f + 1 < N; f++) {
     const a = w.cameraAt(f / fps), b = w.cameraAt((f + 1) / fps);
     if (a.shot === b.shot && (a.fly || b.fly)) { per[a.shot].fly = Math.max(per[a.shot].fly, a.pos.distanceTo(b.pos) * fps); continue; }
@@ -46,6 +46,17 @@ try {
     const scale = (dA / dB) * (Math.tan((a.fov * Math.PI) / 360) / Math.tan((b.fov * Math.PI) / 360));
     const push = Math.abs(scale - 1) * fps * 0.5; // a 1% change in size counts like a 0.5% slide
     const p = per[a.shot];
+    // Track real projected scene points at two depths. A stationary aim can hide an orbit,
+    // and changing the aim distance alone cannot move the projected background.
+    if (a.path.pace === 'flow') {
+      const motion = [];
+      for (const z of [dA,2*dA]) for (const x of [-.5,.5]) for (const y of [-.4,.4]) {
+        const h = z * Math.tan(a.fov*Math.PI/360);
+        const hit = new THREE.Vector3(x*h*ASP,y*h,-z).applyMatrix4(ka.matrixWorld).project(kb);
+        motion.push(Math.hypot(hit.x-x,(hit.y-y)/ASP)*fps/2);
+      }
+      p.travel.push(motion.sort((a,b)=>a-b)[4]);
+    }
     p.turn.push(turn); p.side.push(side); p.push.push(push); p.sp.push(side + push); p.t.push(f / fps);
     void ka;
   }
@@ -72,9 +83,23 @@ try {
       const at = p.sp.filter((_, j) => p.t[j] >= T[k] - 0.12 && p.t[j] < T[k]); // (arriving: the 0.1 s before the word)
       if (!leg.length || !at.length) continue;
       const top = Math.max(...leg);
+      if (s.pace === 'flow' && top > .05 && mean(at) > .08 && mean(at)/top > .6)
+        console.log('  missed arrival at '+T[k].toFixed(2)+'s, incoming '+mean(at).toFixed(3)+' vs peak '+top.toFixed(3)+' widths/s');
       if (top > 0.05 && mean(at) > 0.08) land = Math.max(land, mean(at) / top); // (a crawl is a landing, whatever the leg's top)
     }
     const flags = [];
+    if (p.travel.length) {
+      let peak = 0, count = 0, endIdx = 0;
+      p.travel.forEach((speed,j) => {
+        if (!Number.isFinite(speed)) throw Error('Non-finite projection at '+p.t[j]);
+        if (j && p.t[j]-p.t[j-1] > 1.5/fps) count = 0;
+        count = speed < .02 ? count+1 : 0;
+        if (count > peak) { peak = count; endIdx = j; }
+      });
+      if (peak/fps >= .33) flags.push('STALL');
+      console.log('  flow '+i+'   projected median '+q(p.travel,.5).toFixed(3)+' widths/s, longest crawl '+(peak/fps).toFixed(3)+'s'+
+        (peak ? ' at '+p.t[endIdx+1-peak].toFixed(2)+'s' : '')+', exact still pairs '+p.travel.filter(v=>v<1e-7).length);
+    }
     if (dur >= 2.5 && moved < 0.6 && !s.still && !p.fly) flags.push('STATIC'); // (a take that flies in has travelled)
     if (land > 0.6) flags.push('LAND');
     if (q(p.turn, 1) > 120) flags.push('TURN');

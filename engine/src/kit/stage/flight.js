@@ -22,6 +22,8 @@
 //                                   each leg from one point to the next starts with speed and decelerates into its beat,
 //                                   like a push-in that lands; default: one steady glide through every point
 //   drift: 0..1                     with pace 'push': the share of plain gliding mixed in, so no beat fully stops (0.15)
+//   pace: 'flow'                    smooth, timed arrivals with moving handles through the blend
+//   carry: [0..1, ...]              optional speed at each key, relative to the neighbouring legs
 // }
 // join: { at, type: 'whip' | 'flash' | 'push' | 'dip' | 'dissolve', dir?, w?, amp? }   extra joins that are not a shot's `in`
 //   dissolve (2026-12-05, the Ricks Clips join): both shots are drawn in the frames of the window and cross-faded
@@ -104,6 +106,33 @@ export function warpPush(T, t) {
   return (i + pushLeg((t - T[i]) / (T[i + 1] - T[i]))) / (n - 1);
 }
 
+// Monotone cubic with a shared derivative in seconds on either side of a beat.
+// The harmonic slope keeps short approach legs from pulling the next leg too fast.
+export function warpFlow(T, t, carry) {
+  const n = T.length;
+  if (t <= T[0]) return 0;
+  if (t >= T[n-1]) return 1;
+  const slope = k => (carry?.[k] ?? (k === 0 ? .85 : k === n-1 ? .42 : .19))
+    * (k === 0 ? 1/(T[1]-T[0]) : k === n-1 ? 1/(T[k]-T[k-1]) : 2/(T[k+1]-T[k-1]));
+  let i = 0;
+  while (t > T[i+1]) i++;
+  const h = T[i+1]-T[i], x = (t-T[i])/h;
+  return (i + x*x*(3-2*x) + h*x*(1-x)*((1-x)*slope(i)-x*slope(i+1))) / (n-1);
+}
+
+// Shape-preserving lens and focus interpolation. Reversals have a flat tangent.
+function smoothKey(a,u) {
+  if (!Array.isArray(a) || a.length < 3) return keyed(a,u);
+  const s = (a.length-1)*u, i = Math.min(Math.floor(s),a.length-2), x = s-i;
+  const slope = k => {
+    if (!k) return a[1]-a[0];
+    if (k === a.length-1) return a[k]-a[k-1];
+    const l = a[k]-a[k-1], r = a[k+1]-a[k];
+    return l*r > 0 ? 2*l*r/(l+r) : 0;
+  };
+  return a[i]+(a[i+1]-a[i])*x*x*(3-2*x)+x*(1-x)*((1-x)*slope(i)-x*slope(i+1));
+}
+
 export const keyed = (a, u) => {
   if (typeof a === 'number') return a;
   if (a.length === 1) return a[0];
@@ -122,7 +151,7 @@ export function loopBack(open, from, to, { lead = 0.5, name } = {}) {
     const [p0, p1 = p0] = a;
     return [p0.map((x, k) => x + (x - p1[k]) * lead), p0];
   };
-  const { T, adjust, ...rest } = open;
+  const { T, adjust, carry, ...rest } = open;
   return {
     ...rest, name: name ?? `${open.name ?? 'open'}-loop`, from, to, T: [from, to],
     pos: back(open.pos), look: back(open.look),
@@ -146,6 +175,15 @@ export function makeFlight(shots, { look = 'toy', joins = [], canFly = (a, b) =>
     s.lookC = new THREE.CatmullRomCurve3(pts(s.look), false, P.curve, 0.5);
     const n = Math.max(2, s.pos.length);
     if (!s.T) s.T = Array.from({ length: n }, (_, i) => s.from + ((s.to - s.from) * i) / (n - 1));
+    if (s.pace === 'flow') {
+      if (s.T.length !== n || s.look.length !== n || s.pos.length !== n ||
+          s.T[0] !== s.from || s.T[n-1] !== s.to ||
+          s.T.some((t,i) => !Number.isFinite(t) || (i && t <= s.T[i-1])) ||
+          (s.carry != null && (!Array.isArray(s.carry) || s.carry.length !== n ||
+           s.carry.some(k => !Number.isFinite(k) || k <= 0 || k > 1)))) {
+        throw new Error('Invalid flow keys in '+s.name+' (match T, pos, look, carry and shot bounds, with 0 < carry <= 1)');
+      }
+    }
     if (s.focusOn) s.focusV = new THREE.Vector3(...s.focusOn).add(s.o);
   }
   // every join: the shots' own `in`, then the extra ones
@@ -188,11 +226,24 @@ export function makeFlight(shots, { look = 'toy', joins = [], canFly = (a, b) =>
     const s = shots[i];
     const tc = P.clamp ? Math.min(Math.max(t, s.from), s.to) : t;
     const dr = s.drift ?? 0.15;
-    const u = s.pace === 'push' ? (1 - dr) * warpPush(s.T, tc) + dr * warp(s.T, tc, P.ease) : warp(s.T, tc, P.ease);
+    const flow = s.pace === 'flow';
+    const u = flow ? warpFlow(s.T,tc,s.carry) : s.pace === 'push' ? (1 - dr) * warpPush(s.T, tc) + dr * warp(s.T, tc, P.ease) : warp(s.T, tc, P.ease);
     const pos = s.posC.getPoint(u), look = s.lookC.getPoint(u);
+    const sample = flow ? smoothKey : keyed;
+    let focus = sample(s.focus ?? P.focus,u), fov = sample(s.fov ?? P.fov,u);
+    // During the overlap the outgoing and incoming views both travel. Continue
+    // the edge tangent for at most 200 ms, without sampling an adjacent set.
+    if (flow && tc !== t) {
+      const h = Math.sign(tc-t)*Math.min(.001,(s.to-s.from)/4);
+      const edge = warpFlow(s.T,tc+h,s.carry);
+      const k = Math.min(.2,Math.abs(t-tc))/Math.abs(h);
+      for (const [p,curve] of [[pos,s.posC],[look,s.lookC]]) p.addScaledVector(p.clone().sub(curve.getPoint(edge)),k);
+      fov = Math.min(150,Math.max(5,fov+k*(fov-sample(s.fov ?? P.fov,edge))));
+      focus = Math.max(.05,focus+k*(focus-sample(s.focus ?? P.focus,edge)));
+    }
     if (s.adjust) s.adjust(t, pos, look);
-    const focus = s.focusV ? pos.distanceTo(s.focusV) : keyed(s.focus ?? P.focus, u);
-    return { u, pos, look, focus, fov: keyed(s.fov ?? P.fov, u) };
+    if (s.focusV) focus = pos.distanceTo(s.focusV);
+    return { u, pos, look, focus, fov };
   }
 
   function cameraAt(t, force = null) {

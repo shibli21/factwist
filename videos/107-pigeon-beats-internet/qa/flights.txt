@@ -1,0 +1,22 @@
+107-pigeon-beats-internet: 9 shots in 54.0 s (mean 6.0 s); joins: 8 dissolve
+shot  from   to     turn p90/max  side med/p90   push med  moved  land worst  fly m/s  turn@   flags         name
+  flow 0   projected median 0.336 widths/s, longest crawl 0.033s at 4.27s, exact still pairs 0
+   0   0.00   6.04     34/  49    0.198/0.602    0.144     6.89  0.59        -    2.83                Click to cargo
+  flow 1   projected median 0.164 widths/s, longest crawl 0.100s at 9.40s, exact still pairs 0
+   1   6.04  14.95     11/  19    0.114/0.424    0.057     4.16  0.11        -   13.33                The office joke
+  flow 2   projected median 0.248 widths/s, longest crawl 0.000s, exact still pairs 0
+   2  14.95  18.23     27/  30    0.133/0.397    0.066     2.69  0.00        -   16.90                Meet Winston
+  flow 3   projected median 0.492 widths/s, longest crawl 0.000s, exact still pairs 0
+   3  18.23  23.42     42/  68    0.400/1.615    0.137     8.43  0.59        -   19.67                Through the window
+  flow 4   projected median 1.302 widths/s, longest crawl 0.000s, exact still pairs 0
+   4  23.42  27.18     67/  84    1.454/2.342    0.110    10.23  0.38        -   23.63                Over the hills
+  flow 5   projected median 0.180 widths/s, longest crawl 0.000s, exact still pairs 0
+   5  27.18  30.49     21/  24    0.157/0.323    0.158     2.51  0.22        -   28.83                Home advantage
+  flow 6   projected median 0.353 widths/s, longest crawl 0.000s, exact still pairs 0
+   6  30.49  34.87     26/  33    0.191/0.571    0.055     4.04  0.58        -   33.73                Touchdown
+  flow 7   projected median 0.450 widths/s, longest crawl 0.100s at 40.57s, exact still pairs 0
+   7  34.87  43.17     43/  89    0.336/1.030    0.150    12.06  0.53        -   37.07                Card to reader
+  flow 8   projected median 0.213 widths/s, longest crawl 0.100s at 50.90s, exact still pairs 0
+   8  43.17  54.00     20/  53    0.168/0.437    0.068     7.07  0.37        -   44.90                The other screen
+Planned takes (fly continues): 9, median 5.19s, longest 10.83s at 43.17s, 4 at least 6s (63% of runtime), cuts: 0, dissolves: 8
+no shot flagged

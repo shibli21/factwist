@@ -1,0 +1,10 @@
+1670 frames with any flickering pixels; 1562 over 400
+  frame   983   33469 px  around x=428 y=1026
+  frame   982   33206 px  around x=440 y=980
+  frame   981   32367 px  around x=422 y=960
+  frame   984   32336 px  around x=446 y=1040
+  frame   980   31717 px  around x=420 y=934
+  frame   985   31459 px  around x=416 y=1024
+  frame   978   31228 px  around x=450 y=852
+  frame   979   31007 px  around x=460 y=888
+  frame   360   30075 px  around x=632 y=948

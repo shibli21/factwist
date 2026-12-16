@@ -98,7 +98,11 @@ export async function run(video) {
       const frame = new VideoFrame(copy, { timestamp: Math.round(((f - from) * 1e6) / fps), duration: Math.round(1e6 / fps) });
       if (png && f === from) await post(`/png?part=${part}&f=${f}`, await canvas.convertToBlob?.() ?? await new Promise((r) => canvas.toBlob(r)));
       while (enc.encodeQueueSize > 4) await new Promise((r) => setTimeout(r, 0));
-      enc.encode(frame, { keyFrame: (f - from) % 60 === 0 });
+      // A short dissolve can leave blocks from the old set on a flat wall or
+      // floor for several frames. Reset prediction on the first clear view.
+      const clearArrival = video.camera === 'travel' && f > from &&
+        stage.blendAt((f - 1) / fps) && !stage.blendAt(f / fps);
+      enc.encode(frame, { keyFrame: (f - from) % 60 === 0 || !!clearArrival });
       frame.close();
       if (encErr) throw encErr;
       if ((f - from) % 150 === 149) log(`part ${part}: frame ${f} (${(((f - from + 1) / (performance.now() - t0)) * 1000).toFixed(1)} fps)`);

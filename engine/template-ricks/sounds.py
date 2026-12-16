@@ -1,23 +1,23 @@
-"""Sound for this video: a cue sheet. Run: python engine/tools/mix.py <name>   (engine/tools/render.mjs runs it after the render)
-m, LENGTH, W, CUT, LIB and the library short names (IMPACT, SWISH, UI, ...) are already in scope: see engine/tools/mix.py.
-Edit the lines below to move, add or remove a sound, then run again; the picture is not re-rendered.
-A complete worked example is videos/005-missing-bullet-holes/sounds.py."""
+"""Ten-second walk and reaction example. Replace with this episode's script.md sound notes.
+Check with python engine/tools/soundcheck.py NNN-slug --preview before the final mix.
+See .claude/skills/ricks-sound/SKILL.md and videos/106-clockwork-chess/sounds.py.
+"""
+from foley import Foley
 
-# Music (the Ricks Clips study, 2026-12-05): a plucked or mallet suspense bed about 17 dB under the voice from the
-# first frame, about 4 dB up at the escalation or disaster, often dipping under the reveal, stopping at the end with no
-# long fade. Put the rise and dip on W times, e.g. (W["disaster"] - 1, -17), (W["disaster"], -13). (seconds, dB)
-# A looping video (timing.json "loop": true) keeps the bed at one level at both ends, so the replay joins: no fades.
-START = [(0.0, -17), (CUT["b"], -15), (W["second"] + 0.4, -18)]
-END = [(LENGTH, -17)] if LOOP else [(LENGTH - 0.3, -17), (LENGTH, -40)]
-m.music(MUSIC, START + END, note="music bed, CC BY 4.0 Kevin MacLeod")
+fx = Foley(m)
+reaction = W["second"]
+# Credit the selected music and any edits in audio/CREDITS.md and youtube.md.
+fx.music(MUSIC, [(0, -17), (reaction-.6, -14), (reaction, -22),
+                 (reaction+.65, -17), (LENGTH-.25, -17), (LENGTH, -17 if LOOP else -45)],
+         note="Decisions, Kevin MacLeod, CC BY 4.0")
 
-# A bed for the place
-m.place(BIRDS, 0, -24, fade_in=0 if LOOP else 0.5, fade_out=0 if LOOP else 1.0, length=LENGTH, loop=True, note="outdoor birds")
-
-# One-shots on their word or frame times. Generated sounds live in audio/sfx/ (m.sfx).
-# m.place(m.sfx / "the-hit.mp3", 3.2, -3, align="onset", note="generated: the hit")
-# m.place(IMPACT / "impactWood_heavy_000.ogg", 2.0, -8, note="hammer")
-
-m.place(SWISH / "swish-9.wav", CUT["b"] - 0.09, -15, note="whip pan")
-
-m.place(UI / "back_002.ogg", W["second"], -13, align="onset", note="surprise")
+# Starter paving and clothes. Use the actual cast.events() and materials for a new place.
+step = .4 / (.56 * 1.75)
+for i, level in enumerate([-16, -14, -12, -11]):
+    fx.hit(IMPACT / f"footstep_concrete_{i%3:03d}.ogg", W["first"] + (i+1)*step,
+           level, "paving on approach", rate=[1.04,.96,1.01,.93][i])
+fx.hit(RPG/"cloth1.ogg", W["first"]+2.1, -13, "hands on hips")
+# A close-up cue for the sweat/alert gag. The camera's fly continuation earns no extra hit.
+fx.hit(IMPACT/"impactMetal_light_002.ogg", reaction, -7, "alert above head", rate=1.29)
+fx.hit(RPG/"cloth3.ogg", reaction+1.85, -11, "doubter shrugs", rate=.88)
+fx.hit(RPG/"cloth1.ogg", reaction+3.25, -13, "doubter copies hero", rate=1.08)

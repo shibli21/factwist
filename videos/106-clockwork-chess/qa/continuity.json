@@ -1,0 +1,78 @@
+{
+  "id": "106-clockwork-chess",
+  "fps": 30,
+  "frames": 1672,
+  "blendedFrames": 50,
+  "firstClearFrames": [
+    188,
+    369,
+    443,
+    576,
+    765,
+    918,
+    1128,
+    1373,
+    1413,
+    1514
+  ],
+  "pairs": 1711,
+  "stationaryPositionPairs": 0,
+  "minDistance": 0.001999538877390479,
+  "shots": [
+    {
+      "name": "Rise from the ivory army to the wooden face and dive to the locked case",
+      "pairs": 187,
+      "still": 0
+    },
+    {
+      "name": "Show both doors, follow the flame into the running gears",
+      "pairs": 185,
+      "still": 0
+    },
+    {
+      "name": "Reverse over the pawns as the guest sits and plays f3",
+      "pairs": 78,
+      "still": 0
+    },
+    {
+      "name": "From the eyes along the articulated arm to e5",
+      "pairs": 137,
+      "still": 0
+    },
+    {
+      "name": "Accusation travels from the challenger to the showman",
+      "pairs": 194,
+      "still": 0
+    },
+    {
+      "name": "Stay on the shut side while the two doors trade places",
+      "pairs": 157,
+      "still": 0
+    },
+    {
+      "name": "The player rides his bench out of the light and back again",
+      "pairs": 214,
+      "still": 0
+    },
+    {
+      "name": "Explode a pawn, ride with it to g4, dip below to the rising indicator",
+      "pairs": 249,
+      "still": 0
+    },
+    {
+      "name": "His hand sweeps the control",
+      "pairs": 43,
+      "still": 0
+    },
+    {
+      "name": "Queen to h4, the open diagonal and the tipping king",
+      "pairs": 104,
+      "still": 0
+    },
+    {
+      "name": "Pull back from the clockwork. Let the intelligence take a bow",
+      "pairs": 163,
+      "still": 0
+    }
+  ]
+}

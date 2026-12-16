@@ -5,6 +5,18 @@ description: "Make a Factwist video: a vertical one-minute true story in a gloss
 
 # Animated 3D story video
 
+## Write and listen before staging
+
+For new Rick’s stories use [ricks-script](../ricks-script/SKILL.md) before drafting and [ricks-sound](../ricks-sound/SKILL.md) while building the beat table. Ask what changes the viewer’s guess and which sound tells them it changed. Plan the opening action and its final consequence together. Use the [19-film study](../../../research/RicksClips3000/story-sound.md).
+
+On a sound revision, use the approved voice, existing timing and rendered video stream. Measure the old mix, audition the effects alone and in context, then check the new encode with [factwist-qa](../factwist-qa/SKILL.md). Keep suggested script revisions separate until approved.
+
+## Continuous camera brief
+
+For a Rick’s rebuild measure the existing master with [rhythm.py](../../../research/RicksClips3000/rhythm.py) before editing. Keep the approved script, recorded voice and timing. For each sentence write the visible action, what leads the eye to it and where the camera continues during the response. Group consecutive actions that can share a real set. Use the flow paths in the Rick’s starter and the [current measurements](../../../research/RicksClips3000/style-study.md#continuous-travel-inside-a-take). Revisit every route, even when the old take count looks right.
+
+Deliver a rendered film. Check the actual encoded motion against the original, correct unintended stalls, then refresh the cover, story notes and local QA report. Check timing against the saved voice before changing a sound cue. Reuse a valid recording.
+
 **New projects from 2026-12-13 use the Rick’s Clips style.** Follow `docs/ricks-pipeline.md` for the V4 cast, travel camera, R moods and ElevenLabs settings. Keep the original settings for existing scenes.
 
 This workspace's pipeline replaced this skill's original recipe on 2026-11-23. Do not work from memory of the old version.

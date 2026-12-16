@@ -1,0 +1,4 @@
+Decoded frames 1620 adjacent duplicates 0
+Largest mean brightness step on 0-255 scale 7.24 at 618
+Peak second difference 9.24 at 120
+Largest changes around frames [26, 90, 110, 120, 129, 130, 616, 692]

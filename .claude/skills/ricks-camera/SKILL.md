@@ -9,7 +9,18 @@ description: "Plan, stage and check Factwist travelling takes using only the sti
 
 Use only the **19 stickman stories** in [the saved top 20](../../../research/RicksClips3000/top20.txt). Exclude the panel comic at #20. Keep the original story, cast and assets. Use [the measurements](../../../research/RicksClips3000/style-study.md) for timing and the [pipeline](../../../docs/ricks-pipeline.md) for the current build. Set `camera: 'travel'` in video.js.
 
+Pair each [script beat](../ricks-script/SKILL.md) with an [audible action](../ricks-sound/SKILL.md) where the source deserves one. Mark approach, contact frame and change of listening perspective. Reserve air movement for a motivated rush. A fly continuation alone needs no sound.
+
 ## Plan the take before splitting it into shots
+
+### Keep movement alive through each arrival
+
+Use `pace: 'flow'` on new travelling paths. It carries the camera across each T key with a shared incoming and outgoing speed, interpolates the lens and focus smoothly and continues both views for up to 0.20 s on either side of a dissolve. Leave legacy shots unchanged unless the brief includes a rebuild. In the [19-film scan](../../../research/RicksClips3000/stickman-rhythm.csv) the median film spent 60% of tracked time gliding between 0.02 and 0.30 picture widths/s outside likely edits. Let the crossing go fast. Keep the read moving gently.
+
+- Mark a stable landmark and a nearer edge at each reaction. Track the landmark while sliding the edge across the frame. For a fact or number, let the sign grow or rotate a little while the background travels. Avoid a sideways move that pans back to cancel every visible change.
+- Choose where one camera can see the next action. Turn a subject, move a prop or build the next set down the same aisle before reaching for a dissolve. Leave slack at each side of a real edit. Choose the duration to match the size and direction of both views, and keep a change of expression out of the blend.
+- Use matching arrays for T, pos and look, with exact shot bounds and strictly increasing times. Optional `carry` has one positive fraction up to 1 per key. It scales the time slope relative to both adjacent legs. Start around 0.2 on a reveal and 0.5–0.9 entering or leaving the take. A close pair of almost identical poses can stall even with high carry. Move the actual camera. A large reversal can make the spline double back. Check the midpoint.
+- Inspect the last two seconds independently. Give the reveal a diagonal approach, a rising arc or a changing foreground frame throughout the final syllable. Tiny shake and animated captions cannot rescue a motionless camera.
 
 A **beat** changes what the viewer understands. A **take** lasts until the next visible edit. One take can span several sentences and several engine shots. A `T` key, a caption change and a `fly` continuation all stay inside the take.
 
@@ -26,10 +37,11 @@ A **beat** changes what the viewer understands. A **take** lasts until the next 
 ## Build and check a take
 
 1. In script.md give each take its start and end time, entry framing, the word and physical change at each landing, how the camera gets there, who acts on the hold and the reason for the next edit. For example, in an original 8 s shot start low beside a rolling spool, track its thread to a pulley at 2.0 s, rise with a curtain at 4.5 s, arc to the surprised operator at 6.6 s and stay for the blink through 8.0 s. Keep the spool, pulley and curtain physically connected.
-2. Put word cues in `W`, shot boundaries in `CUT`. For the example use `T: [0, 2, 4.5, 6.6, 8]` adjusted to the recording, five corresponding `pos` and `look` points, `pace: 'push'`, `drift: 0.04`. Use `orbit()` or `crane()` from `@kit/stage/flight.js` for simple arcs. Key `fov` and `focus` to suit changing distance. Keep the last two poses close for the reaction and check the spline between them. On a fly, allow the incoming window to finish before the next critical landing. The starter in `engine/template-ricks/places/main.js` demonstrates two shots sharing one take.
+2. Put word cues in `W`, shot starts in `CUT`. For that example use `T: [0, 2, 4.5, 6.6, 8]`, five corresponding `pos` and `look` points, `pace: 'flow'`, `carry: [.85,.2,.17,.25,.65]`. Key `fov` and `focus` to the changing working distance. Use `orbit()` or `crane()` for simple arcs. Allow a fly to finish before the next critical arrival. The starter in `engine/template-ricks/places/main.js` demonstrates two shots sharing one take.
 3. Run `bun tools/preflight.mjs NNN-slug` in engine. For the full timing report in PowerShell set `$env:NODE_PATH = (Resolve-Path node_modules).Path` there, then run `bun tools/flightcheck.mjs NNN-slug`. Read **Planned takes** for the median, longest passage, share at least 6 s and join counts. If the plan feels chopped up, merge adjacent views of one cause and effect before adding any transitions. These figures guide review. The per-shot checks still apply.
    - the turn rate and when it peaks (`turn@`), the slide and push, `moved` (frame widths the picture travels, the aim's turn included), the worst landing speed, and a fly's speed in m/s;
    - **STATIC**: 2.5 s or more with under 0.6 widths of movement;
+   - **STALL** on flow paths means at least 0.33 s below 0.02 widths/s in the two-depth projection. Read its time and the exact still count. Extend an arc or spread the approach across the remaining time. This is a production guard for continuous travel, not a measured law of the references. Check blends, fly sections and actor movement in the encoded output separately.
    - **LAND**: a beat passed at over 60% of its leg's top speed;
    - **TURN**: over 120 deg/s outside a whip or a fly, a strobe.
 
